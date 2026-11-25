@@ -66,13 +66,13 @@ await fails("un usuario común no registra fuentes", () =>
 await fails("una fuente sin enlace solo se permite si es un cálculo", () =>
   as(E, "insert into public.sources (kind, title, publisher, created_by) values ('press', 'Artículo', 'Diario', $1)", [E]));
 await fails("nadie escribe directamente en los datos", () =>
-  as(E, "insert into public.parties (code, name_es, name_en, color, source_id) values ('PNP', 'Partido Nuevo Progresista', 'New Progressive Party', '#1F4FA0', $1)", [srcId]));
+  as(E, "insert into public.parties (code, name_es, name_en, color, source_id) values ('PRB', 'Partido de Prueba', 'Test Party', '#1F4FA0', $1)", [srcId]));
 
 console.log("\nAprobación en dos pasos");
 let cr1;
 await ok("una editora propone un dato nuevo", async () => {
-  cr1 = (await as(E, "insert into public.change_requests (target_table, op, payload, reason, source_id) values ('parties', 'insert', $1, 'Alta del PNP', $2) returning id",
-    [JSON.stringify({ code: "PNP", name_es: "Partido Nuevo Progresista", name_en: "New Progressive Party", color: "#1F4FA0" }), srcId])).rows[0].id;
+  cr1 = (await as(E, "insert into public.change_requests (target_table, op, payload, reason, source_id) values ('parties', 'insert', $1, 'Alta de un partido de prueba', $2) returning id",
+    [JSON.stringify({ code: "PRB", name_es: "Partido de Prueba", name_en: "Test Party", color: "#1F4FA0" }), srcId])).rows[0].id;
 });
 await fails("un usuario común no propone cambios", () =>
   as(U, "insert into public.change_requests (target_table, op, payload, reason, source_id) values ('parties', 'insert', '{}', 'intento', $1)", [srcId]));
@@ -82,8 +82,8 @@ await ok("el público no ve solicitudes pendientes", async () => {
 await fails("quien propone no puede aprobar", () => as(E, "select public.review_change_request($1, true)", [cr1]), "Solo un verificador");
 await ok("el verificador aprueba y el dato aparece con su fuente", async () => {
   await as(V, "select public.review_change_request($1, true, 'Confirmado en el acta')", [cr1]);
-  const r = (await as(null, "select code, source_id from public.parties")).rows;
-  eq(r, [{ code: "PNP", source_id: srcId }], "partido");
+  const r = (await as(null, "select code, source_id from public.parties where code = 'PRB'")).rows;
+  eq(r, [{ code: "PRB", source_id: srcId }], "partido");
 });
 await fails("una solicitud no se revisa dos veces", () => as(V, "select public.review_change_request($1, false)", [cr1]), "ya fue revisada");
 await ok("el resultado de la solicitud es público", async () => {
@@ -92,7 +92,7 @@ await ok("el resultado de la solicitud es público", async () => {
 
 await ok("un verificador que también es editor no aprueba lo suyo", async () => {
   await as(A, "select public.grant_role($1, 'editor')", [V]);
-  const id = (await as(V, "insert into public.change_requests (target_table, op, record_key, payload, reason, source_id) values ('parties', 'update', '{\"code\":\"PNP\"}', '{\"color\":\"#000000\"}', 'prueba', $1) returning id", [srcId])).rows[0].id;
+  const id = (await as(V, "insert into public.change_requests (target_table, op, record_key, payload, reason, source_id) values ('parties', 'update', '{\"code\":\"PRB\"}', '{\"color\":\"#000000\"}', 'prueba', $1) returning id", [srcId])).rows[0].id;
   let blocked = false;
   try { await as(V, "select public.review_change_request($1, true)", [id]); } catch (e) { blocked = e.message.includes("no puede aprobarlo"); }
   if (!blocked) throw new Error("no se bloqueó la autoaprobación");
@@ -100,12 +100,12 @@ await ok("un verificador que también es editor no aprueba lo suyo", async () =>
 });
 
 await ok("actualizar y borrar también pasan por aprobación", async () => {
-  const up = (await as(E, "insert into public.change_requests (target_table, op, record_key, payload, reason, source_id) values ('parties', 'update', '{\"code\":\"PNP\"}', '{\"color\":\"#1B4D9B\"}', 'Color oficial', $1) returning id", [srcId])).rows[0].id;
+  const up = (await as(E, "insert into public.change_requests (target_table, op, record_key, payload, reason, source_id) values ('parties', 'update', '{\"code\":\"PRB\"}', '{\"color\":\"#1B4D9B\"}', 'Color oficial', $1) returning id", [srcId])).rows[0].id;
   await as(V, "select public.review_change_request($1, true)", [up]);
-  eq((await owner("select color from public.parties where code = 'PNP'")).rows[0].color, "#1B4D9B", "color");
-  const del = (await as(E, "insert into public.change_requests (target_table, op, record_key, reason) values ('parties', 'delete', '{\"code\":\"PNP\"}', 'Prueba de borrado') returning id")).rows[0].id;
+  eq((await owner("select color from public.parties where code = 'PRB'")).rows[0].color, "#1B4D9B", "color");
+  const del = (await as(E, "insert into public.change_requests (target_table, op, record_key, reason) values ('parties', 'delete', '{\"code\":\"PRB\"}', 'Prueba de borrado') returning id")).rows[0].id;
   await as(V, "select public.review_change_request($1, true)", [del]);
-  eq((await owner("select count(*)::int n from public.parties")).rows[0].n, 0, "partidos tras borrar");
+  eq((await owner("select count(*)::int n from public.parties where code = 'PRB'")).rows[0].n, 0, "partido de prueba tras borrar");
 });
 await fails("una solicitud con columnas inventadas se rechaza", async () => {
   const id = (await as(E, "insert into public.change_requests (target_table, op, payload, reason, source_id) values ('parties', 'insert', '{\"code\":\"PPD\",\"hack\":1}', 'columna falsa', $1) returning id", [srcId])).rows[0].id;
@@ -126,6 +126,43 @@ await ok("una persona elimina su propia cuenta y el historial se conserva", asyn
   await as(E, "select public.delete_my_account()");
   eq((await owner("select count(*)::int n from public.profiles where id = $1", [E])).rows[0].n, 0, "perfil");
   eq((await owner("select count(*)::int n from public.change_requests where proposed_by is null")).rows[0].n > 0, true, "solicitudes anonimizadas");
+});
+
+console.log("\nDatos de la Asamblea Legislativa 2025–2029");
+const ctx = { window: {} };
+(await import("node:vm")).runInNewContext(readFileSync(join(root, "data/data.js"), "utf8"), ctx);
+const PD = ctx.window.PR_DATA;
+const countBy = (arr, f) => arr.reduce((o, x) => (o[f(x)] = (o[f(x)] || 0) + 1, o), {});
+for (const [body, key] of [["senate", "senate-2025"], ["house", "house-2025"]]) {
+  await ok(`los escaños de ${body} coinciden con la página, por partido`, async () => {
+    const r = (await as(null, "select party_code p, count(*)::int n from public.memberships where body = $1 and term_id = '2025-2029' group by 1 order by 1", [body])).rows;
+    const exp = countBy(PD.members[key].members, (m) => m.party === "Ind." ? "IND" : m.party);
+    eq(Object.fromEntries(r.map((x) => [x.p, x.n])), Object.fromEntries(Object.entries(exp).sort()), "escaños");
+  });
+}
+await ok("todo dato importado cita una fuente con enlace", async () => {
+  for (const t of ["parties", "terms", "people", "memberships", "leadership_roles", "measures", "measure_authors", "roll_calls", "roll_call_votes"]) {
+    const n = (await as(null, `select count(*)::int n from public.${t} x left join public.sources s on s.id = x.source_id where s.url is null`)).rows[0].n;
+    if (n) throw new Error(`${t}: ${n} filas sin fuente con enlace`);
+  }
+});
+await ok("los conteos del Senado cuadran con los votos nombrados en el acta", async () => {
+  const r = (await as(null, `select rc.id, rc.yes_count y, rc.no_count n,
+      count(*) filter (where v.value = 'yes')::int vy, count(*) filter (where v.value = 'no')::int vn
+    from public.roll_calls rc join public.roll_call_votes v on v.roll_call_id = rc.id
+    where rc.chamber = 'senate' group by rc.id`)).rows;
+  eq(r.length, PD.senVotes.list.length, "votaciones del Senado");
+  for (const x of r) if (x.y !== x.vy || x.n !== x.vn) throw new Error("votación " + x.id + " no cuadra");
+});
+await ok("cada voto es de un integrante del cuerpo que votó", async () => {
+  const n = (await as(null, `select count(*)::int n from public.roll_call_votes v
+    join public.roll_calls rc on rc.id = v.roll_call_id
+    where not exists (select 1 from public.memberships m where m.person_id = v.person_id and m.body = rc.chamber)`)).rows[0].n;
+  eq(n, 0, "votos fuera del cuerpo");
+});
+await ok("la importación queda en el historial", async () => {
+  const n = (await as(null, "select count(*)::int n from public.audit_log where table_name = 'roll_call_votes' and op = 'insert'")).rows[0].n;
+  if (n === 0) throw new Error("sin registros");
 });
 
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);

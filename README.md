@@ -14,6 +14,10 @@ Página web estática (sin backend):
 
 Para verla, abrir `index.html` en un navegador.
 
+## Cómo se trabaja
+
+Ver [docs/flujo-de-trabajo.md](docs/flujo-de-trabajo.md): cada cambio se hace en una rama, se revisa en una pull request y entra a `main` solo con aprobación.
+
 ## Hoja de ruta
 
 1. **Backend y cuentas** — base de datos, tabla única de fuentes, registro por correo, roles y permisos, aprobación de datos en dos pasos, historial de cambios.

@@ -4,6 +4,15 @@
 - Responder en español, de forma impersonal (sin primera persona: no «yo», «verifiqué», etc.).
 - Concisión: resultado primero, sin narrar cada paso.
 
+## Flujo de trabajo (obligatorio)
+1. Cada tarea empieza en una rama nueva creada desde `main`: `fase-N/descripcion-corta` o `datos/descripcion`, `arreglo/descripcion`, `config/descripcion`.
+2. Nunca hacer commit ni push directo a `main`. Nunca hacer merge de una PR: eso lo decide el dueño del proyecto.
+3. Antes de subir, ejecutar las pruebas (`npm install` y `npm run test:db` si existen) y revisar visualmente los cambios de interfaz.
+4. Subir la rama y abrir una PR con `gh api repos/edgaar37-maker/batey/pulls` (REST). La descripción va en español con tres secciones: **Qué cambia**, **Cómo se probó** y **Qué revisar**.
+5. Las migraciones de base de datos van en `supabase/migrations/` con nombre `AAAAMMDDHHMMSS_descripcion.sql` y nunca se editan una vez fusionadas: un cambio posterior es una migración nueva.
+6. Nunca pedir, mostrar ni guardar contraseñas, la clave `service_role` ni tokens. Supabase se actualiza solo desde `main` mediante la integración con GitHub.
+7. Al terminar, informar en 2–4 líneas: qué se hizo, el enlace a la PR y el siguiente paso.
+
 ## Principios del producto
 - **Todo dato lleva su fuente.** Ningún número, voto, nombre o fecha se añade sin una fuente verificable (preferir documentos oficiales: actas del Senado, OGP, Junta de Supervisión Fiscal, CEE). Si una fuente tiene inconsistencias, se documentan en una nota visible.
 - **Nunca inventar datos.** Si no se encuentra una fuente, se deja el dato fuera y se informa.

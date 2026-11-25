@@ -55,6 +55,15 @@ select id, 'admin' from auth.users where email = 'CORREO_DEL_ADMIN';
 
 A partir de ahí, los roles se asignan con `grant_role` desde una cuenta admin.
 
+## Datos cargados
+
+`20261125230100_datos_legislatura_2025.sql` carga la Asamblea Legislativa 2025–2029 desde `data/data.js`: partidos, cuatrienio, 28 senadores, 53 representantes, cargos de dirección, 16 medidas, 17 votaciones y los votos por nombre, con 28 fuentes.
+
+- Es un archivo **generado**: `node scripts/generar-datos-legislatura.mjs`. No se edita a mano.
+- La revisión en dos pasos de esta carga inicial es la PR; en `audit_log` las filas quedan sin autor (importación del sistema). Los cambios posteriores pasan por `change_requests`.
+- Lo que la fuente no dice queda vacío (`20261125230000_fechas_y_estados_opcionales.sql`): fechas de inicio de los cargos de dirección, la fecha de entrada de quien llegó por elección especial y el estado de medidas sin estado informado.
+- Las discrepancias entre fuentes van en `source_locator` (por ejemplo, el partido de Joanne Rodríguez Veve) y en `roll_calls.note_es`.
+
 ## Pendiente para las siguientes migraciones
-- Importar los datos actuales de `data/data.js` como solicitudes aprobadas, con sus fuentes.
+- Alcaldes, organigrama, presupuestos y cuatrienios anteriores.
 - Comentarios, votos «útil» y moderación (fase 2).

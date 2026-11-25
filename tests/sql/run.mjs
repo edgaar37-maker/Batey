@@ -121,6 +121,26 @@ await fails("el historial no se puede borrar (ni siquiera el dueño)", () => own
 await fails("el historial no se puede editar", () => owner("update public.audit_log set op = 'x'"), "solo escritura");
 await fails("el público no escribe en el historial", () => as(U, "insert into public.audit_log (table_name, op) values ('x', 'y')"));
 
+console.log("\nLeyes 2025-2028 (SUTRA)");
+await ok("se cargan las 415 leyes, cada una con su fuente oficial", async () => {
+  const r = (await as(null, `select count(*)::int n, count(distinct m.source_id)::int f,
+      count(*) filter (where s.kind = 'official' and s.url like 'https://sutra.oslpr.org/%')::int o
+    from public.measures m join public.sources s on s.id = m.source_id where m.law_number is not null`)).rows[0];
+  eq(r, { n: 415, f: 415, o: 415 }, "leyes");
+});
+await ok("la Ley 1-2025 conserva medida, fecha y título", async () => {
+  const r = (await as(null, "select code, origin, signed_on::text d, left(title_es, 13) t from public.measures where law_number = '1-2025'")).rows[0];
+  eq(r, { code: "P. de la C. 267", origin: "house", d: "2025-03-19", t: "Para enmendar" }, "ley 1-2025");
+});
+await ok("las leyes quedan en el historial", async () => {
+  const n = (await as(null, "select count(*)::int n from public.audit_log where table_name = 'measures' and op = 'insert'")).rows[0].n;
+  if (n < 415) throw new Error("se esperaban al menos 415 registros, hay " + n);
+});
+await fails("el público no puede alterar una ley", async () => {
+  const r = await as(U, "update public.measures set title_es = 'X' where law_number = '1-2025'");
+  if (r.affectedRows === 0) throw new Error("bloqueado");
+});
+
 console.log("\nEliminar cuenta");
 await ok("una persona elimina su propia cuenta y el historial se conserva", async () => {
   await as(E, "select public.delete_my_account()");

@@ -1,0 +1,25 @@
+# Batey — instrucciones para Claude
+
+## Comunicación con el dueño del proyecto
+- Responder en español, de forma impersonal (sin primera persona: no «yo», «verifiqué», etc.).
+- Concisión: resultado primero, sin narrar cada paso.
+
+## Principios del producto
+- **Todo dato lleva su fuente.** Ningún número, voto, nombre o fecha se añade sin una fuente verificable (preferir documentos oficiales: actas del Senado, OGP, Junta de Supervisión Fiscal, CEE). Si una fuente tiene inconsistencias, se documentan en una nota visible.
+- **Nunca inventar datos.** Si no se encuentra una fuente, se deja el dato fuera y se informa.
+- **Neutralidad:** el contenido trata hechos, leyes y propuestas, no promueve candidatos ni partidos.
+- **Revelación por capas:** la pantalla principal se mantiene limpia; fuentes, historial y transparencia están a un toque.
+- No incluir fotografías de personas reales.
+
+## Formato
+- Números con locale es-PR (`toLocaleString("es-PR")`): punto decimal, coma de miles.
+- Montos en millones completos: `$33,581 millones`, nunca `$33.58 mil millones`.
+
+## Estructura actual
+- `index.html`: todo el HTML, CSS y JS (vanilla). Globals clave: `D = window.PR_DATA`, `tt()` (i18n), `esc()`, `lang`, `NL()`, `fmtN()`, `money()`.
+- `data/data.js`: `window.PR_DATA = {...}` en JSON compacto. Editar con un script (parsear JSON y reescribir), no a mano.
+- `data/i18n.js`: textos en/es. Algunas claves también viven dentro de `index.html`.
+
+## Seguridad (para el backend)
+- Nunca poner claves, contraseñas ni tokens en el repositorio; usar variables de entorno.
+- Roles con permisos mínimos; cambios de datos con aprobación en dos pasos; historial que no se puede borrar.

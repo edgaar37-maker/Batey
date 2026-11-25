@@ -32,7 +32,13 @@ async function as(user, sql, params) {
 const owner = (sql, params) => db.query(sql, params);
 
 await db.exec(readFileSync(join(root, "tests/sql/supabase_stubs.sql"), "utf8"));
-for (const f of readdirSync(join(root, "supabase/migrations")).sort()) {
+const migs = readdirSync(join(root, "supabase/migrations")).sort();
+// Supabase identifica cada migración por su fecha: dos archivos con la misma fecha chocan.
+const vers = migs.map((f) => (/^(\d{14})_[a-z0-9_]+\.sql$/.exec(f) || [])[1]);
+if (vers.some((v) => !v) || new Set(vers).size !== vers.length) {
+  console.log("✗ Nombres de migración inválidos o con la misma fecha: " + migs.join(", ")); process.exit(1);
+}
+for (const f of migs) {
   await db.exec(readFileSync(join(root, "supabase/migrations", f), "utf8"));
   console.log("Migración aplicada: " + f);
 }
@@ -139,6 +145,12 @@ await ok("las leyes quedan en el historial", async () => {
 await fails("el público no puede alterar una ley", async () => {
   const r = await as(U, "update public.measures set title_es = 'X' where law_number = '1-2025'");
   if (r.affectedRows === 0) throw new Error("bloqueado");
+});
+
+await ok("una ley que ya tenía votación se completa con SUTRA sin duplicarse", async () => {
+  const r = (await as(null, `select count(*)::int n, min(s.url) u, (select count(*)::int from public.roll_calls rc where rc.measure_id = min(m.id)) v
+    from public.measures m join public.sources s on s.id = m.source_id where m.code = 'P. del S. 1'`)).rows[0];
+  eq([r.n, r.u.startsWith("https://sutra.oslpr.org/prontuarios/"), r.v], [1, true, 1], "P. del S. 1");
 });
 
 console.log("\nEliminar cuenta");

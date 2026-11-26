@@ -43,7 +43,7 @@
     ".bt-form textarea { resize: vertical; min-height: 76px; }",
     ".bt-srcl { font-size: 12.5px; color: var(--ink2); }",
     ".bt-rules { font-size: 12.5px !important; color: var(--muted) !important; line-height: 1.45; }",
-    ".bt-row { display: flex; gap: 8px; flex-wrap: wrap; }",
+    ".bt-row { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; }",
     ".bt-err { color: #9A2A1F !important; font-size: 13.5px; }",
     ".bt-replying { font-size: 13px; color: var(--ink2); }",
     ".bt-link { all: unset; cursor: pointer; color: var(--navy); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }",
@@ -81,11 +81,7 @@
     ".bt-log li { border-bottom: 1px solid var(--rule); padding: 8px 2px; font-size: 13.5px; color: var(--ink2); }",
     ".bt-log li b { color: var(--ink); } .bt-log time { float: right; color: var(--muted); font-size: 12.5px; }",
     ".bt-log li p { margin: 4px 0 0 !important; font-size: 13px; }",
-    "body[data-tab=batey] .masthead h1 { display: none; }",
-    "body[data-tab=batey] .masthead { padding-top: 46px; padding-bottom: 0; border-bottom: 0; }",
-    "body[data-tab=batey] .masthead > div { padding-top: 0; }",
-    "body[data-tab=batey] #elec { display: none; }",
-    ".batey.bt { background: transparent; border: 0; padding: 0 2px 8px; margin-top: -10px; }",
+    ".batey.bt { background: transparent; border: 0; padding: 4px 2px 8px; margin-top: 0; }",
     ".bt-top { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }",
     ".bt-top h2 { font-size: clamp(36px, 9vw, 52px) !important; letter-spacing: -.02em; }",
     ".bt-sub { margin: 0 !important; font-family: var(--f-serif); font-style: italic; font-size: 17px; color: var(--ink2); }",
@@ -93,6 +89,7 @@
     ".bt-scope .bt-seg { flex: 1 1 220px; }",
     ".bt-scope select { flex: 1 1 160px; font-size: 14px; padding: 7px 10px; }",
     ".bt-new { align-self: flex-start; }",
+    ".bt-srcadd { align-self: flex-start; }",
     ".bt-tl { list-style: none; margin: 0; padding: 0 0 0 16px; position: relative; display: flex; flex-direction: column; gap: 10px; }",
     ".bt-tl::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--rule); }",
     ".bt-tl > li { position: relative; }",
@@ -153,7 +150,7 @@
       // ley
       lawTopics: "Conversaciones que citan esta ley", lawNone: "Ningún tema cita esta ley todavía.", lawNew: "Abrir un tema sobre esta ley", ficha: "Ficha oficial en SUTRA",
       // comentarios
-      write: "Escriba su comentario", srcLbl: "Fuente (enlace, opcional pero recomendado)", srcPh: "https://…",
+      write: "Escriba su comentario", srcLbl: "Fuente (enlace, opcional pero recomendado)", srcPh: "Fuente: https://…", srcAdd: "Añadir fuente",
       send: "Publicar", sending: "Publicando…", cancel: "Cancelar", reply: "Responder", replyTo: "Respondiendo a {a}",
       comments: "Comentarios", empty: "Aún no hay comentarios en este tema.",
       signIn: "Entre para abrir temas, comentar, votar «útil» o reportar.", signInBtn: "Entrar o crear cuenta",
@@ -168,7 +165,7 @@
       r_insult: "Insultos", r_harassment: "Acoso", r_false_info: "Información falsa", r_spam: "Spam o publicidad", r_personal_data: "Datos personales", r_other: "Otro",
       a_hide: "Ocultó", a_restore: "Restauró", a_suspend: "Suspendió una cuenta", a_unsuspend: "Levantó una suspensión", a_dismiss_reports: "Descartó reportes",
       logC: "comentario #{n}", logT: "tema #{n}", logL: "enlace #{n}",
-      howTitle: "Cómo funciona", how: "Un tema es del país o de un pueblo. Si amarra una ley o un evento, ese enlace lleva a todas las conversaciones que lo citan. Los eventos siempre llevan fecha y fuente. En cada tema aparecen primero los comentarios que citan una fuente oficial (.gov, .pr.gov, SUTRA, CEE, Poder Judicial), luego los que citan otra fuente y al final los que no citan; dentro de cada grupo, los más votados «útil». No hay conversaciones sobre personas.",
+      howTitle: "Cómo funciona", how: "Un tema es del país o de un pueblo. Si amarra una ley o un evento, ese enlace lleva a todas las conversaciones que lo citan. Los eventos siempre llevan fecha y fuente. En cada tema aparecen primero los comentarios que citan una fuente oficial (.gov, .pr.gov, SUTRA, CEE, Poder Judicial), luego los que citan otra fuente y al final los que no citan; dentro de cada grupo, los más votados «útil». No hay conversaciones sobre personas: hable de hechos, leyes y propuestas, sin insultos ni datos personales, y cite la fuente cuando dé un dato.",
       logBtn: "Registro de moderación", logTitle: "Registro de moderación", logLede: "Toda acción de moderación queda aquí, con su motivo y fecha. Este registro no se puede editar ni borrar.", logEmpty: "Aún no hay acciones de moderación.",
       fail: "La base de datos no respondió; intente más tarde.", retry: "Reintentar", loading: "Cargando…",
       errSignIn: "Hace falta iniciar sesión.", errShort: "El texto es muy corto.", errUrl: "La fuente debe ser un enlace que empiece con https://",
@@ -190,7 +187,7 @@
       create: "Start the topic", creating: "Starting…",
       tie: "Tie a law or an event", tieAdd: "Tie", hideTopic: "Hide this topic", unlink: "Remove link",
       lawTopics: "Conversations citing this law", lawNone: "No topic cites this law yet.", lawNew: "Start a topic about this law", ficha: "Official SUTRA record",
-      write: "Write your comment", srcLbl: "Source (link, optional but recommended)", srcPh: "https://…",
+      write: "Write your comment", srcLbl: "Source (link, optional but recommended)", srcPh: "Source: https://…", srcAdd: "Add a source",
       send: "Post", sending: "Posting…", cancel: "Cancel", reply: "Reply", replyTo: "Replying to {a}",
       comments: "Comments", empty: "No comments on this topic yet.",
       signIn: "Sign in to start topics, comment, vote “useful” or report.", signInBtn: "Sign in or create an account",
@@ -205,7 +202,7 @@
       r_insult: "Insults", r_harassment: "Harassment", r_false_info: "False information", r_spam: "Spam or advertising", r_personal_data: "Personal data", r_other: "Other",
       a_hide: "Hid", a_restore: "Restored", a_suspend: "Suspended an account", a_unsuspend: "Lifted a suspension", a_dismiss_reports: "Dismissed reports",
       logC: "comment #{n}", logT: "topic #{n}", logL: "link #{n}",
-      howTitle: "How it works", how: "A topic is island-wide or about one town. If it ties a law or an event, that link leads to every conversation citing it. Events always carry a date and a source. Within a topic, comments citing an official source (.gov, .pr.gov, SUTRA, Elections Commission, Judicial Branch) come first, then those citing another source, then those without one; within each group, the most voted “useful”. There are no conversations about individual people.",
+      howTitle: "How it works", how: "A topic is island-wide or about one town. If it ties a law or an event, that link leads to every conversation citing it. Events always carry a date and a source. Within a topic, comments citing an official source (.gov, .pr.gov, SUTRA, Elections Commission, Judicial Branch) come first, then those citing another source, then those without one; within each group, the most voted “useful”. There are no conversations about individual people: discuss facts, laws and proposals, with no insults or personal data, and cite your source when you give a figure.",
       logBtn: "Moderation log", logTitle: "Moderation log", logLede: "Every moderation action is recorded here with its reason and date. This log cannot be edited or deleted.", logEmpty: "No moderation actions yet.",
       fail: "The database did not respond; try again later.", retry: "Try again", loading: "Loading…",
       errSignIn: "You need to sign in.", errShort: "The text is too short.", errUrl: "The source must be a link starting with https://",
@@ -463,8 +460,8 @@
     return '<form class="bt-form" data-form="post">' +
       (parent ? '<p class="bt-replying">' + esc(t("replyTo", { a: (parent.profiles && parent.profiles.display_name) || "—" })) + ' <button type="button" class="bt-link" data-act="noreply">' + esc(t("cancel")) + "</button></p>" : "") +
       '<label class="sr" for="btBody">' + esc(t("write")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" placeholder="' + esc(t("write")) + '" required></textarea>' +
-      '<label class="bt-srcl" for="btSrc">' + esc(t("srcLbl")) + '</label><input id="btSrc" name="src" type="url" inputmode="url" maxlength="500" placeholder="' + esc(t("srcPh")) + '">' +
-      '<p class="bt-rules">' + esc(t("rules")) + '</p><div class="bt-row"><button class="btn primary" type="submit">' + esc(t("send")) + "</button></div>" +
+      '<label class="sr" for="btSrc">' + esc(t("srcLbl")) + '</label><input id="btSrc" name="src" type="url" inputmode="url" maxlength="500" placeholder="' + esc(t("srcPh")) + '"' + (S.srcOpen ? "" : " hidden") + ">" +
+      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("send")) + "</button>" + (S.srcOpen ? "" : '<button type="button" class="bt-link bt-srcadd" data-act="src">+ ' + esc(t("srcAdd")) + "</button>") + "</div>" +
       '<p class="bt-err" role="alert" hidden></p></form>';
   }
   function threadHtml() {
@@ -559,6 +556,7 @@
   function openTopic(id) { S.topic = null; return go("topic", loadTopic(id)); }
   function openLaw(id) { S.law = null; return go("law", loadLaw(id)); }
   function newDraft(law) {
+    S.pueblo = store("bt-pueblo") || "";
     S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : "", summary: "", scope: S.pueblo ? "pueblo" : "pais", muni: S.pueblo,
       tie: law ? "law" : "none", law: law || null, lawq: "" };
     return go("new", loadMeasures());
@@ -607,7 +605,7 @@
     if (S.replyTo) row.parent_id = S.replyTo;
     var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
     rest("comments", { method: "POST", body: row, prefer: "return=minimal" }).then(function () {
-      f.body.value = ""; f.src.value = ""; S.replyTo = null; return loadTopic(S.topic.id);
+      f.body.value = ""; f.src.value = ""; S.replyTo = null; S.srcOpen = false; return loadTopic(S.topic.id);
     }).then(render, function (e) { btn.disabled = false; btn.textContent = t("send"); showErr(f, errMsg(e)); });
   }
   function submitReason(f) {
@@ -637,6 +635,7 @@
       case "law": return openLaw(id);
       case "new": return newDraft(null);
       case "lawnew": return newDraft(S.law);
+      case "src": S.srcOpen = true; render(); var si = el.querySelector("#btSrc"); if (si) si.focus(); return;
       case "noreply": S.replyTo = null; return render();
       case "cancel": S.reportFor = S.modFor = null; return render();
       case "pick": S.draft.law = (S.measures || []).filter(function (m) { return m.id === id; })[0] || null; return render();

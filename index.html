@@ -951,19 +951,39 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 .hxsf { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
 .hxsf .sfb { font-size: 12px; white-space: nowrap; }
 /* barra de pestañas inferior (como en las apps de teléfono) */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(252,251,247,.97); border-top: 1px solid var(--rule2); padding: 4px max(8px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); box-shadow: 0 -4px 16px rgba(24,33,46,.06); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(252,251,247,.97); border-top: 1px solid var(--rule2); padding: 4px max(8px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); box-shadow: 0 -4px 16px rgba(24,33,46,.06); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .tabbar button { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; color: var(--muted); font-size: 11.5px; font-weight: 500; text-align: center; -webkit-tap-highlight-color: transparent; }
 .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar button[aria-current="page"] { color: var(--navy); font-weight: 600; }
 .tabbar button[aria-current="page"] svg { stroke-width: 2.2; }
 .tabbar button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
 body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
-body[data-tab="gov"] .tab-eco, body[data-tab="gov"] .tab-batey,
-body[data-tab="eco"] .tab-gov, body[data-tab="eco"] .tab-batey,
-body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none !important; }
+body[data-tab="gov"] .tab-eco, body[data-tab="gov"] .tab-batey, body[data-tab="gov"] .tab-user,
+body[data-tab="eco"] .tab-gov, body[data-tab="eco"] .tab-batey, body[data-tab="eco"] .tab-user,
+body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco, body[data-tab="batey"] .tab-user,
+body[data-tab="user"] .tab-gov, body[data-tab="user"] .tab-eco, body[data-tab="user"] .tab-batey { display: none !important; }
+/* El Batey y Cuenta usan toda la pantalla: sin cabecera; el idioma solo arriba en Gobierno y Estructura */
+body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab="batey"] #elec, body[data-tab="user"] #elec { display: none !important; }
+.masthead .acctbtn { display: none !important; }
+/* pestaña Cuenta */
+.usr { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.usr > header h2 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(36px, 9vw, 52px); line-height: 1.05; margin: 0; letter-spacing: -.02em; color: var(--ink); }
+.usr > header { padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.usr .ucard { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.usr .ucard h3 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.usr .ucard p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.usr .ucard .uname { font-family: var(--f-serif); font-size: 22px; color: var(--ink); line-height: 1.2; }
+.usr .urow { display: flex; gap: 8px; flex-wrap: wrap; }
+.usr .useg { display: flex; border: 1px solid var(--rule2); border-radius: 8px; overflow: hidden; background: #fff; }
+.usr .useg button { all: unset; flex: 1; text-align: center; cursor: pointer; padding: 9px 6px; font-size: 14px; font-weight: 500; color: var(--ink2); }
+.usr .useg button + button { border-left: 1px solid var(--rule2); }
+.usr .useg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.usr .useg button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+.usr select { font: inherit; font-size: 15px; padding: 9px 10px; width: 100%; box-sizing: border-box; }
+.usr ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
 .batey { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
 .batey h2 { margin: 0; } .batey p { margin: 0; color: var(--ink2); max-width: 60ch; }
-@media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 420px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
+@media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 520px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
 /* cuenta: botón en la cabecera y ventana de acceso */
 .acctbtn { position: absolute; top: 16px; right: 104px; display: inline-flex; align-items: center; gap: 6px; max-width: 46vw; border: 1px solid var(--rule2); border-radius: 6px; background: var(--paper); color: var(--ink2); padding: 3px 10px 3px 6px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .acctbtn:hover { background: #fff; border-color: var(--ink2); }
@@ -1009,6 +1029,7 @@ body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none
   <button type="button" data-tab="gov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2.5 9.5 12 3l9.5 6.5z"/></svg><span data-i18n="tabGov">Government</span></button>
   <button type="button" data-tab="eco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/></svg><span data-i18n="tabEco">Structure</span></button>
   <button type="button" data-tab="batey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm15 4h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg><span data-i18n="tabBatey">El Batey</span></button>
+  <button type="button" data-tab="user"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg><span data-i18n="tabUser">Account</span></button>
 </nav>
 <div class="wrap">
   <header class="masthead">
@@ -1038,6 +1059,9 @@ body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none
     <h2 id="bateyT" data-i18n="tabBatey">El Batey</h2>
     <p data-i18n="bateyP">A space for citizens to talk about laws, legislators and municipalities, with priority for comments that cite reputable sources.</p>
   </section>
+
+  <!-- Cuenta: acceso, idioma y preferencias (lo llena el bloque «Pestaña Cuenta» del script) -->
+  <section class="usr tab-user" id="cuenta" aria-labelledby="usrT"></section>
 
   <div class="ecowin" id="ecowin" role="dialog" aria-modal="true" aria-labelledby="ecoT" hidden>
   <div class="ecohead"><div><p class="eyebrow" data-i18n="ecoEyebrow">History and economy</p><h2 id="ecoT" data-i18n="ecoTitle">Puerto Rico's economic and political timeline</h2></div><button class="btn" type="button" id="ecoClose" data-i18n="ecoClose">Close ×</button></div>
@@ -3437,12 +3461,46 @@ function openHx(kind, from, opts) {
       else { note = { kind: "err", text: tt("acctE_" + (a.code || "other")) }; open(A.state().signedIn ? "account" : "signin"); }
     });
   })();
+  // Pestaña Cuenta: acceso, idioma, pueblo y pestaña de inicio
+  (function () {
+    var box = document.getElementById("cuenta"), A = window.BateyAuth;
+    function get(k) { try { return localStorage.getItem(k); } catch (x) { return null; } }
+    function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (x) {} }
+    function render() {
+      var st = A && A.state ? A.state() : { signedIn: false }, pueblo = get("bt-pueblo") || "", start = get("pr-tab-inicio") || "gov";
+      var munis = Object.keys((D.mayors && D.mayors.rows) || {}).sort(function (a, b) { return a.localeCompare(b, "es"); });
+      var acct = !A ? '<p>' + esc(tt("usrNoAuth")) + '</p>'
+        : st.signedIn ? '<p class="uname">' + esc(st.profile && st.profile.name || st.email || "") + '</p>' + (st.email ? '<p>' + esc(st.email) + '</p>' : '') +
+          '<div class="urow"><button type="button" class="btn" data-uact="manage">' + esc(tt("usrManage")) + '</button><button type="button" class="btn" data-uact="out">' + esc(tt("acctSignOut")) + '</button></div>'
+        : '<p>' + esc(tt("usrSignedOut")) + '</p><div class="urow"><button type="button" class="btn primary" data-uact="in">' + esc(tt("usrSignIn")) + '</button></div>';
+      function seg(name, opts, cur) { return '<div class="useg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + name + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + esc(o[1]) + '</button>'; }).join("") + '</div>'; }
+      box.innerHTML = '<header><h2 id="usrT">' + esc(tt("tabUser")) + '</h2></header>' +
+        '<div class="ucard"><h3>' + esc(tt("usrAcct")) + '</h3>' + acct + '</div>' +
+        '<div class="ucard"><h3>' + esc(tt("usrLang")) + '</h3>' + seg("ulang", [["es", "Español"], ["en", "English"]], lang) + '</div>' +
+        '<div class="ucard"><h3>' + esc(tt("usrPueblo")) + '</h3><p>' + esc(tt("usrPuebloP")) + '</p><label class="sr" for="usrPueblo">' + esc(tt("usrPueblo")) + '</label><select id="usrPueblo"><option value="">' + esc(tt("usrPuebloNone")) + '</option>' +
+          munis.map(function (m) { return '<option' + (m === pueblo ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join("") + '</select></div>' +
+        '<div class="ucard"><h3>' + esc(tt("usrStart")) + '</h3><p>' + esc(tt("usrStartP")) + '</p>' + seg("ustart", [["gov", tt("tabGov")], ["eco", tt("tabEco")], ["batey", tt("tabBatey")]], start) + '</div>' +
+        '<div class="ucard"><h3>' + esc(tt("usrAbout")) + '</h3><ul><li>' + esc(tt("usrAbout1")) + '</li><li>' + esc(tt("usrAbout2")) + '</li><li>' + esc(tt("usrAbout3")) + '</li></ul></div>';
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.uact === "in") { if (A && A.open) A.open("signin"); return; }
+      if (b.dataset.uact === "manage") { if (A && A.open) A.open("account"); return; }
+      if (b.dataset.uact === "out") { if (A) A.signOut(); return; }
+      if (b.dataset.ulang && b.dataset.ulang !== lang) { var l = document.querySelector('.lang [data-lang="' + b.dataset.ulang + '"]'); if (l) l.click(); render(); return; }
+      if (b.dataset.ustart) { set("pr-tab-inicio", b.dataset.ustart); render(); }
+    });
+    box.addEventListener("change", function (e) { if (e.target.id === "usrPueblo") set("bt-pueblo", e.target.value); });
+    if (A && A.on) A.on(render);
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
+    render();
+  })();
   // Buscador de leyes en la pestaña Gobierno: abre la lista con la búsqueda hecha
   document.getElementById("lawFind").addEventListener("submit", function (e) {
     e.preventDefault(); GOV.tab = "laws"; GOV.q = document.getElementById("lawQ").value.trim(); govOpen();
   });
   // Pestañas inferiores: Gobierno, Estructura (organigrama y economía) y El Batey
-  var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey" };
+  var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey", user: "#cuenta" };
   function setTab(t, push) {
     if (!TABS[t]) t = "gov";
     document.body.setAttribute("data-tab", t);
@@ -3450,7 +3508,8 @@ function openHx(kind, from, opts) {
     if (push !== false) { try { history.replaceState(null, "", TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
   }
   var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0];
-  setTab(hashTab || "gov", false);
+  var startTab = null; try { startTab = localStorage.getItem("pr-tab-inicio"); } catch (x) {}
+  setTab(hashTab || startTab || "gov", false);
   document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
   window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0]; if (k) setTab(k, false); });
   // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.

@@ -854,4 +854,12 @@ insert into public.measures (code, origin, title_es, title_en, status_es, status
                              source_id, source_locator, signed_on, effective_on, topic_es, subtopic_es)
 select m.code, m.origin, m.title_es, null, m.status_es, m.status_en, m.law_number,
        s.id, 'Ficha de la ley en SUTRA', m.signed_on, m.effective_on, m.topic_es, m.subtopic_es
-from m join public.sources s on s.url = m.url and s.publisher = 'Oficina de Servicios Legislativos — SUTRA';
+from m join public.sources s on s.url = m.url and s.publisher = 'Oficina de Servicios Legislativos — SUTRA'
+-- Algunas leyes ya estaban cargadas como medidas con votación (20261125230100):
+-- se completan con la ficha oficial de SUTRA en vez de duplicarlas.
+on conflict (code) do update set
+  origin = excluded.origin, title_es = excluded.title_es, title_en = excluded.title_en,
+  status_es = excluded.status_es, status_en = excluded.status_en, law_number = excluded.law_number,
+  source_id = excluded.source_id, source_locator = excluded.source_locator,
+  signed_on = excluded.signed_on, effective_on = excluded.effective_on,
+  topic_es = excluded.topic_es, subtopic_es = excluded.subtopic_es;

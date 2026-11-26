@@ -64,6 +64,15 @@ A partir de ahí, los roles se asignan con `grant_role` desde una cuenta admin.
 - Lo que la fuente no dice queda vacío (`20261125230000_fechas_y_estados_opcionales.sql`): fechas de inicio de los cargos de dirección, la fecha de entrada de quien llegó por elección especial y el estado de medidas sin estado informado.
 - Las discrepancias entre fuentes van en `source_locator` (por ejemplo, el partido de Joanne Rodríguez Veve) y en `roll_calls.note_es`.
 
+## Documentos oficiales
+
+`measure_documents` ata cada medida (y cada votación) a sus PDF oficiales: texto radicado, informes, votaciones finales, texto aprobado, ley firmada, veto y actas del Senado.
+
+- **Fuente:** cada fila cita la URL oficial (SUTRA o el Senado) en `sources`.
+- **Copia:** exacta en Supabase Storage (`documentos/<storage_path>`, bucket público de solo lectura).
+- **Prueba de integridad:** `sha256` es la huella del original. La sincronización (`.github/workflows/documentos.yml`) solo sube un archivo si su huella coincide con la aprobada en la PR; si el original cambió en la fuente, se detiene y avisa.
+- **Inventario:** `data/fuentes/documentos-medidas-2025.json` (75 PDF de las 16 medidas que muestra la página).
+
 ## Pendiente para las siguientes migraciones
 - Alcaldes, organigrama, presupuestos y cuatrienios anteriores.
 - Comentarios, votos «útil» y moderación (fase 2).

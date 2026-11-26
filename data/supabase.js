@@ -75,6 +75,24 @@
     return n;
   }
 
+  // Documentos: cada medida de la página recibe la lista de sus PDF oficiales.
+  // url = copia exacta en Supabase Storage; original = URL oficial (la fuente).
+  function applyDocs(D, rows) {
+    var by = {}, n = 0;
+    rows.forEach(function (r) {
+      var k = r.measures && r.measures.code; if (!k) return;
+      (by[k] = by[k] || []).push({
+        type: r.doc_type, title_es: r.title_es, title_en: r.title_en, date: r.event_on, file: r.file_name, bytes: r.bytes,
+        url: CONFIG.url + "/storage/v1/object/public/documentos/" + r.storage_path.split("/").map(encodeURIComponent).join("/"),
+        original: r.sources && r.sources.url
+      });
+    });
+    [D.senVotes, D.houseBills].forEach(function (L) {
+      (L && L.term === "2025" ? L.list : []).forEach(function (v) { if (by[v.m]) { v.docs = by[v.m]; n += by[v.m].length; } });
+    });
+    return n;
+  }
+
   function load(D, fetchImpl) {
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
     if (!fetchImpl || !D) return Promise.resolve({ source: "data.js", error: "sin fetch" });
@@ -83,14 +101,17 @@
     var t = encodeURIComponent(CONFIG.term);
     return Promise.all([
       get("memberships?select=body,party_code,seat_type,district,people(full_name),leadership_roles(title_es,title_en)&term_id=eq." + t + "&order=id", fetchImpl, ctl && ctl.signal),
-      get("roll_calls?select=chamber,voted_on,yes_count,no_count,absent_count,measures(code),roll_call_votes(value,people(full_name))&order=id", fetchImpl, ctl && ctl.signal)
+      get("roll_calls?select=chamber,voted_on,yes_count,no_count,absent_count,measures(code),roll_call_votes(value,people(full_name))&order=id", fetchImpl, ctl && ctl.signal),
+      // Documentos oficiales: si esta consulta falla, el resto sigue funcionando
+      get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,measures(code),sources(url)&order=event_on,id", fetchImpl, ctl && ctl.signal)
+        .catch(function () { return []; })
     ]).then(function (res) {
-      var mem = res[0], calls = res[1];
+      var mem = res[0], calls = res[1], docs = res[2];
       if (!mem.length) throw new Error("la base de datos no tiene integrantes del cuatrienio");
       var s = mem.filter(function (r) { return r.body === "senate"; }), h = mem.filter(function (r) { return r.body === "house"; });
       // Se trabaja sobre una copia: si algo falla a mitad, data.js queda intacto.
       var C = JSON.parse(JSON.stringify({ members: { "senate-2025": D.members["senate-2025"], "house-2025": D.members["house-2025"] }, senVotes: D.senVotes, houseBills: D.houseBills }));
-      var info = { source: "supabase", senate: applyMembers(C, "senate", s), house: applyMembers(C, "house", h), votes: applyVotes(C, calls), at: new Date().toISOString() };
+      var info = { source: "supabase", senate: applyMembers(C, "senate", s), house: applyMembers(C, "house", h), votes: applyVotes(C, calls), docs: applyDocs(C, docs), at: new Date().toISOString() };
       D.members["senate-2025"] = C.members["senate-2025"]; D.members["house-2025"] = C.members["house-2025"];
       D.senVotes = C.senVotes; D.houseBills = C.houseBills;
       D._source = info;

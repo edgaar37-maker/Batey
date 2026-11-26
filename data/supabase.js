@@ -77,15 +77,18 @@
 
   // Documentos: cada medida de la página recibe la lista de sus PDF oficiales.
   // url = copia exacta en Supabase Storage; original = URL oficial (la fuente).
+  function docObj(r) {
+    return {
+      type: r.doc_type, title_es: r.title_es, title_en: r.title_en, date: r.event_on, file: r.file_name, bytes: r.bytes,
+      url: CONFIG.url + "/storage/v1/object/public/documentos/" + r.storage_path.split("/").map(encodeURIComponent).join("/"),
+      original: r.sources && r.sources.url
+    };
+  }
   function applyDocs(D, rows) {
     var by = {}, n = 0;
     rows.forEach(function (r) {
       var k = r.measures && r.measures.code; if (!k) return;
-      (by[k] = by[k] || []).push({
-        type: r.doc_type, title_es: r.title_es, title_en: r.title_en, date: r.event_on, file: r.file_name, bytes: r.bytes,
-        url: CONFIG.url + "/storage/v1/object/public/documentos/" + r.storage_path.split("/").map(encodeURIComponent).join("/"),
-        original: r.sources && r.sources.url
-      });
+      (by[k] = by[k] || []).push(docObj(r));
     });
     [D.senVotes, D.houseBills].forEach(function (L) {
       (L && L.term === "2025" ? L.list : []).forEach(function (v) { if (by[v.m]) { v.docs = by[v.m]; n += by[v.m].length; } });
@@ -123,6 +126,28 @@
     }).then(function (info) { clearTimeout(timer); return info; });
   }
 
-  root.BateySupabase = { load: load, config: CONFIG };
+  // Poder Ejecutivo: leyes firmadas (con la ficha oficial y, si existe, el PDF guardado) y vetos.
+  // Se pide solo al abrir la ventana de la gobernante.
+  var govCache = null;
+  function gov(fetchImpl) {
+    if (govCache) return govCache;
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var docSel = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))";
+    govCache = Promise.all([
+      get("measures?select=code,law_number,title_es,signed_on,sources(url)," + docSel + "&law_number=not.is.null&order=signed_on.desc,id.desc", fetchImpl),
+      get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(code,title_es,status_es,status_en)&doc_type=eq.veto&order=event_on.desc", fetchImpl)
+    ]).then(function (res) {
+      var num = function (l) { var p = l.split("-"); return +p[1] * 10000 + +p[0]; };
+      var laws = res[0].map(function (m) {
+        var pdf = (m.measure_documents || []).filter(function (d) { return d.doc_type === "law"; }).map(docObj)[0] || null;
+        return { code: m.code, law: m.law_number, title: m.title_es, signed: m.signed_on, ficha: m.sources && m.sources.url, pdf: pdf };
+      }).sort(function (a, b) { return a.signed < b.signed ? 1 : a.signed > b.signed ? -1 : num(b.law) - num(a.law); });
+      var vetoes = res[1].map(function (r) { var d = docObj(r); d.code = r.measures && r.measures.code; d.measure = r.measures; return d; });
+      return { laws: laws, vetoes: vetoes };
+    }).catch(function (e) { govCache = null; throw e; });
+    return govCache;
+  }
+
+  root.BateySupabase = { load: load, gov: gov, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

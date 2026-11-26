@@ -914,6 +914,19 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 .einfo, .emapcard .sidecol .einfo { height: auto; min-height: 0; flex: none; max-height: 70vh; }
 @media (max-width: 900px) { .emapcard .sidecol .einfo { height: auto; } }
 .ekey { min-height: 0 !important; }
+/* ficha del municipio */
+.mcard { display: flex; flex-direction: column; gap: 10px; }
+.mcard .mc-name { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--ink); letter-spacing: 0; text-transform: none; }
+.mcard .mc-sub { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+.mc-sec { border-top: 1px solid var(--rule); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.mc-sec h5 { margin: 0; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mc-sec ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.mc-sec li { font-size: 14px; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
+.mc-sec li .sw { align-self: center; }
+.mc-sec li b, .mc-sec li a.plink { font-weight: 600; }
+.mc-sec li small { color: var(--muted); font-size: 12px; }
+.mc-sec li > a:not(.plink) { color: var(--navy); text-decoration: none; }
+.mc-note { margin: 0; font-size: 12px; color: var(--muted); }
 </style>
 
 <div class="wrap">
@@ -1702,10 +1715,20 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
     if (pp) h += '<p class="mleg"><span class="ml">' + esc(tt("mlLbl")) + '</span> <b>' + esc(tt("mlN", { n: legSize(pp) })) + '</b> <small>' + esc(tt("mlPop", { p: fmtN(pp) })) + '</small> <button type="button" class="lnk" data-munis>' + esc(tt("mlHow")) + ' &rarr;</button></p>';
     return h;
   }
+  // Ficha de un municipio: alcalde, senadores y representantes, cada grupo con su rótulo
   function muniInfo(i) {
-    var mu = D.map.munis[i];
-    if (ELEC.mode === "sen" || isOld()) return mayorLine(mu.n, true) + areasOf(mu).map(function (sd) { return sdInfo(sdIdx(sd)); }).join('<hr style="border:0;border-top:1px solid var(--rule);margin:8px 0">') + (ELEC.mode === "house" ? '<p class="sub"><small>' + esc(tt("igRegionH")) + '</small></p>' : '');
-    return '<b>' + esc(mu.n) + '</b> <small>' + esc(mu.s.map(function (sd) { return tt("elecSdTitle", { r: ROM[sdIdx(sd)], n: sd }); }).join(" + ")) + '</small>' + mayorLine(mu.n) + '<ul>' + mu.h.map(function (x) { var r = repOf(x[0]); return r ? personLi(r, tt("distHouse", { d: x[0] })) : ""; }).join("") + '</ul>' + (mu.h.length > 1 ? '<p class="sub"><small>' + esc(tt("elecSharedH", { n: mu.h.length })) + '</small></p>' : '');
+    var mu = D.map.munis[i], MY = D.mayors, r = !isOld() && MY && MY.rows[mu.n], pp = MY && MY.pop && MY.pop[mu.n], h = '<div class="mcard">';
+    h += '<h4 class="mc-name">' + esc(mu.n) + '</h4>';
+    if (pp) h += '<p class="mc-sub">' + esc(tt("mlPop", { p: fmtN(pp) })) + ' · ' + esc(tt("mlLbl")) + ' ' + esc(tt("mlN", { n: legSize(pp) })) + '</p>';
+    function sec(title, items, note) { return items.length ? '<div class="mc-sec"><h5>' + esc(title) + '</h5><ul>' + items.join("") + '</ul>' + (note ? '<p class="mc-note">' + esc(note) + '</p>' : '') + '</div>' : ''; }
+    if (r) h += sec(tt("mcMayor"), ['<li><i class="sw" style="background:' + pcol(r.p) + '"></i><b>' + esc(r.m) + '</b> <small>' + esc(r.p) + '</small> <a href="' + esc(MY.src[0].u) + '" target="_blank" rel="noopener" title="' + esc(tt("mayorSrc")) + '">&#8599;</a></li>'], r.note ? (r.note[lang] || r.note.en) : "");
+    var areas = areasOf(mu);
+    if (termMem("senate")) areas.forEach(function (sd) { h += sec(tt("mcSen") + " · " + tt("elecSdTitle", { r: ROM[sdIdx(sd)], n: sd }), senatorsOf(sd).map(function (m) { return personLi(m); })); });
+    if (!isOld() && termMem("house")) {
+      var reps = mu.h.map(function (x) { var rp = repOf(x[0]); return rp ? personLi(rp, tt("distHouse", { d: x[0] })) : ""; }).filter(Boolean);
+      h += sec(tt(reps.length > 1 ? "mcReps" : "mcRep"), reps, mu.h.length > 1 ? tt("elecSharedH", { n: mu.h.length }) : "");
+    }
+    return h + '</div>';
   }
   function elecSet() {
     var G = D.map, svg = document.querySelector("#elec .emap"), box = document.getElementById("einfo"); if (!svg || !box) return;
@@ -1713,7 +1736,7 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
     if (i >= 0) {
       var mu = G.munis[i], ma = areasOf(mu);
       set = {}; G.munis.forEach(function (o, k) { if (region) { if (areasOf(o).some(function (a) { return ma.indexOf(a) >= 0; })) set[k] = 1; } else if (o.h.some(function (a) { return mu.h.some(function (b) { return b[0] === a[0]; }); })) set[k] = 1; });
-      html = muniInfo(i) + (ELEC.pin >= 0 ? '<p class="pinnote">' + esc(tt("elecPinned")) + '</p>' : "");
+      html = muniInfo(i);
     } else if (sdSel >= 0) {
       var sd = G.order[sdSel]; set = {}; G.munis.forEach(function (o, k) { if (areasOf(o).indexOf(sd) >= 0) set[k] = 1; }); html = sdInfo(sdSel);
     }

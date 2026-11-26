@@ -81,6 +81,14 @@
     ".bt-log li { border-bottom: 1px solid var(--rule); padding: 8px 2px; font-size: 13.5px; color: var(--ink2); }",
     ".bt-log li b { color: var(--ink); } .bt-log time { float: right; color: var(--muted); font-size: 12.5px; }",
     ".bt-log li p { margin: 4px 0 0 !important; font-size: 13px; }",
+    "body[data-tab=batey] .masthead h1 { display: none; }",
+    "body[data-tab=batey] .masthead { padding-top: 46px; padding-bottom: 0; border-bottom: 0; }",
+    "body[data-tab=batey] .masthead > div { padding-top: 0; }",
+    "body[data-tab=batey] #elec { display: none; }",
+    ".batey.bt { background: transparent; border: 0; padding: 0 2px 8px; margin-top: -10px; }",
+    ".bt-top { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }",
+    ".bt-top h2 { font-size: clamp(36px, 9vw, 52px) !important; letter-spacing: -.02em; }",
+    ".bt-sub { margin: 0 !important; font-family: var(--f-serif); font-style: italic; font-size: 17px; color: var(--ink2); }",
     ".bt-scope { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }",
     ".bt-scope .bt-seg { flex: 1 1 220px; }",
     ".bt-scope select { flex: 1 1 160px; font-size: 14px; padding: 7px 10px; }",
@@ -117,7 +125,7 @@
     ".bt-sec { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -4px !important; }",
     ".bt-modbar { display: flex; justify-content: flex-end; }",
     ".bt-modbar button { all: unset; cursor: pointer; font-size: 12.5px; color: #9A2A1F; padding: 4px 8px; border-radius: 6px; }",
-    "@media (max-width: 520px) { .batey.bt { padding: 16px 14px; } }"
+    "@media (max-width: 520px) { .batey.bt { padding: 0 0 8px; } }"
   ].join("\n");
   function addCss() { if (doc.getElementById("bt-css")) return; var s = doc.createElement("style"); s.id = "bt-css"; s.textContent = CSS; doc.head.appendChild(s); }
 
@@ -126,11 +134,11 @@
   // ------------------------------------------------------------------
   var T = {
     es: {
-      eyebrow: "Conversación ciudadana", title: "El Batey",
+      title: "El Batey", subtitle: "La nueva plaza pública",
       lede: "Temas del país y de su pueblo. Cada tema puede amarrar leyes y eventos; al tocar una ley se ven todas las conversaciones que la citan.",
       pais: "País", pueblo: "Mi pueblo", choosePueblo: "Escoja su pueblo",
       newTopic: "Abrir un tema", findTopics: "Buscar en los temas", none: "No hay temas que coincidan.",
-      emptyPais: "Aún no hay temas del país. Puede abrir el primero.", emptyPueblo: "Aún no hay temas de {p}. Puede abrir el primero.",
+      emptyAll: "Aún no hay temas. Puede abrir el primero.", emptyPais: "Aún no hay temas del país. Puede abrir el primero.", emptyPueblo: "Aún no hay temas de {p}. Puede abrir el primero.",
       nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios", active: "Actividad: {d}",
       kLaw: "Ley", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
       back: "Volver", more: "Ver {n} más",
@@ -167,11 +175,11 @@
       errTitle: "El título debe tener entre 5 y 140 caracteres.", errPueblo: "Escoja el pueblo.", errLaw: "Escoja la ley.", errEvent: "El evento necesita qué pasó, la fecha y la fuente."
     },
     en: {
-      eyebrow: "Citizen conversation", title: "El Batey",
+      title: "El Batey", subtitle: "The new public square",
       lede: "Topics for the whole island and for your town. Each topic can tie together laws and events; tapping a law shows every conversation that cites it.",
       pais: "Island-wide", pueblo: "My town", choosePueblo: "Choose your town",
       newTopic: "Start a topic", findTopics: "Search topics", none: "No topics match.",
-      emptyPais: "No island-wide topics yet. You can start the first one.", emptyPueblo: "No topics for {p} yet. You can start the first one.",
+      emptyAll: "No topics yet. You can start the first one.", emptyPais: "No island-wide topics yet. You can start the first one.", emptyPueblo: "No topics for {p} yet. You can start the first one.",
       nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments", active: "Active: {d}",
       kLaw: "Law", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
       back: "Back", more: "Show {n} more",
@@ -225,7 +233,6 @@
   // ------------------------------------------------------------------
   var el, S = {
     view: "feed",            // feed | topic | law | new | log
-    scope: store("bt-scope") === "pueblo" ? "pueblo" : "pais",
     pueblo: store("bt-pueblo") || "",
     q: "", limit: 30, feed: [], links: {},
     topic: null, comments: [], mine: {},
@@ -268,9 +275,8 @@
     });
   }
   function loadFeed() {
-    if (S.scope === "pueblo" && !S.pueblo) { S.feed = []; return Promise.resolve(); }
-    var where = S.scope === "pais" ? "municipality=is.null" : "municipality=eq." + encodeURIComponent(S.pueblo);
-    return rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&" + where + "&order=last_activity_at.desc&limit=200")
+    // País y pueblos en una sola línea de tiempo; cada tema dice de dónde es
+    return rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&order=last_activity_at.desc&limit=200")
       .then(function (r) { S.feed = r; return loadLinks(r.map(function (x) { return x.id; })); })
       .then(function (by) { S.links = by; });
   }
@@ -335,14 +341,14 @@
   function countLbl(n) { return !n ? t("noComments") : n === 1 ? t("oneComment") : t("nComments", { n: nfmt(n) }); }
   function topicCard(x, links) {
     var chips = (links || []).map(function (l) { return linkChip(l, false); }).join("");
-    return '<li><div class="bt-card" role="button" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + (x.municipality && S.view === "law" ? " · " + esc(x.municipality) : "") + "</span>" +
+    return '<li><div class="bt-card" role="button" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + " · " + esc(x.municipality || t("pais")) + "</span>" +
       '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
       (chips ? '<span class="bt-links">' + chips + "</span>" : "") +
       '<span class="bt-cm">' + (x.comments != null ? (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") : "") +
       "<span>" + esc(t("active", { d: fmtDate(x.last_activity_at) })) + "</span></span></div></li>";
   }
   function head() {
-    return '<header class="bt-head"><p class="eyebrow">' + esc(t("eyebrow")) + '</p><h2 id="bateyT">' + esc(t("title")) + '</h2><p class="bt-lede">' + esc(t("lede")) + "</p></header>";
+    return '<header class="bt-head bt-top"><h2 id="bateyT">' + esc(t("title")) + '</h2><p class="bt-sub">' + esc(t("subtitle")) + "</p></header>";
   }
   function backBar() { return '<div class="bt-bar"><button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>"; }
   function foot() {
@@ -363,16 +369,12 @@
   // Vistas
   // ------------------------------------------------------------------
   function viewFeed() {
-    var seg = '<div class="seg bt-seg" role="tablist">' + [["pais", "pais"], ["pueblo", "pueblo"]].map(function (k) {
-      return '<button type="button" role="tab" data-scope="' + k[0] + '" aria-selected="' + (S.scope === k[0]) + '"' + (S.scope === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
-    }).join("") + "</div>";
-    var tools = '<div class="bt-tools"><div class="bt-scope">' + seg + (S.scope === "pueblo" ? '<label class="sr" for="btPueblo">' + esc(t("choosePueblo")) + "</label>" + puebloSelect("pueblo", S.pueblo, "btPueblo") : "") + "</div>" +
+    var tools = '<div class="bt-tools">' +
       (S.feed.length > 6 ? '<label class="sr" for="btFind">' + esc(t("findTopics")) + '</label><input id="btFind" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findTopics")) + '" value="' + esc(S.q) + '">' : "") +
       '<button type="button" class="btn primary bt-new" data-act="new">+ ' + esc(t("newTopic")) + "</button></div>";
     var body;
     if (S.error) body = failBox();
     else if (S.loading) body = loadingP();
-    else if (S.scope === "pueblo" && !S.pueblo) body = "";
     else {
       var q = fold(S.q).trim();
       var rows = S.feed.filter(function (x) {
@@ -382,7 +384,7 @@
       });
       body = rows.length ? '<ul class="bt-tl">' + rows.slice(0, S.limit).map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" +
         (rows.length > S.limit ? '<button type="button" class="btn bt-more" data-act="more">' + esc(t("more", { n: nfmt(Math.min(30, rows.length - S.limit)) })) + "</button>" : "")
-        : '<p class="bt-muted">' + esc(q ? t("none") : S.scope === "pais" ? t("emptyPais") : t("emptyPueblo", { p: S.pueblo })) + "</p>";
+        : '<p class="bt-muted">' + esc(q ? t("none") : t("emptyAll")) + "</p>";
     }
     return head() + tools + body + foot();
   }
@@ -557,7 +559,7 @@
   function openTopic(id) { S.topic = null; return go("topic", loadTopic(id)); }
   function openLaw(id) { S.law = null; return go("law", loadLaw(id)); }
   function newDraft(law) {
-    S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : "", summary: "", scope: S.scope, muni: S.pueblo,
+    S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : "", summary: "", scope: S.pueblo ? "pueblo" : "pais", muni: S.pueblo,
       tie: law ? "law" : "none", law: law || null, lawq: "" };
     return go("new", loadMeasures());
   }
@@ -583,8 +585,7 @@
     rest("rpc/create_topic", { method: "POST", body: { p_title: title, p_summary: f.summary.value.trim() || null, p_municipality: muni || null,
       p_measure_id: tie.measure || null, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null } })
       .then(function (id) {
-        if (muni) { S.scope = "pueblo"; S.pueblo = muni; } else S.scope = "pais";
-        store("bt-scope", S.scope); if (muni) store("bt-pueblo", muni);
+        if (muni) { S.pueblo = muni; store("bt-pueblo", muni); }
         S.stack = [{ view: "feed" }]; S.view = "topic"; S.topic = null; S.draft = null;
         return run(loadTopic(id));
       }, function (e) { btn.disabled = false; btn.textContent = t("create"); showErr(f, errMsg(e)); });
@@ -670,8 +671,6 @@
   function mount(node) {
     addCss(); el = node; el.classList.add("bt");
     el.addEventListener("click", function (e) {
-      var sc = e.target.closest("[data-scope]");
-      if (sc) { S.scope = sc.dataset.scope; store("bt-scope", S.scope); S.q = ""; S.limit = 30; return run(loadFeed()); }
       var b = e.target.closest("[data-act]");
       if (b) { e.preventDefault(); e.stopPropagation(); act(b.dataset.act, b.dataset.id ? +b.dataset.id : null, b); }
     });
@@ -685,7 +684,6 @@
     });
     el.addEventListener("change", function (e) {
       var n = e.target.name;
-      if (e.target.id === "btPueblo") { S.pueblo = e.target.value; store("bt-pueblo", S.pueblo); return run(loadFeed()); }
       if (S.draft && (n === "scope" || n === "tie")) { syncDraft(); S.draft[n] = e.target.value; render(); if (n === "tie" && e.target.value === "law") loadMeasures().then(render, render); }
     });
     el.addEventListener("submit", function (e) {

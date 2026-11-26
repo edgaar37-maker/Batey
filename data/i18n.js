@@ -3,7 +3,7 @@ ui: {
 en: {
   months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
   eyebrow: "Political and economic history",
-  title: "Puerto Rico Timeline",
+  title: "Borinquen",
   lede: "Who governs Puerto Rico today: the Senate, the House, the mayors and the structure of the government. The economic and political history has its own window.",
   lWave: "The wave shows", lZoom: "Zoom to", lYears: "Years", yFrom: "From year", yTo: "To year", yearTo: "to", lSearch: "Search the events", ph: "hurricane, PROMESA",
   m_gdpRatio: "Debt ÷ GDP", m_gnpRatio: "Debt ÷ GNP", m_debt: "Debt ($)", m_gdp: "GDP ($)",
@@ -109,7 +109,7 @@ en: {
 es: {
   months: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
   eyebrow: "Historia política y económica",
-  title: "Cronología de Puerto Rico",
+  title: "Borinquen",
   lede: "Quién gobierna a Puerto Rico hoy: el Senado, la Cámara, las alcaldías y la estructura del gobierno. La historia económica y política tiene su propia ventana.",
   lWave: "La ola muestra", lZoom: "Ir a", lYears: "Años", yFrom: "Año inicial", yTo: "Año final", yearTo: "a", lSearch: "Buscar eventos", ph: "huracán, PROMESA",
   m_gdpRatio: "Deuda ÷ PIB", m_gnpRatio: "Deuda ÷ PNB", m_debt: "Deuda ($)", m_gdp: "PIB ($)",

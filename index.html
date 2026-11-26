@@ -901,6 +901,11 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 .vtx { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
 .vtx .hxdl { margin: 0; }
 .vtxc { align-self: flex-start; }
+/* recuadro del mapa electoral: solo con selección */
+.einfo.idle, .emapcard .sidecol .einfo.idle { border: 0; background: none; height: auto; min-height: 0; flex: none; padding: 2px 0; overflow: visible; }
+.einfo.idle .ehint, .einfo.idle .note { margin: 0; font-size: 12.5px; color: var(--muted); }
+/* reglas y reparto dentro de la ventana de cada cuerpo */
+.hxrules { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 0; font-size: 12.5px; color: var(--muted); }
 </style>
 
 <div class="wrap">
@@ -910,7 +915,7 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
       <p class="eyebrow" data-i18n="eyebrow">Political and economic history · 1947 to today</p>
       <h1 data-i18n="title">Puerto Rico Timeline</h1>
     </div>
-    <p class="lede" data-i18n="lede">Debt, bankruptcy, governors, disasters, laws and federal aid on one wave. Choose a span of years, or drag across the chart to zoom in.</p>
+    
   </header>
 
   <section class="elec" id="elec"></section>
@@ -966,8 +971,8 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 <script>
 (function () {
   "use strict";
-  var D = window.PR_DATA, I18N = window.PR_I18N, UI = I18N.ui, ES = I18N.es, lang = "en";
-  try { var sl = localStorage.getItem("pr-lang"); if (sl === "es" || sl === "en") lang = sl; else if ((navigator.language || "").toLowerCase().indexOf("es") === 0) lang = "es"; } catch (x) {}
+  var D = window.PR_DATA, I18N = window.PR_I18N, UI = I18N.ui, ES = I18N.es, lang = "es";
+  try { var sl = localStorage.getItem("pr-lang"); if (sl === "es" || sl === "en") lang = sl; } catch (x) {}
   function tt(k, v) { var s = UI[lang][k]; if (s == null) s = UI.en[k]; if (v) s = s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] != null ? v[n] : m; }); return s; }
   function BN() { return UI[lang].bn; }
   var AXIS_MIN = 1947, AXIS_MAX = 2026, MINSPAN = 2, FULLSPAN = AXIS_MAX + 1 - AXIS_MIN, NAVH = 58;
@@ -1711,7 +1716,8 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
     Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd)); });
   }
   function elecIdle() {
-    return '<div class="eidle">' + seatBars(ELEC.term) + '<div class="mbtns"><button class="btn rbtn seatbtn" type="button" data-rules aria-haspopup="dialog">' + esc(tt("rulesBtn")) + ' &rarr;</button><button class="btn rbtn seatbtn" type="button" data-seats aria-haspopup="dialog">' + esc(tt("seatsBtnS")) + ' &rarr;</button><button class="btn rbtn seatbtn" type="button" data-munis aria-haspopup="dialog">' + esc(tt("munisBtnS")) + ' &rarr;</button></div>' + (isOld() ? '<div class="enote seatrules"><p>' + esc(tt("igOldNote")) + '</p></div>' : '') + '<p class="ehint">' + esc(tt("elecHint")) + '</p></div>';
+    // Sin selección no hay recuadro: solo una línea de ayuda (las reglas y el reparto están en la ventana de cada cuerpo)
+    return (isOld() ? '<p class="note">' + esc(tt("igOldNote")) + '</p>' : '') + '<p class="ehint">' + esc(tt("elecHint")) + '</p>';
   }
   function seatBars(yr) {
     function one(ch, name, base, dist) {
@@ -1749,7 +1755,7 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
     var h = '<div class="tbar"><span class="tlbl">' + esc(tt("igTermLbl")) + '</span><div class="tchips" role="group" aria-label="' + esc(tt("igTermAria")) + '">';
     termYears().forEach(function (y) {
       var g = govOfTerm(y);
-      h += '<button type="button" class="tchip" data-term="' + y + '" aria-pressed="' + (y === ELEC.term) + '">' + (g ? '<i class="sw" style="background:' + pcol(g.party) + '"></i>' : '') + y + '\u2013' + (+y + 4) + (y === "2025" ? ' <small>' + esc(tt("igCurrent")) + '</small>' : '') + '</button>';
+      h += '<button type="button" class="tchip" data-term="' + y + '" aria-pressed="' + (y === ELEC.term) + '">' + (g ? '<i class="sw" style="background:' + pcol(g.party) + '"></i>' : '') + y + '\u2013' + (+y + 4) + '' + '</button>';
     });
     return h + '</div></div>';
   }
@@ -2254,7 +2260,11 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
     var q = H.el.querySelector("#hxq"); if (q && q.value) hxFilter(q.value);
   }
   function hxCurVisual() { var H = HX; return H.el.querySelector(H.view === "map" ? ".hxmap" : ".hxsvg"); }
-  function openHx(kind, from, opts) {
+  function hxRulesLinks(kind) {
+  var L = kind === "mayors" ? [["munis", "munisBtnS"]] : [["rules", "rulesBtn"], ["seats", "seatsBtnS"], ["munis", "munisBtnS"]];
+  return '<p class="hxrules">' + L.map(function (x) { return '<button type="button" class="lnk" data-hxrules="' + x[0] + '">' + esc(tt(x[1])) + '</button>'; }).join('<span aria-hidden="true">·</span>') + '</p>';
+}
+function openHx(kind, from, opts) {
     closeHx(true);
     var d = hxData(kind); if (!d.items.length) return;
     var es = lang === "es", mapOk = hxMapOk(kind), id = kind + "-" + ELEC.term, t = legById[id], M = D.members[id];
@@ -2290,8 +2300,8 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
     else if (t) srcs = sourcesHtml(t.sources, t.confidence);
     var findH = '<label class="hxq"><span>' + esc(tt(kind === "mayors" ? "hxFindMu" : "hxFind")) + '</span><input type="search" class="search" id="hxq" autocomplete="off"></label><p class="hxcount note" aria-live="polite"></p><ul class="hxlist hxall">' + all.join("") + '</ul>', srcH = srcs ? '<h4>' + esc(tt("sources")) + '</h4>' + srcs : '';
     var side, sum = "", tail = "";
-    if (kind === "mayors") side = '<div class="hxbox" id="hxdet"></div><div class="hxbox">' + findH + '</div>' + (srcs ? '<div class="hxbox hxsrcbox">' + srcH + '</div>' : '');
-    else { side = ''; sum = '<div class="hxsum">' + hxBodySummary() + '</div>'; tail = '<div class="hxhow hxfind">' + findH + '</div>' + ((srcs || srcNotes.length) ? '<div class="hxhow hxsrcbox">' + (srcH || '<h4>' + esc(tt("sources")) + '</h4>') + srcNotes.join("") + '</div>' : ''); }
+    if (kind === "mayors") side = '<div class="hxbox" id="hxdet"></div><div class="hxbox">' + hxRulesLinks(kind) + findH + '</div>' + (srcs ? '<div class="hxbox hxsrcbox">' + srcH + '</div>' : '');
+    else { side = ''; sum = '<div class="hxsum">' + hxBodySummary() + hxRulesLinks(kind) + '</div>'; tail = '<div class="hxhow hxfind">' + findH + '</div>' + ((srcs || srcNotes.length) ? '<div class="hxhow hxsrcbox">' + (srcH || '<h4>' + esc(tt("sources")) + '</h4>') + srcNotes.join("") + '</div>' : ''); }
     var el = document.createElement("div"); el.className = "hx"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", d.title);
     el.innerHTML = '<div class="hx-bg" data-hxclose></div><div class="hx-card"><div class="hx-h"><div><p class="eyebrow">' + esc(tt(kind === "mayors" ? "hxEyebrowMy" : "hxEyebrow")) + '</p><h3>' + esc(d.title) + '</h3></div><p class="hxrole">' + esc(tt(kind === "mayors" ? "roleMy" : kind === "senate" ? "roleSen" : "roleHou")) + '</p><button type="button" class="btn hx-x" data-hxclose aria-label="' + esc(tt("hxClose")) + '">' + esc(tt("hxClose")) + ' &times;</button></div><div class="hx-main' + (kind === "mayors" ? '' : ' nodet') + '"><div class="hx-vis"><div class="hxtop">' + views + (tools ? '<span class="hxmaponly">' + tools + '</span>' : '') + '</div>' + hemi + mapv + sum + more + tail + '</div><aside class="hx-side">' + side + '</aside></div></div>';
     document.body.appendChild(el);
@@ -2322,6 +2332,7 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
     el.addEventListener("click", function (e) {
       var tg = e.target, H = HX; if (!H) return;
       if (tg.closest("[data-hxclose]")) { closeHx(); return; }
+      var rl = tg.closest("[data-hxrules]"); if (rl) { var rk = rl.dataset.hxrules; closeHx(); select(rk, rk); return; }
       if (tg.closest("[data-hxback]")) { hxSelect(null); return; }
       var vw = tg.closest("[data-hxview]"); if (vw) { hxSetView(vw.dataset.hxview); return; }
       var lb = tg.closest("[data-hxlab]"); if (lb) { H.lab = lb.dataset.hxlab; Array.prototype.forEach.call(el.querySelectorAll("[data-hxlab]"), function (b) { b.setAttribute("aria-pressed", String(b === lb)); }); hxLabels(); return; }
@@ -2940,9 +2951,9 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
     var leg = '<div class="elegend" role="group" aria-label="' + esc(tt("elecLegend")) + '">' + G.order.map(function (sd, j) { return '<button type="button" data-sd="' + j + '" aria-pressed="false"><i style="background:' + SENCOL[j] + '">' + ROM[j] + '</i>' + esc(sd) + '</button>'; }).join("") + '</div>';
     function kx(k) { return '<span class="kL">' + esc(tt(k)) + '</span><span class="kS">' + esc(tt(k + "S")) + '</span>'; }
     var key = '<p class="ekey"><span><i class="ln"></i>' + kx("elecKeySen") + '</span>' + (showH ? '<span><i class="ln2"></i>' + kx("elecKeyHouse") + '</span><span><i class="dt"></i>' + kx("elecKeyDots") + '</span>' : '<span><i class="sp"></i>' + kx("elecKeySplit") + '</span>') + '</p>';
-    var seg = '<div class="seg" role="group" aria-label="' + esc(tt("elecMode")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("elecMapSen")) + '</button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("elecMapHouse")) + '<sup class="fnm">*</sup></button></div><p class="etfoot"><sup>*</sup> ' + esc(tt("elecNest")) + '</p>';
+    var seg = '<div class="seg" role="group" aria-label="' + esc(tt("elecMode")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("elecMapSen")) + '</button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("elecMapHouse")) + '</button></div>';
     el.setAttribute("aria-label", tt("elecEyebrow"));
-    el.innerHTML = '<div class="elec-head"><div><p class="eyebrow">' + esc(tt("elecEyebrow")) + '</p><h2>' + esc(tt("elecTitle")) + '</h2></div></div>' + termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool">' + seg + '</div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + (ELEC.term === "2025" && D.org ? orgChart() : '') + '</div>';
+    el.innerHTML = '<div class="elec-head"><div><h2>' + esc(tt("elecTitle")) + '</h2></div></div>' + termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool">' + seg + '</div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + (ELEC.term === "2025" && D.org ? orgChart() : '') + '</div>';
     var tc2 = el.querySelector(".tchips"); if (tc2) tc2.scrollLeft = keepScroll;
     elecSet(); orgMount(); applyOrgFilter();
   }

@@ -961,6 +961,45 @@ body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none
 .batey { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
 .batey h2 { margin: 0; } .batey p { margin: 0; color: var(--ink2); max-width: 60ch; }
 @media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 420px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
+/* cuenta: botón en la cabecera y ventana de acceso */
+.acctbtn { position: absolute; top: 16px; right: 104px; display: inline-flex; align-items: center; gap: 6px; max-width: 46vw; border: 1px solid var(--rule2); border-radius: 6px; background: var(--paper); color: var(--ink2); padding: 3px 10px 3px 6px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.acctbtn:hover { background: #fff; border-color: var(--ink2); }
+.acctbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.acctbtn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.acctbtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acctbtn.on { color: var(--navy); border-color: var(--navy); }
+.acct { position: fixed; inset: 0; z-index: 320; display: flex; align-items: flex-end; justify-content: center; }
+.acct[hidden] { display: none; }
+.acct .acbg { position: absolute; inset: 0; background: rgba(24,33,46,.42); }
+.acct .acbox { position: relative; width: min(440px, 100%); max-height: calc(100% - 24px); overflow-y: auto; background: var(--paper); border-radius: 16px 16px 0 0; padding: 20px 20px max(20px, env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 30px rgba(24,33,46,.18); display: flex; flex-direction: column; gap: 14px; }
+@media (min-width: 600px) { .acct { align-items: center; } .acct .acbox { border-radius: 12px; border: 1px solid var(--rule2); } }
+.acct .achd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.acct h2 { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: 26px; line-height: 1.1; color: var(--ink); }
+.acct .acx { all: unset; cursor: pointer; font-size: 26px; line-height: 1; color: var(--muted); padding: 0 4px; border-radius: 6px; }
+.acct .acx:focus-visible { outline: 2px solid var(--navy); }
+.acct p { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.5; }
+.acct .acsm { font-size: 12.5px; color: var(--muted); }
+.acct form { display: flex; flex-direction: column; gap: 12px; }
+.acct label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.acct input { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
+.acct input:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.acct label small { font-weight: 400; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.acct .btn { font-size: 15px; padding: 11px 16px; border-radius: 8px; }
+.acct .btn.primary, .acct .btn.danger { color: #fff; font-weight: 600; }
+.acct .btn.primary { background: var(--navy); border-color: var(--navy); }
+.acct .btn.danger { background: #9B2C2C; border-color: #9B2C2C; }
+.acct .btn[disabled] { opacity: .6; cursor: progress; }
+.acct .aclinks { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.acct .aclink { all: unset; cursor: pointer; color: var(--navy); font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }
+.acct .aclink:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 3px; }
+.acct .acmsg { font-size: 14px; line-height: 1.45; border-radius: 8px; padding: 9px 12px; }
+.acct .acmsg:empty { display: none; }
+.acct .acmsg.err { background: #FBEAEA; color: #7A1F1F; }
+.acct .acmsg.ok { background: #E8F1EA; color: #1F4D2B; }
+.acct dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
+.acct dt { color: var(--muted); } .acct dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.acct .acrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.acct hr { border: 0; border-top: 1px solid var(--rule); margin: 2px 0; width: 100%; }
 </style>
 
 <nav class="tabbar" aria-label="Sections">
@@ -971,6 +1010,7 @@ body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none
 <div class="wrap">
   <header class="masthead">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
+    <button type="button" class="acctbtn" id="acctBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg><span data-i18n="acctBtn">Sign in</span></button>
     <div>
       <h1 data-i18n="title">Puerto Rico Timeline</h1>
     </div>
@@ -1033,6 +1073,7 @@ body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none
 <script src="data/data.js"></script>
 <script src="data/i18n.js"></script>
 <script src="data/supabase.js"></script>
+<script src="data/cuenta.js"></script>
 <script>
 (function () {
   "use strict";
@@ -3277,6 +3318,114 @@ function openHx(kind, from, opts) {
     applyStatic(); buildControls(); view.a = AXIS_MIN; view.b = AXIS_MAX + 1; fullRender();
     setTimeout(function () { setRange(1960, 2026); }, 450);
   }
+  // Cuenta: registro, inicio de sesión y «Mi cuenta» (data/cuenta.js)
+  (function () {
+    var A = window.BateyAuth, btn = document.getElementById("acctBtn"), box = null, mode = "signin", note = null, sentTo = "", lastFocus = null;
+    if (!A || !btn) { if (btn) btn.hidden = true; return; }
+    function label() {
+      var st = A.state(), sp = btn.querySelector("span");
+      if (st.signedIn) { sp.removeAttribute("data-i18n"); sp.textContent = st.profile && st.profile.name || tt("acctMine"); btn.classList.add("on"); btn.setAttribute("aria-label", tt("acctMine")); }
+      else { sp.setAttribute("data-i18n", "acctBtn"); sp.textContent = tt("acctBtn"); btn.classList.remove("on"); btn.removeAttribute("aria-label"); }
+    }
+    function field(id, lbl, type, ac, hint, val) {
+      return '<label>' + esc(tt(lbl)) + '<input id="' + id + '" name="' + id + '" type="' + type + '" autocomplete="' + ac + '"' + (type === "email" ? ' inputmode="email" autocapitalize="off" spellcheck="false"' : '') + (val ? ' value="' + esc(val) + '"' : '') + ' required>' + (hint ? '<small>' + esc(tt(hint)) + '</small>' : '') + '</label>';
+    }
+    function link(m, k) { return '<button type="button" class="aclink" data-acgo="' + m + '">' + esc(tt(k)) + '</button>'; }
+    function msg() { return '<p class="acmsg' + (note ? " " + note.kind : "") + '" role="status" aria-live="polite">' + (note ? esc(note.text) : "") + '</p>'; }
+    function body() {
+      var st = A.state(), h = "";
+      if (mode === "account" && !st.signedIn) mode = "signin";
+      if (mode === "signin") h = '<p>' + esc(tt("acctWhy")) + '</p>' + msg() + '<form data-acform="signin" novalidate>' + field("acEmail", "acctEmail", "email", "email", null, sentTo) + field("acPw", "acctPw", "password", "current-password") + '<button class="btn primary" type="submit">' + esc(tt("acctDoSignin")) + '</button></form><div class="aclinks">' + link("forgot", "acctForgot") + link("signup", "acctGoSignup") + '</div>';
+      else if (mode === "signup") h = '<p>' + esc(tt("acctWhy")) + '</p>' + msg() + '<form data-acform="signup" novalidate>' + field("acName", "acctName", "text", "nickname", "acctNameHint") + field("acEmail", "acctEmail", "email", "email", null, sentTo) + field("acPw", "acctPw", "password", "new-password", "acctPwHint") + '<p class="acsm">' + esc(tt("acctPrivacy")) + '</p><button class="btn primary" type="submit">' + esc(tt("acctDoSignup")) + '</button></form><div class="aclinks">' + link("signin", "acctGoSignin") + '</div>';
+      else if (mode === "forgot") h = msg() + '<form data-acform="forgot" novalidate>' + field("acEmail", "acctEmail", "email", "email", null, sentTo) + '<button class="btn primary" type="submit">' + esc(tt("acctDoForgot")) + '</button></form><div class="aclinks">' + link("signin", "acctGoSignin") + '</div>';
+      else if (mode === "sent") h = msg() + '<div class="acrow"><button type="button" class="btn" data-acresend>' + esc(tt("acctResend")) + '</button></div><div class="aclinks">' + link("signin", "acctGoSignin") + '</div>';
+      else if (mode === "recovery") h = msg() + '<form data-acform="recovery" novalidate>' + field("acPw", "acctPwNew", "password", "new-password", "acctPwHint") + '<button class="btn primary" type="submit">' + esc(tt("acctDoRecovery")) + '</button></form>';
+      else {
+        var p = st.profile || {}, roles = (p.roles || []).map(function (r) { return tt("role_" + r); }).join(", ");
+        h = msg() + '<form data-acform="name" novalidate>' + field("acName", "acctName", "text", "nickname", "acctNameHint", p.name || "") + '<button class="btn" type="submit">' + esc(tt("acctSave")) + '</button></form><hr>'
+          + '<dl><dt>' + esc(tt("acctEmail")) + '</dt><dd>' + esc(st.email || "") + '</dd>' + (roles ? '<dt>' + esc(tt("acctRoles")) + '</dt><dd>' + esc(roles) + '</dd>' : '') + '</dl>'
+          + (p.since ? '<p class="acsm">' + esc(tt("acctSince", { d: fmtDate(p.since.slice(0, 10)) })) + '</p>' : '')
+          + '<p class="acsm">' + esc(tt("acctPrivacy")) + '</p>'
+          + '<div class="acrow"><button type="button" class="btn" data-acout>' + esc(tt("acctSignOut")) + '</button></div><hr>'
+          + '<div class="acrow" data-acdelwrap><button type="button" class="btn" data-acdel>' + esc(tt("acctDelete")) + '</button></div>';
+      }
+      return h;
+    }
+    function render(focus) {
+      if (!box) return;
+      box.querySelector("h2").textContent = tt("acctT_" + (mode === "account" && !A.state().signedIn ? "signin" : mode));
+      box.querySelector(".acx").setAttribute("aria-label", tt("acctClose"));
+      box.querySelector(".acbody").innerHTML = body();
+      if (focus !== false) { var f = box.querySelector(".acbody input") || box.querySelector(".acbody button"); if (f) f.focus(); }
+    }
+    function busy(form, on) { Array.prototype.forEach.call((form || box).querySelectorAll("button, input"), function (x) { x.disabled = on; }); }
+    // Un error no borra lo escrito: solo se muestra el aviso y se reactiva el formulario.
+    function err(e) {
+      var m = box.querySelector(".acmsg");
+      note = { kind: "err", text: tt("acctE_" + (e && e.code && UI.en["acctE_" + e.code] ? e.code : "other")) };
+      if (!m) { render(false); return; }
+      busy(null, false); m.className = "acmsg err"; m.textContent = note.text; m.scrollIntoView({ block: "nearest" });
+    }
+    function ok(text) { var m = box.querySelector(".acmsg"); note = { kind: "ok", text: text }; busy(null, false); if (m) { m.className = "acmsg ok"; m.textContent = text; } }
+    function open(m) {
+      lastFocus = document.activeElement;
+      mode = m || (A.state().signedIn ? "account" : "signin");
+      if (!box) {
+        box = document.createElement("div"); box.className = "acct"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "acT");
+        box.innerHTML = '<div class="acbg" data-acclose></div><div class="acbox"><div class="achd"><h2 id="acT"></h2><button type="button" class="acx" data-acclose>×</button></div><div class="acbody"></div></div>';
+        document.body.appendChild(box);
+        box.addEventListener("click", onClick); box.addEventListener("submit", onSubmit);
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { e.preventDefault(); close(); return; }
+          if (e.key !== "Tab") return;
+          var f = Array.prototype.filter.call(box.querySelectorAll("button, input"), function (x) { return !x.disabled && x.offsetParent !== null; });
+          if (!f.length) return;
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        });
+      }
+      box.hidden = false; document.body.style.overflow = "hidden"; render();
+    }
+    function close() { if (!box) return; box.hidden = true; note = null; document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    function val(id) { var x = box.querySelector("#" + id); return x ? x.value : ""; }
+    function onClick(e) {
+      if (e.target.closest("[data-acclose]")) { close(); return; }
+      var g = e.target.closest("[data-acgo]"); if (g) { var em = box.querySelector("#acEmail"); if (em && em.value) sentTo = em.value.trim(); mode = g.dataset.acgo; note = null; render(); return; }
+      if (e.target.closest("[data-acresend]")) { busy(null, true); A.resend(sentTo).then(function () { ok(tt("acctResent")); }, err); return; }
+      if (e.target.closest("[data-acout]")) { A.signOut(); note = null; mode = "signin"; close(); return; }
+      if (e.target.closest("[data-acdel]")) {
+        e.target.closest("[data-acdelwrap]").outerHTML = '<p>' + esc(tt("acctDeleteQ")) + '</p><div class="acrow"><button type="button" class="btn danger" data-acdelyes>' + esc(tt("acctDeleteYes")) + '</button><button type="button" class="btn" data-acgo="account">' + esc(tt("acctCancel")) + '</button></div>';
+        box.querySelector("[data-acdelyes]").focus(); return;
+      }
+      if (e.target.closest("[data-acdelyes]")) { busy(null, true); A.deleteAccount().then(function () { mode = "signin"; note = { kind: "ok", text: tt("acctDeleted") }; render(); }, err); return; }
+    }
+    function onSubmit(e) {
+      e.preventDefault();
+      var f = e.target, k = f.dataset.acform, p;
+      busy(f, true); note = null;
+      if (k === "signin") p = A.signIn({ email: val("acEmail"), password: val("acPw") }).then(function () { mode = "account"; close(); });
+      else if (k === "signup") { sentTo = val("acEmail").trim(); p = A.signUp({ name: val("acName"), email: sentTo, password: val("acPw") }).then(function (r) {
+        if (r.confirm) { mode = "sent"; note = { kind: "ok", text: tt("acctSentSignup", { e: sentTo }) }; render(); } else { mode = "account"; note = { kind: "ok", text: tt("acctWelcome") }; render(); }
+      }); }
+      else if (k === "forgot") { sentTo = val("acEmail").trim(); p = A.resetPassword(sentTo).then(function () { ok(tt("acctSentForgot", { e: sentTo })); }); }
+      else if (k === "recovery") p = A.updatePassword(val("acPw")).then(function () { mode = "account"; note = { kind: "ok", text: tt("acctPwSaved") }; render(); });
+      else if (k === "name") p = A.updateName(val("acName")).then(function () { var n = box.querySelector("#acName"), st = A.state(); if (n && st.profile) n.value = st.profile.name; ok(tt("acctNameSaved")); });
+      p.catch(err);
+    }
+    A.open = open;
+    A.on(function () { label(); if (box && !box.hidden && mode === "account" && !(document.activeElement && document.activeElement.closest && document.activeElement.closest(".acbody form"))) render(false); });
+    btn.addEventListener("click", function () { open(); });
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { label(); if (box && !box.hidden) render(false); }, 0); });
+    label();
+    // Al volver del enlace del correo se abre la ventana con el resultado.
+    A.ready.then(function () {
+      label();
+      var a = A.arrival; if (!a) return;
+      if (a.type === "recovery" && A.state().signedIn) { open("recovery"); }
+      else if (a.type === "signup" && A.state().signedIn) { note = { kind: "ok", text: tt("acctWelcome") }; open("account"); }
+      else { note = { kind: "err", text: tt("acctE_" + (a.code || "other")) }; open(A.state().signedIn ? "account" : "signin"); }
+    });
+  })();
   // Pestañas inferiores: Gobierno, Estructura (organigrama y economía) y El Batey
   var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey" };
   function setTab(t, push) {

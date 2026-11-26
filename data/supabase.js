@@ -1,0 +1,107 @@
+// Lee de Supabase los datos del cuatrienio 2025–2029 y los aplica sobre
+// window.PR_DATA (data/data.js), que queda como respaldo si la base de datos
+// no responde.
+//
+// La clave es la «publicable» de Supabase: está hecha para ir en el navegador
+// y solo permite lo que las reglas de la base de datos dejan hacer al público
+// (leer). Nunca poner aquí la clave service_role ni contraseñas.
+(function (root) {
+  var CONFIG = {
+    url: "https://kwdvjvjrytftmzgrsfos.supabase.co",
+    key: "sb_publishable_h8bMJ7LTtYtWmsIrPnuUNA_vjFrbQpL",
+    term: "2025-2029",
+    timeoutMs: 5000
+  };
+
+  function get(path, fetchImpl, signal) {
+    return fetchImpl(CONFIG.url + "/rest/v1/" + path, {
+      headers: { apikey: CONFIG.key, Accept: "application/json" }, signal: signal
+    }).then(function (r) {
+      if (!r.ok) throw new Error("Supabase " + r.status + " en " + path.split("?")[0]);
+      return r.json();
+    });
+  }
+
+  var SEAT = { district: "d", at_large: "al", added: "al" };
+  var SEN_VOTE = { yes: "y", no: "n", abstain: "a" };
+  var HOUSE_VOTE = { yes: "y", no: "n", absent: "ab" };
+
+  // Integrantes: la base de datos manda en nombre, partido, escaño y cargo;
+  // de data.js se conservan solo los extras de presentación (enlace al perfil,
+  // municipios del distrito y notas).
+  function applyMembers(D, body, rows) {
+    var key = body + "-2025", M = D.members && D.members[key];
+    if (!M) return 0;
+    var old = {}, order = {};
+    M.members.forEach(function (m, i) { old[m.name] = m; order[m.name] = i; });
+    var list = rows.map(function (r) {
+      var name = r.people.full_name, prev = old[name] || {}, m = {};
+      ["url", "url_ok", "places", "note_en", "note_es"].forEach(function (k) { if (prev[k] !== undefined) m[k] = prev[k]; });
+      m.name = name;
+      m.party = r.party_code === "IND" ? "Ind." : r.party_code;
+      m.seat = SEAT[r.seat_type];
+      if (r.seat_type === "added") m.added = true;
+      if (r.seat_type === "district") { if (body === "senate") m.area = r.district; else m.district = Number(r.district); }
+      var role = (r.leadership_roles || [])[0];
+      if (role) { m.role_es = role.title_es; m.role_en = role.title_en; }
+      return m;
+    });
+    list.sort(function (a, b) { return (order[a.name] == null ? 1e6 : order[a.name]) - (order[b.name] == null ? 1e6 : order[b.name]); });
+    M.members = list;
+    return list.length;
+  }
+
+  // Votaciones: los votos y conteos salen de la base de datos; descripciones
+  // y estados siguen en data.js por ahora.
+  function applyVotes(D, calls) {
+    var by = {};
+    calls.forEach(function (c) { by[c.chamber + "|" + c.measures.code + "|" + c.voted_on] = c; });
+    var n = 0;
+    (D.senVotes && D.senVotes.term === "2025" ? D.senVotes.list : []).forEach(function (v) {
+      var c = by["senate|" + v.m + "|" + v.d]; if (!c) return;
+      var map = {};
+      c.roll_call_votes.forEach(function (x) { if (SEN_VOTE[x.value]) map[x.people.full_name] = SEN_VOTE[x.value]; });
+      v.v = map; n++;
+    });
+    (D.houseBills && D.houseBills.term === "2025" ? D.houseBills.list : []).forEach(function (v) {
+      var c = by["house|" + v.m + "|" + v.d]; if (!c) return;
+      if (c.yes_count == null && c.no_count == null && c.absent_count == null) v.t = null;
+      else { var t = {}; if (c.yes_count != null) t.y = c.yes_count; if (c.no_count != null) t.n = c.no_count; if (c.absent_count != null) t.ab = c.absent_count; v.t = t; }
+      var nv = {}, any = false;
+      c.roll_call_votes.forEach(function (x) { if (HOUSE_VOTE[x.value]) { nv[x.people.full_name] = HOUSE_VOTE[x.value]; any = true; } });
+      if (any) v.nv = nv; else delete v.nv;
+      n++;
+    });
+    return n;
+  }
+
+  function load(D, fetchImpl) {
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    if (!fetchImpl || !D) return Promise.resolve({ source: "data.js", error: "sin fetch" });
+    var ctl = root.AbortController ? new root.AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, CONFIG.timeoutMs);
+    var t = encodeURIComponent(CONFIG.term);
+    return Promise.all([
+      get("memberships?select=body,party_code,seat_type,district,people(full_name),leadership_roles(title_es,title_en)&term_id=eq." + t + "&order=id", fetchImpl, ctl && ctl.signal),
+      get("roll_calls?select=chamber,voted_on,yes_count,no_count,absent_count,measures(code),roll_call_votes(value,people(full_name))&order=id", fetchImpl, ctl && ctl.signal)
+    ]).then(function (res) {
+      var mem = res[0], calls = res[1];
+      if (!mem.length) throw new Error("la base de datos no tiene integrantes del cuatrienio");
+      var s = mem.filter(function (r) { return r.body === "senate"; }), h = mem.filter(function (r) { return r.body === "house"; });
+      // Se trabaja sobre una copia: si algo falla a mitad, data.js queda intacto.
+      var C = JSON.parse(JSON.stringify({ members: { "senate-2025": D.members["senate-2025"], "house-2025": D.members["house-2025"] }, senVotes: D.senVotes, houseBills: D.houseBills }));
+      var info = { source: "supabase", senate: applyMembers(C, "senate", s), house: applyMembers(C, "house", h), votes: applyVotes(C, calls), at: new Date().toISOString() };
+      D.members["senate-2025"] = C.members["senate-2025"]; D.members["house-2025"] = C.members["house-2025"];
+      D.senVotes = C.senVotes; D.houseBills = C.houseBills;
+      D._source = info;
+      return info;
+    }).catch(function (e) {
+      D._source = { source: "data.js", error: String(e && e.message || e) };
+      if (root.console) console.warn("Batey: se usan los datos locales (data/data.js). Motivo:", D._source.error);
+      return D._source;
+    }).then(function (info) { clearTimeout(timer); return info; });
+  }
+
+  root.BateySupabase = { load: load, config: CONFIG };
+  if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
+})(typeof window !== "undefined" ? window : globalThis);

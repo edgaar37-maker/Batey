@@ -918,6 +918,7 @@ body.eco-open { overflow: hidden; }
 
 <script src="data/data.js"></script>
 <script src="data/i18n.js"></script>
+<script src="data/supabase.js"></script>
 <script>
 (function () {
   "use strict";
@@ -2105,6 +2106,7 @@ body.eco-open { overflow: hidden; }
       else if (!SV) more = '<div class="hxhow"><h4>' + esc(tt("hxHowH")) + '</h4><div class="hxhowg"><details class="hxmore" open><summary>' + esc(tt(kind === "senate" ? "rl4h" : "rl5h")) + '</summary><p class="hxrule">' + esc(tt(kind === "senate" ? "rl4p" : "rl5p")) + '</p></details><details class="hxmore"><summary>' + esc(tt("rl6h")) + '</summary><p class="hxrule">' + esc(tt("rl6p")) + '</p></details></div>';
       var nt = t ? lnote(t) : ""; if (nt) srcNotes.push('<p class="note">' + esc(nt) + '</p>');
       if (M) srcNotes.push('<p class="note">' + esc(es ? M.note_es : M.note_en) + '</p>');
+      if (M && ELEC.term === "2025" && D._source) srcNotes.push('<p class="note">' + esc(tt(D._source.source === "supabase" ? "srcDb" : "srcLocal")) + '</p>');
       more += '</div>';
     }
     var ord = d.items.map(function (it, k) { return k; }); if (kind === "mayors") ord.sort(function (a, b) { return d.items[a].muni.localeCompare(d.items[b].muni, "es"); });
@@ -2964,7 +2966,8 @@ body.eco-open { overflow: hidden; }
     applyStatic(); buildControls(); view.a = AXIS_MIN; view.b = AXIS_MAX + 1; fullRender();
     setTimeout(function () { setRange(1960, 2026); }, 450);
   }
-  init();
+  // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.
+  (window.BATEY_READY || Promise.resolve()).then(init, init);
 })();
 </script>
 

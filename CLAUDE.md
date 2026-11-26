@@ -28,7 +28,9 @@
 - `index.html`: todo el HTML, CSS y JS (vanilla). Globals clave: `D = window.PR_DATA`, `tt()` (i18n), `esc()`, `lang`, `NL()`, `fmtN()`, `money()`.
 - `data/data.js`: `window.PR_DATA = {...}` en JSON compacto. Editar con un script (parsear JSON y reescribir), no a mano.
 - `data/i18n.js`: textos en/es. Algunas claves también viven dentro de `index.html`.
+- `data/supabase.js`: lee de Supabase los integrantes y votos del cuatrienio 2025–2029 y los aplica sobre `PR_DATA`; si no responde en 5 s, la página usa `data/data.js`. `npm run comparar:supabase` muestra diferencias entre ambos.
 
 ## Seguridad (para el backend)
 - Nunca poner claves, contraseñas ni tokens en el repositorio; usar variables de entorno.
+- Única excepción: la clave **publicable** de Supabase (`sb_publishable_…`) en `data/supabase.js`. Es pública por diseño (va en el navegador) y solo permite lo que las reglas de la base de datos dejan al público: leer. Nunca la `service_role`.
 - Roles con permisos mínimos; cambios de datos con aprobación en dos pasos; historial que no se puede borrar.

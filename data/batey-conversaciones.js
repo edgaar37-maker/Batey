@@ -1,22 +1,16 @@
-// El Batey: conversaciones por ley, legislador y municipio.
+// El Batey: línea de tiempo de temas del país y de cada pueblo.
 //
-// Lee y escribe en Supabase (tablas comments, comment_votes, comment_reports,
-// moderation_log; ver supabase/migrations/20261126180000_conversaciones.sql).
+// Un tema puede amarrar leyes (medidas de la base) y eventos (con fecha y
+// fuente). Al tocar una ley se ven todos los temas que la citan. No hay
+// conversaciones sobre personas. Tablas: topics, topic_links, comments,
+// comment_votes, comment_reports, moderation_log (ver
+// supabase/migrations/20261126190000_temas.sql).
 // La sesión la da window.BateyAuth (data/cuenta.js): user(), state(),
 // signIn(), rest(path, {method, body, prefer}) y el evento «batey:auth».
 // Sin sesión se puede leer todo lo público; para escribir hay que entrar.
 (function (root) {
   "use strict";
   var doc = root.document;
-  var el, S = {
-    view: "list",          // list | thread | log
-    kind: "measure",       // measure | person | municipality
-    q: "", limit: 40,
-    topic: null,           // { kind, key, title, sub }
-    lists: null, counts: {}, comments: [], mine: {}, log: [],
-    loading: false, error: null, replyTo: null, reportFor: null, modFor: null, sent: null
-  };
-
 
   // Estilos propios (aquí y no en index.html para no chocar con otros cambios)
   var CSS = [
@@ -87,6 +81,42 @@
     ".bt-log li { border-bottom: 1px solid var(--rule); padding: 8px 2px; font-size: 13.5px; color: var(--ink2); }",
     ".bt-log li b { color: var(--ink); } .bt-log time { float: right; color: var(--muted); font-size: 12.5px; }",
     ".bt-log li p { margin: 4px 0 0 !important; font-size: 13px; }",
+    ".bt-scope { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }",
+    ".bt-scope .bt-seg { flex: 1 1 220px; }",
+    ".bt-scope select { flex: 1 1 160px; font-size: 14px; padding: 7px 10px; }",
+    ".bt-new { align-self: flex-start; }",
+    ".bt-tl { list-style: none; margin: 0; padding: 0 0 0 16px; position: relative; display: flex; flex-direction: column; gap: 10px; }",
+    ".bt-tl::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--rule); }",
+    ".bt-tl > li { position: relative; }",
+    ".bt-tl > li::before { content: ''; position: absolute; left: -16px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--navy); box-sizing: border-box; }",
+    ".bt-card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 4px; width: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }",
+    ".bt-card:hover { border-color: var(--ink2); } .bt-card:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-ct { font-weight: 600; color: var(--ink); line-height: 1.3; font-size: 15.5px; }",
+    ".bt-cs { font-size: 13px; color: var(--ink2); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }",
+    ".bt-cm { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }",
+    ".bt-cm b { color: var(--navy); font-weight: 600; }",
+    ".bt-kind { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }",
+    ".bt-links { display: flex; flex-wrap: wrap; gap: 6px; }",
+    ".bt-lk { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 10px; border: 1px solid #9FB3CC; background: #E4EBF4; color: var(--navy); text-decoration: none; cursor: pointer; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
+    ".bt-lk:hover { text-decoration: underline; } .bt-lk:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-lk.ev { background: #F4F1E8; border-color: var(--rule2); color: var(--ink2); }",
+    ".bt-lk .x { color: #9A2A1F; margin-left: 6px; }",
+    ".bt-form select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--rule2); border-radius: 6px; background: #fff; color: var(--ink); width: 100%; box-sizing: border-box; }",
+    ".bt-form fieldset { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px 10px; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }",
+    ".bt-form legend { font-size: 12.5px; color: var(--ink2); padding: 0 4px; }",
+    ".bt-radios { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }",
+    ".bt-radios label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }",
+    ".bt-radios input { width: auto !important; }",
+    ".bt-pick { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 6px; max-height: 220px; overflow-y: auto; }",
+    ".bt-pick li + li { border-top: 1px solid var(--rule); }",
+    ".bt-pick button { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; padding: 7px 10px; font-size: 13.5px; line-height: 1.35; }",
+    ".bt-pick button:hover, .bt-pick button:focus-visible { background: var(--bg); }",
+    ".bt-pick b { font-weight: 600; color: var(--ink); } .bt-pick span { color: var(--muted); }",
+    ".bt-picked { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; background: #E4EBF4; border-radius: 6px; padding: 6px 10px; }",
+    ".bt-lbl { font-size: 12.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 4px; }",
+    ".bt-sec { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -4px !important; }",
+    ".bt-modbar { display: flex; justify-content: flex-end; }",
+    ".bt-modbar button { all: unset; cursor: pointer; font-size: 12.5px; color: #9A2A1F; padding: 4px 8px; border-radius: 6px; }",
     "@media (max-width: 520px) { .batey.bt { padding: 16px 14px; } }"
   ].join("\n");
   function addCss() { if (doc.getElementById("bt-css")) return; var s = doc.createElement("style"); s.id = "bt-css"; s.textContent = CSS; doc.head.appendChild(s); }
@@ -97,71 +127,113 @@
   var T = {
     es: {
       eyebrow: "Conversación ciudadana", title: "El Batey",
-      lede: "Converse sobre leyes, legisladores y municipios. Los comentarios que citan una fuente oficial aparecen primero.",
-      kMeasure: "Leyes", kPerson: "Legisladores", kMunicipality: "Municipios",
-      find: "Buscar", findMeasure: "Buscar por número de ley, medida o título", findPerson: "Buscar por nombre o distrito", findMunicipality: "Buscar municipio",
-      more: "Ver {n} más", none: "No hay resultados.", nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios",
-      back: "Volver", law: "Ley {n}", senate: "Senado", house: "Cámara", district: "Distrito {d}", atLarge: "Por acumulación", mayor: "Alcalde/sa: {m}",
-      empty: "Aún no hay comentarios. Puede abrir la conversación.",
+      lede: "Temas del país y de su pueblo. Cada tema puede amarrar leyes y eventos; al tocar una ley se ven todas las conversaciones que la citan.",
+      pais: "País", pueblo: "Mi pueblo", choosePueblo: "Escoja su pueblo",
+      newTopic: "Abrir un tema", findTopics: "Buscar en los temas", none: "No hay temas que coincidan.",
+      emptyPais: "Aún no hay temas del país. Puede abrir el primero.", emptyPueblo: "Aún no hay temas de {p}. Puede abrir el primero.",
+      nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios", active: "Actividad: {d}",
+      kLaw: "Ley", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
+      back: "Volver", more: "Ver {n} más",
+      // abrir tema
+      newTitle: "Abrir un tema", tTitle: "Título del tema", tSummary: "De qué trata (opcional)", tScope: "Es una conversación de",
+      tTie: "Amarrar (opcional)", tieNone: "Nada: es una idea", tieLaw: "Una ley", tieEvent: "Un evento",
+      findLaw: "Buscar ley por número, medida o título", change: "Cambiar",
+      evTitle: "Qué pasó", evDate: "Fecha", evUrl: "Fuente del evento (enlace obligatorio)",
+      create: "Abrir el tema", creating: "Abriendo…",
+      // tema
+      tie: "Amarrar una ley o un evento", tieAdd: "Amarrar", hideTopic: "Ocultar este tema", unlink: "Quitar enlace",
+      // ley
+      lawTopics: "Conversaciones que citan esta ley", lawNone: "Ningún tema cita esta ley todavía.", lawNew: "Abrir un tema sobre esta ley", ficha: "Ficha oficial en SUTRA",
+      // comentarios
       write: "Escriba su comentario", srcLbl: "Fuente (enlace, opcional pero recomendado)", srcPh: "https://…",
       send: "Publicar", sending: "Publicando…", cancel: "Cancelar", reply: "Responder", replyTo: "Respondiendo a {a}",
-      signIn: "Entre para comentar, votar «útil» o reportar.", signInBtn: "Entrar o crear cuenta",
-      noAuth: "Las cuentas de usuario están por llegar: por ahora la conversación es de solo lectura.",
-      rules: "Hable de hechos, leyes y propuestas. Sin insultos, sin datos personales y sin promover candidatos ni partidos. Cite la fuente cuando dé un dato.",
+      comments: "Comentarios", empty: "Aún no hay comentarios en este tema.",
+      signIn: "Entre para abrir temas, comentar, votar «útil» o reportar.", signInBtn: "Entrar o crear cuenta",
+      noAuth: "Las cuentas de usuario no están disponibles: por ahora El Batey es de solo lectura.",
+      rules: "Hable de hechos, leyes y propuestas, no de personas. Sin insultos, sin datos personales y sin promover candidatos ni partidos. Cite la fuente cuando dé un dato.",
       useful: "Útil", usefulN: "Útil · {n}", report: "Reportar", del: "Borrar", hide: "Ocultar",
       tierOfficial: "Fuente oficial", tierOther: "Con fuente", tierNone: "Sin fuente",
       deleted: "Comentario eliminado por su autor.", hiddenParent: "Comentario oculto por moderación.",
-      hiddenMine: "Moderación ocultó este comentario. Solo usted lo ve. El motivo está en el registro de moderación.",
+      hiddenMine: "Moderación ocultó esto. Solo usted lo ve. El motivo está en el registro de moderación.",
       reportTitle: "¿Por qué reporta este comentario?", reportNote: "Detalle (opcional)", reportSend: "Enviar reporte", reported: "Reporte enviado. Moderación lo revisará.",
-      modTitle: "Ocultar comentario: motivo público", modNote: "Nota para el registro público", modSend: "Ocultar y registrar",
+      modTitle: "Ocultar: motivo público", modNote: "Nota para el registro público", modSend: "Ocultar y registrar",
       r_insult: "Insultos", r_harassment: "Acoso", r_false_info: "Información falsa", r_spam: "Spam o publicidad", r_personal_data: "Datos personales", r_other: "Otro",
-      a_hide: "Ocultó un comentario", a_restore: "Restauró un comentario", a_suspend: "Suspendió una cuenta", a_unsuspend: "Levantó una suspensión", a_dismiss_reports: "Descartó reportes",
-      howTitle: "Cómo se ordena", how: "Primero, los comentarios que citan una fuente oficial (dominios .gov, .pr.gov, SUTRA, CEE y Poder Judicial); luego los que citan otra fuente; al final, los que no citan. Dentro de cada grupo, los más votados «útil» y luego los más recientes. Cada persona vota una vez por comentario y no puede votar los suyos.",
-      logBtn: "Registro de moderación", logTitle: "Registro de moderación", logLede: "Toda acción de moderación queda aquí, con su motivo y fecha. Este registro no se puede editar ni borrar.", logEmpty: "Aún no hay acciones de moderación.", logComment: "comentario #{n}",
+      a_hide: "Ocultó", a_restore: "Restauró", a_suspend: "Suspendió una cuenta", a_unsuspend: "Levantó una suspensión", a_dismiss_reports: "Descartó reportes",
+      logC: "comentario #{n}", logT: "tema #{n}", logL: "enlace #{n}",
+      howTitle: "Cómo funciona", how: "Un tema es del país o de un pueblo. Si amarra una ley o un evento, ese enlace lleva a todas las conversaciones que lo citan. Los eventos siempre llevan fecha y fuente. En cada tema aparecen primero los comentarios que citan una fuente oficial (.gov, .pr.gov, SUTRA, CEE, Poder Judicial), luego los que citan otra fuente y al final los que no citan; dentro de cada grupo, los más votados «útil». No hay conversaciones sobre personas.",
+      logBtn: "Registro de moderación", logTitle: "Registro de moderación", logLede: "Toda acción de moderación queda aquí, con su motivo y fecha. Este registro no se puede editar ni borrar.", logEmpty: "Aún no hay acciones de moderación.",
       fail: "La base de datos no respondió; intente más tarde.", retry: "Reintentar", loading: "Cargando…",
-      errSignIn: "Hace falta iniciar sesión.", errShort: "El comentario es muy corto.", errUrl: "La fuente debe ser un enlace que empiece con https://"
+      errSignIn: "Hace falta iniciar sesión.", errShort: "El texto es muy corto.", errUrl: "La fuente debe ser un enlace que empiece con https://",
+      errTitle: "El título debe tener entre 5 y 140 caracteres.", errPueblo: "Escoja el pueblo.", errLaw: "Escoja la ley.", errEvent: "El evento necesita qué pasó, la fecha y la fuente."
     },
     en: {
       eyebrow: "Citizen conversation", title: "El Batey",
-      lede: "Talk about laws, legislators and municipalities. Comments that cite an official source are shown first.",
-      kMeasure: "Laws", kPerson: "Legislators", kMunicipality: "Municipalities",
-      find: "Search", findMeasure: "Search by law number, bill or title", findPerson: "Search by name or district", findMunicipality: "Search municipality",
-      more: "Show {n} more", none: "No results.", nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments",
-      back: "Back", law: "Act {n}", senate: "Senate", house: "House", district: "District {d}", atLarge: "At large", mayor: "Mayor: {m}",
-      empty: "No comments yet. You can start the conversation.",
+      lede: "Topics for the whole island and for your town. Each topic can tie together laws and events; tapping a law shows every conversation that cites it.",
+      pais: "Island-wide", pueblo: "My town", choosePueblo: "Choose your town",
+      newTopic: "Start a topic", findTopics: "Search topics", none: "No topics match.",
+      emptyPais: "No island-wide topics yet. You can start the first one.", emptyPueblo: "No topics for {p} yet. You can start the first one.",
+      nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments", active: "Active: {d}",
+      kLaw: "Law", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
+      back: "Back", more: "Show {n} more",
+      newTitle: "Start a topic", tTitle: "Topic title", tSummary: "What it is about (optional)", tScope: "This conversation is about",
+      tTie: "Tie to (optional)", tieNone: "Nothing: it is an idea", tieLaw: "A law", tieEvent: "An event",
+      findLaw: "Search a law by number, bill or title", change: "Change",
+      evTitle: "What happened", evDate: "Date", evUrl: "Source for the event (link required)",
+      create: "Start the topic", creating: "Starting…",
+      tie: "Tie a law or an event", tieAdd: "Tie", hideTopic: "Hide this topic", unlink: "Remove link",
+      lawTopics: "Conversations citing this law", lawNone: "No topic cites this law yet.", lawNew: "Start a topic about this law", ficha: "Official SUTRA record",
       write: "Write your comment", srcLbl: "Source (link, optional but recommended)", srcPh: "https://…",
       send: "Post", sending: "Posting…", cancel: "Cancel", reply: "Reply", replyTo: "Replying to {a}",
-      signIn: "Sign in to comment, vote “useful” or report.", signInBtn: "Sign in or create an account",
-      noAuth: "User accounts are coming soon: for now the conversation is read-only.",
-      rules: "Discuss facts, laws and proposals. No insults, no personal data and no promoting candidates or parties. Cite your source when you give a figure.",
+      comments: "Comments", empty: "No comments on this topic yet.",
+      signIn: "Sign in to start topics, comment, vote “useful” or report.", signInBtn: "Sign in or create an account",
+      noAuth: "User accounts are not available: for now El Batey is read-only.",
+      rules: "Discuss facts, laws and proposals, not people. No insults, no personal data and no promoting candidates or parties. Cite your source when you give a figure.",
       useful: "Useful", usefulN: "Useful · {n}", report: "Report", del: "Delete", hide: "Hide",
       tierOfficial: "Official source", tierOther: "Cites a source", tierNone: "No source",
       deleted: "Comment deleted by its author.", hiddenParent: "Comment hidden by moderation.",
-      hiddenMine: "Moderation hid this comment. Only you can see it. The reason is in the moderation log.",
+      hiddenMine: "Moderation hid this. Only you can see it. The reason is in the moderation log.",
       reportTitle: "Why are you reporting this comment?", reportNote: "Details (optional)", reportSend: "Send report", reported: "Report sent. Moderation will review it.",
-      modTitle: "Hide comment: public reason", modNote: "Note for the public log", modSend: "Hide and log",
+      modTitle: "Hide: public reason", modNote: "Note for the public log", modSend: "Hide and log",
       r_insult: "Insults", r_harassment: "Harassment", r_false_info: "False information", r_spam: "Spam or advertising", r_personal_data: "Personal data", r_other: "Other",
-      a_hide: "Hid a comment", a_restore: "Restored a comment", a_suspend: "Suspended an account", a_unsuspend: "Lifted a suspension", a_dismiss_reports: "Dismissed reports",
-      howTitle: "How comments are ordered", how: "First, comments citing an official source (.gov and .pr.gov domains, SUTRA, the Elections Commission and the Judicial Branch); then those citing another source; last, those without one. Within each group, the most voted “useful”, then the newest. Each person votes once per comment and cannot vote on their own.",
-      logBtn: "Moderation log", logTitle: "Moderation log", logLede: "Every moderation action is recorded here with its reason and date. This log cannot be edited or deleted.", logEmpty: "No moderation actions yet.", logComment: "comment #{n}",
+      a_hide: "Hid", a_restore: "Restored", a_suspend: "Suspended an account", a_unsuspend: "Lifted a suspension", a_dismiss_reports: "Dismissed reports",
+      logC: "comment #{n}", logT: "topic #{n}", logL: "link #{n}",
+      howTitle: "How it works", how: "A topic is island-wide or about one town. If it ties a law or an event, that link leads to every conversation citing it. Events always carry a date and a source. Within a topic, comments citing an official source (.gov, .pr.gov, SUTRA, Elections Commission, Judicial Branch) come first, then those citing another source, then those without one; within each group, the most voted “useful”. There are no conversations about individual people.",
+      logBtn: "Moderation log", logTitle: "Moderation log", logLede: "Every moderation action is recorded here with its reason and date. This log cannot be edited or deleted.", logEmpty: "No moderation actions yet.",
       fail: "The database did not respond; try again later.", retry: "Try again", loading: "Loading…",
-      errSignIn: "You need to sign in.", errShort: "The comment is too short.", errUrl: "The source must be a link starting with https://"
+      errSignIn: "You need to sign in.", errShort: "The text is too short.", errUrl: "The source must be a link starting with https://",
+      errTitle: "The title must be 5 to 140 characters.", errPueblo: "Choose the town.", errLaw: "Choose the law.", errEvent: "The event needs what happened, the date and the source."
     }
   };
   var REASONS = ["insult", "harassment", "false_info", "spam", "personal_data", "other"];
-  function lang() { var l = doc.documentElement.lang; return l === "en" ? "en" : "es"; }
+  function lang() { return doc.documentElement.lang === "en" ? "en" : "es"; }
   function t(k, v) {
     var s = T[lang()][k]; if (s == null) s = T.es[k];
     return v ? s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] != null ? v[n] : m; }) : s;
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmtDate(s) {
-    var d = new Date(s); if (isNaN(d)) return "";
+    var d = /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? new Date(s + "T12:00:00") : new Date(s); if (isNaN(d)) return "";
     return d.toLocaleDateString(lang() === "en" ? "en-US" : "es-PR", { day: "numeric", month: "short", year: "numeric" });
   }
   function nfmt(n) { return Number(n).toLocaleString("es-PR"); }
   function fold(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function host(u) { var m = /^https?:\/\/([^\/:?#]+)/i.exec(u || ""); return m ? m[1].replace(/^www\./, "") : ""; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (x) {} return null; }
+
+  // ------------------------------------------------------------------
+  // Estado
+  // ------------------------------------------------------------------
+  var el, S = {
+    view: "feed",            // feed | topic | law | new | log
+    scope: store("bt-scope") === "pueblo" ? "pueblo" : "pais",
+    pueblo: store("bt-pueblo") || "",
+    q: "", limit: 30, feed: [], links: {},
+    topic: null, comments: [], mine: {},
+    law: null, lawTopics: [],
+    measures: null, draft: null, tieOpen: false,
+    log: [], loading: false, error: null,
+    replyTo: null, reportFor: null, modFor: null, sent: null, stack: []
+  };
 
   // ------------------------------------------------------------------
   // Acceso a la base de datos
@@ -175,7 +247,6 @@
   function rest(path, opt) {
     var a = auth();
     if (a && a.rest) return a.rest(path, opt || {});
-    // Sin módulo de cuentas: solo lectura pública con la clave publicable
     var C = root.BateySupabase && root.BateySupabase.config;
     if (!C) return Promise.reject(new Error("sin configuración"));
     if (opt && opt.method && opt.method !== "GET") return Promise.reject(new Error(t("errSignIn")));
@@ -184,117 +255,190 @@
   }
   function errMsg(e) {
     var m = String((e && e.message) || e || "");
-    if (/JWT|401|sesi[oó]n/i.test(m)) return t("errSignIn");
+    if (/JWT|401|sesi[oó]n|expired/i.test(m)) return t("errSignIn");
     return m.length > 160 || !m ? t("fail") : m;
   }
+  function munis() { var D = root.PR_DATA || {}; return Object.keys((D.mayors && D.mayors.rows) || {}).sort(function (a, b) { return a.localeCompare(b, "es"); }); }
 
-  var TOPIC_COL = { measure: "measure_id", person: "person_id", municipality: "municipality" };
-  function countKey(kind, key) { return kind + "|" + key; }
-
-  function loadLists() {
-    var D = root.PR_DATA || {};
-    var muni = Object.keys((D.mayors && D.mayors.rows) || {}).map(function (n) {
-      return { key: n, title: n, sub: D.mayors.rows[n].m ? t("mayor", { m: D.mayors.rows[n].m }) : "", find: fold(n) };
-    });
-    return Promise.all([
-      rest("measures?select=id,code,law_number,title_es,title_en,signed_on&order=signed_on.desc.nullslast,id.desc"),
-      rest("memberships?select=body,seat_type,district,party_code,people(id,full_name)&term_id=eq.2025-2029&body=in.(senate,house)&order=id"),
-      rest("conversation_counts?select=kind,measure_id,person_id,municipality,comments,last_at").catch(function () { return []; })
-    ]).then(function (r) {
-      var laws = r[0].map(function (m) {
-        var title = (lang() === "en" && m.title_en) || m.title_es || "";
-        return { key: m.id, code: m.code, law: m.law_number, title: m.law_number ? t("law", { n: m.law_number }) : m.code,
-          sub: (m.law_number ? m.code + " · " : "") + title, find: fold(m.code + " " + (m.law_number || "") + " " + title) };
-      });
-      var seen = {}, people = [];
-      r[1].forEach(function (x) {
-        if (!x.people || seen[x.people.id]) return; seen[x.people.id] = 1;
-        var where = x.seat_type === "district" ? t("district", { d: x.district }) : t("atLarge");
-        var sub = (x.body === "senate" ? t("senate") : t("house")) + " · " + where + " · " + x.party_code;
-        people.push({ key: x.people.id, title: x.people.full_name, sub: sub, find: fold(x.people.full_name + " " + sub) });
-      });
-      people.sort(function (a, b) { return a.title.localeCompare(b.title, "es"); });
-      var counts = {};
-      r[2].forEach(function (c) { counts[countKey(c.kind, c.measure_id || c.person_id || c.municipality)] = c; });
-      S.lists = { measure: laws, person: people, municipality: muni }; S.counts = counts;
+  var LINK_SEL = "topic_links?select=id,topic_id,kind,measure_id,title,happened_on,url,source_tier,measures(code,law_number,title_es)";
+  function loadLinks(ids) {
+    if (!ids.length) return Promise.resolve({});
+    return rest(LINK_SEL + "&topic_id=in.(" + ids.join(",") + ")&order=id").then(function (r) {
+      var by = {}; r.forEach(function (l) { (by[l.topic_id] = by[l.topic_id] || []).push(l); }); return by;
     });
   }
-
-  function loadThread() {
-    var tp = S.topic, col = TOPIC_COL[tp.kind];
-    var q = "comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles(display_name)" +
-      "&" + col + "=eq." + encodeURIComponent(tp.key) + "&order=created_at.asc&limit=500";
+  function loadFeed() {
+    if (S.scope === "pueblo" && !S.pueblo) { S.feed = []; return Promise.resolve(); }
+    var where = S.scope === "pais" ? "municipality=is.null" : "municipality=eq." + encodeURIComponent(S.pueblo);
+    return rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&" + where + "&order=last_activity_at.desc&limit=200")
+      .then(function (r) { S.feed = r; return loadLinks(r.map(function (x) { return x.id; })); })
+      .then(function (by) { S.links = by; });
+  }
+  function loadTopic(id) {
     var u = me();
     return Promise.all([
-      rest(q),
+      rest("topic_feed?select=id,title,summary,municipality,status,created_by,last_activity_at,comments&id=eq." + id),
+      loadLinks([id]),
+      rest("comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles(display_name)&topic_id=eq." + id + "&order=created_at.asc&limit=500"),
       u ? rest("comment_votes?select=comment_id").catch(function () { return []; }) : Promise.resolve([])
     ]).then(function (r) {
-      S.comments = r[0]; S.mine = {};
-      r[1].forEach(function (v) { S.mine[v.comment_id] = 1; });
+      if (!r[0].length) throw new Error(t("fail"));
+      S.topic = r[0][0]; S.topic.links = r[1][id] || []; S.comments = r[2]; S.mine = {};
+      r[3].forEach(function (v) { S.mine[v.comment_id] = 1; });
     });
   }
-
-  function loadLog() {
-    return rest("moderation_log?select=id,action,comment_id,reason,note,at&order=at.desc&limit=200").then(function (r) { S.log = r; });
+  function loadLaw(id) {
+    return Promise.all([
+      rest("measures?select=id,code,law_number,title_es,title_en,sources(url)&id=eq." + id),
+      rest("topic_links?select=topic_id&measure_id=eq." + id)
+    ]).then(function (r) {
+      if (!r[0].length) throw new Error(t("fail"));
+      S.law = r[0][0];
+      var ids = r[1].map(function (x) { return x.topic_id; });
+      if (!ids.length) { S.lawTopics = []; return; }
+      // Cada tema con su conteo y todos sus enlaces (la ley puede compartir tema con otras)
+      return Promise.all([
+        rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc"),
+        loadLinks(ids)
+      ]).then(function (q) { S.lawTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
+    });
   }
-
+  function loadMeasures() {
+    if (S.measures) return Promise.resolve();
+    return rest("measures?select=id,code,law_number,title_es&order=signed_on.desc.nullslast,id.desc").then(function (r) {
+      S.measures = r.map(function (m) { m.find = fold(m.code + " " + (m.law_number || "") + " " + m.title_es); return m; });
+    });
+  }
+  function loadLog() {
+    return rest("moderation_log?select=id,action,comment_id,topic_id,link_id,reason,note,at&order=at.desc&limit=200").then(function (r) { S.log = r; });
+  }
   function run(p) {
     S.loading = true; S.error = null; render();
     return p.then(function () { S.loading = false; render(); }, function (e) { S.loading = false; S.error = errMsg(e); render(); });
   }
 
   // ------------------------------------------------------------------
-  // Vistas
+  // Piezas
   // ------------------------------------------------------------------
+  function lawLabel(m) { return m && m.law_number ? t("law", { n: m.law_number }) : (m && m.code) || ""; }
+  function linkChip(l, removable) {
+    var x = removable ? '<span class="x" data-act="unlink" data-id="' + l.id + '" role="button" aria-label="' + esc(t("unlink")) + '">×</span>' : "";
+    if (l.kind === "law") return '<button type="button" class="bt-lk" data-act="law" data-id="' + l.measure_id + '">' + esc(lawLabel(l.measures)) + "</button>" + x;
+    return '<a class="bt-lk ev" href="' + esc(l.url) + '" target="_blank" rel="noopener nofollow ugc">' + esc(fmtDate(l.happened_on)) + " · " + esc(l.title) + " · " + esc(host(l.url)) + " ↗</a>" + x;
+  }
+  function kindOf(links) {
+    links = links || [];
+    if (links.some(function (l) { return l.kind === "law"; })) return t("kLaw");
+    if (links.some(function (l) { return l.kind === "event"; })) return t("kEvent");
+    return t("kIdea");
+  }
+  function countLbl(n) { return !n ? t("noComments") : n === 1 ? t("oneComment") : t("nComments", { n: nfmt(n) }); }
+  function topicCard(x, links) {
+    var chips = (links || []).map(function (l) { return linkChip(l, false); }).join("");
+    return '<li><div class="bt-card" role="button" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + (x.municipality && S.view === "law" ? " · " + esc(x.municipality) : "") + "</span>" +
+      '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
+      (chips ? '<span class="bt-links">' + chips + "</span>" : "") +
+      '<span class="bt-cm">' + (x.comments != null ? (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") : "") +
+      "<span>" + esc(t("active", { d: fmtDate(x.last_activity_at) })) + "</span></span></div></li>";
+  }
   function head() {
     return '<header class="bt-head"><p class="eyebrow">' + esc(t("eyebrow")) + '</p><h2 id="bateyT">' + esc(t("title")) + '</h2><p class="bt-lede">' + esc(t("lede")) + "</p></header>";
   }
-  function countLbl(c) { return !c ? t("noComments") : c.comments === 1 ? t("oneComment") : t("nComments", { n: nfmt(c.comments) }); }
-
-  function viewList() {
-    var kinds = [["measure", "kMeasure"], ["person", "kPerson"], ["municipality", "kMunicipality"]];
-    var seg = '<div class="seg bt-seg" role="tablist">' + kinds.map(function (k) {
-      return '<button type="button" role="tab" data-kind="' + k[0] + '" aria-selected="' + (S.kind === k[0]) + '"' + (S.kind === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
-    }).join("") + "</div>";
-    var ph = { measure: "findMeasure", person: "findPerson", municipality: "findMunicipality" }[S.kind];
-    var find = '<label class="sr" for="btFind">' + esc(t("find")) + '</label><input id="btFind" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t(ph)) + '" value="' + esc(S.q) + '">';
-    var body;
-    if (S.error) body = failBox();
-    else if (!S.lists) body = '<p class="bt-muted">' + esc(t("loading")) + "</p>";
-    else {
-      var q = fold(S.q).trim(), all = S.lists[S.kind].filter(function (x) { return !q || x.find.indexOf(q) >= 0; });
-      // Primero los hilos con actividad reciente, luego el orden natural
-      var withC = all.filter(function (x) { return S.counts[countKey(S.kind, x.key)]; })
-        .sort(function (a, b) { return S.counts[countKey(S.kind, b.key)].last_at < S.counts[countKey(S.kind, a.key)].last_at ? -1 : 1; });
-      var rest_ = all.filter(function (x) { return !S.counts[countKey(S.kind, x.key)]; });
-      var rows = withC.concat(rest_), shown = rows.slice(0, S.limit);
-      body = rows.length ? '<ul class="bt-list">' + shown.map(function (x) {
-        var c = S.counts[countKey(S.kind, x.key)];
-        return '<li><button type="button" class="bt-topic" data-key="' + esc(x.key) + '"><span class="bt-tt">' + esc(x.title) + '</span>' +
-          (x.sub ? '<span class="bt-ts">' + esc(x.sub) + "</span>" : "") +
-          '<span class="bt-tc' + (c ? " on" : "") + '">' + esc(countLbl(c)) + "</span></button></li>";
-      }).join("") + "</ul>" + (rows.length > S.limit ? '<button type="button" class="btn bt-more" data-act="more">' + esc(t("more", { n: nfmt(Math.min(40, rows.length - S.limit)) })) + "</button>" : "")
-        : '<p class="bt-muted">' + esc(t("none")) + "</p>";
-    }
-    return head() + '<div class="bt-tools">' + seg + find + "</div>" + body + foot();
-  }
-
+  function backBar() { return '<div class="bt-bar"><button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>"; }
   function foot() {
     return '<footer class="bt-foot"><details><summary>' + esc(t("howTitle")) + "</summary><p>" + esc(t("how")) + '</p></details><button type="button" class="bt-link" data-act="log">' + esc(t("logBtn")) + "</button></footer>";
   }
-  function failBox() {
-    return '<div class="bt-fail"><p>' + esc(S.error) + '</p><button type="button" class="btn" data-act="retry">' + esc(t("retry")) + "</button></div>";
+  function failBox() { return '<div class="bt-fail"><p>' + esc(S.error) + '</p><button type="button" class="btn" data-act="retry">' + esc(t("retry")) + "</button></div>"; }
+  function loadingP() { return '<p class="bt-muted">' + esc(t("loading")) + "</p>"; }
+  function signInBox() {
+    if (!auth()) return '<p class="bt-note">' + esc(t("noAuth")) + "</p>";
+    return '<div class="bt-signin"><p>' + esc(t("signIn")) + '</p><button type="button" class="btn primary" data-act="signin">' + esc(t("signInBtn")) + "</button></div>";
+  }
+  function puebloSelect(name, val, id) {
+    return '<select name="' + name + '"' + (id ? ' id="' + id + '"' : "") + '><option value="">' + esc(t("choosePueblo")) + "</option>" +
+      munis().map(function (m) { return '<option' + (m === val ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select>";
+  }
+
+  // ------------------------------------------------------------------
+  // Vistas
+  // ------------------------------------------------------------------
+  function viewFeed() {
+    var seg = '<div class="seg bt-seg" role="tablist">' + [["pais", "pais"], ["pueblo", "pueblo"]].map(function (k) {
+      return '<button type="button" role="tab" data-scope="' + k[0] + '" aria-selected="' + (S.scope === k[0]) + '"' + (S.scope === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
+    }).join("") + "</div>";
+    var tools = '<div class="bt-tools"><div class="bt-scope">' + seg + (S.scope === "pueblo" ? '<label class="sr" for="btPueblo">' + esc(t("choosePueblo")) + "</label>" + puebloSelect("pueblo", S.pueblo, "btPueblo") : "") + "</div>" +
+      (S.feed.length > 6 ? '<label class="sr" for="btFind">' + esc(t("findTopics")) + '</label><input id="btFind" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findTopics")) + '" value="' + esc(S.q) + '">' : "") +
+      '<button type="button" class="btn primary bt-new" data-act="new">+ ' + esc(t("newTopic")) + "</button></div>";
+    var body;
+    if (S.error) body = failBox();
+    else if (S.loading) body = loadingP();
+    else if (S.scope === "pueblo" && !S.pueblo) body = "";
+    else {
+      var q = fold(S.q).trim();
+      var rows = S.feed.filter(function (x) {
+        if (!q) return true;
+        var ls = (S.links[x.id] || []).map(function (l) { return l.kind === "law" ? lawLabel(l.measures) + " " + l.measures.code : l.title; }).join(" ");
+        return fold(x.title + " " + (x.summary || "") + " " + ls).indexOf(q) >= 0;
+      });
+      body = rows.length ? '<ul class="bt-tl">' + rows.slice(0, S.limit).map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" +
+        (rows.length > S.limit ? '<button type="button" class="btn bt-more" data-act="more">' + esc(t("more", { n: nfmt(Math.min(30, rows.length - S.limit)) })) + "</button>" : "")
+        : '<p class="bt-muted">' + esc(q ? t("none") : S.scope === "pais" ? t("emptyPais") : t("emptyPueblo", { p: S.pueblo })) + "</p>";
+    }
+    return head() + tools + body + foot();
+  }
+
+  function lawPicker(d) {
+    if (d.law) return '<div class="bt-picked"><span><b>' + esc(lawLabel(d.law)) + "</b> · " + esc(d.law.code) + '</span><button type="button" class="bt-link" data-act="unpick">' + esc(t("change")) + "</button></div>";
+    var q = fold(d.lawq || "").trim(), list = "";
+    if (!S.measures) list = loadingP();
+    else if (q.length >= 1) {
+      var hits = S.measures.filter(function (m) { return m.find.indexOf(q) >= 0; }).slice(0, 25);
+      list = hits.length ? '<ul class="bt-pick">' + hits.map(function (m) {
+        return '<li><button type="button" data-act="pick" data-id="' + m.id + '"><b>' + esc(lawLabel(m)) + "</b> <span>" + esc(m.law_number ? m.code + " · " : "") + esc(m.title_es.slice(0, 120)) + "</span></button></li>";
+      }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("none")) + "</p>";
+    }
+    return '<label class="sr" for="btLawQ">' + esc(t("findLaw")) + '</label><input id="btLawQ" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findLaw")) + '" value="' + esc(d.lawq || "") + '">' + list;
+  }
+  function tieFields(d) {
+    var r = '<div class="bt-radios" role="radiogroup">' + [["none", "tieNone"], ["law", "tieLaw"], ["event", "tieEvent"]].map(function (k) {
+      if (k[0] === "none" && d.mode === "tie") return "";
+      return '<label><input type="radio" name="tie" value="' + k[0] + '"' + (d.tie === k[0] ? " checked" : "") + ">" + esc(t(k[1])) + "</label>";
+    }).join("") + "</div>";
+    if (d.tie === "law") r += lawPicker(d);
+    if (d.tie === "event") r += '<label class="bt-lbl">' + esc(t("evTitle")) + '<input name="evTitle" maxlength="200" value="' + esc(d.evTitle || "") + '"></label>' +
+      '<label class="bt-lbl">' + esc(t("evDate")) + '<input name="evOn" type="date" value="' + esc(d.evOn || "") + '"></label>' +
+      '<label class="bt-lbl">' + esc(t("evUrl")) + '<input name="evUrl" type="url" inputmode="url" maxlength="500" placeholder="https://…" value="' + esc(d.evUrl || "") + '"></label>';
+    return r;
+  }
+  function viewNew() {
+    if (!me()) return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("newTitle")) + "</h2></header>" + signInBox();
+    var d = S.draft;
+    return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("newTitle")) + "</h2></header>" +
+      '<form class="bt-form" data-form="topic">' +
+      '<label class="bt-lbl">' + esc(t("tTitle")) + '<input name="title" maxlength="140" required value="' + esc(d.title || "") + '"></label>' +
+      '<label class="bt-lbl">' + esc(t("tSummary")) + '<textarea name="summary" rows="2" maxlength="600">' + esc(d.summary || "") + "</textarea></label>" +
+      "<fieldset><legend>" + esc(t("tScope")) + '</legend><div class="bt-radios">' +
+      '<label><input type="radio" name="scope" value="pais"' + (d.scope === "pais" ? " checked" : "") + ">" + esc(t("pais")) + "</label>" +
+      '<label><input type="radio" name="scope" value="pueblo"' + (d.scope === "pueblo" ? " checked" : "") + ">" + esc(t("pueblo")) + "</label></div>" +
+      (d.scope === "pueblo" ? puebloSelect("muni", d.muni) : "") + "</fieldset>" +
+      "<fieldset><legend>" + esc(t("tTie")) + "</legend>" + tieFields(d) + "</fieldset>" +
+      '<p class="bt-rules">' + esc(t("rules")) + '</p><div class="bt-row"><button class="btn primary" type="submit">' + esc(t("create")) + "</button></div>" +
+      '<p class="bt-err" role="alert" hidden></p></form>';
   }
 
   function tierChip(c) {
     if (!c.source_url) return '<span class="bt-chip t0">' + esc(t("tierNone")) + "</span>";
-    var lbl = c.source_tier === 2 ? t("tierOfficial") : t("tierOther");
-    return '<a class="bt-chip t' + c.source_tier + '" href="' + esc(c.source_url) + '" target="_blank" rel="noopener nofollow ugc">' + esc(lbl) + " · " + esc(host(c.source_url)) + "</a>";
+    return '<a class="bt-chip t' + c.source_tier + '" href="' + esc(c.source_url) + '" target="_blank" rel="noopener nofollow ugc">' + esc(c.source_tier === 2 ? t("tierOfficial") : t("tierOther")) + " · " + esc(host(c.source_url)) + "</a>";
   }
-
+  function reasonForm(which, id) {
+    var opts = REASONS.map(function (r) { return '<option value="' + r + '">' + esc(t("r_" + r)) + "</option>"; }).join("");
+    return '<form class="bt-rf" data-form="' + which + '" data-id="' + id + '"><label>' + esc(t(which === "report" ? "reportTitle" : "modTitle")) + '<select name="reason">' + opts + "</select></label>" +
+      "<label>" + esc(t(which === "report" ? "reportNote" : "modNote")) + '<input name="note" maxlength="500"></label>' +
+      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t(which === "report" ? "reportSend" : "modSend")) + '</button><button class="btn" type="button" data-act="cancel">' + esc(t("cancel")) + "</button></div></form>";
+  }
   function commentHtml(c, isReply) {
     var u = me(), mine = u && c.author_id === u.id, name = (c.profiles && c.profiles.display_name) || "—";
-    if (c.status === "deleted") return '<article class="bt-c gone" id="btc' + c.id + '"><p>' + esc(t("deleted")) + "</p></article>";
+    if (c.status === "deleted") return '<article class="bt-c gone"><p>' + esc(t("deleted")) + "</p></article>";
     var acts = [];
     if (c.status === "visible") {
       if (!isReply) acts.push('<button type="button" data-act="reply" data-id="' + c.id + '">' + esc(t("reply")) + "</button>");
@@ -304,28 +448,15 @@
       if (mine) acts.push('<button type="button" data-act="del" data-id="' + c.id + '">' + esc(t("del")) + "</button>");
       if (!mine && isMod()) acts.push('<button type="button" class="mod" data-act="mod" data-id="' + c.id + '">' + esc(t("hide")) + "</button>");
     }
-    var extra = "";
-    if (S.reportFor === c.id) extra = reasonForm("report", c.id);
-    else if (S.modFor === c.id) extra = reasonForm("mod", c.id);
-    else if (S.sent === c.id) extra = '<p class="bt-ok">' + esc(t("reported")) + "</p>";
-    return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '" id="btc' + c.id + '">' +
-      '<header><b>' + esc(name) + "</b><time datetime=\"" + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
+    var extra = S.reportFor === c.id ? reasonForm("report", c.id) : S.modFor === c.id ? reasonForm("mod", c.id) : S.sent === c.id ? '<p class="bt-ok">' + esc(t("reported")) + "</p>" : "";
+    return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '">' +
+      "<header><b>" + esc(name) + '</b><time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
       (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       '<p class="bt-body">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
       '<div class="bt-meta">' + tierChip(c) + '<span class="bt-acts">' + acts.join("") + "</span></div>" + extra + "</article>";
   }
-
-  function reasonForm(which, id) {
-    var opts = REASONS.map(function (r) { return '<option value="' + r + '">' + esc(t("r_" + r)) + "</option>"; }).join("");
-    return '<form class="bt-rf" data-form="' + which + '" data-id="' + id + '"><label>' + esc(t(which === "mod" ? "modTitle" : "reportTitle")) + '<select name="reason">' + opts + "</select></label>" +
-      '<label>' + esc(t(which === "mod" ? "modNote" : "reportNote")) + '<input name="note" maxlength="500"></label>' +
-      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t(which === "mod" ? "modSend" : "reportSend")) + '</button><button class="btn" type="button" data-act="cancel">' + esc(t("cancel")) + "</button></div></form>";
-  }
-
   function composer() {
-    var a = auth(), u = me();
-    if (!a) return '<p class="bt-note">' + esc(t("noAuth")) + "</p>";
-    if (!u) return '<div class="bt-signin"><p>' + esc(t("signIn")) + '</p><button type="button" class="btn primary" data-act="signin">' + esc(t("signInBtn")) + "</button></div>";
+    if (!me()) return signInBox();
     var parent = S.replyTo && S.comments.filter(function (c) { return c.id === S.replyTo; })[0];
     return '<form class="bt-form" data-form="post">' +
       (parent ? '<p class="bt-replying">' + esc(t("replyTo", { a: (parent.profiles && parent.profiles.display_name) || "—" })) + ' <button type="button" class="bt-link" data-act="noreply">' + esc(t("cancel")) + "</button></p>" : "") +
@@ -334,95 +465,187 @@
       '<p class="bt-rules">' + esc(t("rules")) + '</p><div class="bt-row"><button class="btn primary" type="submit">' + esc(t("send")) + "</button></div>" +
       '<p class="bt-err" role="alert" hidden></p></form>';
   }
-
-  function viewThread() {
-    var tp = S.topic, body;
-    if (S.error) body = failBox();
-    else if (S.loading && !S.comments.length) body = '<p class="bt-muted">' + esc(t("loading")) + "</p>";
-    else {
-      var byId = {}, tops = [], kids = {};
-      S.comments.forEach(function (c) { byId[c.id] = c; });
-      S.comments.forEach(function (c) {
-        if (c.parent_id == null) tops.push(c);
-        else (kids[c.parent_id] = kids[c.parent_id] || []).push(c);
-      });
-      // Respuestas a un comentario oculto: se muestra el hueco
-      Object.keys(kids).forEach(function (p) { if (!byId[p]) tops.push({ id: +p, ghost: true, source_tier: -1, useful_count: 0, created_at: kids[p][0].created_at }); });
-      tops = tops.filter(function (c) { return c.status !== "deleted" || kids[c.id]; });
-      tops.sort(function (a, b) {
-        return (b.source_tier - a.source_tier) || (b.useful_count - a.useful_count) || (a.created_at < b.created_at ? 1 : -1);
-      });
-      body = tops.length ? '<div class="bt-thread">' + tops.map(function (c) {
-        var top = c.ghost ? '<article class="bt-c gone"><p>' + esc(t("hiddenParent")) + "</p></article>" : commentHtml(c, false);
-        var rs = (kids[c.id] || []).map(function (r) { return commentHtml(r, true); }).join("");
-        return '<div class="bt-group">' + top + (rs ? '<div class="bt-replies">' + rs + "</div>" : "") + "</div>";
-      }).join("") + "</div>" : '<p class="bt-muted">' + esc(t("empty")) + "</p>";
-    }
-    return '<div class="bt-bar"><button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>" +
-      '<header class="bt-head"><p class="eyebrow">' + esc(t({ measure: "kMeasure", person: "kPerson", municipality: "kMunicipality" }[tp.kind])) + '</p><h2 id="bateyT">' + esc(tp.title) + "</h2>" +
-      (tp.sub ? '<p class="bt-lede">' + esc(tp.sub) + "</p>" : "") + "</header>" + composer() + body + foot();
+  function threadHtml() {
+    var byId = {}, tops = [], kids = {};
+    S.comments.forEach(function (c) { byId[c.id] = c; });
+    S.comments.forEach(function (c) { if (c.parent_id == null) tops.push(c); else (kids[c.parent_id] = kids[c.parent_id] || []).push(c); });
+    Object.keys(kids).forEach(function (p) { if (!byId[p]) tops.push({ id: +p, ghost: true, source_tier: -1, useful_count: 0, created_at: kids[p][0].created_at }); });
+    tops = tops.filter(function (c) { return c.status !== "deleted" || kids[c.id]; });
+    tops.sort(function (a, b) { return (b.source_tier - a.source_tier) || (b.useful_count - a.useful_count) || (a.created_at < b.created_at ? 1 : -1); });
+    if (!tops.length) return '<p class="bt-muted">' + esc(t("empty")) + "</p>";
+    return '<div class="bt-thread">' + tops.map(function (c) {
+      var top = c.ghost ? '<article class="bt-c gone"><p>' + esc(t("hiddenParent")) + "</p></article>" : commentHtml(c, false);
+      var rs = (kids[c.id] || []).map(function (r) { return commentHtml(r, true); }).join("");
+      return '<div class="bt-group">' + top + (rs ? '<div class="bt-replies">' + rs + "</div>" : "") + "</div>";
+    }).join("") + "</div>";
   }
-
+  function viewTopic() {
+    if (S.error) return backBar() + failBox();
+    if (!S.topic) return backBar() + loadingP();
+    var tp = S.topic, u = me(), mod = isMod() && u && tp.created_by !== u.id;
+    var links = tp.links.map(function (l) { return linkChip(l, mod); }).join("");
+    var tie = "";
+    if (u && tp.status === "visible") {
+      tie = S.tieOpen ? '<form class="bt-form" data-form="tie"><fieldset><legend>' + esc(t("tie")) + "</legend>" + tieFields(S.draft) + '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("tieAdd")) + '</button><button class="btn" type="button" data-act="untie">' + esc(t("cancel")) + '</button></div><p class="bt-err" role="alert" hidden></p></fieldset></form>'
+        : '<button type="button" class="bt-link" data-act="tie">+ ' + esc(t("tie")) + "</button>";
+    }
+    return backBar() +
+      '<header class="bt-head"><p class="eyebrow">' + esc(tp.municipality || t("pais")) + " · " + esc(kindOf(tp.links)) + '</p><h2 id="bateyT">' + esc(tp.title) + "</h2>" +
+      (tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") + "</header>" +
+      (tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
+      (links ? '<div class="bt-links">' + links + "</div>" : "") + tie +
+      (S.modFor === "topic" ? reasonForm("modtopic", tp.id) : mod && tp.status === "visible" ? '<div class="bt-modbar"><button type="button" data-act="modtopic">' + esc(t("hideTopic")) + "</button></div>" : "") +
+      '<p class="bt-sec">' + esc(t("comments")) + " · " + esc(nfmt(tp.comments || 0)) + "</p>" +
+      (tp.status === "visible" ? composer() : "") + threadHtml() + foot();
+  }
+  function viewLaw() {
+    if (S.error) return backBar() + failBox();
+    if (!S.law) return backBar() + loadingP();
+    var m = S.law, title = (lang() === "en" && m.title_en) || m.title_es, src = m.sources && m.sources.url;
+    return backBar() +
+      '<header class="bt-head"><p class="eyebrow">' + esc(t("kLaw")) + (m.law_number ? " · " + esc(m.code) : "") + '</p><h2 id="bateyT">' + esc(lawLabel(m)) + '</h2><p class="bt-lede">' + esc(title) + "</p>" +
+      (src ? '<p class="bt-lede"><a class="bt-link" href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(t("ficha")) + " ↗</a></p>" : "") + "</header>" +
+      '<p class="bt-sec">' + esc(t("lawTopics")) + "</p>" +
+      (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("lawNone")) + "</p>") +
+      '<button type="button" class="btn primary bt-new" data-act="lawnew">+ ' + esc(t("lawNew")) + "</button>" + foot();
+  }
   function viewLog() {
-    var body = S.error ? failBox() : S.loading ? '<p class="bt-muted">' + esc(t("loading")) + "</p>" :
+    var body = S.error ? failBox() : S.loading ? loadingP() :
       S.log.length ? '<ol class="bt-log">' + S.log.map(function (x) {
-        return "<li><b>" + esc(t("a_" + x.action)) + "</b>" + (x.comment_id ? " · " + esc(t("logComment", { n: x.comment_id })) : "") +
-          " · " + esc(t("r_" + x.reason)) + '<time datetime="' + esc(x.at) + '">' + esc(fmtDate(x.at)) + "</time>" +
-          (x.note ? "<p>" + esc(x.note) + "</p>" : "") + "</li>";
+        var what = x.link_id ? t("logL", { n: x.link_id }) : x.comment_id ? t("logC", { n: x.comment_id }) : x.topic_id ? t("logT", { n: x.topic_id }) : "";
+        return "<li><b>" + esc(t("a_" + x.action)) + "</b>" + (what ? " · " + esc(what) : "") + " · " + esc(t("r_" + x.reason)) +
+          '<time datetime="' + esc(x.at) + '">' + esc(fmtDate(x.at)) + "</time>" + (x.note ? "<p>" + esc(x.note) + "</p>" : "") + "</li>";
       }).join("") + "</ol>" : '<p class="bt-muted">' + esc(t("logEmpty")) + "</p>";
-    return '<div class="bt-bar"><button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>" +
-      '<header class="bt-head"><p class="eyebrow">' + esc(t("title")) + '</p><h2 id="bateyT">' + esc(t("logTitle")) + '</h2><p class="bt-lede">' + esc(t("logLede")) + "</p></header>" + body;
+    return backBar() + '<header class="bt-head"><p class="eyebrow">' + esc(t("title")) + '</p><h2 id="bateyT">' + esc(t("logTitle")) + '</h2><p class="bt-lede">' + esc(t("logLede")) + "</p></header>" + body;
   }
 
   function render() {
     if (!el) return;
-    var f = doc.activeElement && doc.activeElement.id === "btFind", pos = f ? doc.activeElement.selectionStart : 0;
-    var draft = el.querySelector("#btBody"), src = el.querySelector("#btSrc");
-    var keep = draft ? [draft.value, src && src.value] : null;
-    el.innerHTML = S.view === "thread" ? viewThread() : S.view === "log" ? viewLog() : viewList();
+    var ae = doc.activeElement, fid = ae && el.contains(ae) && ae.id, pos = fid && ae.selectionStart;
+    var draft = el.querySelector("#btBody"), src = el.querySelector("#btSrc"), keep = draft ? [draft.value, src && src.value] : null;
+    syncDraft();
+    el.innerHTML = { topic: viewTopic, law: viewLaw, "new": viewNew, log: viewLog }[S.view] ? { topic: viewTopic, law: viewLaw, "new": viewNew, log: viewLog }[S.view]() : viewFeed();
     if (keep && el.querySelector("#btBody")) { el.querySelector("#btBody").value = keep[0]; if (el.querySelector("#btSrc")) el.querySelector("#btSrc").value = keep[1] || ""; }
-    if (f) { var i = el.querySelector("#btFind"); i.focus(); try { i.setSelectionRange(pos, pos); } catch (x) {} }
+    if (fid && el.querySelector("#" + fid)) { var i = el.querySelector("#" + fid); i.focus(); try { if (pos != null) i.setSelectionRange(pos, pos); } catch (x) {} }
+  }
+  // Guarda lo escrito en el formulario de tema/enlace antes de redibujar
+  function syncDraft() {
+    var f = el && el.querySelector("form[data-form=topic], form[data-form=tie]"), d = S.draft;
+    if (!f || !d) return;
+    ["title", "summary", "evTitle", "evOn", "evUrl"].forEach(function (k) { if (f.elements[k]) d[k] = f.elements[k].value; });
+    if (f.elements.muni) d.muni = f.elements.muni.value;
+    if (f.elements.btLawQ) d.lawq = f.elements.btLawQ.value;
   }
 
   // ------------------------------------------------------------------
-  // Acciones
+  // Navegación y acciones
   // ------------------------------------------------------------------
-  function open(kind, key) {
-    var L = S.lists && S.lists[kind], it = L && L.filter(function (x) { return String(x.key) === String(key); })[0];
-    S.topic = { kind: kind, key: key, title: it ? it.title : String(key), sub: it ? it.sub : "" };
-    S.view = "thread"; S.comments = []; S.replyTo = S.reportFor = S.modFor = S.sent = null;
+  function go(view, loader) {
+    S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics });
+    S.view = view; S.error = null; S.replyTo = S.reportFor = S.modFor = S.sent = null; S.tieOpen = false;
     root.scrollTo(0, 0);
-    return run(loadThread());
+    return loader ? run(loader) : (render(), Promise.resolve());
   }
   function back() {
-    var was = S.view; S.view = "list"; S.error = null; render();
-    if (was === "thread") loadLists().then(render, function () {});
+    var p = S.stack.pop() || { view: "feed" };
+    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.error = null; S.modFor = S.reportFor = null;
+    if (S.view === "feed") return run(loadFeed());
+    if (S.view === "topic" && S.topic) return run(loadTopic(S.topic.id));
+    if (S.view === "law" && S.law) return run(loadLaw(S.law.id));
+    render();
   }
-  function post(form) {
-    var errEl = form.querySelector(".bt-err"), body = form.body.value.trim(), src = form.src.value.trim();
-    function err(m) { errEl.textContent = m; errEl.hidden = false; }
-    if (body.length < 2) return err(t("errShort"));
-    if (src && !/^https?:\/\/\S+$/i.test(src)) return err(t("errUrl"));
-    var row = { kind: S.topic.kind, body: body };
-    row[TOPIC_COL[S.topic.kind]] = S.topic.key;
+  function openTopic(id) { S.topic = null; return go("topic", loadTopic(id)); }
+  function openLaw(id) { S.law = null; return go("law", loadLaw(id)); }
+  function newDraft(law) {
+    S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : "", summary: "", scope: S.scope, muni: S.pueblo,
+      tie: law ? "law" : "none", law: law || null, lawq: "" };
+    return go("new", loadMeasures());
+  }
+
+  function readTie(f, d) {
+    if (d.tie === "law") { if (!d.law) return { err: t("errLaw") }; return { measure: d.law.id }; }
+    if (d.tie === "event") {
+      var ti = f.evTitle.value.trim(), on = f.evOn.value, u = f.evUrl.value.trim();
+      if (ti.length < 3 || !on || !u) return { err: t("errEvent") };
+      if (!/^https?:\/\/\S+$/i.test(u)) return { err: t("errUrl") };
+      return { evTitle: ti, evOn: on, evUrl: u };
+    }
+    return {};
+  }
+  function showErr(f, m) { var e = f.querySelector(".bt-err"); e.textContent = m; e.hidden = false; }
+  function submitTopic(f) {
+    syncDraft();
+    var d = S.draft, title = f.title.value.trim(), muni = d.scope === "pueblo" ? (f.muni && f.muni.value) : null;
+    if (title.length < 5 || title.length > 140) return showErr(f, t("errTitle"));
+    if (d.scope === "pueblo" && !muni) return showErr(f, t("errPueblo"));
+    var tie = readTie(f, d); if (tie.err) return showErr(f, tie.err);
+    var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("creating");
+    rest("rpc/create_topic", { method: "POST", body: { p_title: title, p_summary: f.summary.value.trim() || null, p_municipality: muni || null,
+      p_measure_id: tie.measure || null, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null } })
+      .then(function (id) {
+        if (muni) { S.scope = "pueblo"; S.pueblo = muni; } else S.scope = "pais";
+        store("bt-scope", S.scope); if (muni) store("bt-pueblo", muni);
+        S.stack = [{ view: "feed" }]; S.view = "topic"; S.topic = null; S.draft = null;
+        return run(loadTopic(id));
+      }, function (e) { btn.disabled = false; btn.textContent = t("create"); showErr(f, errMsg(e)); });
+  }
+  function submitTie(f) {
+    syncDraft();
+    var d = S.draft, tie = readTie(f, d); if (tie.err) return showErr(f, tie.err);
+    var row = tie.measure ? { topic_id: S.topic.id, kind: "law", measure_id: tie.measure } : { topic_id: S.topic.id, kind: "event", title: tie.evTitle, happened_on: tie.evOn, url: tie.evUrl };
+    f.querySelector("[type=submit]").disabled = true;
+    rest("topic_links", { method: "POST", body: row, prefer: "return=minimal" }).then(function () { S.tieOpen = false; S.draft = null; return loadTopic(S.topic.id); })
+      .then(render, function (e) { f.querySelector("[type=submit]").disabled = false; showErr(f, errMsg(e)); });
+  }
+  function post(f) {
+    var body = f.body.value.trim(), src = f.src.value.trim();
+    if (body.length < 2) return showErr(f, t("errShort"));
+    if (src && !/^https?:\/\/\S+$/i.test(src)) return showErr(f, t("errUrl"));
+    var row = { topic_id: S.topic.id, body: body };
     if (src) row.source_url = src;
     if (S.replyTo) row.parent_id = S.replyTo;
-    var btn = form.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
+    var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
     rest("comments", { method: "POST", body: row, prefer: "return=minimal" }).then(function () {
-      form.body.value = ""; form.src.value = ""; S.replyTo = null;
-      return loadThread();
-    }).then(render, function (e) { btn.disabled = false; btn.textContent = t("send"); err(errMsg(e)); });
+      f.body.value = ""; f.src.value = ""; S.replyTo = null; return loadTopic(S.topic.id);
+    }).then(render, function (e) { btn.disabled = false; btn.textContent = t("send"); showErr(f, errMsg(e)); });
   }
+  function submitReason(f) {
+    var kind = f.dataset.form, id = +f.dataset.id, reason = f.reason.value, note = f.note.value.trim() || null, p;
+    if (kind === "report") p = rest("comment_reports", { method: "POST", body: { comment_id: id, reason: reason, note: note }, prefer: "return=minimal" });
+    else if (kind === "modtopic") p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_topic: id, p_note: note } });
+    else if (kind === "modlink") p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_link: id, p_note: note } });
+    else p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_comment: id, p_note: note } });
+    f.querySelector("[type=submit]").disabled = true;
+    p.then(function () {
+      S.reportFor = S.modFor = null; S.sent = kind === "report" ? id : null;
+      return kind === "report" ? null : loadTopic(S.topic.id);
+    }).then(render, function (e) {
+      if (kind === "report" && e && /duplicate|23505|409/.test(String(e.message) + e.code)) { S.reportFor = null; S.sent = id; return render(); }
+      f.querySelector("[type=submit]").disabled = false; S.error = errMsg(e); render();
+    });
+  }
+  function needAuth() { if (me()) return false; var A = auth(); if (A && A.signIn) A.signIn(); return true; }
   function act(a, id, target) {
-    var u = me();
-    if (a === "signin") { var A = auth(); if (A && A.signIn) A.signIn(); return; }
-    if (a === "back") return back();
-    if (a === "retry") { S.error = null; return S.view === "thread" ? run(loadThread()) : S.view === "log" ? run(loadLog()) : run(loadLists()); }
-    if (a === "more") { S.limit += 40; return render(); }
-    if (a === "log") { S.view = "log"; root.scrollTo(0, 0); return run(loadLog()); }
-    if (a === "noreply") { S.replyTo = null; return render(); }
-    if (a === "cancel") { S.reportFor = S.modFor = null; return render(); }
-    if (!u) { var B = auth(); if (B && B.signIn) B.signIn(); return; }
+    switch (a) {
+      case "signin": var A = auth(); if (A && A.signIn) A.signIn(); return;
+      case "back": return back();
+      case "retry": S.error = null; return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "log" ? run(loadLog()) : run(loadFeed());
+      case "more": S.limit += 30; return render();
+      case "log": return go("log", loadLog());
+      case "topic": return openTopic(id);
+      case "law": return openLaw(id);
+      case "new": return newDraft(null);
+      case "lawnew": return newDraft(S.law);
+      case "noreply": S.replyTo = null; return render();
+      case "cancel": S.reportFor = S.modFor = null; return render();
+      case "pick": S.draft.law = (S.measures || []).filter(function (m) { return m.id === id; })[0] || null; return render();
+      case "unpick": S.draft.law = null; return render();
+      case "tie": if (needAuth()) return; S.tieOpen = true; S.draft = { mode: "tie", tie: "law", law: null, lawq: "" }; render(); return loadMeasures().then(render, render);
+      case "untie": S.tieOpen = false; S.draft = null; return render();
+      case "modtopic": S.modFor = "topic"; return render();
+      case "unlink": S.modFor = null; return render(), showLinkMod(id);
+    }
+    if (needAuth()) return;
     if (a === "reply") { S.replyTo = id; render(); var tx = el.querySelector("#btBody"); if (tx) { tx.focus(); tx.scrollIntoView({ block: "center" }); } return; }
     if (a === "report") { S.reportFor = id; S.modFor = S.sent = null; return render(); }
     if (a === "mod") { S.modFor = id; S.reportFor = S.sent = null; return render(); }
@@ -431,65 +654,61 @@
       target.disabled = true;
       var p = on ? rest("comment_votes?comment_id=eq." + id, { method: "DELETE" }) : rest("comment_votes", { method: "POST", body: { comment_id: id }, prefer: "return=minimal" });
       return p.then(function () { if (on) delete S.mine[id]; else S.mine[id] = 1; if (c) c.useful_count += on ? -1 : 1; render(); },
-        function (e) { target.disabled = false; S.error = null; root.console && console.warn(errMsg(e)); render(); });
+        function (e) { target.disabled = false; if (root.console) console.warn(errMsg(e)); });
     }
-    if (a === "del") {
-      return rest("rpc/delete_my_comment", { method: "POST", body: { p_id: id } }).then(loadThread).then(render, function (e) { S.error = errMsg(e); render(); });
-    }
+    if (a === "del") return rest("rpc/delete_my_comment", { method: "POST", body: { p_id: id } }).then(function () { return loadTopic(S.topic.id); }).then(render, function (e) { S.error = errMsg(e); render(); });
   }
-  function submitReason(form) {
-    var id = +form.dataset.id, reason = form.reason.value, note = form.note.value.trim() || null, p;
-    if (form.dataset.form === "report") p = rest("comment_reports", { method: "POST", body: { comment_id: id, reason: reason, note: note }, prefer: "return=minimal" });
-    else p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_comment: id, p_note: note } });
-    form.querySelector("[type=submit]").disabled = true;
-    p.then(function () {
-      var wasReport = form.dataset.form === "report";
-      S.reportFor = S.modFor = null; S.sent = wasReport ? id : null;
-      return wasReport ? null : loadThread();
-    }).then(render, function (e) {
-      // Un segundo reporte de la misma persona choca con la regla «uno por persona»: se trata como enviado
-      if (e && (e.code === "23505" || /duplicate|409/.test(String(e.message)))) { S.reportFor = null; S.sent = id; return render(); }
-      form.querySelector("[type=submit]").disabled = false; S.error = errMsg(e); render();
-    });
+  // Moderación de un enlace: el formulario va debajo de los enlaces
+  function showLinkMod(id) {
+    var box = el.querySelector(".bt-links"); if (!box) return;
+    var wrap = doc.createElement("div"); wrap.innerHTML = reasonForm("modlink", id); box.parentNode.insertBefore(wrap.firstChild, box.nextSibling);
   }
 
   // ------------------------------------------------------------------
   // Arranque
   // ------------------------------------------------------------------
   function mount(node) {
-    addCss(); el = node; el.classList.add("bt"); el.removeAttribute("aria-labelledby"); el.setAttribute("aria-labelledby", "bateyT");
+    addCss(); el = node; el.classList.add("bt");
     el.addEventListener("click", function (e) {
-      var k = e.target.closest("[data-kind]");
-      if (k) { S.kind = k.dataset.kind; S.q = ""; S.limit = 40; return render(); }
-      var tp = e.target.closest(".bt-topic");
-      if (tp) { var key = tp.dataset.key; return open(S.kind, S.kind === "municipality" ? key : +key); }
+      var sc = e.target.closest("[data-scope]");
+      if (sc) { S.scope = sc.dataset.scope; store("bt-scope", S.scope); S.q = ""; S.limit = 30; return run(loadFeed()); }
       var b = e.target.closest("[data-act]");
-      if (b) { e.preventDefault(); act(b.dataset.act, b.dataset.id ? +b.dataset.id : null, b); }
+      if (b) { e.preventDefault(); e.stopPropagation(); act(b.dataset.act, b.dataset.id ? +b.dataset.id : null, b); }
     });
-    el.addEventListener("input", function (e) { if (e.target.id === "btFind") { S.q = e.target.value; S.limit = 40; render(); } });
+    el.addEventListener("keydown", function (e) {
+      var c = e.target.closest && e.target.closest(".bt-card");
+      if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openTopic(+c.dataset.id); }
+    });
+    el.addEventListener("input", function (e) {
+      if (e.target.id === "btFind") { S.q = e.target.value; S.limit = 30; return render(); }
+      if (e.target.id === "btLawQ") { S.draft.lawq = e.target.value; return render(); }
+    });
+    el.addEventListener("change", function (e) {
+      var n = e.target.name;
+      if (e.target.id === "btPueblo") { S.pueblo = e.target.value; store("bt-pueblo", S.pueblo); return run(loadFeed()); }
+      if (S.draft && (n === "scope" || n === "tie")) { syncDraft(); S.draft[n] = e.target.value; render(); if (n === "tie" && e.target.value === "law") loadMeasures().then(render, render); }
+    });
     el.addEventListener("submit", function (e) {
       var f = e.target; e.preventDefault();
-      if (f.dataset.form === "post") post(f); else submitReason(f);
+      if (f.dataset.form === "post") post(f);
+      else if (f.dataset.form === "topic") submitTopic(f);
+      else if (f.dataset.form === "tie") submitTie(f);
+      else submitReason(f);
     });
-    // Cambio de idioma de la página (index.html cambia <html lang>)
-    if (root.MutationObserver) new MutationObserver(function () { if (S.lists) loadLists().then(render, render); else render(); })
-      .observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    // Cambio de sesión: los votos propios y los botones dependen de ella
-    root.addEventListener("batey:auth", function () { if (S.view === "thread") loadThread().then(render, render); else render(); });
+    if (root.MutationObserver) new MutationObserver(render).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    root.addEventListener("batey:auth", function () { if (S.view === "topic" && S.topic) loadTopic(S.topic.id).then(render, render); else render(); });
     render();
     // Se carga al abrir la pestaña por primera vez, para no pesar en la portada
     var started = false;
-    function maybeStart() {
-      if (started || doc.body.getAttribute("data-tab") !== "batey") return;
-      started = true; run(loadLists());
-    }
-    new (root.MutationObserver || function () { this.observe = function () {}; })(maybeStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
+    function maybeStart() { if (started || doc.body.getAttribute("data-tab") !== "batey") return; started = true; if (S.view === "feed") run(loadFeed()); }
+    if (root.MutationObserver) new MutationObserver(maybeStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
     maybeStart();
   }
 
   root.BateyConversaciones = {
-    // Para enlazar desde otras ventanas: BateyConversaciones.open("measure", 123)
-    open: function (kind, key) { return (S.lists ? Promise.resolve() : loadLists()).then(function () { return open(kind, key); }); },
+    // Desde la lista de leyes de Gobierno: muestra los temas que citan la ley
+    openLaw: function (measureId) { S.stack = []; S.view = "feed"; return openLaw(measureId); },
+    openTopic: function (id) { S.stack = []; S.view = "feed"; return openTopic(id); },
     _state: S
   };
   function boot() { var n = doc.getElementById("batey"); if (n) mount(n); }

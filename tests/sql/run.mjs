@@ -227,6 +227,99 @@ await ok("el bucket de documentos es público y solo acepta PDF", async () => {
 await fails("nadie escribe directamente en los documentos", () =>
   as(E, "insert into public.measure_documents (measure_id, doc_type, title_es, title_en, event_on, storage_path, file_name, sha256, bytes, source_id) select id, 'other', 'x', 'x', '2025-01-01', 'medidas/x.pdf', 'x.pdf', repeat('a', 64), 1, source_id from public.measures limit 1"));
 
+console.log("\nEl Batey: conversaciones y moderación");
+const M = await mk("Moderadora"), U2 = await mk("Vecina");
+await as(A, "select public.grant_role($1, 'moderator')", [M]);
+const law = (await owner("select id from public.measures where law_number = '1-2025'")).rows[0].id;
+const per = (await owner("select id from public.people order by id limit 1")).rows[0].id;
+let c1, c2, c3;
+await fails("sin sesión no se comenta", () =>
+  as(null, "insert into public.comments (kind, measure_id, body) values ('measure', $1, 'Hola')", [law]));
+await ok("una persona comenta una ley y la prioridad la calcula la base", async () => {
+  c1 = (await as(U, "insert into public.comments (kind, measure_id, body, source_url) values ('measure', $1, '  Resumen del texto aprobado.  ', 'https://sutra.oslpr.org/prontuarios/leyes-aprobadas/153232') returning id", [law])).rows[0].id;
+  c2 = (await as(U2, "insert into public.comments (kind, measure_id, body, source_url) values ('measure', $1, 'Lo leí en la prensa.', 'https://example.com/nota') returning id", [law])).rows[0].id;
+  c3 = (await as(U2, "insert into public.comments (kind, measure_id, body) values ('measure', $1, 'Opinión sin fuente.') returning id", [law])).rows[0].id;
+  const r = (await as(null, "select id, body, source_tier t from public.comments where measure_id = $1 order by source_tier desc, id", [law])).rows;
+  eq(r.map((x) => [x.id, x.t]), [[c1, 2], [c2, 1], [c3, 0]], "prioridad");
+  eq(r[0].body, "Resumen del texto aprobado.", "texto recortado");
+});
+await ok(".gov y subdominios de la lista cuentan como fuente oficial", async () => {
+  const id = (await as(U, "insert into public.comments (kind, person_id, body, source_url) values ('person', $1, 'Perfil oficial.', 'https://www.senado.pr.gov/perfil') returning source_tier t", [per])).rows[0].t;
+  eq(id, 2, "senado.pr.gov");
+  eq((await as(U, "insert into public.comments (kind, municipality, body, source_url) values ('municipality', 'Mayagüez', 'Dato.', 'https://fakegov.com/x') returning source_tier t")).rows[0].t, 1, "fakegov.com no es .gov");
+});
+await fails("el cliente no decide prioridad ni votos", () =>
+  as(U, "insert into public.comments (kind, measure_id, body, source_tier, useful_count) values ('measure', $1, 'Truco', 2, 99)", [law]));
+await fails("un municipio inexistente se rechaza", () =>
+  as(U, "insert into public.comments (kind, municipality, body) values ('municipality', 'Atlantis', 'Hola')"));
+await fails("un comentario apunta a un solo tema", () =>
+  as(U, "insert into public.comments (kind, measure_id, person_id, body) values ('measure', $1, $2, 'Hola')", [law, per]));
+await ok("se responde a un comentario en el mismo hilo", async () => {
+  await as(U2, "insert into public.comments (kind, measure_id, parent_id, body) values ('measure', $1, $2, 'Gracias por la fuente.')", [law, c1]);
+});
+await fails("una respuesta no cambia de hilo", () =>
+  as(U2, "insert into public.comments (kind, person_id, parent_id, body) values ('person', $1, $2, 'Fuera de lugar')", [per, c1]), "mismo hilo");
+await fails("nadie edita comentarios ajenos ni propios directamente", async () => {
+  const r = await as(U, "update public.comments set body = 'X' where id = $1", [c1]);
+  if (r.affectedRows === 0) throw new Error("bloqueado");
+});
+
+await ok("votar «útil» suma una vez por persona y se puede quitar", async () => {
+  await as(U2, "insert into public.comment_votes (comment_id) values ($1)", [c1]);
+  await as(M, "insert into public.comment_votes (comment_id) values ($1)", [c1]);
+  eq((await as(null, "select useful_count n from public.comments where id = $1", [c1])).rows[0].n, 2, "útiles");
+  await as(M, "delete from public.comment_votes where comment_id = $1", [c1]);
+  eq((await as(null, "select useful_count n from public.comments where id = $1", [c1])).rows[0].n, 1, "útiles tras quitar");
+});
+await fails("no se vota dos veces", () => as(U2, "insert into public.comment_votes (comment_id) values ($1)", [c1]));
+await fails("no se vota «útil» lo propio", () => as(U, "insert into public.comment_votes (comment_id) values ($1)", [c1]), "propio");
+await ok("los votos de cada persona son privados", async () => {
+  eq((await as(null, "select count(*)::int n from public.comment_votes")).rows[0].n, 0, "votos visibles al público");
+  eq((await as(U, "select count(*)::int n from public.comment_votes")).rows[0].n, 0, "votos ajenos visibles");
+});
+
+await ok("un reporte lo ven solo quien reporta y moderación", async () => {
+  await as(U, "insert into public.comment_reports (comment_id, reason, note) values ($1, 'false_info', 'Dato falso')", [c3]);
+  eq((await as(null, "select count(*)::int n from public.comment_reports")).rows[0].n, 0, "público");
+  eq((await as(U2, "select count(*)::int n from public.comment_reports")).rows[0].n, 0, "autora del comentario");
+  eq((await as(M, "select count(*)::int n from public.comment_reports")).rows[0].n, 1, "moderación");
+});
+await fails("un usuario común no modera", () => as(U, "select public.moderate('hide', 'spam', $1)", [c3]), "Solo un moderador");
+await ok("moderación oculta un comentario y queda en el registro público", async () => {
+  await as(M, "select public.moderate('hide', 'false_info', $1, null, 'Cifra sin fuente que contradice el acta')", [c3]);
+  eq((await as(null, "select count(*)::int n from public.comments where id = $1", [c3])).rows[0].n, 0, "oculto al público");
+  eq((await as(U2, "select status::text s from public.comments where id = $1", [c3])).rows[0].s, "hidden", "su autora lo ve como oculto");
+  const log = (await as(null, "select action::text a, comment_id c, target_user u, reason::text r from public.moderation_log")).rows;
+  eq(log, [{ a: "hide", c: c3, u: U2, r: "false_info" }], "registro");
+  eq((await as(M, "select count(*)::int n from public.comment_reports where resolved_at is null")).rows[0].n, 0, "reportes resueltos");
+});
+await ok("el texto oculto no aparece en el historial público", async () => {
+  eq((await as(null, "select count(*)::int n from public.audit_log where table_name = 'comments'")).rows[0].n, 0, "comentarios en audit_log");
+});
+await fails("el registro de moderación no se borra", () => owner("delete from public.moderation_log"), "solo escritura");
+await ok("una cuenta suspendida no comenta ni vota; al levantarla, sí", async () => {
+  await as(M, "select public.moderate('suspend', 'harassment', null, $1, 'Insultos repetidos', now() + interval '7 days')", [U2]);
+  let blocked = false;
+  try { await as(U2, "insert into public.comments (kind, measure_id, body) values ('measure', $1, 'Hola')", [law]); } catch (e) { blocked = e.message.includes("suspendida"); }
+  if (!blocked) throw new Error("comentó suspendida");
+  await as(M, "select public.moderate('unsuspend', 'other', null, $1, 'Apelación aceptada')", [U2]);
+  await as(U2, "insert into public.comments (kind, measure_id, body) values ('measure', $1, 'He vuelto.')", [law]);
+});
+await ok("su autor borra su comentario y queda solo la marca", async () => {
+  await as(U, "select public.delete_my_comment($1)", [c1]);
+  eq((await as(null, "select status::text s, body, source_url from public.comments where id = $1", [c1])).rows[0], { s: "deleted", body: "[eliminado]", source_url: null }, "borrado");
+});
+await fails("nadie borra el comentario de otro", () => as(U, "select public.delete_my_comment($1)", [c2]), "no es tuyo");
+await ok("el conteo por hilo cuenta solo lo visible", async () => {
+  const n = (await as(null, "select comments n from public.conversation_counts where measure_id = $1", [law])).rows[0].n;
+  eq(n, 3, "comentarios visibles en el hilo (c2, respuesta, «He vuelto»)");
+});
+await ok("las funciones internas de conversaciones no se llaman por la API", async () => {
+  for (const f of ["comments_before_insert()", "comment_votes_guard()", "comment_votes_count()", "source_tier(text)", "is_suspended(uuid)"])
+    for (const r of ["anon", "authenticated"])
+      if ((await owner(`select has_function_privilege('${r}', 'public.${f}', 'execute') p`)).rows[0].p) throw new Error(`${r} puede ejecutar ${f}`);
+});
+
 console.log("\nEliminar cuenta");
 await ok("una persona elimina su propia cuenta y el historial se conserva", async () => {
   await as(E, "select public.delete_my_account()");

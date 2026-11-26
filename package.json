@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:db": "node tests/sql/run.mjs"
+    "test:db": "node tests/sql/run.mjs",
+    "comparar:supabase": "NODE_USE_ENV_PROXY=1 node scripts/comparar-supabase.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.0"

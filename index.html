@@ -947,8 +947,27 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 .einfo.idle:empty, .emapcard .sidecol:has(> .einfo.idle:empty) { display: none; }
 .hxsf { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
 .hxsf .sfb { font-size: 12px; white-space: nowrap; }
+/* barra de pestañas inferior (como en las apps de teléfono) */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(252,251,247,.97); border-top: 1px solid var(--rule2); padding: 4px max(8px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); box-shadow: 0 -4px 16px rgba(24,33,46,.06); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tabbar button { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; color: var(--muted); font-size: 11.5px; font-weight: 500; text-align: center; -webkit-tap-highlight-color: transparent; }
+.tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar button[aria-current="page"] { color: var(--navy); font-weight: 600; }
+.tabbar button[aria-current="page"] svg { stroke-width: 2.2; }
+.tabbar button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
+body[data-tab="gov"] .tab-eco, body[data-tab="gov"] .tab-batey,
+body[data-tab="eco"] .tab-gov, body[data-tab="eco"] .tab-batey,
+body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none !important; }
+.batey { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.batey h2 { margin: 0; } .batey p { margin: 0; color: var(--ink2); max-width: 60ch; }
+@media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 420px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
 </style>
 
+<nav class="tabbar" aria-label="Sections">
+  <button type="button" data-tab="gov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2.5 9.5 12 3l9.5 6.5z"/></svg><span data-i18n="tabGov">Government</span></button>
+  <button type="button" data-tab="eco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/></svg><span data-i18n="tabEco">Structure</span></button>
+  <button type="button" data-tab="batey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm15 4h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg><span data-i18n="tabBatey">El Batey</span></button>
+</nav>
 <div class="wrap">
   <header class="masthead">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
@@ -960,9 +979,15 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 
   <section class="elec" id="elec"></section>
 
-  <section class="ecoentry" id="ecoentry">
+  <section class="ecoentry tab-eco" id="ecoentry">
     <div><p class="eyebrow" data-i18n="ecoEyebrow">History and economy</p><h3 data-i18n="ecoTitle">Puerto Rico's economic and political timeline</h3><p class="note" data-i18n="ecoSub">Population, income, debt, governors, disasters, laws and federal aid since 1947, on one interactive chart.</p></div>
     <button class="btn primary" type="button" id="ecoOpen" data-i18n="ecoOpen">Open charts and analysis</button>
+  </section>
+
+  <section class="batey tab-batey" id="batey" aria-labelledby="bateyT">
+    <p class="eyebrow" data-i18n="bateySoon">Coming soon</p>
+    <h2 id="bateyT" data-i18n="tabBatey">El Batey</h2>
+    <p data-i18n="bateyP">A space for citizens to talk about laws, legislators and municipalities, with priority for comments that cite reputable sources.</p>
   </section>
 
   <div class="ecowin" id="ecowin" role="dialog" aria-modal="true" aria-labelledby="ecoT" hidden>
@@ -3053,7 +3078,7 @@ function openHx(kind, from, opts) {
     var key = '<p class="ekey"><span><i class="ln"></i>' + kx("elecKeySen") + '</span>' + (showH ? '<span><i class="ln2"></i>' + kx("elecKeyHouse") + '</span><span><i class="dt"></i>' + kx("elecKeyDots") + '</span>' : '') + '</p>';
     var seg = '<div class="seg" role="group" aria-label="' + esc(tt("elecMode")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("elecMapSen")) + '</button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("elecMapHouse")) + '</button></div>';
     el.setAttribute("aria-label", tt("elecEyebrow"));
-    el.innerHTML = termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool"><span class="tlbl">' + esc(tt("elecDistLbl")) + '</span>' + seg + '</div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + (ELEC.term === "2025" && D.org ? orgChart() : '') + '</div>';
+    el.innerHTML = '<div class="tab-gov">' + termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool"><span class="tlbl">' + esc(tt("elecDistLbl")) + '</span>' + seg + '</div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
     var tc2 = el.querySelector(".tchips"); if (tc2) tc2.scrollLeft = keepScroll;
     elecSet(); orgMount(); applyOrgFilter();
   }
@@ -3252,6 +3277,18 @@ function openHx(kind, from, opts) {
     applyStatic(); buildControls(); view.a = AXIS_MIN; view.b = AXIS_MAX + 1; fullRender();
     setTimeout(function () { setRange(1960, 2026); }, 450);
   }
+  // Pestañas inferiores: Gobierno, Estructura (organigrama y economía) y El Batey
+  var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey" };
+  function setTab(t, push) {
+    if (!TABS[t]) t = "gov";
+    document.body.setAttribute("data-tab", t);
+    Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    if (push !== false) { try { history.replaceState(null, "", TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
+  }
+  var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0];
+  setTab(hashTab || "gov", false);
+  document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
+  window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0]; if (k) setTab(k, false); });
   // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.
   (window.BATEY_READY || Promise.resolve()).then(init, init);
 })();

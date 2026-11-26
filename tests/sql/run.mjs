@@ -62,6 +62,28 @@ await fails("un usuario no cambia el nombre de otro", async () => {
   if (r.affectedRows === 0) throw new Error("bloqueado por RLS");
 });
 
+await ok("un nombre demasiado corto no impide registrarse", async () => {
+  const id = await mk("x");
+  const n = (await owner("select display_name from public.profiles where id = $1", [id])).rows[0].display_name;
+  if (!/^Usuario [0-9a-f]{8}$/.test(n)) throw new Error("nombre: " + n);
+});
+await ok("el nombre se limpia de espacios repetidos y caracteres de control", async () => {
+  const id = await mk("  Ana\u0007   del   Río ");
+  eq((await owner("select display_name from public.profiles where id = $1", [id])).rows[0].display_name, "Ana del Río", "registro");
+  await as(id, "update public.profiles set display_name = '  Ana   María  ' where id = $1", [id]);
+  eq((await owner("select display_name from public.profiles where id = $1", [id])).rows[0].display_name, "Ana María", "cambio");
+});
+await fails("un nombre de un carácter no se acepta al cambiarlo", async () => {
+  await as(U, "update public.profiles set display_name = ' a ' where id = $1", [U]);
+});
+await ok("cada persona cambia su propio nombre visible", async () => {
+  await as(U, "update public.profiles set display_name = 'Usuario' where id = $1", [U]);
+});
+await ok("el público no ve correos: el perfil solo tiene id, nombre y fecha", async () => {
+  const cols = (await as(null, "select * from public.profiles limit 1")).fields.map((f) => f.name);
+  eq(cols, ["id", "display_name", "created_at"], "columnas");
+});
+
 console.log("\nFuentes y datos");
 let srcId;
 await ok("una editora registra una fuente", async () => {
@@ -155,7 +177,7 @@ await ok("una ley que ya tenía votación se completa con SUTRA sin duplicarse",
 
 console.log("\nFunciones internas");
 await ok("el público y los usuarios no pueden llamar las funciones de los disparadores", async () => {
-  for (const f of ["audit_row()", "handle_new_user()", "audit_log_is_append_only()"])
+  for (const f of ["audit_row()", "handle_new_user()", "audit_log_is_append_only()", "profiles_clean_name()"])
     for (const r of ["anon", "authenticated"])
       if ((await owner(`select has_function_privilege('${r}', 'public.${f}', 'execute') p`)).rows[0].p) throw new Error(`${r} puede ejecutar ${f}`);
 });

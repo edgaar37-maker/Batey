@@ -857,6 +857,25 @@ html.hx-lock { overflow: hidden; }
 body.eco-open { overflow: hidden; }
 @media (max-width: 1099px) { body.panel-open .ecobody { padding-bottom: calc(var(--phs, 56vh) + 24px); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* documentos oficiales */
+.docl { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.docl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.docl li > div { display: flex; flex-direction: column; min-width: 0; flex: 1 1 200px; }
+.docl b { font-weight: 500; font-size: 13.5px; line-height: 1.35; }
+.docl small { color: var(--muted); font-size: 12px; }
+.docb { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.docb .btn { text-decoration: none; white-space: nowrap; }
+.btn.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
+.docv { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: var(--paper); }
+.docv-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--rule2); }
+.docv-h > div:first-child { min-width: 0; flex: 1 1 260px; }
+.docv-h h3 { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: 21px; letter-spacing: 0; text-transform: none; color: var(--ink); line-height: 1.2; }
+.docv-h .eyebrow { margin: 0 0 2px; }
+.docv-h small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.docv-p { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #525659; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; -webkit-overflow-scrolling: touch; }
+.docv-p canvas { display: block; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); max-width: 100%; }
+.docv-msg { color: #fff; font-size: 14px; margin: 24px 0; text-align: center; }
+.docv-msg a { color: #fff; }
 </style>
 
 <div class="wrap">
@@ -2005,6 +2024,7 @@ body.eco-open { overflow: hidden; }
     if (v.nv) { M.members.forEach(function (m) { var k = v.nv[m.name]; if (k) grp[k].push(m); }); s += '<h4>' + esc(tt("hbNamed")) + '</h4>'; ["y", "n", "ab"].forEach(function (k) { if (!grp[k].length) return; s += '<p class="note">' + esc(tt(k === "ab" ? "hbc_ab" : "vt_" + k)) + ' (' + grp[k].length + ')</p><ul class="hxlist">' + grp[k].map(function (m) { return '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></button></li>'; }).join("") + '</ul>'; }); }
     if (v.note_es) s += '<p class="note">' + esc(es ? v.note_es : v.note_en) + '</p>';
     s += '<p class="note">' + esc(tt("sources")) + ': ' + v.src.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + ' &#8599;</a>'; }).join(" · ") + '</p>';
+    s += docsHtml(v);
     return s;
   }
   function vtCount(v) { var c = { y: 0, n: 0, a: 0, x: 0 }, M = D.members["senate-" + ELEC.term]; (M ? M.members : []).forEach(function (m) { c[v.v[m.name] || "x"]++; }); return c; }
@@ -2015,13 +2035,83 @@ body.eco-open { overflow: hidden; }
     Array.prototype.forEach.call(vis.querySelectorAll("g.hxd"), function (g) { var it = H.data.items[+g.dataset.k], code = v && it && it.m ? vcode(v, it.m.name) : null; VK.forEach(function (k) { g.classList.toggle("v" + k, code === k); }); });
     Array.prototype.forEach.call(H.el.querySelectorAll("[data-hxvote]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.hxvote === H.vote)); });
   }
+  // Documentos oficiales (PDF) de una medida: ver dentro de la página y descargar
+  var DOCV = [];
+  function docSize(b) { return b >= 1048576 ? (b / 1048576).toLocaleString(lang === "es" ? "es-PR" : "en-US", { maximumFractionDigits: 1 }) + " MB" : Math.max(1, Math.round(b / 1024)).toLocaleString(lang === "es" ? "es-PR" : "en-US") + " KB"; }
+  function docDl(d) { return d.url + "?download=" + encodeURIComponent(d.file); }
+  function docsHtml(v) {
+    if (!v.docs || !v.docs.length) return "";
+    var es = lang === "es";
+    return '<h4>' + esc(tt("docsH", { n: v.docs.length })) + '</h4><ul class="docl">' + v.docs.map(function (d) {
+      var k = DOCV.push(d) - 1;
+      return '<li><div><b>' + esc(es ? d.title_es : d.title_en) + '</b><small>' + esc(fmtDate(d.date)) + ' · PDF · ' + esc(docSize(d.bytes)) + '</small></div><span class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button><a class="btn sm" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a></span></li>';
+    }).join("") + '</ul><p class="note">' + esc(tt("docNote")) + '</p>';
+  }
+  function docClose() { var o = document.querySelector(".docv"); if (o) o.remove(); document.removeEventListener("keydown", docKey, true); }
+  function docKey(e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); docClose(); } }
+  function docOpen(d) {
+    // Si la copia aún no está en Supabase Storage, se abre el original oficial
+    fetch(d.url, { method: "HEAD" }).then(function (r) { if (!r.ok) throw 0; show(); }, function () { window.open(d.original, "_blank", "noopener"); })
+      .catch(function () { window.open(d.original, "_blank", "noopener"); });
+    function show() {
+      docClose();
+      var es = lang === "es", o = document.createElement("div"), ttl = es ? d.title_es : d.title_en;
+      o.className = "docv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", ttl);
+      o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + esc(fmtDate(d.date)) + ' · ' + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a><a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a><button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div>';
+      document.body.appendChild(o);
+      o.querySelector("[data-docx]").focus();
+      document.addEventListener("keydown", docKey, true);
+      docRender(d, o);
+    }
+  }
+  // Dibuja el PDF con PDF.js (vendor/pdfjs): funciona igual en Safari, Chrome de Android y la app.
+  var PDFJS = null;
+  function pdfjs() {
+    if (PDFJS) return PDFJS;
+    PDFJS = new Promise(function (ok, ko) {
+      var sc = document.createElement("script"); sc.src = "vendor/pdfjs/pdf.min.js";
+      sc.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js"; ok(window.pdfjsLib); };
+      sc.onerror = function () { PDFJS = null; ko(new Error("pdf.js")); };
+      document.head.appendChild(sc);
+    });
+    return PDFJS;
+  }
+  function docRender(d, o) {
+    var box = o.querySelector(".docv-p");
+    pdfjs().then(function (lib) { return lib.getDocument({ url: d.url }).promise; }).then(function (pdf) {
+      if (!o.isConnected) return;
+      o.querySelector(".docv-n").textContent = tt("docPages", { n: pdf.numPages.toLocaleString(lang === "es" ? "es-PR" : "en-US") });
+      box.innerHTML = "";
+      var W = Math.min(box.clientWidth - 24, 960), dpr = Math.min(window.devicePixelRatio || 1, 2), slots = [];
+      for (var i = 1; i <= pdf.numPages; i++) { var c = document.createElement("canvas"); c.dataset.p = i; c.style.width = W + "px"; c.style.height = Math.round(W * 1.294) + "px"; box.appendChild(c); slots.push(c); }
+      function draw(c) {
+        if (c.dataset.done) return; c.dataset.done = 1;
+        pdf.getPage(+c.dataset.p).then(function (pg) {
+          var v1 = pg.getViewport({ scale: 1 }), sc = W / v1.width, vp = pg.getViewport({ scale: sc * dpr });
+          c.width = vp.width; c.height = vp.height; c.style.height = Math.round(v1.height * sc) + "px";
+          return pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+        });
+      }
+      if (window.IntersectionObserver) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { draw(e.target); io.unobserve(e.target); } }); }, { root: box, rootMargin: "600px 0px" }); slots.forEach(function (c) { io.observe(c); }); }
+      else slots.forEach(draw);
+    }).catch(function () {
+      if (!o.isConnected) return;
+      box.innerHTML = '<p class="docv-msg">' + esc(tt("docFail")) + ' <a href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a></p>';
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-docv]");
+    if (b) { e.preventDefault(); e.stopPropagation(); docOpen(DOCV[+b.dataset.docv]); return; }
+    if (e.target.closest && e.target.closest("[data-docx]")) docClose();
+  }, true);
+
   function vtDetail(i) {
     var v = D.senVotes.list[i], es = lang === "es", c = vtCount(v), M = D.members["senate-" + ELEC.term], grp = { y: [], n: [], a: [], x: [] };
     M.members.forEach(function (m) { grp[v.v[m.name] || "x"].push(m); });
     var s = '<button type="button" class="lnk hxback" data-hxvoff>&larr; ' + esc(tt("vtOff")) + '</button><p class="eyebrow">' + esc(tt("vtEyebrow")) + '</p><h4 class="hxname">' + esc(v.m) + '</h4><p class="hxlead">' + esc(es ? v.es : v.en) + '</p><dl class="hxdl"><dt>' + esc(tt("vtDate")) + '</dt><dd>' + esc(fmtDate(v.d)) + '</dd>' + (v.st_es ? '<dt>' + esc(tt("vtStatus")) + '</dt><dd>' + esc(es ? v.st_es : v.st_en) + '</dd>' : '') + '</dl>' + vtBar(c);
     ["y", "n", "a", "x"].forEach(function (k) { if (!grp[k].length) return; s += '<h4>' + esc(tt("vt_" + k)) + ' (' + grp[k].length + ')</h4><ul class="hxlist">' + grp[k].map(function (m) { return '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></button></li>'; }).join("") + '</ul>'; });
     if (v.note_es) s += '<p class="note">' + esc(es ? v.note_es : v.note_en) + '</p>';
-    s += '<p class="note"><a href="' + v.u + '" target="_blank" rel="noopener">' + esc(tt("vtActa")) + ' &#8599;</a></p>';
+    s += docsHtml(v) || '<p class="note"><a href="' + v.u + '" target="_blank" rel="noopener">' + esc(tt("vtActa")) + ' &#8599;</a></p>';
     return s;
   }
   function vtMemberHist(m) {

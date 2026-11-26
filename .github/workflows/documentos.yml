@@ -1,0 +1,33 @@
+name: Documentos oficiales
+
+# Sube a Supabase Storage la copia exacta de cada PDF oficial del inventario
+# (data/fuentes/documentos-*.json). Solo corre en main, después de aprobar una PR.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/fuentes/documentos-*.json"
+      - "supabase/migrations/**"
+      - "scripts/sincronizar-documentos.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentos
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Subir copias verificadas a Supabase Storage
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node scripts/sincronizar-documentos.mjs

@@ -168,6 +168,43 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
   eq((await owner("select count(*)::int n from public.profiles where display_name = 'Nueva cuenta'")).rows[0].n, 1, "perfil creado por disparador");
 });
 
+console.log("\nDocumentos oficiales");
+const MAN = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-medidas-2025.json"), "utf8")).documentos;
+await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
+  const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
+    join public.sources s on s.id = d.source_id join public.measures m on m.id = d.measure_id`)).rows;
+  eq(r.length, MAN.length, "documentos");
+  const by = new Map(r.map((x) => [x.storage_path, x]));
+  for (const d of MAN) {
+    const x = by.get(d.ruta);
+    if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url || x.code !== d.medida) throw new Error("no coincide: " + d.ruta);
+  }
+});
+await ok("cada votación tiene al menos un documento oficial", async () => {
+  const n = (await as(null, `select count(*)::int n from public.roll_calls rc
+    where not exists (select 1 from public.measure_documents d where d.roll_call_id = rc.id)`)).rows[0].n;
+  eq(n, 0, "votaciones sin documento");
+});
+// Diferencias conocidas y documentadas en roll_calls.note_es
+const DIF_DOC = { "P. del S. 81|senate|2025-04-10": "SUTRA registra 2 abstenciones que el acta no nombra" };
+await ok("los conteos de las votaciones coinciden con el PDF oficial de SUTRA (salvo diferencias documentadas)", async () => {
+  const rc = (await as(null, `select m.code, rc.chamber, rc.voted_on::text d, rc.yes_count y, rc.no_count n, rc.abstain_count a
+    from public.roll_calls rc join public.measures m on m.id = rc.measure_id`)).rows;
+  for (const x of rc) {
+    const doc = MAN.find((d) => d.tipo === "vote" && d.medida === x.code && d.camara === x.chamber && d.fecha === x.d && d.votos);
+    // Sin documento con desglose (P. del S. 1), sin conteo en la base (P. de la C. 164) o diferencia documentada
+    if (!doc || x.y == null || DIF_DOC[`${x.code}|${x.chamber}|${x.d}`]) continue;
+    if (doc.votos.si !== x.y || (x.n != null && doc.votos.no !== x.n) || (x.chamber === "senate" && doc.votos.abstenidos !== x.a))
+      throw new Error(`${x.code} (${x.chamber} ${x.d}): base ${x.y}-${x.n}-${x.a}, SUTRA ${JSON.stringify(doc.votos)}`);
+  }
+});
+await ok("el bucket de documentos es público y solo acepta PDF", async () => {
+  const b = (await owner("select public, allowed_mime_types from storage.buckets where id = 'documentos'")).rows[0];
+  eq([b.public, b.allowed_mime_types], [true, ["application/pdf"]], "bucket");
+});
+await fails("nadie escribe directamente en los documentos", () =>
+  as(E, "insert into public.measure_documents (measure_id, doc_type, title_es, title_en, event_on, storage_path, file_name, sha256, bytes, source_id) select id, 'other', 'x', 'x', '2025-01-01', 'medidas/x.pdf', 'x.pdf', repeat('a', 64), 1, source_id from public.measures limit 1"));
+
 console.log("\nEliminar cuenta");
 await ok("una persona elimina su propia cuenta y el historial se conserva", async () => {
   await as(E, "select public.delete_my_account()");

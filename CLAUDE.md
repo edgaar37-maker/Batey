@@ -28,6 +28,7 @@
 - `index.html`: todo el HTML, CSS y JS (vanilla). Globals clave: `D = window.PR_DATA`, `tt()` (i18n), `esc()`, `lang`, `NL()`, `fmtN()`, `money()`.
 - `data/data.js`: `window.PR_DATA = {...}` en JSON compacto. Editar con un script (parsear JSON y reescribir), no a mano.
 - `data/i18n.js`: textos en/es. Algunas claves también viven dentro de `index.html`.
+- Documentos oficiales (PDF): inventario verificado en `data/fuentes/documentos-*.json` (URL oficial + SHA-256), generado con `scripts/sutra_documentos.py --manifiesto`; la migración se genera con `scripts/generar-documentos.mjs`. Al fusionar en `main`, `.github/workflows/documentos.yml` sube la copia exacta al bucket `documentos` de Supabase Storage (secreto `SUPABASE_SECRET_KEY` en GitHub; nunca en el repositorio). La página los muestra con PDF.js (`vendor/pdfjs/`).
 - `data/supabase.js`: lee de Supabase los integrantes y votos del cuatrienio 2025–2029 y los aplica sobre `PR_DATA`; si no responde en 5 s, la página usa `data/data.js`. `npm run comparar:supabase` muestra diferencias entre ambos.
 
 ## Seguridad (para el backend)

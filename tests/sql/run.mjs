@@ -153,6 +153,21 @@ await ok("una ley que ya tenía votación se completa con SUTRA sin duplicarse",
   eq([r.n, r.u.startsWith("https://sutra.oslpr.org/prontuarios/"), r.v], [1, true, 1], "P. del S. 1");
 });
 
+console.log("\nFunciones internas");
+await ok("el público y los usuarios no pueden llamar las funciones de los disparadores", async () => {
+  for (const f of ["audit_row()", "handle_new_user()", "audit_log_is_append_only()"])
+    for (const r of ["anon", "authenticated"])
+      if ((await owner(`select has_function_privilege('${r}', 'public.${f}', 'execute') p`)).rows[0].p) throw new Error(`${r} puede ejecutar ${f}`);
+});
+await ok("los disparadores siguen registrando cambios hechos por usuarios", async () => {
+  const n0 = (await owner("select count(*)::int n from public.audit_log")).rows[0].n;
+  await as(E, "insert into public.change_requests (target_table, op, payload, reason, source_id) values ('parties', 'insert', '{\"code\":\"ZZ\"}', 'prueba de historial', $1)", [srcId]);
+  await mk("Nueva cuenta");
+  const n1 = (await owner("select count(*)::int n from public.audit_log")).rows[0].n;
+  if (n1 <= n0) throw new Error("el historial no creció");
+  eq((await owner("select count(*)::int n from public.profiles where display_name = 'Nueva cuenta'")).rows[0].n, 1, "perfil creado por disparador");
+});
+
 console.log("\nEliminar cuenta");
 await ok("una persona elimina su propia cuenta y el historial se conserva", async () => {
   await as(E, "select public.delete_my_account()");

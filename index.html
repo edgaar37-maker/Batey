@@ -477,9 +477,9 @@ html.hx-lock { overflow: hidden; }
 .hxlist .hxnote { display: block; grid-column: 2 / -1; font-style: normal; font-size: 12px; color: var(--muted); line-height: 1.4; }
 .hxlist b small { font-weight: 500; color: var(--muted); }
 .hxvl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
-.hxvl button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--rule2); border-radius: 10px; background: #fff; }
-.hxvl button:hover { border-color: var(--navy); } .hxvl button:focus-visible { outline: 3px solid var(--navy); outline-offset: 1px; }
-.hxvl button[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); background: #F3F6FB; }
+.hxvl > li > button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--rule2); border-radius: 10px; background: #fff; }
+.hxvl > li > button:hover { border-color: var(--navy); } .hxvl > li > button:focus-visible { outline: 3px solid var(--navy); outline-offset: 1px; }
+.hxvl > li > button[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); background: #F3F6FB; }
 .vtm { font-size: 12px; color: var(--muted); } .vtm b { color: var(--ink); } .vtm i { font-style: normal; color: #2D6A3E; font-weight: 600; }
 .vtt { font-size: 13.5px; line-height: 1.4; color: var(--ink); }
 .vtbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 1px; margin-top: 2px; }
@@ -491,16 +491,16 @@ html.hx-lock { overflow: hidden; }
 .hx-vis.vote-on g.hxd.vx text { fill: #3C4350; }
 .hx-vis.vote-on g.hxd circle { transition: fill .25s; }
 .hx-vis.has-sel .hxd.mate:not(.sel) circle { opacity: .6; } .hx-vis.has-sel .hxd.mate:not(.sel) .hxt { opacity: .8; }
-.hxvl button.mvy { background: #E3F2E8; border-color: #2E7D4F; box-shadow: inset 4px 0 0 #2E7D4F; }
-.hxvl button.mvn { background: #FBE6E4; border-color: #B3261E; box-shadow: inset 4px 0 0 #B3261E; }
-.hxvl button.mva { background: #FBF1D8; border-color: #D9A21B; box-shadow: inset 4px 0 0 #D9A21B; }
-.hxvotes.for-m .hxvl button.mvx { opacity: .6; }
+.hxvl > li > button.mvy { background: #E3F2E8; border-color: #2E7D4F; box-shadow: inset 4px 0 0 #2E7D4F; }
+.hxvl > li > button.mvn { background: #FBE6E4; border-color: #B3261E; box-shadow: inset 4px 0 0 #B3261E; }
+.hxvl > li > button.mva { background: #FBF1D8; border-color: #D9A21B; box-shadow: inset 4px 0 0 #D9A21B; }
+.hxvotes.for-m .hxvl > li > button.mvx { opacity: .6; }
 .vthist .vsw { width: 10px; height: 10px; }
 .hx-vis.vote-on g.hxd.vau circle { fill: #C9962B; } .hx-vis.vote-on g.hxd.vab circle { fill: #7A766C; } .hx-vis.vote-on g.hxd.vu circle { fill: #E3DFD5; } .hx-vis.vote-on g.hxd.vu text { fill: #5A6070; }
 .hb-au { background: #C9962B; } .hb-y { background: #2E7D4F; } .hb-n { background: #B3261E; } .hb-ab { background: #7A766C; } .hb-u { background: #E3DFD5; }
-.hxvl button.mvau { background: #FBF3DE; border-color: #C9962B; box-shadow: inset 4px 0 0 #C9962B; }
-.hxvl button.mvab { background: #EFEDE8; border-color: #7A766C; box-shadow: inset 4px 0 0 #7A766C; }
-.hxvotes.for-m .hxvl button.mvu { opacity: .6; }
+.hxvl > li > button.mvau { background: #FBF3DE; border-color: #C9962B; box-shadow: inset 4px 0 0 #C9962B; }
+.hxvl > li > button.mvab { background: #EFEDE8; border-color: #7A766C; box-shadow: inset 4px 0 0 #7A766C; }
+.hxvotes.for-m .hxvl > li > button.mvu { opacity: .6; }
 .vtm i.neg { color: #B3261E; }
 .hx-vis.has-sf:not(.has-sel):not(.vote-on) .hxd:not(.sfh) circle { opacity: .22; } .hx-vis.has-sf:not(.has-sel):not(.vote-on) .hxd:not(.sfh) .hxt { opacity: .4; }
 .hx-vis.has-sf .hxd circle, .hx-vis.has-sf .hxd .hxt { transition: opacity .2s; }
@@ -894,6 +894,13 @@ details.vgrp > summary { cursor: pointer; padding: 8px 12px; font-size: 13.5px; 
 details.vgrp > summary b { font-variant-numeric: tabular-nums; }
 details.vgrp[open] > summary { border-bottom: 1px solid var(--rule); }
 details.vgrp .hxlist { padding: 0 8px 6px; }
+/* votación abierta en su propia caja */
+.hxvl li.open { grid-column: 1 / -1; border: 1px solid var(--navy); border-radius: 10px; background: #fff; box-shadow: 0 2px 12px rgba(24,33,46,.08); }
+.hxvl li.open > button .vtbar, .hxvl li.open > button .vtc, .hxvl li.open > button .hbau { display: none; } /* el conteo tocable está abajo */
+.hxvl li.open > button { height: auto; border: 0; box-shadow: none; background: #F3F6FB; border-bottom: 1px solid var(--rule); border-radius: 10px 10px 0 0; }
+.vtx { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.vtx .hxdl { margin: 0; }
+.vtxc { align-self: flex-start; }
 </style>
 
 <div class="wrap">
@@ -2068,6 +2075,19 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
   var VK = ["y", "n", "a", "x", "au", "u", "ab"];
   function vcode(v, name) { if (HX.kind === "senate") return v.v[name] || "x"; if (v.au && v.au.indexOf(name) >= 0) return "au"; return (v.nv && v.nv[name]) || "u"; }
   function vDetail(i) { return HX.kind === "house" ? hbDetail(i) : vtDetail(i); }
+  function byDate(L) { return L.map(function (v, i) { return { v: v, i: i }; }).sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : a.i - b.i; }); }
+  // Abre una votación dentro de su propia caja, en la lista; el hemiciclo se colorea según el voto
+  function vtOpen(vi, scroll) {
+    var H = HX, list = H.el.querySelector(".hxvotes .hxvl"); if (!list) return;
+    Array.prototype.forEach.call(list.querySelectorAll("li.open"), function (li) { li.classList.remove("open"); var x = li.querySelector(".vtx"); if (x) x.remove(); });
+    if (vi == null || vi === H.vote && !scroll) { H.vote = null; vtApply(); return; }
+    var b = list.querySelector('[data-hxvote="' + vi + '"]'); if (!b) return;
+    var li = b.parentNode, det = vDetail(vi).replace(/^<button type="button" class="lnk hxback" data-hxvoff>.*?<\/button><p class="eyebrow">.*?<\/p><h4 class="hxname">.*?<\/h4><p class="hxlead">.*?<\/p><dl class="hxdl">.*?<\/dl>/, "");
+    li.classList.add("open");
+    li.insertAdjacentHTML("beforeend", '<div class="vtx">' + det + '<button type="button" class="lnk vtxc" data-hxvote="' + vi + '">' + esc(tt("vtClose")) + ' &uarr;</button></div>');
+    H.vote = vi; if (H.view !== "hemi") hxSetView("hemi"); vtApply();
+    if (scroll) li.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
   function hbAuthors(v) { return v.au ? v.au.join(", ") : tt(v.org === "adm" ? "hbAdm" : "hbSen"); }
   function hbBar(v, named) {
     var t = v.t; if (!t) return '<span class="vtc"><span>' + esc(tt("hbNoCount")) + '</span></span>';
@@ -2254,9 +2274,9 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
       more = '<div class="hxhow"><h4>' + esc(tt("munisTitle")) + '</h4><div class="hxhowg">' + [1, 2, 3, 4, 5, 6].map(function (k) { return '<details class="hxmore"' + (k === 1 ? ' open' : '') + '><summary>' + esc(tt("mu" + k + "h")) + '</summary><p class="hxrule">' + esc(tt("mu" + k + "p")) + '</p></details>'; }).join("") + '</div><div class="hxmuni">' + munisPanel().right + '</div></div>';
     } else {
       var SV = kind === "senate" && D.senVotes && D.senVotes.term === ELEC.term ? D.senVotes : null;
-      if (SV) more = '<div class="hxhow hxvotes"><h4>' + esc(tt("vtH", { n: SV.list.length })) + '</h4><p class="note">' + esc(tt("vtIntro")) + '</p><ul class="hxvl">' + SV.list.map(function (v, i) { var c = vtCount(v); return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + (v.st_es ? ' · <i>' + esc(es ? v.st_es : v.st_en) + '</i>' : '') + '</span><span class="vtt">' + esc(es ? v.es : v.en) + '</span>' + vtBar(c) + '</button></li>'; }).join("") + '</ul>'; if (SV) srcNotes.push('<p class="note">' + esc(tt("vtSrc")) + ' ' + SV.src.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>'; }).join(" · ") + '</p>');
+      if (SV) more = '<div class="hxhow hxvotes"><h4>' + esc(tt("vtH", { n: SV.list.length })) + '</h4><p class="note">' + esc(tt("vtIntro")) + '</p><ul class="hxvl">' + byDate(SV.list).map(function (o) { var v = o.v, i = o.i, c = vtCount(v); return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + (v.st_es ? ' · <i>' + esc(es ? v.st_es : v.st_en) + '</i>' : '') + '</span><span class="vtt">' + esc(es ? v.es : v.en) + '</span>' + vtBar(c) + '</button></li>'; }).join("") + '</ul>'; if (SV) srcNotes.push('<p class="note">' + esc(tt("vtSrc")) + ' ' + SV.src.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>'; }).join(" · ") + '</p>');
       var HBL = kind === "house" && D.houseBills && D.houseBills.term === ELEC.term ? D.houseBills : null;
-      if (HBL) { more = '<div class="hxhow hxvotes hbv"><h4>' + esc(tt("hbH", { n: HBL.list.length })) + '</h4><p class="note">' + esc(tt("hbIntro")) + '</p><ul class="hxvl">' + HBL.list.map(function (v, i) { return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + ' · <i' + (v.neg ? ' class="neg"' : '') + '>' + esc(es ? v.st_es : v.st_en) + '</i></span><span class="vtt">' + esc(es ? v.es : v.en) + '</span><span class="hbau">' + esc(tt("hbAu")) + ': <b>' + esc(hbAuthors(v)) + '</b></span>' + hbBar(v) + '</button></li>'; }).join("") + '</ul>'; srcNotes.push('<p class="note">' + esc(tt("hbSrcNote")) + '</p>'); }
+      if (HBL) { more = '<div class="hxhow hxvotes hbv"><h4>' + esc(tt("hbH", { n: HBL.list.length })) + '</h4><p class="note">' + esc(tt("hbIntro")) + '</p><ul class="hxvl">' + byDate(HBL.list).map(function (o) { var v = o.v, i = o.i; return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + ' · <i' + (v.neg ? ' class="neg"' : '') + '>' + esc(es ? v.st_es : v.st_en) + '</i></span><span class="vtt">' + esc(es ? v.es : v.en) + '</span><span class="hbau">' + esc(tt("hbAu")) + ': <b>' + esc(hbAuthors(v)) + '</b></span>' + hbBar(v) + '</button></li>'; }).join("") + '</ul>'; srcNotes.push('<p class="note">' + esc(tt("hbSrcNote")) + '</p>'); }
       else if (!SV) more = '<div class="hxhow"><h4>' + esc(tt("hxHowH")) + '</h4><div class="hxhowg"><details class="hxmore" open><summary>' + esc(tt(kind === "senate" ? "rl4h" : "rl5h")) + '</summary><p class="hxrule">' + esc(tt(kind === "senate" ? "rl4p" : "rl5p")) + '</p></details><details class="hxmore"><summary>' + esc(tt("rl6h")) + '</summary><p class="hxrule">' + esc(tt("rl6p")) + '</p></details></div>';
       var nt = t ? lnote(t) : ""; if (nt) srcNotes.push('<p class="note">' + esc(nt) + '</p>');
       if (M) srcNotes.push('<p class="note">' + esc(es ? M.note_es : M.note_en) + '</p>');
@@ -2312,8 +2332,8 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
       var pn = tg.closest("[data-hxpanel]"); if (pn) { closeHx(true); select("munis", "munis"); return; }
       var dkb = tg.closest("[data-hxdk]"); if (dkb) { var dk = dkb.dataset.hxdk, key = H.kind === "senate" ? dk : +dk, same3 = H.sel && H.sel.t === "d" && String(H.sel.key) === dk; hxSelect(same3 ? null : { t: "d", key: key }); return; }
       var sfb = tg.closest("[data-hxsf]"); if (sfb) { hxSeatF(sfb.dataset.hxsf); return; }
-      var vb = tg.closest("[data-hxvote]"); if (vb) { var vi = +vb.dataset.hxvote; if (H.vote === vi && vb.closest(".hx-vis")) { H.vote = null; vtApply(); hxSelect(null); return; } H.vote = vi; if (H.view !== "hemi") hxSetView("hemi"); H.sel = null; hxApplySel(); vtApply(); hxShow(vDetail(vi)); return; }
-      if (tg.closest("[data-hxvoff]")) { H.vote = null; vtApply(); hxSelect(null); return; }
+      var vb = tg.closest("[data-hxvote]"); if (vb) { var vi = +vb.dataset.hxvote; if (vb.closest(".hxvotes .hxvl")) vtOpen(H.vote === vi ? null : vi); else vtOpen(vi, true); return; }
+      if (tg.closest("[data-hxvoff]")) { vtOpen(null); return; }
       var om = tg.closest("[data-hxonmap]"); if (om) { var rel = hxRel(); hxSetView("map"); hxApplySel(); if (rel) setTimeout(function () { hxFocusMunis(Object.keys(rel.munis)); }, 30); return; }
       var pm = tg.closest("path.hxm"); if (pm) { if (H.dragged) return; var same = H.sel && H.sel.t === "u" && H.sel.n === pm.dataset.mu; hxSelect(same ? null : { t: "u", n: pm.dataset.mu }); return; }
       var mu = tg.closest("[data-hxmu]"); if (mu) { hxSelect({ t: "u", n: mu.dataset.hxmu }); if (H.view === "map") hxFocusMunis([mu.dataset.hxmu]); return; }

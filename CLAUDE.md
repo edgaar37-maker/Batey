@@ -1,4 +1,4 @@
-# Batey — instrucciones para Claude
+# Borinquen — instrucciones para Claude
 
 ## Comunicación con el dueño del proyecto
 - Responder en español, de forma impersonal (sin primera persona: no «yo», «verifiqué», etc.).

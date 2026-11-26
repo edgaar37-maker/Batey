@@ -397,7 +397,7 @@ html.hx-lock { overflow: hidden; }
 .hx-side, .hxvn, .hxtools, .hxlab { transition: opacity .3s; }
 .hx-body > p { transition: opacity .25s; }
 .hx-sv { overflow-x: auto; }
-.hxsvg { display: block; width: 100%; min-width: 720px; height: auto; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); margin: 0 auto; }
+.hxsvg { display: block; width: 100%; min-width: 0; height: auto; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); margin: 0 auto; }
 .hx-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 26vw, 440px); }
 .hx-vis { min-width: 0; overflow: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
 .hx-side { border-left: 1px solid var(--rule); overflow: auto; overscroll-behavior: contain; padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 14px; background: #FBFAF4; }
@@ -876,6 +876,22 @@ body.eco-open { overflow: hidden; }
 .docv-p canvas { display: block; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); max-width: 100%; }
 .docv-msg { color: #fff; font-size: 14px; margin: 24px 0; text-align: center; }
 .docv-msg a { color: #fff; }
+/* hemiciclo con zoom */
+.hx-sv.hemiz { position: relative; overflow: hidden; border-radius: 10px; }
+.hemiz .hxsvg { touch-action: pan-y; }
+.hemiz.zoomed .hxsvg { cursor: grab; touch-action: none; }
+.hemiz.drag .hxsvg { cursor: grabbing; }
+.hemiz .hxzoom { top: 6px; right: 6px; }
+/* votos: listas plegables */
+.vtc .vtk { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; border-bottom: 1px dashed var(--rule2); }
+.vtc .vtk:hover, .vtc .vtk:focus-visible { border-bottom-color: var(--navy); color: var(--navy); }
+.vtc .vtk:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.vgrps { display: flex; flex-direction: column; gap: 6px; }
+details.vgrp { border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
+details.vgrp > summary { cursor: pointer; padding: 8px 12px; font-size: 13.5px; font-weight: 500; display: flex; gap: 6px; align-items: center; }
+details.vgrp > summary b { font-variant-numeric: tabular-nums; }
+details.vgrp[open] > summary { border-bottom: 1px solid var(--rule); }
+details.vgrp .hxlist { padding: 0 8px 6px; }
 </style>
 
 <div class="wrap">
@@ -1904,6 +1920,42 @@ body.eco-open { overflow: hidden; }
     var B = HX.vb0, bw = x1 - x0, bh = y1 - y0, w = Math.max(bw * 1.8, bh * 1.8 * B.w / B.h, B.w / 4.5);
     hxVB({ x: x0 + bw / 2 - w / 2, y: y0 + bh / 2 - w * B.h / B.w / 2, w: w, h: w * B.h / B.w }, true);
   }
+  // ----- acercar/alejar el hemiciclo (pellizco, rueda con Ctrl, arrastre y botones) -----
+  function hemiZoomInit(el) {
+    var svg = el.querySelector(".hemiz .hxsvg"); if (!svg) return;
+    var box = svg.parentNode, a = svg.getAttribute("viewBox").split(" ").map(Number), B = { x: a[0], y: a[1], w: a[2], h: a[3] };
+    var Z = { svg: svg, box: box, B: B, v: B, moved: false };
+    HX.hz = Z;
+    Z.set = function (v) {
+      var w = Math.max(B.w / 6, Math.min(B.w, v.w)), h = w * B.h / B.w;
+      var x = Math.min(B.x + B.w - w, Math.max(B.x, v.x + (v.w - w) / 2)), y = Math.min(B.y + B.h - h, Math.max(B.y, v.y + (v.h - h) / 2));
+      Z.v = { x: x, y: y, w: w, h: h }; svg.setAttribute("viewBox", x.toFixed(1) + " " + y.toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1));
+      box.classList.toggle("zoomed", w < B.w - .5);
+    };
+    Z.at = function (f, px, py) { var v = Z.v; Z.set({ x: px - (px - v.x) / f, y: py - (py - v.y) / f, w: v.w / f, h: v.h / f }); };
+    function pt(cx, cy) { var r = svg.getBoundingClientRect(), v = Z.v; return { x: v.x + (cx - r.left) / r.width * v.w, y: v.y + (cy - r.top) / r.height * v.h }; }
+    var t0 = null;
+    svg.addEventListener("touchstart", function (e) {
+      var T = e.touches;
+      if (T.length === 2) { e.preventDefault(); t0 = { pinch: true, d: Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY), m: pt((T[0].clientX + T[1].clientX) / 2, (T[0].clientY + T[1].clientY) / 2), v: Z.v }; Z.moved = true; }
+      else if (T.length === 1 && box.classList.contains("zoomed")) { t0 = { x: T[0].clientX, y: T[0].clientY, v: Z.v }; Z.moved = false; }
+      else t0 = null; // sin acercar, un dedo desplaza la página como siempre
+    }, { passive: false });
+    svg.addEventListener("touchmove", function (e) {
+      if (!t0) return; var T = e.touches, r = svg.getBoundingClientRect();
+      if (t0.pinch && T.length >= 2) { e.preventDefault(); var f = Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY) / t0.d, w = t0.v.w / f; Z.set({ x: t0.m.x - (t0.m.x - t0.v.x) / f, y: t0.m.y - (t0.m.y - t0.v.y) / f, w: w, h: w * B.h / B.w }); return; }
+      if (!t0.pinch && T.length === 1) { var dx = T[0].clientX - t0.x, dy = T[0].clientY - t0.y; if (Math.abs(dx) + Math.abs(dy) > 6) Z.moved = true; if (Z.moved) { e.preventDefault(); Z.set({ x: t0.v.x - dx * t0.v.w / r.width, y: t0.v.y - dy * t0.v.h / r.height, w: t0.v.w, h: t0.v.h }); } }
+    }, { passive: false });
+    svg.addEventListener("touchend", function (e) { if (!e.touches.length) { t0 = null; setTimeout(function () { Z.moved = false; }, 0); } });
+    svg.addEventListener("wheel", function (e) { if (!e.ctrlKey && !box.classList.contains("zoomed")) return; e.preventDefault(); var p = pt(e.clientX, e.clientY); Z.at(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), p.x, p.y); }, { passive: false });
+    var md = null;
+    svg.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0 || !box.classList.contains("zoomed")) return; md = { x: e.clientX, y: e.clientY, v: Z.v }; Z.moved = false; });
+    window.addEventListener("pointermove", function (e) { if (!md) return; var r = svg.getBoundingClientRect(), dx = e.clientX - md.x, dy = e.clientY - md.y; if (Math.abs(dx) + Math.abs(dy) > 4) { Z.moved = true; box.classList.add("drag"); } if (Z.moved) Z.set({ x: md.v.x - dx * md.v.w / r.width, y: md.v.y - dy * md.v.h / r.height, w: md.v.w, h: md.v.h }); });
+    window.addEventListener("pointerup", function () { if (!md) return; md = null; box.classList.remove("drag"); setTimeout(function () { Z.moved = false; }, 0); });
+    // un arrastre o pellizco no cuenta como clic sobre un escaño
+    svg.addEventListener("click", function (e) { if (Z.moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+  }
+  function hemiZoomBtn(z) { var Z = HX && HX.hz; if (!Z) return; if (z === 0) Z.set(Z.B); else Z.at(z > 0 ? 1.6 : 1 / 1.6, Z.v.x + Z.v.w / 2, Z.v.y + Z.v.h / 2); }
   function hxMapInit() {
     var H = HX, svg = H.el.querySelector(".hxmap"); if (!svg || H.mapReady) return;
     H.mapReady = true;
@@ -1938,8 +1990,7 @@ body.eco-open { overflow: hidden; }
     s += '<div class="hxsc"><h4>' + esc(tt("hxCompo")) + '</h4>' + hxBar(cnt2);
     if (M) { M.members.forEach(function (m) { if (m.seat === "d") d++; else if (m.added) x++; else a++; }); s += '<p class="note hxsf">' + [["d", d, "sfD"], ["a", a, "sfA"], ["x", x, "sfX"]].filter(function (o) { return o[1]; }).map(function (o) { return '<button type="button" class="sfb" data-hxsf="' + o[0] + '" aria-pressed="' + (H.sf === o[0]) + '" title="' + esc(tt("sfHint")) + '">' + esc(tt(o[2], { n: o[1] })) + '</button>'; }).join('<span class="sfdot">·</span>') + '</p>'; }
     s += '</div>';
-    var ld = leadersOf(M);
-    HX.dirHtml = ld.length ? '<h4>' + esc(tt("igLead")) + '</h4><ul class="hxlist">' + ld.map(function (m) { return '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(es ? m.role_es : m.role_en) + '</span><b>' + esc(m.name) + ' <small>' + esc(m.party) + '</small></b></button></li>'; }).join("") + '</ul>' : '<p class="note">' + esc(tt("igNoLead")) + '</p>';
+    HX.dirHtml = ""; // sin tabla de liderato: el cargo aparece al tocar a cada integrante
     s += '<div class="hxsc hxdyn" id="hxdet"></div>';
     return s;
   }
@@ -2011,24 +2062,28 @@ body.eco-open { overflow: hidden; }
   function vcode(v, name) { if (HX.kind === "senate") return v.v[name] || "x"; if (v.au && v.au.indexOf(name) >= 0) return "au"; return (v.nv && v.nv[name]) || "u"; }
   function vDetail(i) { return HX.kind === "house" ? hbDetail(i) : vtDetail(i); }
   function hbAuthors(v) { return v.au ? v.au.join(", ") : tt(v.org === "adm" ? "hbAdm" : "hbSen"); }
-  function hbBar(v) {
+  function hbBar(v, named) {
     var t = v.t; if (!t) return '<span class="vtc"><span>' + esc(tt("hbNoCount")) + '</span></span>';
     var k = ["y", "n", "ab"].filter(function (q) { return t[q]; });
-    return '<span class="vtbar">' + k.map(function (q) { return '<i class="vt-' + (q === "ab" ? "x" : q) + '" style="flex:' + t[q] + '"></i>'; }).join("") + '</span><span class="vtc">' + k.map(function (q) { return '<span><i class="vsw vt-' + (q === "ab" ? "x" : q) + '"></i>' + esc(tt(q === "ab" ? "hbc_ab" : "vt_" + q)) + ' <b>' + t[q] + '</b></span>'; }).join("") + (t.n == null ? '<span>' + esc(tt("hbNoN")) + '</span>' : '') + '</span>';
+    return '<span class="vtbar">' + k.map(function (q) { return '<i class="vt-' + (q === "ab" ? "x" : q) + '" style="flex:' + t[q] + '"></i>'; }).join("") + '</span><span class="vtc">' + k.map(function (q) { return vgKey(q, t[q], !!(named && named[q] && named[q].length), tt(q === "ab" ? "hbc_ab" : "vt_" + q)); }).join("") + (t.n == null ? '<span>' + esc(tt("hbNoN")) + '</span>' : '') + '</span>';
   }
   function hbDetail(i) {
     var v = D.houseBills.list[i], es = lang === "es", M = D.members["house-" + ELEC.term], grp = { y: [], n: [], ab: [] };
     var s = '<button type="button" class="lnk hxback" data-hxvoff>&larr; ' + esc(tt("vtOff")) + '</button><p class="eyebrow">' + esc(tt("hbEyebrow")) + '</p><h4 class="hxname">' + esc(v.m) + '</h4><p class="hxlead">' + esc(es ? v.es : v.en) + '</p><dl class="hxdl"><dt>' + esc(tt("hbDate")) + '</dt><dd>' + esc(fmtDate(v.d)) + '</dd><dt>' + esc(tt("vtStatus")) + '</dt><dd>' + esc(es ? v.st_es : v.st_en) + '</dd>' + (v.au ? '' : '<dt>' + esc(tt("hbAu")) + '</dt><dd>' + esc(hbAuthors(v)) + '</dd>') + '</dl>';
     if (v.au) s += '<h4>' + esc(tt("hbAu")) + '</h4><ul class="hxlist">' + v.au.map(function (n) { var m = M.members.filter(function (x) { return x.name === n; })[0]; return m ? '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></button></li>' : ''; }).join("") + '</ul>';
-    s += '<h4>' + esc(tt("hbRes")) + '</h4>' + hbBar(v);
-    if (v.nv) { M.members.forEach(function (m) { var k = v.nv[m.name]; if (k) grp[k].push(m); }); s += '<h4>' + esc(tt("hbNamed")) + '</h4>'; ["y", "n", "ab"].forEach(function (k) { if (!grp[k].length) return; s += '<p class="note">' + esc(tt(k === "ab" ? "hbc_ab" : "vt_" + k)) + ' (' + grp[k].length + ')</p><ul class="hxlist">' + grp[k].map(function (m) { return '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></button></li>'; }).join("") + '</ul>'; }); }
+    if (v.nv) M.members.forEach(function (m) { var k = v.nv[m.name]; if (k) grp[k].push(m); });
+    s += '<h4>' + esc(tt("hbRes")) + '</h4>' + hbBar(v, v.nv ? grp : null);
+    if (v.nv) { s += '<h4>' + esc(tt("hbNamed")) + '</h4><div class="vgrps">'; ["y", "n", "ab"].forEach(function (k) { if (grp[k].length) s += vgList(k, tt(k === "ab" ? "hbc_ab" : "hbc_" + k), grp[k]); }); s += '</div>'; }
     if (v.note_es) s += '<p class="note">' + esc(es ? v.note_es : v.note_en) + '</p>';
     s += '<p class="note">' + esc(tt("sources")) + ': ' + v.src.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + ' &#8599;</a>'; }).join(" · ") + '</p>';
     s += docsHtml(v);
     return s;
   }
   function vtCount(v) { var c = { y: 0, n: 0, a: 0, x: 0 }, M = D.members["senate-" + ELEC.term]; (M ? M.members : []).forEach(function (m) { c[v.v[m.name] || "x"]++; }); return c; }
-  function vtBar(c) { return '<span class="vtbar">' + ["y", "n", "a", "x"].map(function (k) { return c[k] ? '<i class="vt-' + k + '" style="flex:' + c[k] + '"></i>' : ''; }).join("") + '</span><span class="vtc">' + ["y", "n", "a", "x"].map(function (k) { return '<span><i class="vsw vt-' + k + '"></i>' + esc(tt("vt_" + k)) + ' <b>' + c[k] + '</b></span>'; }).join("") + '</span>'; }
+  // Leyenda de una votación; con «open», cada conteo es un botón que despliega su lista de nombres
+  function vgKey(k, n, open, lbl) { var inner = '<i class="vsw vt-' + (k === "ab" ? "x" : k) + '"></i>' + esc(lbl) + ' <b>' + n + '</b>'; return open ? '<button type="button" class="vtk" data-vgo="' + k + '" aria-expanded="false">' + inner + '</button>' : '<span>' + inner + '</span>'; }
+  function vtBar(c, open) { return '<span class="vtbar">' + ["y", "n", "a", "x"].map(function (k) { return c[k] ? '<i class="vt-' + k + '" style="flex:' + c[k] + '"></i>' : ''; }).join("") + '</span><span class="vtc">' + ["y", "n", "a", "x"].map(function (k) { return vgKey(k, c[k], open && c[k] > 0, tt("vt_" + k)); }).join("") + '</span>'; }
+  function vgList(k, lbl, list) { return '<details class="vgrp" data-vg="' + k + '"><summary>' + esc(lbl) + ' <b>' + list.length + '</b></summary><ul class="hxlist">' + list.map(function (m) { return '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></button></li>'; }).join("") + '</ul></details>'; }
   function vtApply() {
     var H = HX, VLs = VLIST(), v = H.vote != null && VLs ? VLs[H.vote] : null, vis = H.el.querySelector(".hx-vis");
     vis.classList.toggle("vote-on", !!v);
@@ -2108,8 +2163,10 @@ body.eco-open { overflow: hidden; }
   function vtDetail(i) {
     var v = D.senVotes.list[i], es = lang === "es", c = vtCount(v), M = D.members["senate-" + ELEC.term], grp = { y: [], n: [], a: [], x: [] };
     M.members.forEach(function (m) { grp[v.v[m.name] || "x"].push(m); });
-    var s = '<button type="button" class="lnk hxback" data-hxvoff>&larr; ' + esc(tt("vtOff")) + '</button><p class="eyebrow">' + esc(tt("vtEyebrow")) + '</p><h4 class="hxname">' + esc(v.m) + '</h4><p class="hxlead">' + esc(es ? v.es : v.en) + '</p><dl class="hxdl"><dt>' + esc(tt("vtDate")) + '</dt><dd>' + esc(fmtDate(v.d)) + '</dd>' + (v.st_es ? '<dt>' + esc(tt("vtStatus")) + '</dt><dd>' + esc(es ? v.st_es : v.st_en) + '</dd>' : '') + '</dl>' + vtBar(c);
-    ["y", "n", "a", "x"].forEach(function (k) { if (!grp[k].length) return; s += '<h4>' + esc(tt("vt_" + k)) + ' (' + grp[k].length + ')</h4><ul class="hxlist">' + grp[k].map(function (m) { return '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></button></li>'; }).join("") + '</ul>'; });
+    var s = '<button type="button" class="lnk hxback" data-hxvoff>&larr; ' + esc(tt("vtOff")) + '</button><p class="eyebrow">' + esc(tt("vtEyebrow")) + '</p><h4 class="hxname">' + esc(v.m) + '</h4><p class="hxlead">' + esc(es ? v.es : v.en) + '</p><dl class="hxdl"><dt>' + esc(tt("vtDate")) + '</dt><dd>' + esc(fmtDate(v.d)) + '</dd>' + (v.st_es ? '<dt>' + esc(tt("vtStatus")) + '</dt><dd>' + esc(es ? v.st_es : v.st_en) + '</dd>' : '') + '</dl>' + vtBar(c, true);
+    s += '<p class="note">' + esc(tt("vgHint")) + '</p><div class="vgrps">';
+    ["y", "n", "a", "x"].forEach(function (k) { if (grp[k].length) s += vgList(k, tt("vt_" + k), grp[k]); });
+    s += '</div>';
     if (v.note_es) s += '<p class="note">' + esc(es ? v.note_es : v.note_en) + '</p>';
     s += docsHtml(v) || '<p class="note"><a href="' + v.u + '" target="_blank" rel="noopener">' + esc(tt("vtActa")) + ' &#8599;</a></p>';
     return s;
@@ -2176,7 +2233,7 @@ body.eco-open { overflow: hidden; }
     var es = lang === "es", mapOk = hxMapOk(kind), id = kind + "-" + ELEC.term, t = legById[id], M = D.members[id];
     HX = { kind: kind, from: from, data: d, sel: null, lab: "muni", view: kind === "mayors" ? "map" : "hemi" };
     var views = '<div class="seg hxviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '"><button class="tab" type="button" data-hxview="hemi" aria-pressed="false">' + esc(tt("hxVHemi")) + '</button><button class="tab" type="button" data-hxview="map" aria-pressed="false"' + (mapOk ? '' : ' disabled title="' + esc(tt("hxNoMap")) + '"') + '>' + esc(tt("hxVMap")) + '</button></div>';
-    var hemi = '<div class="hxv hxv-hemi"><div class="hx-sv">' + hxSvg(d) + '</div><p class="note hxvn">' + esc(d.names ? tt(kind === "mayors" ? "hxClickHintMy" : "hxClickHint") : tt("hxNoNames")) + '</p></div>';
+    var hemi = '<div class="hxv hxv-hemi"><div class="hx-sv hemiz">' + hxSvg(d) + '<div class="hxzoom"><button type="button" class="btn" data-hz="1" aria-label="' + esc(tt("ocvZin")) + '">+</button><button type="button" class="btn" data-hz="-1" aria-label="' + esc(tt("ocvZout")) + '">&minus;</button><button type="button" class="btn txt" data-hz="0">' + esc(tt("ocvFit")) + '</button></div></div><p class="note hxvn">' + esc(d.names ? tt(kind === "mayors" ? "hxClickHintMy" : "hxClickHint") + " " + tt("hzHint") : tt("hxNoNames")) + '</p></div>';
     var mapv = "", tools = "";
     if (mapOk) {
       tools = kind === "mayors" ? '<div class="seg" role="group"><button class="tab" type="button" data-hxlab="muni" aria-pressed="true">' + esc(tt("hxLabMuni")) + '</button><button class="tab" type="button" data-hxlab="mayor" aria-pressed="false">' + esc(tt("hxLabMayor")) + '</button></div>' : '';
@@ -2233,7 +2290,7 @@ body.eco-open { overflow: hidden; }
       el.classList.add("anim");
       requestAnimationFrame(function () { el.classList.add("open"); card.style.transform = "none"; setTimeout(function () { el.classList.add("ready"); hxLabels(); }, 380); });
     } else { el.classList.add("open", "ready"); }
-    var sv0 = el.querySelector(".hxv-hemi .hx-sv"); if (sv0 && sv0.scrollWidth > sv0.clientWidth) sv0.scrollLeft = (sv0.scrollWidth - sv0.clientWidth) / 2;
+    hemiZoomInit(el);
     var x = el.querySelector(".hx-x"); if (x) x.focus({ preventScroll: true });
     el.addEventListener("click", function (e) {
       var tg = e.target, H = HX; if (!H) return;
@@ -2241,6 +2298,8 @@ body.eco-open { overflow: hidden; }
       if (tg.closest("[data-hxback]")) { hxSelect(null); return; }
       var vw = tg.closest("[data-hxview]"); if (vw) { hxSetView(vw.dataset.hxview); return; }
       var lb = tg.closest("[data-hxlab]"); if (lb) { H.lab = lb.dataset.hxlab; Array.prototype.forEach.call(el.querySelectorAll("[data-hxlab]"), function (b) { b.setAttribute("aria-pressed", String(b === lb)); }); hxLabels(); return; }
+      var vo = tg.closest("[data-vgo]"); if (vo) { var dg = el.querySelector('details.vgrp[data-vg="' + vo.dataset.vgo + '"]'); if (dg) { dg.open = !dg.open; if (dg.open) dg.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
+      var hzb = tg.closest("[data-hz]"); if (hzb) { hemiZoomBtn(+hzb.dataset.hz); return; }
       var zb = tg.closest("[data-hxz]"); if (zb) { var z = +zb.dataset.hxz, v = H.vb; if (z === 0) hxVB(H.vb0, true); else hxZoomAt(z > 0 ? 1.8 : 1 / 1.8, v.x + v.w / 2, v.y + v.h / 2, true); return; }
       var go = tg.closest("[data-hxgo]"); if (go) { var kd = go.dataset.hxgo, vv = H.view === "map" && hxMapOk(kd) ? "map" : null, fr = document.querySelector('.hxbtn[data-hx="' + kd + '"]'); openHx(kd, fr, { noAnim: true, view: vv }); return; }
       var gvb = tg.closest("[data-hxgov]"); if (gvb) { var gid = gvb.dataset.hxgov; closeHx(true); select("gov", gid); return; }

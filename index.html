@@ -942,6 +942,11 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 .govmore { align-self: flex-start; }
 .docv-msg.dark { color: var(--muted); }
 .govpend { font-size: 14px !important; }
+/* ventana de cada cuerpo: más compacta */
+.hx-main:not(.v-map) .hxdlwrap { display: none; }
+.einfo.idle:empty, .emapcard .sidecol:has(> .einfo.idle:empty) { display: none; }
+.hxsf { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+.hxsf .sfb { font-size: 12px; white-space: nowrap; }
 </style>
 
 <div class="wrap">
@@ -2092,7 +2097,7 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
   }
   function hxDistLegend(kind) {
     var ks = hxDistKeysAll(kind); if (!ks.length) return "";
-    return '<div class="hxdleg"><h4>' + esc(tt(kind === "senate" ? "hxDLegS" : "hxDLegH", { n: ks.length })) + '</h4><p class="note">' + esc(tt("hxDLegNote")) + '</p><div class="hxdlg' + (kind === "house" ? ' hou' : '') + '">' + ks.map(function (k) { var ms = hxMembersOfKey(kind, k); return '<button type="button" data-hxdk="' + esc(String(k)) + '"><i class="dsw" style="background:' + hxDistSw(ms) + '"></i><span><b>' + esc(hxDistLabel(kind, k)) + '</b><small>' + esc(ms.map(function (m) { return m.name; }).join(" · ")) + '</small></span></button>'; }).join("") + '</div></div>';
+    return '<div class="hxdleg"><h4>' + esc(tt(kind === "senate" ? "hxDLegS" : "hxDLegH", { n: ks.length })) + '</h4><div class="hxdlg' + (kind === "house" ? ' hou' : '') + '">' + ks.map(function (k) { var ms = hxMembersOfKey(kind, k); return '<button type="button" data-hxdk="' + esc(String(k)) + '"><i class="dsw" style="background:' + hxDistSw(ms) + '"></i><span><b>' + esc(hxDistLabel(kind, k)) + '</b><small>' + esc(ms.map(function (m) { return m.name; }).join(" · ")) + '</small></span></button>'; }).join("") + '</div></div>';
   }
   function hxDistDetail(key) {
     var H = HX, ms = hxMembersOfKey(H.kind, key), mus = D.map.munis.filter(function (mu) { return hxDistKeys(H.kind, mu).indexOf(key) >= 0; }).map(function (mu) { return mu.n; });
@@ -2315,13 +2320,13 @@ function openHx(kind, from, opts) {
     var es = lang === "es", mapOk = hxMapOk(kind), id = kind + "-" + ELEC.term, t = legById[id], M = D.members[id];
     HX = { kind: kind, from: from, data: d, sel: null, lab: "muni", view: kind === "mayors" ? "map" : "hemi" };
     var views = '<div class="seg hxviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '"><button class="tab" type="button" data-hxview="hemi" aria-pressed="false">' + esc(tt("hxVHemi")) + '</button><button class="tab" type="button" data-hxview="map" aria-pressed="false"' + (mapOk ? '' : ' disabled title="' + esc(tt("hxNoMap")) + '"') + '>' + esc(tt("hxVMap")) + '</button></div>';
-    var hemi = '<div class="hxv hxv-hemi"><div class="hx-sv hemiz">' + hxSvg(d) + '</div><p class="note hxvn">' + esc(d.names ? tt(kind === "mayors" ? "hxClickHintMy" : "hxClickHint") + " " + tt(window.matchMedia && matchMedia("(hover: hover)").matches ? "hzHint" : "hzHintT") : tt("hxNoNames")) + '</p></div>';
-    var mapv = "", tools = "";
+    var hemi = '<div class="hxv hxv-hemi"><div class="hx-sv hemiz">' + hxSvg(d) + '</div>' + (d.names ? '' : '<p class="note hxvn">' + esc(tt("hxNoNames")) + '</p>') + '</div>';
+    var mapv = "", tools = "", dleg = "";
     if (mapOk) {
       tools = kind === "mayors" ? '<div class="seg" role="group"><button class="tab" type="button" data-hxlab="muni" aria-pressed="true">' + esc(tt("hxLabMuni")) + '</button><button class="tab" type="button" data-hxlab="mayor" aria-pressed="false">' + esc(tt("hxLabMayor")) + '</button></div>' : '';
-      mapv = '<div class="hxv hxv-map"><div class="hxtools"><span class="note">' + esc(tt(kind === "mayors" ? "hxMapHint" : kind === "senate" ? "hxMapHintSen" : "hxMapHintHou")) + '</span></div><div class="hx-sv hxmapw">' + hxMapSvg(kind) + '<div class="hxzoom"><button type="button" class="btn" data-hxz="1" aria-label="' + esc(tt("ocvZin")) + '">+</button><button type="button" class="btn" data-hxz="-1" aria-label="' + esc(tt("ocvZout")) + '">&minus;</button><button type="button" class="btn txt" data-hxz="0">' + esc(tt("ocvFit")) + '</button></div><p class="hxzhint">' + esc(tt("hxZoomHint")) + '</p></div>';
-      if (kind !== "mayors" && M) mapv += hxDistLegend(kind);
-      mapv += '</div>';
+      mapv = '<div class="hxv hxv-map"><div class="hx-sv hxmapw">' + hxMapSvg(kind) + '<p class="hxzhint">' + esc(tt("hxZoomHint")) + '</p></div></div>';
+      // la lista de distritos va después de la composición (solo en la vista de mapa)
+      if (kind !== "mayors" && M) dleg = '<div class="hxdlwrap">' + hxDistLegend(kind) + '</div>';
     }
     // extra information (nothing left behind)
     var more = "", srcNotes = [];
@@ -2329,9 +2334,9 @@ function openHx(kind, from, opts) {
       more = '<div class="hxhow"><h4>' + esc(tt("munisTitle")) + '</h4><div class="hxhowg">' + [1, 2, 3, 4, 5, 6].map(function (k) { return '<details class="hxmore"' + (k === 1 ? ' open' : '') + '><summary>' + esc(tt("mu" + k + "h")) + '</summary><p class="hxrule">' + esc(tt("mu" + k + "p")) + '</p></details>'; }).join("") + '</div><div class="hxmuni">' + munisPanel().right + '</div></div>';
     } else {
       var SV = kind === "senate" && D.senVotes && D.senVotes.term === ELEC.term ? D.senVotes : null;
-      if (SV) more = '<div class="hxhow hxvotes"><h4>' + esc(tt("vtH", { n: SV.list.length })) + '</h4><p class="note">' + esc(tt("vtIntro")) + '</p><ul class="hxvl">' + byDate(SV.list).map(function (o) { var v = o.v, i = o.i, c = vtCount(v); return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + (v.st_es ? ' · <i>' + esc(es ? v.st_es : v.st_en) + '</i>' : '') + '</span><span class="vtt">' + esc(es ? v.es : v.en) + '</span>' + vtBar(c) + '</button></li>'; }).join("") + '</ul>'; if (SV) srcNotes.push('<p class="note">' + esc(tt("vtSrc")) + ' ' + SV.src.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>'; }).join(" · ") + '</p>');
+      if (SV) more = '<div class="hxhow hxvotes"><h4>' + esc(tt("vtH", { n: SV.list.length })) + '</h4><ul class="hxvl">' + byDate(SV.list).map(function (o) { var v = o.v, i = o.i, c = vtCount(v); return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + (v.st_es ? ' · <i>' + esc(es ? v.st_es : v.st_en) + '</i>' : '') + '</span><span class="vtt">' + esc(es ? v.es : v.en) + '</span>' + vtBar(c) + '</button></li>'; }).join("") + '</ul>'; if (SV) srcNotes.push('<p class="note">' + esc(tt("vtSrc")) + ' ' + SV.src.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>'; }).join(" · ") + '</p>');
       var HBL = kind === "house" && D.houseBills && D.houseBills.term === ELEC.term ? D.houseBills : null;
-      if (HBL) { more = '<div class="hxhow hxvotes hbv"><h4>' + esc(tt("hbH", { n: HBL.list.length })) + '</h4><p class="note">' + esc(tt("hbIntro")) + '</p><ul class="hxvl">' + byDate(HBL.list).map(function (o) { var v = o.v, i = o.i; return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + ' · <i' + (v.neg ? ' class="neg"' : '') + '>' + esc(es ? v.st_es : v.st_en) + '</i></span><span class="vtt">' + esc(es ? v.es : v.en) + '</span><span class="hbau">' + esc(tt("hbAu")) + ': <b>' + esc(hbAuthors(v)) + '</b></span>' + hbBar(v) + '</button></li>'; }).join("") + '</ul>'; srcNotes.push('<p class="note">' + esc(tt("hbSrcNote")) + '</p>'); }
+      if (HBL) { more = '<div class="hxhow hxvotes hbv"><h4>' + esc(tt("hbH", { n: HBL.list.length })) + '</h4><ul class="hxvl">' + byDate(HBL.list).map(function (o) { var v = o.v, i = o.i; return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + ' · <i' + (v.neg ? ' class="neg"' : '') + '>' + esc(es ? v.st_es : v.st_en) + '</i></span><span class="vtt">' + esc(es ? v.es : v.en) + '</span><span class="hbau">' + esc(tt("hbAu")) + ': <b>' + esc(hbAuthors(v)) + '</b></span>' + hbBar(v) + '</button></li>'; }).join("") + '</ul>'; srcNotes.push('<p class="note">' + esc(tt("hbSrcNote")) + '</p>'); }
       else if (!SV) more = '<div class="hxhow"><h4>' + esc(tt("hxHowH")) + '</h4><div class="hxhowg"><details class="hxmore" open><summary>' + esc(tt(kind === "senate" ? "rl4h" : "rl5h")) + '</summary><p class="hxrule">' + esc(tt(kind === "senate" ? "rl4p" : "rl5p")) + '</p></details><details class="hxmore"><summary>' + esc(tt("rl6h")) + '</summary><p class="hxrule">' + esc(tt("rl6p")) + '</p></details></div>';
       var nt = t ? lnote(t) : ""; if (nt) srcNotes.push('<p class="note">' + esc(nt) + '</p>');
       if (M) srcNotes.push('<p class="note">' + esc(es ? M.note_es : M.note_en) + '</p>');
@@ -2345,10 +2350,10 @@ function openHx(kind, from, opts) {
     else if (t) srcs = sourcesHtml(t.sources, t.confidence);
     var findH = '<label class="hxq"><span>' + esc(tt(kind === "mayors" ? "hxFindMu" : "hxFind")) + '</span><input type="search" class="search" id="hxq" autocomplete="off"></label><p class="hxcount note" aria-live="polite"></p><ul class="hxlist hxall">' + all.join("") + '</ul>', srcH = srcs ? '<h4>' + esc(tt("sources")) + '</h4>' + srcs : '';
     var side, sum = "", tail = "";
-    if (kind === "mayors") side = '<div class="hxbox" id="hxdet"></div><div class="hxbox">' + hxRulesLinks(kind) + findH + '</div>' + (srcs ? '<div class="hxbox hxsrcbox">' + srcH + '</div>' : '');
-    else { side = ''; sum = '<div class="hxsum">' + hxBodySummary() + hxRulesLinks(kind) + '</div>'; tail = '<div class="hxhow hxfind">' + findH + '</div>' + ((srcs || srcNotes.length) ? '<div class="hxhow hxsrcbox">' + (srcH || '<h4>' + esc(tt("sources")) + '</h4>') + srcNotes.join("") + '</div>' : ''); }
+    if (kind === "mayors") side = '<div class="hxbox" id="hxdet"></div><div class="hxbox">' + findH + '</div>' + (srcs ? '<div class="hxbox hxsrcbox">' + srcH + '</div>' : '');
+    else { side = ''; sum = '<div class="hxsum">' + hxBodySummary() + '</div>'; tail = '<div class="hxhow hxfind">' + findH + '</div>' + ((srcs || srcNotes.length) ? '<div class="hxhow hxsrcbox">' + (srcH || '<h4>' + esc(tt("sources")) + '</h4>') + srcNotes.join("") + '</div>' : ''); }
     var el = document.createElement("div"); el.className = "hx"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", d.title);
-    el.innerHTML = '<div class="hx-bg" data-hxclose></div><div class="hx-card"><div class="hx-h"><div><p class="eyebrow">' + esc(tt(kind === "mayors" ? "hxEyebrowMy" : "hxEyebrow")) + '</p><h3>' + esc(d.title) + '</h3></div><p class="hxrole">' + esc(tt(kind === "mayors" ? "roleMy" : kind === "senate" ? "roleSen" : "roleHou")) + '</p><button type="button" class="btn hx-x" data-hxclose aria-label="' + esc(tt("hxClose")) + '">' + esc(tt("hxClose")) + ' &times;</button></div><div class="hx-main' + (kind === "mayors" ? '' : ' nodet') + '"><div class="hx-vis"><div class="hxtop">' + views + (tools ? '<span class="hxmaponly">' + tools + '</span>' : '') + '</div>' + hemi + mapv + sum + more + tail + '</div><aside class="hx-side">' + side + '</aside></div></div>';
+    el.innerHTML = '<div class="hx-bg" data-hxclose></div><div class="hx-card"><div class="hx-h"><div><p class="eyebrow">' + esc(tt(kind === "mayors" ? "hxEyebrowMy" : "hxEyebrow")) + '</p><h3>' + esc(d.title) + '</h3></div><p class="hxrole">' + esc(tt(kind === "mayors" ? "roleMy" : kind === "senate" ? "roleSen" : "roleHou")) + '</p><button type="button" class="btn hx-x" data-hxclose aria-label="' + esc(tt("hxClose")) + '">' + esc(tt("hxClose")) + ' &times;</button></div><div class="hx-main' + (kind === "mayors" ? '' : ' nodet') + '"><div class="hx-vis"><div class="hxtop">' + views + (tools ? '<span class="hxmaponly">' + tools + '</span>' : '') + '</div>' + hemi + mapv + sum + dleg + more + tail + '</div><aside class="hx-side">' + side + '</aside></div></div>';
     document.body.appendChild(el);
     HX.el = el;
     (function () {
@@ -3013,7 +3018,7 @@ function openHx(kind, from, opts) {
   function infographic() {
     var y = ELEC.term, e = +y + 4, ts = y + "-01-02", te = e + "-01-02", g0 = govOfTerm(y), sl = legById["senate-" + y], hl = legById["house-" + y];
     var govs = allGovs().filter(function (g) { return g.start < te && (!g.end || g.end > ts); }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
-    var h = '<div class="igcard igtop" id="infog"><div class="ig-head"><div><h3 class="ig-title">' + esc(tt("igH", { y: y + "–" + e })) + '</h3></div>';
+    var h = '<div class="igcard igtop" id="infog"><div class="ig-head"><div></div>';
     h += '<div class="ig-rows"><div class="ig-gov"><div class="ig-gl">' + (y === "2025" && govs.length === 1 ? '<button type="button" class="hxbtn" data-gov aria-haspopup="dialog">' + esc(tt("igGov")) + '<span aria-hidden="true">&#10530;</span></button>' : esc(tt(govs.length > 1 ? "igGovs" : "igGov"))) + '</div><ul>' + (govs.length ? govs.map(function (g) {
       return '<li><i class="sw" style="background:' + pcol(g.party) + '"></i><b>' + esc(gname(g)) + '</b>' + (govs.length > 1 ? ' <small>' + esc(g.party) + ' · ' + fmtDate(g.start) + tt("rangeTo") + (g.end ? fmtDate(g.end) : tt("present")) + '</small>' : '') + '</li>';
     }).join("") : '<li class="note">' + esc(tt("igNoGov")) + '</li>') + '</ul></div>';

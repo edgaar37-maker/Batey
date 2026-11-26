@@ -906,13 +906,20 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 .einfo.idle .ehint, .einfo.idle .note { margin: 0; font-size: 12.5px; color: var(--muted); }
 /* reglas y reparto dentro de la ventana de cada cuerpo */
 .hxrules { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 0; font-size: 12.5px; color: var(--muted); }
+/* portada compacta */
+.masthead { padding-bottom: 12px; }
+.wrap { gap: 16px; }
+.etool { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+/* el recuadro del mapa toma solo el alto que necesita */
+.einfo, .emapcard .sidecol .einfo { height: auto; min-height: 0; flex: none; max-height: 70vh; }
+@media (max-width: 900px) { .emapcard .sidecol .einfo { height: auto; } }
+.ekey { min-height: 0 !important; }
 </style>
 
 <div class="wrap">
   <header class="masthead">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
     <div>
-      <p class="eyebrow" data-i18n="eyebrow">Political and economic history · 1947 to today</p>
       <h1 data-i18n="title">Puerto Rico Timeline</h1>
     </div>
     
@@ -2950,10 +2957,10 @@ function openHx(kind, from, opts) {
     var svgH = '<svg class="emap" viewBox="0 0 ' + G.w + ' ' + G.h + '" role="group" aria-label="' + esc(tt("elecAria")) + '"><defs>' + defs + '</defs>' + paths + '<g class="dots">' + dots + '</g>' + (showH ? '<path class="mhou" d="' + G.mesh.house + '"/>' : '') + '<path class="msen" d="' + G.mesh.sen + '"/><g class="bd">' + badges + '</g></svg>';
     var leg = '<div class="elegend" role="group" aria-label="' + esc(tt("elecLegend")) + '">' + G.order.map(function (sd, j) { return '<button type="button" data-sd="' + j + '" aria-pressed="false"><i style="background:' + SENCOL[j] + '">' + ROM[j] + '</i>' + esc(sd) + '</button>'; }).join("") + '</div>';
     function kx(k) { return '<span class="kL">' + esc(tt(k)) + '</span><span class="kS">' + esc(tt(k + "S")) + '</span>'; }
-    var key = '<p class="ekey"><span><i class="ln"></i>' + kx("elecKeySen") + '</span>' + (showH ? '<span><i class="ln2"></i>' + kx("elecKeyHouse") + '</span><span><i class="dt"></i>' + kx("elecKeyDots") + '</span>' : '<span><i class="sp"></i>' + kx("elecKeySplit") + '</span>') + '</p>';
+    var key = '<p class="ekey"><span><i class="ln"></i>' + kx("elecKeySen") + '</span>' + (showH ? '<span><i class="ln2"></i>' + kx("elecKeyHouse") + '</span><span><i class="dt"></i>' + kx("elecKeyDots") + '</span>' : '') + '</p>';
     var seg = '<div class="seg" role="group" aria-label="' + esc(tt("elecMode")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("elecMapSen")) + '</button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("elecMapHouse")) + '</button></div>';
     el.setAttribute("aria-label", tt("elecEyebrow"));
-    el.innerHTML = '<div class="elec-head"><div><h2>' + esc(tt("elecTitle")) + '</h2></div></div>' + termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool">' + seg + '</div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + (ELEC.term === "2025" && D.org ? orgChart() : '') + '</div>';
+    el.innerHTML = termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool"><span class="tlbl">' + esc(tt("elecDistLbl")) + '</span>' + seg + '</div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + (ELEC.term === "2025" && D.org ? orgChart() : '') + '</div>';
     var tc2 = el.querySelector(".tchips"); if (tc2) tc2.scrollLeft = keepScroll;
     elecSet(); orgMount(); applyOrgFilter();
   }

@@ -134,13 +134,13 @@
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
     var docSel = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))";
     govCache = Promise.all([
-      get("measures?select=code,law_number,title_es,signed_on,sources(url)," + docSel + "&law_number=not.is.null&order=signed_on.desc,id.desc", fetchImpl),
+      get("measures?select=id,code,law_number,title_es,signed_on,sources(url)," + docSel + "&law_number=not.is.null&order=signed_on.desc,id.desc", fetchImpl),
       get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(code,title_es,status_es,status_en)&doc_type=eq.veto&order=event_on.desc", fetchImpl)
     ]).then(function (res) {
       var num = function (l) { var p = l.split("-"); return +p[1] * 10000 + +p[0]; };
       var laws = res[0].map(function (m) {
         var pdf = (m.measure_documents || []).filter(function (d) { return d.doc_type === "law"; }).map(docObj)[0] || null;
-        return { code: m.code, law: m.law_number, title: m.title_es, signed: m.signed_on, ficha: m.sources && m.sources.url, pdf: pdf };
+        return { id: m.id, code: m.code, law: m.law_number, title: m.title_es, signed: m.signed_on, ficha: m.sources && m.sources.url, pdf: pdf };
       }).sort(function (a, b) { return a.signed < b.signed ? 1 : a.signed > b.signed ? -1 : num(b.law) - num(a.law); });
       var vetoes = res[1].map(function (r) { var d = docObj(r); d.code = r.measures && r.measures.code; d.measure = r.measures; return d; });
       return { laws: laws, vetoes: vetoes };

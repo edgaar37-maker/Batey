@@ -22,6 +22,18 @@ limite = int(sys.argv[sys.argv.index("--limite") + 1]) if "--limite" in sys.argv
 leyes = json.load(open(root / "data/fuentes/leyes-2025-2028-sutra.json"))["leyes"][:limite]
 
 
+def ocr(pdf, dest):
+    """Lee de nuevo un PDF escaneado con tesseract (300 ppp), cada mitad de la página por separado."""
+    partes = []
+    for nombre, x in (("izquierda", 0), ("derecha", 1275)):
+        img = pdf.with_suffix(f".{nombre}")
+        subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", "-singlefile", "-x", str(x), "-y", "0", "-W", "1275", "-H", "3300", str(pdf), str(img)], check=False)
+        r = subprocess.run(["tesseract", str(img) + ".png", "-", "-l", "spa", "--psm", "6"], capture_output=True, text=True)
+        partes.append(f"== {nombre} ==\n{r.stdout}")
+        Path(str(img) + ".png").unlink(missing_ok=True)
+    dest.write_text("\n".join(partes), encoding="utf-8")
+
+
 def una(L):
     sid = int(L["ficha"].rsplit("/", 1)[1])
     origen = L["camara_origen"]
@@ -46,6 +58,8 @@ def una(L):
         pdf = out_txt / "tmp" / f"{sid}-{S.slug(nombre)}.pdf"; pdf.parent.mkdir(parents=True, exist_ok=True)
         pdf.write_bytes(b)
         subprocess.run(["pdftotext", "-layout", str(pdf), str(p)], check=False)
+        if "GlyphLess" in subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout or not p.read_text(errors="replace").strip():
+            ocr(pdf, p.with_suffix(".ocr.txt"))  # PDF escaneado: segunda lectura propia, columna por columna
         pdf.unlink()
         v = {k: int(n) for k, n in (re.match(r"Votos (a favor|en contra|abstenidos|ausentes): (\d+)", x).groups() for x in d["detalle"])}
         regs.append({"medida": L["medida"], "ley": L["ley"], "sutra_id": sid, "ficha": f"{S.BASE}/medidas/{sid}",

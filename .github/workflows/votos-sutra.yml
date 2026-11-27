@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**", "datos/**"]
-    paths: ["scripts/sutra_votos.py", ".github/workflows/votos-sutra.yml", "data/fuentes/votos-limite.txt", "data/fuentes/votos-ejecutar.txt"]
+    paths: ["scripts/sutra_votos.py", ".github/workflows/votos-sutra.yml"]
 
 permissions:
   contents: write
@@ -31,7 +31,7 @@ jobs:
         run: |
           for n in A:R2_ACCOUNT_ID B:R2_ACCESS_KEY_ID C:R2_SECRET_ACCESS_KEY; do
             v="${n%%:*}"; if [ -n "${!v}" ]; then echo "${n#*:}: presente"; else echo "${n#*:}: FALTA"; fi
-          done | tee data/fuentes/r2-secretos.txt
+          done
       - name: Buscar y descargar votaciones
         run: |
           L=$(cat data/fuentes/votos-limite.txt 2>/dev/null || echo "")

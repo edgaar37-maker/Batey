@@ -36,7 +36,7 @@ if ((MODO === "subir" || MODO === "borrar-supabase") && !(R2_ACCOUNT_ID && R2_AC
   process.exit(MODO === "subir" ? 0 : 1);
 }
 
-async function intentar(fn, veces = 4) {
+async function intentar(fn, veces = 6) {
   for (let i = 1; ; i++) {
     try { return await fn(); } catch (e) { if (i >= veces) throw e; await sleep(3000 * i); }
   }
@@ -102,7 +102,7 @@ if (MODO === "verificar") {
   console.log(`${n} documentos verificados contra su huella.`);
 } else if (MODO === "subir") {
   let subidos = 0, presentes = 0;
-  await enParalelo(docs, 4, async (d) => {
+  await enParalelo(docs, 3, async (d) => {
     if (await existeR2(d)) { presentes++; return; }
     const pdf = await obtener(d);
     await intentar(() => subirR2(d, pdf));

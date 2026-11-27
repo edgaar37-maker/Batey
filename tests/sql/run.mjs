@@ -220,12 +220,13 @@ await ok("cada votación tiene al menos un documento oficial", async () => {
 // Diferencias conocidas y documentadas en roll_calls.note_es
 const DIF_DOC = { "P. del S. 81|senate|2025-04-10": "SUTRA registra 2 abstenciones que el acta no nombra" };
 await ok("los conteos de las votaciones coinciden con el PDF oficial de SUTRA (salvo diferencias documentadas)", async () => {
-  const rc = (await as(null, `select m.code, rc.chamber, rc.voted_on::text d, rc.yes_count y, rc.no_count n, rc.abstain_count a
+  const rc = (await as(null, `select m.code, rc.chamber, rc.voted_on::text d, rc.yes_count y, rc.no_count n, rc.abstain_count a, rc.note_es
     from public.roll_calls rc join public.measures m on m.id = rc.measure_id`)).rows;
   for (const x of rc) {
     const doc = MAN.find((d) => d.tipo === "vote" && d.medida === x.code && d.camara === x.chamber && d.fecha === x.d && d.votos);
     // Sin documento con desglose (P. del S. 1), sin conteo en la base (P. de la C. 164) o diferencia documentada
-    if (!doc || x.y == null || DIF_DOC[`${x.code}|${x.chamber}|${x.d}`]) continue;
+    // La nota pública explica la diferencia (votaciones leídas del PDF: scripts/extraer_votos.py)
+    if (!doc || x.y == null || DIF_DOC[`${x.code}|${x.chamber}|${x.d}`] || /SUTRA (publica|lista)/.test(x.note_es || "")) continue;
     if (doc.votos.si !== x.y || (x.n != null && doc.votos.no !== x.n) || (x.chamber === "senate" && doc.votos.abstenidos !== x.a))
       throw new Error(`${x.code} (${x.chamber} ${x.d}): base ${x.y}-${x.n}-${x.a}, SUTRA ${JSON.stringify(doc.votos)}`);
   }

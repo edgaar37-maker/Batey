@@ -110,6 +110,10 @@ for L, sid, regs, err in res:
     if not regs: sin.append(L["ley"])
     if err: errores.append(f"{L['ley']}: {err}")
     print(f"{L['ley']:9} {sid} {len(regs)} PDF de votación" + (f"  ✗ {err}" if err else ""))
+# SUTRA a veces enlaza el mismo PDF en dos trámites del mismo día: se guarda una vez
+_u = set(); todos = [r for r in todos if not (r["url"] in _u or _u.add(r["url"]))]
+for r in todos:
+    r["ruta"] = re.sub(r"-[0-9a-f]{8}\.pdf$", ".pdf", r["ruta"]) if r["url"] in PREV_URL else r["ruta"]
 rutas = [r["ruta"] for r in todos]
 dup = {r for r in rutas if rutas.count(r) > 1}
 for r in todos:  # dos PDF con el mismo nombre normalizado el mismo día: se distinguen por la huella

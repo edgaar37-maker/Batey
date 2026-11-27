@@ -282,7 +282,7 @@
     return Promise.all([
       rest("topic_feed?select=id,title,summary,municipality,status,created_by,last_activity_at,comments&id=eq." + id),
       loadLinks([id]),
-      rest("comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles(display_name)&topic_id=eq." + id + "&order=created_at.asc&limit=500"),
+      rest("comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles!comments_author_id_fkey(display_name)&topic_id=eq." + id + "&order=created_at.asc&limit=500"),
       u ? rest("comment_votes?select=comment_id").catch(function () { return []; }) : Promise.resolve([])
     ]).then(function (r) {
       if (!r[0].length) throw new Error(t("fail"));

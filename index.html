@@ -866,6 +866,23 @@ html.hx-lock { overflow: hidden; }
 .lawlist .lbody { padding: 0 2px 12px 24px; }
 .lawlist .lbody small { display: block; color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
 .lawlist .lbody .docb { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.lawlist .lbody h4 { margin: 14px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lawlist .lbody .note { margin: 6px 0 0; font-size: 12.5px; }
+.lawtog { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; font-size: 14px; color: var(--ink2); }
+.lawtog b { flex: none; font-weight: 600; color: var(--navy); font-size: 13.5px; }
+.lawtog b::after { content: " \25BE"; }
+.lawtog[aria-expanded="true"] b::after { content: " \25B4"; }
+.lawtog:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.lawup { align-self: center; margin-top: 6px; }
+.lvote { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.lvote:first-of-type { border-top: 0; padding-top: 0; }
+.lvh { margin: 0; font-size: 13px; color: var(--ink2); }
+.lvote .vtbar { height: 10px; }
+.lvn { list-style: none; margin: 0; padding: 2px 10px 8px; display: flex; flex-direction: column; }
+.lvn li { display: grid; grid-template-columns: 10px 44px minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.lvn li:last-child { border-bottom: 0; }
+.lvn li span { color: var(--muted); font-size: 12px; }
+.lvn li b { font-weight: 500; }
 .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
 .ecowin { position: fixed; inset: 0; z-index: 25; background: var(--bg, #F4F1E8); display: flex; flex-direction: column; }
 .ecowin[hidden] { display: none; }
@@ -3617,30 +3634,79 @@ function openHx(kind, from, opts) {
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     render();
   })();
-  // Leyes del cuatrienio en la pestaña Gobierno: todas visibles y colapsadas; el buscador filtra la lista
+  // Leyes del cuatrienio en la pestaña Gobierno: lista que se abre y se cierra con un toque (empieza cerrada);
+  // el buscador la filtra. Cada ley se abre con su PDF, sus documentos y las votaciones cargadas, como en las ventanas de cada cuerpo.
   (function () {
-    var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), laws = null, failed = false;
+    var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), laws = null, failed = false, shown = false, view = [];
+    var es = function () { return lang === "es"; }, N = function (n) { return n.toLocaleString("es-PR"); };
+    // Votaciones registradas de la medida de una ley (Senado y Cámara, cuatrienio 2025)
+    function lawVotes(code) {
+      var out = [];
+      if (D.senVotes && D.senVotes.term === "2025") D.senVotes.list.forEach(function (v) { if (v.m === code) out.push({ k: "senate", v: v }); });
+      if (D.houseBills && D.houseBills.term === "2025") D.houseBills.list.forEach(function (v) { if (v.m === code) out.push({ k: "house", v: v }); });
+      return out.sort(function (a, b) { return a.v.d < b.v.d ? -1 : 1; });
+    }
+    function names(k, lbl, list) { return '<details class="vgrp"><summary><i class="vsw vt-' + (k === "ab" ? "x" : k) + '"></i>' + esc(lbl) + ' <b>' + list.length + '</b></summary><ul class="lvn">' + list.map(function (m) { return '<li><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></li>'; }).join("") + '</ul></details>'; }
+    function voteHtml(o) {
+      var v = o.v, s = '<div class="lvote"><p class="lvh"><b>' + esc(tt(o.k === "senate" ? "lawsVSen" : "lawsVHouse")) + '</b> · ' + esc(fmtDate(v.d)) + '</p>';
+      if (o.k === "senate") {
+        var M = D.members["senate-2025"], c = { y: 0, n: 0, a: 0, x: 0 }, g = { y: [], n: [], a: [], x: [] };
+        (M ? M.members : []).forEach(function (m) { var k = v.v[m.name] || "x"; c[k]++; g[k].push(m); });
+        s += vtBar(c) + '<div class="vgrps">' + ["y", "n", "a", "x"].map(function (k) { return g[k].length ? names(k, tt("vt_" + k), g[k]) : ""; }).join("") + '</div>';
+        s += '<p class="note"><a href="' + esc(v.u) + '" target="_blank" rel="noopener">' + esc(tt("vtActa")) + ' &#8599;</a></p>';
+      } else {
+        var MH = D.members["house-2025"], gh = { y: [], n: [], ab: [] };
+        if (v.nv && MH) MH.members.forEach(function (m) { var k = v.nv[m.name]; if (k && gh[k]) gh[k].push(m); });
+        s += hbBar(v);
+        if (v.nv) s += '<div class="vgrps">' + ["y", "n", "ab"].map(function (k) { return gh[k].length ? names(k, tt(k === "ab" ? "hbc_ab" : "hbc_" + k), gh[k]) : ""; }).join("") + '</div>';
+        if (v.src) s += '<p class="note">' + esc(tt("sources")) + ': ' + v.src.map(function (x) { return '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + ' &#8599;</a>'; }).join(" · ") + '</p>';
+      }
+      return s + '</div>';
+    }
+    function body(l) {
+      var V = lawVotes(l.code), s = '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
+      if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
+      s += '<h4>' + esc(tt("lawsVotes")) + '</h4>';
+      s += V.length ? V.map(voteHtml).join("") : '<p class="note">' + esc(tt("lawsNoVotes")) + '</p>';
+      var docs = []; V.forEach(function (o) { (o.v.docs || []).forEach(function (d) { if (docs.every(function (x) { return x.url !== d.url; })) docs.push(d); }); });
+      if (docs.length) s += docsHtml({ docs: docs.filter(function (d) { return !l.pdf || d.url !== l.pdf.url; }) });
+      return s;
+    }
     function render() {
       if (failed) { box.innerHTML = '<p class="note">' + esc(tt("govFail")) + '</p>'; return; }
       if (!laws) { box.innerHTML = '<p class="note">' + esc(tt("lawsLoading")) + '</p>'; return; }
-      var open = {}; box.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.law] = 1; });
-      var f = fold(q.value.trim()), L = laws.filter(function (l) { return !f || fold(l.law + " " + l.code + " " + l.title).indexOf(f) >= 0; });
-      var h = '<p class="note">' + esc(f ? tt("lawsCountQ", { m: L.length.toLocaleString("es-PR"), n: laws.length.toLocaleString("es-PR") }) : tt("lawsCount", { n: laws.length.toLocaleString("es-PR") })) + '</p>';
-      h += '<ul class="govl">' + L.map(function (l) {
-        return '<li><details data-law="' + esc(l.law) + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span class="lt">' + esc(l.title) + '</span></span></summary><div class="lbody"><small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p></div></details></li>';
-      }).join("") + '</ul>';
-      if (!L.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
+      var open = {}; box.querySelectorAll("details[data-li][open]").forEach(function (d) { open[view[+d.dataset.li].law] = 1; });
+      var f = fold(q.value.trim());
+      view = laws.filter(function (l) { return !f || fold(l.law + " " + l.code + " " + l.title).indexOf(f) >= 0; });
+      var lbl = f ? tt("lawsCountQ", { m: N(view.length), n: N(laws.length) }) : tt("lawsCount", { n: N(laws.length) });
+      var h = '<button type="button" class="lawtog" data-lawtog aria-expanded="' + shown + '" aria-controls="lawUl"><span>' + esc(lbl) + '</span><b>' + esc(tt(shown ? "lawsHide" : "lawsShow")) + '</b></button>';
+      if (shown) {
+        h += '<ul class="govl" id="lawUl">' + view.map(function (l, i) {
+          return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span class="lt">' + esc(l.title) + '</span></span></summary><div class="lbody">' + (open[l.law] ? body(l) : '') + '</div></details></li>';
+        }).join("") + '</ul>';
+        if (!view.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
+        else if (view.length > 8) h += '<button type="button" class="btn sm lawup" data-lawtog>' + esc(tt("lawsHide")) + ' &uarr;</button>';
+      }
       box.innerHTML = h;
     }
     function load() {
       if (!window.BateySupabase) { failed = true; render(); return; }
       render();
       BateySupabase.gov().then(function (G) { laws = G.laws; failed = false; render(); }, function () { failed = true; render(); });
+      // los votos pueden llegar de Supabase después: se vuelve a dibujar lo abierto
+      if (window.BATEY_READY && BATEY_READY.then) BATEY_READY.then(function () { if (laws && shown) render(); }, function () {});
     }
-    q.addEventListener("input", render);
-    document.getElementById("lawFind").addEventListener("submit", function (e) { e.preventDefault(); q.blur(); render(); });
+    q.addEventListener("input", function () { if (q.value.trim()) shown = true; render(); });
+    document.getElementById("lawFind").addEventListener("submit", function (e) { e.preventDefault(); q.blur(); if (q.value.trim()) shown = true; render(); });
+    box.addEventListener("toggle", function (e) {
+      var d = e.target; if (!d.matches || !d.matches("details[data-li]") || !d.open) return;
+      var b = d.querySelector(".lbody"); if (!b.innerHTML) b.innerHTML = body(view[+d.dataset.li]);
+    }, true);
     box.addEventListener("click", function (e) {
-      var bl = e.target.closest && e.target.closest("[data-btlaw]");
+      var t = e.target.closest ? e.target : null; if (!t) return;
+      var tg = t.closest("[data-lawtog]");
+      if (tg) { var up = tg.classList.contains("lawup"); shown = !shown; render(); if (up) document.getElementById("lawentry").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+      var bl = t.closest("[data-btlaw]");
       if (bl) { setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); }
     });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });

@@ -116,7 +116,7 @@ insert into public.measure_documents (measure_id, roll_call_id, doc_type, title_
 select m.id, rc.id, 'vote', v.title_es, 'Final vote record', v.event_on::date, v.storage_path, v.file_name, v.sha256, v.bytes,
        s.id, v.locator
 from (values
-${filas(docs.filter((d) => !d.ya).map((d) => [d.medida, d.camara, d.evento, d.fecha, d.ruta, d.archivo, d.sha256, d.bytes, d.url, `Ficha de la medida en SUTRA: ${d.ficha}`]))}
+${filas(docs.filter((d) => !d.ya).map((d) => [d.medida, (porRuta[d.ruta] && porRuta[d.ruta].camara) || d.camara, d.evento, d.fecha, d.ruta, d.archivo, d.sha256, d.bytes, d.url, `Ficha de la medida en SUTRA: ${d.ficha}`]))}
 ) v (code, chamber, title_es, event_on, storage_path, file_name, sha256, bytes, url, locator)
 join public.measures m on m.code = v.code
 join lateral (select s.id from public.sources s where s.url = v.url order by s.id limit 1) s on true

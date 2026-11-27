@@ -58,7 +58,8 @@ def una(L):
         pdf = out_txt / "tmp" / f"{sid}-{S.slug(nombre)}.pdf"; pdf.parent.mkdir(parents=True, exist_ok=True)
         pdf.write_bytes(b)
         subprocess.run(["pdftotext", "-layout", str(pdf), str(p)], check=False)
-        if "GlyphLess" in subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout or not p.read_text(errors="replace").strip():
+        # Todo PDF que no sea la lista con texto limpio del Senado es un escaneo: segunda lectura propia
+        if "Senado de Puerto Rico" not in p.read_text(errors="replace")[:600]:
             ocr(pdf, p.with_suffix(".ocr.txt"))  # PDF escaneado: segunda lectura propia, columna por columna
         pdf.unlink()
         v = {k: int(n) for k, n in (re.match(r"Votos (a favor|en contra|abstenidos|ausentes): (\d+)", x).groups() for x in d["detalle"])}

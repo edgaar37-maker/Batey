@@ -75,6 +75,8 @@ def _cuerpo(texto):
     """Las líneas de la lista: entre el encabezado «… Voto» y «Certifico»/«Página»."""
     ls = texto.splitlines()
     ini = next((i for i, l in enumerate(ls) if re.search(r"\bVoto\b", l) and re.search(r"Senador|Representante", l)), None)
+    if ini is None:  # encabezado ilegible: la lista empieza tras la línea «Generado el …»
+        ini = next((i + 1 for i, l in enumerate(ls) if re.search(r"Generad[oa]", l)), None)
     if ini is None:
         return []
     out = []
@@ -174,7 +176,9 @@ def procesar(d, padrones):
     tp, res = totales_pdf(t1)
     if not tp and t2:
         tp, res = totales_pdf(t2.replace("\n", " "))
-    cam = d["camara"] or ("house" if re.search(r"C[aá]mara de Rep", t1 + t2) else "senate" if "Senado de Puerto Rico" in t1 + t2 else None)
+    cab = (t1 + "\n" + t2)[:1500]
+    cam_pdf = "senate" if "Senado de Puerto Rico" in cab else "house" if re.search(r"Representantes", cab) else None
+    cam = cam_pdf or d["camara"] or ("house" if re.search(r"C[aá]mara de Rep", t1 + t2) else "senate" if "Senado de Puerto Rico" in t1 + t2 else None)
     r = {"ruta": d["ruta"], "camara": cam, "fecha": d["fecha"], "totales_sutra": oficial, "totales_pdf": tp, "resultado": res, "votos": {}, "estado": "sin_votos", "nota": None, "publica_es": [], "publica_en": []}
     notas = []
     if oficial and tp and tuple(oficial) != tp:

@@ -1,0 +1,46 @@
+name: Votaciones desde SUTRA
+
+# Recorre la ficha de cada ley en SUTRA, descarga el PDF de cada votación final, calcula
+# su huella y guarda su texto para extraer los votos. El resultado se sube como commit a
+# la misma rama para revisarlo en la PR. No usa secretos ni escribe en la base.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**", "datos/**"]
+    paths: ["scripts/sutra_votos.py", ".github/workflows/votos-sutra.yml", "data/fuentes/votos-limite.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: votos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  votos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y poppler-utils >/dev/null
+      - name: ¿Están los secretos de R2? (solo dice si existen)
+        env:
+          A: ${{ secrets.R2_ACCOUNT_ID }}
+          B: ${{ secrets.R2_ACCESS_KEY_ID }}
+          C: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          for n in A:R2_ACCOUNT_ID B:R2_ACCESS_KEY_ID C:R2_SECRET_ACCESS_KEY; do
+            v="${n%%:*}"; if [ -n "${!v}" ]; then echo "${n#*:}: presente"; else echo "${n#*:}: FALTA"; fi
+          done | tee data/fuentes/r2-secretos.txt
+      - name: Buscar y descargar votaciones
+        run: |
+          L=$(cat data/fuentes/votos-limite.txt 2>/dev/null || echo "")
+          python3 scripts/sutra_votos.py data/fuentes/votos-texto ${L:+--limite $L} | tee data/fuentes/votos-registro.txt
+      - name: Subir el resultado a la rama
+        run: |
+          rm -rf data/fuentes/votos-texto/tmp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes
+          git commit -m "Votaciones desde SUTRA: inventario y texto de los PDF" || exit 0
+          git push

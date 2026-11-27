@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**", "datos/**"]
-    paths: ["scripts/sutra_votos.py", ".github/workflows/votos-sutra.yml", "data/fuentes/votos-limite.txt"]
+    paths: ["scripts/sutra_votos.py", ".github/workflows/votos-sutra.yml", "data/fuentes/votos-limite.txt", "data/fuentes/votos-ejecutar.txt"]
 
 permissions:
   contents: write

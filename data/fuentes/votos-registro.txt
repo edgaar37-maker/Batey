@@ -291,102 +291,102 @@
 106-2026  152898 3 PDF de votación
 107-2026  152914 3 PDF de votación
 108-2026  152403 5 PDF de votación
-109-2026  159435 2 PDF de votación  ✗ https://sutra.oslpr.org/SutraFilesGen/159435/PS0859 Inf. Conf..pdf: HTTP Error 502: Bad Gateway
-110-2026  159060 1 PDF de votación  ✗ https://sutra.oslpr.org/SutraFilesGen/159060/votPC932.pdf: HTTP Error 502: Bad Gateway
-111-2026  159414 2 PDF de votación  ✗ https://sutra.oslpr.org/SutraFilesGen/159414/PS0856 Inf. Conf..pdf: HTTP Error 502: Bad Gateway
-112-2026  155601 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-113-2026  159114 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-114-2026  159663 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-115-2026  152620 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-116-2026  155710 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-117-2026  153729 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-118-2026  153967 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-119-2026  154967 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-120-2026  159653 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-121-2026  159667 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-122-2026  160207 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-123-2026  152673 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-124-2026  158610 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-125-2026  158999 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-126-2026  161459 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-127-2026  159303 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-128-2026  160157 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-129-2026  160448 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-130-2026  152500 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-131-2026  152501 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-132-2026  152973 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-133-2026  158327 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-134-2026  158655 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-135-2026  159654 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-136-2026  159665 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-137-2026  159402 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-138-2026  159626 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-139-2026  159638 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-140-2026  158165 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-141-2026  159530 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-142-2026  159573 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-143-2026  154374 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-144-2026  156546 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-145-2026  158167 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-146-2026  161524 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-147-2026  161562 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-148-2026  152981 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-149-2026  160691 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-150-2026  159548 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-151-2026  154328 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-152-2026  152913 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-153-2026  159015 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-154-2026  160436 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-155-2026  152749 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-156-2026  159572 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-157-2026  160474 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-158-2026  155213 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-159-2026  159090 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-160-2026  160052 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-161-2026  153921 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-162-2026  158096 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-163-2026  154643 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-164-2026  159395 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-165-2026  155667 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-166-2026  158215 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-167-2026  161447 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-168-2026  152450 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-169-2026  152904 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-170-2026  160200 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-171-2026  159083 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-172-2026  152439 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-173-2026  156475 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-174-2026  160882 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-175-2026  160913 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-176-2026  158835 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-177-2026  152679 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-178-2026  158948 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-179-2026  159130 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-180-2026  160234 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-181-2026  160763 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-182-2026  161527 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-183-2026  152492 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-184-2026  160228 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-185-2026  160232 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-186-2026  160053 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-187-2026  160162 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-188-2026  160203 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-189-2026  160212 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-190-2026  160229 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-191-2026  152433 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-192-2026  159050 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-193-2026  159806 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-194-2026  160500 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-195-2026  159614 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-196-2026  160856 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
+109-2026  159435 4 PDF de votación
+110-2026  159060 2 PDF de votación
+111-2026  159414 4 PDF de votación
+112-2026  155601 3 PDF de votación
+113-2026  159114 2 PDF de votación
+114-2026  159663 2 PDF de votación
+115-2026  152620 4 PDF de votación
+116-2026  155710 3 PDF de votación
+117-2026  153729 3 PDF de votación
+118-2026  153967 3 PDF de votación
+119-2026  154967 3 PDF de votación
+120-2026  159653 3 PDF de votación
+121-2026  159667 3 PDF de votación
+122-2026  160207 3 PDF de votación
+123-2026  152673 2 PDF de votación
+124-2026  158610 3 PDF de votación
+125-2026  158999 4 PDF de votación
+126-2026  161459 2 PDF de votación
+127-2026  159303 2 PDF de votación
+128-2026  160157 2 PDF de votación
+129-2026  160448 3 PDF de votación
+130-2026  152500 3 PDF de votación
+131-2026  152501 2 PDF de votación
+132-2026  152973 2 PDF de votación
+133-2026  158327 3 PDF de votación
+134-2026  158655 3 PDF de votación
+135-2026  159654 2 PDF de votación
+136-2026  159665 2 PDF de votación
+137-2026  159402 3 PDF de votación
+138-2026  159626 3 PDF de votación
+139-2026  159638 3 PDF de votación
+140-2026  158165 2 PDF de votación
+141-2026  159530 3 PDF de votación
+142-2026  159573 3 PDF de votación
+143-2026  154374 3 PDF de votación
+144-2026  156546 2 PDF de votación
+145-2026  158167 2 PDF de votación
+146-2026  161524 2 PDF de votación
+147-2026  161562 2 PDF de votación
+148-2026  152981 3 PDF de votación
+149-2026  160691 3 PDF de votación
+150-2026  159548 3 PDF de votación
+151-2026  154328 2 PDF de votación
+152-2026  152913 2 PDF de votación
+153-2026  159015 3 PDF de votación
+154-2026  160436 2 PDF de votación
+155-2026  152749 3 PDF de votación
+156-2026  159572 2 PDF de votación
+157-2026  160474 3 PDF de votación
+158-2026  155213 2 PDF de votación
+159-2026  159090 2 PDF de votación
+160-2026  160052 3 PDF de votación
+161-2026  153921 3 PDF de votación
+162-2026  158096 3 PDF de votación
+163-2026  154643 3 PDF de votación
+164-2026  159395 3 PDF de votación
+165-2026  155667 2 PDF de votación
+166-2026  158215 6 PDF de votación
+167-2026  161447 2 PDF de votación
+168-2026  152450 3 PDF de votación
+169-2026  152904 3 PDF de votación
+170-2026  160200 2 PDF de votación
+171-2026  159083 2 PDF de votación
+172-2026  152439 3 PDF de votación
+173-2026  156475 3 PDF de votación
+174-2026  160882 4 PDF de votación
+175-2026  160913 2 PDF de votación
+176-2026  158835 3 PDF de votación
+177-2026  152679 4 PDF de votación
+178-2026  158948 5 PDF de votación
+179-2026  159130 3 PDF de votación
+180-2026  160234 5 PDF de votación
+181-2026  160763 2 PDF de votación
+182-2026  161527 3 PDF de votación
+183-2026  152492 3 PDF de votación
+184-2026  160228 3 PDF de votación
+185-2026  160232 3 PDF de votación
+186-2026  160053 3 PDF de votación
+187-2026  160162 3 PDF de votación
+188-2026  160203 2 PDF de votación
+189-2026  160212 3 PDF de votación
+190-2026  160229 3 PDF de votación
+191-2026  152433 4 PDF de votación
+192-2026  159050 4 PDF de votación
+193-2026  159806 2 PDF de votación
+194-2026  160500 4 PDF de votación
+195-2026  159614 3 PDF de votación
+196-2026  160856 2 PDF de votación
 197-2026  158181 3 PDF de votación
-198-2026  152821 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-199-2026  160149 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-200-2026  159360 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-201-2026  152971 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-202-2026  153649 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-203-2026  152828 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
-204-2026  159577 0 PDF de votación  ✗ ficha: HTTP Error 502: Bad Gateway
+198-2026  152821 3 PDF de votación
+199-2026  160149 3 PDF de votación
+200-2026  159360 3 PDF de votación
+201-2026  152971 3 PDF de votación
+202-2026  153649 3 PDF de votación
+203-2026  152828 3 PDF de votación
+204-2026  159577 2 PDF de votación
 205-2026  155725 3 PDF de votación
 206-2026  159700 3 PDF de votación
 207-2026  161889 2 PDF de votación
@@ -413,4 +413,4 @@
 228-2026  159781 3 PDF de votación
 229-2026  161183 2 PDF de votación
 230-2026  161974 3 PDF de votación
-883 PDF, 269,827,908 bytes; 98 leyes sin PDF de votación; 95 errores
+1147 PDF, 326,541,023 bytes; 6 leyes sin PDF de votación; 0 errores

@@ -141,7 +141,7 @@
 .oxbig small { font-size: 12px; color: var(--ink2); }
 @media (prefers-reduced-motion: reduce) { .oxp.anim, .oxp .oxin, .opop { transition: none; animation: none; } }
 </style></head><body>
-<title>Puerto Rico Timeline</title>
+<title>Borinquen</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -849,6 +849,40 @@ html.hx-lock { overflow: hidden; }
 .ecoentry { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 22px; }
 .ecoentry h3 { text-transform: none; letter-spacing: 0; color: var(--ink); margin: 2px 0 4px; font-family: var(--f-serif); font-weight: 500; font-size: 22px; }
 .ecoentry .note { margin: 0; max-width: 720px; }
+.lawentry { margin-top: 18px; }
+.lawfind { display: flex; gap: 8px; flex: 1 1 280px; max-width: 460px; }
+.lawfind .search { flex: 1; min-width: 0; font-size: 15px; padding: 9px 12px; }
+.lawlist { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.lawlist > .note { margin: 0; font-size: 13px; }
+.lawlist .govl li { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+.lawlist .govl summary { flex-wrap: nowrap; gap: 10px; padding: 11px 2px; align-items: flex-start; list-style: none; }
+.lawlist .govl summary::-webkit-details-marker { display: none; }
+.lawlist .govl summary::before { content: "\203A"; flex: none; width: 12px; color: var(--muted); font-size: 18px; line-height: 18px; transition: transform .15s; }
+.lawlist .govl details[open] > summary::before { transform: rotate(90deg); }
+.lawlist .lw { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lawlist .lw b { font-weight: 600; font-size: 13.5px; }
+.lawlist .lw .lt { color: var(--ink2); font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lawlist details[open] .lw .lt { display: block; overflow: visible; }
+.lawlist .lbody { padding: 0 2px 12px 24px; }
+.lawlist .lbody small { display: block; color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+.lawlist .lbody .docb { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.lawlist .lbody h4 { margin: 14px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lawlist .lbody .note { margin: 6px 0 0; font-size: 12.5px; }
+.lawtog { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; font-size: 14px; color: var(--ink2); }
+.lawtog b { flex: none; font-weight: 600; color: var(--navy); font-size: 13.5px; }
+.lawtog b::after { content: " \25BE"; }
+.lawtog[aria-expanded="true"] b::after { content: " \25B4"; }
+.lawtog:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.lawup { align-self: center; margin-top: 6px; }
+.lvote { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.lvote:first-of-type { border-top: 0; padding-top: 0; }
+.lvh { margin: 0; font-size: 13px; color: var(--ink2); }
+.lvote .vtbar { height: 10px; }
+.lvn { list-style: none; margin: 0; padding: 2px 10px 8px; display: flex; flex-direction: column; }
+.lvn li { display: grid; grid-template-columns: 10px 44px minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.lvn li:last-child { border-bottom: 0; }
+.lvn li span { color: var(--muted); font-size: 12px; }
+.lvn li b { font-weight: 500; }
 .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
 .ecowin { position: fixed; inset: 0; z-index: 25; background: var(--bg, #F4F1E8); display: flex; flex-direction: column; }
 .ecowin[hidden] { display: none; }
@@ -948,47 +982,139 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 .hxsf { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
 .hxsf .sfb { font-size: 12px; white-space: nowrap; }
 /* barra de pestañas inferior (como en las apps de teléfono) */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(252,251,247,.97); border-top: 1px solid var(--rule2); padding: 4px max(8px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); box-shadow: 0 -4px 16px rgba(24,33,46,.06); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(252,251,247,.97); border-top: 1px solid var(--rule2); padding: 4px max(8px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); box-shadow: 0 -4px 16px rgba(24,33,46,.06); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .tabbar button { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; color: var(--muted); font-size: 11.5px; font-weight: 500; text-align: center; -webkit-tap-highlight-color: transparent; }
 .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar button[aria-current="page"] { color: var(--navy); font-weight: 600; }
 .tabbar button[aria-current="page"] svg { stroke-width: 2.2; }
 .tabbar button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
 body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
-body[data-tab="gov"] .tab-eco, body[data-tab="gov"] .tab-batey,
-body[data-tab="eco"] .tab-gov, body[data-tab="eco"] .tab-batey,
-body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none !important; }
+body[data-tab="gov"] .tab-eco, body[data-tab="gov"] .tab-batey, body[data-tab="gov"] .tab-user,
+body[data-tab="eco"] .tab-gov, body[data-tab="eco"] .tab-batey, body[data-tab="eco"] .tab-user,
+body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco, body[data-tab="batey"] .tab-user,
+body[data-tab="user"] .tab-gov, body[data-tab="user"] .tab-eco, body[data-tab="user"] .tab-batey { display: none !important; }
+/* El Batey y Cuenta usan toda la pantalla: sin cabecera; el idioma solo arriba en Gobierno y Estructura */
+body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab="batey"] #elec, body[data-tab="user"] #elec { display: none !important; }
+.masthead .acctbtn { display: none !important; }
+/* pestaña Cuenta */
+.usr { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.usr > header h2 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(36px, 9vw, 52px); line-height: 1.05; margin: 0; letter-spacing: -.02em; color: var(--ink); }
+.usr > header { padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.usr .ucard { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.usr .ucard h3 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.usr .ucard p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.usr .ucard .uname { font-family: var(--f-serif); font-size: 22px; color: var(--ink); line-height: 1.2; }
+.usr .urow { display: flex; gap: 8px; flex-wrap: wrap; }
+.usr .useg { display: flex; border: 1px solid var(--rule2); border-radius: 8px; overflow: hidden; background: #fff; }
+.usr .useg button { all: unset; flex: 1; text-align: center; cursor: pointer; padding: 9px 6px; font-size: 14px; font-weight: 500; color: var(--ink2); }
+.usr .useg button + button { border-left: 1px solid var(--rule2); }
+.usr .useg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.usr .useg button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+.usr select { font: inherit; font-size: 15px; padding: 9px 10px; width: 100%; box-sizing: border-box; }
+.usr ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.usr .ufield { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.usr .ufield input { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
+.usr .ufield input:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.usr .ufield textarea { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; resize: vertical; min-height: 84px; }
+.usr .ufield textarea:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.usr .ufield small .ucount { float: right; font-variant-numeric: tabular-nums; }
+.usr .ucheck { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); cursor: pointer; }
+.usr .ucheck input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }
+.usr .ucheck input:disabled + span { color: var(--muted); }
+.usr .ucard .usm { font-size: 12.5px; color: var(--muted); }
+.usr .ufield small { font-weight: 400; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+/* barra «Guardar cambios»: queda fija encima de la barra de pestañas mientras haya cambios */
+.usr .usave { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--navy); border-radius: 10px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(24,33,46,.16); }
+.usr .usave[hidden] { display: none; }
+.usr .usave .usmsg { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.usr .usave.ok { border-color: #2e7d4f; } .usr .usave.ok .usmsg { color: #2e7d4f; }
+.usr .usave.err { border-color: #b3261e; } .usr .usave.err .usmsg { color: #b3261e; font-weight: 500; }
+.usr .usave .btn.primary { color: #fff; font-weight: 600; }
+.usr .usave .btn { padding: 8px 14px; font-size: 14px; }
+.usr .usave .btn:disabled { opacity: .6; cursor: default; }
+@media (min-width: 900px) { .usr .usave { bottom: 84px; } }
 .batey { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
 .batey h2 { margin: 0; } .batey p { margin: 0; color: var(--ink2); max-width: 60ch; }
-@media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 420px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
+@media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 520px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
+/* cuenta: botón en la cabecera y ventana de acceso */
+.acctbtn { position: absolute; top: 16px; right: 104px; display: inline-flex; align-items: center; gap: 6px; max-width: 46vw; border: 1px solid var(--rule2); border-radius: 6px; background: var(--paper); color: var(--ink2); padding: 3px 10px 3px 6px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.acctbtn:hover { background: #fff; border-color: var(--ink2); }
+.acctbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.acctbtn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.acctbtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acctbtn.on { color: var(--navy); border-color: var(--navy); }
+.acct { position: fixed; inset: 0; z-index: 320; display: flex; align-items: flex-end; justify-content: center; }
+.acct[hidden] { display: none; }
+.acct .acbg { position: absolute; inset: 0; background: rgba(24,33,46,.42); }
+.acct .acbox { position: relative; width: min(440px, 100%); max-height: calc(100% - 24px); overflow-y: auto; background: var(--paper); border-radius: 16px 16px 0 0; padding: 20px 20px max(20px, env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 30px rgba(24,33,46,.18); display: flex; flex-direction: column; gap: 14px; }
+@media (min-width: 600px) { .acct { align-items: center; } .acct .acbox { border-radius: 12px; border: 1px solid var(--rule2); } }
+.acct .achd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.acct h2 { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: 26px; line-height: 1.1; color: var(--ink); }
+.acct .acx { all: unset; cursor: pointer; font-size: 26px; line-height: 1; color: var(--muted); padding: 0 4px; border-radius: 6px; }
+.acct .acx:focus-visible { outline: 2px solid var(--navy); }
+.acct p { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.5; }
+.acct .acsm { font-size: 12.5px; color: var(--muted); }
+.acct form { display: flex; flex-direction: column; gap: 12px; }
+.acct label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.acct input { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
+.acct input:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.acct label small { font-weight: 400; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.acct .btn { font-size: 15px; padding: 11px 16px; border-radius: 8px; }
+.acct .btn.primary, .acct .btn.danger { color: #fff; font-weight: 600; }
+.acct .btn.primary { background: var(--navy); border-color: var(--navy); }
+.acct .btn.danger { background: #9B2C2C; border-color: #9B2C2C; }
+.acct .btn[disabled] { opacity: .6; cursor: progress; }
+.acct .aclinks { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.acct .aclink { all: unset; cursor: pointer; color: var(--navy); font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }
+.acct .aclink:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 3px; }
+.acct .acmsg { font-size: 14px; line-height: 1.45; border-radius: 8px; padding: 9px 12px; }
+.acct .acmsg:empty { display: none; }
+.acct .acmsg.err { background: #FBEAEA; color: #7A1F1F; }
+.acct .acmsg.ok { background: #E8F1EA; color: #1F4D2B; }
+.acct dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
+.acct dt { color: var(--muted); } .acct dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.acct .acrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.acct hr { border: 0; border-top: 1px solid var(--rule); margin: 2px 0; width: 100%; }
 </style>
 
 <nav class="tabbar" aria-label="Sections">
   <button type="button" data-tab="gov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2.5 9.5 12 3l9.5 6.5z"/></svg><span data-i18n="tabGov">Government</span></button>
   <button type="button" data-tab="eco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/></svg><span data-i18n="tabEco">Structure</span></button>
   <button type="button" data-tab="batey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm15 4h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg><span data-i18n="tabBatey">El Batey</span></button>
+  <button type="button" data-tab="user"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg><span data-i18n="tabUser">Account</span></button>
 </nav>
 <div class="wrap">
   <header class="masthead">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
+    <button type="button" class="acctbtn" id="acctBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg><span data-i18n="acctBtn">Sign in</span></button>
     <div>
-      <h1 data-i18n="title">Puerto Rico Timeline</h1>
+      <h1 data-i18n="title">Borinquen</h1>
     </div>
     
   </header>
 
   <section class="elec" id="elec"></section>
 
+  <!-- Leyes del cuatrienio: todas en lista colapsada; el buscador la filtra. Cada ley lleva a su documento y a sus conversaciones en El Batey -->
+  <section class="ecoentry lawentry tab-gov" id="lawentry">
+    <div><p class="eyebrow" data-i18n="lawsEyebrow">Laws</p><h3 data-i18n="lawsTitle">Laws of the 2025–2028 term</h3><p class="note" data-i18n="lawsSub">Search by number, bill or title. Each law has its official document and its conversations in El Batey.</p></div>
+    <form class="lawfind" id="lawFind" role="search"><label class="sr" for="lawQ" data-i18n="govFind">Search by number, bill or title</label><input id="lawQ" class="search" type="search" autocomplete="off"><button class="btn primary" type="submit" data-i18n="lawsGo">Search</button></form>
+    <div class="lawlist" id="lawList" aria-live="polite"></div>
+  </section>
+
   <section class="ecoentry tab-eco" id="ecoentry">
     <div><p class="eyebrow" data-i18n="ecoEyebrow">History and economy</p><h3 data-i18n="ecoTitle">Puerto Rico's economic and political timeline</h3><p class="note" data-i18n="ecoSub">Population, income, debt, governors, disasters, laws and federal aid since 1947, on one interactive chart.</p></div>
     <button class="btn primary" type="button" id="ecoOpen" data-i18n="ecoOpen">Open charts and analysis</button>
   </section>
 
+  <!-- El Batey: la llena data/batey-conversaciones.js -->
   <section class="batey tab-batey" id="batey" aria-labelledby="bateyT">
-    <p class="eyebrow" data-i18n="bateySoon">Coming soon</p>
     <h2 id="bateyT" data-i18n="tabBatey">El Batey</h2>
     <p data-i18n="bateyP">A space for citizens to talk about laws, legislators and municipalities, with priority for comments that cite reputable sources.</p>
   </section>
+
+  <!-- Cuenta: acceso, idioma y preferencias (lo llena el bloque «Pestaña Cuenta» del script) -->
+  <section class="usr tab-user" id="cuenta" aria-labelledby="usrT"></section>
 
   <div class="ecowin" id="ecowin" role="dialog" aria-modal="true" aria-labelledby="ecoT" hidden>
   <div class="ecohead"><div><p class="eyebrow" data-i18n="ecoEyebrow">History and economy</p><h2 id="ecoT" data-i18n="ecoTitle">Puerto Rico's economic and political timeline</h2></div><button class="btn" type="button" id="ecoClose" data-i18n="ecoClose">Close ×</button></div>
@@ -1033,6 +1159,8 @@ body[data-tab="batey"] .tab-gov, body[data-tab="batey"] .tab-eco { display: none
 <script src="data/data.js"></script>
 <script src="data/i18n.js"></script>
 <script src="data/supabase.js"></script>
+<script src="data/cuenta.js"></script>
+<script src="data/batey-conversaciones.js" defer></script>
 <script>
 (function () {
   "use strict";
@@ -3003,6 +3131,12 @@ function openHx(kind, from, opts) {
     if (!window.BateySupabase) { govFail(o); return; }
     BateySupabase.gov().then(function (G) { GOV.data = G; GOV.n = 40; govRender(o); }, function () { govFail(o); });
   }
+  // Índice del PDF de una ley en DOCV (se registra una sola vez por ley)
+  function lawDoc(l) { if (!l.pdf) return -1; if (l._k == null) l._k = DOCV.push(l.pdf) - 1; return l._k; }
+  function lawBtns(l) {
+    var k = lawDoc(l);
+    return (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewLaw")) + '</button>' : '') + (l.ficha ? '<a class="btn sm" href="' + esc(l.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (l.id && window.BateyConversaciones ? '<button type="button" class="btn sm" data-btlaw="' + l.id + '">' + esc(tt("lawsTalk")) + '</button>' : '');
+  }
   function govFail(o) { o.querySelector(".govb").innerHTML = '<p class="docv-msg dark">' + esc(tt("govFail")) + '</p>'; }
   function govRender(o) {
     var G = GOV.data, es = lang === "es", b = o.querySelector(".govb");
@@ -3012,8 +3146,7 @@ function openHx(kind, from, opts) {
       var q = fold(GOV.q), L = G.laws.filter(function (l) { return !q || fold(l.law + " " + l.code + " " + l.title).indexOf(q) >= 0; });
       h += '<label class="hxq govq"><span>' + esc(tt("govFind")) + '</span><input type="search" class="search" data-govq value="' + esc(GOV.q) + '" autocomplete="off"></label><p class="note">' + esc(tt("govLawsNote")) + '</p>';
       h += '<ul class="govl">' + L.slice(0, GOV.n).map(function (l) {
-        var k = l.pdf ? DOCV.push(l.pdf) - 1 : -1;
-        return '<li><details><summary><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span>' + esc(fmtDate(l.signed)) + ' · ' + esc(l.code) + '</span></summary><p>' + esc(l.title) + '</p><p class="docb">' + (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewLaw")) + '</button>' : '') + (l.ficha ? '<a class="btn sm" href="' + esc(l.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + '</p></details></li>';
+        return '<li><details><summary><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span>' + esc(fmtDate(l.signed)) + ' · ' + esc(l.code) + '</span></summary><p>' + esc(l.title) + '</p><p class="docb">' + lawBtns(l) + '</p></details></li>';
       }).join("") + '</ul>';
       if (L.length > GOV.n) h += '<button type="button" class="btn govmore" data-govmore>' + esc(tt("govMore", { n: Math.min(40, L.length - GOV.n) })) + '</button>';
       if (!L.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
@@ -3034,6 +3167,7 @@ function openHx(kind, from, opts) {
     if (t.closest("[data-govx]")) { govClose(); return; }
     var tb = t.closest("[data-govtab]"); if (tb) { GOV.tab = tb.dataset.govtab; govRender(o); return; }
     if (t.closest("[data-govmore]")) { GOV.n += 40; govRender(o); return; }
+    var bl = t.closest("[data-btlaw]"); if (bl) { govClose(); setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); return; }
   });
   document.addEventListener("input", function (e) {
     if (!e.target.matches || !e.target.matches("[data-govq]")) return;
@@ -3277,18 +3411,321 @@ function openHx(kind, from, opts) {
     applyStatic(); buildControls(); view.a = AXIS_MIN; view.b = AXIS_MAX + 1; fullRender();
     setTimeout(function () { setRange(1960, 2026); }, 450);
   }
+  // Cuenta: registro, inicio de sesión y «Mi cuenta» (data/cuenta.js)
+  (function () {
+    var A = window.BateyAuth, btn = document.getElementById("acctBtn"), box = null, mode = "signin", note = null, sentTo = "", lastFocus = null;
+    if (!A || !btn) { if (btn) btn.hidden = true; return; }
+    function label() {
+      var st = A.state(), sp = btn.querySelector("span");
+      if (st.signedIn) { sp.removeAttribute("data-i18n"); sp.textContent = st.profile && st.profile.name || tt("acctMine"); btn.classList.add("on"); btn.setAttribute("aria-label", tt("acctMine")); }
+      else { sp.setAttribute("data-i18n", "acctBtn"); sp.textContent = tt("acctBtn"); btn.classList.remove("on"); btn.removeAttribute("aria-label"); }
+    }
+    function field(id, lbl, type, ac, hint, val) {
+      return '<label>' + esc(tt(lbl)) + '<input id="' + id + '" name="' + id + '" type="' + type + '" autocomplete="' + ac + '"' + (type === "email" ? ' inputmode="email" autocapitalize="off" spellcheck="false"' : '') + (val ? ' value="' + esc(val) + '"' : '') + ' required>' + (hint ? '<small>' + esc(tt(hint)) + '</small>' : '') + '</label>';
+    }
+    function link(m, k) { return '<button type="button" class="aclink" data-acgo="' + m + '">' + esc(tt(k)) + '</button>'; }
+    function msg() { return '<p class="acmsg' + (note ? " " + note.kind : "") + '" role="status" aria-live="polite">' + (note ? esc(note.text) : "") + '</p>'; }
+    function body() {
+      var st = A.state(), h = "";
+      if (mode === "account" && !st.signedIn) mode = "signin";
+      if (mode === "signin") h = '<p>' + esc(tt("acctWhy")) + '</p>' + msg() + '<form data-acform="signin" novalidate>' + field("acEmail", "acctEmail", "email", "email", null, sentTo) + field("acPw", "acctPw", "password", "current-password") + '<button class="btn primary" type="submit">' + esc(tt("acctDoSignin")) + '</button></form><div class="aclinks">' + link("forgot", "acctForgot") + link("signup", "acctGoSignup") + '</div>';
+      else if (mode === "signup") h = '<p>' + esc(tt("acctWhy")) + '</p>' + msg() + '<form data-acform="signup" novalidate>' + field("acName", "acctName", "text", "nickname", "acctNameHint") + field("acEmail", "acctEmail", "email", "email", null, sentTo) + field("acPw", "acctPw", "password", "new-password", "acctPwHint") + '<p class="acsm">' + esc(tt("acctPrivacy")) + '</p><button class="btn primary" type="submit">' + esc(tt("acctDoSignup")) + '</button></form><div class="aclinks">' + link("signin", "acctGoSignin") + '</div>';
+      else if (mode === "forgot") h = msg() + '<form data-acform="forgot" novalidate>' + field("acEmail", "acctEmail", "email", "email", null, sentTo) + '<button class="btn primary" type="submit">' + esc(tt("acctDoForgot")) + '</button></form><div class="aclinks">' + link("signin", "acctGoSignin") + '</div>';
+      else if (mode === "sent") h = msg() + '<div class="acrow"><button type="button" class="btn" data-acresend>' + esc(tt("acctResend")) + '</button></div><div class="aclinks">' + link("signin", "acctGoSignin") + '</div>';
+      else if (mode === "recovery") h = msg() + '<form data-acform="recovery" novalidate>' + field("acPw", "acctPwNew", "password", "new-password", "acctPwHint") + '<button class="btn primary" type="submit">' + esc(tt("acctDoRecovery")) + '</button></form>';
+      else {
+        var p = st.profile || {}, roles = (p.roles || []).map(function (r) { return tt("role_" + r); }).join(", ");
+        h = msg() + '<form data-acform="name" novalidate>' + field("acName", "acctName", "text", "nickname", "acctNameHint", p.name || "") + '<button class="btn" type="submit">' + esc(tt("acctSave")) + '</button></form><hr>'
+          + '<dl><dt>' + esc(tt("acctEmail")) + '</dt><dd>' + esc(st.email || "") + '</dd>' + (roles ? '<dt>' + esc(tt("acctRoles")) + '</dt><dd>' + esc(roles) + '</dd>' : '') + '</dl>'
+          + (p.since ? '<p class="acsm">' + esc(tt("acctSince", { d: fmtDate(p.since.slice(0, 10)) })) + '</p>' : '')
+          + '<p class="acsm">' + esc(tt("acctPrivacy")) + '</p>'
+          + '<div class="acrow"><button type="button" class="btn" data-acout>' + esc(tt("acctSignOut")) + '</button></div><hr>'
+          + '<div class="acrow" data-acdelwrap><button type="button" class="btn" data-acdel>' + esc(tt("acctDelete")) + '</button></div>';
+      }
+      return h;
+    }
+    function render(focus) {
+      if (!box) return;
+      box.querySelector("h2").textContent = tt("acctT_" + (mode === "account" && !A.state().signedIn ? "signin" : mode));
+      box.querySelector(".acx").setAttribute("aria-label", tt("acctClose"));
+      box.querySelector(".acbody").innerHTML = body();
+      if (focus !== false) { var f = box.querySelector(".acbody input") || box.querySelector(".acbody button"); if (f) f.focus(); }
+    }
+    function busy(form, on) { Array.prototype.forEach.call((form || box).querySelectorAll("button, input"), function (x) { x.disabled = on; }); }
+    // Un error no borra lo escrito: solo se muestra el aviso y se reactiva el formulario.
+    function err(e) {
+      var m = box.querySelector(".acmsg");
+      note = { kind: "err", text: tt("acctE_" + (e && e.code && UI.en["acctE_" + e.code] ? e.code : "other")) };
+      if (!m) { render(false); return; }
+      busy(null, false); m.className = "acmsg err"; m.textContent = note.text; m.scrollIntoView({ block: "nearest" });
+    }
+    function ok(text) { var m = box.querySelector(".acmsg"); note = { kind: "ok", text: text }; busy(null, false); if (m) { m.className = "acmsg ok"; m.textContent = text; } }
+    function open(m) {
+      lastFocus = document.activeElement;
+      mode = m || (A.state().signedIn ? "account" : "signin");
+      if (!box) {
+        box = document.createElement("div"); box.className = "acct"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "acT");
+        box.innerHTML = '<div class="acbg" data-acclose></div><div class="acbox"><div class="achd"><h2 id="acT"></h2><button type="button" class="acx" data-acclose>×</button></div><div class="acbody"></div></div>';
+        document.body.appendChild(box);
+        box.addEventListener("click", onClick); box.addEventListener("submit", onSubmit);
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { e.preventDefault(); close(); return; }
+          if (e.key !== "Tab") return;
+          var f = Array.prototype.filter.call(box.querySelectorAll("button, input"), function (x) { return !x.disabled && x.offsetParent !== null; });
+          if (!f.length) return;
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        });
+      }
+      box.hidden = false; document.body.style.overflow = "hidden"; render();
+    }
+    function close() { if (!box) return; box.hidden = true; note = null; document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    function val(id) { var x = box.querySelector("#" + id); return x ? x.value : ""; }
+    function onClick(e) {
+      if (e.target.closest("[data-acclose]")) { close(); return; }
+      var g = e.target.closest("[data-acgo]"); if (g) { var em = box.querySelector("#acEmail"); if (em && em.value) sentTo = em.value.trim(); mode = g.dataset.acgo; note = null; render(); return; }
+      if (e.target.closest("[data-acresend]")) { busy(null, true); A.resend(sentTo).then(function () { ok(tt("acctResent")); }, err); return; }
+      if (e.target.closest("[data-acout]")) { A.signOut(); note = null; mode = "signin"; close(); return; }
+      if (e.target.closest("[data-acdel]")) {
+        e.target.closest("[data-acdelwrap]").outerHTML = '<p>' + esc(tt("acctDeleteQ")) + '</p><div class="acrow"><button type="button" class="btn danger" data-acdelyes>' + esc(tt("acctDeleteYes")) + '</button><button type="button" class="btn" data-acgo="account">' + esc(tt("acctCancel")) + '</button></div>';
+        box.querySelector("[data-acdelyes]").focus(); return;
+      }
+      if (e.target.closest("[data-acdelyes]")) { busy(null, true); A.deleteAccount().then(function () { mode = "signin"; note = { kind: "ok", text: tt("acctDeleted") }; render(); }, err); return; }
+    }
+    function onSubmit(e) {
+      e.preventDefault();
+      var f = e.target, k = f.dataset.acform, p;
+      busy(f, true); note = null;
+      if (k === "signin") p = A.signIn({ email: val("acEmail"), password: val("acPw") }).then(function () { mode = "account"; close(); });
+      else if (k === "signup") { sentTo = val("acEmail").trim(); p = A.signUp({ name: val("acName"), email: sentTo, password: val("acPw") }).then(function (r) {
+        if (r.confirm) { mode = "sent"; note = { kind: "ok", text: tt("acctSentSignup", { e: sentTo }) }; render(); } else { mode = "account"; note = { kind: "ok", text: tt("acctWelcome") }; render(); }
+      }); }
+      else if (k === "forgot") { sentTo = val("acEmail").trim(); p = A.resetPassword(sentTo).then(function () { ok(tt("acctSentForgot", { e: sentTo })); }); }
+      else if (k === "recovery") p = A.updatePassword(val("acPw")).then(function () { mode = "account"; note = { kind: "ok", text: tt("acctPwSaved") }; render(); });
+      else if (k === "name") p = A.updateName(val("acName")).then(function () { var n = box.querySelector("#acName"), st = A.state(); if (n && st.profile) n.value = st.profile.name; ok(tt("acctNameSaved")); });
+      p.catch(err);
+    }
+    A.open = open;
+    A.on(function () { label(); if (box && !box.hidden && mode === "account" && !(document.activeElement && document.activeElement.closest && document.activeElement.closest(".acbody form"))) render(false); });
+    btn.addEventListener("click", function () { open(); });
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { label(); if (box && !box.hidden) render(false); }, 0); });
+    label();
+    // Al volver del enlace del correo se abre la ventana con el resultado.
+    A.ready.then(function () {
+      label();
+      var a = A.arrival; if (!a) return;
+      if (a.type === "recovery" && A.state().signedIn) { open("recovery"); }
+      else if (a.type === "signup" && A.state().signedIn) { note = { kind: "ok", text: tt("acctWelcome") }; open("account"); }
+      else { note = { kind: "err", text: tt("acctE_" + (a.code || "other")) }; open(A.state().signedIn ? "account" : "signin"); }
+    });
+  })();
+  // Pestaña Cuenta: acceso, nombre, idioma, pueblo y pestaña de inicio.
+  // Los cambios de nombre, perfil público, pueblo y pestaña de inicio quedan pendientes hasta pulsar «Guardar cambios».
+  (function () {
+    var box = document.getElementById("cuenta"), A = window.BateyAuth;
+    Object.assign(UI.es, { usrProfile: "Perfil público", usrProfileP: "Su perfil muestra su nombre visible, su presentación y el historial de los temas y comentarios que publica en El Batey. Su correo nunca se muestra.", usrBio: "Presentación (opcional)", usrBioHint: "Hasta 280 caracteres. Hable de sus intereses, no de datos personales.", usrShowPueblo: "Mostrar mi pueblo en el perfil", usrShowPuebloNone: "Escoja su pueblo abajo para poder mostrarlo.", usrViewProfile: "Ver mi perfil público", acctE_badBio: "La presentación admite hasta 280 caracteres." });
+    Object.assign(UI.en, { usrProfile: "Public profile", usrProfileP: "Your profile shows your display name, your introduction and the history of the topics and comments you post in El Batey. Your email is never shown.", usrBio: "Introduction (optional)", usrBioHint: "Up to 280 characters. Talk about your interests, not personal data.", usrShowPueblo: "Show my town on my profile", usrShowPuebloNone: "Choose your town below to show it.", usrViewProfile: "View my public profile", acctE_badBio: "The introduction can have up to 280 characters." });
+    var draft = {}, saving = false, note = null, noteT = null;
+    function get(k) { try { return localStorage.getItem(k); } catch (x) { return null; } }
+    function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (x) {} }
+    function st() { return A && A.state ? A.state() : { signedIn: false }; }
+    // Valor guardado de cada campo; el borrador solo guarda lo que difiere.
+    function saved(k) {
+      var s = st(), pr = s.signedIn && s.profile ? s.profile : null;
+      if (k === "name") return pr ? pr.name || "" : null;
+      if (k === "bio") return pr ? pr.bio || "" : null;
+      if (k === "show") return pr ? (pr.pueblo ? "1" : "") : null;
+      if (k === "pueblo") return get("bt-pueblo") || (pr && pr.pueblo) || "";
+      return get("pr-tab-inicio") || "gov";
+    }
+    function cur(k) { return k in draft ? draft[k] : saved(k); }
+    function put(k, v) { var s = saved(k); if (k === "name" || k === "bio" ? s === null || v.trim() === s : v === s) delete draft[k]; else draft[k] = v; if (note && note.kind === "ok") setNote(null); }
+    function dirty() { return Object.keys(draft).length > 0; }
+    function setNote(n, ms) { clearTimeout(noteT); note = n; if (ms) noteT = setTimeout(function () { note = null; bar(); }, ms); }
+    function bar() {
+      var b = box.querySelector(".usave"); if (!b) return;
+      var show = dirty() || saving || note;
+      b.hidden = !show;
+      b.className = "usave" + (note ? " " + note.kind : "");
+      b.querySelector(".usmsg").textContent = note ? note.text : saving ? tt("usrSaving") : tt("usrUnsaved");
+      var go = b.querySelector("[data-usave]"), no = b.querySelector("[data-udiscard]");
+      go.hidden = no.hidden = !dirty();
+      go.disabled = no.disabled = saving;
+      go.textContent = tt(saving ? "usrSaving" : "usrSave");
+    }
+    function render() {
+      var s = st(), pueblo = cur("pueblo"), start = cur("start");
+      var munis = Object.keys((D.mayors && D.mayors.rows) || {}).sort(function (a, b) { return a.localeCompare(b, "es"); });
+      ["name", "bio", "show"].forEach(function (k) { if (k in draft && saved(k) === null) delete draft[k]; });
+      var pr = s.signedIn && s.profile, bio = pr ? cur("bio") : "";
+      var prof = !pr ? "" : '<div class="ucard"><h3>' + esc(tt("usrProfile")) + '</h3><p>' + esc(tt("usrProfileP")) + '</p>' +
+        '<label class="ufield" for="usrBio">' + esc(tt("usrBio")) + '<textarea id="usrBio" rows="3" maxlength="280">' + esc(bio) + '</textarea><small><span>' + esc(tt("usrBioHint")) + '</span> <span class="ucount" aria-live="polite">' + esc(fmtN(bio.length)) + ' / 280</span></small></label>' +
+        '<label class="ucheck"><input type="checkbox" id="usrShow"' + (cur("show") === "1" && pueblo ? ' checked' : '') + (pueblo ? '' : ' disabled') + '><span>' + esc(tt("usrShowPueblo")) + (pueblo ? ' (' + esc(pueblo) + ')' : '') + '</span></label>' +
+        (pueblo ? '' : '<p class="usm">' + esc(tt("usrShowPuebloNone")) + '</p>') +
+        '<div class="urow"><button type="button" class="btn" data-uact="profile">' + esc(tt("usrViewProfile")) + '</button></div></div>';
+      var acct = !A ? '<p>' + esc(tt("usrNoAuth")) + '</p>'
+        : s.signedIn ? (s.profile ? '<label class="ufield" for="usrName">' + esc(tt("acctName")) + '<input id="usrName" type="text" autocomplete="nickname" maxlength="60" value="' + esc(cur("name")) + '"><small>' + esc(tt("acctNameHint")) + '</small></label>'
+              : '<p class="uname">' + esc(s.email || "") + '</p>') +
+          (s.email ? '<p>' + esc(s.email) + '</p>' : '') +
+          '<div class="urow"><button type="button" class="btn" data-uact="manage">' + esc(tt("usrManage")) + '</button><button type="button" class="btn" data-uact="out">' + esc(tt("acctSignOut")) + '</button></div>'
+        : '<p>' + esc(tt("usrSignedOut")) + '</p><div class="urow"><button type="button" class="btn primary" data-uact="in">' + esc(tt("usrSignIn")) + '</button></div>';
+      function seg(name, opts, c) { return '<div class="useg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + name + '="' + o[0] + '" aria-pressed="' + (o[0] === c) + '">' + esc(o[1]) + '</button>'; }).join("") + '</div>'; }
+      var focus = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : null;
+      box.innerHTML = '<header><h2 id="usrT">' + esc(tt("tabUser")) + '</h2></header>' +
+        '<div class="ucard"><h3>' + esc(tt("usrAcct")) + '</h3>' + acct + '</div>' +
+        prof +
+        '<div class="ucard"><h3>' + esc(tt("usrLang")) + '</h3>' + seg("ulang", [["es", "Español"], ["en", "English"]], lang) + '</div>' +
+        '<div class="ucard"><h3>' + esc(tt("usrPueblo")) + '</h3><p>' + esc(tt("usrPuebloP")) + '</p><label class="sr" for="usrPueblo">' + esc(tt("usrPueblo")) + '</label><select id="usrPueblo"><option value="">' + esc(tt("usrPuebloNone")) + '</option>' +
+          munis.map(function (m) { return '<option' + (m === pueblo ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join("") + '</select></div>' +
+        '<div class="ucard"><h3>' + esc(tt("usrStart")) + '</h3><p>' + esc(tt("usrStartP")) + '</p>' + seg("ustart", [["gov", tt("tabGov")], ["eco", tt("tabEco")], ["batey", tt("tabBatey")]], start) + '</div>' +
+        '<div class="ucard"><h3>' + esc(tt("usrAbout")) + '</h3><ul><li>' + esc(tt("usrAbout1")) + '</li><li>' + esc(tt("usrAbout2")) + '</li><li>' + esc(tt("usrAbout3")) + '</li></ul></div>' +
+        '<div class="usave" hidden><p class="usmsg" role="status" aria-live="polite"></p><div class="urow"><button type="button" class="btn" data-udiscard>' + esc(tt("usrDiscard")) + '</button><button type="button" class="btn primary" data-usave>' + esc(tt("usrSave")) + '</button></div></div>';
+      if (focus) { var f = box.querySelector("#" + focus); if (f) f.focus(); }
+      bar();
+    }
+    function save() {
+      if (!dirty() || saving) return;
+      var jobs = [], s = st(), pr = s.signedIn && s.profile, f = {};
+      // Pueblo del perfil: el de «Mi pueblo» si se marcó «Mostrar», si no, ninguno.
+      if (pr) {
+        var want = cur("show") === "1" ? cur("pueblo") : "";
+        if (("pueblo" in draft || "show" in draft) && want !== (pr.pueblo || "")) f.pueblo = want;
+        if ("name" in draft) f.name = draft.name;
+        if ("bio" in draft) f.bio = draft.bio;
+      }
+      if ("pueblo" in draft) { set("bt-pueblo", draft.pueblo); delete draft.pueblo; }
+      if ("start" in draft) { set("pr-tab-inicio", draft.start); delete draft.start; }
+      if (pr && Object.keys(f).length) {
+        var sent = { name: draft.name, bio: draft.bio, show: draft.show };
+        jobs.push(A.updateProfile(f).then(function () { Object.keys(sent).forEach(function (k) { if (draft[k] === sent[k]) delete draft[k]; }); }));
+      } else delete draft.show;
+      saving = true; setNote(null); bar();
+      Promise.all(jobs).then(function () {
+        saving = false; setNote({ kind: "ok", text: tt("usrSaved") }, 4000); render();
+      }, function (e) {
+        saving = false;
+        setNote({ kind: "err", text: tt("acctE_" + (e && e.code && UI.en["acctE_" + e.code] ? e.code : "other")) });
+        render();
+      });
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.uact === "in") { if (A && A.open) A.open("signin"); return; }
+      if (b.dataset.uact === "manage") { if (A && A.open) A.open("account"); return; }
+      if (b.dataset.uact === "profile") { var me = st(); if (me.id && window.BateyConversaciones && window.BateyConversaciones.openProfile) { setTab("batey"); window.BateyConversaciones.openProfile(me.id); } return; }
+      if (b.dataset.uact === "out") { draft = {}; setNote(null); if (A) A.signOut(); return; }
+      if (b.hasAttribute("data-usave")) { save(); return; }
+      if (b.hasAttribute("data-udiscard")) { draft = {}; setNote(null); render(); return; }
+      if (b.dataset.ulang && b.dataset.ulang !== lang) { var l = document.querySelector('.lang [data-lang="' + b.dataset.ulang + '"]'); if (l) l.click(); render(); return; }
+      if (b.dataset.ustart) { put("start", b.dataset.ustart); render(); }
+    });
+    box.addEventListener("change", function (e) {
+      if (e.target.id === "usrPueblo") { put("pueblo", e.target.value); render(); }
+      if (e.target.id === "usrShow") { put("show", e.target.checked ? "1" : ""); bar(); }
+    });
+    box.addEventListener("input", function (e) {
+      if (e.target.id === "usrName") { put("name", e.target.value); bar(); }
+      if (e.target.id === "usrBio") { put("bio", e.target.value); var c = box.querySelector(".ucount"); if (c) c.textContent = fmtN(e.target.value.length) + " / 280"; bar(); }
+    });
+    box.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "usrName") { e.preventDefault(); save(); } });
+    // Aviso del navegador si se intenta salir con cambios sin guardar.
+    window.addEventListener("beforeunload", function (e) { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
+    if (A && A.on) A.on(render);
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
+    render();
+  })();
+  // Leyes del cuatrienio en la pestaña Gobierno: lista que se abre y se cierra con un toque (empieza cerrada);
+  // el buscador la filtra. Cada ley se abre con su PDF, sus documentos y las votaciones cargadas, como en las ventanas de cada cuerpo.
+  (function () {
+    var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), laws = null, failed = false, shown = false, view = [];
+    var es = function () { return lang === "es"; }, N = function (n) { return n.toLocaleString("es-PR"); };
+    // Votaciones registradas de la medida de una ley (Senado y Cámara, cuatrienio 2025)
+    function lawVotes(code) {
+      var out = [];
+      if (D.senVotes && D.senVotes.term === "2025") D.senVotes.list.forEach(function (v) { if (v.m === code) out.push({ k: "senate", v: v }); });
+      if (D.houseBills && D.houseBills.term === "2025") D.houseBills.list.forEach(function (v) { if (v.m === code) out.push({ k: "house", v: v }); });
+      return out.sort(function (a, b) { return a.v.d < b.v.d ? -1 : 1; });
+    }
+    function names(k, lbl, list) { return '<details class="vgrp"><summary><i class="vsw vt-' + (k === "ab" ? "x" : k) + '"></i>' + esc(lbl) + ' <b>' + list.length + '</b></summary><ul class="lvn">' + list.map(function (m) { return '<li><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></li>'; }).join("") + '</ul></details>'; }
+    function voteHtml(o) {
+      var v = o.v, s = '<div class="lvote"><p class="lvh"><b>' + esc(tt(o.k === "senate" ? "lawsVSen" : "lawsVHouse")) + '</b> · ' + esc(fmtDate(v.d)) + '</p>';
+      if (o.k === "senate") {
+        var M = D.members["senate-2025"], c = { y: 0, n: 0, a: 0, x: 0 }, g = { y: [], n: [], a: [], x: [] };
+        (M ? M.members : []).forEach(function (m) { var k = v.v[m.name] || "x"; c[k]++; g[k].push(m); });
+        s += vtBar(c) + '<div class="vgrps">' + ["y", "n", "a", "x"].map(function (k) { return g[k].length ? names(k, tt("vt_" + k), g[k]) : ""; }).join("") + '</div>';
+        s += '<p class="note"><a href="' + esc(v.u) + '" target="_blank" rel="noopener">' + esc(tt("vtActa")) + ' &#8599;</a></p>';
+      } else {
+        var MH = D.members["house-2025"], gh = { y: [], n: [], ab: [] };
+        if (v.nv && MH) MH.members.forEach(function (m) { var k = v.nv[m.name]; if (k && gh[k]) gh[k].push(m); });
+        s += hbBar(v);
+        if (v.nv) s += '<div class="vgrps">' + ["y", "n", "ab"].map(function (k) { return gh[k].length ? names(k, tt(k === "ab" ? "hbc_ab" : "hbc_" + k), gh[k]) : ""; }).join("") + '</div>';
+        if (v.src) s += '<p class="note">' + esc(tt("sources")) + ': ' + v.src.map(function (x) { return '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + ' &#8599;</a>'; }).join(" · ") + '</p>';
+      }
+      return s + '</div>';
+    }
+    function body(l) {
+      var V = lawVotes(l.code), s = '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
+      if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
+      s += '<h4>' + esc(tt("lawsVotes")) + '</h4>';
+      s += V.length ? V.map(voteHtml).join("") : '<p class="note">' + esc(tt("lawsNoVotes")) + '</p>';
+      var docs = []; V.forEach(function (o) { (o.v.docs || []).forEach(function (d) { if (docs.every(function (x) { return x.url !== d.url; })) docs.push(d); }); });
+      if (docs.length) s += docsHtml({ docs: docs.filter(function (d) { return !l.pdf || d.url !== l.pdf.url; }) });
+      return s;
+    }
+    function render() {
+      if (failed) { box.innerHTML = '<p class="note">' + esc(tt("govFail")) + '</p>'; return; }
+      if (!laws) { box.innerHTML = '<p class="note">' + esc(tt("lawsLoading")) + '</p>'; return; }
+      var open = {}; box.querySelectorAll("details[data-li][open]").forEach(function (d) { open[view[+d.dataset.li].law] = 1; });
+      var f = fold(q.value.trim());
+      view = laws.filter(function (l) { return !f || fold(l.law + " " + l.code + " " + l.title).indexOf(f) >= 0; });
+      var lbl = f ? tt("lawsCountQ", { m: N(view.length), n: N(laws.length) }) : tt("lawsCount", { n: N(laws.length) });
+      var h = '<button type="button" class="lawtog" data-lawtog aria-expanded="' + shown + '" aria-controls="lawUl"><span>' + esc(lbl) + '</span><b>' + esc(tt(shown ? "lawsHide" : "lawsShow")) + '</b></button>';
+      if (shown) {
+        h += '<ul class="govl" id="lawUl">' + view.map(function (l, i) {
+          return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span class="lt">' + esc(l.title) + '</span></span></summary><div class="lbody">' + (open[l.law] ? body(l) : '') + '</div></details></li>';
+        }).join("") + '</ul>';
+        if (!view.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
+        else if (view.length > 8) h += '<button type="button" class="btn sm lawup" data-lawtog>' + esc(tt("lawsHide")) + ' &uarr;</button>';
+      }
+      box.innerHTML = h;
+    }
+    function load() {
+      if (!window.BateySupabase) { failed = true; render(); return; }
+      render();
+      BateySupabase.gov().then(function (G) { laws = G.laws; failed = false; render(); }, function () { failed = true; render(); });
+      // los votos pueden llegar de Supabase después: se vuelve a dibujar lo abierto
+      if (window.BATEY_READY && BATEY_READY.then) BATEY_READY.then(function () { if (laws && shown) render(); }, function () {});
+    }
+    q.addEventListener("input", function () { if (q.value.trim()) shown = true; render(); });
+    document.getElementById("lawFind").addEventListener("submit", function (e) { e.preventDefault(); q.blur(); if (q.value.trim()) shown = true; render(); });
+    box.addEventListener("toggle", function (e) {
+      var d = e.target; if (!d.matches || !d.matches("details[data-li]") || !d.open) return;
+      var b = d.querySelector(".lbody"); if (!b.innerHTML) b.innerHTML = body(view[+d.dataset.li]);
+    }, true);
+    box.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target : null; if (!t) return;
+      var tg = t.closest("[data-lawtog]");
+      if (tg) { var up = tg.classList.contains("lawup"); shown = !shown; render(); if (up) document.getElementById("lawentry").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+      var bl = t.closest("[data-btlaw]");
+      if (bl) { setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); }
+    });
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
+    load();
+  })();
   // Pestañas inferiores: Gobierno, Estructura (organigrama y economía) y El Batey
-  var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey" };
+  var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey", user: "#cuenta" };
   function setTab(t, push) {
     if (!TABS[t]) t = "gov";
     document.body.setAttribute("data-tab", t);
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     if (push !== false) { try { history.replaceState(null, "", TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
   }
-  var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0];
-  setTab(hashTab || "gov", false);
+  // #batey/perfil/<id>: perfil público dentro de El Batey (lo abre data/batey-conversaciones.js)
+  var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : null);
+  var startTab = null; try { startTab = localStorage.getItem("pr-tab-inicio"); } catch (x) {}
+  setTab(hashTab || startTab || "gov", false);
   document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
-  window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0]; if (k) setTab(k, false); });
+  window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : null); if (k) setTab(k, false); });
   // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.
   (window.BATEY_READY || Promise.resolve()).then(init, init);
 })();

@@ -1,14 +1,18 @@
 // Genera la migración que ata cada medida a sus documentos oficiales, a partir
 // del inventario verificado data/fuentes/documentos-medidas-2025.json
 // (lo produce scripts/sutra_documentos.py --manifiesto).
-// Uso: node scripts/generar-documentos.mjs
+// Uso: node scripts/generar-documentos.mjs [inventario.json migración.sql]
+//   sin argumentos: documentos-medidas-2025.json → 20261126020100_datos_documentos_2025.sql
+//   leyes:          node scripts/generar-documentos.mjs data/fuentes/documentos-leyes-2025.json \
+//                     supabase/migrations/20261127050000_datos_documentos_leyes_2025.sql
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = "supabase/migrations/20261126020100_datos_documentos_2025.sql";
-const man = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-medidas-2025.json"), "utf8"));
+const SRC = process.argv[2] || "data/fuentes/documentos-medidas-2025.json";
+const OUT = process.argv[3] || "supabase/migrations/20261126020100_datos_documentos_2025.sql";
+const man = JSON.parse(readFileSync(join(root, SRC), "utf8"));
 const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
 const fmt = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("es-PR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -20,7 +24,7 @@ let sql = `-- ==================================================================
 -- Batey · Fase 1 · Documentos oficiales de las medidas 2025–2028
 --
 -- ARCHIVO GENERADO por scripts/generar-documentos.mjs a partir de
--- data/fuentes/documentos-medidas-2025.json (${docs.length} PDF, consultados el ${man.consultado}).
+-- ${SRC} (${docs.length} PDF, consultados el ${man.consultado}).
 -- No editar a mano. Las copias en Storage las sube la sincronización
 -- (.github/workflows/documentos.yml) y se verifican contra sha256.
 -- =====================================================================

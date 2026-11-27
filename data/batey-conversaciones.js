@@ -1,0 +1,830 @@
+// El Batey: línea de tiempo de temas del país y de cada pueblo.
+//
+// Un tema puede amarrar leyes (medidas de la base) y eventos (con fecha y
+// fuente). Al tocar una ley se ven todos los temas que la citan. No hay
+// conversaciones sobre personas. Tablas: topics, topic_links, comments,
+// comment_votes, comment_reports, moderation_log (ver
+// supabase/migrations/20261126190000_temas.sql).
+// La sesión la da window.BateyAuth (data/cuenta.js): user(), state(),
+// signIn(), rest(path, {method, body, prefer}) y el evento «batey:auth».
+// Sin sesión se puede leer todo lo público; para escribir hay que entrar.
+(function (root) {
+  "use strict";
+  var doc = root.document;
+
+  // Estilos propios (aquí y no en index.html para no chocar con otros cambios)
+  var CSS = [
+    ".bt { gap: 14px !important; }",
+    ".bt-head h2 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(26px, 5vw, 34px); line-height: 1.1; margin: 0; }",
+    ".bt-head .eyebrow { margin: 0 0 4px; }",
+    ".bt-lede { margin: 4px 0 0 !important; color: var(--ink2); max-width: 62ch; }",
+    ".bt-tools { display: flex; flex-direction: column; gap: 10px; }",
+    ".bt-seg { display: flex !important; flex-wrap: nowrap !important; width: 100%; }",
+    ".bt-seg button { all: unset; flex: 1; text-align: center; cursor: pointer; font-size: 13.5px; font-weight: 500; color: var(--ink2); padding: 8px 6px; }",
+    ".bt-seg button + button { border-left: 1px solid var(--rule2); }",
+    ".bt-seg button.on { background: var(--navy); color: #fff; }",
+    ".bt-seg button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }",
+    ".bt-find { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--rule2); border-radius: 8px; background: #fff; color: var(--ink); width: 100%; box-sizing: border-box; }",
+    ".bt-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }",
+    ".bt-list li { border-bottom: 1px solid var(--rule); }",
+    ".bt-topic { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; width: 100%; padding: 10px 2px; }",
+    ".bt-topic:hover .bt-tt { color: var(--navy); text-decoration: underline; }",
+    ".bt-topic:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-tt { font-weight: 600; color: var(--ink); line-height: 1.3; }",
+    ".bt-ts { grid-column: 1; font-size: 13px; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }",
+    ".bt-tc { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }",
+    ".bt-tc.on { color: var(--navy); font-weight: 600; }",
+    ".bt-more { align-self: flex-start; }",
+    ".bt-muted, .bt-note { color: var(--muted) !important; font-size: 14px; }",
+    ".bt-bar { margin-bottom: -4px; }",
+    ".bt-signin, .bt-form, .bt-fail { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }",
+    ".bt-signin .btn, .bt-fail .btn { align-self: flex-start; }",
+    ".bt-form textarea, .bt-form input, .bt-rf input, .bt-rf select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--rule2); border-radius: 6px; background: #fff; color: var(--ink); width: 100%; box-sizing: border-box; }",
+    ".bt-form textarea { resize: vertical; min-height: 76px; }",
+    ".bt-srcl { font-size: 12.5px; color: var(--ink2); }",
+    ".bt-rules { font-size: 12.5px !important; color: var(--muted) !important; line-height: 1.45; }",
+    ".bt-row { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; }",
+    ".bt-err { color: #9A2A1F !important; font-size: 13.5px; }",
+    ".bt-replying { font-size: 13px; color: var(--ink2); }",
+    ".bt-link { all: unset; cursor: pointer; color: var(--navy); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }",
+    ".bt-link:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-thread { display: flex; flex-direction: column; gap: 10px; }",
+    ".bt-group { display: flex; flex-direction: column; gap: 6px; }",
+    ".bt-replies { margin-left: 14px; padding-left: 10px; border-left: 2px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }",
+    ".bt-c { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }",
+    ".bt-c.gone { background: transparent; border-style: dashed; color: var(--muted); font-size: 13px; font-style: italic; }",
+    ".bt-c.hid { border-color: #C9A227; }",
+    ".bt-c header { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }",
+    ".bt-c header b { color: var(--ink); } .bt-c time { color: var(--muted); white-space: nowrap; }",
+    ".bt-body { color: var(--ink) !important; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; max-width: none !important; }",
+    ".bt-warn { font-size: 12.5px !important; color: #7A5A1F !important; }",
+    ".bt-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }",
+    ".bt-chip { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--rule2); color: var(--muted); text-decoration: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
+    ".bt-chip.t2 { background: #E4EBF4; border-color: #9FB3CC; color: var(--navy); }",
+    ".bt-chip.t1 { background: #F4F1E8; color: var(--ink2); }",
+    ".bt-chip.t0 { border-style: dashed; }",
+    "a.bt-chip:hover { text-decoration: underline; }",
+    ".bt-acts { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }",
+    ".bt-acts button { all: unset; cursor: pointer; font-size: 12.5px; font-weight: 500; color: var(--ink2); padding: 4px 8px; border-radius: 6px; }",
+    ".bt-acts button:hover { background: var(--bg); }",
+    ".bt-acts button.on { background: var(--navy); color: #fff; }",
+    ".bt-acts button.mod { color: #9A2A1F; }",
+    ".bt-acts button:focus-visible { outline: 2px solid var(--navy); }",
+    ".bt-n { font-size: 12.5px; color: var(--muted); padding: 4px 8px; }",
+    ".bt-rf { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--rule); padding-top: 8px; }",
+    ".bt-rf label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink2); }",
+    ".bt-ok { font-size: 13px !important; color: #1D6B3A !important; }",
+    ".bt-foot { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; border-top: 1px solid var(--rule); padding-top: 10px; font-size: 13px; }",
+    ".bt-foot summary { cursor: pointer; color: var(--ink2); font-weight: 600; }",
+    ".bt-foot details p { font-size: 13px; line-height: 1.5; margin-top: 6px !important; }",
+    ".bt-log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }",
+    ".bt-log li { border-bottom: 1px solid var(--rule); padding: 8px 2px; font-size: 13.5px; color: var(--ink2); }",
+    ".bt-log li b { color: var(--ink); } .bt-log time { float: right; color: var(--muted); font-size: 12.5px; }",
+    ".bt-log li p { margin: 4px 0 0 !important; font-size: 13px; }",
+    ".batey.bt { background: transparent; border: 0; padding: 4px 2px 8px; margin-top: 0; }",
+    ".bt-top { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }",
+    ".bt-top h2 { font-size: clamp(36px, 9vw, 52px) !important; letter-spacing: -.02em; }",
+    ".bt-sub { margin: 0 !important; font-family: var(--f-serif); font-style: italic; font-size: 17px; color: var(--ink2); }",
+    ".bt-scope { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }",
+    ".bt-scope .bt-seg { flex: 1 1 220px; }",
+    ".bt-scope select { flex: 1 1 160px; font-size: 14px; padding: 7px 10px; }",
+    ".bt-new { align-self: flex-start; }",
+    ".bt-srcadd { align-self: flex-start; }",
+    ".bt-tl { list-style: none; margin: 0; padding: 0 0 0 16px; position: relative; display: flex; flex-direction: column; gap: 10px; }",
+    ".bt-tl::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--rule); }",
+    ".bt-tl > li { position: relative; }",
+    ".bt-tl > li::before { content: ''; position: absolute; left: -16px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--navy); box-sizing: border-box; }",
+    ".bt-card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 4px; width: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }",
+    ".bt-card:hover { border-color: var(--ink2); } .bt-card:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-ct { font-weight: 600; color: var(--ink); line-height: 1.3; font-size: 15.5px; }",
+    ".bt-cs { font-size: 13px; color: var(--ink2); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }",
+    ".bt-cm { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }",
+    ".bt-cm b { color: var(--navy); font-weight: 600; }",
+    ".bt-kind { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }",
+    ".bt-links { display: flex; flex-wrap: wrap; gap: 6px; }",
+    ".bt-lk { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 10px; border: 1px solid #9FB3CC; background: #E4EBF4; color: var(--navy); text-decoration: none; cursor: pointer; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
+    ".bt-lk:hover { text-decoration: underline; } .bt-lk:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-lk.ev { background: #F4F1E8; border-color: var(--rule2); color: var(--ink2); }",
+    ".bt-lk .x { color: #9A2A1F; margin-left: 6px; }",
+    ".bt-form select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--rule2); border-radius: 6px; background: #fff; color: var(--ink); width: 100%; box-sizing: border-box; }",
+    ".bt-form fieldset { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px 10px; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }",
+    ".bt-form legend { font-size: 12.5px; color: var(--ink2); padding: 0 4px; }",
+    ".bt-radios { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }",
+    ".bt-radios label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }",
+    ".bt-radios input { width: auto !important; }",
+    ".bt-pick { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 6px; max-height: 220px; overflow-y: auto; }",
+    ".bt-pick li + li { border-top: 1px solid var(--rule); }",
+    ".bt-pick button { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; padding: 7px 10px; font-size: 13.5px; line-height: 1.35; }",
+    ".bt-pick button:hover, .bt-pick button:focus-visible { background: var(--bg); }",
+    ".bt-pick b { font-weight: 600; color: var(--ink); } .bt-pick span { color: var(--muted); }",
+    ".bt-picked { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; background: #E4EBF4; border-radius: 6px; padding: 6px 10px; }",
+    ".bt-lbl { font-size: 12.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 4px; }",
+    ".bt-sec { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -4px !important; }",
+    ".bt-modbar { display: flex; justify-content: flex-end; }",
+    ".bt-modbar button { all: unset; cursor: pointer; font-size: 12.5px; color: #9A2A1F; padding: 4px 8px; border-radius: 6px; }",
+    // Perfil público
+    ".bt-au { all: unset; cursor: pointer; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule2); text-underline-offset: 3px; }",
+    ".bt-au:hover { color: var(--navy); text-decoration-color: currentColor; } .bt-au:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-by { font-size: 13px; color: var(--muted); margin: 6px 0 0 !important; } .bt-by .bt-au { font-weight: 600; color: var(--ink2); }",
+    ".bt-prof { display: flex; flex-direction: column; gap: 14px; }",
+    ".bt-pcard { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }",
+    ".bt-av { grid-row: 1 / span 2; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-family: var(--f-serif); font-size: 28px; line-height: 1; user-select: none; }",
+    ".bt-pcard h2 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(24px, 6vw, 30px); line-height: 1.1; margin: 0; overflow-wrap: anywhere; }",
+    ".bt-pmeta { font-size: 13px; color: var(--muted); margin: 0 !important; }",
+    ".bt-bio { grid-column: 1 / -1; margin: 6px 0 0 !important; font-size: 15px; line-height: 1.5; color: var(--ink) !important; overflow-wrap: anywhere; max-width: none !important; }",
+    ".bt-stats { grid-column: 1 / -1; display: flex; gap: 18px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink2); }",
+    ".bt-stats b { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }",
+    ".bt-pacts { grid-column: 1 / -1; display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }",
+    ".bt-hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
+    ".bt-hc { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; width: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }",
+    ".bt-hc:hover { border-color: var(--ink2); } .bt-hc:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-hw { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; } .bt-hw b { color: var(--navy); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
+    ".bt-hw time { white-space: nowrap; }",
+    ".bt-hb { font-size: 14.5px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }",
+    ".bt-hm { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; color: var(--muted); }",
+    "@media (max-width: 520px) { .batey.bt { padding: 0 0 8px; } }"
+  ].join("\n");
+  function addCss() { if (doc.getElementById("bt-css")) return; var s = doc.createElement("style"); s.id = "bt-css"; s.textContent = CSS; doc.head.appendChild(s); }
+
+  // ------------------------------------------------------------------
+  // Textos
+  // ------------------------------------------------------------------
+  var T = {
+    es: {
+      title: "El Batey", subtitle: "La nueva plaza pública",
+      lede: "Temas del país y de su pueblo. Cada tema puede amarrar leyes y eventos; al tocar una ley se ven todas las conversaciones que la citan.",
+      pais: "País", pueblo: "Mi pueblo", choosePueblo: "Escoja su pueblo",
+      newTopic: "Abrir un tema", findTopics: "Buscar en los temas", none: "No hay temas que coincidan.",
+      emptyAll: "Aún no hay temas. Puede abrir el primero.", emptyPais: "Aún no hay temas del país. Puede abrir el primero.", emptyPueblo: "Aún no hay temas de {p}. Puede abrir el primero.",
+      nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios", active: "Actividad: {d}",
+      kLaw: "Ley", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
+      back: "Volver", more: "Ver {n} más",
+      // abrir tema
+      newTitle: "Abrir un tema", tTitle: "Título del tema", tSummary: "De qué trata (opcional)", tScope: "Es una conversación de",
+      tTie: "Amarrar (opcional)", tieNone: "Nada: es una idea", tieLaw: "Una ley", tieEvent: "Un evento",
+      findLaw: "Buscar ley por número, medida o título", change: "Cambiar",
+      evTitle: "Qué pasó", evDate: "Fecha", evUrl: "Fuente del evento (enlace obligatorio)",
+      create: "Abrir el tema", creating: "Abriendo…",
+      // tema
+      tie: "Amarrar una ley o un evento", tieAdd: "Amarrar", hideTopic: "Ocultar este tema", unlink: "Quitar enlace",
+      // ley
+      lawTopics: "Conversaciones que citan esta ley", lawNone: "Ningún tema cita esta ley todavía.", lawNew: "Abrir un tema sobre esta ley", ficha: "Ficha oficial en SUTRA",
+      // comentarios
+      write: "Escriba su comentario", srcLbl: "Fuente (enlace, opcional pero recomendado)", srcPh: "Fuente: https://…", srcAdd: "Añadir fuente",
+      send: "Publicar", sending: "Publicando…", cancel: "Cancelar", reply: "Responder", replyTo: "Respondiendo a {a}",
+      comments: "Comentarios", empty: "Aún no hay comentarios en este tema.",
+      signIn: "Entre para abrir temas, comentar, votar «útil» o reportar.", signInBtn: "Entrar o crear cuenta",
+      noAuth: "Las cuentas de usuario no están disponibles: por ahora El Batey es de solo lectura.",
+      rules: "Hable de hechos, leyes y propuestas, no de personas. Sin insultos, sin datos personales y sin promover candidatos ni partidos. Cite la fuente cuando dé un dato.",
+      useful: "Útil", usefulN: "Útil · {n}", report: "Reportar", del: "Borrar", hide: "Ocultar",
+      tierOfficial: "Fuente oficial", tierOther: "Con fuente", tierNone: "Sin fuente",
+      deleted: "Comentario eliminado por su autor.", hiddenParent: "Comentario oculto por moderación.",
+      hiddenMine: "Moderación ocultó esto. Solo usted lo ve. El motivo está en el registro de moderación.",
+      reportTitle: "¿Por qué reporta este comentario?", reportNote: "Detalle (opcional)", reportSend: "Enviar reporte", reported: "Reporte enviado. Moderación lo revisará.",
+      modTitle: "Ocultar: motivo público", modNote: "Nota para el registro público", modSend: "Ocultar y registrar",
+      r_insult: "Insultos", r_harassment: "Acoso", r_false_info: "Información falsa", r_spam: "Spam o publicidad", r_personal_data: "Datos personales", r_other: "Otro",
+      a_hide: "Ocultó", a_restore: "Restauró", a_suspend: "Suspendió una cuenta", a_unsuspend: "Levantó una suspensión", a_dismiss_reports: "Descartó reportes",
+      logC: "comentario #{n}", logT: "tema #{n}", logL: "enlace #{n}",
+      howTitle: "Cómo funciona", how: "Un tema es del país o de un pueblo. Si amarra una ley o un evento, ese enlace lleva a todas las conversaciones que lo citan. Los eventos siempre llevan fecha y fuente. En cada tema aparecen primero los comentarios que citan una fuente oficial (.gov, .pr.gov, SUTRA, CEE, Poder Judicial), luego los que citan otra fuente y al final los que no citan; dentro de cada grupo, los más votados «útil». No hay conversaciones sobre personas: hable de hechos, leyes y propuestas, sin insultos ni datos personales, y cite la fuente cuando dé un dato.",
+      logBtn: "Registro de moderación", logTitle: "Registro de moderación", logLede: "Toda acción de moderación queda aquí, con su motivo y fecha. Este registro no se puede editar ni borrar.", logEmpty: "Aún no hay acciones de moderación.",
+      fail: "La base de datos no respondió; intente más tarde.", retry: "Reintentar", loading: "Cargando…",
+      errSignIn: "Hace falta iniciar sesión.", errShort: "El texto es muy corto.", errUrl: "La fuente debe ser un enlace que empiece con https://",
+      errTitle: "El título debe tener entre 5 y 140 caracteres.", errPueblo: "Escoja el pueblo.", errLaw: "Escoja la ley.", errEvent: "El evento necesita qué pasó, la fecha y la fuente.",
+      // perfil
+      by: "Abierto por {a}", viewProfile: "Ver el perfil de {a}", since: "En El Batey desde {d}", profTopics: "Temas", profComments: "Comentarios",
+      profNoTopics: "Aún no ha abierto temas.", profNoComments: "Aún no ha comentado.", profGone: "Este perfil no existe o la cuenta se eliminó.",
+      inTopic: "En «{t}»", replyIn: "Respuesta en «{t}»", copyLink: "Copiar enlace del perfil", copied: "Enlace copiado", editMine: "Editar mi perfil",
+      profNote: "El historial muestra lo publicado que sigue visible. Lo borrado por su autor y lo oculto por moderación no aparece."
+    },
+    en: {
+      title: "El Batey", subtitle: "The new public square",
+      lede: "Topics for the whole island and for your town. Each topic can tie together laws and events; tapping a law shows every conversation that cites it.",
+      pais: "Island-wide", pueblo: "My town", choosePueblo: "Choose your town",
+      newTopic: "Start a topic", findTopics: "Search topics", none: "No topics match.",
+      emptyAll: "No topics yet. You can start the first one.", emptyPais: "No island-wide topics yet. You can start the first one.", emptyPueblo: "No topics for {p} yet. You can start the first one.",
+      nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments", active: "Active: {d}",
+      kLaw: "Law", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
+      back: "Back", more: "Show {n} more",
+      newTitle: "Start a topic", tTitle: "Topic title", tSummary: "What it is about (optional)", tScope: "This conversation is about",
+      tTie: "Tie to (optional)", tieNone: "Nothing: it is an idea", tieLaw: "A law", tieEvent: "An event",
+      findLaw: "Search a law by number, bill or title", change: "Change",
+      evTitle: "What happened", evDate: "Date", evUrl: "Source for the event (link required)",
+      create: "Start the topic", creating: "Starting…",
+      tie: "Tie a law or an event", tieAdd: "Tie", hideTopic: "Hide this topic", unlink: "Remove link",
+      lawTopics: "Conversations citing this law", lawNone: "No topic cites this law yet.", lawNew: "Start a topic about this law", ficha: "Official SUTRA record",
+      write: "Write your comment", srcLbl: "Source (link, optional but recommended)", srcPh: "Source: https://…", srcAdd: "Add a source",
+      send: "Post", sending: "Posting…", cancel: "Cancel", reply: "Reply", replyTo: "Replying to {a}",
+      comments: "Comments", empty: "No comments on this topic yet.",
+      signIn: "Sign in to start topics, comment, vote “useful” or report.", signInBtn: "Sign in or create an account",
+      noAuth: "User accounts are not available: for now El Batey is read-only.",
+      rules: "Discuss facts, laws and proposals, not people. No insults, no personal data and no promoting candidates or parties. Cite your source when you give a figure.",
+      useful: "Useful", usefulN: "Useful · {n}", report: "Report", del: "Delete", hide: "Hide",
+      tierOfficial: "Official source", tierOther: "Cites a source", tierNone: "No source",
+      deleted: "Comment deleted by its author.", hiddenParent: "Comment hidden by moderation.",
+      hiddenMine: "Moderation hid this. Only you can see it. The reason is in the moderation log.",
+      reportTitle: "Why are you reporting this comment?", reportNote: "Details (optional)", reportSend: "Send report", reported: "Report sent. Moderation will review it.",
+      modTitle: "Hide: public reason", modNote: "Note for the public log", modSend: "Hide and log",
+      r_insult: "Insults", r_harassment: "Harassment", r_false_info: "False information", r_spam: "Spam or advertising", r_personal_data: "Personal data", r_other: "Other",
+      a_hide: "Hid", a_restore: "Restored", a_suspend: "Suspended an account", a_unsuspend: "Lifted a suspension", a_dismiss_reports: "Dismissed reports",
+      logC: "comment #{n}", logT: "topic #{n}", logL: "link #{n}",
+      howTitle: "How it works", how: "A topic is island-wide or about one town. If it ties a law or an event, that link leads to every conversation citing it. Events always carry a date and a source. Within a topic, comments citing an official source (.gov, .pr.gov, SUTRA, Elections Commission, Judicial Branch) come first, then those citing another source, then those without one; within each group, the most voted “useful”. There are no conversations about individual people: discuss facts, laws and proposals, with no insults or personal data, and cite your source when you give a figure.",
+      logBtn: "Moderation log", logTitle: "Moderation log", logLede: "Every moderation action is recorded here with its reason and date. This log cannot be edited or deleted.", logEmpty: "No moderation actions yet.",
+      fail: "The database did not respond; try again later.", retry: "Try again", loading: "Loading…",
+      errSignIn: "You need to sign in.", errShort: "The text is too short.", errUrl: "The source must be a link starting with https://",
+      errTitle: "The title must be 5 to 140 characters.", errPueblo: "Choose the town.", errLaw: "Choose the law.", errEvent: "The event needs what happened, the date and the source.",
+      by: "Started by {a}", viewProfile: "View {a}'s profile", since: "In El Batey since {d}", profTopics: "Topics", profComments: "Comments",
+      profNoTopics: "No topics started yet.", profNoComments: "No comments yet.", profGone: "This profile does not exist or the account was deleted.",
+      inTopic: "On “{t}”", replyIn: "Reply on “{t}”", copyLink: "Copy profile link", copied: "Link copied", editMine: "Edit my profile",
+      profNote: "The history shows posts that are still visible. Anything deleted by its author or hidden by moderation does not appear."
+    }
+  };
+  var REASONS = ["insult", "harassment", "false_info", "spam", "personal_data", "other"];
+  function lang() { return doc.documentElement.lang === "en" ? "en" : "es"; }
+  function t(k, v) {
+    var s = T[lang()][k]; if (s == null) s = T.es[k];
+    return v ? s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] != null ? v[n] : m; }) : s;
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fmtDate(s) {
+    var d = /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? new Date(s + "T12:00:00") : new Date(s); if (isNaN(d)) return "";
+    return d.toLocaleDateString(lang() === "en" ? "en-US" : "es-PR", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function nfmt(n) { return Number(n).toLocaleString("es-PR"); }
+  function fold(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function host(u) { var m = /^https?:\/\/([^\/:?#]+)/i.exec(u || ""); return m ? m[1].replace(/^www\./, "") : ""; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (x) {} return null; }
+
+  // ------------------------------------------------------------------
+  // Estado
+  // ------------------------------------------------------------------
+  var el, S = {
+    view: "feed",            // feed | topic | law | new | log | profile
+    pueblo: store("bt-pueblo") || "",
+    q: "", limit: 30, feed: [], links: {},
+    topic: null, comments: [], mine: {},
+    law: null, lawTopics: [],
+    measures: null, draft: null, tieOpen: false,
+    log: [], loading: false, error: null,
+    prof: null, profTab: "comments", profLimit: 30, copied: false,
+    replyTo: null, reportFor: null, modFor: null, sent: null, stack: []
+  };
+
+  // ------------------------------------------------------------------
+  // Acceso a la base de datos
+  // ------------------------------------------------------------------
+  function auth() { return root.BateyAuth || null; }
+  function me() { var a = auth(); return a && a.user ? a.user() : null; }
+  function isMod() {
+    var a = auth(), st = a && a.state ? a.state() : null, roles = (st && st.profile && st.profile.roles) || [];
+    return roles.indexOf("moderator") >= 0 || roles.indexOf("admin") >= 0;
+  }
+  function rest(path, opt) {
+    var a = auth();
+    if (a && a.rest) return a.rest(path, opt || {});
+    var C = root.BateySupabase && root.BateySupabase.config;
+    if (!C) return Promise.reject(new Error("sin configuración"));
+    if (opt && opt.method && opt.method !== "GET") return Promise.reject(new Error(t("errSignIn")));
+    return root.fetch(C.url + "/rest/v1/" + path, { headers: { apikey: C.key, Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error("Supabase " + r.status); return r.json(); });
+  }
+  function errMsg(e) {
+    var m = String((e && e.message) || e || "");
+    if (/JWT|401|sesi[oó]n|expired/i.test(m)) return t("errSignIn");
+    return m.length > 160 || !m ? t("fail") : m;
+  }
+  function munis() { var D = root.PR_DATA || {}; return Object.keys((D.mayors && D.mayors.rows) || {}).sort(function (a, b) { return a.localeCompare(b, "es"); }); }
+
+  var LINK_SEL = "topic_links?select=id,topic_id,kind,measure_id,title,happened_on,url,source_tier,measures(code,law_number,title_es)";
+  function loadLinks(ids) {
+    if (!ids.length) return Promise.resolve({});
+    return rest(LINK_SEL + "&topic_id=in.(" + ids.join(",") + ")&order=id").then(function (r) {
+      var by = {}; r.forEach(function (l) { (by[l.topic_id] = by[l.topic_id] || []).push(l); }); return by;
+    });
+  }
+  function loadFeed() {
+    // País y pueblos en una sola línea de tiempo; cada tema dice de dónde es
+    return rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&order=last_activity_at.desc&limit=200")
+      .then(function (r) { S.feed = r; return loadLinks(r.map(function (x) { return x.id; })); })
+      .then(function (by) { S.links = by; });
+  }
+  function loadTopic(id) {
+    var u = me();
+    return Promise.all([
+      rest("topic_feed?select=id,title,summary,municipality,status,created_by,created_by_name,last_activity_at,comments&id=eq." + id),
+      loadLinks([id]),
+      rest("comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles!comments_author_id_fkey(display_name)&topic_id=eq." + id + "&order=created_at.asc&limit=500"),
+      u ? rest("comment_votes?select=comment_id").catch(function () { return []; }) : Promise.resolve([])
+    ]).then(function (r) {
+      if (!r[0].length) throw new Error(t("fail"));
+      S.topic = r[0][0]; S.topic.links = r[1][id] || []; S.comments = r[2]; S.mine = {};
+      r[3].forEach(function (v) { S.mine[v.comment_id] = 1; });
+    });
+  }
+  function loadLaw(id) {
+    return Promise.all([
+      rest("measures?select=id,code,law_number,title_es,title_en,sources(url)&id=eq." + id),
+      rest("topic_links?select=topic_id&measure_id=eq." + id)
+    ]).then(function (r) {
+      if (!r[0].length) throw new Error(t("fail"));
+      S.law = r[0][0];
+      var ids = r[1].map(function (x) { return x.topic_id; });
+      if (!ids.length) { S.lawTopics = []; return; }
+      // Cada tema con su conteo y todos sus enlaces (la ley puede compartir tema con otras)
+      return Promise.all([
+        rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc"),
+        loadLinks(ids)
+      ]).then(function (q) { S.lawTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
+    });
+  }
+  // Perfil público: datos, temas que abrió y comentarios visibles (vistas
+  // public_profiles y profile_comments; lo oculto o borrado no llega).
+  function okUid(u) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u || ""); }
+  function loadProfile(uid) {
+    if (!okUid(uid)) return Promise.reject(new Error(t("profGone")));
+    var n = S.profLimit;
+    return Promise.all([
+      rest("public_profiles?select=id,display_name,bio,municipality,created_at,topics,comments&id=eq." + uid),
+      rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&created_by=eq." + uid + "&order=created_at.desc&limit=" + n),
+      rest("profile_comments?select=id,topic_id,parent_id,body,source_url,source_tier,useful_count,created_at,topic_title,topic_municipality&author_id=eq." + uid + "&order=created_at.desc&limit=" + n)
+    ]).then(function (r) {
+      S.prof = { id: uid, p: r[0][0] || null, topics: r[1], comments: r[2] };
+      return loadLinks(r[1].map(function (x) { return x.id; }));
+    }).then(function (by) { S.links = Object.assign({}, S.links, by); });
+  }
+  function loadMeasures() {
+    if (S.measures) return Promise.resolve();
+    return rest("measures?select=id,code,law_number,title_es&order=signed_on.desc.nullslast,id.desc").then(function (r) {
+      S.measures = r.map(function (m) { m.find = fold(m.code + " " + (m.law_number || "") + " " + m.title_es); return m; });
+    });
+  }
+  function loadLog() {
+    return rest("moderation_log?select=id,action,comment_id,topic_id,link_id,reason,note,at&order=at.desc&limit=200").then(function (r) { S.log = r; });
+  }
+  function run(p) {
+    S.loading = true; S.error = null; render();
+    return p.then(function () { S.loading = false; render(); }, function (e) { S.loading = false; S.error = errMsg(e); render(); });
+  }
+
+  // ------------------------------------------------------------------
+  // Piezas
+  // ------------------------------------------------------------------
+  function lawLabel(m) { return m && m.law_number ? t("law", { n: m.law_number }) : (m && m.code) || ""; }
+  function linkChip(l, removable) {
+    var x = removable ? '<span class="x" data-act="unlink" data-id="' + l.id + '" role="button" aria-label="' + esc(t("unlink")) + '">×</span>' : "";
+    if (l.kind === "law") return '<button type="button" class="bt-lk" data-act="law" data-id="' + l.measure_id + '">' + esc(lawLabel(l.measures)) + "</button>" + x;
+    return '<a class="bt-lk ev" href="' + esc(l.url) + '" target="_blank" rel="noopener nofollow ugc">' + esc(fmtDate(l.happened_on)) + " · " + esc(l.title) + " · " + esc(host(l.url)) + " ↗</a>" + x;
+  }
+  function kindOf(links) {
+    links = links || [];
+    if (links.some(function (l) { return l.kind === "law"; })) return t("kLaw");
+    if (links.some(function (l) { return l.kind === "event"; })) return t("kEvent");
+    return t("kIdea");
+  }
+  function countLbl(n) { return !n ? t("noComments") : n === 1 ? t("oneComment") : t("nComments", { n: nfmt(n) }); }
+  function topicCard(x, links) {
+    var chips = (links || []).map(function (l) { return linkChip(l, false); }).join("");
+    return '<li><div class="bt-card" role="button" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + " · " + esc(x.municipality || t("pais")) + "</span>" +
+      '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
+      (chips ? '<span class="bt-links">' + chips + "</span>" : "") +
+      '<span class="bt-cm">' + (x.comments != null ? (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") : "") +
+      "<span>" + esc(t("active", { d: fmtDate(x.last_activity_at) })) + "</span></span></div></li>";
+  }
+  function authorBtn(uid, name, cls) {
+    if (!uid || !name) return "<b>" + esc(name || "—") + "</b>";
+    return '<button type="button" class="' + (cls || "bt-au") + '" data-act="profile" data-uid="' + esc(uid) + '" aria-label="' + esc(t("viewProfile", { a: name })) + '">' + esc(name) + "</button>";
+  }
+  function head() {
+    return '<header class="bt-head bt-top"><h2 id="bateyT">' + esc(t("title")) + '</h2><p class="bt-sub">' + esc(t("subtitle")) + "</p></header>";
+  }
+  function backBar() { return '<div class="bt-bar"><button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>"; }
+  function foot() {
+    return '<footer class="bt-foot"><details><summary>' + esc(t("howTitle")) + "</summary><p>" + esc(t("how")) + '</p></details><button type="button" class="bt-link" data-act="log">' + esc(t("logBtn")) + "</button></footer>";
+  }
+  function failBox() { return '<div class="bt-fail"><p>' + esc(S.error) + '</p><button type="button" class="btn" data-act="retry">' + esc(t("retry")) + "</button></div>"; }
+  function loadingP() { return '<p class="bt-muted">' + esc(t("loading")) + "</p>"; }
+  function signInBox() {
+    if (!auth()) return '<p class="bt-note">' + esc(t("noAuth")) + "</p>";
+    return '<div class="bt-signin"><p>' + esc(t("signIn")) + '</p><button type="button" class="btn primary" data-act="signin">' + esc(t("signInBtn")) + "</button></div>";
+  }
+  function puebloSelect(name, val, id) {
+    return '<select name="' + name + '"' + (id ? ' id="' + id + '"' : "") + '><option value="">' + esc(t("choosePueblo")) + "</option>" +
+      munis().map(function (m) { return '<option' + (m === val ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select>";
+  }
+
+  // ------------------------------------------------------------------
+  // Vistas
+  // ------------------------------------------------------------------
+  function viewFeed() {
+    var tools = '<div class="bt-tools">' +
+      (S.feed.length > 6 ? '<label class="sr" for="btFind">' + esc(t("findTopics")) + '</label><input id="btFind" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findTopics")) + '" value="' + esc(S.q) + '">' : "") +
+      '<button type="button" class="btn primary bt-new" data-act="new">+ ' + esc(t("newTopic")) + "</button></div>";
+    var body;
+    if (S.error) body = failBox();
+    else if (S.loading) body = loadingP();
+    else {
+      var q = fold(S.q).trim();
+      var rows = S.feed.filter(function (x) {
+        if (!q) return true;
+        var ls = (S.links[x.id] || []).map(function (l) { return l.kind === "law" ? lawLabel(l.measures) + " " + l.measures.code : l.title; }).join(" ");
+        return fold(x.title + " " + (x.summary || "") + " " + ls).indexOf(q) >= 0;
+      });
+      body = rows.length ? '<ul class="bt-tl">' + rows.slice(0, S.limit).map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" +
+        (rows.length > S.limit ? '<button type="button" class="btn bt-more" data-act="more">' + esc(t("more", { n: nfmt(Math.min(30, rows.length - S.limit)) })) + "</button>" : "")
+        : '<p class="bt-muted">' + esc(q ? t("none") : t("emptyAll")) + "</p>";
+    }
+    return head() + tools + body + foot();
+  }
+
+  function lawPicker(d) {
+    if (d.law) return '<div class="bt-picked"><span><b>' + esc(lawLabel(d.law)) + "</b> · " + esc(d.law.code) + '</span><button type="button" class="bt-link" data-act="unpick">' + esc(t("change")) + "</button></div>";
+    var q = fold(d.lawq || "").trim(), list = "";
+    if (!S.measures) list = loadingP();
+    else if (q.length >= 1) {
+      var hits = S.measures.filter(function (m) { return m.find.indexOf(q) >= 0; }).slice(0, 25);
+      list = hits.length ? '<ul class="bt-pick">' + hits.map(function (m) {
+        return '<li><button type="button" data-act="pick" data-id="' + m.id + '"><b>' + esc(lawLabel(m)) + "</b> <span>" + esc(m.law_number ? m.code + " · " : "") + esc(m.title_es.slice(0, 120)) + "</span></button></li>";
+      }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("none")) + "</p>";
+    }
+    return '<label class="sr" for="btLawQ">' + esc(t("findLaw")) + '</label><input id="btLawQ" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findLaw")) + '" value="' + esc(d.lawq || "") + '">' + list;
+  }
+  function tieFields(d) {
+    var r = '<div class="bt-radios" role="radiogroup">' + [["none", "tieNone"], ["law", "tieLaw"], ["event", "tieEvent"]].map(function (k) {
+      if (k[0] === "none" && d.mode === "tie") return "";
+      return '<label><input type="radio" name="tie" value="' + k[0] + '"' + (d.tie === k[0] ? " checked" : "") + ">" + esc(t(k[1])) + "</label>";
+    }).join("") + "</div>";
+    if (d.tie === "law") r += lawPicker(d);
+    if (d.tie === "event") r += '<label class="bt-lbl">' + esc(t("evTitle")) + '<input name="evTitle" maxlength="200" value="' + esc(d.evTitle || "") + '"></label>' +
+      '<label class="bt-lbl">' + esc(t("evDate")) + '<input name="evOn" type="date" value="' + esc(d.evOn || "") + '"></label>' +
+      '<label class="bt-lbl">' + esc(t("evUrl")) + '<input name="evUrl" type="url" inputmode="url" maxlength="500" placeholder="https://…" value="' + esc(d.evUrl || "") + '"></label>';
+    return r;
+  }
+  function viewNew() {
+    if (!me()) return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("newTitle")) + "</h2></header>" + signInBox();
+    var d = S.draft;
+    return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("newTitle")) + "</h2></header>" +
+      '<form class="bt-form" data-form="topic">' +
+      '<label class="bt-lbl">' + esc(t("tTitle")) + '<input name="title" maxlength="140" required value="' + esc(d.title || "") + '"></label>' +
+      '<label class="bt-lbl">' + esc(t("tSummary")) + '<textarea name="summary" rows="2" maxlength="600">' + esc(d.summary || "") + "</textarea></label>" +
+      "<fieldset><legend>" + esc(t("tScope")) + '</legend><div class="bt-radios">' +
+      '<label><input type="radio" name="scope" value="pais"' + (d.scope === "pais" ? " checked" : "") + ">" + esc(t("pais")) + "</label>" +
+      '<label><input type="radio" name="scope" value="pueblo"' + (d.scope === "pueblo" ? " checked" : "") + ">" + esc(t("pueblo")) + "</label></div>" +
+      (d.scope === "pueblo" ? puebloSelect("muni", d.muni) : "") + "</fieldset>" +
+      "<fieldset><legend>" + esc(t("tTie")) + "</legend>" + tieFields(d) + "</fieldset>" +
+      '<p class="bt-rules">' + esc(t("rules")) + '</p><div class="bt-row"><button class="btn primary" type="submit">' + esc(t("create")) + "</button></div>" +
+      '<p class="bt-err" role="alert" hidden></p></form>';
+  }
+
+  function tierChip(c) {
+    if (!c.source_url) return '<span class="bt-chip t0">' + esc(t("tierNone")) + "</span>";
+    return '<a class="bt-chip t' + c.source_tier + '" href="' + esc(c.source_url) + '" target="_blank" rel="noopener nofollow ugc">' + esc(c.source_tier === 2 ? t("tierOfficial") : t("tierOther")) + " · " + esc(host(c.source_url)) + "</a>";
+  }
+  function reasonForm(which, id) {
+    var opts = REASONS.map(function (r) { return '<option value="' + r + '">' + esc(t("r_" + r)) + "</option>"; }).join("");
+    return '<form class="bt-rf" data-form="' + which + '" data-id="' + id + '"><label>' + esc(t(which === "report" ? "reportTitle" : "modTitle")) + '<select name="reason">' + opts + "</select></label>" +
+      "<label>" + esc(t(which === "report" ? "reportNote" : "modNote")) + '<input name="note" maxlength="500"></label>' +
+      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t(which === "report" ? "reportSend" : "modSend")) + '</button><button class="btn" type="button" data-act="cancel">' + esc(t("cancel")) + "</button></div></form>";
+  }
+  function commentHtml(c, isReply) {
+    var u = me(), mine = u && c.author_id === u.id, name = (c.profiles && c.profiles.display_name) || "—";
+    if (c.status === "deleted") return '<article class="bt-c gone"><p>' + esc(t("deleted")) + "</p></article>";
+    var acts = [];
+    if (c.status === "visible") {
+      if (!isReply) acts.push('<button type="button" data-act="reply" data-id="' + c.id + '">' + esc(t("reply")) + "</button>");
+      if (!mine) acts.push('<button type="button" data-act="useful" data-id="' + c.id + '" aria-pressed="' + !!S.mine[c.id] + '"' + (S.mine[c.id] ? ' class="on"' : "") + ">" + esc(c.useful_count ? t("usefulN", { n: nfmt(c.useful_count) }) : t("useful")) + "</button>");
+      else if (c.useful_count) acts.push('<span class="bt-n">' + esc(t("usefulN", { n: nfmt(c.useful_count) })) + "</span>");
+      if (!mine && u) acts.push('<button type="button" data-act="report" data-id="' + c.id + '">' + esc(t("report")) + "</button>");
+      if (mine) acts.push('<button type="button" data-act="del" data-id="' + c.id + '">' + esc(t("del")) + "</button>");
+      if (!mine && isMod()) acts.push('<button type="button" class="mod" data-act="mod" data-id="' + c.id + '">' + esc(t("hide")) + "</button>");
+    }
+    var extra = S.reportFor === c.id ? reasonForm("report", c.id) : S.modFor === c.id ? reasonForm("mod", c.id) : S.sent === c.id ? '<p class="bt-ok">' + esc(t("reported")) + "</p>" : "";
+    return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '">' +
+      "<header>" + authorBtn(c.profiles ? c.author_id : null, name) + '<time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
+      (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
+      '<p class="bt-body">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
+      '<div class="bt-meta">' + tierChip(c) + '<span class="bt-acts">' + acts.join("") + "</span></div>" + extra + "</article>";
+  }
+  function composer() {
+    if (!me()) return signInBox();
+    var parent = S.replyTo && S.comments.filter(function (c) { return c.id === S.replyTo; })[0];
+    return '<form class="bt-form" data-form="post">' +
+      (parent ? '<p class="bt-replying">' + esc(t("replyTo", { a: (parent.profiles && parent.profiles.display_name) || "—" })) + ' <button type="button" class="bt-link" data-act="noreply">' + esc(t("cancel")) + "</button></p>" : "") +
+      '<label class="sr" for="btBody">' + esc(t("write")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" placeholder="' + esc(t("write")) + '" required></textarea>' +
+      '<label class="sr" for="btSrc">' + esc(t("srcLbl")) + '</label><input id="btSrc" name="src" type="url" inputmode="url" maxlength="500" placeholder="' + esc(t("srcPh")) + '"' + (S.srcOpen ? "" : " hidden") + ">" +
+      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("send")) + "</button>" + (S.srcOpen ? "" : '<button type="button" class="bt-link bt-srcadd" data-act="src">+ ' + esc(t("srcAdd")) + "</button>") + "</div>" +
+      '<p class="bt-err" role="alert" hidden></p></form>';
+  }
+  function threadHtml() {
+    var byId = {}, tops = [], kids = {};
+    S.comments.forEach(function (c) { byId[c.id] = c; });
+    S.comments.forEach(function (c) { if (c.parent_id == null) tops.push(c); else (kids[c.parent_id] = kids[c.parent_id] || []).push(c); });
+    Object.keys(kids).forEach(function (p) { if (!byId[p]) tops.push({ id: +p, ghost: true, source_tier: -1, useful_count: 0, created_at: kids[p][0].created_at }); });
+    tops = tops.filter(function (c) { return c.status !== "deleted" || kids[c.id]; });
+    tops.sort(function (a, b) { return (b.source_tier - a.source_tier) || (b.useful_count - a.useful_count) || (a.created_at < b.created_at ? 1 : -1); });
+    if (!tops.length) return '<p class="bt-muted">' + esc(t("empty")) + "</p>";
+    return '<div class="bt-thread">' + tops.map(function (c) {
+      var top = c.ghost ? '<article class="bt-c gone"><p>' + esc(t("hiddenParent")) + "</p></article>" : commentHtml(c, false);
+      var rs = (kids[c.id] || []).map(function (r) { return commentHtml(r, true); }).join("");
+      return '<div class="bt-group">' + top + (rs ? '<div class="bt-replies">' + rs + "</div>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  function viewTopic() {
+    if (S.error) return backBar() + failBox();
+    if (!S.topic) return backBar() + loadingP();
+    var tp = S.topic, u = me(), mod = isMod() && u && tp.created_by !== u.id;
+    var links = tp.links.map(function (l) { return linkChip(l, mod); }).join("");
+    var tie = "";
+    if (u && tp.status === "visible") {
+      tie = S.tieOpen ? '<form class="bt-form" data-form="tie"><fieldset><legend>' + esc(t("tie")) + "</legend>" + tieFields(S.draft) + '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("tieAdd")) + '</button><button class="btn" type="button" data-act="untie">' + esc(t("cancel")) + '</button></div><p class="bt-err" role="alert" hidden></p></fieldset></form>'
+        : '<button type="button" class="bt-link" data-act="tie">+ ' + esc(t("tie")) + "</button>";
+    }
+    return backBar() +
+      '<header class="bt-head"><p class="eyebrow">' + esc(tp.municipality || t("pais")) + " · " + esc(kindOf(tp.links)) + '</p><h2 id="bateyT">' + esc(tp.title) + "</h2>" +
+      (tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") +
+      (tp.created_by && tp.created_by_name ? '<p class="bt-by">' + t("by", { a: authorBtn(tp.created_by, tp.created_by_name) }) + "</p>" : "") + "</header>" +
+      (tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
+      (links ? '<div class="bt-links">' + links + "</div>" : "") + tie +
+      (S.modFor === "topic" ? reasonForm("modtopic", tp.id) : mod && tp.status === "visible" ? '<div class="bt-modbar"><button type="button" data-act="modtopic">' + esc(t("hideTopic")) + "</button></div>" : "") +
+      '<p class="bt-sec">' + esc(t("comments")) + " · " + esc(nfmt(tp.comments || 0)) + "</p>" +
+      (tp.status === "visible" ? composer() : "") + threadHtml() + foot();
+  }
+  function viewLaw() {
+    if (S.error) return backBar() + failBox();
+    if (!S.law) return backBar() + loadingP();
+    var m = S.law, title = (lang() === "en" && m.title_en) || m.title_es, src = m.sources && m.sources.url;
+    return backBar() +
+      '<header class="bt-head"><p class="eyebrow">' + esc(t("kLaw")) + (m.law_number ? " · " + esc(m.code) : "") + '</p><h2 id="bateyT">' + esc(lawLabel(m)) + '</h2><p class="bt-lede">' + esc(title) + "</p>" +
+      (src ? '<p class="bt-lede"><a class="bt-link" href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(t("ficha")) + " ↗</a></p>" : "") + "</header>" +
+      '<p class="bt-sec">' + esc(t("lawTopics")) + "</p>" +
+      (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("lawNone")) + "</p>") +
+      '<button type="button" class="btn primary bt-new" data-act="lawnew">+ ' + esc(t("lawNew")) + "</button>" + foot();
+  }
+  // La personalización (portada, colores de una paleta, música) se añadiría
+  // aquí: decor() devuelve las piezas extra y data-decor el tema visual.
+  // Pendiente de aprobación; por ahora el perfil es igual para todos.
+  function decor() { return ""; }
+  function histComment(c) {
+    var where = t(c.parent_id ? "replyIn" : "inTopic", { t: c.topic_title });
+    return '<li><div class="bt-hc" role="button" tabindex="0" data-act="topic" data-id="' + c.topic_id + '">' +
+      '<span class="bt-hw"><b>' + esc(where) + '</b><time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></span>" +
+      '<span class="bt-hb">' + esc(c.body).replace(/\n/g, "<br>") + "</span>" +
+      '<span class="bt-hm">' + esc(c.topic_municipality || t("pais")) + (c.source_url ? " · " + esc(c.source_tier === 2 ? t("tierOfficial") : t("tierOther")) + " · " + esc(host(c.source_url)) : "") +
+      (c.useful_count ? " · " + esc(t("usefulN", { n: nfmt(c.useful_count) })) : "") + "</span></div></li>";
+  }
+  function viewProfile() {
+    if (S.error) return backBar() + failBox();
+    if (!S.prof) return backBar() + loadingP();
+    var P = S.prof, p = P.p, u = me();
+    if (!p) return backBar() + '<p class="bt-muted">' + esc(t("profGone")) + "</p>";
+    var name = p.display_name || "—", ini = (name.trim().match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
+    var meta = [p.municipality, p.created_at ? t("since", { d: fmtDate(p.created_at) }) : ""].filter(Boolean).join(" · ");
+    var tab = S.profTab === "topics" ? "topics" : "comments";
+    var seg = '<div class="bt-seg seg" role="group">' + [["comments", "profComments"], ["topics", "profTopics"]].map(function (k) {
+      return '<button type="button" data-act="ptab" data-tab="' + k[0] + '" aria-pressed="' + (tab === k[0]) + '"' + (tab === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
+    }).join("") + "</div>";
+    var list = P[tab], total = tab === "topics" ? p.topics : p.comments, body;
+    if (!list.length) body = '<p class="bt-muted">' + esc(t(tab === "topics" ? "profNoTopics" : "profNoComments")) + "</p>";
+    else body = (tab === "topics" ? '<ul class="bt-tl">' + list.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>"
+      : '<ul class="bt-hist">' + list.map(histComment).join("") + "</ul>") +
+      (total > list.length ? '<button type="button" class="btn bt-more" data-act="pmore">' + esc(t("more", { n: nfmt(Math.min(30, total - list.length)) })) + "</button>" : "");
+    return backBar() + '<section class="bt-prof" data-decor="">' + decor(p) +
+      '<header class="bt-pcard"><span class="bt-av" aria-hidden="true">' + esc(ini) + '</span><h2 id="bateyT">' + esc(name) + "</h2>" +
+      (meta ? '<p class="bt-pmeta">' + esc(meta) + "</p>" : "<span></span>") +
+      (p.bio ? '<p class="bt-bio">' + esc(p.bio).replace(/\n/g, "<br>") + "</p>" : "") +
+      '<div class="bt-stats"><span><b>' + esc(nfmt(p.comments || 0)) + "</b>" + esc(t("profComments")) + "</span><span><b>" + esc(nfmt(p.topics || 0)) + "</b>" + esc(t("profTopics")) + "</span></div>" +
+      '<div class="bt-pacts"><button type="button" class="bt-link" data-act="plink">' + esc(S.copied ? t("copied") : t("copyLink")) + "</button>" +
+      (u && u.id === p.id ? '<button type="button" class="bt-link" data-act="pedit">' + esc(t("editMine")) + "</button>" : "") + "</div></header>" +
+      seg + body + '<p class="bt-note">' + esc(t("profNote")) + "</p></section>" + foot();
+  }
+  function viewLog() {
+    var body = S.error ? failBox() : S.loading ? loadingP() :
+      S.log.length ? '<ol class="bt-log">' + S.log.map(function (x) {
+        var what = x.link_id ? t("logL", { n: x.link_id }) : x.comment_id ? t("logC", { n: x.comment_id }) : x.topic_id ? t("logT", { n: x.topic_id }) : "";
+        return "<li><b>" + esc(t("a_" + x.action)) + "</b>" + (what ? " · " + esc(what) : "") + " · " + esc(t("r_" + x.reason)) +
+          '<time datetime="' + esc(x.at) + '">' + esc(fmtDate(x.at)) + "</time>" + (x.note ? "<p>" + esc(x.note) + "</p>" : "") + "</li>";
+      }).join("") + "</ol>" : '<p class="bt-muted">' + esc(t("logEmpty")) + "</p>";
+    return backBar() + '<header class="bt-head"><p class="eyebrow">' + esc(t("title")) + '</p><h2 id="bateyT">' + esc(t("logTitle")) + '</h2><p class="bt-lede">' + esc(t("logLede")) + "</p></header>" + body;
+  }
+
+  function render() {
+    if (!el) return;
+    var ae = doc.activeElement, fid = ae && el.contains(ae) && ae.id, pos = fid && ae.selectionStart;
+    var draft = el.querySelector("#btBody"), src = el.querySelector("#btSrc"), keep = draft ? [draft.value, src && src.value] : null;
+    syncDraft();
+    var V = { topic: viewTopic, law: viewLaw, "new": viewNew, log: viewLog, profile: viewProfile };
+    el.innerHTML = V[S.view] ? V[S.view]() : viewFeed();
+    syncHash();
+    if (keep && el.querySelector("#btBody")) { el.querySelector("#btBody").value = keep[0]; if (el.querySelector("#btSrc")) el.querySelector("#btSrc").value = keep[1] || ""; }
+    if (fid && el.querySelector("#" + fid)) { var i = el.querySelector("#" + fid); i.focus(); try { if (pos != null) i.setSelectionRange(pos, pos); } catch (x) {} }
+  }
+  // El perfil tiene enlace propio: #batey/perfil/<id>
+  function profHash() { var m = /^#batey\/perfil\/([0-9a-f-]{36})$/i.exec(root.location.hash || ""); return m ? m[1] : null; }
+  var hashSet = false; // solo se quita el enlace del perfil que puso este módulo
+  function syncHash() {
+    if (doc.body.getAttribute("data-tab") !== "batey") return;
+    var want = S.view === "profile" && S.prof ? "#batey/perfil/" + S.prof.id : hashSet && profHash() ? "#batey" : null;
+    hashSet = S.view === "profile" && !!S.prof;
+    if (want && root.location.hash !== want) { try { root.history.replaceState(null, "", want); } catch (x) {} }
+  }
+  // Guarda lo escrito en el formulario de tema/enlace antes de redibujar
+  function syncDraft() {
+    var f = el && el.querySelector("form[data-form=topic], form[data-form=tie]"), d = S.draft;
+    if (!f || !d) return;
+    ["title", "summary", "evTitle", "evOn", "evUrl"].forEach(function (k) { if (f.elements[k]) d[k] = f.elements[k].value; });
+    if (f.elements.muni) d.muni = f.elements.muni.value;
+    if (f.elements.btLawQ) d.lawq = f.elements.btLawQ.value;
+  }
+
+  // ------------------------------------------------------------------
+  // Navegación y acciones
+  // ------------------------------------------------------------------
+  function go(view, loader) {
+    S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics, prof: S.prof, profTab: S.profTab });
+    S.view = view; S.error = null; S.replyTo = S.reportFor = S.modFor = S.sent = null; S.tieOpen = false;
+    root.scrollTo(0, 0);
+    return loader ? run(loader) : (render(), Promise.resolve());
+  }
+  function back() {
+    var p = S.stack.pop() || { view: "feed" };
+    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "comments"; S.error = null; S.modFor = S.reportFor = null;
+    if (S.view === "profile" && S.prof) return run(loadProfile(S.prof.id));
+    if (S.view === "feed") return run(loadFeed());
+    if (S.view === "topic" && S.topic) return run(loadTopic(S.topic.id));
+    if (S.view === "law" && S.law) return run(loadLaw(S.law.id));
+    render();
+  }
+  function openTopic(id) { S.topic = null; return go("topic", loadTopic(id)); }
+  function openLaw(id) { S.law = null; return go("law", loadLaw(id)); }
+  function openProfile(uid) { S.prof = null; S.profTab = "comments"; S.profLimit = 30; S.copied = false; return go("profile", loadProfile(uid)); }
+  function newDraft(law) {
+    S.pueblo = store("bt-pueblo") || "";
+    S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : "", summary: "", scope: S.pueblo ? "pueblo" : "pais", muni: S.pueblo,
+      tie: law ? "law" : "none", law: law || null, lawq: "" };
+    return go("new", loadMeasures());
+  }
+
+  function readTie(f, d) {
+    if (d.tie === "law") { if (!d.law) return { err: t("errLaw") }; return { measure: d.law.id }; }
+    if (d.tie === "event") {
+      var ti = f.evTitle.value.trim(), on = f.evOn.value, u = f.evUrl.value.trim();
+      if (ti.length < 3 || !on || !u) return { err: t("errEvent") };
+      if (!/^https?:\/\/\S+$/i.test(u)) return { err: t("errUrl") };
+      return { evTitle: ti, evOn: on, evUrl: u };
+    }
+    return {};
+  }
+  function showErr(f, m) { var e = f.querySelector(".bt-err"); e.textContent = m; e.hidden = false; }
+  function submitTopic(f) {
+    syncDraft();
+    var d = S.draft, title = f.title.value.trim(), muni = d.scope === "pueblo" ? (f.muni && f.muni.value) : null;
+    if (title.length < 5 || title.length > 140) return showErr(f, t("errTitle"));
+    if (d.scope === "pueblo" && !muni) return showErr(f, t("errPueblo"));
+    var tie = readTie(f, d); if (tie.err) return showErr(f, tie.err);
+    var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("creating");
+    rest("rpc/create_topic", { method: "POST", body: { p_title: title, p_summary: f.summary.value.trim() || null, p_municipality: muni || null,
+      p_measure_id: tie.measure || null, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null } })
+      .then(function (id) {
+        if (muni) { S.pueblo = muni; store("bt-pueblo", muni); }
+        S.stack = [{ view: "feed" }]; S.view = "topic"; S.topic = null; S.draft = null;
+        return run(loadTopic(id));
+      }, function (e) { btn.disabled = false; btn.textContent = t("create"); showErr(f, errMsg(e)); });
+  }
+  function submitTie(f) {
+    syncDraft();
+    var d = S.draft, tie = readTie(f, d); if (tie.err) return showErr(f, tie.err);
+    var row = tie.measure ? { topic_id: S.topic.id, kind: "law", measure_id: tie.measure } : { topic_id: S.topic.id, kind: "event", title: tie.evTitle, happened_on: tie.evOn, url: tie.evUrl };
+    f.querySelector("[type=submit]").disabled = true;
+    rest("topic_links", { method: "POST", body: row, prefer: "return=minimal" }).then(function () { S.tieOpen = false; S.draft = null; return loadTopic(S.topic.id); })
+      .then(render, function (e) { f.querySelector("[type=submit]").disabled = false; showErr(f, errMsg(e)); });
+  }
+  function post(f) {
+    var body = f.body.value.trim(), src = f.src.value.trim();
+    if (body.length < 2) return showErr(f, t("errShort"));
+    if (src && !/^https?:\/\/\S+$/i.test(src)) return showErr(f, t("errUrl"));
+    var row = { topic_id: S.topic.id, body: body };
+    if (src) row.source_url = src;
+    if (S.replyTo) row.parent_id = S.replyTo;
+    var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
+    rest("comments", { method: "POST", body: row, prefer: "return=minimal" }).then(function () {
+      f.body.value = ""; f.src.value = ""; S.replyTo = null; S.srcOpen = false; return loadTopic(S.topic.id);
+    }).then(render, function (e) { btn.disabled = false; btn.textContent = t("send"); showErr(f, errMsg(e)); });
+  }
+  function submitReason(f) {
+    var kind = f.dataset.form, id = +f.dataset.id, reason = f.reason.value, note = f.note.value.trim() || null, p;
+    if (kind === "report") p = rest("comment_reports", { method: "POST", body: { comment_id: id, reason: reason, note: note }, prefer: "return=minimal" });
+    else if (kind === "modtopic") p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_topic: id, p_note: note } });
+    else if (kind === "modlink") p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_link: id, p_note: note } });
+    else p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_comment: id, p_note: note } });
+    f.querySelector("[type=submit]").disabled = true;
+    p.then(function () {
+      S.reportFor = S.modFor = null; S.sent = kind === "report" ? id : null;
+      return kind === "report" ? null : loadTopic(S.topic.id);
+    }).then(render, function (e) {
+      if (kind === "report" && e && /duplicate|23505|409/.test(String(e.message) + e.code)) { S.reportFor = null; S.sent = id; return render(); }
+      f.querySelector("[type=submit]").disabled = false; S.error = errMsg(e); render();
+    });
+  }
+  function needAuth() { if (me()) return false; var A = auth(); if (A && A.signIn) A.signIn(); return true; }
+  function act(a, id, target) {
+    switch (a) {
+      case "signin": var A = auth(); if (A && A.signIn) A.signIn(); return;
+      case "back": return back();
+      case "retry": S.error = null; return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "log" ? run(loadLog()) : run(loadFeed());
+      case "more": S.limit += 30; return render();
+      case "log": return go("log", loadLog());
+      case "topic": return openTopic(id);
+      case "law": return openLaw(id);
+      case "profile": return openProfile(target.dataset.uid);
+      case "ptab": S.profTab = target.dataset.tab; return render();
+      case "pmore": S.profLimit += 30; return loadProfile(S.prof.id).then(render, function (e) { S.error = errMsg(e); render(); });
+      case "pedit": var tb = doc.querySelector('.tabbar [data-tab="user"]'); if (tb) tb.click(); return;
+      case "plink":
+        var url = root.location.origin + root.location.pathname + "#batey/perfil/" + S.prof.id;
+        var done = function () { S.copied = true; render(); setTimeout(function () { S.copied = false; if (S.view === "profile") render(); }, 2500); };
+        if (root.navigator.clipboard && root.navigator.clipboard.writeText) root.navigator.clipboard.writeText(url).then(done, function () { root.prompt && root.prompt("", url); });
+        return;
+      case "new": return newDraft(null);
+      case "lawnew": return newDraft(S.law);
+      case "src": S.srcOpen = true; render(); var si = el.querySelector("#btSrc"); if (si) si.focus(); return;
+      case "noreply": S.replyTo = null; return render();
+      case "cancel": S.reportFor = S.modFor = null; return render();
+      case "pick": S.draft.law = (S.measures || []).filter(function (m) { return m.id === id; })[0] || null; return render();
+      case "unpick": S.draft.law = null; return render();
+      case "tie": if (needAuth()) return; S.tieOpen = true; S.draft = { mode: "tie", tie: "law", law: null, lawq: "" }; render(); return loadMeasures().then(render, render);
+      case "untie": S.tieOpen = false; S.draft = null; return render();
+      case "modtopic": S.modFor = "topic"; return render();
+      case "unlink": S.modFor = null; return render(), showLinkMod(id);
+    }
+    if (needAuth()) return;
+    if (a === "reply") { S.replyTo = id; render(); var tx = el.querySelector("#btBody"); if (tx) { tx.focus(); tx.scrollIntoView({ block: "center" }); } return; }
+    if (a === "report") { S.reportFor = id; S.modFor = S.sent = null; return render(); }
+    if (a === "mod") { S.modFor = id; S.reportFor = S.sent = null; return render(); }
+    if (a === "useful") {
+      var on = !!S.mine[id], c = S.comments.filter(function (x) { return x.id === id; })[0];
+      target.disabled = true;
+      var p = on ? rest("comment_votes?comment_id=eq." + id, { method: "DELETE" }) : rest("comment_votes", { method: "POST", body: { comment_id: id }, prefer: "return=minimal" });
+      return p.then(function () { if (on) delete S.mine[id]; else S.mine[id] = 1; if (c) c.useful_count += on ? -1 : 1; render(); },
+        function (e) { target.disabled = false; if (root.console) console.warn(errMsg(e)); });
+    }
+    if (a === "del") return rest("rpc/delete_my_comment", { method: "POST", body: { p_id: id } }).then(function () { return loadTopic(S.topic.id); }).then(render, function (e) { S.error = errMsg(e); render(); });
+  }
+  // Moderación de un enlace: el formulario va debajo de los enlaces
+  function showLinkMod(id) {
+    var box = el.querySelector(".bt-links"); if (!box) return;
+    var wrap = doc.createElement("div"); wrap.innerHTML = reasonForm("modlink", id); box.parentNode.insertBefore(wrap.firstChild, box.nextSibling);
+  }
+
+  // ------------------------------------------------------------------
+  // Arranque
+  // ------------------------------------------------------------------
+  function mount(node) {
+    addCss(); el = node; el.classList.add("bt");
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-act]");
+      if (b) { e.preventDefault(); e.stopPropagation(); act(b.dataset.act, b.dataset.id ? +b.dataset.id : null, b); }
+    });
+    el.addEventListener("keydown", function (e) {
+      var c = e.target.closest && e.target.closest(".bt-card, .bt-hc");
+      if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openTopic(+c.dataset.id); }
+    });
+    el.addEventListener("input", function (e) {
+      if (e.target.id === "btFind") { S.q = e.target.value; S.limit = 30; return render(); }
+      if (e.target.id === "btLawQ") { S.draft.lawq = e.target.value; return render(); }
+    });
+    el.addEventListener("change", function (e) {
+      var n = e.target.name;
+      if (S.draft && (n === "scope" || n === "tie")) { syncDraft(); S.draft[n] = e.target.value; render(); if (n === "tie" && e.target.value === "law") loadMeasures().then(render, render); }
+    });
+    el.addEventListener("submit", function (e) {
+      var f = e.target; e.preventDefault();
+      if (f.dataset.form === "post") post(f);
+      else if (f.dataset.form === "topic") submitTopic(f);
+      else if (f.dataset.form === "tie") submitTie(f);
+      else submitReason(f);
+    });
+    if (root.MutationObserver) new MutationObserver(render).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    root.addEventListener("batey:auth", function () { if (S.view === "topic" && S.topic) loadTopic(S.topic.id).then(render, render); else render(); });
+    render();
+    // Se carga al abrir la pestaña por primera vez, para no pesar en la portada
+    var started = false;
+    function maybeStart() {
+      if (started || doc.body.getAttribute("data-tab") !== "batey") return; started = true;
+      var uid = profHash();
+      if (uid && S.view === "feed") { S.stack = [{ view: "feed" }]; S.view = "profile"; S.prof = null; return run(loadProfile(uid)); }
+      if (S.view === "feed") run(loadFeed());
+    }
+    root.addEventListener("hashchange", function () { var uid = profHash(); if (uid && !(S.view === "profile" && S.prof && S.prof.id === uid)) { started = true; openProfile(uid); } });
+    if (root.MutationObserver) new MutationObserver(maybeStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
+    maybeStart();
+  }
+
+  root.BateyConversaciones = {
+    // Desde la lista de leyes de Gobierno: muestra los temas que citan la ley
+    openLaw: function (measureId) { S.stack = []; S.view = "feed"; return openLaw(measureId); },
+    openTopic: function (id) { S.stack = []; S.view = "feed"; return openTopic(id); },
+    // Perfil público de una persona (id de su cuenta)
+    openProfile: function (uid) { S.stack = []; S.view = "feed"; return openProfile(uid); },
+    _state: S
+  };
+  function boot() { var n = doc.getElementById("batey"); if (n) mount(n); }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot); else boot();
+})(window);

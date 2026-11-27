@@ -1,4 +1,4 @@
-# Batey
+# Borinquen
 
 Herramienta cívica para entender quién gobierna a Puerto Rico y cómo: Senado, Cámara de Representantes, alcaldías, el organigrama del Gobierno y la historia económica y política desde 1947.
 

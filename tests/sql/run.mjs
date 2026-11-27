@@ -62,6 +62,32 @@ await fails("un usuario no cambia el nombre de otro", async () => {
   if (r.affectedRows === 0) throw new Error("bloqueado por RLS");
 });
 
+await ok("un nombre demasiado corto no impide registrarse", async () => {
+  const id = await mk("x");
+  const n = (await owner("select display_name from public.profiles where id = $1", [id])).rows[0].display_name;
+  if (!/^Usuario [0-9a-f]{8}$/.test(n)) throw new Error("nombre: " + n);
+});
+await ok("el nombre se limpia de espacios repetidos y caracteres de control", async () => {
+  const id = await mk("  Ana\u0007   del   Río ");
+  eq((await owner("select display_name from public.profiles where id = $1", [id])).rows[0].display_name, "Ana del Río", "registro");
+  await as(id, "update public.profiles set display_name = '  Ana   María  ' where id = $1", [id]);
+  eq((await owner("select display_name from public.profiles where id = $1", [id])).rows[0].display_name, "Ana María", "cambio");
+});
+await fails("un nombre de un carácter no se acepta al cambiarlo", async () => {
+  await as(U, "update public.profiles set display_name = ' a ' where id = $1", [U]);
+});
+await ok("cada persona cambia su propio nombre visible", async () => {
+  await as(U, "update public.profiles set display_name = 'Usuario' where id = $1", [U]);
+});
+await ok("el público no ve correos: el perfil solo tiene id, nombre, fecha, presentación y pueblo", async () => {
+  for (const t of ["profiles", "public_profiles"]) {
+    const cols = (await as(null, `select * from public.${t} limit 1`)).fields.map((f) => f.name);
+    if (cols.some((c) => /mail|phone|tel/i.test(c))) throw new Error(t + ": " + cols.join(", "));
+  }
+  const cols = (await as(null, "select * from public.profiles limit 1")).fields.map((f) => f.name);
+  eq(cols, ["id", "display_name", "created_at", "bio", "municipality"], "columnas");
+});
+
 console.log("\nFuentes y datos");
 let srcId;
 await ok("una editora registra una fuente", async () => {
@@ -155,7 +181,7 @@ await ok("una ley que ya tenía votación se completa con SUTRA sin duplicarse",
 
 console.log("\nFunciones internas");
 await ok("el público y los usuarios no pueden llamar las funciones de los disparadores", async () => {
-  for (const f of ["audit_row()", "handle_new_user()", "audit_log_is_append_only()"])
+  for (const f of ["audit_row()", "handle_new_user()", "audit_log_is_append_only()", "profiles_clean_name()"])
     for (const r of ["anon", "authenticated"])
       if ((await owner(`select has_function_privilege('${r}', 'public.${f}', 'execute') p`)).rows[0].p) throw new Error(`${r} puede ejecutar ${f}`);
 });
@@ -169,7 +195,8 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-medidas-2025.json"), "utf8")).documentos;
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f))
+  .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
     join public.sources s on s.id = d.source_id join public.measures m on m.id = d.measure_id`)).rows;
@@ -179,6 +206,11 @@ await ok("cada PDF del inventario queda atado a su medida, con su fuente y huell
     const x = by.get(d.ruta);
     if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url || x.code !== d.medida) throw new Error("no coincide: " + d.ruta);
   }
+});
+await ok("las leyes del cuatrienio tienen el PDF de la ley firmada (salvo 126-2025 y 128-2025, solo en Word en SUTRA)", async () => {
+  const r = (await as(null, `select m.law_number from public.measures m where m.law_number is not null
+    and not exists (select 1 from public.measure_documents d where d.measure_id = m.id and d.doc_type = 'law') order by 1`)).rows;
+  eq(r.map((x) => x.law_number).join(","), "126-2025,128-2025", "leyes sin PDF");
 });
 await ok("cada votación tiene al menos un documento oficial", async () => {
   const n = (await as(null, `select count(*)::int n from public.roll_calls rc
@@ -204,6 +236,162 @@ await ok("el bucket de documentos es público y solo acepta PDF", async () => {
 });
 await fails("nadie escribe directamente en los documentos", () =>
   as(E, "insert into public.measure_documents (measure_id, doc_type, title_es, title_en, event_on, storage_path, file_name, sha256, bytes, source_id) select id, 'other', 'x', 'x', '2025-01-01', 'medidas/x.pdf', 'x.pdf', repeat('a', 64), 1, source_id from public.measures limit 1"));
+
+console.log("\nEl Batey: temas, conversaciones y moderación");
+const M = await mk("Moderadora"), U2 = await mk("Vecina");
+await as(A, "select public.grant_role($1, 'moderator')", [M]);
+const law = (await owner("select id from public.measures where law_number = '1-2025'")).rows[0].id;
+let t1, t2, t3, c1, c2, c3;
+await fails("sin sesión no se abre un tema", () => as(null, "select public.create_topic('Fondos de emergencia municipales')"));
+await ok("se abre un tema de país amarrado a una ley", async () => {
+  t1 = (await as(U, "select public.create_topic('Uso de fondos de emergencia', 'Qué exige la ley a los municipios', null, $1) id", [law])).rows[0].id;
+  const r = (await as(null, "select kind, measure_id from public.topic_links where topic_id = $1", [t1])).rows;
+  eq(r, [{ kind: "law", measure_id: law }], "enlace a la ley");
+});
+await ok("se abre un tema de pueblo con un evento con fuente oficial", async () => {
+  t2 = (await as(U2, "select public.create_topic('Cierre de la carretera 2 en Mayagüez', null, 'Mayagüez', null, 'Aviso de cierre del DTOP', '2026-11-20', 'https://www.dtop.pr.gov/aviso') id")).rows[0].id;
+  const r = (await as(null, "select municipality m, (select source_tier from public.topic_links where topic_id = t.id) s from public.topics t where id = $1", [t2])).rows[0];
+  eq(r, { m: "Mayagüez", s: 2 }, "pueblo y fuente");
+  t3 = (await as(U2, "select public.create_topic('Una idea para el transporte colectivo') id")).rows[0].id;
+});
+await fails("un evento sin fuente se rechaza", () =>
+  as(U, "select public.create_topic('Evento sin fuente', null, null, null, 'Algo pasó', '2026-11-01', null)"));
+await fails("un pueblo inexistente se rechaza", () => as(U, "select public.create_topic('Tema de Atlantis', null, 'Atlantis')"));
+await fails("los temas no se escriben directamente", () => as(U, "insert into public.topics (title) values ('Tema directo')"));
+await ok("otra persona amarra la misma ley a otro tema y la ley lleva a ambos", async () => {
+  await as(U2, "insert into public.topic_links (topic_id, kind, measure_id) values ($1, 'law', $2)", [t3, law]);
+  const r = (await as(null, "select topic_id from public.topic_links where measure_id = $1 order by topic_id", [law])).rows.map((x) => x.topic_id);
+  eq(r, [t1, t3], "temas de la ley");
+});
+await fails("la misma ley no se amarra dos veces al mismo tema", () =>
+  as(U2, "insert into public.topic_links (topic_id, kind, measure_id) values ($1, 'law', $2)", [t1, law]));
+
+await fails("sin sesión no se comenta", () => as(null, "insert into public.comments (topic_id, body) values ($1, 'Hola')", [t1]));
+await ok("se comenta un tema y la prioridad la calcula la base", async () => {
+  c1 = (await as(U, "insert into public.comments (topic_id, body, source_url) values ($1, '  Resumen del texto aprobado.  ', 'https://sutra.oslpr.org/prontuarios/leyes-aprobadas/153232') returning id", [t1])).rows[0].id;
+  c2 = (await as(U2, "insert into public.comments (topic_id, body, source_url) values ($1, 'Lo leí en la prensa.', 'https://example.com/nota') returning id", [t1])).rows[0].id;
+  c3 = (await as(U2, "insert into public.comments (topic_id, body) values ($1, 'Opinión sin fuente.') returning id", [t1])).rows[0].id;
+  const r = (await as(null, "select id, body, source_tier t from public.comments where topic_id = $1 order by source_tier desc, id", [t1])).rows;
+  eq(r.map((x) => [x.id, x.t]), [[c1, 2], [c2, 1], [c3, 0]], "prioridad");
+  eq(r[0].body, "Resumen del texto aprobado.", "texto recortado");
+  eq((await as(U, "insert into public.comments (topic_id, body, source_url) values ($1, 'Dato.', 'https://fakegov.com/x') returning source_tier t", [t3])).rows[0].t, 1, "fakegov.com no es .gov");
+});
+await ok("comentar sube el tema en la línea de tiempo", async () => {
+  const r = (await as(null, "select id from public.topic_feed order by last_activity_at desc, id desc limit 1")).rows[0].id;
+  eq(r, t3, "tema más reciente");
+  eq((await as(null, "select comments n from public.topic_feed where id = $1", [t1])).rows[0].n, 3, "conteo");
+});
+await fails("el cliente no decide prioridad ni votos", () =>
+  as(U, "insert into public.comments (topic_id, body, source_tier, useful_count) values ($1, 'Truco', 2, 99)", [t1]));
+await ok("se responde a un comentario en el mismo tema", async () => {
+  await as(U2, "insert into public.comments (topic_id, parent_id, body) values ($1, $2, 'Gracias por la fuente.')", [t1, c1]);
+});
+await fails("una respuesta no cambia de tema", () =>
+  as(U2, "insert into public.comments (topic_id, parent_id, body) values ($1, $2, 'Fuera de lugar')", [t2, c1]), "mismo tema");
+await fails("nadie edita comentarios directamente", async () => {
+  const r = await as(U, "update public.comments set body = 'X' where id = $1", [c1]);
+  if (r.affectedRows === 0) throw new Error("bloqueado");
+});
+
+await ok("votar «útil» suma una vez por persona y se puede quitar", async () => {
+  await as(U2, "insert into public.comment_votes (comment_id) values ($1)", [c1]);
+  await as(M, "insert into public.comment_votes (comment_id) values ($1)", [c1]);
+  eq((await as(null, "select useful_count n from public.comments where id = $1", [c1])).rows[0].n, 2, "útiles");
+  await as(M, "delete from public.comment_votes where comment_id = $1", [c1]);
+  eq((await as(null, "select useful_count n from public.comments where id = $1", [c1])).rows[0].n, 1, "útiles tras quitar");
+});
+await fails("no se vota dos veces", () => as(U2, "insert into public.comment_votes (comment_id) values ($1)", [c1]));
+await fails("no se vota «útil» lo propio", () => as(U, "insert into public.comment_votes (comment_id) values ($1)", [c1]), "propio");
+await ok("los votos de cada persona son privados", async () => {
+  eq((await as(null, "select count(*)::int n from public.comment_votes")).rows[0].n, 0, "votos visibles al público");
+  eq((await as(U, "select count(*)::int n from public.comment_votes")).rows[0].n, 0, "votos ajenos visibles");
+});
+
+await ok("un reporte lo ven solo quien reporta y moderación", async () => {
+  await as(U, "insert into public.comment_reports (comment_id, reason, note) values ($1, 'false_info', 'Dato falso')", [c3]);
+  eq((await as(null, "select count(*)::int n from public.comment_reports")).rows[0].n, 0, "público");
+  eq((await as(U2, "select count(*)::int n from public.comment_reports")).rows[0].n, 0, "autora del comentario");
+  eq((await as(M, "select count(*)::int n from public.comment_reports")).rows[0].n, 1, "moderación");
+});
+await fails("un usuario común no modera", () => as(U, "select public.moderate('hide', 'spam', $1)", [c3]), "Solo un moderador");
+await ok("moderación oculta un comentario y queda en el registro público", async () => {
+  await as(M, "select public.moderate('hide', 'false_info', $1, null, 'Cifra sin fuente que contradice el acta')", [c3]);
+  eq((await as(null, "select count(*)::int n from public.comments where id = $1", [c3])).rows[0].n, 0, "oculto al público");
+  eq((await as(U2, "select status::text s from public.comments where id = $1", [c3])).rows[0].s, "hidden", "su autora lo ve como oculto");
+  const log = (await as(null, "select action::text a, comment_id c, topic_id t, target_user u, reason::text r from public.moderation_log")).rows;
+  eq(log, [{ a: "hide", c: c3, t: t1, u: U2, r: "false_info" }], "registro");
+  eq((await as(M, "select count(*)::int n from public.comment_reports where resolved_at is null")).rows[0].n, 0, "reportes resueltos");
+});
+await ok("moderación oculta un tema y quita un enlace, con constancia pública", async () => {
+  await as(M, "select public.moderate('hide', 'spam', null, null, 'Publicidad', null, $1)", [t3]);
+  eq((await as(null, "select count(*)::int n from public.topics where id = $1", [t3])).rows[0].n, 0, "tema oculto");
+  const lk = (await owner("select id from public.topic_links where topic_id = $1", [t2])).rows[0].id;
+  await as(M, "select public.moderate('hide', 'false_info', null, null, 'Enlace roto', null, null, $1)", [lk]);
+  eq((await as(null, "select count(*)::int n from public.topic_links where id = $1", [lk])).rows[0].n, 0, "enlace quitado");
+  eq((await as(null, "select count(*)::int n from public.moderation_log")).rows[0].n, 3, "tres acciones registradas");
+});
+await fails("no se comenta en un tema oculto", () => as(U, "insert into public.comments (topic_id, body) values ($1, 'Hola')", [t3]), "no está disponible");
+await ok("el texto de los comentarios no aparece en el historial público", async () => {
+  eq((await as(null, "select count(*)::int n from public.audit_log where table_name in ('comments', 'topics')")).rows[0].n, 0, "en audit_log");
+});
+await fails("el registro de moderación no se borra", () => owner("delete from public.moderation_log"), "solo escritura");
+await ok("una cuenta suspendida no comenta ni abre temas; al levantarla, sí", async () => {
+  await as(M, "select public.moderate('suspend', 'harassment', null, $1, 'Insultos repetidos', now() + interval '7 days')", [U2]);
+  let blocked = false;
+  try { await as(U2, "insert into public.comments (topic_id, body) values ($1, 'Hola')", [t1]); } catch (e) { blocked = e.message.includes("suspendida"); }
+  if (!blocked) throw new Error("comentó suspendida");
+  blocked = false;
+  try { await as(U2, "select public.create_topic('Tema de cuenta suspendida')"); } catch (e) { blocked = e.message.includes("suspendida"); }
+  if (!blocked) throw new Error("abrió tema suspendida");
+  await as(M, "select public.moderate('unsuspend', 'other', null, $1, 'Apelación aceptada')", [U2]);
+  await as(U2, "insert into public.comments (topic_id, body) values ($1, 'He vuelto.')", [t1]);
+});
+await ok("su autor borra su comentario y queda solo la marca", async () => {
+  await as(U, "select public.delete_my_comment($1)", [c1]);
+  eq((await as(null, "select status::text s, body, source_url from public.comments where id = $1", [c1])).rows[0], { s: "deleted", body: "[eliminado]", source_url: null }, "borrado");
+});
+await fails("nadie borra el comentario de otro", () => as(U, "select public.delete_my_comment($1)", [c2]), "no es tuyo");
+await ok("ya no existen hilos por legislador", async () => {
+  eq((await owner("select count(*)::int n from information_schema.columns where table_schema = 'public' and table_name = 'comments' and column_name in ('person_id', 'measure_id', 'municipality')")).rows[0].n, 0, "columnas viejas");
+});
+await ok("las funciones internas de El Batey no se llaman por la API", async () => {
+  for (const f of ["comments_before_insert()", "comment_votes_guard()", "comment_votes_count()", "source_tier(text)", "is_suspended(uuid)", "touch_topic()", "topic_links_before_insert()"])
+    for (const r of ["anon", "authenticated"])
+      if ((await owner(`select has_function_privilege('${r}', 'public.${f}', 'execute') p`)).rows[0].p) throw new Error(`${r} puede ejecutar ${f}`);
+});
+
+console.log("\nPerfiles públicos");
+await ok("cada persona escribe su presentación y su pueblo; se limpian", async () => {
+  await as(U2, "update public.profiles set bio = $2, municipality = 'Mayagüez' where id = $1", [U2, "  Vecina de Mayagüez.\u0007\r\n\r\n\r\n\r\nMe interesa el transporte.  "]);
+  eq((await as(null, "select bio, municipality m from public.public_profiles where id = $1", [U2])).rows[0],
+    { bio: "Vecina de Mayagüez.\n\nMe interesa el transporte.", m: "Mayagüez" }, "perfil");
+  await as(U2, "update public.profiles set bio = '   ' where id = $1", [U2]);
+  eq((await owner("select bio from public.profiles where id = $1", [U2])).rows[0].bio, null, "vacía = null");
+});
+await fails("una presentación de más de 280 caracteres se rechaza", () =>
+  as(U2, "update public.profiles set bio = repeat('a', 281) where id = $1", [U2]));
+await fails("un pueblo inexistente no va en el perfil", () =>
+  as(U2, "update public.profiles set municipality = 'Atlantis' where id = $1", [U2]));
+await fails("nadie cambia la presentación de otra persona", async () => {
+  const r = await as(U, "update public.profiles set bio = 'X' where id = $1", [U2]);
+  if (r.affectedRows === 0) throw new Error("bloqueado por RLS");
+});
+await ok("el historial muestra solo comentarios visibles en temas visibles", async () => {
+  const ids = (await as(null, "select id from public.profile_comments where author_id = $1", [U2])).rows.map((x) => x.id);
+  if (!ids.includes(c2)) throw new Error("falta un comentario visible");
+  if (ids.includes(c3)) throw new Error("aparece el comentario oculto por moderación");
+  eq((await as(U2, "select count(*)::int n from public.profile_comments where id = $1", [c3])).rows[0].n, 0, "su autora tampoco lo ve en el perfil");
+  const u = (await as(null, "select topic_id from public.profile_comments where author_id = $1", [U])).rows.map((x) => x.topic_id);
+  if (u.includes(t3)) throw new Error("aparece un comentario de un tema oculto");
+});
+await ok("el perfil cuenta temas y comentarios visibles", async () => {
+  const r = (await as(null, "select topics, comments from public.public_profiles where id = $1", [U2])).rows[0];
+  const c = (await as(null, "select count(*)::int n from public.profile_comments where author_id = $1", [U2])).rows[0].n;
+  eq(r, { topics: 1, comments: c }, "conteos (el tema oculto no cuenta)");
+});
+await ok("la línea de tiempo trae el nombre de quien abrió el tema", async () => {
+  eq((await as(null, "select created_by_name n from public.topic_feed where id = $1", [t2])).rows[0].n, "Vecina", "autora");
+});
 
 console.log("\nEliminar cuenta");
 await ok("una persona elimina su propia cuenta y el historial se conserva", async () => {

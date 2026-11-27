@@ -413,4 +413,4 @@
 228-2026  159781 3 PDF de votación
 229-2026  161183 2 PDF de votación
 230-2026  161974 3 PDF de votación
-1147 PDF, 326,541,023 bytes; 6 leyes sin PDF de votación; 0 errores
+1134 PDF, 324,555,812 bytes; 6 leyes sin PDF de votación; 0 errores

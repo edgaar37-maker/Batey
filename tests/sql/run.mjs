@@ -79,9 +79,13 @@ await fails("un nombre de un carácter no se acepta al cambiarlo", async () => {
 await ok("cada persona cambia su propio nombre visible", async () => {
   await as(U, "update public.profiles set display_name = 'Usuario' where id = $1", [U]);
 });
-await ok("el público no ve correos: el perfil solo tiene id, nombre y fecha", async () => {
+await ok("el público no ve correos: el perfil solo tiene id, nombre, fecha, presentación y pueblo", async () => {
+  for (const t of ["profiles", "public_profiles"]) {
+    const cols = (await as(null, `select * from public.${t} limit 1`)).fields.map((f) => f.name);
+    if (cols.some((c) => /mail|phone|tel/i.test(c))) throw new Error(t + ": " + cols.join(", "));
+  }
   const cols = (await as(null, "select * from public.profiles limit 1")).fields.map((f) => f.name);
-  eq(cols, ["id", "display_name", "created_at"], "columnas");
+  eq(cols, ["id", "display_name", "created_at", "bio", "municipality"], "columnas");
 });
 
 console.log("\nFuentes y datos");
@@ -348,6 +352,39 @@ await ok("las funciones internas de El Batey no se llaman por la API", async () 
   for (const f of ["comments_before_insert()", "comment_votes_guard()", "comment_votes_count()", "source_tier(text)", "is_suspended(uuid)", "touch_topic()", "topic_links_before_insert()"])
     for (const r of ["anon", "authenticated"])
       if ((await owner(`select has_function_privilege('${r}', 'public.${f}', 'execute') p`)).rows[0].p) throw new Error(`${r} puede ejecutar ${f}`);
+});
+
+console.log("\nPerfiles públicos");
+await ok("cada persona escribe su presentación y su pueblo; se limpian", async () => {
+  await as(U2, "update public.profiles set bio = $2, municipality = 'Mayagüez' where id = $1", [U2, "  Vecina de Mayagüez.\u0007\r\n\r\n\r\n\r\nMe interesa el transporte.  "]);
+  eq((await as(null, "select bio, municipality m from public.public_profiles where id = $1", [U2])).rows[0],
+    { bio: "Vecina de Mayagüez.\n\nMe interesa el transporte.", m: "Mayagüez" }, "perfil");
+  await as(U2, "update public.profiles set bio = '   ' where id = $1", [U2]);
+  eq((await owner("select bio from public.profiles where id = $1", [U2])).rows[0].bio, null, "vacía = null");
+});
+await fails("una presentación de más de 280 caracteres se rechaza", () =>
+  as(U2, "update public.profiles set bio = repeat('a', 281) where id = $1", [U2]));
+await fails("un pueblo inexistente no va en el perfil", () =>
+  as(U2, "update public.profiles set municipality = 'Atlantis' where id = $1", [U2]));
+await fails("nadie cambia la presentación de otra persona", async () => {
+  const r = await as(U, "update public.profiles set bio = 'X' where id = $1", [U2]);
+  if (r.affectedRows === 0) throw new Error("bloqueado por RLS");
+});
+await ok("el historial muestra solo comentarios visibles en temas visibles", async () => {
+  const ids = (await as(null, "select id from public.profile_comments where author_id = $1", [U2])).rows.map((x) => x.id);
+  if (!ids.includes(c2)) throw new Error("falta un comentario visible");
+  if (ids.includes(c3)) throw new Error("aparece el comentario oculto por moderación");
+  eq((await as(U2, "select count(*)::int n from public.profile_comments where id = $1", [c3])).rows[0].n, 0, "su autora tampoco lo ve en el perfil");
+  const u = (await as(null, "select topic_id from public.profile_comments where author_id = $1", [U])).rows.map((x) => x.topic_id);
+  if (u.includes(t3)) throw new Error("aparece un comentario de un tema oculto");
+});
+await ok("el perfil cuenta temas y comentarios visibles", async () => {
+  const r = (await as(null, "select topics, comments from public.public_profiles where id = $1", [U2])).rows[0];
+  const c = (await as(null, "select count(*)::int n from public.profile_comments where author_id = $1", [U2])).rows[0].n;
+  eq(r, { topics: 1, comments: c }, "conteos (el tema oculto no cuenta)");
+});
+await ok("la línea de tiempo trae el nombre de quien abrió el tema", async () => {
+  eq((await as(null, "select created_by_name n from public.topic_feed where id = $1", [t2])).rows[0].n, "Vecina", "autora");
 });
 
 console.log("\nEliminar cuenta");

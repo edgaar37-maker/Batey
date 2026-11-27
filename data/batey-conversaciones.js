@@ -122,6 +122,26 @@
     ".bt-sec { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -4px !important; }",
     ".bt-modbar { display: flex; justify-content: flex-end; }",
     ".bt-modbar button { all: unset; cursor: pointer; font-size: 12.5px; color: #9A2A1F; padding: 4px 8px; border-radius: 6px; }",
+    // Perfil público
+    ".bt-au { all: unset; cursor: pointer; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule2); text-underline-offset: 3px; }",
+    ".bt-au:hover { color: var(--navy); text-decoration-color: currentColor; } .bt-au:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-by { font-size: 13px; color: var(--muted); margin: 6px 0 0 !important; } .bt-by .bt-au { font-weight: 600; color: var(--ink2); }",
+    ".bt-prof { display: flex; flex-direction: column; gap: 14px; }",
+    ".bt-pcard { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }",
+    ".bt-av { grid-row: 1 / span 2; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-family: var(--f-serif); font-size: 28px; line-height: 1; user-select: none; }",
+    ".bt-pcard h2 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(24px, 6vw, 30px); line-height: 1.1; margin: 0; overflow-wrap: anywhere; }",
+    ".bt-pmeta { font-size: 13px; color: var(--muted); margin: 0 !important; }",
+    ".bt-bio { grid-column: 1 / -1; margin: 6px 0 0 !important; font-size: 15px; line-height: 1.5; color: var(--ink) !important; overflow-wrap: anywhere; max-width: none !important; }",
+    ".bt-stats { grid-column: 1 / -1; display: flex; gap: 18px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink2); }",
+    ".bt-stats b { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }",
+    ".bt-pacts { grid-column: 1 / -1; display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }",
+    ".bt-hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
+    ".bt-hc { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; width: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }",
+    ".bt-hc:hover { border-color: var(--ink2); } .bt-hc:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }",
+    ".bt-hw { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; } .bt-hw b { color: var(--navy); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
+    ".bt-hw time { white-space: nowrap; }",
+    ".bt-hb { font-size: 14.5px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }",
+    ".bt-hm { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; color: var(--muted); }",
     "@media (max-width: 520px) { .batey.bt { padding: 0 0 8px; } }"
   ].join("\n");
   function addCss() { if (doc.getElementById("bt-css")) return; var s = doc.createElement("style"); s.id = "bt-css"; s.textContent = CSS; doc.head.appendChild(s); }
@@ -169,7 +189,12 @@
       logBtn: "Registro de moderación", logTitle: "Registro de moderación", logLede: "Toda acción de moderación queda aquí, con su motivo y fecha. Este registro no se puede editar ni borrar.", logEmpty: "Aún no hay acciones de moderación.",
       fail: "La base de datos no respondió; intente más tarde.", retry: "Reintentar", loading: "Cargando…",
       errSignIn: "Hace falta iniciar sesión.", errShort: "El texto es muy corto.", errUrl: "La fuente debe ser un enlace que empiece con https://",
-      errTitle: "El título debe tener entre 5 y 140 caracteres.", errPueblo: "Escoja el pueblo.", errLaw: "Escoja la ley.", errEvent: "El evento necesita qué pasó, la fecha y la fuente."
+      errTitle: "El título debe tener entre 5 y 140 caracteres.", errPueblo: "Escoja el pueblo.", errLaw: "Escoja la ley.", errEvent: "El evento necesita qué pasó, la fecha y la fuente.",
+      // perfil
+      by: "Abierto por {a}", viewProfile: "Ver el perfil de {a}", since: "En El Batey desde {d}", profTopics: "Temas", profComments: "Comentarios",
+      profNoTopics: "Aún no ha abierto temas.", profNoComments: "Aún no ha comentado.", profGone: "Este perfil no existe o la cuenta se eliminó.",
+      inTopic: "En «{t}»", replyIn: "Respuesta en «{t}»", copyLink: "Copiar enlace del perfil", copied: "Enlace copiado", editMine: "Editar mi perfil",
+      profNote: "El historial muestra lo publicado que sigue visible. Lo borrado por su autor y lo oculto por moderación no aparece."
     },
     en: {
       title: "El Batey", subtitle: "The new public square",
@@ -206,7 +231,11 @@
       logBtn: "Moderation log", logTitle: "Moderation log", logLede: "Every moderation action is recorded here with its reason and date. This log cannot be edited or deleted.", logEmpty: "No moderation actions yet.",
       fail: "The database did not respond; try again later.", retry: "Try again", loading: "Loading…",
       errSignIn: "You need to sign in.", errShort: "The text is too short.", errUrl: "The source must be a link starting with https://",
-      errTitle: "The title must be 5 to 140 characters.", errPueblo: "Choose the town.", errLaw: "Choose the law.", errEvent: "The event needs what happened, the date and the source."
+      errTitle: "The title must be 5 to 140 characters.", errPueblo: "Choose the town.", errLaw: "Choose the law.", errEvent: "The event needs what happened, the date and the source.",
+      by: "Started by {a}", viewProfile: "View {a}'s profile", since: "In El Batey since {d}", profTopics: "Topics", profComments: "Comments",
+      profNoTopics: "No topics started yet.", profNoComments: "No comments yet.", profGone: "This profile does not exist or the account was deleted.",
+      inTopic: "On “{t}”", replyIn: "Reply on “{t}”", copyLink: "Copy profile link", copied: "Link copied", editMine: "Edit my profile",
+      profNote: "The history shows posts that are still visible. Anything deleted by its author or hidden by moderation does not appear."
     }
   };
   var REASONS = ["insult", "harassment", "false_info", "spam", "personal_data", "other"];
@@ -229,13 +258,14 @@
   // Estado
   // ------------------------------------------------------------------
   var el, S = {
-    view: "feed",            // feed | topic | law | new | log
+    view: "feed",            // feed | topic | law | new | log | profile
     pueblo: store("bt-pueblo") || "",
     q: "", limit: 30, feed: [], links: {},
     topic: null, comments: [], mine: {},
     law: null, lawTopics: [],
     measures: null, draft: null, tieOpen: false,
     log: [], loading: false, error: null,
+    prof: null, profTab: "comments", profLimit: 30, copied: false,
     replyTo: null, reportFor: null, modFor: null, sent: null, stack: []
   };
 
@@ -280,7 +310,7 @@
   function loadTopic(id) {
     var u = me();
     return Promise.all([
-      rest("topic_feed?select=id,title,summary,municipality,status,created_by,last_activity_at,comments&id=eq." + id),
+      rest("topic_feed?select=id,title,summary,municipality,status,created_by,created_by_name,last_activity_at,comments&id=eq." + id),
       loadLinks([id]),
       rest("comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles!comments_author_id_fkey(display_name)&topic_id=eq." + id + "&order=created_at.asc&limit=500"),
       u ? rest("comment_votes?select=comment_id").catch(function () { return []; }) : Promise.resolve([])
@@ -305,6 +335,21 @@
         loadLinks(ids)
       ]).then(function (q) { S.lawTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
     });
+  }
+  // Perfil público: datos, temas que abrió y comentarios visibles (vistas
+  // public_profiles y profile_comments; lo oculto o borrado no llega).
+  function okUid(u) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u || ""); }
+  function loadProfile(uid) {
+    if (!okUid(uid)) return Promise.reject(new Error(t("profGone")));
+    var n = S.profLimit;
+    return Promise.all([
+      rest("public_profiles?select=id,display_name,bio,municipality,created_at,topics,comments&id=eq." + uid),
+      rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&created_by=eq." + uid + "&order=created_at.desc&limit=" + n),
+      rest("profile_comments?select=id,topic_id,parent_id,body,source_url,source_tier,useful_count,created_at,topic_title,topic_municipality&author_id=eq." + uid + "&order=created_at.desc&limit=" + n)
+    ]).then(function (r) {
+      S.prof = { id: uid, p: r[0][0] || null, topics: r[1], comments: r[2] };
+      return loadLinks(r[1].map(function (x) { return x.id; }));
+    }).then(function (by) { S.links = Object.assign({}, S.links, by); });
   }
   function loadMeasures() {
     if (S.measures) return Promise.resolve();
@@ -343,6 +388,10 @@
       (chips ? '<span class="bt-links">' + chips + "</span>" : "") +
       '<span class="bt-cm">' + (x.comments != null ? (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") : "") +
       "<span>" + esc(t("active", { d: fmtDate(x.last_activity_at) })) + "</span></span></div></li>";
+  }
+  function authorBtn(uid, name, cls) {
+    if (!uid || !name) return "<b>" + esc(name || "—") + "</b>";
+    return '<button type="button" class="' + (cls || "bt-au") + '" data-act="profile" data-uid="' + esc(uid) + '" aria-label="' + esc(t("viewProfile", { a: name })) + '">' + esc(name) + "</button>";
   }
   function head() {
     return '<header class="bt-head bt-top"><h2 id="bateyT">' + esc(t("title")) + '</h2><p class="bt-sub">' + esc(t("subtitle")) + "</p></header>";
@@ -449,7 +498,7 @@
     }
     var extra = S.reportFor === c.id ? reasonForm("report", c.id) : S.modFor === c.id ? reasonForm("mod", c.id) : S.sent === c.id ? '<p class="bt-ok">' + esc(t("reported")) + "</p>" : "";
     return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '">' +
-      "<header><b>" + esc(name) + '</b><time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
+      "<header>" + authorBtn(c.profiles ? c.author_id : null, name) + '<time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
       (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       '<p class="bt-body">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
       '<div class="bt-meta">' + tierChip(c) + '<span class="bt-acts">' + acts.join("") + "</span></div>" + extra + "</article>";
@@ -490,7 +539,8 @@
     }
     return backBar() +
       '<header class="bt-head"><p class="eyebrow">' + esc(tp.municipality || t("pais")) + " · " + esc(kindOf(tp.links)) + '</p><h2 id="bateyT">' + esc(tp.title) + "</h2>" +
-      (tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") + "</header>" +
+      (tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") +
+      (tp.created_by && tp.created_by_name ? '<p class="bt-by">' + t("by", { a: authorBtn(tp.created_by, tp.created_by_name) }) + "</p>" : "") + "</header>" +
       (tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       (links ? '<div class="bt-links">' + links + "</div>" : "") + tie +
       (S.modFor === "topic" ? reasonForm("modtopic", tp.id) : mod && tp.status === "visible" ? '<div class="bt-modbar"><button type="button" data-act="modtopic">' + esc(t("hideTopic")) + "</button></div>" : "") +
@@ -508,6 +558,43 @@
       (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("lawNone")) + "</p>") +
       '<button type="button" class="btn primary bt-new" data-act="lawnew">+ ' + esc(t("lawNew")) + "</button>" + foot();
   }
+  // La personalización (portada, colores de una paleta, música) se añadiría
+  // aquí: decor() devuelve las piezas extra y data-decor el tema visual.
+  // Pendiente de aprobación; por ahora el perfil es igual para todos.
+  function decor() { return ""; }
+  function histComment(c) {
+    var where = t(c.parent_id ? "replyIn" : "inTopic", { t: c.topic_title });
+    return '<li><div class="bt-hc" role="button" tabindex="0" data-act="topic" data-id="' + c.topic_id + '">' +
+      '<span class="bt-hw"><b>' + esc(where) + '</b><time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></span>" +
+      '<span class="bt-hb">' + esc(c.body).replace(/\n/g, "<br>") + "</span>" +
+      '<span class="bt-hm">' + esc(c.topic_municipality || t("pais")) + (c.source_url ? " · " + esc(c.source_tier === 2 ? t("tierOfficial") : t("tierOther")) + " · " + esc(host(c.source_url)) : "") +
+      (c.useful_count ? " · " + esc(t("usefulN", { n: nfmt(c.useful_count) })) : "") + "</span></div></li>";
+  }
+  function viewProfile() {
+    if (S.error) return backBar() + failBox();
+    if (!S.prof) return backBar() + loadingP();
+    var P = S.prof, p = P.p, u = me();
+    if (!p) return backBar() + '<p class="bt-muted">' + esc(t("profGone")) + "</p>";
+    var name = p.display_name || "—", ini = (name.trim().match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
+    var meta = [p.municipality, p.created_at ? t("since", { d: fmtDate(p.created_at) }) : ""].filter(Boolean).join(" · ");
+    var tab = S.profTab === "topics" ? "topics" : "comments";
+    var seg = '<div class="bt-seg seg" role="group">' + [["comments", "profComments"], ["topics", "profTopics"]].map(function (k) {
+      return '<button type="button" data-act="ptab" data-tab="' + k[0] + '" aria-pressed="' + (tab === k[0]) + '"' + (tab === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
+    }).join("") + "</div>";
+    var list = P[tab], total = tab === "topics" ? p.topics : p.comments, body;
+    if (!list.length) body = '<p class="bt-muted">' + esc(t(tab === "topics" ? "profNoTopics" : "profNoComments")) + "</p>";
+    else body = (tab === "topics" ? '<ul class="bt-tl">' + list.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>"
+      : '<ul class="bt-hist">' + list.map(histComment).join("") + "</ul>") +
+      (total > list.length ? '<button type="button" class="btn bt-more" data-act="pmore">' + esc(t("more", { n: nfmt(Math.min(30, total - list.length)) })) + "</button>" : "");
+    return backBar() + '<section class="bt-prof" data-decor="">' + decor(p) +
+      '<header class="bt-pcard"><span class="bt-av" aria-hidden="true">' + esc(ini) + '</span><h2 id="bateyT">' + esc(name) + "</h2>" +
+      (meta ? '<p class="bt-pmeta">' + esc(meta) + "</p>" : "<span></span>") +
+      (p.bio ? '<p class="bt-bio">' + esc(p.bio).replace(/\n/g, "<br>") + "</p>" : "") +
+      '<div class="bt-stats"><span><b>' + esc(nfmt(p.comments || 0)) + "</b>" + esc(t("profComments")) + "</span><span><b>" + esc(nfmt(p.topics || 0)) + "</b>" + esc(t("profTopics")) + "</span></div>" +
+      '<div class="bt-pacts"><button type="button" class="bt-link" data-act="plink">' + esc(S.copied ? t("copied") : t("copyLink")) + "</button>" +
+      (u && u.id === p.id ? '<button type="button" class="bt-link" data-act="pedit">' + esc(t("editMine")) + "</button>" : "") + "</div></header>" +
+      seg + body + '<p class="bt-note">' + esc(t("profNote")) + "</p></section>" + foot();
+  }
   function viewLog() {
     var body = S.error ? failBox() : S.loading ? loadingP() :
       S.log.length ? '<ol class="bt-log">' + S.log.map(function (x) {
@@ -523,9 +610,20 @@
     var ae = doc.activeElement, fid = ae && el.contains(ae) && ae.id, pos = fid && ae.selectionStart;
     var draft = el.querySelector("#btBody"), src = el.querySelector("#btSrc"), keep = draft ? [draft.value, src && src.value] : null;
     syncDraft();
-    el.innerHTML = { topic: viewTopic, law: viewLaw, "new": viewNew, log: viewLog }[S.view] ? { topic: viewTopic, law: viewLaw, "new": viewNew, log: viewLog }[S.view]() : viewFeed();
+    var V = { topic: viewTopic, law: viewLaw, "new": viewNew, log: viewLog, profile: viewProfile };
+    el.innerHTML = V[S.view] ? V[S.view]() : viewFeed();
+    syncHash();
     if (keep && el.querySelector("#btBody")) { el.querySelector("#btBody").value = keep[0]; if (el.querySelector("#btSrc")) el.querySelector("#btSrc").value = keep[1] || ""; }
     if (fid && el.querySelector("#" + fid)) { var i = el.querySelector("#" + fid); i.focus(); try { if (pos != null) i.setSelectionRange(pos, pos); } catch (x) {} }
+  }
+  // El perfil tiene enlace propio: #batey/perfil/<id>
+  function profHash() { var m = /^#batey\/perfil\/([0-9a-f-]{36})$/i.exec(root.location.hash || ""); return m ? m[1] : null; }
+  var hashSet = false; // solo se quita el enlace del perfil que puso este módulo
+  function syncHash() {
+    if (doc.body.getAttribute("data-tab") !== "batey") return;
+    var want = S.view === "profile" && S.prof ? "#batey/perfil/" + S.prof.id : hashSet && profHash() ? "#batey" : null;
+    hashSet = S.view === "profile" && !!S.prof;
+    if (want && root.location.hash !== want) { try { root.history.replaceState(null, "", want); } catch (x) {} }
   }
   // Guarda lo escrito en el formulario de tema/enlace antes de redibujar
   function syncDraft() {
@@ -540,14 +638,15 @@
   // Navegación y acciones
   // ------------------------------------------------------------------
   function go(view, loader) {
-    S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics });
+    S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics, prof: S.prof, profTab: S.profTab });
     S.view = view; S.error = null; S.replyTo = S.reportFor = S.modFor = S.sent = null; S.tieOpen = false;
     root.scrollTo(0, 0);
     return loader ? run(loader) : (render(), Promise.resolve());
   }
   function back() {
     var p = S.stack.pop() || { view: "feed" };
-    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.error = null; S.modFor = S.reportFor = null;
+    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "comments"; S.error = null; S.modFor = S.reportFor = null;
+    if (S.view === "profile" && S.prof) return run(loadProfile(S.prof.id));
     if (S.view === "feed") return run(loadFeed());
     if (S.view === "topic" && S.topic) return run(loadTopic(S.topic.id));
     if (S.view === "law" && S.law) return run(loadLaw(S.law.id));
@@ -555,6 +654,7 @@
   }
   function openTopic(id) { S.topic = null; return go("topic", loadTopic(id)); }
   function openLaw(id) { S.law = null; return go("law", loadLaw(id)); }
+  function openProfile(uid) { S.prof = null; S.profTab = "comments"; S.profLimit = 30; S.copied = false; return go("profile", loadProfile(uid)); }
   function newDraft(law) {
     S.pueblo = store("bt-pueblo") || "";
     S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : "", summary: "", scope: S.pueblo ? "pueblo" : "pais", muni: S.pueblo,
@@ -633,6 +733,15 @@
       case "log": return go("log", loadLog());
       case "topic": return openTopic(id);
       case "law": return openLaw(id);
+      case "profile": return openProfile(target.dataset.uid);
+      case "ptab": S.profTab = target.dataset.tab; return render();
+      case "pmore": S.profLimit += 30; return loadProfile(S.prof.id).then(render, function (e) { S.error = errMsg(e); render(); });
+      case "pedit": var tb = doc.querySelector('.tabbar [data-tab="user"]'); if (tb) tb.click(); return;
+      case "plink":
+        var url = root.location.origin + root.location.pathname + "#batey/perfil/" + S.prof.id;
+        var done = function () { S.copied = true; render(); setTimeout(function () { S.copied = false; if (S.view === "profile") render(); }, 2500); };
+        if (root.navigator.clipboard && root.navigator.clipboard.writeText) root.navigator.clipboard.writeText(url).then(done, function () { root.prompt && root.prompt("", url); });
+        return;
       case "new": return newDraft(null);
       case "lawnew": return newDraft(S.law);
       case "src": S.srcOpen = true; render(); var si = el.querySelector("#btSrc"); if (si) si.focus(); return;
@@ -674,7 +783,7 @@
       if (b) { e.preventDefault(); e.stopPropagation(); act(b.dataset.act, b.dataset.id ? +b.dataset.id : null, b); }
     });
     el.addEventListener("keydown", function (e) {
-      var c = e.target.closest && e.target.closest(".bt-card");
+      var c = e.target.closest && e.target.closest(".bt-card, .bt-hc");
       if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openTopic(+c.dataset.id); }
     });
     el.addEventListener("input", function (e) {
@@ -697,7 +806,13 @@
     render();
     // Se carga al abrir la pestaña por primera vez, para no pesar en la portada
     var started = false;
-    function maybeStart() { if (started || doc.body.getAttribute("data-tab") !== "batey") return; started = true; if (S.view === "feed") run(loadFeed()); }
+    function maybeStart() {
+      if (started || doc.body.getAttribute("data-tab") !== "batey") return; started = true;
+      var uid = profHash();
+      if (uid && S.view === "feed") { S.stack = [{ view: "feed" }]; S.view = "profile"; S.prof = null; return run(loadProfile(uid)); }
+      if (S.view === "feed") run(loadFeed());
+    }
+    root.addEventListener("hashchange", function () { var uid = profHash(); if (uid && !(S.view === "profile" && S.prof && S.prof.id === uid)) { started = true; openProfile(uid); } });
     if (root.MutationObserver) new MutationObserver(maybeStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
     maybeStart();
   }
@@ -706,6 +821,8 @@
     // Desde la lista de leyes de Gobierno: muestra los temas que citan la ley
     openLaw: function (measureId) { S.stack = []; S.view = "feed"; return openLaw(measureId); },
     openTopic: function (id) { S.stack = []; S.view = "feed"; return openTopic(id); },
+    // Perfil público de una persona (id de su cuenta)
+    openProfile: function (uid) { S.stack = []; S.view = "feed"; return openProfile(uid); },
     _state: S
   };
   function boot() { var n = doc.getElementById("batey"); if (n) mount(n); }

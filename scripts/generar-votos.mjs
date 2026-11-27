@@ -27,8 +27,7 @@ const rcs = [], votos = [], extra = new Map();
 for (const d of docs) {
   const x = porRuta[d.ruta];
   if (!x || !x.camara) continue;
-  const t = x.totales_pdf || (d.votos && [d.votos.si, d.votos.no, d.votos.abstenidos, d.votos.ausentes]);
-  if (!t || t.some((n) => n == null)) continue;
+  const t = x.totales || [null, null, null, null]; // sin totales seguros: solo el PDF
   const outcome = x.resultado || (/Aprobad|concurre/i.test(d.evento) ? "passed" : null);
   if (!outcome) continue;
   const locator = `PDF oficial de la votación (${d.archivo}); ficha en SUTRA: ${d.ficha}`;

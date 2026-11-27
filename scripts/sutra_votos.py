@@ -34,23 +34,53 @@ def ocr(pdf, dest):
     dest.write_text("\n".join(partes), encoding="utf-8")
 
 
+# Lo hallado en la corrida anterior: si SUTRA falla (502) se conserva, y un PDF cuyo texto ya
+# está completo no se vuelve a descargar.
+_prev_path = root / "data/fuentes/votos-sutra-2025.json"
+PREVIO = json.load(open(_prev_path))["documentos"] if _prev_path.exists() else []
+PREV_URL = {r["url"]: r for r in PREVIO}
+
+
+def intentar(fn, veces=5):
+    import time
+    for i in range(1, veces + 1):
+        try:
+            return fn()
+        except Exception:
+            if i == veces:
+                raise
+            time.sleep(5 * i)
+
+
+def texto_listo(r):
+    t = out_txt / (r["ruta"][:-4] + ".txt")
+    if not t.exists():
+        return False
+    return "Senado de Puerto Rico" in t.read_text(errors="replace")[:600] or t.with_suffix(".ocr.txt").exists()
+
+
 def una(L):
     sid = int(L["ficha"].rsplit("/", 1)[1])
     origen = L["camara_origen"]
     try:
-        _, docs = S.documentos(sid)
+        _, docs = intentar(lambda: S.documentos(sid))
     except Exception as e:
-        return L, sid, [], f"ficha: {e}"
+        return L, sid, [r for r in PREVIO if r["sutra_id"] == sid], f"ficha: {e}"
     regs, err = [], None
     for d in docs:
         t, en = S.tipo(d["evento"])
         if t != "vote" or not d["ruta"].lower().endswith(".pdf"):
             continue
         url = S.BASE + d["ruta"]
+        if url in PREV_URL and texto_listo(PREV_URL[url]):
+            regs.append(PREV_URL[url]); continue
         try:
-            b = S.descargar(url)
+            b = intentar(lambda: S.descargar(url))
         except Exception as e:
-            err = f"{url}: {e}"; continue
+            err = f"{url}: {e}"
+            if url in PREV_URL:
+                regs.append(PREV_URL[url])
+            continue
         mm, dd, yy = d["fecha"].split("/")
         nombre = d["ruta"].split("/")[-1]
         ruta = f"medidas/{sid}/{yy}{mm}{dd}-{S.slug(nombre[:-4])}.pdf"
@@ -72,7 +102,7 @@ def una(L):
     return L, sid, regs, err
 
 
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(3) as ex:
     res = list(ex.map(una, leyes))
 todos, sin, errores = [], [], []
 for L, sid, regs, err in res:

@@ -181,13 +181,37 @@ def procesar(d, padrones):
     cam = cam_pdf or d["camara"] or ("house" if re.search(r"C[aá]mara de Rep", t1 + t2) else "senate" if "Senado de Puerto Rico" in t1 + t2 else None)
     r = {"ruta": d["ruta"], "camara": cam, "fecha": d["fecha"], "totales_sutra": oficial, "totales_pdf": tp, "resultado": res, "votos": {}, "estado": "sin_votos", "nota": None, "publica_es": [], "publica_en": []}
     notas = []
-    if oficial and tp and tuple(oficial) != tp:
-        notas.append(f"SUTRA publica {oficial[0]}-{oficial[1]}-{oficial[2]}-{oficial[3]} y el PDF dice {tp[0]}-{tp[1]}-{tp[2]}-{tp[3]} (a favor-en contra-abstenidos-ausentes).")
-        r["publica_es"].append(notas[-1] + " Se usan los totales del PDF.")
-        r["publica_en"].append(f"SUTRA lists {oficial[0]}-{oficial[1]}-{oficial[2]}-{oficial[3]} and the PDF says {tp[0]}-{tp[1]}-{tp[2]}-{tp[3]} (yes-no-abstained-absent). The PDF totals are used.")
-    tot = tp or (tuple(oficial) if oficial and None not in oficial else None)
+    limpio = "Senado de Puerto Rico" in t1[:600]  # lista con texto digital (no escaneada)
+    oficial = tuple(oficial) if oficial and None not in oficial else None
+    if cam_pdf and d["camara"] and cam_pdf != d["camara"]:
+        # SUTRA asigna el trámite a la otra cámara: sus totales no son los de este PDF
+        oficial = None
+        quien = {"senate": ("del Senado", "Senate"), "house": ("de la Cámara", "House")}
+        r["publica_es"].append(f"SUTRA lista este PDF como votación {quien[d['camara']][0]}, pero el documento es {quien[cam_pdf][0]}; se registra como tal.")
+        r["publica_en"].append(f"SUTRA lists this PDF as a {quien[d['camara']][1]} vote, but the document is from the {quien[cam_pdf][1]}; it is recorded as such.")
+        notas.append(r["publica_es"][-1])
+    # Totales posibles: el encabezado del PDF manda si es texto digital; si es un escaneo,
+    # su lectura puede fallar en un dígito, así que manda SUTRA salvo que los votos leídos uno
+    # por uno confirmen el del PDF.
+    cands = [c for c in ((tp, oficial) if limpio else (oficial, tp)) if c]
+    cands = list(dict.fromkeys(cands))
+    tot = cands[0] if cands else None
+    r["totales"] = tot
+    fmt4 = lambda t: "-".join(map(str, t))
+
+    def nota_dif(usado):
+        if not (oficial and tp) or oficial == tp:
+            return
+        if usado == tp:
+            r["publica_es"].append(f"SUTRA publica {fmt4(oficial)} y el PDF dice {fmt4(tp)} (a favor-en contra-abstenidos-ausentes). Se usan los del PDF" + ("." if limpio else ", que confirman los votos leídos uno por uno."))
+            r["publica_en"].append(f"SUTRA lists {fmt4(oficial)} and the PDF says {fmt4(tp)} (yes-no-abstained-absent). The PDF totals are used" + ("." if limpio else ", confirmed by the individual votes read."))
+        else:
+            r["publica_es"].append(f"La lectura automática del encabezado del PDF escaneado da {fmt4(tp)}; se muestran los totales de SUTRA ({fmt4(oficial)}). Consulte el PDF.")
+            r["publica_en"].append(f"The automatic reading of the scanned PDF's header gives {fmt4(tp)}; SUTRA's totals ({fmt4(oficial)}) are shown. See the PDF.")
+        notas.append(r["publica_es"][-1])
+
     if not cam or not tot:
-        r["nota"] = " ".join(notas + ["No se pudo leer el encabezado del PDF."]); return r
+        r["nota"] = " ".join(notas + ["No se pudo leer el encabezado del PDF ni hay totales en SUTRA."]); return r
     padron = padrones[cam]
     lecturas = [leer(t1, padron)] + ([leer(t2, padron, ocr=True)] if t2 else [])
     votos, dudas = {}, []
@@ -220,31 +244,38 @@ def procesar(d, padrones):
         unir(m, vals)
     leidos = set(votos) | set(dudas)
     faltan_nombres = sorted({n for _, su in lecturas for n, *_ in su} if len(leidos) < len(padron) else [])
-    total = sum(tot)
-    if len(leidos) != total:
-        notas.append(f"El PDF lista {total} votos y se identificaron {len(leidos)} legisladores del padrón" + (f"; nombres sin identificar: {', '.join(faltan_nombres)}" if faltan_nombres else "") + ".")
-        r["nota"] = " ".join(notas); r["sin_identificar"] = faltan_nombres; return r
-    cuenta = dict(zip(["yes", "no", "abstain", "absent"], tot))
-    for v in votos.values():
-        cuenta[v] -= 1
-    if any(c < 0 for c in cuenta.values()):
-        notas.append("Los votos leídos no cuadran con los totales del PDF.")
-        r["nota"] = " ".join(notas); return r
-    if dudas:
-        resto = [k for k, c in cuenta.items() if c > 0]
-        if len(resto) == 1 and cuenta[resto[0]] == len(dudas):
+    claro = {k: sum(1 for v in votos.values() if v == k) for k in ("yes", "no", "abstain", "absent")}
+    elegido = None
+    if not dudas:  # todos leídos: su suma tiene que ser uno de los totales oficiales
+        elegido = next((c for c in cands if tuple(claro[k] for k in ("yes", "no", "abstain", "absent")) == c), None)
+        if elegido:
+            r["estado"] = "completo"
+    elif len(cands) == 1 and (limpio or (tp and oficial)):  # deducir solo con un total seguro (digital o PDF = SUTRA)
+        c = cands[0]
+        cuenta = dict(zip(["yes", "no", "abstain", "absent"], c))
+        resto = {k: cuenta[k] - claro[k] for k in cuenta}
+        pend = [k for k, n in resto.items() if n > 0]
+        if len(leidos) == sum(c) and all(n >= 0 for n in resto.values()) and len(pend) == 1 and resto[pend[0]] == len(dudas):
             for m in dudas:
-                votos[m] = resto[0]
-            r["estado"] = "deducido"
-            r["deducidos"] = dudas
-            notas.append(f"El voto de {', '.join(dudas)} no se lee con claridad en el PDF escaneado; el total oficial del PDF obliga a que sea «{ES[resto[0]]}».")
-            r["publica_es"].append(notas[-1])
-            r["publica_en"].append(f"The vote of {', '.join(dudas)} is not clearly legible in the scanned PDF; the PDF's official total requires it to be “{ {'yes': 'yes', 'no': 'no', 'abstain': 'abstained', 'absent': 'absent'}[resto[0]] }”.")
+                votos[m] = pend[0]
+            elegido, r["estado"], r["deducidos"] = c, "deducido", dudas
+            r["publica_es"].append(f"El voto de {', '.join(dudas)} no se lee con claridad en el PDF escaneado; el total oficial obliga a que sea «{ES[pend[0]]}».")
+            r["publica_en"].append(f"The vote of {', '.join(dudas)} is not clearly legible in the scanned PDF; the official total requires it to be “{ {'yes': 'yes', 'no': 'no', 'abstain': 'abstained', 'absent': 'absent'}[pend[0]] }”.")
+            notas.append(r["publica_es"][-1])
+    if not elegido:
+        nota_dif(tot)
+        if not limpio and not oficial:  # solo la lectura OCR del encabezado: no es segura
+            r["totales"] = None
+        if len(leidos) not in [sum(c) for c in cands]:
+            notas.append(f"El PDF lista {sum(tot)} votos y se identificaron {len(leidos)} legisladores del padrón" + (f"; nombres sin identificar: {', '.join(faltan_nombres)}" if faltan_nombres else "") + ".")
+            r["sin_identificar"] = faltan_nombres
+        elif dudas:
+            notas.append(f"No se pudo leer con certeza el voto de {len(dudas)} legisladores; se guardan solo los totales."); r["dudas"] = dudas
         else:
-            notas.append(f"No se pudo leer con certeza el voto de {len(dudas)} legisladores del PDF escaneado; se guardan solo los totales.")
-            r["nota"] = " ".join(notas); r["dudas"] = dudas; return r
-    else:
-        r["estado"] = "completo"
+            notas.append("Los votos leídos no cuadran con los totales oficiales; se guardan solo los totales.")
+        r["nota"] = " ".join(notas); return r
+    r["totales"] = elegido
+    nota_dif(elegido)
     r["votos"] = votos
     r["nota"] = " ".join(notas) or None
     return r

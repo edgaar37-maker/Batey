@@ -3670,9 +3670,9 @@ function openHx(kind, from, opts) {
       (M ? M.members : []).forEach(function (m) { party[m.name] = m.party; });
       Object.keys(r.votes).sort(function (a, b) { return a.localeCompare(b, "es"); }).forEach(function (name) { g[r.votes[name]].push({ name: name, party: party[name] || "\u2014" }); });
       var s = '<div class="lvote"><p class="lvh"><b>' + esc(tt(r.chamber === "senate" ? "lawsVSen" : "lawsVHouse")) + '</b> · ' + esc(fmtDate(r.date)) + (r.outcome === "failed" ? ' · ' + esc(tt("lawsVFailed")) : '') + '</p>';
-      s += vtBar(r.count);
+      if (r.count.y == null) s += '<p class="note">' + esc(tt("lawsVNoTot")) + '</p>'; else s += vtBar(r.count);
       if (r.n) s += '<div class="vgrps">' + ["y", "n", "a", "x"].map(function (k) { return g[k].length ? names(k, tt("vt_" + k), g[k]) : ""; }).join("") + '</div>';
-      else s += '<p class="note">' + esc(tt("lawsVNoInd")) + '</p>';
+      else if (r.count.y != null) s += '<p class="note">' + esc(tt("lawsVNoInd")) + '</p>';
       var nota = es ? r.note_es : r.note_en; if (nota) s += '<p class="note">' + esc(nota) + '</p>';
       if (r.doc) { var k = DOCV.push(r.doc) - 1; s += '<p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("lawsVPdf")) + '</button>' + (r.doc.original ? '<a class="btn sm" href="' + esc(r.doc.original) + '" target="_blank" rel="noopener">' + esc(tt("lawsVOrig")) + ' &#8599;</a>' : '') + '</p>'; }
       return s + '</div>';

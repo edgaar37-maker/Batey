@@ -195,7 +195,8 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-medidas-2025.json"), "utf8")).documentos;
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f))
+  .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
     join public.sources s on s.id = d.source_id join public.measures m on m.id = d.measure_id`)).rows;
@@ -205,6 +206,11 @@ await ok("cada PDF del inventario queda atado a su medida, con su fuente y huell
     const x = by.get(d.ruta);
     if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url || x.code !== d.medida) throw new Error("no coincide: " + d.ruta);
   }
+});
+await ok("las leyes del cuatrienio tienen el PDF de la ley firmada (salvo 126-2025 y 128-2025, solo en Word en SUTRA)", async () => {
+  const r = (await as(null, `select m.law_number from public.measures m where m.law_number is not null
+    and not exists (select 1 from public.measure_documents d where d.measure_id = m.id and d.doc_type = 'law') order by 1`)).rows;
+  eq(r.map((x) => x.law_number).join(","), "126-2025,128-2025", "leyes sin PDF");
 });
 await ok("cada votación tiene al menos un documento oficial", async () => {
   const n = (await as(null, `select count(*)::int n from public.roll_calls rc

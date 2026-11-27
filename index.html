@@ -852,6 +852,20 @@ html.hx-lock { overflow: hidden; }
 .lawentry { margin-top: 18px; }
 .lawfind { display: flex; gap: 8px; flex: 1 1 280px; max-width: 460px; }
 .lawfind .search { flex: 1; min-width: 0; font-size: 15px; padding: 9px 12px; }
+.lawlist { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.lawlist > .note { margin: 0; font-size: 13px; }
+.lawlist .govl li { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+.lawlist .govl summary { flex-wrap: nowrap; gap: 10px; padding: 11px 2px; align-items: flex-start; list-style: none; }
+.lawlist .govl summary::-webkit-details-marker { display: none; }
+.lawlist .govl summary::before { content: "\203A"; flex: none; width: 12px; color: var(--muted); font-size: 18px; line-height: 18px; transition: transform .15s; }
+.lawlist .govl details[open] > summary::before { transform: rotate(90deg); }
+.lawlist .lw { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lawlist .lw b { font-weight: 600; font-size: 13.5px; }
+.lawlist .lw .lt { color: var(--ink2); font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lawlist details[open] .lw .lt { display: block; overflow: visible; }
+.lawlist .lbody { padding: 0 2px 12px 24px; }
+.lawlist .lbody small { display: block; color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+.lawlist .lbody .docb { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
 .ecowin { position: fixed; inset: 0; z-index: 25; background: var(--bg, #F4F1E8); display: flex; flex-direction: column; }
 .ecowin[hidden] { display: none; }
@@ -1057,10 +1071,11 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 
   <section class="elec" id="elec"></section>
 
-  <!-- Leyes del cuatrienio: buscador; cada ley lleva a sus conversaciones en El Batey -->
+  <!-- Leyes del cuatrienio: todas en lista colapsada; el buscador la filtra. Cada ley lleva a su documento y a sus conversaciones en El Batey -->
   <section class="ecoentry lawentry tab-gov" id="lawentry">
     <div><p class="eyebrow" data-i18n="lawsEyebrow">Laws</p><h3 data-i18n="lawsTitle">Laws of the 2025–2028 term</h3><p class="note" data-i18n="lawsSub">Search by number, bill or title. Each law has its official document and its conversations in El Batey.</p></div>
     <form class="lawfind" id="lawFind" role="search"><label class="sr" for="lawQ" data-i18n="govFind">Search by number, bill or title</label><input id="lawQ" class="search" type="search" autocomplete="off"><button class="btn primary" type="submit" data-i18n="lawsGo">Search</button></form>
+    <div class="lawlist" id="lawList" aria-live="polite"></div>
   </section>
 
   <section class="ecoentry tab-eco" id="ecoentry">
@@ -3092,6 +3107,12 @@ function openHx(kind, from, opts) {
     if (!window.BateySupabase) { govFail(o); return; }
     BateySupabase.gov().then(function (G) { GOV.data = G; GOV.n = 40; govRender(o); }, function () { govFail(o); });
   }
+  // Índice del PDF de una ley en DOCV (se registra una sola vez por ley)
+  function lawDoc(l) { if (!l.pdf) return -1; if (l._k == null) l._k = DOCV.push(l.pdf) - 1; return l._k; }
+  function lawBtns(l) {
+    var k = lawDoc(l);
+    return (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewLaw")) + '</button>' : '') + (l.ficha ? '<a class="btn sm" href="' + esc(l.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (l.id && window.BateyConversaciones ? '<button type="button" class="btn sm" data-btlaw="' + l.id + '">' + esc(tt("lawsTalk")) + '</button>' : '');
+  }
   function govFail(o) { o.querySelector(".govb").innerHTML = '<p class="docv-msg dark">' + esc(tt("govFail")) + '</p>'; }
   function govRender(o) {
     var G = GOV.data, es = lang === "es", b = o.querySelector(".govb");
@@ -3101,8 +3122,7 @@ function openHx(kind, from, opts) {
       var q = fold(GOV.q), L = G.laws.filter(function (l) { return !q || fold(l.law + " " + l.code + " " + l.title).indexOf(q) >= 0; });
       h += '<label class="hxq govq"><span>' + esc(tt("govFind")) + '</span><input type="search" class="search" data-govq value="' + esc(GOV.q) + '" autocomplete="off"></label><p class="note">' + esc(tt("govLawsNote")) + '</p>';
       h += '<ul class="govl">' + L.slice(0, GOV.n).map(function (l) {
-        var k = l.pdf ? DOCV.push(l.pdf) - 1 : -1;
-        return '<li><details><summary><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span>' + esc(fmtDate(l.signed)) + ' · ' + esc(l.code) + '</span></summary><p>' + esc(l.title) + '</p><p class="docb">' + (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewLaw")) + '</button>' : '') + (l.ficha ? '<a class="btn sm" href="' + esc(l.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (l.id && window.BateyConversaciones ? '<button type="button" class="btn sm" data-btlaw="' + l.id + '">' + esc(tt("lawsTalk")) + '</button>' : '') + '</p></details></li>';
+        return '<li><details><summary><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span>' + esc(fmtDate(l.signed)) + ' · ' + esc(l.code) + '</span></summary><p>' + esc(l.title) + '</p><p class="docb">' + lawBtns(l) + '</p></details></li>';
       }).join("") + '</ul>';
       if (L.length > GOV.n) h += '<button type="button" class="btn govmore" data-govmore>' + esc(tt("govMore", { n: Math.min(40, L.length - GOV.n) })) + '</button>';
       if (!L.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
@@ -3564,10 +3584,35 @@ function openHx(kind, from, opts) {
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     render();
   })();
-  // Buscador de leyes en la pestaña Gobierno: abre la lista con la búsqueda hecha
-  document.getElementById("lawFind").addEventListener("submit", function (e) {
-    e.preventDefault(); GOV.tab = "laws"; GOV.q = document.getElementById("lawQ").value.trim(); govOpen();
-  });
+  // Leyes del cuatrienio en la pestaña Gobierno: todas visibles y colapsadas; el buscador filtra la lista
+  (function () {
+    var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), laws = null, failed = false;
+    function render() {
+      if (failed) { box.innerHTML = '<p class="note">' + esc(tt("govFail")) + '</p>'; return; }
+      if (!laws) { box.innerHTML = '<p class="note">' + esc(tt("lawsLoading")) + '</p>'; return; }
+      var open = {}; box.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.law] = 1; });
+      var f = fold(q.value.trim()), L = laws.filter(function (l) { return !f || fold(l.law + " " + l.code + " " + l.title).indexOf(f) >= 0; });
+      var h = '<p class="note">' + esc(f ? tt("lawsCountQ", { m: L.length.toLocaleString("es-PR"), n: laws.length.toLocaleString("es-PR") }) : tt("lawsCount", { n: laws.length.toLocaleString("es-PR") })) + '</p>';
+      h += '<ul class="govl">' + L.map(function (l) {
+        return '<li><details data-law="' + esc(l.law) + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span class="lt">' + esc(l.title) + '</span></span></summary><div class="lbody"><small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p></div></details></li>';
+      }).join("") + '</ul>';
+      if (!L.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
+      box.innerHTML = h;
+    }
+    function load() {
+      if (!window.BateySupabase) { failed = true; render(); return; }
+      render();
+      BateySupabase.gov().then(function (G) { laws = G.laws; failed = false; render(); }, function () { failed = true; render(); });
+    }
+    q.addEventListener("input", render);
+    document.getElementById("lawFind").addEventListener("submit", function (e) { e.preventDefault(); q.blur(); render(); });
+    box.addEventListener("click", function (e) {
+      var bl = e.target.closest && e.target.closest("[data-btlaw]");
+      if (bl) { setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); }
+    });
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
+    load();
+  })();
   // Pestañas inferiores: Gobierno, Estructura (organigrama y economía) y El Batey
   var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey", user: "#cuenta" };
   function setTab(t, push) {

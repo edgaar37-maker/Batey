@@ -984,6 +984,13 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 .usr .ufield { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink2); }
 .usr .ufield input { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
 .usr .ufield input:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.usr .ufield textarea { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; resize: vertical; min-height: 84px; }
+.usr .ufield textarea:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.usr .ufield small .ucount { float: right; font-variant-numeric: tabular-nums; }
+.usr .ucheck { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); cursor: pointer; }
+.usr .ucheck input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }
+.usr .ucheck input:disabled + span { color: var(--muted); }
+.usr .ucard .usm { font-size: 12.5px; color: var(--muted); }
 .usr .ufield small { font-weight: 400; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
 /* barra «Guardar cambios»: queda fija encima de la barra de pestañas mientras haya cambios */
 .usr .usave { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--navy); border-radius: 10px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(24,33,46,.16); }
@@ -3476,21 +3483,26 @@ function openHx(kind, from, opts) {
     });
   })();
   // Pestaña Cuenta: acceso, nombre, idioma, pueblo y pestaña de inicio.
-  // Los cambios de nombre, pueblo y pestaña de inicio quedan pendientes hasta pulsar «Guardar cambios».
+  // Los cambios de nombre, perfil público, pueblo y pestaña de inicio quedan pendientes hasta pulsar «Guardar cambios».
   (function () {
     var box = document.getElementById("cuenta"), A = window.BateyAuth;
+    Object.assign(UI.es, { usrProfile: "Perfil público", usrProfileP: "Su perfil muestra su nombre visible, su presentación y el historial de los temas y comentarios que publica en El Batey. Su correo nunca se muestra.", usrBio: "Presentación (opcional)", usrBioHint: "Hasta 280 caracteres. Hable de sus intereses, no de datos personales.", usrShowPueblo: "Mostrar mi pueblo en el perfil", usrShowPuebloNone: "Escoja su pueblo abajo para poder mostrarlo.", usrViewProfile: "Ver mi perfil público", acctE_badBio: "La presentación admite hasta 280 caracteres." });
+    Object.assign(UI.en, { usrProfile: "Public profile", usrProfileP: "Your profile shows your display name, your introduction and the history of the topics and comments you post in El Batey. Your email is never shown.", usrBio: "Introduction (optional)", usrBioHint: "Up to 280 characters. Talk about your interests, not personal data.", usrShowPueblo: "Show my town on my profile", usrShowPuebloNone: "Choose your town below to show it.", usrViewProfile: "View my public profile", acctE_badBio: "The introduction can have up to 280 characters." });
     var draft = {}, saving = false, note = null, noteT = null;
     function get(k) { try { return localStorage.getItem(k); } catch (x) { return null; } }
     function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (x) {} }
     function st() { return A && A.state ? A.state() : { signedIn: false }; }
     // Valor guardado de cada campo; el borrador solo guarda lo que difiere.
     function saved(k) {
-      if (k === "name") { var s = st(); return s.signedIn && s.profile ? s.profile.name || "" : null; }
-      if (k === "pueblo") return get("bt-pueblo") || "";
+      var s = st(), pr = s.signedIn && s.profile ? s.profile : null;
+      if (k === "name") return pr ? pr.name || "" : null;
+      if (k === "bio") return pr ? pr.bio || "" : null;
+      if (k === "show") return pr ? (pr.pueblo ? "1" : "") : null;
+      if (k === "pueblo") return get("bt-pueblo") || (pr && pr.pueblo) || "";
       return get("pr-tab-inicio") || "gov";
     }
     function cur(k) { return k in draft ? draft[k] : saved(k); }
-    function put(k, v) { var s = saved(k); if (k === "name" ? s === null || v.trim() === s : v === s) delete draft[k]; else draft[k] = v; if (note && note.kind === "ok") setNote(null); }
+    function put(k, v) { var s = saved(k); if (k === "name" || k === "bio" ? s === null || v.trim() === s : v === s) delete draft[k]; else draft[k] = v; if (note && note.kind === "ok") setNote(null); }
     function dirty() { return Object.keys(draft).length > 0; }
     function setNote(n, ms) { clearTimeout(noteT); note = n; if (ms) noteT = setTimeout(function () { note = null; bar(); }, ms); }
     function bar() {
@@ -3507,7 +3519,13 @@ function openHx(kind, from, opts) {
     function render() {
       var s = st(), pueblo = cur("pueblo"), start = cur("start");
       var munis = Object.keys((D.mayors && D.mayors.rows) || {}).sort(function (a, b) { return a.localeCompare(b, "es"); });
-      if ("name" in draft && saved("name") === null) delete draft.name;
+      ["name", "bio", "show"].forEach(function (k) { if (k in draft && saved(k) === null) delete draft[k]; });
+      var pr = s.signedIn && s.profile, bio = pr ? cur("bio") : "";
+      var prof = !pr ? "" : '<div class="ucard"><h3>' + esc(tt("usrProfile")) + '</h3><p>' + esc(tt("usrProfileP")) + '</p>' +
+        '<label class="ufield" for="usrBio">' + esc(tt("usrBio")) + '<textarea id="usrBio" rows="3" maxlength="280">' + esc(bio) + '</textarea><small><span>' + esc(tt("usrBioHint")) + '</span> <span class="ucount" aria-live="polite">' + esc(fmtN(bio.length)) + ' / 280</span></small></label>' +
+        '<label class="ucheck"><input type="checkbox" id="usrShow"' + (cur("show") === "1" && pueblo ? ' checked' : '') + (pueblo ? '' : ' disabled') + '><span>' + esc(tt("usrShowPueblo")) + (pueblo ? ' (' + esc(pueblo) + ')' : '') + '</span></label>' +
+        (pueblo ? '' : '<p class="usm">' + esc(tt("usrShowPuebloNone")) + '</p>') +
+        '<div class="urow"><button type="button" class="btn" data-uact="profile">' + esc(tt("usrViewProfile")) + '</button></div></div>';
       var acct = !A ? '<p>' + esc(tt("usrNoAuth")) + '</p>'
         : s.signedIn ? (s.profile ? '<label class="ufield" for="usrName">' + esc(tt("acctName")) + '<input id="usrName" type="text" autocomplete="nickname" maxlength="60" value="' + esc(cur("name")) + '"><small>' + esc(tt("acctNameHint")) + '</small></label>'
               : '<p class="uname">' + esc(s.email || "") + '</p>') +
@@ -3518,6 +3536,7 @@ function openHx(kind, from, opts) {
       var focus = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : null;
       box.innerHTML = '<header><h2 id="usrT">' + esc(tt("tabUser")) + '</h2></header>' +
         '<div class="ucard"><h3>' + esc(tt("usrAcct")) + '</h3>' + acct + '</div>' +
+        prof +
         '<div class="ucard"><h3>' + esc(tt("usrLang")) + '</h3>' + seg("ulang", [["es", "Español"], ["en", "English"]], lang) + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrPueblo")) + '</h3><p>' + esc(tt("usrPuebloP")) + '</p><label class="sr" for="usrPueblo">' + esc(tt("usrPueblo")) + '</label><select id="usrPueblo"><option value="">' + esc(tt("usrPuebloNone")) + '</option>' +
           munis.map(function (m) { return '<option' + (m === pueblo ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join("") + '</select></div>' +
@@ -3529,13 +3548,20 @@ function openHx(kind, from, opts) {
     }
     function save() {
       if (!dirty() || saving) return;
-      var jobs = [];
+      var jobs = [], s = st(), pr = s.signedIn && s.profile, f = {};
+      // Pueblo del perfil: el de «Mi pueblo» si se marcó «Mostrar», si no, ninguno.
+      if (pr) {
+        var want = cur("show") === "1" ? cur("pueblo") : "";
+        if (("pueblo" in draft || "show" in draft) && want !== (pr.pueblo || "")) f.pueblo = want;
+        if ("name" in draft) f.name = draft.name;
+        if ("bio" in draft) f.bio = draft.bio;
+      }
       if ("pueblo" in draft) { set("bt-pueblo", draft.pueblo); delete draft.pueblo; }
       if ("start" in draft) { set("pr-tab-inicio", draft.start); delete draft.start; }
-      if ("name" in draft) {
-        var n = draft.name;
-        jobs.push(A.updateName(n).then(function () { if (draft.name === n) delete draft.name; }));
-      }
+      if (pr && Object.keys(f).length) {
+        var sent = { name: draft.name, bio: draft.bio, show: draft.show };
+        jobs.push(A.updateProfile(f).then(function () { Object.keys(sent).forEach(function (k) { if (draft[k] === sent[k]) delete draft[k]; }); }));
+      } else delete draft.show;
       saving = true; setNote(null); bar();
       Promise.all(jobs).then(function () {
         saving = false; setNote({ kind: "ok", text: tt("usrSaved") }, 4000); render();
@@ -3549,14 +3575,21 @@ function openHx(kind, from, opts) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.uact === "in") { if (A && A.open) A.open("signin"); return; }
       if (b.dataset.uact === "manage") { if (A && A.open) A.open("account"); return; }
+      if (b.dataset.uact === "profile") { var me = st(); if (me.id && window.BateyConversaciones && window.BateyConversaciones.openProfile) { setTab("batey"); window.BateyConversaciones.openProfile(me.id); } return; }
       if (b.dataset.uact === "out") { draft = {}; setNote(null); if (A) A.signOut(); return; }
       if (b.hasAttribute("data-usave")) { save(); return; }
       if (b.hasAttribute("data-udiscard")) { draft = {}; setNote(null); render(); return; }
       if (b.dataset.ulang && b.dataset.ulang !== lang) { var l = document.querySelector('.lang [data-lang="' + b.dataset.ulang + '"]'); if (l) l.click(); render(); return; }
       if (b.dataset.ustart) { put("start", b.dataset.ustart); render(); }
     });
-    box.addEventListener("change", function (e) { if (e.target.id === "usrPueblo") { put("pueblo", e.target.value); bar(); } });
-    box.addEventListener("input", function (e) { if (e.target.id === "usrName") { put("name", e.target.value); bar(); } });
+    box.addEventListener("change", function (e) {
+      if (e.target.id === "usrPueblo") { put("pueblo", e.target.value); render(); }
+      if (e.target.id === "usrShow") { put("show", e.target.checked ? "1" : ""); bar(); }
+    });
+    box.addEventListener("input", function (e) {
+      if (e.target.id === "usrName") { put("name", e.target.value); bar(); }
+      if (e.target.id === "usrBio") { put("bio", e.target.value); var c = box.querySelector(".ucount"); if (c) c.textContent = fmtN(e.target.value.length) + " / 280"; bar(); }
+    });
     box.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "usrName") { e.preventDefault(); save(); } });
     // Aviso del navegador si se intenta salir con cambios sin guardar.
     window.addEventListener("beforeunload", function (e) { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
@@ -3576,11 +3609,12 @@ function openHx(kind, from, opts) {
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     if (push !== false) { try { history.replaceState(null, "", TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
   }
-  var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0];
+  // #batey/perfil/<id>: perfil público dentro de El Batey (lo abre data/batey-conversaciones.js)
+  var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : null);
   var startTab = null; try { startTab = localStorage.getItem("pr-tab-inicio"); } catch (x) {}
   setTab(hashTab || startTab || "gov", false);
   document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
-  window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0]; if (k) setTab(k, false); });
+  window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : null); if (k) setTab(k, false); });
   // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.
   (window.BATEY_READY || Promise.resolve()).then(init, init);
 })();

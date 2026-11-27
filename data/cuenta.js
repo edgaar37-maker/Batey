@@ -105,10 +105,10 @@
     if (!S || !S.user) { P = null; return Promise.resolve(null); }
     var id = encodeURIComponent(S.user.id);
     return Promise.all([
-      rest("profiles?select=display_name,created_at&id=eq." + id),
+      rest("profiles?select=display_name,created_at,bio,municipality&id=eq." + id),
       rest("staff_roles?select=role&user_id=eq." + id).catch(function () { return []; })
     ]).then(function (r) {
-      P = r[0] && r[0][0] ? { name: r[0][0].display_name, since: r[0][0].created_at, roles: (r[1] || []).map(function (x) { return x.role; }) } : null;
+      P = r[0] && r[0][0] ? { name: r[0][0].display_name, since: r[0][0].created_at, bio: r[0][0].bio || "", pueblo: r[0][0].municipality || "", roles: (r[1] || []).map(function (x) { return x.role; }) } : null;
       emit(); return P;
     }, function (e) { emit(); throw e; });
   }
@@ -163,6 +163,25 @@
       if (name.length < 2 || name.length > 60) return Promise.reject(fail("badName"));
       if (!S) return Promise.reject(fail("expired"));
       return rest("profiles?id=eq." + encodeURIComponent(S.user.id), { method: "PATCH", body: { display_name: name }, prefer: "return=representation" })
+        .then(function (r) { if (!r || !r.length) throw fail("other"); return loadProfile(); });
+    },
+    // Perfil público: { name, bio, pueblo } (solo los campos que cambian). pueblo "" = no mostrarlo.
+    updateProfile: function (o) {
+      if (!S) return Promise.reject(fail("expired"));
+      var b = {};
+      if ("name" in o) {
+        var name = String(o.name || "").trim();
+        if (name.length < 2 || name.length > 60) return Promise.reject(fail("badName"));
+        b.display_name = name;
+      }
+      if ("bio" in o) {
+        var bio = String(o.bio || "").trim();
+        if (bio.length > 280) return Promise.reject(fail("badBio"));
+        b.bio = bio || null;
+      }
+      if ("pueblo" in o) b.municipality = o.pueblo || null;
+      if (!Object.keys(b).length) return Promise.resolve(P);
+      return rest("profiles?id=eq." + encodeURIComponent(S.user.id), { method: "PATCH", body: b, prefer: "return=representation" })
         .then(function (r) { if (!r || !r.length) throw fail("other"); return loadProfile(); });
     },
     deleteAccount: function () {

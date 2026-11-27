@@ -422,14 +422,34 @@ await ok("los conteos del Senado cuadran con los votos nombrados en el acta", as
   const r = (await as(null, `select rc.id, rc.yes_count y, rc.no_count n,
       count(*) filter (where v.value = 'yes')::int vy, count(*) filter (where v.value = 'no')::int vn
     from public.roll_calls rc join public.roll_call_votes v on v.roll_call_id = rc.id
-    where rc.chamber = 'senate' group by rc.id`)).rows;
+    join public.sources s on s.id = rc.source_id
+    where rc.chamber = 'senate' and s.publisher = 'Senado de Puerto Rico' group by rc.id`)).rows;
   eq(r.length, PD.senVotes.list.length, "votaciones del Senado");
   for (const x of r) if (x.y !== x.vy || x.n !== x.vn) throw new Error("votación " + x.id + " no cuadra");
+});
+await ok("cada votación con todos sus votos nombrados cuadra con sus totales, categoría por categoría", async () => {
+  const r = (await as(null, `select rc.id, rc.yes_count y, rc.no_count n, rc.abstain_count a, rc.absent_count x,
+      count(*) filter (where v.value = 'yes')::int vy, count(*) filter (where v.value = 'no')::int vn,
+      count(*) filter (where v.value = 'abstain')::int va, count(*) filter (where v.value = 'absent')::int vx
+    from public.roll_calls rc join public.roll_call_votes v on v.roll_call_id = rc.id
+    where rc.abstain_count is not null and rc.absent_count is not null group by rc.id
+    having count(*) = rc.yes_count + rc.no_count + rc.abstain_count + rc.absent_count`)).rows;
+  if (!r.length) throw new Error("ninguna votación completa");
+  for (const x of r) if (x.y !== x.vy || x.n !== x.vn || x.a !== x.va || x.x !== x.vx) throw new Error("votación " + x.id + " no cuadra");
+});
+await ok("ninguna votación tiene más votos nombrados que su total", async () => {
+  const n = (await as(null, `select count(*)::int n from (select rc.id from public.roll_calls rc join public.roll_call_votes v on v.roll_call_id = rc.id
+    group by rc.id having count(*) > coalesce(rc.yes_count, 0) + coalesce(rc.no_count, 0) + coalesce(rc.abstain_count, 0) + coalesce(rc.absent_count, 0)) t`)).rows[0].n;
+  eq(n, 0, "votaciones con votos de más");
 });
 await ok("cada voto es de un integrante del cuerpo que votó", async () => {
   const n = (await as(null, `select count(*)::int n from public.roll_call_votes v
     join public.roll_calls rc on rc.id = v.roll_call_id
-    where not exists (select 1 from public.memberships m where m.person_id = v.person_id and m.body = rc.chamber)`)).rows[0].n;
+    where not exists (select 1 from public.memberships m where m.person_id = v.person_id and m.body = rc.chamber)
+      -- quien solo figura en las listas oficiales de votación (sin escaño cargado) cuenta si no está en otro cuerpo
+      and (exists (select 1 from public.memberships m where m.person_id = v.person_id)
+           or not exists (select 1 from public.people p where p.id = v.person_id and p.source_locator = 'Lista oficial de votación de la Cámara')
+           or rc.chamber <> 'house')`)).rows[0].n;
   eq(n, 0, "votos fuera del cuerpo");
 });
 await ok("la importación queda en el historial", async () => {

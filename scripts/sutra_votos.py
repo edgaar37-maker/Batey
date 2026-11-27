@@ -6,7 +6,7 @@ Se ejecuta en GitHub Actions (.github/workflows/votos-sutra.yml): SUTRA no respo
 la nube de Claude, pero sí desde GitHub.
 
 Uso: python3 scripts/sutra_votos.py <dir_texto> [--limite N]
-Escribe data/fuentes/votos-sutra-2025.json: un registro por PDF de votación con la ley,
+Escribe data/fuentes/votos-sutra-2025.json (y, sin los ya guardados, documentos-votos-2025.json): un registro por PDF de votación con la ley,
 el evento, la fecha y los totales que publica SUTRA, la URL oficial, sha256 y bytes.
 """
 import hashlib, json, re, subprocess, sys, unicodedata
@@ -87,4 +87,11 @@ json.dump({"fuente": "SUTRA, Oficina de Servicios Legislativos", "consultado": _
            "nota": "PDF de cada votación final (trámites «Aprobado por el Senado/Cámara en Votación Final», concurrencias, reconsideraciones e informes de conferencia) en la ficha de cada ley en SUTRA.",
            "leyes_sin_votacion_pdf": sin, "errores": errores, "documentos": todos},
           open(root / "data/fuentes/votos-sutra-2025.json", "w"), ensure_ascii=False, indent=1)
+# Inventario para la copia en R2 (documentos-*.json): sin los PDF que ya estaban en otro inventario
+previos = {d["url"] for f in (root / "data/fuentes").glob("documentos-*.json") if f.name != "documentos-votos-2025.json"
+           for d in json.load(open(f))["documentos"]}
+json.dump({"fuente": "SUTRA, Oficina de Servicios Legislativos", "consultado": __import__("datetime").date.today().isoformat(),
+           "nota": "PDF de cada votación final de las leyes del cuatrienio (ver votos-sutra-2025.json). No repite los que ya están en documentos-medidas-2025.json.",
+           "documentos": [r for r in todos if r["url"] not in previos]},
+          open(root / "data/fuentes/documentos-votos-2025.json", "w"), ensure_ascii=False, indent=1)
 print(f"{len(todos)} PDF, {sum(r['bytes'] for r in todos):,} bytes; {len(sin)} leyes sin PDF de votación; {len(errores)} errores")

@@ -981,6 +981,20 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 .usr .useg button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
 .usr select { font: inherit; font-size: 15px; padding: 9px 10px; width: 100%; box-sizing: border-box; }
 .usr ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.usr .ufield { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.usr .ufield input { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
+.usr .ufield input:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.usr .ufield small { font-weight: 400; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+/* barra «Guardar cambios»: queda fija encima de la barra de pestañas mientras haya cambios */
+.usr .usave { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--navy); border-radius: 10px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(24,33,46,.16); }
+.usr .usave[hidden] { display: none; }
+.usr .usave .usmsg { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.usr .usave.ok { border-color: #2e7d4f; } .usr .usave.ok .usmsg { color: #2e7d4f; }
+.usr .usave.err { border-color: #b3261e; } .usr .usave.err .usmsg { color: #b3261e; font-weight: 500; }
+.usr .usave .btn.primary { color: #fff; font-weight: 600; }
+.usr .usave .btn { padding: 8px 14px; font-size: 14px; }
+.usr .usave .btn:disabled { opacity: .6; cursor: default; }
+@media (min-width: 900px) { .usr .usave { bottom: 84px; } }
 .batey { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
 .batey h2 { margin: 0; } .batey p { margin: 0; color: var(--ink2); max-width: 60ch; }
 @media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 520px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
@@ -3461,36 +3475,91 @@ function openHx(kind, from, opts) {
       else { note = { kind: "err", text: tt("acctE_" + (a.code || "other")) }; open(A.state().signedIn ? "account" : "signin"); }
     });
   })();
-  // Pestaña Cuenta: acceso, idioma, pueblo y pestaña de inicio
+  // Pestaña Cuenta: acceso, nombre, idioma, pueblo y pestaña de inicio.
+  // Los cambios de nombre, pueblo y pestaña de inicio quedan pendientes hasta pulsar «Guardar cambios».
   (function () {
     var box = document.getElementById("cuenta"), A = window.BateyAuth;
+    var draft = {}, saving = false, note = null, noteT = null;
     function get(k) { try { return localStorage.getItem(k); } catch (x) { return null; } }
     function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (x) {} }
+    function st() { return A && A.state ? A.state() : { signedIn: false }; }
+    // Valor guardado de cada campo; el borrador solo guarda lo que difiere.
+    function saved(k) {
+      if (k === "name") { var s = st(); return s.signedIn && s.profile ? s.profile.name || "" : null; }
+      if (k === "pueblo") return get("bt-pueblo") || "";
+      return get("pr-tab-inicio") || "gov";
+    }
+    function cur(k) { return k in draft ? draft[k] : saved(k); }
+    function put(k, v) { var s = saved(k); if (k === "name" ? s === null || v.trim() === s : v === s) delete draft[k]; else draft[k] = v; if (note && note.kind === "ok") setNote(null); }
+    function dirty() { return Object.keys(draft).length > 0; }
+    function setNote(n, ms) { clearTimeout(noteT); note = n; if (ms) noteT = setTimeout(function () { note = null; bar(); }, ms); }
+    function bar() {
+      var b = box.querySelector(".usave"); if (!b) return;
+      var show = dirty() || saving || note;
+      b.hidden = !show;
+      b.className = "usave" + (note ? " " + note.kind : "");
+      b.querySelector(".usmsg").textContent = note ? note.text : saving ? tt("usrSaving") : tt("usrUnsaved");
+      var go = b.querySelector("[data-usave]"), no = b.querySelector("[data-udiscard]");
+      go.hidden = no.hidden = !dirty();
+      go.disabled = no.disabled = saving;
+      go.textContent = tt(saving ? "usrSaving" : "usrSave");
+    }
     function render() {
-      var st = A && A.state ? A.state() : { signedIn: false }, pueblo = get("bt-pueblo") || "", start = get("pr-tab-inicio") || "gov";
+      var s = st(), pueblo = cur("pueblo"), start = cur("start");
       var munis = Object.keys((D.mayors && D.mayors.rows) || {}).sort(function (a, b) { return a.localeCompare(b, "es"); });
+      if ("name" in draft && saved("name") === null) delete draft.name;
       var acct = !A ? '<p>' + esc(tt("usrNoAuth")) + '</p>'
-        : st.signedIn ? '<p class="uname">' + esc(st.profile && st.profile.name || st.email || "") + '</p>' + (st.email ? '<p>' + esc(st.email) + '</p>' : '') +
+        : s.signedIn ? (s.profile ? '<label class="ufield" for="usrName">' + esc(tt("acctName")) + '<input id="usrName" type="text" autocomplete="nickname" maxlength="60" value="' + esc(cur("name")) + '"><small>' + esc(tt("acctNameHint")) + '</small></label>'
+              : '<p class="uname">' + esc(s.email || "") + '</p>') +
+          (s.email ? '<p>' + esc(s.email) + '</p>' : '') +
           '<div class="urow"><button type="button" class="btn" data-uact="manage">' + esc(tt("usrManage")) + '</button><button type="button" class="btn" data-uact="out">' + esc(tt("acctSignOut")) + '</button></div>'
         : '<p>' + esc(tt("usrSignedOut")) + '</p><div class="urow"><button type="button" class="btn primary" data-uact="in">' + esc(tt("usrSignIn")) + '</button></div>';
-      function seg(name, opts, cur) { return '<div class="useg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + name + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + esc(o[1]) + '</button>'; }).join("") + '</div>'; }
+      function seg(name, opts, c) { return '<div class="useg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + name + '="' + o[0] + '" aria-pressed="' + (o[0] === c) + '">' + esc(o[1]) + '</button>'; }).join("") + '</div>'; }
+      var focus = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : null;
       box.innerHTML = '<header><h2 id="usrT">' + esc(tt("tabUser")) + '</h2></header>' +
         '<div class="ucard"><h3>' + esc(tt("usrAcct")) + '</h3>' + acct + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrLang")) + '</h3>' + seg("ulang", [["es", "Español"], ["en", "English"]], lang) + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrPueblo")) + '</h3><p>' + esc(tt("usrPuebloP")) + '</p><label class="sr" for="usrPueblo">' + esc(tt("usrPueblo")) + '</label><select id="usrPueblo"><option value="">' + esc(tt("usrPuebloNone")) + '</option>' +
           munis.map(function (m) { return '<option' + (m === pueblo ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join("") + '</select></div>' +
         '<div class="ucard"><h3>' + esc(tt("usrStart")) + '</h3><p>' + esc(tt("usrStartP")) + '</p>' + seg("ustart", [["gov", tt("tabGov")], ["eco", tt("tabEco")], ["batey", tt("tabBatey")]], start) + '</div>' +
-        '<div class="ucard"><h3>' + esc(tt("usrAbout")) + '</h3><ul><li>' + esc(tt("usrAbout1")) + '</li><li>' + esc(tt("usrAbout2")) + '</li><li>' + esc(tt("usrAbout3")) + '</li></ul></div>';
+        '<div class="ucard"><h3>' + esc(tt("usrAbout")) + '</h3><ul><li>' + esc(tt("usrAbout1")) + '</li><li>' + esc(tt("usrAbout2")) + '</li><li>' + esc(tt("usrAbout3")) + '</li></ul></div>' +
+        '<div class="usave" hidden><p class="usmsg" role="status" aria-live="polite"></p><div class="urow"><button type="button" class="btn" data-udiscard>' + esc(tt("usrDiscard")) + '</button><button type="button" class="btn primary" data-usave>' + esc(tt("usrSave")) + '</button></div></div>';
+      if (focus) { var f = box.querySelector("#" + focus); if (f) f.focus(); }
+      bar();
+    }
+    function save() {
+      if (!dirty() || saving) return;
+      var jobs = [];
+      if ("pueblo" in draft) { set("bt-pueblo", draft.pueblo); delete draft.pueblo; }
+      if ("start" in draft) { set("pr-tab-inicio", draft.start); delete draft.start; }
+      if ("name" in draft) {
+        var n = draft.name;
+        jobs.push(A.updateName(n).then(function () { if (draft.name === n) delete draft.name; }));
+      }
+      saving = true; setNote(null); bar();
+      Promise.all(jobs).then(function () {
+        saving = false; setNote({ kind: "ok", text: tt("usrSaved") }, 4000); render();
+      }, function (e) {
+        saving = false;
+        setNote({ kind: "err", text: tt("acctE_" + (e && e.code && UI.en["acctE_" + e.code] ? e.code : "other")) });
+        render();
+      });
     }
     box.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.uact === "in") { if (A && A.open) A.open("signin"); return; }
       if (b.dataset.uact === "manage") { if (A && A.open) A.open("account"); return; }
-      if (b.dataset.uact === "out") { if (A) A.signOut(); return; }
+      if (b.dataset.uact === "out") { draft = {}; setNote(null); if (A) A.signOut(); return; }
+      if (b.hasAttribute("data-usave")) { save(); return; }
+      if (b.hasAttribute("data-udiscard")) { draft = {}; setNote(null); render(); return; }
       if (b.dataset.ulang && b.dataset.ulang !== lang) { var l = document.querySelector('.lang [data-lang="' + b.dataset.ulang + '"]'); if (l) l.click(); render(); return; }
-      if (b.dataset.ustart) { set("pr-tab-inicio", b.dataset.ustart); render(); }
+      if (b.dataset.ustart) { put("start", b.dataset.ustart); render(); }
     });
-    box.addEventListener("change", function (e) { if (e.target.id === "usrPueblo") set("bt-pueblo", e.target.value); });
+    box.addEventListener("change", function (e) { if (e.target.id === "usrPueblo") { put("pueblo", e.target.value); bar(); } });
+    box.addEventListener("input", function (e) { if (e.target.id === "usrName") { put("name", e.target.value); bar(); } });
+    box.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "usrName") { e.preventDefault(); save(); } });
+    // Aviso del navegador si se intenta salir con cambios sin guardar.
+    window.addEventListener("beforeunload", function (e) { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
     if (A && A.on) A.on(render);
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     render();

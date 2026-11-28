@@ -10,7 +10,9 @@
     url: "https://kwdvjvjrytftmzgrsfos.supabase.co",
     key: "sb_publishable_h8bMJ7LTtYtWmsIrPnuUNA_vjFrbQpL",
     term: "2025-2029",
-    timeoutMs: 5000
+    timeoutMs: 5000,
+    // Copias exactas de los PDF oficiales (Cloudflare R2, lectura pública)
+    docs: "https://pub-54c6b93b7d4340bf9b06094a3c9b8c01.r2.dev"
   };
 
   function get(path, fetchImpl, signal) {
@@ -76,11 +78,11 @@
   }
 
   // Documentos: cada medida de la página recibe la lista de sus PDF oficiales.
-  // url = copia exacta en Supabase Storage; original = URL oficial (la fuente).
+  // url = copia exacta en R2; original = URL oficial (la fuente).
   function docObj(r) {
     return {
       type: r.doc_type, title_es: r.title_es, title_en: r.title_en, date: r.event_on, file: r.file_name, bytes: r.bytes,
-      url: CONFIG.url + "/storage/v1/object/public/documentos/" + r.storage_path.split("/").map(encodeURIComponent).join("/"),
+      url: CONFIG.docs + "/" + r.storage_path.split("/").map(encodeURIComponent).join("/"),
       original: r.sources && r.sources.url
     };
   }
@@ -102,11 +104,16 @@
     var ctl = root.AbortController ? new root.AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, CONFIG.timeoutMs);
     var t = encodeURIComponent(CONFIG.term);
+    // Solo las medidas que la página ya presenta en las ventanas de cada cuerpo; las demás
+    // votaciones se piden al abrir cada ley (votes()).
+    var codes = [];
+    [D.senVotes, D.houseBills].forEach(function (L) { (L && L.term === "2025" ? L.list : []).forEach(function (v) { if (codes.indexOf(v.m) < 0) codes.push(v.m); }); });
+    var enCodes = "&measures.code=in.(" + codes.map(function (c) { return '"' + c.replace(/"/g, "") + '"'; }).map(encodeURIComponent).join(",") + ")";
     return Promise.all([
       get("memberships?select=body,party_code,seat_type,district,people(full_name),leadership_roles(title_es,title_en)&term_id=eq." + t + "&order=id", fetchImpl, ctl && ctl.signal),
-      get("roll_calls?select=chamber,voted_on,yes_count,no_count,absent_count,measures(code),roll_call_votes(value,people(full_name))&order=id", fetchImpl, ctl && ctl.signal),
+      get("roll_calls?select=chamber,voted_on,yes_count,no_count,absent_count,measures!inner(code),roll_call_votes(value,people(full_name))" + enCodes + "&order=id", fetchImpl, ctl && ctl.signal),
       // Documentos oficiales: si esta consulta falla, el resto sigue funcionando
-      get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,measures(code),sources(url)&order=event_on,id", fetchImpl, ctl && ctl.signal)
+      get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,measures!inner(code),sources(url)" + enCodes + "&order=event_on,id", fetchImpl, ctl && ctl.signal)
         .catch(function () { return []; })
     ]).then(function (res) {
       var mem = res[0], calls = res[1], docs = res[2];
@@ -148,6 +155,28 @@
     return govCache;
   }
 
-  root.BateySupabase = { load: load, gov: gov, config: CONFIG };
+  // Votaciones de una medida (al abrir una ley): cada votación con sus totales, el voto de
+  // cada legislador que se pudo leer del PDF oficial y ese PDF. note = lo que no se pudo leer.
+  var VOTE = { yes: "y", no: "n", abstain: "a", absent: "x" };
+  var votesCache = {};
+  function votes(code, fetchImpl) {
+    if (votesCache[code]) return votesCache[code];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var docSel = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))";
+    votesCache[code] = get("roll_calls?select=id,chamber,voted_on,outcome,yes_count,no_count,abstain_count,absent_count,note_es,note_en,sources(url),measures!inner(code),roll_call_votes(value,people(full_name))," + docSel +
+      "&measures.code=eq." + encodeURIComponent(code) + "&order=voted_on,id", fetchImpl).then(function (rows) {
+      return rows.map(function (r) {
+        var v = {}; (r.roll_call_votes || []).forEach(function (x) { if (x.people && VOTE[x.value]) v[x.people.full_name] = VOTE[x.value]; });
+        return {
+          chamber: r.chamber, date: r.voted_on, outcome: r.outcome, note_es: r.note_es, note_en: r.note_en,
+          count: { y: r.yes_count, n: r.no_count, a: r.abstain_count, x: r.absent_count }, votes: v, n: (r.roll_call_votes || []).length,
+          doc: (r.measure_documents || []).map(docObj)[0] || null, source: r.sources && r.sources.url
+        };
+      });
+    }).catch(function (e) { delete votesCache[code]; throw e; });
+    return votesCache[code];
+  }
+
+  root.BateySupabase = { load: load, gov: gov, votes: votes, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

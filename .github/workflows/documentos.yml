@@ -1,7 +1,10 @@
 name: Documentos oficiales
 
-# Sube a Supabase Storage la copia exacta de cada PDF oficial del inventario
-# (data/fuentes/documentos-*.json). Solo corre en main, después de aprobar una PR.
+# Copia exacta de cada PDF oficial del inventario (data/fuentes/documentos-*.json) en
+# Cloudflare R2 (bucket «borinquen-documentos»), verificada contra su SHA-256.
+# Solo corre en main, después de aprobar una PR, o a mano desde la pestaña Actions.
+# A mano, con «borrar_supabase», borra las copias viejas de Supabase Storage, y solo
+# después de comprobar que cada una está idéntica en R2.
 on:
   push:
     branches: [main]
@@ -10,6 +13,11 @@ on:
       - "supabase/migrations/**"
       - "scripts/sincronizar-documentos.mjs"
   workflow_dispatch:
+    inputs:
+      borrar_supabase:
+        description: "Borrar de Supabase Storage las copias que ya están verificadas en R2"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,13 +29,22 @@ concurrency:
 jobs:
   sincronizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Subir copias verificadas a Supabase Storage
+      - name: Subir copias verificadas a R2
+        run: node scripts/sincronizar-documentos.mjs
+      - name: Comprobar cada copia pública en R2 contra su huella
+        run: node scripts/sincronizar-documentos.mjs --verificar-r2
+      - name: Borrar las copias viejas de Supabase Storage
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.borrar_supabase }}
         env:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: node scripts/sincronizar-documentos.mjs
+        run: node scripts/sincronizar-documentos.mjs --borrar-supabase

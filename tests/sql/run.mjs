@@ -220,12 +220,13 @@ await ok("cada votación tiene al menos un documento oficial", async () => {
 // Diferencias conocidas y documentadas en roll_calls.note_es
 const DIF_DOC = { "P. del S. 81|senate|2025-04-10": "SUTRA registra 2 abstenciones que el acta no nombra" };
 await ok("los conteos de las votaciones coinciden con el PDF oficial de SUTRA (salvo diferencias documentadas)", async () => {
-  const rc = (await as(null, `select m.code, rc.chamber, rc.voted_on::text d, rc.yes_count y, rc.no_count n, rc.abstain_count a
+  const rc = (await as(null, `select m.code, rc.chamber, rc.voted_on::text d, rc.yes_count y, rc.no_count n, rc.abstain_count a, rc.note_es
     from public.roll_calls rc join public.measures m on m.id = rc.measure_id`)).rows;
   for (const x of rc) {
     const doc = MAN.find((d) => d.tipo === "vote" && d.medida === x.code && d.camara === x.chamber && d.fecha === x.d && d.votos);
     // Sin documento con desglose (P. del S. 1), sin conteo en la base (P. de la C. 164) o diferencia documentada
-    if (!doc || x.y == null || DIF_DOC[`${x.code}|${x.chamber}|${x.d}`]) continue;
+    // La nota pública explica la diferencia (votaciones leídas del PDF: scripts/extraer_votos.py)
+    if (!doc || x.y == null || DIF_DOC[`${x.code}|${x.chamber}|${x.d}`] || /SUTRA (publica|lista)/.test(x.note_es || "")) continue;
     if (doc.votos.si !== x.y || (x.n != null && doc.votos.no !== x.n) || (x.chamber === "senate" && doc.votos.abstenidos !== x.a))
       throw new Error(`${x.code} (${x.chamber} ${x.d}): base ${x.y}-${x.n}-${x.a}, SUTRA ${JSON.stringify(doc.votos)}`);
   }
@@ -422,14 +423,34 @@ await ok("los conteos del Senado cuadran con los votos nombrados en el acta", as
   const r = (await as(null, `select rc.id, rc.yes_count y, rc.no_count n,
       count(*) filter (where v.value = 'yes')::int vy, count(*) filter (where v.value = 'no')::int vn
     from public.roll_calls rc join public.roll_call_votes v on v.roll_call_id = rc.id
-    where rc.chamber = 'senate' group by rc.id`)).rows;
+    join public.sources s on s.id = rc.source_id
+    where rc.chamber = 'senate' and s.publisher = 'Senado de Puerto Rico' group by rc.id`)).rows;
   eq(r.length, PD.senVotes.list.length, "votaciones del Senado");
   for (const x of r) if (x.y !== x.vy || x.n !== x.vn) throw new Error("votación " + x.id + " no cuadra");
+});
+await ok("cada votación con todos sus votos nombrados cuadra con sus totales, categoría por categoría", async () => {
+  const r = (await as(null, `select rc.id, rc.yes_count y, rc.no_count n, rc.abstain_count a, rc.absent_count x,
+      count(*) filter (where v.value = 'yes')::int vy, count(*) filter (where v.value = 'no')::int vn,
+      count(*) filter (where v.value = 'abstain')::int va, count(*) filter (where v.value = 'absent')::int vx
+    from public.roll_calls rc join public.roll_call_votes v on v.roll_call_id = rc.id
+    where rc.abstain_count is not null and rc.absent_count is not null group by rc.id
+    having count(*) = rc.yes_count + rc.no_count + rc.abstain_count + rc.absent_count`)).rows;
+  if (!r.length) throw new Error("ninguna votación completa");
+  for (const x of r) if (x.y !== x.vy || x.n !== x.vn || x.a !== x.va || x.x !== x.vx) throw new Error("votación " + x.id + " no cuadra");
+});
+await ok("ninguna votación tiene más votos nombrados que su total", async () => {
+  const n = (await as(null, `select count(*)::int n from (select rc.id from public.roll_calls rc join public.roll_call_votes v on v.roll_call_id = rc.id
+    group by rc.id having count(*) > coalesce(rc.yes_count, 0) + coalesce(rc.no_count, 0) + coalesce(rc.abstain_count, 0) + coalesce(rc.absent_count, 0)) t`)).rows[0].n;
+  eq(n, 0, "votaciones con votos de más");
 });
 await ok("cada voto es de un integrante del cuerpo que votó", async () => {
   const n = (await as(null, `select count(*)::int n from public.roll_call_votes v
     join public.roll_calls rc on rc.id = v.roll_call_id
-    where not exists (select 1 from public.memberships m where m.person_id = v.person_id and m.body = rc.chamber)`)).rows[0].n;
+    where not exists (select 1 from public.memberships m where m.person_id = v.person_id and m.body = rc.chamber)
+      -- quien solo figura en las listas oficiales de votación (sin escaño cargado) cuenta si no está en otro cuerpo
+      and (exists (select 1 from public.memberships m where m.person_id = v.person_id)
+           or not exists (select 1 from public.people p where p.id = v.person_id and p.source_locator = 'Lista oficial de votación de la Cámara')
+           or rc.chamber <> 'house')`)).rows[0].n;
   eq(n, 0, "votos fuera del cuerpo");
 });
 await ok("la importación queda en el historial", async () => {

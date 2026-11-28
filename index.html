@@ -2341,7 +2341,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   function docClose() { var o = document.querySelector(".docv"); if (o) o.remove(); document.removeEventListener("keydown", docKey, true); }
   function docKey(e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); docClose(); } }
   function docOpen(d) {
-    // Si la copia aún no está en Supabase Storage, se abre el original oficial
+    // Si la copia aún no está en R2, se abre el original oficial
     fetch(d.url, { method: "HEAD" }).then(function (r) { if (!r.ok) throw 0; show(); }, function () { window.open(d.original, "_blank", "noopener"); })
       .catch(function () { window.open(d.original, "_blank", "noopener"); });
     function show() {
@@ -3663,13 +3663,37 @@ function openHx(kind, from, opts) {
       }
       return s + '</div>';
     }
-    function body(l) {
-      var V = lawVotes(l.code), s = '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
-      if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
-      s += '<h4>' + esc(tt("lawsVotes")) + '</h4>';
-      s += V.length ? V.map(voteHtml).join("") : '<p class="note">' + esc(tt("lawsNoVotes")) + '</p>';
+    // Votaciones de la base de datos (una por PDF oficial de votación final), con el voto de cada legislador
+    // que se pudo leer del PDF y el enlace a ese PDF. Si la base no responde, lo que trae data.js.
+    function rcHtml(r) {
+      var es = lang === "es", M = D.members[r.chamber + "-2025"], party = {}, g = { y: [], n: [], a: [], x: [] };
+      (M ? M.members : []).forEach(function (m) { party[m.name] = m.party; });
+      Object.keys(r.votes).sort(function (a, b) { return a.localeCompare(b, "es"); }).forEach(function (name) { g[r.votes[name]].push({ name: name, party: party[name] || "\u2014" }); });
+      var s = '<div class="lvote"><p class="lvh"><b>' + esc(tt(r.chamber === "senate" ? "lawsVSen" : "lawsVHouse")) + '</b> · ' + esc(fmtDate(r.date)) + (r.outcome === "failed" ? ' · ' + esc(tt("lawsVFailed")) : '') + '</p>';
+      if (r.count.y == null) s += '<p class="note">' + esc(tt("lawsVNoTot")) + '</p>'; else s += vtBar(r.count);
+      if (r.n) s += '<div class="vgrps">' + ["y", "n", "a", "x"].map(function (k) { return g[k].length ? names(k, tt("vt_" + k), g[k]) : ""; }).join("") + '</div>';
+      else if (r.count.y != null) s += '<p class="note">' + esc(tt("lawsVNoInd")) + '</p>';
+      var nota = es ? r.note_es : r.note_en; if (nota) s += '<p class="note">' + esc(nota) + '</p>';
+      if (r.doc) { var k = DOCV.push(r.doc) - 1; s += '<p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("lawsVPdf")) + '</button>' + (r.doc.original ? '<a class="btn sm" href="' + esc(r.doc.original) + '" target="_blank" rel="noopener">' + esc(tt("lawsVOrig")) + ' &#8599;</a>' : '') + '</p>'; }
+      return s + '</div>';
+    }
+    function localVotes(l) {
+      var V = lawVotes(l.code), s = V.length ? V.map(voteHtml).join("") : '<p class="note">' + esc(tt("lawsNoVotes")) + '</p>';
       var docs = []; V.forEach(function (o) { (o.v.docs || []).forEach(function (d) { if (docs.every(function (x) { return x.url !== d.url; })) docs.push(d); }); });
       if (docs.length) s += docsHtml({ docs: docs.filter(function (d) { return !l.pdf || d.url !== l.pdf.url; }) });
+      return s;
+    }
+    function fillVotes() {
+      box.querySelectorAll(".lvs[data-li]:not([data-done])").forEach(function (el) {
+        var l = view[+el.dataset.li]; el.setAttribute("data-done", "");
+        if (!l || !BateySupabase.votes) { el.innerHTML = localVotes(l); return; }
+        BateySupabase.votes(l.code).then(function (rows) { el.innerHTML = rows.length ? rows.map(rcHtml).join("") : localVotes(l); }, function () { el.innerHTML = localVotes(l); });
+      });
+    }
+    function body(l, i) {
+      var s = '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
+      if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
+      s += '<h4>' + esc(tt("lawsVotes")) + '</h4><div class="lvs" data-li="' + i + '"><p class="note">' + esc(tt("lawsVLoading")) + '</p></div>';
       return s;
     }
     function render() {
@@ -3682,12 +3706,12 @@ function openHx(kind, from, opts) {
       var h = '<button type="button" class="lawtog" data-lawtog aria-expanded="' + shown + '" aria-controls="lawUl"><span>' + esc(lbl) + '</span><b>' + esc(tt(shown ? "lawsHide" : "lawsShow")) + '</b></button>';
       if (shown) {
         h += '<ul class="govl" id="lawUl">' + view.map(function (l, i) {
-          return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span class="lt">' + esc(l.title) + '</span></span></summary><div class="lbody">' + (open[l.law] ? body(l) : '') + '</div></details></li>';
+          return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span class="lt">' + esc(l.title) + '</span></span></summary><div class="lbody">' + (open[l.law] ? body(l, i) : '') + '</div></details></li>';
         }).join("") + '</ul>';
         if (!view.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
         else if (view.length > 8) h += '<button type="button" class="btn sm lawup" data-lawtog>' + esc(tt("lawsHide")) + ' &uarr;</button>';
       }
-      box.innerHTML = h;
+      box.innerHTML = h; fillVotes();
     }
     function load() {
       if (!window.BateySupabase) { failed = true; render(); return; }
@@ -3700,7 +3724,7 @@ function openHx(kind, from, opts) {
     document.getElementById("lawFind").addEventListener("submit", function (e) { e.preventDefault(); q.blur(); if (q.value.trim()) shown = true; render(); });
     box.addEventListener("toggle", function (e) {
       var d = e.target; if (!d.matches || !d.matches("details[data-li]") || !d.open) return;
-      var b = d.querySelector(".lbody"); if (!b.innerHTML) b.innerHTML = body(view[+d.dataset.li]);
+      var b = d.querySelector(".lbody"); if (!b.innerHTML) { b.innerHTML = body(view[+d.dataset.li], +d.dataset.li); fillVotes(); }
     }, true);
     box.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target : null; if (!t) return;

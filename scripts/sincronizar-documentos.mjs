@@ -1,84 +1,134 @@
-// Sube a Supabase Storage (bucket «documentos») la copia exacta de cada PDF oficial
-// del inventario data/fuentes/documentos-*.json.
+// Copia exacta de cada PDF oficial del inventario data/fuentes/documentos-*.json en
+// Cloudflare R2 (bucket «borinquen-documentos», público para lectura).
 //
-// Para cada documento: si la copia ya existe con el mismo tamaño, no hace nada; si no,
-// descarga el original, comprueba que su SHA-256 sea el del inventario (revisado en
-// la PR) y lo sube. Si el original cambió en la fuente, se detiene y lo informa:
-// nunca sube un archivo distinto al aprobado.
+// Para cada documento: si la copia pública en R2 ya existe con el mismo tamaño, no hace
+// nada; si no, obtiene el PDF (de la copia anterior en Supabase Storage si existe, o del
+// original oficial), comprueba que su SHA-256 sea el del inventario (revisado en la PR)
+// y lo sube. Nunca sube un archivo distinto al aprobado.
 //
 // Uso:
-//   node scripts/sincronizar-documentos.mjs --verificar   # solo descarga y verifica huellas
-//   SUPABASE_SECRET_KEY=… node scripts/sincronizar-documentos.mjs
-// La clave secreta solo existe como secreto de GitHub Actions (nunca en el repositorio).
+//   node scripts/sincronizar-documentos.mjs --verificar        # solo descarga los originales y verifica huellas
+//   R2_…=… node scripts/sincronizar-documentos.mjs             # sube a R2 lo que falte
+//   node scripts/sincronizar-documentos.mjs --verificar-r2     # descarga cada copia pública de R2 y verifica su huella
+//   R2_…=… SUPABASE_SECRET_KEY=… node scripts/sincronizar-documentos.mjs --borrar-supabase
+//       # verifica cada copia en R2 y, solo si coincide, borra la copia vieja de Supabase Storage
+// Las llaves solo existen como secretos de GitHub Actions (nunca en el repositorio).
 import { readFileSync, readdirSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const URL_BASE = process.env.SUPABASE_URL || "https://kwdvjvjrytftmzgrsfos.supabase.co";
-const KEY = process.env.SUPABASE_SECRET_KEY;
-const SOLO_VERIFICAR = process.argv.includes("--verificar");
-const BUCKET = "documentos";
+const R2_PUBLICA = "https://pub-54c6b93b7d4340bf9b06094a3c9b8c01.r2.dev";
+const R2_BUCKET = "borinquen-documentos";
+const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, SUPABASE_SECRET_KEY } = process.env;
+const SUPABASE = process.env.SUPABASE_URL || "https://kwdvjvjrytftmzgrsfos.supabase.co";
+const MODO = process.argv.includes("--verificar") ? "verificar" : process.argv.includes("--verificar-r2") ? "verificar-r2"
+  : process.argv.includes("--borrar-supabase") ? "borrar-supabase" : "subir";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const sha = (b) => createHash("sha256").update(b).digest("hex");
 
-const docs = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f))
+const docs = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f)).sort()
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 
-if (!SOLO_VERIFICAR && !KEY) {
-  console.log("Sin SUPABASE_SECRET_KEY: no se sube nada. Agregue el secreto en GitHub (Settings → Secrets and variables → Actions).");
-  process.exit(0);
+if ((MODO === "subir" || MODO === "borrar-supabase") && !(R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY)) {
+  console.log("Faltan los secretos R2_ACCOUNT_ID, R2_ACCESS_KEY_ID o R2_SECRET_ACCESS_KEY: no se sube nada. Agréguelos en GitHub (Settings → Secrets and variables → Actions).");
+  process.exit(MODO === "subir" ? 0 : 1);
 }
 
-async function intentar(fn, veces = 4) {
+async function intentar(fn, veces = 6) {
   for (let i = 1; ; i++) {
     try { return await fn(); } catch (e) { if (i >= veces) throw e; await sleep(3000 * i); }
   }
 }
+async function bajar(url) {
+  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)" } });
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} al descargar ${url}`), { status: res.status });
+  return Buffer.from(await res.arrayBuffer());
+}
+const rutaUrl = (ruta) => ruta.split("/").map(encodeURIComponent).join("/");
+const publicaR2 = (d) => `${R2_PUBLICA}/${rutaUrl(d.ruta)}`;
+const publicaSupabase = (d) => `${SUPABASE}/storage/v1/object/public/documentos/${rutaUrl(d.ruta)}`;
 
-async function descargar(d) {
-  const r = await intentar(async () => {
-    const res = await fetch(encodeURI(d.url), { headers: { "User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status} al descargar ${d.url}`);
-    return Buffer.from(await res.arrayBuffer());
-  });
-  const h = createHash("sha256").update(r).digest("hex");
+// El PDF aprobado: primero la copia anterior en Supabase (más rápida), si no el original oficial.
+async function obtener(d) {
+  try {
+    const b = await bajar(publicaSupabase(d));
+    if (sha(b) === d.sha256) return b;
+  } catch { /* no estaba en Supabase */ }
+  const b = await intentar(() => bajar(encodeURI(d.url)));
+  const h = sha(b);
   if (h !== d.sha256) throw new Error(`El original cambió en la fuente: ${d.url}\n  esperado ${d.sha256}\n  obtenido ${h}\n  Revise el documento y actualice el inventario en una PR.`);
-  return r;
+  return b;
 }
 
-const publica = (ruta) => `${URL_BASE}/storage/v1/object/public/${BUCKET}/${ruta}`;
-const auth = { apikey: KEY, Authorization: `Bearer ${KEY}` };
-
-async function existe(d) {
-  const r = await fetch(publica(d.ruta), { method: "HEAD" });
+async function existeR2(d) {
+  const r = await fetch(publicaR2(d), { method: "HEAD" });
   return r.ok && Number(r.headers.get("content-length")) === d.bytes;
 }
-
-async function bucketListo() {
-  for (let i = 0; i < 20; i++) { // la migración que crea el bucket puede tardar en aplicarse
-    const r = await fetch(`${URL_BASE}/storage/v1/bucket/${BUCKET}`, { headers: auth });
-    if (r.ok) return;
-    console.log(`  esperando el bucket «${BUCKET}» (${r.status})…`); await sleep(30000);
-  }
-  throw new Error(`El bucket «${BUCKET}» no existe: ¿se aplicó la migración en Supabase?`);
+async function verificadoR2(d) {
+  try { return sha(await intentar(() => bajar(publicaR2(d)), 3)) === d.sha256; } catch { return false; }
 }
 
-let subidos = 0, presentes = 0, verificados = 0;
-if (!SOLO_VERIFICAR) await bucketListo();
-for (const d of docs) {
-  if (!SOLO_VERIFICAR && await existe(d)) { presentes++; continue; }
-  const pdf = await descargar(d);
-  verificados++;
-  if (SOLO_VERIFICAR) { console.log(`  ✓ ${d.ruta}`); continue; }
-  await intentar(async () => {
-    const r = await fetch(`${URL_BASE}/storage/v1/object/${BUCKET}/${d.ruta}`, {
-      method: "POST", body: pdf,
-      headers: { ...auth, "Content-Type": "application/pdf", "x-upsert": "true", "Cache-Control": "max-age=31536000" }
-    });
-    if (!r.ok) throw new Error(`No se pudo subir ${d.ruta}: HTTP ${r.status} ${await r.text()}`);
+// Firma AWS Signature V4 (API S3 de R2) para un PUT con el SHA-256 ya conocido.
+function hmac(k, s) { return createHmac("sha256", k).update(s).digest(); }
+async function subirR2(d, body) {
+  const host = `${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+  const path = `/${R2_BUCKET}/${rutaUrl(d.ruta)}`;
+  const fecha = new Date().toISOString().replace(/[-:]|\.\d{3}/g, ""), dia = fecha.slice(0, 8);
+  const h = { "cache-control": "public, max-age=31536000, immutable", "content-type": "application/pdf",
+    host, "x-amz-content-sha256": d.sha256, "x-amz-date": fecha };
+  const nombres = Object.keys(h).sort();
+  const canon = ["PUT", path, "", ...nombres.map((k) => `${k}:${h[k]}`), "", nombres.join(";"), d.sha256].join("\n");
+  const alcance = `${dia}/auto/s3/aws4_request`;
+  const firmar = ["AWS4-HMAC-SHA256", fecha, alcance, sha(canon)].join("\n");
+  let k = hmac("AWS4" + R2_SECRET_ACCESS_KEY, dia);
+  for (const p of ["auto", "s3", "aws4_request"]) k = hmac(k, p);
+  const firma = createHmac("sha256", k).update(firmar).digest("hex");
+  const { host: _, ...enviar } = h;
+  const r = await fetch(`https://${host}${path}`, { method: "PUT", body, headers: { ...enviar,
+    Authorization: `AWS4-HMAC-SHA256 Credential=${R2_ACCESS_KEY_ID}/${alcance}, SignedHeaders=${nombres.join(";")}, Signature=${firma}` } });
+  if (!r.ok) throw new Error(`No se pudo subir ${d.ruta} a R2: HTTP ${r.status} ${(await r.text()).slice(0, 300)}`);
+}
+
+async function enParalelo(lista, n, fn) {
+  const cola = [...lista];
+  await Promise.all(Array.from({ length: n }, async () => { while (cola.length) await fn(cola.shift()); }));
+}
+
+if (MODO === "verificar") {
+  let n = 0;
+  await enParalelo(docs, 4, async (d) => { await obtener(d); n++; console.log(`  ✓ ${d.ruta}`); });
+  console.log(`${n} documentos verificados contra su huella.`);
+} else if (MODO === "subir") {
+  let subidos = 0, presentes = 0;
+  await enParalelo(docs, 3, async (d) => {
+    if (await existeR2(d)) { presentes++; return; }
+    const pdf = await obtener(d);
+    await intentar(() => subirR2(d, pdf));
+    if (!(await verificadoR2(d))) throw new Error(`La copia pública de ${d.ruta} en R2 no coincide con su huella.`);
+    subidos++; console.log(`  ↑ ${d.ruta}`);
   });
-  subidos++;
-  console.log(`  ↑ ${d.ruta}`);
+  console.log(`${subidos} subidos a R2 y verificados, ${presentes} ya estaban, ${docs.length} en total.`);
+} else if (MODO === "verificar-r2") {
+  const malos = [];
+  await enParalelo(docs, 6, async (d) => { if (!(await verificadoR2(d))) malos.push(d.ruta); });
+  malos.forEach((r) => console.log(`  ✗ ${r}`));
+  console.log(`${docs.length - malos.length} de ${docs.length} copias en R2 coinciden con su huella.`);
+  if (malos.length) process.exit(1);
+} else {
+  if (!SUPABASE_SECRET_KEY) { console.log("Falta SUPABASE_SECRET_KEY."); process.exit(1); }
+  const auth = { apikey: SUPABASE_SECRET_KEY, Authorization: `Bearer ${SUPABASE_SECRET_KEY}` };
+  const listos = [], malos = [];
+  await enParalelo(docs, 6, async (d) => { (await verificadoR2(d) ? listos : malos).push(d.ruta); });
+  if (malos.length) { malos.forEach((r) => console.log(`  ✗ falta o no coincide en R2: ${r}`)); console.log("No se borra nada de Supabase hasta que R2 tenga todas las copias."); process.exit(1); }
+  let borrados = 0;
+  for (let i = 0; i < listos.length; i += 100) {
+    const lote = listos.slice(i, i + 100);
+    const r = await fetch(`${SUPABASE}/storage/v1/object/documentos`, { method: "DELETE",
+      headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ prefixes: lote }) });
+    if (!r.ok) throw new Error(`No se pudo borrar en Supabase: HTTP ${r.status} ${await r.text()}`);
+    borrados += (await r.json()).length;
+  }
+  console.log(`${listos.length} copias verificadas en R2; ${borrados} archivos borrados de Supabase Storage.`);
 }
-console.log(SOLO_VERIFICAR ? `${verificados} documentos verificados contra su huella.` : `${subidos} subidos, ${presentes} ya estaban, ${docs.length} en total.`);

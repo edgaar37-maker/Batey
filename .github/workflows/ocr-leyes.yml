@@ -1,0 +1,36 @@
+name: OCR de las leyes
+
+# Lee con OCR (Tesseract, español) el PDF de cada ley firmada desde su copia en R2 y guarda
+# la posición de cada línea y palabra en data/ocr/ (scripts/ocr_leyes.py). Con eso el visor
+# deja seleccionar y citar pasajes; la cita muestra la imagen del PDF oficial, no este texto.
+# El resultado se sube como commit a la misma rama para revisarlo en la PR. No usa secretos
+# ni escribe en la base. Una ley ya leída (misma huella) no se vuelve a leer.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**", "datos/**"]
+    paths: ["scripts/ocr_leyes.py", ".github/workflows/ocr-leyes.yml", "data/fuentes/documentos-leyes-*.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ocr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa >/dev/null
+      - name: Leer las leyes
+        run: python3 scripts/ocr_leyes.py | tee data/ocr-registro.txt
+      - name: Subir el resultado a la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ocr data/ocr-registro.txt
+          git commit -m "OCR de las leyes: posición de líneas y palabras" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

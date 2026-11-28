@@ -2,7 +2,7 @@
  "fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas",
  "listado": "https://www.estado.pr.gov/ordenes-ejecutivas",
  "consultado": "2026-11-28",
- "nota": "PDF oficial de cada orden ejecutiva (ver ordenes-ejecutivas.json).",
+ "nota": "PDF oficial de cada orden ejecutiva (ver ordenes-ejecutivas.json). Sin las órdenes que el listado publica sin fecha (no se guardan como filas).",
  "documentos": [
   {
    "numero": "OE-2026-056",
@@ -18413,16 +18413,6 @@
    "ruta": "ordenes/2001/oe-2001-50.pdf",
    "sha256": "497433ab3bd41d28fd469db4a86469dfaffec2d3ccf76e51e9d527e9775f7eef",
    "bytes": 3798344
-  },
-  {
-   "numero": "OE-2001-49",
-   "fecha": null,
-   "tipo": "executive_order",
-   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2001/OE-2001-49.pdf",
-   "archivo": "OE-2001-49.pdf",
-   "ruta": "ordenes/2001/oe-2001-49.pdf",
-   "sha256": "c3553885a162f62b34b7c6c8bc672ab61dd264a4a2a49d58571b660e811dbaf7",
-   "bytes": 3676949
   },
   {
    "numero": "OE-2001-48",

@@ -171,28 +171,28 @@
       newTopic: "Abrir un tema", findTopics: "Buscar en los temas", none: "No hay temas que coincidan.",
       emptyAll: "Aún no hay temas. Puede abrir el primero.", emptyPais: "Aún no hay temas del país. Puede abrir el primero.", emptyPueblo: "Aún no hay temas de {p}. Puede abrir el primero.",
       nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios", active: "Actividad: {d}",
-      kLaw: "Ley", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
+      kLaw: "Ley", kOrder: "Orden ejecutiva", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
       back: "Volver", more: "Ver {n} más",
       qPage: "pág. {p}", qOpen: "Ver en la ley ↗", qOcr: "Texto aproximado (leído por OCR)", qRemove: "Quitar la cita ×",
       qReady: "Pasaje listo para citar. Elija una conversación sobre esta ley o abra una nueva; la cita irá en su comentario.", qDrop: "Descartar la cita",
       qNote: "Una cita por comentario. Se muestra la imagen del documento oficial.", qGone: "La cita no se pudo mostrar; abra el documento oficial.",
       fTopics: "Temas", fNews: "Novedades",
-      newsLede: "Lo más reciente que entró a Borinquen, por su fecha oficial: leyes firmadas, votaciones, vetos y temas nuevos. Cada entrada trae su documento oficial.",
-      nLaw: "Ley firmada", nVote: "Votación", nVeto: "Veto", nTopic: "Tema nuevo",
+      newsLede: "Lo más reciente que entró a Borinquen, por su fecha oficial: leyes firmadas, órdenes ejecutivas, votaciones, vetos y temas nuevos. Cada entrada trae su documento oficial.",
+      nLaw: "Ley firmada", nOrder: "Orden ejecutiva", nViewOrder: "Ver la orden", nVote: "Votación", nVeto: "Veto", nTopic: "Tema nuevo",
       nVoteT: "{c}: {r}", senate: "Senado", house: "Cámara", passed: "aprobada", failed: "derrotada",
       nCount: "{y} a favor · {n} en contra", nVoice: "votación a viva voz",
       nViewLaw: "Ver la ley", nViewVote: "Ver el acta", nViewVeto: "Ver el veto", nTalk: "Conversaciones", nOpenTopic: "Abrir tema", nRecord: "Fuente",
       nNoPdf: "PDF aún no cargado", newsNone: "Aún no hay novedades.", nNew: "NUEVO",
       // abrir tema
       newTitle: "Abrir un tema", tTitle: "Título del tema", tSummary: "De qué trata (opcional)", tScope: "Es una conversación de",
-      tTie: "Amarrar (opcional)", tieNone: "Nada: es una idea", tieLaw: "Una ley", tieEvent: "Un evento",
+      tTie: "Amarrar (opcional)", tieNone: "Nada: es una idea", tieLaw: "Una ley", tieOrder: "Una orden ejecutiva", findOrder: "Buscar orden por número (OE-2026-035) o título", errOrder: "Escoja una orden ejecutiva de la lista.", tieEvent: "Un evento",
       findLaw: "Buscar ley por número, medida o título", change: "Cambiar",
       evTitle: "Qué pasó", evDate: "Fecha", evUrl: "Fuente del evento (enlace obligatorio)",
       create: "Abrir el tema", creating: "Abriendo…",
       // tema
-      tie: "Amarrar una ley o un evento", tieAdd: "Amarrar", hideTopic: "Ocultar este tema", unlink: "Quitar enlace",
+      tie: "Amarrar una ley, una orden o un evento", tieAdd: "Amarrar", hideTopic: "Ocultar este tema", unlink: "Quitar enlace",
       // ley
-      lawTopics: "Conversaciones que citan esta ley", lawNone: "Ningún tema cita esta ley todavía.", lawNew: "Abrir un tema sobre esta ley", ficha: "Ficha oficial en SUTRA",
+      orderTopics: "Conversaciones que citan esta orden", orderNone: "Ningún tema cita esta orden todavía.", orderNew: "Abrir un tema sobre esta orden", orderBy: "Firmada por {g}", orderOrig: "PDF oficial (Departamento de Estado)", eo_active: "Activa", eo_amended: "Enmendada", eo_repealed: "Derogada", lawTopics: "Conversaciones que citan esta ley", lawNone: "Ningún tema cita esta ley todavía.", lawNew: "Abrir un tema sobre esta ley", ficha: "Ficha oficial en SUTRA",
       // comentarios
       write: "Escriba su comentario", srcLbl: "Fuente (enlace, opcional pero recomendado)", srcPh: "Fuente: https://…", srcAdd: "Añadir fuente",
       send: "Publicar", sending: "Publicando…", cancel: "Cancelar", reply: "Responder", replyTo: "Respondiendo a {a}",
@@ -227,25 +227,25 @@
       newTopic: "Start a topic", findTopics: "Search topics", none: "No topics match.",
       emptyAll: "No topics yet. You can start the first one.", emptyPais: "No island-wide topics yet. You can start the first one.", emptyPueblo: "No topics for {p} yet. You can start the first one.",
       nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments", active: "Active: {d}",
-      kLaw: "Law", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
+      kLaw: "Law", kOrder: "Executive order", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
       back: "Back", more: "Show {n} more",
       qPage: "p. {p}", qOpen: "View in the law ↗", qOcr: "Approximate text (OCR)", qRemove: "Remove quote ×",
       qReady: "Passage ready to quote. Pick a conversation about this law or start a new one; the quote goes in your comment.", qDrop: "Discard the quote",
       qNote: "One quote per comment. It shows the image of the official document.", qGone: "The quote could not be shown; open the official document.",
       fTopics: "Topics", fNews: "What's new",
-      newsLede: "The latest that came into Borinquen, by official date: signed laws, roll calls, vetoes and new topics. Each entry carries its official document.",
-      nLaw: "Signed law", nVote: "Roll call", nVeto: "Veto", nTopic: "New topic",
+      newsLede: "The latest that came into Borinquen, by official date: signed laws, executive orders, roll calls, vetoes and new topics. Each entry carries its official document.",
+      nLaw: "Signed law", nOrder: "Executive order", nViewOrder: "View the order", nVote: "Roll call", nVeto: "Veto", nTopic: "New topic",
       nVoteT: "{c}: {r}", senate: "Senate", house: "House", passed: "passed", failed: "failed",
       nCount: "{y} yes · {n} no", nVoice: "voice vote",
       nViewLaw: "View the law", nViewVote: "View the record", nViewVeto: "View the veto", nTalk: "Conversations", nOpenTopic: "Start a topic", nRecord: "Source",
       nNoPdf: "PDF not loaded yet", newsNone: "Nothing new yet.", nNew: "NEW",
       newTitle: "Start a topic", tTitle: "Topic title", tSummary: "What it is about (optional)", tScope: "This conversation is about",
-      tTie: "Tie to (optional)", tieNone: "Nothing: it is an idea", tieLaw: "A law", tieEvent: "An event",
+      tTie: "Tie to (optional)", tieNone: "Nothing: it is an idea", tieLaw: "A law", tieOrder: "An executive order", findOrder: "Search an order by number (OE-2026-035) or title", errOrder: "Pick an executive order from the list.", tieEvent: "An event",
       findLaw: "Search a law by number, bill or title", change: "Change",
       evTitle: "What happened", evDate: "Date", evUrl: "Source for the event (link required)",
       create: "Start the topic", creating: "Starting…",
       tie: "Tie a law or an event", tieAdd: "Tie", hideTopic: "Hide this topic", unlink: "Remove link",
-      lawTopics: "Conversations citing this law", lawNone: "No topic cites this law yet.", lawNew: "Start a topic about this law", ficha: "Official SUTRA record",
+      orderTopics: "Conversations citing this order", orderNone: "No topic cites this order yet.", orderNew: "Start a topic about this order", orderBy: "Signed by {g}", orderOrig: "Official PDF (Department of State)", eo_active: "In force", eo_amended: "Amended", eo_repealed: "Repealed", lawTopics: "Conversations citing this law", lawNone: "No topic cites this law yet.", lawNew: "Start a topic about this law", ficha: "Official SUTRA record",
       write: "Write your comment", srcLbl: "Source (link, optional but recommended)", srcPh: "Source: https://…", srcAdd: "Add a source",
       send: "Post", sending: "Posting…", cancel: "Cancel", reply: "Reply", replyTo: "Replying to {a}",
       comments: "Comments", empty: "No comments on this topic yet.",
@@ -331,9 +331,11 @@
   function munis() { var D = root.PR_DATA || {}; return Object.keys((D.mayors && D.mayors.rows) || {}).sort(function (a, b) { return a.localeCompare(b, "es"); }); }
 
   var LINK_SEL = "topic_links?select=id,topic_id,kind,measure_id,title,happened_on,url,source_tier,measures(code,law_number,title_es)";
+  var LINK_SEL_EO = LINK_SEL + ",order_id,executive_orders(number,title,signed_on)";
   function loadLinks(ids) {
     if (!ids.length) return Promise.resolve({});
-    return rest(LINK_SEL + "&topic_id=in.(" + ids.join(",") + ")&order=id").then(function (r) {
+    var q = "&topic_id=in.(" + ids.join(",") + ")&order=id";
+    return rest(LINK_SEL_EO + q).catch(function () { return rest(LINK_SEL + q); }).then(function (r) {
       var by = {}; r.forEach(function (l) { (by[l.topic_id] = by[l.topic_id] || []).push(l); }); return by;
     });
   }
@@ -352,14 +354,16 @@
       rest("measures?select=id,code,law_number,title_es,signed_on,sources(url)," + DOC_SEL + "&law_number=not.is.null&signed_on=not.is.null&order=signed_on.desc,id.desc&limit=" + n),
       rest("roll_calls?select=id,chamber,voted_on,outcome,voice_vote,yes_count,no_count,sources(url)," + M + "," + DOC_SEL + "&order=voted_on.desc,id.desc&limit=" + n),
       rest("measure_documents?select=id,doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url)," + M + "&doc_type=eq.veto&order=event_on.desc,id.desc&limit=" + n),
-      rest("topic_feed?select=id,title,summary,municipality,created_at&status=eq.visible&order=created_at.desc&limit=" + n)
+      rest("topic_feed?select=id,title,summary,municipality,created_at&status=eq.visible&order=created_at.desc&limit=" + n),
+      root.BateySupabase && root.BateySupabase.ORDER_SEL ? rest("executive_orders?select=" + root.BateySupabase.ORDER_SEL + "&order=signed_on.desc,number.desc&limit=" + n).catch(function () { return []; }) : Promise.resolve([])
     ]).then(function (r) {
       var B = root.BateySupabase, D = function (x) { return x && B && B.docObj ? B.docObj(x) : null; }, out = [];
       r[0].forEach(function (m) { var dl = D((m.measure_documents || []).filter(function (x) { return x.doc_type === "law"; })[0]); if (dl) dl.measure = { id: m.id, code: m.code, law_number: m.law_number }; out.push({ k: "law", d: m.signed_on, id: m.id, m: m, src: m.sources && m.sources.url, doc: dl }); });
       r[1].forEach(function (v) { out.push({ k: "vote", d: v.voted_on, id: v.id, m: v.measures, v: v, src: v.sources && v.sources.url, doc: D((v.measure_documents || [])[0]) }); });
       r[2].forEach(function (x) { out.push({ k: "veto", d: x.event_on, id: x.id, m: x.measures, src: x.sources && x.sources.url, doc: D(x) }); });
       r[3].forEach(function (x) { out.push({ k: "topic", d: day(x.created_at), id: x.id, x: x }); });
-      var ord = { topic: 0, law: 1, vote: 2, veto: 3 };
+      r[4].forEach(function (x) { var o = B.orderObj(x); out.push({ k: "order", d: o.signed, id: o.id, o: o, src: o.original, doc: o.doc }); });
+      var ord = { topic: 0, law: 1, order: 2, vote: 3, veto: 4 };
       out.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : ord[a.k] - ord[b.k] || b.id - a.id; });
       S.news = out.slice(0, n);
       S.newsMore = r.some(function (q) { return q.length >= n; });
@@ -395,6 +399,22 @@
         rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc"),
         loadLinks(ids)
       ]).then(function (q) { S.lawTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
+    });
+  }
+  function loadOrder(id) {
+    var B = root.BateySupabase;
+    return Promise.all([
+      rest("executive_orders?select=" + B.ORDER_SEL + ",note&id=eq." + id),
+      rest("topic_links?select=topic_id&order_id=eq." + id)
+    ]).then(function (r) {
+      if (!r[0].length) throw new Error(t("fail"));
+      S.order = B.orderObj(r[0][0]); S.order.note = r[0][0].note;
+      var ids = r[1].map(function (x) { return x.topic_id; });
+      if (!ids.length) { S.orderTopics = []; return; }
+      return Promise.all([
+        rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc"),
+        loadLinks(ids)
+      ]).then(function (q) { S.orderTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
     });
   }
   // Perfil público: datos, temas que abrió y comentarios visibles (vistas
@@ -433,11 +453,13 @@
   function linkChip(l, removable) {
     var x = removable ? '<span class="x" data-act="unlink" data-id="' + l.id + '" role="button" aria-label="' + esc(t("unlink")) + '">×</span>' : "";
     if (l.kind === "law") return '<button type="button" class="bt-lk" data-act="law" data-id="' + l.measure_id + '">' + esc(lawLabel(l.measures)) + "</button>" + x;
+    if (l.kind === "order") return '<button type="button" class="bt-lk" data-act="order" data-id="' + l.order_id + '">' + esc((l.executive_orders && l.executive_orders.number) || t("kOrder")) + "</button>" + x;
     return '<a class="bt-lk ev" href="' + esc(l.url) + '" target="_blank" rel="noopener nofollow ugc">' + esc(fmtDate(l.happened_on)) + " · " + esc(l.title) + " · " + esc(host(l.url)) + " ↗</a>" + x;
   }
   function kindOf(links) {
     links = links || [];
     if (links.some(function (l) { return l.kind === "law"; })) return t("kLaw");
+    if (links.some(function (l) { return l.kind === "order"; })) return t("kOrder");
     if (links.some(function (l) { return l.kind === "event"; })) return t("kEvent");
     return t("kIdea");
   }
@@ -490,7 +512,10 @@
         '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
         '<span class="bt-cm"><span>' + esc(fmtDate(e.d)) + "</span></span></div></li>";
     }
-    if (k === "law") { kind = t("nLaw"); title = t("law", { n: m.law_number }) + " · " + m.code; sub = m.title_es; btns.push(docBtn("nViewLaw")); }
+    if (k === "order") {
+      var o = e.o; kind = t("nOrder"); title = o.number + (o.status ? " · " + t("eo_" + o.status) : ""); sub = o.title; btns.push(docBtn("nViewOrder"));
+      btns.push('<button type="button" class="btn" data-act="order" data-id="' + o.id + '">' + esc(t("nTalk")) + "</button>");
+    } else if (k === "law") { kind = t("nLaw"); title = t("law", { n: m.law_number }) + " · " + m.code; sub = m.title_es; btns.push(docBtn("nViewLaw")); }
     else if (k === "vote") {
       var v = e.v; kind = t("nVote");
       title = t("nVoteT", { c: t(v.chamber), r: t(v.outcome) }) + " · " + mLbl;
@@ -530,7 +555,7 @@
       var q = fold(S.q).trim();
       var rows = S.feed.filter(function (x) {
         if (!q) return true;
-        var ls = (S.links[x.id] || []).map(function (l) { return l.kind === "law" ? lawLabel(l.measures) + " " + l.measures.code : l.title; }).join(" ");
+        var ls = (S.links[x.id] || []).map(function (l) { return l.kind === "law" ? lawLabel(l.measures) + " " + l.measures.code : l.kind === "order" ? (l.executive_orders ? l.executive_orders.number + " " + l.executive_orders.title : "") : l.title; }).join(" ");
         return fold(x.title + " " + (x.summary || "") + " " + ls).indexOf(q) >= 0;
       });
       body = rows.length ? '<ul class="bt-tl">' + rows.slice(0, S.limit).map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" +
@@ -552,12 +577,35 @@
     }
     return '<label class="sr" for="btLawQ">' + esc(t("findLaw")) + '</label><input id="btLawQ" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findLaw")) + '" value="' + esc(d.lawq || "") + '">' + list;
   }
+  function orderPicker(d) {
+    if (d.order) return '<div class="bt-picked"><span><b>' + esc(d.order.number) + "</b> · " + esc(fmtDate(d.order.signed_on)) + '</span><button type="button" class="bt-link" data-act="unpicko">' + esc(t("change")) + "</button></div>";
+    var list = "";
+    if (S.orderHits === null) list = loadingP();
+    else if (S.orderHits) list = S.orderHits.length ? '<ul class="bt-pick">' + S.orderHits.map(function (o) {
+      return '<li><button type="button" data-act="picko" data-id="' + o.id + '"><b>' + esc(o.number) + "</b> <span>" + esc(fmtDate(o.signed_on)) + " · " + esc(o.title.slice(0, 120)) + "</span></button></li>";
+    }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("none")) + "</p>";
+    return '<label class="sr" for="btOrdQ">' + esc(t("findOrder")) + '</label><input id="btOrdQ" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findOrder")) + '" value="' + esc(d.orderq || "") + '">' + list;
+  }
+  // Búsqueda de órdenes en la base (son miles): por número o por palabras del título
+  var ordT = 0, ordSeq = 0;
+  function findOrders(q) {
+    clearTimeout(ordT); var my = ++ordSeq;
+    ordT = setTimeout(function () {
+      var w = String(q || "").trim().replace(/[*,()"\\]/g, " ").replace(/\s+/g, " ");
+      var f = w ? "&or=(number.ilike.*" + encodeURIComponent(w) + "*,title.ilike.*" + encodeURIComponent(w) + "*)" : "";
+      rest("executive_orders?select=id,number,title,signed_on" + f + "&order=signed_on.desc,number.desc&limit=25").then(function (r) {
+        if (my !== ordSeq) return; S.orderHits = r; render();
+      }, function () { if (my === ordSeq) { S.orderHits = []; render(); } });
+    }, w0(q) ? 250 : 0);
+  }
+  function w0(q) { return !!String(q || "").trim(); }
   function tieFields(d) {
-    var r = '<div class="bt-radios" role="radiogroup">' + [["none", "tieNone"], ["law", "tieLaw"], ["event", "tieEvent"]].map(function (k) {
+    var r = '<div class="bt-radios" role="radiogroup">' + [["none", "tieNone"], ["law", "tieLaw"], ["order", "tieOrder"], ["event", "tieEvent"]].map(function (k) {
       if (k[0] === "none" && d.mode === "tie") return "";
       return '<label><input type="radio" name="tie" value="' + k[0] + '"' + (d.tie === k[0] ? " checked" : "") + ">" + esc(t(k[1])) + "</label>";
     }).join("") + "</div>";
     if (d.tie === "law") r += lawPicker(d);
+    if (d.tie === "order") r += orderPicker(d);
     if (d.tie === "event") r += '<label class="bt-lbl">' + esc(t("evTitle")) + '<input name="evTitle" maxlength="200" value="' + esc(d.evTitle || "") + '"></label>' +
       '<label class="bt-lbl">' + esc(t("evDate")) + '<input name="evOn" type="date" value="' + esc(d.evOn || "") + '"></label>' +
       '<label class="bt-lbl">' + esc(t("evUrl")) + '<input name="evUrl" type="url" inputmode="url" maxlength="500" placeholder="https://…" value="' + esc(d.evUrl || "") + '"></label>';
@@ -693,6 +741,22 @@
       (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("lawNone")) + "</p>") +
       '<button type="button" class="btn primary bt-new" data-act="lawnew">+ ' + esc(t("lawNew")) + "</button>" + foot();
   }
+  function viewOrder() {
+    if (S.error) return backBar() + failBox();
+    if (!S.order) return backBar() + loadingP();
+    var o = S.order, P = root.PR_DATA || {}, g = (P.governors || []).filter(function (x) { return x.id === o.gov; })[0];
+    S.docs = [];
+    var btns = (o.doc ? '<button type="button" class="btn" data-act="ndoc" data-id="' + (S.docs.push(o.doc) - 1) + '">' + esc(t("nViewOrder")) + "</button>" : "") +
+      (o.original ? '<a class="bt-link" href="' + esc(o.original) + '" target="_blank" rel="noopener">' + esc(t("orderOrig")) + " ↗</a>" : "");
+    return backBar() +
+      '<header class="bt-head"><p class="eyebrow">' + esc(t("kOrder")) + " · " + esc(fmtDate(o.signed)) + (o.status ? " · " + esc(t("eo_" + o.status)) : "") + '</p><h2 id="bateyT">' + esc(o.number) + '</h2><p class="bt-lede">' + esc(o.title) + "</p>" +
+      (g ? '<p class="bt-by">' + esc(t("orderBy", { g: g.name.replace(/\s*\(.*\)$/, "") })) + "</p>" : "") +
+      (o.note ? '<p class="bt-note">' + esc(o.note) + "</p>" : "") +
+      (btns ? '<div class="bt-row">' + btns + "</div>" : "") + "</header>" +
+      '<p class="bt-sec">' + esc(t("orderTopics")) + "</p>" +
+      (S.orderTopics.length ? '<ul class="bt-tl">' + S.orderTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("orderNone")) + "</p>") +
+      '<button type="button" class="btn primary bt-new" data-act="ordernew">+ ' + esc(t("orderNew")) + "</button>" + foot();
+  }
   // La personalización (portada, colores de una paleta, música) se añadiría
   // aquí: decor() devuelve las piezas extra y data-decor el tema visual.
   // Pendiente de aprobación; por ahora el perfil es igual para todos.
@@ -745,7 +809,7 @@
     var ae = doc.activeElement, fid = ae && el.contains(ae) && ae.id, pos = fid && ae.selectionStart;
     var draft = el.querySelector("#btBody"), src = el.querySelector("#btSrc"), keep = draft ? [draft.value, src && src.value] : null;
     syncDraft();
-    var V = { topic: viewTopic, law: viewLaw, "new": viewNew, log: viewLog, profile: viewProfile };
+    var V = { topic: viewTopic, law: viewLaw, order: viewOrder, "new": viewNew, log: viewLog, profile: viewProfile };
     S.qs = [];
     el.innerHTML = V[S.view] ? V[S.view]() : viewFeed();
     hydrateQuotes();
@@ -769,38 +833,43 @@
     ["title", "summary", "evTitle", "evOn", "evUrl"].forEach(function (k) { if (f.elements[k]) d[k] = f.elements[k].value; });
     if (f.elements.muni) d.muni = f.elements.muni.value;
     if (f.elements.btLawQ) d.lawq = f.elements.btLawQ.value;
+    if (f.elements.btOrdQ) d.orderq = f.elements.btOrdQ.value;
   }
 
   // ------------------------------------------------------------------
   // Navegación y acciones
   // ------------------------------------------------------------------
   function go(view, loader) {
-    S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics, prof: S.prof, profTab: S.profTab });
+    S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics, order: S.order, orderTopics: S.orderTopics, prof: S.prof, profTab: S.profTab });
     S.view = view; S.error = null; S.replyTo = S.reportFor = S.modFor = S.sent = null; S.tieOpen = false;
     root.scrollTo(0, 0);
     return loader ? run(loader) : (render(), Promise.resolve());
   }
   function back() {
     var p = S.stack.pop() || { view: "feed" };
-    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "comments"; S.error = null; S.modFor = S.reportFor = null;
+    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.order = p.order || null; S.orderTopics = p.orderTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "comments"; S.error = null; S.modFor = S.reportFor = null;
     if (S.view === "profile" && S.prof) return run(loadProfile(S.prof.id));
     if (S.view === "feed") return run(S.fTab === "news" ? loadNews() : loadFeed());
     if (S.view === "topic" && S.topic) return run(loadTopic(S.topic.id));
     if (S.view === "law" && S.law) return run(loadLaw(S.law.id));
+    if (S.view === "order" && S.order) return run(loadOrder(S.order.id));
     render();
   }
   function openTopic(id) { S.topic = null; return go("topic", loadTopic(id)); }
   function openLaw(id) { S.law = null; return go("law", loadLaw(id)); }
+  function openOrder(id) { S.order = null; return go("order", loadOrder(id)); }
   function openProfile(uid) { S.prof = null; S.profTab = "comments"; S.profLimit = 30; S.copied = false; return go("profile", loadProfile(uid)); }
-  function newDraft(law) {
+  function newDraft(law, order) {
     S.pueblo = store("bt-pueblo") || "";
-    S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : "", summary: "", scope: S.pueblo ? "pueblo" : "pais", muni: S.pueblo,
-      tie: law ? "law" : "none", law: law || null, lawq: "" };
+    S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : order ? order.number : "", summary: "", scope: S.pueblo ? "pueblo" : "pais", muni: S.pueblo,
+      tie: law ? "law" : order ? "order" : "none", law: law || null, lawq: "",
+      order: order ? { id: order.id, number: order.number, signed_on: order.signed } : null, orderq: "" };
     return go("new", loadMeasures());
   }
 
   function readTie(f, d) {
     if (d.tie === "law") { if (!d.law) return { err: t("errLaw") }; return { measure: d.law.id }; }
+    if (d.tie === "order") { if (!d.order) return { err: t("errOrder") }; return { order: d.order.id }; }
     if (d.tie === "event") {
       var ti = f.evTitle.value.trim(), on = f.evOn.value, u = f.evUrl.value.trim();
       if (ti.length < 3 || !on || !u) return { err: t("errEvent") };
@@ -818,7 +887,7 @@
     var tie = readTie(f, d); if (tie.err) return showErr(f, tie.err);
     var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("creating");
     rest("rpc/create_topic", { method: "POST", body: { p_title: title, p_summary: f.summary.value.trim() || null, p_municipality: muni || null,
-      p_measure_id: tie.measure || null, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null } })
+      p_measure_id: tie.measure || null, p_order_id: tie.order || undefined, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null } })
       .then(function (id) {
         if (muni) { S.pueblo = muni; store("bt-pueblo", muni); }
         S.stack = [{ view: "feed" }]; S.view = "topic"; S.topic = null; S.draft = null;
@@ -828,7 +897,7 @@
   function submitTie(f) {
     syncDraft();
     var d = S.draft, tie = readTie(f, d); if (tie.err) return showErr(f, tie.err);
-    var row = tie.measure ? { topic_id: S.topic.id, kind: "law", measure_id: tie.measure } : { topic_id: S.topic.id, kind: "event", title: tie.evTitle, happened_on: tie.evOn, url: tie.evUrl };
+    var row = tie.measure ? { topic_id: S.topic.id, kind: "law", measure_id: tie.measure } : tie.order ? { topic_id: S.topic.id, kind: "order", order_id: tie.order } : { topic_id: S.topic.id, kind: "event", title: tie.evTitle, happened_on: tie.evOn, url: tie.evUrl };
     f.querySelector("[type=submit]").disabled = true;
     rest("topic_links", { method: "POST", body: row, prefer: "return=minimal" }).then(function () { S.tieOpen = false; S.draft = null; return loadTopic(S.topic.id); })
       .then(render, function (e) { f.querySelector("[type=submit]").disabled = false; showErr(f, errMsg(e)); });
@@ -867,7 +936,7 @@
     switch (a) {
       case "signin": var A = auth(); if (A && A.signIn) A.signIn(); return;
       case "back": return back();
-      case "retry": S.error = null; return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "log" ? run(loadLog()) : S.fTab === "news" ? run(loadNews()) : run(loadFeed());
+      case "retry": S.error = null; return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "order" && S.order ? run(loadOrder(S.order.id)) : S.view === "log" ? run(loadLog()) : S.fTab === "news" ? run(loadNews()) : run(loadFeed());
       case "more": S.limit += 30; return render();
       case "qdrop": S.quote = null; return render();
       case "qopen": var qq = S.qs[id], DD = root.BorinquenDocs; if (qq && DD && DD.open) DD.open(qq.doc, { page: qq.page, box: qq.box }); return;
@@ -877,6 +946,10 @@
       case "log": return go("log", loadLog());
       case "topic": return openTopic(id);
       case "law": return openLaw(id);
+      case "order": return openOrder(id);
+      case "ordernew": return newDraft(null, S.order);
+      case "picko": S.draft.order = (S.orderHits || []).filter(function (o) { return o.id === id; })[0] || null; return render();
+      case "unpicko": S.draft.order = null; S.orderHits = null; render(); return findOrders(S.draft.orderq);
       case "profile": return openProfile(target.dataset.uid);
       case "ptab": S.profTab = target.dataset.tab; return render();
       case "pmore": S.profLimit += 30; return loadProfile(S.prof.id).then(render, function (e) { S.error = errMsg(e); render(); });
@@ -933,10 +1006,11 @@
     el.addEventListener("input", function (e) {
       if (e.target.id === "btFind") { S.q = e.target.value; S.limit = 30; return render(); }
       if (e.target.id === "btLawQ") { S.draft.lawq = e.target.value; return render(); }
+      if (e.target.id === "btOrdQ") { S.draft.orderq = e.target.value; return findOrders(e.target.value); }
     });
     el.addEventListener("change", function (e) {
       var n = e.target.name;
-      if (S.draft && (n === "scope" || n === "tie")) { syncDraft(); S.draft[n] = e.target.value; render(); if (n === "tie" && e.target.value === "law") loadMeasures().then(render, render); }
+      if (S.draft && (n === "scope" || n === "tie")) { syncDraft(); S.draft[n] = e.target.value; render(); if (n === "tie" && e.target.value === "law") loadMeasures().then(render, render); if (n === "tie" && e.target.value === "order" && !S.draft.order) { S.orderHits = null; render(); findOrders(S.draft.orderq); } }
     });
     el.addEventListener("submit", function (e) {
       var f = e.target; e.preventDefault();
@@ -964,6 +1038,8 @@
   root.BateyConversaciones = {
     // Desde la lista de leyes de Gobierno: muestra los temas que citan la ley
     openLaw: function (measureId) { S.stack = []; S.view = "feed"; return openLaw(measureId); },
+    // Desde las órdenes ejecutivas del gobernante: temas que citan la orden
+    openOrder: function (orderId) { S.stack = []; S.view = "feed"; return openOrder(orderId); },
     openTopic: function (id) { S.stack = []; S.view = "feed"; return openTopic(id); },
     // Perfil público de una persona (id de su cuenta)
     openProfile: function (uid) { S.stack = []; S.view = "feed"; return openProfile(uid); },

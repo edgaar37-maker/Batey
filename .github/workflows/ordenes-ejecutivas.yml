@@ -4,11 +4,9 @@ name: Órdenes ejecutivas desde Estado
 # PDF y calcula su huella (scripts/estado_ordenes.py). El inventario se sube como commit a la
 # misma rama para revisarlo en la PR. No usa secretos ni escribe en la base: la copia en R2 la
 # hace documentos.yml al fusionar en main.
+# Se corre a mano (pestaña Actions → «Run workflow») desde una rama, para poner al día el inventario.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**", "datos/**"]
-    paths: ["scripts/estado_ordenes.py", ".github/workflows/ordenes-ejecutivas.yml"]
 
 permissions:
   contents: write

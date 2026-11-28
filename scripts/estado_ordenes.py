@@ -188,7 +188,7 @@ for o in ordenes:
 # El mismo PDF enlazado por dos órdenes: se guarda una vez
 vistos = set()
 for o in ordenes:
-    if not o.get("sha256"):
+    if not o.get("sha256") or not o["fecha"]:  # sin fecha no se guarda como fila
         continue
     if o["url"] in vistos:
         avisos.append(f"{o['numero']}: el listado enlaza el mismo PDF que otra orden ({o['url']})")
@@ -202,7 +202,7 @@ base = {"fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas
 json.dump({**base, "nota": "Listado oficial completo (todas las páginas). El gobernante sale del título de la orden cuando lo nombra; si no, del período en el cargo (data/data.js, governors). Las órdenes anteriores a 1996 están en otra página del Departamento y no se incluyen.",
            "avisos": avisos, "ordenes": ordenes},
           open(root / "data/fuentes/ordenes-ejecutivas.json", "w"), ensure_ascii=False, indent=1)
-json.dump({**base, "nota": "PDF oficial de cada orden ejecutiva (ver ordenes-ejecutivas.json).", "documentos": docs},
+json.dump({**base, "nota": "PDF oficial de cada orden ejecutiva (ver ordenes-ejecutivas.json). Sin las órdenes que el listado publica sin fecha (no se guardan como filas).", "documentos": docs},
           open(root / "data/fuentes/documentos-ordenes-ejecutivas.json", "w"), ensure_ascii=False, indent=1)
 print(f"{len(ordenes)} órdenes; {len(docs)} PDF, {sum(d['bytes'] for d in docs):,} bytes; {len(avisos)} avisos")
 for a in avisos:

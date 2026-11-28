@@ -177,6 +177,32 @@
     return votesCache[code];
   }
 
-  root.BateySupabase = { load: load, gov: gov, votes: votes, docObj: docObj, config: CONFIG };
+  // Órdenes ejecutivas de uno o más gobernantes (ids de data/data.js), las más recientes primero.
+  // Cada una con su PDF guardado en R2 (doc) si existe; original = PDF oficial en docs.pr.gov.
+  var ORDER_SEL = "id,number,title,signed_on,status,governor_id,storage_path,file_name,sha256,bytes,sources(url)";
+  function orderObj(r) {
+    var o = { id: r.id, number: r.number, title: r.title, signed: r.signed_on, status: r.status, gov: r.governor_id, original: r.sources && r.sources.url, doc: null };
+    if (r.storage_path) {
+      o.doc = docObj({ doc_type: "executive_order", title_es: "Orden ejecutiva " + r.number, title_en: "Executive order " + r.number, event_on: r.signed_on,
+        storage_path: r.storage_path, file_name: r.file_name, bytes: r.bytes, sources: r.sources });
+      o.doc.sha256 = r.sha256; o.doc.order = { id: r.id, number: r.number };
+    }
+    return o;
+  }
+  var ordersCache = {};
+  function orders(govIds, fetchImpl) {
+    var k = govIds.slice().sort().join(",");
+    if (ordersCache[k]) return ordersCache[k];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var all = [];
+    function page(off) {
+      return get("executive_orders?select=" + ORDER_SEL + "&governor_id=in.(" + govIds.map(encodeURIComponent).join(",") + ")&order=signed_on.desc,number.desc&limit=1000&offset=" + off, fetchImpl)
+        .then(function (r) { all = all.concat(r); return r.length === 1000 ? page(off + 1000) : all.map(orderObj); });
+    }
+    ordersCache[k] = page(0).catch(function (e) { delete ordersCache[k]; throw e; });
+    return ordersCache[k];
+  }
+
+  root.BateySupabase = { load: load, gov: gov, orders: orders, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, docObj: docObj, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

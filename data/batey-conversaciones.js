@@ -106,6 +106,16 @@
     ".bt-nw .bt-row { margin-top: 4px; gap: 6px 8px; }",
     ".bt-nw .btn { font-size: 12.5px; padding: 5px 10px; }",
     ".bt-new-b { display: inline-block; margin-left: 6px; font-size: 10px; letter-spacing: .04em; color: var(--t-1D6B3A, #1D6B3A); background: var(--c-E3F0E6, #E3F0E6); border-radius: 8px; padding: 1px 6px; }",
+    ".bt-q { margin: 0; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 6px 6px 0; padding: 8px 8px 7px 10px; display: flex; flex-direction: column; gap: 6px; }",
+    ".bt-qimg { background: #fff; border: 1px solid var(--rule); min-height: 40px; overflow: hidden; }",
+    ".bt-qimg canvas { display: block; max-width: 100%; }",
+    ".bt-qimg .bt-qtx { margin: 0; padding: 6px 8px; font-family: var(--f-serif); font-size: 14px; color: var(--ink2); }",
+    ".bt-q figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }",
+    ".bt-q figcaption b { color: var(--link); font-weight: 600; }",
+    ".bt-q details { font-size: 12.5px; color: var(--muted); } .bt-q summary { cursor: pointer; }",
+    ".bt-q details p { margin: 4px 0 0 !important; font-size: 13px; }",
+    ".bt-qbanner { display: flex; flex-direction: column; gap: 8px; background: var(--c-FFF8E1, #FFF8E1); border: 1px solid var(--c-E3CF7A, #E3CF7A); border-radius: 8px; padding: 10px 12px; }",
+    ".bt-qbanner p { margin: 0 !important; font-size: 14px; }",
     ".bt-lk { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--c-9FB3CC, #9FB3CC); background: var(--c-E4EBF4, #E4EBF4); color: var(--link); text-decoration: none; cursor: pointer; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
     ".bt-lk:hover { text-decoration: underline; } .bt-lk:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }",
     ".bt-lk.ev { background: var(--bg); border-color: var(--rule2); color: var(--ink2); }",
@@ -163,6 +173,9 @@
       nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios", active: "Actividad: {d}",
       kLaw: "Ley", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
       back: "Volver", more: "Ver {n} más",
+      qPage: "pág. {p}", qOpen: "Ver en la ley ↗", qOcr: "Texto aproximado (leído por OCR)", qRemove: "Quitar la cita ×",
+      qReady: "Pasaje listo para citar. Elija una conversación sobre esta ley o abra una nueva; la cita irá en su comentario.", qDrop: "Descartar la cita",
+      qNote: "Una cita por comentario. Se muestra la imagen del documento oficial.", qGone: "La cita no se pudo mostrar; abra el documento oficial.",
       fTopics: "Temas", fNews: "Novedades",
       newsLede: "Lo más reciente que entró a Borinquen, por su fecha oficial: leyes firmadas, votaciones, vetos y temas nuevos. Cada entrada trae su documento oficial.",
       nLaw: "Ley firmada", nVote: "Votación", nVeto: "Veto", nTopic: "Tema nuevo",
@@ -216,6 +229,9 @@
       nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments", active: "Active: {d}",
       kLaw: "Law", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
       back: "Back", more: "Show {n} more",
+      qPage: "p. {p}", qOpen: "View in the law ↗", qOcr: "Approximate text (OCR)", qRemove: "Remove quote ×",
+      qReady: "Passage ready to quote. Pick a conversation about this law or start a new one; the quote goes in your comment.", qDrop: "Discard the quote",
+      qNote: "One quote per comment. It shows the image of the official document.", qGone: "The quote could not be shown; open the official document.",
       fTopics: "Topics", fNews: "What's new",
       newsLede: "The latest that came into Borinquen, by official date: signed laws, roll calls, vetoes and new topics. Each entry carries its official document.",
       nLaw: "Signed law", nVote: "Roll call", nVeto: "Veto", nTopic: "New topic",
@@ -279,6 +295,7 @@
     view: "feed",            // feed | topic | law | new | log | profile
     pueblo: store("bt-pueblo") || "",
     q: "", limit: 30, feed: [], links: {},
+    quote: null, qs: [],
     fTab: store("bt-ftab") === "news" ? "news" : "topics", news: null, newsLimit: 30, docs: [],
     topic: null, comments: [], mine: {},
     law: null, lawTopics: [],
@@ -338,7 +355,7 @@
       rest("topic_feed?select=id,title,summary,municipality,created_at&status=eq.visible&order=created_at.desc&limit=" + n)
     ]).then(function (r) {
       var B = root.BateySupabase, D = function (x) { return x && B && B.docObj ? B.docObj(x) : null; }, out = [];
-      r[0].forEach(function (m) { out.push({ k: "law", d: m.signed_on, id: m.id, m: m, src: m.sources && m.sources.url, doc: D((m.measure_documents || []).filter(function (x) { return x.doc_type === "law"; })[0]) }); });
+      r[0].forEach(function (m) { var dl = D((m.measure_documents || []).filter(function (x) { return x.doc_type === "law"; })[0]); if (dl) dl.measure = { id: m.id, code: m.code, law_number: m.law_number }; out.push({ k: "law", d: m.signed_on, id: m.id, m: m, src: m.sources && m.sources.url, doc: dl }); });
       r[1].forEach(function (v) { out.push({ k: "vote", d: v.voted_on, id: v.id, m: v.measures, v: v, src: v.sources && v.sources.url, doc: D((v.measure_documents || [])[0]) }); });
       r[2].forEach(function (x) { out.push({ k: "veto", d: x.event_on, id: x.id, m: x.measures, src: x.sources && x.sources.url, doc: D(x) }); });
       r[3].forEach(function (x) { out.push({ k: "topic", d: day(x.created_at), id: x.id, x: x }); });
@@ -348,12 +365,15 @@
       S.newsMore = r.some(function (q) { return q.length >= n; });
     });
   }
+  var CMT_SEL = "comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles!comments_author_id_fkey(display_name)";
+  var QUOTE_SEL = ",quote_path,quote_page,quote_box,quote_text,qdoc:measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(id,code,law_number))";
   function loadTopic(id) {
     var u = me();
     return Promise.all([
       rest("topic_feed?select=id,title,summary,municipality,status,created_by,created_by_name,last_activity_at,comments&id=eq." + id),
       loadLinks([id]),
-      rest("comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles!comments_author_id_fkey(display_name)&topic_id=eq." + id + "&order=created_at.asc&limit=500"),
+      rest(CMT_SEL + QUOTE_SEL + "&topic_id=eq." + id + "&order=created_at.asc&limit=500")
+        .catch(function () { return rest(CMT_SEL + "&topic_id=eq." + id + "&order=created_at.asc&limit=500"); }), // sin la migración de citas
       u ? rest("comment_votes?select=comment_id").catch(function () { return []; }) : Promise.resolve([])
     ]).then(function (r) {
       if (!r[0].length) throw new Error(t("fail"));
@@ -569,6 +589,33 @@
       "<label>" + esc(t(which === "report" ? "reportNote" : "modNote")) + '<input name="note" maxlength="500"></label>' +
       '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t(which === "report" ? "reportSend" : "modSend")) + '</button><button class="btn" type="button" data-act="cancel">' + esc(t("cancel")) + "</button></div></form>";
   }
+  // Cita de un pasaje: la imagen recortada del PDF oficial (se dibuja al verse), su lugar y el texto OCR
+  function quoteObj(c) {
+    var B = root.BateySupabase, d = c.qdoc && B && B.docObj ? B.docObj(c.qdoc) : null;
+    var m = c.qdoc && c.qdoc.measures;
+    if (!d && c.quote_path && B) d = { url: B.config.docs + "/" + c.quote_path.split("/").map(encodeURIComponent).join("/"), path: c.quote_path, title_es: "", title_en: "" };
+    if (d && m) d.measure = m;
+    return d ? { doc: d, page: c.quote_page, box: c.quote_box, text: c.quote_text, measure: m } : null;
+  }
+  function quoteHtml(q, removable) {
+    var k = S.qs.push(q) - 1, m = q.measure || (q.doc && q.doc.measure) || {}, lbl = (m.law_number ? t("law", { n: m.law_number }) : m.code) || (q.doc && (lang() === "en" ? q.doc.title_en : q.doc.title_es)) || "";
+    return '<figure class="bt-q"><div class="bt-qimg" data-q="' + k + '"><p class="bt-qtx">«' + esc(q.text) + '»</p></div><figcaption><span><b>' + esc(lbl) + "</b> · " + esc(t("qPage", { p: q.page })) + "</span>" +
+      (removable ? '<button type="button" class="bt-link" data-act="qdrop">' + esc(t("qRemove")) + "</button>" : '<button type="button" class="bt-link" data-act="qopen" data-id="' + k + '">' + esc(t("qOpen")) + "</button>") +
+      "</figcaption>" + (removable ? "" : "<details><summary>" + esc(t("qOcr")) + "</summary><p>" + esc(q.text) + "</p></details>") + "</figure>";
+  }
+  function hydrateQuotes() {
+    var D = root.BorinquenDocs; if (!D || !D.crop) return;
+    var boxes = el.querySelectorAll(".bt-qimg[data-q]:not([data-done])");
+    function draw(b) {
+      if (b.dataset.done) return; b.dataset.done = 1;
+      var q = S.qs[+b.dataset.q]; if (!q) return;
+      var cv = doc.createElement("canvas"), w = Math.max(120, b.clientWidth || 300);
+      D.crop(q.doc.url, q.page, q.box, cv, w).then(function () { b.innerHTML = ""; b.appendChild(cv); }, function () { b.insertAdjacentHTML("beforeend", '<p class="bt-qtx bt-muted">' + esc(t("qGone")) + "</p>"); });
+    }
+    if (!root.IntersectionObserver) return Array.prototype.forEach.call(boxes, draw);
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } }); }, { rootMargin: "300px 0px" });
+    Array.prototype.forEach.call(boxes, function (b) { io.observe(b); });
+  }
   function commentHtml(c, isReply) {
     var u = me(), mine = u && c.author_id === u.id, name = (c.profiles && c.profiles.display_name) || "—";
     if (c.status === "deleted") return '<article class="bt-c gone"><p>' + esc(t("deleted")) + "</p></article>";
@@ -585,6 +632,7 @@
     return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '">' +
       "<header>" + authorBtn(c.profiles ? c.author_id : null, name) + '<time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
       (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
+      (c.quote_path && c.quote_box ? (function (q) { return q ? quoteHtml(q, false) : ""; })(quoteObj(c)) : "") +
       '<p class="bt-body">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
       '<div class="bt-meta">' + tierChip(c) + '<span class="bt-acts">' + acts.join("") + "</span></div>" + extra + "</article>";
   }
@@ -592,6 +640,7 @@
     if (!me()) return signInBox();
     var parent = S.replyTo && S.comments.filter(function (c) { return c.id === S.replyTo; })[0];
     return '<form class="bt-form" data-form="post">' +
+      (S.quote ? quoteHtml(S.quote, true) + '<p class="bt-rules">' + esc(t("qNote")) + "</p>" : "") +
       (parent ? '<p class="bt-replying">' + esc(t("replyTo", { a: (parent.profiles && parent.profiles.display_name) || "—" })) + ' <button type="button" class="bt-link" data-act="noreply">' + esc(t("cancel")) + "</button></p>" : "") +
       '<label class="sr" for="btBody">' + esc(t("write")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" placeholder="' + esc(t("write")) + '" required></textarea>' +
       '<label class="sr" for="btSrc">' + esc(t("srcLbl")) + '</label><input id="btSrc" name="src" type="url" inputmode="url" maxlength="500" placeholder="' + esc(t("srcPh")) + '"' + (S.srcOpen ? "" : " hidden") + ">" +
@@ -639,6 +688,7 @@
     return backBar() +
       '<header class="bt-head"><p class="eyebrow">' + esc(t("kLaw")) + (m.law_number ? " · " + esc(m.code) : "") + '</p><h2 id="bateyT">' + esc(lawLabel(m)) + '</h2><p class="bt-lede">' + esc(title) + "</p>" +
       (src ? '<p class="bt-lede"><a class="bt-link" href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(t("ficha")) + " ↗</a></p>" : "") + "</header>" +
+      (S.quote ? '<div class="bt-qbanner"><p>' + esc(t("qReady")) + "</p>" + quoteHtml(S.quote, false).replace(/<details>[\s\S]*?<\/details>/, "") + '<button type="button" class="bt-link" data-act="qdrop">' + esc(t("qDrop")) + "</button></div>" : "") +
       '<p class="bt-sec">' + esc(t("lawTopics")) + "</p>" +
       (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("lawNone")) + "</p>") +
       '<button type="button" class="btn primary bt-new" data-act="lawnew">+ ' + esc(t("lawNew")) + "</button>" + foot();
@@ -696,7 +746,9 @@
     var draft = el.querySelector("#btBody"), src = el.querySelector("#btSrc"), keep = draft ? [draft.value, src && src.value] : null;
     syncDraft();
     var V = { topic: viewTopic, law: viewLaw, "new": viewNew, log: viewLog, profile: viewProfile };
+    S.qs = [];
     el.innerHTML = V[S.view] ? V[S.view]() : viewFeed();
+    hydrateQuotes();
     syncHash();
     if (keep && el.querySelector("#btBody")) { el.querySelector("#btBody").value = keep[0]; if (el.querySelector("#btSrc")) el.querySelector("#btSrc").value = keep[1] || ""; }
     if (fid && el.querySelector("#" + fid)) { var i = el.querySelector("#" + fid); i.focus(); try { if (pos != null) i.setSelectionRange(pos, pos); } catch (x) {} }
@@ -788,9 +840,11 @@
     var row = { topic_id: S.topic.id, body: body };
     if (src) row.source_url = src;
     if (S.replyTo) row.parent_id = S.replyTo;
+    var Q = S.quote;
+    if (Q) { row.quote_path = Q.path; row.quote_page = Q.page; row.quote_box = Q.box; row.quote_text = Q.text.slice(0, 300); }
     var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
     rest("comments", { method: "POST", body: row, prefer: "return=minimal" }).then(function () {
-      f.body.value = ""; f.src.value = ""; S.replyTo = null; S.srcOpen = false; return loadTopic(S.topic.id);
+      f.body.value = ""; f.src.value = ""; S.replyTo = null; S.srcOpen = false; if (Q === S.quote) S.quote = null; return loadTopic(S.topic.id);
     }).then(render, function (e) { btn.disabled = false; btn.textContent = t("send"); showErr(f, errMsg(e)); });
   }
   function submitReason(f) {
@@ -815,6 +869,8 @@
       case "back": return back();
       case "retry": S.error = null; return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "log" ? run(loadLog()) : S.fTab === "news" ? run(loadNews()) : run(loadFeed());
       case "more": S.limit += 30; return render();
+      case "qdrop": S.quote = null; return render();
+      case "qopen": var qq = S.qs[id], DD = root.BorinquenDocs; if (qq && DD && DD.open) DD.open(qq.doc, { page: qq.page, box: qq.box }); return;
       case "ftab": S.fTab = target.dataset.tab; store("bt-ftab", S.fTab); S.error = null; render(); return S.fTab === "news" ? (S.news ? null : run(loadNews())) : S.feed.length ? null : run(loadFeed());
       case "nmore": S.newsLimit += 30; return run(loadNews());
       case "ndoc": var dv = S.docs[id], O = root.BorinquenDocs; if (dv && O && O.open) O.open(dv); else if (dv) root.open(dv.original || dv.url, "_blank", "noopener"); return;
@@ -911,6 +967,8 @@
     openTopic: function (id) { S.stack = []; S.view = "feed"; return openTopic(id); },
     // Perfil público de una persona (id de su cuenta)
     openProfile: function (uid) { S.stack = []; S.view = "feed"; return openProfile(uid); },
+    // Desde el visor de PDF: un pasaje seleccionado queda listo para citarlo en una conversación de esa ley
+    cite: function (q) { S.quote = q; S.stack = []; S.view = "feed"; return openLaw(q.measure.id); },
     _state: S
   };
   function boot() { var n = doc.getElementById("batey"); if (n) mount(n); }

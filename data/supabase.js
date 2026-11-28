@@ -110,7 +110,7 @@
     [D.senVotes, D.houseBills].forEach(function (L) { (L && L.term === "2025" ? L.list : []).forEach(function (v) { if (codes.indexOf(v.m) < 0) codes.push(v.m); }); });
     var enCodes = "&measures.code=in.(" + codes.map(function (c) { return '"' + c.replace(/"/g, "") + '"'; }).map(encodeURIComponent).join(",") + ")";
     return Promise.all([
-      get("memberships?select=body,party_code,seat_type,district,people(full_name),leadership_roles(title_es,title_en)&term_id=eq." + t + "&order=id", fetchImpl, ctl && ctl.signal),
+      get("memberships?select=body,party_code,seat_type,district,people(full_name),leadership_roles(title_es,title_en)&term_id=eq." + t + "&ends_on=is.null&order=id", fetchImpl, ctl && ctl.signal),
       get("roll_calls?select=chamber,voted_on,yes_count,no_count,absent_count,measures!inner(code),roll_call_votes(value,people(full_name))" + enCodes + "&order=id", fetchImpl, ctl && ctl.signal),
       // Documentos oficiales: si esta consulta falla, el resto sigue funcionando
       get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,measures!inner(code),sources(url)" + enCodes + "&order=event_on,id", fetchImpl, ctl && ctl.signal)

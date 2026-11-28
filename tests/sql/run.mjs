@@ -432,7 +432,7 @@ const PD = ctx.window.PR_DATA;
 const countBy = (arr, f) => arr.reduce((o, x) => (o[f(x)] = (o[f(x)] || 0) + 1, o), {});
 for (const [body, key] of [["senate", "senate-2025"], ["house", "house-2025"]]) {
   await ok(`los escaños de ${body} coinciden con la página, por partido`, async () => {
-    const r = (await as(null, "select party_code p, count(*)::int n from public.memberships where body = $1 and term_id = '2025-2029' group by 1 order by 1", [body])).rows;
+    const r = (await as(null, "select party_code p, count(*)::int n from public.memberships where body = $1 and term_id = '2025-2029' and ends_on is null group by 1 order by 1", [body])).rows;
     const exp = countBy(PD.members[key].members, (m) => m.party === "Ind." ? "IND" : m.party);
     eq(Object.fromEntries(r.map((x) => [x.p, x.n])), Object.fromEntries(Object.entries(exp).sort()), "escaños");
   });
@@ -476,6 +476,18 @@ await ok("cada voto es de un integrante del cuerpo que votó", async () => {
            or not exists (select 1 from public.people p where p.id = v.person_id and p.source_locator = 'Lista oficial de votación de la Cámara')
            or rc.chamber <> 'house')`)).rows[0].n;
   eq(n, 0, "votos fuera del cuerpo");
+});
+await ok("cada voto cae dentro de las fechas del escaño de quien votó", async () => {
+  const n = (await as(null, `select count(*)::int n from public.roll_call_votes v
+    join public.roll_calls rc on rc.id = v.roll_call_id
+    join public.memberships m on m.person_id = v.person_id and m.body = rc.chamber
+    where rc.voted_on < coalesce(m.starts_on, rc.voted_on) or rc.voted_on > coalesce(m.ends_on, rc.voted_on)`)).rows[0].n;
+  eq(n, 0, "votos fuera del período del escaño");
+});
+await ok("el Distrito 31 de la Cámara tiene un solo representante a la vez", async () => {
+  const r = (await as(null, `select p.full_name, m.ends_on::text e from public.memberships m join public.people p on p.id = m.person_id
+    where m.body = 'house' and m.district = '31' order by m.ends_on nulls last`)).rows;
+  eq(r.map((x) => x.full_name + ":" + x.e).join(" | "), "Vimarie Peña Dávila:2025-08-18 | Roberto J. López Román:null", "Distrito 31");
 });
 await ok("la importación queda en el historial", async () => {
   const n = (await as(null, "select count(*)::int n from public.audit_log where table_name = 'roll_call_votes' and op = 'insert'")).rows[0].n;

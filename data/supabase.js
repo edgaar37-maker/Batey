@@ -81,7 +81,7 @@
   // url = copia exacta en R2; original = URL oficial (la fuente).
   function docObj(r) {
     return {
-      type: r.doc_type, title_es: r.title_es, title_en: r.title_en, date: r.event_on, file: r.file_name, bytes: r.bytes,
+      type: r.doc_type, title_es: r.title_es, title_en: r.title_en, date: r.event_on, file: r.file_name, bytes: r.bytes, path: r.storage_path,
       url: CONFIG.docs + "/" + r.storage_path.split("/").map(encodeURIComponent).join("/"),
       original: r.sources && r.sources.url
     };

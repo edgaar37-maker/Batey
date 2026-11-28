@@ -21,7 +21,15 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R2_PUBLICA = "https://pub-54c6b93b7d4340bf9b06094a3c9b8c01.r2.dev";
 const R2_BUCKET = "borinquen-documentos";
-const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, SUPABASE_SECRET_KEY } = process.env;
+const { R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, SUPABASE_SECRET_KEY } = process.env;
+// R2_ACCOUNT_ID puede venir como el id solo o como la URL completa del punto de acceso S3
+// (https://<id>.r2.cloudflarestorage.com[/bucket]): se queda solo con el id.
+const R2_ACCOUNT_ID = (process.env.R2_ACCOUNT_ID || "").trim()
+  .replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/\.r2\.cloudflarestorage\.com$/, "");
+if (R2_ACCOUNT_ID && !/^[0-9a-f]{32}$/i.test(R2_ACCOUNT_ID)) {
+  console.log("R2_ACCOUNT_ID no tiene la forma de un id de cuenta de Cloudflare (32 caracteres hexadecimales). Revíselo en GitHub → Settings → Secrets.");
+  process.exit(1);
+}
 const SUPABASE = process.env.SUPABASE_URL || "https://kwdvjvjrytftmzgrsfos.supabase.co";
 const MODO = process.argv.includes("--verificar") ? "verificar" : process.argv.includes("--verificar-r2") ? "verificar-r2"
   : process.argv.includes("--borrar-supabase") ? "borrar-supabase" : "subir";

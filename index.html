@@ -2505,14 +2505,23 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     var msg = q.multi ? tt("docSelPage") : n > QMAX ? tt("docSelLong", { n: nf(n), m: QMAX }) : q.box[3] > 3000 ? tt("docSelTall") : tt("docSelCount", { n: nf(n), m: QMAX, p: q.page });
     var ok = !q.multi && n <= QMAX && n >= 3 && q.box[3] <= 3000, canCite = ok && S.d.measure && S.d.path && window.BateyConversaciones && window.BateyConversaciones.cite;
     S.q = q;
-    bar.innerHTML = '<div class="row">' + (S.d.measure ? '<button type="button" class="go" data-docq' + (canCite ? '' : ' disabled') + '>' + esc(tt("docCite")) + '</button>' : '') + '<button type="button" data-doccp>' + esc(S.copied ? tt("docCopied") : tt("docCopy")) + '</button></div><small>' + esc(msg) + '</small><div class="bar"><i' + (n > QMAX ? ' class="over"' : '') + ' style="width:' + Math.min(100, n / QMAX * 100) + '%"></i></div>';
-    bar.hidden = false; S.copied = false;
+    var canSave = ok && S.d.path && window.BateyConversaciones && window.BateyConversaciones.save;
+    bar.innerHTML = '<div class="row">' + (S.d.measure ? '<button type="button" class="go" data-docq' + (canCite ? '' : ' disabled') + '>' + esc(tt("docCite")) + '</button>' : '') + '<button type="button" data-doccp>' + esc(S.copied ? tt("docCopied") : tt("docCopy")) + '</button></div>' +
+      (S.d.path ? '<div class="row"><button type="button" data-docsv' + (canSave && !S.saving ? '' : ' disabled') + '>' + esc(S.saved ? tt("docSaved") : S.saveErr ? S.saveErr : tt("docSave")) + '</button></div>' : '') + '<small>' + esc(msg) + '</small><div class="bar"><i' + (n > QMAX ? ' class="over"' : '') + ' style="width:' + Math.min(100, n / QMAX * 100) + '%"></i></div>';
+    bar.hidden = false; S.copied = false; S.saved = false; S.saveErr = null;
   }
   function docCite() {
     var S = DOCSEL; if (!S || !S.q || !S.q.box) return;
     var d = S.d, q = { path: d.path, page: S.q.page, box: S.q.box, text: S.q.text, measure: d.measure, doc: d };
     window.getSelection().removeAllRanges(); docClose(); if (typeof govClose === "function") govClose();
     setTab("batey"); window.BateyConversaciones.cite(q);
+  }
+  function docSave() {
+    var S = DOCSEL; if (!S || !S.q || !S.q.box || S.saving) return;
+    var q = { path: S.d.path, page: S.q.page, box: S.q.box, text: S.q.text };
+    S.saving = true; selShow();
+    window.BateyConversaciones.save(q).then(function () { S.saving = false; selShow(); S.saved = true; refresh(); }, function (e) { S.saving = false; selShow(); S.saveErr = String((e && e.message) || e).slice(0, 120); refresh(); });
+    function refresh() { var b = S.o.querySelector("[data-docsv]"); if (b) b.textContent = S.saved ? tt("docSaved") : S.saveErr; }
   }
   function docCopy() {
     var S = DOCSEL; if (!S || !S.q) return;
@@ -2539,6 +2548,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     if (e.target.closest && e.target.closest("[data-docx]")) docClose();
     if (e.target.closest && e.target.closest("[data-docq]")) { e.preventDefault(); docCite(); }
     if (e.target.closest && e.target.closest("[data-doccp]")) { e.preventDefault(); docCopy(); }
+    if (e.target.closest && e.target.closest("[data-docsv]")) { e.preventDefault(); docSave(); }
   }, true);
 
   function vtDetail(i) {

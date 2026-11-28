@@ -102,6 +102,10 @@
     ".bt-cm b { color: var(--link); font-weight: 600; }",
     ".bt-kind { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }",
     ".bt-links { display: flex; flex-wrap: wrap; gap: 6px; }",
+    ".bt-nw { cursor: default; } .bt-nw:hover { border-color: var(--rule); }",
+    ".bt-nw .bt-row { margin-top: 4px; gap: 6px 8px; }",
+    ".bt-nw .btn { font-size: 12.5px; padding: 5px 10px; }",
+    ".bt-new-b { display: inline-block; margin-left: 6px; font-size: 10px; letter-spacing: .04em; color: var(--t-1D6B3A, #1D6B3A); background: var(--c-E3F0E6, #E3F0E6); border-radius: 8px; padding: 1px 6px; }",
     ".bt-lk { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--c-9FB3CC, #9FB3CC); background: var(--c-E4EBF4, #E4EBF4); color: var(--link); text-decoration: none; cursor: pointer; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
     ".bt-lk:hover { text-decoration: underline; } .bt-lk:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }",
     ".bt-lk.ev { background: var(--bg); border-color: var(--rule2); color: var(--ink2); }",
@@ -159,6 +163,13 @@
       nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios", active: "Actividad: {d}",
       kLaw: "Ley", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
       back: "Volver", more: "Ver {n} más",
+      fTopics: "Temas", fNews: "Novedades",
+      newsLede: "Lo más reciente que entró a Borinquen, por su fecha oficial: leyes firmadas, votaciones, vetos y temas nuevos. Cada entrada trae su documento oficial.",
+      nLaw: "Ley firmada", nVote: "Votación", nVeto: "Veto", nTopic: "Tema nuevo",
+      nVoteT: "{c}: {r}", senate: "Senado", house: "Cámara", passed: "aprobada", failed: "derrotada",
+      nCount: "{y} a favor · {n} en contra", nVoice: "votación a viva voz",
+      nViewLaw: "Ver la ley", nViewVote: "Ver el acta", nViewVeto: "Ver el veto", nTalk: "Conversaciones", nOpenTopic: "Abrir tema", nRecord: "Fuente",
+      nNoPdf: "PDF aún no cargado", newsNone: "Aún no hay novedades.", nNew: "NUEVO",
       // abrir tema
       newTitle: "Abrir un tema", tTitle: "Título del tema", tSummary: "De qué trata (opcional)", tScope: "Es una conversación de",
       tTie: "Amarrar (opcional)", tieNone: "Nada: es una idea", tieLaw: "Una ley", tieEvent: "Un evento",
@@ -205,6 +216,13 @@
       nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments", active: "Active: {d}",
       kLaw: "Law", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
       back: "Back", more: "Show {n} more",
+      fTopics: "Topics", fNews: "What's new",
+      newsLede: "The latest that came into Borinquen, by official date: signed laws, roll calls, vetoes and new topics. Each entry carries its official document.",
+      nLaw: "Signed law", nVote: "Roll call", nVeto: "Veto", nTopic: "New topic",
+      nVoteT: "{c}: {r}", senate: "Senate", house: "House", passed: "passed", failed: "failed",
+      nCount: "{y} yes · {n} no", nVoice: "voice vote",
+      nViewLaw: "View the law", nViewVote: "View the record", nViewVeto: "View the veto", nTalk: "Conversations", nOpenTopic: "Start a topic", nRecord: "Source",
+      nNoPdf: "PDF not loaded yet", newsNone: "Nothing new yet.", nNew: "NEW",
       newTitle: "Start a topic", tTitle: "Topic title", tSummary: "What it is about (optional)", tScope: "This conversation is about",
       tTie: "Tie to (optional)", tieNone: "Nothing: it is an idea", tieLaw: "A law", tieEvent: "An event",
       findLaw: "Search a law by number, bill or title", change: "Change",
@@ -261,6 +279,7 @@
     view: "feed",            // feed | topic | law | new | log | profile
     pueblo: store("bt-pueblo") || "",
     q: "", limit: 30, feed: [], links: {},
+    fTab: store("bt-ftab") === "news" ? "news" : "topics", news: null, newsLimit: 30, docs: [],
     topic: null, comments: [], mine: {},
     law: null, lawTopics: [],
     measures: null, draft: null, tieOpen: false,
@@ -306,6 +325,28 @@
     return rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&order=last_activity_at.desc&limit=200")
       .then(function (r) { S.feed = r; return loadLinks(r.map(function (x) { return x.id; })); })
       .then(function (by) { S.links = by; });
+  }
+  // Novedades: lo último de cada tipo, mezclado por su fecha oficial
+  var DOC_SEL = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))";
+  function day(s) { return String(s || "").slice(0, 10); }
+  function loadNews() {
+    var n = S.newsLimit, M = "measures(id,code,law_number,title_es)";
+    return Promise.all([
+      rest("measures?select=id,code,law_number,title_es,signed_on,sources(url)," + DOC_SEL + "&law_number=not.is.null&signed_on=not.is.null&order=signed_on.desc,id.desc&limit=" + n),
+      rest("roll_calls?select=id,chamber,voted_on,outcome,voice_vote,yes_count,no_count,sources(url)," + M + "," + DOC_SEL + "&order=voted_on.desc,id.desc&limit=" + n),
+      rest("measure_documents?select=id,doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url)," + M + "&doc_type=eq.veto&order=event_on.desc,id.desc&limit=" + n),
+      rest("topic_feed?select=id,title,summary,municipality,created_at&status=eq.visible&order=created_at.desc&limit=" + n)
+    ]).then(function (r) {
+      var B = root.BateySupabase, D = function (x) { return x && B && B.docObj ? B.docObj(x) : null; }, out = [];
+      r[0].forEach(function (m) { out.push({ k: "law", d: m.signed_on, id: m.id, m: m, src: m.sources && m.sources.url, doc: D((m.measure_documents || []).filter(function (x) { return x.doc_type === "law"; })[0]) }); });
+      r[1].forEach(function (v) { out.push({ k: "vote", d: v.voted_on, id: v.id, m: v.measures, v: v, src: v.sources && v.sources.url, doc: D((v.measure_documents || [])[0]) }); });
+      r[2].forEach(function (x) { out.push({ k: "veto", d: x.event_on, id: x.id, m: x.measures, src: x.sources && x.sources.url, doc: D(x) }); });
+      r[3].forEach(function (x) { out.push({ k: "topic", d: day(x.created_at), id: x.id, x: x }); });
+      var ord = { topic: 0, law: 1, vote: 2, veto: 3 };
+      out.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : ord[a.k] - ord[b.k] || b.id - a.id; });
+      S.news = out.slice(0, n);
+      S.newsMore = r.some(function (q) { return q.length >= n; });
+    });
   }
   function loadTopic(id) {
     var u = me();
@@ -414,7 +455,51 @@
   // ------------------------------------------------------------------
   // Vistas
   // ------------------------------------------------------------------
+  function feedSeg() {
+    return '<div class="bt-seg seg" role="group">' + [["topics", "fTopics"], ["news", "fNews"]].map(function (k) {
+      return '<button type="button" data-act="ftab" data-tab="' + k[0] + '" aria-pressed="' + (S.fTab === k[0]) + '"' + (S.fTab === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
+    }).join("") + "</div>";
+  }
+  function newsCard(e, fresh) {
+    var m = e.m || {}, k = e.k, kind, title, sub = "", btns = [];
+    var docBtn = function (lbl) { if (!e.doc) return '<span class="bt-n">' + esc(t("nNoPdf")) + "</span>"; return '<button type="button" class="btn" data-act="ndoc" data-id="' + (S.docs.push(e.doc) - 1) + '">' + esc(t(lbl)) + "</button>"; };
+    var mLbl = (m.law_number ? t("law", { n: m.law_number }) + " · " : "") + (m.code || "");
+    if (k === "topic") {
+      var x = e.x;
+      return '<li><div class="bt-card" role="button" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(t("nTopic")) + " · " + esc(x.municipality || t("pais")) + (fresh ? '<span class="bt-new-b">' + esc(t("nNew")) + "</span>" : "") + "</span>" +
+        '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
+        '<span class="bt-cm"><span>' + esc(fmtDate(e.d)) + "</span></span></div></li>";
+    }
+    if (k === "law") { kind = t("nLaw"); title = t("law", { n: m.law_number }) + " · " + m.code; sub = m.title_es; btns.push(docBtn("nViewLaw")); }
+    else if (k === "vote") {
+      var v = e.v; kind = t("nVote");
+      title = t("nVoteT", { c: t(v.chamber), r: t(v.outcome) }) + " · " + mLbl;
+      sub = v.voice_vote ? t("nVoice") : v.yes_count != null && v.no_count != null ? t("nCount", { y: nfmt(v.yes_count), n: nfmt(v.no_count) }) : "";
+      var dt = e.doc && (lang() === "en" ? e.doc.title_en : e.doc.title_es);
+      sub = [sub, dt].filter(Boolean).join(" · ") + (m.title_es ? " — " + m.title_es : "");
+      btns.push(docBtn("nViewVote"));
+    } else { kind = t("nVeto"); title = mLbl; sub = m.title_es; btns.push(docBtn("nViewVeto")); }
+    if (m.id) btns.push('<button type="button" class="btn" data-act="law" data-id="' + m.id + '">' + esc(t("nTalk")) + "</button>");
+    if (e.src) btns.push('<a class="bt-link" href="' + esc(e.src) + '" target="_blank" rel="noopener">' + esc(t("nRecord")) + " ↗</a>");
+    return '<li><div class="bt-card bt-nw"><span class="bt-kind">' + esc(kind) + " · " + esc(fmtDate(e.d)) + (fresh ? '<span class="bt-new-b">' + esc(t("nNew")) + "</span>" : "") + "</span>" +
+      '<span class="bt-ct">' + esc(title) + "</span>" + (sub ? '<span class="bt-cs">' + esc(sub) + "</span>" : "") +
+      '<span class="bt-row">' + btns.join("") + "</span></div></li>";
+  }
+  function viewNews() {
+    var body;
+    if (S.error) body = failBox();
+    else if (S.loading || !S.news) body = loadingP();
+    else if (!S.news.length) body = '<p class="bt-muted">' + esc(t("newsNone")) + "</p>";
+    else {
+      S.docs = [];
+      var wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+      body = '<ul class="bt-tl">' + S.news.map(function (e) { return newsCard(e, e.d >= wk); }).join("") + "</ul>" +
+        (S.newsMore ? '<button type="button" class="btn bt-more" data-act="nmore">' + esc(t("more", { n: nfmt(30) })) + "</button>" : "");
+    }
+    return head() + feedSeg() + '<p class="bt-note">' + esc(t("newsLede")) + "</p>" + body + foot();
+  }
   function viewFeed() {
+    if (S.fTab === "news") return viewNews();
     var tools = '<div class="bt-tools">' +
       (S.feed.length > 6 ? '<label class="sr" for="btFind">' + esc(t("findTopics")) + '</label><input id="btFind" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findTopics")) + '" value="' + esc(S.q) + '">' : "") +
       '<button type="button" class="btn primary bt-new" data-act="new">+ ' + esc(t("newTopic")) + "</button></div>";
@@ -432,7 +517,7 @@
         (rows.length > S.limit ? '<button type="button" class="btn bt-more" data-act="more">' + esc(t("more", { n: nfmt(Math.min(30, rows.length - S.limit)) })) + "</button>" : "")
         : '<p class="bt-muted">' + esc(q ? t("none") : t("emptyAll")) + "</p>";
     }
-    return head() + tools + body + foot();
+    return head() + feedSeg() + tools + body + foot();
   }
 
   function lawPicker(d) {
@@ -647,7 +732,7 @@
     var p = S.stack.pop() || { view: "feed" };
     S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "comments"; S.error = null; S.modFor = S.reportFor = null;
     if (S.view === "profile" && S.prof) return run(loadProfile(S.prof.id));
-    if (S.view === "feed") return run(loadFeed());
+    if (S.view === "feed") return run(S.fTab === "news" ? loadNews() : loadFeed());
     if (S.view === "topic" && S.topic) return run(loadTopic(S.topic.id));
     if (S.view === "law" && S.law) return run(loadLaw(S.law.id));
     render();
@@ -728,8 +813,11 @@
     switch (a) {
       case "signin": var A = auth(); if (A && A.signIn) A.signIn(); return;
       case "back": return back();
-      case "retry": S.error = null; return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "log" ? run(loadLog()) : run(loadFeed());
+      case "retry": S.error = null; return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "log" ? run(loadLog()) : S.fTab === "news" ? run(loadNews()) : run(loadFeed());
       case "more": S.limit += 30; return render();
+      case "ftab": S.fTab = target.dataset.tab; store("bt-ftab", S.fTab); S.error = null; render(); return S.fTab === "news" ? (S.news ? null : run(loadNews())) : S.feed.length ? null : run(loadFeed());
+      case "nmore": S.newsLimit += 30; return run(loadNews());
+      case "ndoc": var dv = S.docs[id], O = root.BorinquenDocs; if (dv && O && O.open) O.open(dv); else if (dv) root.open(dv.original || dv.url, "_blank", "noopener"); return;
       case "log": return go("log", loadLog());
       case "topic": return openTopic(id);
       case "law": return openLaw(id);
@@ -810,7 +898,7 @@
       if (started || doc.body.getAttribute("data-tab") !== "batey") return; started = true;
       var uid = profHash();
       if (uid && S.view === "feed") { S.stack = [{ view: "feed" }]; S.view = "profile"; S.prof = null; return run(loadProfile(uid)); }
-      if (S.view === "feed") run(loadFeed());
+      if (S.view === "feed") run(S.fTab === "news" ? loadNews() : loadFeed());
     }
     root.addEventListener("hashchange", function () { var uid = profHash(); if (uid && !(S.view === "profile" && S.prof && S.prof.id === uid)) { started = true; openProfile(uid); } });
     if (root.MutationObserver) new MutationObserver(maybeStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });

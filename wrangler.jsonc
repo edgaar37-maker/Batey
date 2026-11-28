@@ -1,0 +1,11 @@
+// Publicación en Cloudflare Workers (recursos estáticos). El nombre debe coincidir
+// con el del Worker en Cloudflare. Antes de publicar, `wrangler deploy` corre el
+// comando de compilación, que deja en dist/ solo lo que la página usa.
+{
+  "name": "borinquen",
+  "compatibility_date": "2026-11-01",
+  "build": { "command": "sh scripts/cloudflare-pages.sh" },
+  "assets": { "directory": "./dist" },
+  "workers_dev": true,
+  "preview_urls": true
+}

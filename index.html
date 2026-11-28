@@ -1019,6 +1019,12 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 .govmore { align-self: flex-start; }
 .docv-msg.dark { color: var(--muted); }
 .govpend { font-size: 14px !important; }
+.eost { font-style: normal; }
+.eost-amended { color: var(--accent); }
+.eost-repealed { color: var(--muted); text-decoration: line-through; }
+.hxbtn.iggb { background: none; color: inherit; padding: 0; gap: 5px; box-shadow: none; border-bottom: 1px dotted currentColor; border-radius: 0; }
+.hxbtn.iggb:hover { background: none; color: var(--accent); }
+.hxbtn.iggb span { font-size: 12px; }
 /* ventana de cada cuerpo: más compacta */
 .hx-main:not(.v-map) .hxdlwrap { display: none; }
 .einfo.idle:empty, .emapcard .sidecol:has(> .einfo.idle:empty) { display: none; }
@@ -3259,15 +3265,22 @@ function openHx(kind, from, opts) {
   ];
   // ----- ventana del Poder Ejecutivo: leyes firmadas, vetos y órdenes ejecutivas -----
   var GOV = { tab: "laws", q: "", n: 40 };
+  // Gobernantes con órdenes ejecutivas cargadas (registro del Departamento de Estado desde 1996)
+  var EO_GOVS = ["p-rossello", "calderon", "acevedo-vila", "fortuno", "garcia-padilla", "a-rossello", "pierluisi-2019", "vazquez", "pierluisi", "gonzalez"];
   function govClose() { var o = document.querySelector(".govx"); if (o) o.remove(); document.removeEventListener("keydown", govKey, true); document.documentElement.classList.remove("hx-lock"); }
-  function govKey(e) { if (e.key === "Escape" && !document.querySelector(".docv")) { e.preventDefault(); govClose(); } }
-  function govOpen() {
-    var g = govOfTerm(ELEC.term); govClose();
+  function govKey(e) { if (e.key === "Escape" && !document.querySelector(".docv:not(.govx)")) { e.preventDefault(); govClose(); } }
+  function govOpen(gid) {
+    var g = (gid && govById[gid]) || govOfTerm(ELEC.term); govClose();
+    // Leyes y vetos solo están cargados para la gobernante del cuatrienio 2025–2029
+    GOV.g = g; GOV.full = !!g && ELEC.term === "2025" && g.id === "gonzalez";
+    if (!GOV.full) GOV.tab = "eo";
+    if (GOV.gid !== (g && g.id)) { GOV.gid = g && g.id; GOV.eo = null; GOV.eq = ""; GOV.en = 40; }
     var o = document.createElement("div"); o.className = "govx docv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", tt("govTitle"));
-    o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("govTitle")) + ' · ' + ELEC.term + '\u2013' + (+ELEC.term + 4) + '</p><h3>' + esc(g ? gname(g) : "") + '</h3><small>' + esc(tt("govSub")) + '</small></div><div class="docb"><button type="button" class="btn sm" data-govx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="govb"><p class="docv-msg dark">' + esc(tt("docLoading")) + '</p></div>';
+    o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("govTitle")) + ' · ' + (g ? esc(g.start.slice(0, 4) + '\u2013' + (g.end ? g.end.slice(0, 4) : tt("present"))) : ELEC.term) + '</p><h3>' + esc(g ? gname(g) : "") + '</h3><small>' + esc(tt(GOV.full ? "govSub" : "govSubEO")) + '</small></div><div class="docb"><button type="button" class="btn sm" data-govx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="govb"><p class="docv-msg dark">' + esc(tt("docLoading")) + '</p></div>';
     document.body.appendChild(o); document.documentElement.classList.add("hx-lock");
     o.querySelector("[data-govx]").focus(); document.addEventListener("keydown", govKey, true);
     if (!window.BateySupabase) { govFail(o); return; }
+    if (!GOV.full) { GOV.data = { laws: [], vetoes: [] }; govRender(o); return; }
     BateySupabase.gov().then(function (G) { GOV.data = G; GOV.n = 40; govRender(o); }, function () { govFail(o); });
   }
   // Índice del PDF de una ley en DOCV (se registra una sola vez por ley)
@@ -3279,7 +3292,8 @@ function openHx(kind, from, opts) {
   function govFail(o) { o.querySelector(".govb").innerHTML = '<p class="docv-msg dark">' + esc(tt("govFail")) + '</p>'; }
   function govRender(o) {
     var G = GOV.data, es = lang === "es", b = o.querySelector(".govb");
-    var tabs = [["laws", tt("govLaws", { n: G.laws.length.toLocaleString("es-PR") })], ["vetoes", tt("govVetoes", { n: G.vetoes.length })], ["eo", tt("govEO")]];
+    var tabs = (GOV.full ? [["laws", tt("govLaws", { n: G.laws.length.toLocaleString("es-PR") })], ["vetoes", tt("govVetoes", { n: G.vetoes.length })]] : [])
+      .concat([["eo", GOV.eo ? tt("govEOn", { n: GOV.eo.length.toLocaleString("es-PR") }) : tt("govEO")]]);
     var h = '<div class="govtabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" class="btn sm" role="tab" data-govtab="' + t[0] + '" aria-pressed="' + (GOV.tab === t[0]) + '">' + esc(t[1]) + '</button>'; }).join("") + '</div>';
     if (GOV.tab === "laws") {
       var q = fold(GOV.q), L = G.laws.filter(function (l) { return !q || fold(l.law + " " + l.code + " " + l.title).indexOf(q) >= 0; });
@@ -3294,31 +3308,52 @@ function openHx(kind, from, opts) {
         var k = DOCV.push(d) - 1, m = d.measure || {};
         return '<li><div><b>' + esc(d.code) + ' · ' + esc(es ? d.title_es : d.title_en) + '</b><small>' + esc(fmtDate(d.date)) + (m.status_es ? ' · ' + esc(es ? m.status_es : m.status_en) : '') + '</small></div><span class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button><a class="btn sm" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a></span></li>';
       }).join("") + '</ul>';
+    } else if (!GOV.eo) {
+      h += '<p class="docv-msg dark">' + esc(tt("docLoading")) + '</p>';
+      if (!GOV.eoLoading) {
+        GOV.eoLoading = true; var gid = GOV.gid;
+        BateySupabase.orders([gid]).then(function (E) { GOV.eoLoading = false; if (GOV.gid !== gid) return; GOV.eo = E; if (o.isConnected) govRender(o); },
+          function () { GOV.eoLoading = false; if (o.isConnected) govFail(o); });
+      }
     } else {
-      h += '<p class="note govpend">' + esc(tt("govEONote")) + '</p>';
+      var eq = fold(GOV.eq), E = GOV.eo.filter(function (x) { return !eq || fold(x.number + " " + x.title).indexOf(eq) >= 0; });
+      h += '<label class="hxq govq"><span>' + esc(tt("govFindEO")) + '</span><input type="search" class="search" data-govq value="' + esc(GOV.eq) + '" autocomplete="off"></label><p class="note">' + esc(tt("govEOList")) + ' <a href="https://www.estado.pr.gov/ordenes-ejecutivas" target="_blank" rel="noopener">' + esc(tt("govEOSrc")) + ' &#8599;</a></p>';
+      h += '<ul class="govl">' + E.slice(0, GOV.en).map(function (x) {
+        return '<li><details><summary><b>' + esc(x.number) + '</b><span>' + esc(fmtDate(x.signed)) + (x.status ? ' · <em class="eost eost-' + x.status + '">' + esc(tt("eo_" + x.status)) + '</em>' : '') + '</span></summary><p>' + esc(x.title) + '</p><p class="docb">' + eoBtns(x) + '</p></details></li>';
+      }).join("") + '</ul>';
+      if (E.length > GOV.en) h += '<button type="button" class="btn govmore" data-govmore>' + esc(tt("govMore", { n: Math.min(40, E.length - GOV.en) })) + '</button>';
+      if (!E.length) h += '<p class="note">' + esc(tt(GOV.eo.length ? "govNoneEO" : "govEOEmpty")) + '</p>';
     }
     b.innerHTML = h;
   }
+  function eoDoc(x) { if (!x.doc) return -1; if (x._k == null) x._k = DOCV.push(x.doc) - 1; return x._k; }
+  function eoBtns(x) {
+    var k = eoDoc(x);
+    return (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewEO")) + '</button><a class="btn sm" href="' + esc(docDl(x.doc)) + '" download="' + esc(x.doc.file) + '">' + esc(tt("docDl")) + '</a>' : '') +
+      (x.original ? '<a class="btn sm" href="' + esc(x.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a>' : '') +
+      (window.BateyConversaciones ? '<button type="button" class="btn sm" data-btorder="' + x.id + '">' + esc(tt("lawsTalk")) + '</button>' : '');
+  }
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t.closest) return;
-    if (t.closest("[data-gov]")) { e.preventDefault(); govOpen(); return; }
+    var gb = t.closest("[data-gov]"); if (gb) { e.preventDefault(); govOpen(gb.dataset.gov); return; }
     var o = t.closest(".govx"); if (!o) return;
     if (t.closest("[data-govx]")) { govClose(); return; }
     var tb = t.closest("[data-govtab]"); if (tb) { GOV.tab = tb.dataset.govtab; govRender(o); return; }
-    if (t.closest("[data-govmore]")) { GOV.n += 40; govRender(o); return; }
+    if (t.closest("[data-govmore]")) { if (GOV.tab === "eo") GOV.en += 40; else GOV.n += 40; govRender(o); return; }
+    var bo = t.closest("[data-btorder]"); if (bo) { govClose(); setTab("batey"); window.BateyConversaciones.openOrder(+bo.dataset.btorder); return; }
     var bl = t.closest("[data-btlaw]"); if (bl) { govClose(); setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); return; }
   });
   document.addEventListener("input", function (e) {
     if (!e.target.matches || !e.target.matches("[data-govq]")) return;
-    GOV.q = e.target.value; GOV.n = 40; var o = e.target.closest(".govx"), pos = e.target.selectionStart; govRender(o);
+    if (GOV.tab === "eo") { GOV.eq = e.target.value; GOV.en = 40; } else { GOV.q = e.target.value; GOV.n = 40; } var o = e.target.closest(".govx"), pos = e.target.selectionStart; govRender(o);
     var nq = o.querySelector("[data-govq]"); nq.focus(); try { nq.setSelectionRange(pos, pos); } catch (x) {}
   });
   function infographic() {
     var y = ELEC.term, e = +y + 4, ts = y + "-01-02", te = e + "-01-02", g0 = govOfTerm(y), sl = legById["senate-" + y], hl = legById["house-" + y];
     var govs = allGovs().filter(function (g) { return g.start < te && (!g.end || g.end > ts); }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
     var h = '<div class="igcard igtop" id="infog"><div class="ig-head"><div></div>';
-    h += '<div class="ig-rows"><div class="ig-gov"><div class="ig-gl">' + (y === "2025" && govs.length === 1 ? '<button type="button" class="hxbtn" data-gov aria-haspopup="dialog">' + esc(tt("igGov")) + '<span aria-hidden="true">&#10530;</span></button>' : esc(tt(govs.length > 1 ? "igGovs" : "igGov"))) + '</div><ul>' + (govs.length ? govs.map(function (g) {
-      return '<li><i class="sw" style="background:' + pcol(g.party) + '"></i><b>' + esc(gname(g)) + '</b>' + (govs.length > 1 ? ' <small>' + esc(g.party) + ' · ' + fmtDate(g.start) + tt("rangeTo") + (g.end ? fmtDate(g.end) : tt("present")) + '</small>' : '') + '</li>';
+    h += '<div class="ig-rows"><div class="ig-gov"><div class="ig-gl">' + (govs.length === 1 && (y === "2025" || EO_GOVS.indexOf(govs[0].id) >= 0) ? '<button type="button" class="hxbtn" data-gov="' + govs[0].id + '" aria-haspopup="dialog">' + esc(tt("igGov")) + '<span aria-hidden="true">&#10530;</span></button>' : esc(tt(govs.length > 1 ? "igGovs" : "igGov"))) + '</div><ul>' + (govs.length ? govs.map(function (g) {
+      return '<li><i class="sw" style="background:' + pcol(g.party) + '"></i>' + (govs.length > 1 && EO_GOVS.indexOf(g.id) >= 0 ? '<button type="button" class="hxbtn iggb" data-gov="' + g.id + '" aria-haspopup="dialog"><b>' + esc(gname(g)) + '</b><span aria-hidden="true">&#10530;</span></button>' : '<b>' + esc(gname(g)) + '</b>') + (govs.length > 1 ? ' <small>' + esc(g.party) + ' · ' + fmtDate(g.start) + tt("rangeTo") + (g.end ? fmtDate(g.end) : tt("present")) + '</small>' : '') + '</li>';
     }).join("") : '<li class="note">' + esc(tt("igNoGov")) + '</li>') + '</ul></div>';
     var rts = y + "-01-03", rcs = RCS.filter(function (r) { return r[3] < te && (!r[4] || r[4] > rts); });
     if (rcs.length) h += '<div class="ig-gov ig-rc"><div class="ig-gl">' + esc(tt(rcs.length > 1 ? "igRCs" : "igRC")) + '</div><ul>' + rcs.map(function (r) {

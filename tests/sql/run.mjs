@@ -195,7 +195,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json")
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -266,6 +266,34 @@ await ok("otra persona amarra la misma ley a otro tema y la ley lleva a ambos", 
 });
 await fails("la misma ley no se amarra dos veces al mismo tema", () =>
   as(U2, "insert into public.topic_links (topic_id, kind, measure_id) values ($1, 'law', $2)", [t1, law]));
+
+console.log("\nÓrdenes ejecutivas");
+await ok("cada PDF del inventario de órdenes queda en su orden, con su fuente oficial y huella", async () => {
+  const OE = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-ordenes-ejecutivas.json"), "utf8")).documentos;
+  const r = (await as(null, "select o.number, o.storage_path, o.sha256, o.bytes, s.url from public.executive_orders o join public.sources s on s.id = o.source_id where o.storage_path is not null")).rows;
+  const by = new Map(r.map((x) => [x.storage_path + "|" + x.url, x]));
+  for (const d of OE) { const x = by.get(d.ruta + "|" + d.url); if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes) throw new Error("no coincide: " + d.ruta); }
+  eq((await as(null, "select count(*)::int n from public.executive_orders where governor_id is null")).rows[0].n, 1, "sin gobernante (OE-2005-26)");
+});
+const oeSrc = (await owner("insert into public.sources (kind, title, publisher, url) values ('official', 'Orden de prueba', 'Departamento de Estado', 'https://docs.pr.gov/files/Estado/OrdenesEjecutivas/prueba.pdf') returning id")).rows[0].id;
+const oe = (await owner("insert into public.executive_orders (number, title, signed_on, status, governor_id, governor_basis, storage_path, file_name, sha256, bytes, source_id) values ('OE-PRUEBA-001', 'Orden de prueba', '2026-11-12', 'active', 'gonzalez', 'title', 'ordenes/prueba/oe-prueba-001.pdf', 'prueba.pdf', repeat('b', 64), 10, $1) returning id", [oeSrc])).rows[0].id;
+await ok("las órdenes ejecutivas se leen sin sesión, con su gobernante", async () => {
+  eq((await as(null, "select governor_id from public.executive_orders where id = $1", [oe])).rows[0].governor_id, "gonzalez", "gobernante");
+});
+await fails("nadie escribe directamente en las órdenes ejecutivas", () =>
+  as(E, "update public.executive_orders set title = 'otra' where id = $1", [oe]));
+await fails("una orden sin un gobernante conocido se rechaza", () =>
+  owner("insert into public.executive_orders (number, title, signed_on, governor_id, governor_basis, source_id) values ('OE-X', 'Orden', '2026-01-01', 'nadie', 'date', $1)", [oeSrc]));
+await ok("se abre un tema amarrado a una orden ejecutiva y se amarra a otro", async () => {
+  const t = (await as(U, "select public.create_topic(p_title => 'Emergencia por la sequía', p_order_id => $1) id", [oe])).rows[0].id;
+  eq((await as(null, "select kind, order_id from public.topic_links where topic_id = $1", [t])).rows, [{ kind: "order", order_id: oe }], "enlace a la orden");
+  await as(U2, "insert into public.topic_links (topic_id, kind, order_id) values ($1, 'order', $2)", [t3, oe]);
+  eq((await as(null, "select count(*)::int n from public.topic_links where order_id = $1", [oe])).rows[0].n, 2, "temas de la orden");
+});
+await fails("la misma orden no se amarra dos veces al mismo tema", () =>
+  as(U2, "insert into public.topic_links (topic_id, kind, order_id) values ($1, 'order', $2)", [t3, oe]));
+await fails("un enlace de orden no lleva ley", () =>
+  as(U2, "insert into public.topic_links (topic_id, kind, order_id, measure_id) values ($1, 'order', $2, $3)", [t2, oe, law]));
 
 await fails("sin sesión no se comenta", () => as(null, "insert into public.comments (topic_id, body) values ($1, 'Hola')", [t1]));
 await ok("se comenta un tema y la prioridad la calcula la base", async () => {

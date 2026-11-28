@@ -32,6 +32,8 @@
 - Votaciones de las leyes: `.github/workflows/votos-sutra.yml` (GitHub sí alcanza SUTRA) baja cada PDF de votación final con `scripts/sutra_votos.py` y guarda su texto (y OCR) en `data/fuentes/votos-texto/`; `scripts/extraer_votos.py` lee el voto de cada legislador (solo lo que cuadra con los totales oficiales) y `scripts/generar-votos.mjs` genera la migración.
 - `data/supabase.js`: lee de Supabase los integrantes y votos del cuatrienio 2025–2029 y los aplica sobre `PR_DATA`; si no responde en 5 s, la página usa `data/data.js`. `npm run comparar:supabase` muestra diferencias entre ambos.
 
+- Publicación: Cloudflare Pages (proyecto `borinquen`), conectado a `main`. Compila con `sh scripts/cloudflare-pages.sh` y publica `dist/` (solo `index.html`, `data/` y `vendor/`). Cada rama recibe una vista previa en `<rama>.borinquen.pages.dev`.
+
 ## Seguridad (para el backend)
 - Nunca poner claves, contraseñas ni tokens en el repositorio; usar variables de entorno.
 - Única excepción: la clave **publicable** de Supabase (`sb_publishable_…`) en `data/supabase.js`. Es pública por diseño (va en el navegador) y solo permite lo que las reglas de la base de datos dejan al público: leer. Nunca la `service_role`.

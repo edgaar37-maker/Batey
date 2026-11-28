@@ -116,6 +116,14 @@
     ".bt-q details p { margin: 4px 0 0 !important; font-size: 13px; }",
     ".bt-qbanner { display: flex; flex-direction: column; gap: 8px; background: var(--c-FFF8E1, #FFF8E1); border: 1px solid var(--c-E3CF7A, #E3CF7A); border-radius: 8px; padding: 10px 12px; }",
     ".bt-qbanner p { margin: 0 !important; font-size: 14px; }",
+    ".bt-ws { display: flex; flex-direction: column; gap: 10px; }",
+    ".bt-lock { display: flex; gap: 8px; background: var(--c-EEF1F5, #EEF1F5); border: 1px solid var(--c-CFD7E3, #CFD7E3); border-radius: 8px; padding: 8px 10px; font-size: 13px !important; color: var(--ink2) !important; margin: 0 !important; }",
+    ".bt-idea { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }",
+    ".bt-idea h3 { margin: 0; font-size: 16px; font-weight: 600; font-family: var(--f-sans); letter-spacing: 0; text-transform: none; color: var(--ink); }",
+    ".bt-idea .bt-im { font-size: 12px; color: var(--muted); }",
+    ".bt-notes { margin: 0 !important; font-size: 14px; line-height: 1.45; white-space: pre-wrap; background: var(--c-FFFDF3, #FFFDF3); border: 1px dashed var(--c-D8CFA8, #D8CFA8); border-radius: 6px; padding: 7px 9px; color: var(--ink2); }",
+    ".bt-pa { display: flex; flex-direction: column; gap: 4px; }",
+    ".bt-pa .bt-row select { font: inherit; font-size: 12.5px; padding: 4px 6px; border: 1px solid var(--rule2); border-radius: 6px; background: var(--card); color: var(--ink2); max-width: 55%; }",
     ".bt-lk { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--c-9FB3CC, #9FB3CC); background: var(--c-E4EBF4, #E4EBF4); color: var(--link); text-decoration: none; cursor: pointer; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
     ".bt-lk:hover { text-decoration: underline; } .bt-lk:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }",
     ".bt-lk.ev { background: var(--bg); border-color: var(--rule2); color: var(--ink2); }",
@@ -173,6 +181,11 @@
       nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios", active: "Actividad: {d}",
       kLaw: "Ley", kOrder: "Orden ejecutiva", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
       back: "Volver", more: "Ver {n} más",
+      wsTab: "🔒 Mi taller", wsLock: "Solo usted ve su taller. Nada se publica hasta que lo lleve a El Batey.",
+      wsNewIdea: "Nueva idea", wsIdeaT: "Título de la idea", wsNotes: "Notas (opcional)", wsSave: "Guardar", wsEdit: "Editar", wsDel: "Borrar",
+      wsDelQ: "¿Borrar esta idea? Sus pasajes se quedan en el taller, sin idea.", wsToTopic: "Abrir tema en El Batey", wsCite: "Citar en El Batey",
+      wsMove: "Mover a…", wsNoIdea: "Sin idea", wsLoose: "Pasajes sin idea", wsRemove: "Quitar", wsEmpty: "Su taller está vacío. Abra una ley, seleccione un pasaje y toque «Guardar en mi taller», o anote una idea.",
+      wsMeta: "{n} pasajes · editada {d}", wsMeta1: "1 pasaje · editada {d}", wsMeta0: "Sin pasajes · editada {d}", wsErrT: "Escriba un título.",
       qPage: "pág. {p}", qOpen: "Ver en la ley ↗", qOcr: "Texto aproximado (leído por OCR)", qRemove: "Quitar la cita ×",
       qReady: "Pasaje listo para citar. Elija una conversación sobre esta ley o abra una nueva; la cita irá en su comentario.", qDrop: "Descartar la cita",
       qNote: "Una cita por comentario. Se muestra la imagen del documento oficial.", qGone: "La cita no se pudo mostrar; abra el documento oficial.",
@@ -229,6 +242,11 @@
       nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments", active: "Active: {d}",
       kLaw: "Law", kOrder: "Executive order", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
       back: "Back", more: "Show {n} more",
+      wsTab: "🔒 My workshop", wsLock: "Only you see your workshop. Nothing is published until you take it to El Batey.",
+      wsNewIdea: "New idea", wsIdeaT: "Idea title", wsNotes: "Notes (optional)", wsSave: "Save", wsEdit: "Edit", wsDel: "Delete",
+      wsDelQ: "Delete this idea? Its passages stay in the workshop, without an idea.", wsToTopic: "Start a topic in El Batey", wsCite: "Quote in El Batey",
+      wsMove: "Move to…", wsNoIdea: "No idea", wsLoose: "Passages without an idea", wsRemove: "Remove", wsEmpty: "Your workshop is empty. Open a law, select a passage and tap «Save to my workshop», or jot down an idea.",
+      wsMeta: "{n} passages · edited {d}", wsMeta1: "1 passage · edited {d}", wsMeta0: "No passages · edited {d}", wsErrT: "Write a title.",
       qPage: "p. {p}", qOpen: "View in the law ↗", qOcr: "Approximate text (OCR)", qRemove: "Remove quote ×",
       qReady: "Passage ready to quote. Pick a conversation about this law or start a new one; the quote goes in your comment.", qDrop: "Discard the quote",
       qNote: "One quote per comment. It shows the image of the official document.", qGone: "The quote could not be shown; open the official document.",
@@ -295,7 +313,7 @@
     view: "feed",            // feed | topic | law | new | log | profile
     pueblo: store("bt-pueblo") || "",
     q: "", limit: 30, feed: [], links: {},
-    quote: null, qs: [],
+    quote: null, qs: [], ws: null, wsForm: null,
     fTab: store("bt-ftab") === "news" ? "news" : "topics", news: null, newsLimit: 30, docs: [],
     topic: null, comments: [], mine: {},
     law: null, lawTopics: [],
@@ -371,6 +389,16 @@
   }
   var CMT_SEL = "comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles!comments_author_id_fkey(display_name)";
   var QUOTE_SEL = ",quote_path,quote_page,quote_box,quote_text,qdoc:measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(id,code,law_number))";
+  // Mi taller: ideas y pasajes privados (las reglas de la base solo dejan ver los propios)
+  var QDOC = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(id,code,law_number))";
+  function loadWorkshop() {
+    return Promise.all([
+      rest("workshop_ideas?select=id,title,notes,updated_at&order=updated_at.desc&limit=300"),
+      rest("workshop_passages?select=id,idea_id,doc_path,page,box,text,note,created_at,qdoc:" + QDOC + "&order=created_at.desc&limit=2000")
+    ]).then(function (r) {
+      S.ws = { ideas: r[0], passages: r[1].map(function (p) { var q = quoteObj({ qdoc: p.qdoc, quote_path: p.doc_path, quote_page: p.page, quote_box: p.box, quote_text: p.text }); q.id = p.id; q.idea = p.idea_id; return q; }) };
+    });
+  }
   function loadTopic(id) {
     var u = me();
     return Promise.all([
@@ -643,7 +671,7 @@
     var m = c.qdoc && c.qdoc.measures;
     if (!d && c.quote_path && B) d = { url: B.config.docs + "/" + c.quote_path.split("/").map(encodeURIComponent).join("/"), path: c.quote_path, title_es: "", title_en: "" };
     if (d && m) d.measure = m;
-    return d ? { doc: d, page: c.quote_page, box: c.quote_box, text: c.quote_text, measure: m } : null;
+    return d ? { doc: d, path: c.quote_path, page: c.quote_page, box: c.quote_box, text: c.quote_text, measure: m } : null;
   }
   function quoteHtml(q, removable) {
     var k = S.qs.push(q) - 1, m = q.measure || (q.doc && q.doc.measure) || {}, lbl = (m.law_number ? t("law", { n: m.law_number }) : m.code) || (q.doc && (lang() === "en" ? q.doc.title_en : q.doc.title_es)) || "";
@@ -769,6 +797,36 @@
       '<span class="bt-hm">' + esc(c.topic_municipality || t("pais")) + (c.source_url ? " · " + esc(c.source_tier === 2 ? t("tierOfficial") : t("tierOther")) + " · " + esc(host(c.source_url)) : "") +
       (c.useful_count ? " · " + esc(t("usefulN", { n: nfmt(c.useful_count) })) : "") + "</span></div></li>";
   }
+  function wsPassage(q) {
+    var I = S.ws.ideas, opts = '<option value="">' + esc(t("wsMove")) + "</option>" + (q.idea ? '<option value="0">' + esc(t("wsNoIdea")) + "</option>" : "") +
+      I.filter(function (i) { return i.id !== q.idea; }).map(function (i) { return '<option value="' + i.id + '">' + esc(i.title) + "</option>"; }).join("");
+    return '<div class="bt-pa">' + quoteHtml(q, false) + '<div class="bt-row"><button type="button" class="btn" data-act="wscite" data-id="' + q.id + '">' + esc(t("wsCite")) + "</button>" +
+      (I.length ? '<select data-wsmove="' + q.id + '" aria-label="' + esc(t("wsMove")) + '">' + opts + "</select>" : "") +
+      '<button type="button" class="bt-link" data-act="wsrm" data-id="' + q.id + '">' + esc(t("wsRemove")) + "</button></div></div>";
+  }
+  function wsForm(i) {
+    return '<form class="bt-form" data-form="idea"' + (i ? ' data-id="' + i.id + '"' : "") + '><label class="sr" for="wsT">' + esc(t("wsIdeaT")) + '</label><input id="wsT" name="title" maxlength="140" placeholder="' + esc(t("wsIdeaT")) + '" value="' + esc(i ? i.title : "") + '" required>' +
+      '<label class="sr" for="wsN">' + esc(t("wsNotes")) + '</label><textarea id="wsN" name="notes" rows="4" maxlength="5000" placeholder="' + esc(t("wsNotes")) + '">' + esc(i ? i.notes || "" : "") + "</textarea>" +
+      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("wsSave")) + '</button><button type="button" class="bt-link" data-act="wscancel">' + esc(t("cancel")) + '</button></div><p class="bt-err" role="alert" hidden></p></form>';
+  }
+  function workshopHtml() {
+    if (S.error) return failBox();
+    if (!S.ws) return loadingP();
+    var W = S.ws, by = {};
+    W.passages.forEach(function (q) { (by[q.idea || 0] = by[q.idea || 0] || []).push(q); });
+    var h = '<div class="bt-ws"><p class="bt-lock"><span aria-hidden="true">🔒</span><span>' + esc(t("wsLock")) + "</span></p>";
+    h += S.wsForm === "new" ? wsForm(null) : '<button type="button" class="btn primary bt-new" data-act="wsnew">+ ' + esc(t("wsNewIdea")) + "</button>";
+    if (!W.ideas.length && !W.passages.length) h += '<p class="bt-muted">' + esc(t("wsEmpty")) + "</p>";
+    W.ideas.forEach(function (i) {
+      if (S.wsForm === i.id) { h += wsForm(i); return; }
+      var ps = by[i.id] || [], d = fmtDate(i.updated_at), meta = ps.length === 0 ? t("wsMeta0", { d: d }) : ps.length === 1 ? t("wsMeta1", { d: d }) : t("wsMeta", { n: nfmt(ps.length), d: d });
+      h += '<section class="bt-idea"><h3>' + esc(i.title) + '</h3><span class="bt-im">' + esc(meta) + "</span>" + (i.notes ? '<p class="bt-notes">' + esc(i.notes) + "</p>" : "") +
+        ps.map(wsPassage).join("") +
+        '<div class="bt-row"><button type="button" class="btn primary" data-act="wstopic" data-id="' + i.id + '">' + esc(t("wsToTopic")) + '</button><button type="button" class="btn" data-act="wsedit" data-id="' + i.id + '">' + esc(t("wsEdit")) + '</button><button type="button" class="bt-link" data-act="wsdel" data-id="' + i.id + '">' + esc(t("wsDel")) + "</button></div></section>";
+    });
+    if ((by[0] || []).length) h += '<p class="bt-sec">' + esc(t("wsLoose")) + "</p>" + by[0].map(wsPassage).join("");
+    return h + "</div>";
+  }
   function viewProfile() {
     if (S.error) return backBar() + failBox();
     if (!S.prof) return backBar() + loadingP();
@@ -776,12 +834,13 @@
     if (!p) return backBar() + '<p class="bt-muted">' + esc(t("profGone")) + "</p>";
     var name = p.display_name || "—", ini = (name.trim().match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
     var meta = [p.municipality, p.created_at ? t("since", { d: fmtDate(p.created_at) }) : ""].filter(Boolean).join(" · ");
-    var tab = S.profTab === "topics" ? "topics" : "comments";
-    var seg = '<div class="bt-seg seg" role="group">' + [["comments", "profComments"], ["topics", "profTopics"]].map(function (k) {
+    var own = u && u.id === p.id, tab = S.profTab === "topics" ? "topics" : S.profTab === "taller" && own ? "taller" : "comments";
+    var seg = '<div class="bt-seg seg" role="group">' + [["comments", "profComments"], ["topics", "profTopics"]].concat(own ? [["taller", "wsTab"]] : []).map(function (k) {
       return '<button type="button" data-act="ptab" data-tab="' + k[0] + '" aria-pressed="' + (tab === k[0]) + '"' + (tab === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
     }).join("") + "</div>";
-    var list = P[tab], total = tab === "topics" ? p.topics : p.comments, body;
-    if (!list.length) body = '<p class="bt-muted">' + esc(t(tab === "topics" ? "profNoTopics" : "profNoComments")) + "</p>";
+    var list = P[tab] || [], total = tab === "topics" ? p.topics : p.comments, body;
+    if (tab === "taller") body = workshopHtml();
+    else if (!list.length) body = '<p class="bt-muted">' + esc(t(tab === "topics" ? "profNoTopics" : "profNoComments")) + "</p>";
     else body = (tab === "topics" ? '<ul class="bt-tl">' + list.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>"
       : '<ul class="bt-hist">' + list.map(histComment).join("") + "</ul>") +
       (total > list.length ? '<button type="button" class="btn bt-more" data-act="pmore">' + esc(t("more", { n: nfmt(Math.min(30, total - list.length)) })) + "</button>" : "");
@@ -792,7 +851,7 @@
       '<div class="bt-stats"><span><b>' + esc(nfmt(p.comments || 0)) + "</b>" + esc(t("profComments")) + "</span><span><b>" + esc(nfmt(p.topics || 0)) + "</b>" + esc(t("profTopics")) + "</span></div>" +
       '<div class="bt-pacts"><button type="button" class="bt-link" data-act="plink">' + esc(S.copied ? t("copied") : t("copyLink")) + "</button>" +
       (u && u.id === p.id ? '<button type="button" class="bt-link" data-act="pedit">' + esc(t("editMine")) + "</button>" : "") + "</div></header>" +
-      seg + body + '<p class="bt-note">' + esc(t("profNote")) + "</p></section>" + foot();
+      seg + body + (tab === "taller" ? "" : '<p class="bt-note">' + esc(t("profNote")) + "</p>") + "</section>" + foot();
   }
   function viewLog() {
     var body = S.error ? failBox() : S.loading ? loadingP() :
@@ -859,11 +918,12 @@
   function openLaw(id) { S.law = null; return go("law", loadLaw(id)); }
   function openOrder(id) { S.order = null; return go("order", loadOrder(id)); }
   function openProfile(uid) { S.prof = null; S.profTab = "comments"; S.profLimit = 30; S.copied = false; return go("profile", loadProfile(uid)); }
-  function newDraft(law, order) {
+  function newDraft(law, order, pre) {
     S.pueblo = store("bt-pueblo") || "";
     S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : order ? order.number : "", summary: "", scope: S.pueblo ? "pueblo" : "pais", muni: S.pueblo,
       tie: law ? "law" : order ? "order" : "none", law: law || null, lawq: "",
       order: order ? { id: order.id, number: order.number, signed_on: order.signed } : null, orderq: "" };
+    if (pre) { S.draft.title = pre.title; S.draft.summary = pre.summary; }
     return go("new", loadMeasures());
   }
 
@@ -893,6 +953,20 @@
         S.stack = [{ view: "feed" }]; S.view = "topic"; S.topic = null; S.draft = null;
         return run(loadTopic(id));
       }, function (e) { btn.disabled = false; btn.textContent = t("create"); showErr(f, errMsg(e)); });
+  }
+  function submitIdea(f) {
+    var title = f.title.value.trim(), notes = f.notes.value.trim() || null, id = f.dataset.id;
+    if (!title) return showErr(f, t("wsErrT"));
+    f.querySelector("[type=submit]").disabled = true;
+    (id ? rest("workshop_ideas?id=eq." + id, { method: "PATCH", body: { title: title, notes: notes }, prefer: "return=minimal" })
+        : rest("workshop_ideas", { method: "POST", body: { title: title, notes: notes }, prefer: "return=minimal" }))
+      .then(function () { S.wsForm = null; return loadWorkshop(); }).then(render, function (e) { f.querySelector("[type=submit]").disabled = false; showErr(f, errMsg(e)); });
+  }
+  // Desde el visor: guardar un pasaje en el taller propio
+  function savePassage(q) {
+    if (!me()) { var A = auth(); if (A && A.signIn) A.signIn(); return Promise.reject(new Error(t("errSignIn"))); }
+    return rest("workshop_passages", { method: "POST", body: { doc_path: q.path, page: q.page, box: q.box, text: q.text.slice(0, 300) }, prefer: "return=minimal" })
+      .then(function () { if (S.ws) return loadWorkshop().then(render); });
   }
   function submitTie(f) {
     syncDraft();
@@ -951,7 +1025,21 @@
       case "picko": S.draft.order = (S.orderHits || []).filter(function (o) { return o.id === id; })[0] || null; return render();
       case "unpicko": S.draft.order = null; S.orderHits = null; render(); return findOrders(S.draft.orderq);
       case "profile": return openProfile(target.dataset.uid);
-      case "ptab": S.profTab = target.dataset.tab; return render();
+      case "ptab": S.profTab = target.dataset.tab; render(); if (S.profTab === "taller") { S.error = null; return loadWorkshop().then(render, function (e) { S.error = errMsg(e); render(); }); } return;
+      case "wsnew": S.wsForm = "new"; render(); var wt = el.querySelector("#wsT"); if (wt) wt.focus(); return;
+      case "wsedit": S.wsForm = id; return render();
+      case "wscancel": S.wsForm = null; return render();
+      case "wsdel":
+        if (root.confirm && !root.confirm(t("wsDelQ"))) return;
+        return rest("workshop_ideas?id=eq." + id, { method: "DELETE" }).then(loadWorkshop).then(render, function (e) { S.error = errMsg(e); render(); });
+      case "wsrm": return rest("workshop_passages?id=eq." + id, { method: "DELETE" }).then(loadWorkshop).then(render, function (e) { S.error = errMsg(e); render(); });
+      case "wscite": var wq = S.ws.passages.filter(function (x) { return x.id === id; })[0]; if (!wq || !wq.measure) return; S.quote = wq; S.stack = [{ view: "feed" }]; return openLaw(wq.measure.id);
+      case "wstopic":
+        var wi = S.ws.ideas.filter(function (x) { return x.id === id; })[0], wps = S.ws.passages.filter(function (x) { return x.idea === id; });
+        if (!wi) return;
+        S.quote = wps[0] || null;
+        var wl = wps[0] && wps[0].measure ? { id: wps[0].measure.id, code: wps[0].measure.code, law_number: wps[0].measure.law_number, title_es: "" } : null;
+        return newDraft(wl, null, { title: wi.title.slice(0, 140), summary: (wi.notes || "").slice(0, 600) });
       case "pmore": S.profLimit += 30; return loadProfile(S.prof.id).then(render, function (e) { S.error = errMsg(e); render(); });
       case "pedit": var tb = doc.querySelector('.tabbar [data-tab="user"]'); if (tb) tb.click(); return;
       case "plink":
@@ -1009,6 +1097,11 @@
       if (e.target.id === "btOrdQ") { S.draft.orderq = e.target.value; return findOrders(e.target.value); }
     });
     el.addEventListener("change", function (e) {
+      var mv = e.target.dataset && e.target.dataset.wsmove;
+      if (mv && e.target.value !== "") {
+        var to = +e.target.value || null; e.target.disabled = true;
+        return rest("workshop_passages?id=eq." + mv, { method: "PATCH", body: { idea_id: to }, prefer: "return=minimal" }).then(loadWorkshop).then(render, function (er) { S.error = errMsg(er); render(); });
+      }
       var n = e.target.name;
       if (S.draft && (n === "scope" || n === "tie")) { syncDraft(); S.draft[n] = e.target.value; render(); if (n === "tie" && e.target.value === "law") loadMeasures().then(render, render); if (n === "tie" && e.target.value === "order" && !S.draft.order) { S.orderHits = null; render(); findOrders(S.draft.orderq); } }
     });
@@ -1017,6 +1110,7 @@
       if (f.dataset.form === "post") post(f);
       else if (f.dataset.form === "topic") submitTopic(f);
       else if (f.dataset.form === "tie") submitTie(f);
+      else if (f.dataset.form === "idea") submitIdea(f);
       else submitReason(f);
     });
     if (root.MutationObserver) new MutationObserver(render).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -1044,6 +1138,7 @@
     // Perfil público de una persona (id de su cuenta)
     openProfile: function (uid) { S.stack = []; S.view = "feed"; return openProfile(uid); },
     // Desde el visor de PDF: un pasaje seleccionado queda listo para citarlo en una conversación de esa ley
+    save: savePassage,
     cite: function (q) { S.quote = q; S.stack = []; S.view = "feed"; return openLaw(q.measure.id); },
     _state: S
   };

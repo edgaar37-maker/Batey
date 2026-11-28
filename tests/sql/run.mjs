@@ -446,6 +446,41 @@ await ok("la línea de tiempo trae el nombre de quien abrió el tema", async () 
   eq((await as(null, "select created_by_name n from public.topic_feed where id = $1", [t2])).rows[0].n, "Vecina", "autora");
 });
 
+console.log("\nMi taller (privado)");
+let wi, wp;
+await ok("una persona guarda una idea y un pasaje en su taller", async () => {
+  wi = (await as(U, "insert into public.workshop_ideas (title, notes) values ('Permisos', 'Comparar leyes') returning id")).rows[0].id;
+  wp = (await as(U, "insert into public.workshop_passages (idea_id, doc_path, page, box, text) values ($1, $2, 1, '{500,1000,9000,600}', 'Pasaje guardado') returning id, owner_id", [wi, qp])).rows[0];
+  eq(wp.owner_id, U, "dueño"); wp = wp.id;
+});
+await ok("nadie más ve el taller de otra persona", async () => {
+  eq((await as(U2, "select count(*)::int n from public.workshop_ideas")).rows[0].n, 0, "ideas ajenas");
+  eq((await as(U2, "select count(*)::int n from public.workshop_passages")).rows[0].n, 0, "pasajes ajenos");
+  eq((await as(M, "select count(*)::int n from public.workshop_passages")).rows[0].n, 0, "ni moderación");
+});
+await fails("sin sesión no se lee ningún taller", () => as(null, "select * from public.workshop_ideas"));
+await ok("otra persona no puede cambiar ni borrar lo ajeno", async () => {
+  await as(U2, "update public.workshop_ideas set title = 'X' where id = $1", [wi]);
+  await as(U2, "delete from public.workshop_passages where id = $1", [wp]);
+  eq((await as(U, "select title from public.workshop_ideas where id = $1", [wi])).rows[0].title, "Permisos", "idea intacta");
+  eq((await as(U, "select count(*)::int n from public.workshop_passages where id = $1", [wp])).rows[0].n, 1, "pasaje intacto");
+});
+await fails("un pasaje no se mete en la idea de otra persona", async () => {
+  const w2 = (await as(U2, "insert into public.workshop_ideas (title) values ('Mía') returning id")).rows[0].id;
+  await as(U, "update public.workshop_passages set idea_id = $1 where id = $2", [w2, wp]);
+}, "no existe en su taller");
+await fails("un pasaje de más de 300 caracteres se rechaza", () =>
+  as(U, "insert into public.workshop_passages (doc_path, page, box, text) values ($1, 1, '{0,0,100,100}', repeat('a', 301))", [qp]));
+await ok("el texto del pasaje no se reescribe; la nota sí", async () => {
+  await as(U, "update public.workshop_passages set note = 'Revisar' where id = $1", [wp]);
+  eq((await as(U, "select note from public.workshop_passages where id = $1", [wp])).rows[0].note, "Revisar", "nota");
+});
+await fails("el texto guardado no se puede cambiar", () => as(U, "update public.workshop_passages set text = 'Otro' where id = $1", [wp]));
+await ok("borrar una idea deja sus pasajes sin idea", async () => {
+  await as(U, "delete from public.workshop_ideas where id = $1", [wi]);
+  eq((await as(U, "select idea_id from public.workshop_passages where id = $1", [wp])).rows[0].idea_id, null, "sin idea");
+});
+
 console.log("\nEliminar cuenta");
 await ok("una persona elimina su propia cuenta y el historial se conserva", async () => {
   await as(E, "select public.delete_my_account()");

@@ -31,6 +31,8 @@
 - Documentos oficiales (PDF): inventario verificado en `data/fuentes/documentos-*.json` (URL oficial + SHA-256), generado con `scripts/sutra_documentos.py --manifiesto`; la migración se genera con `scripts/generar-documentos.mjs`. El PDF de cada ley firmada (`data/fuentes/documentos-leyes-2025.json`) se localiza con `scripts/sutra-leyes-pdf.navegador.js` en un navegador (SUTRA no responde desde la nube) y se convierte con `scripts/manifiesto_leyes.py`. Al fusionar en `main`, `.github/workflows/documentos.yml` sube la copia exacta al bucket `documentos` de Supabase Storage (secreto `SUPABASE_SECRET_KEY` en GitHub; nunca en el repositorio). La página los muestra con PDF.js (`vendor/pdfjs/`).
 - `data/supabase.js`: lee de Supabase los integrantes y votos del cuatrienio 2025–2029 y los aplica sobre `PR_DATA`; si no responde en 5 s, la página usa `data/data.js`. `npm run comparar:supabase` muestra diferencias entre ambos.
 
+- Publicación: Cloudflare Pages (proyecto `borinquen`), conectado a `main`. Compila con `sh scripts/cloudflare-pages.sh` y publica `dist/` (solo `index.html`, `data/` y `vendor/`). Cada rama recibe una vista previa en `<rama>.borinquen.pages.dev`.
+
 ## Seguridad (para el backend)
 - Nunca poner claves, contraseñas ni tokens en el repositorio; usar variables de entorno.
 - Única excepción: la clave **publicable** de Supabase (`sb_publishable_…`) en `data/supabase.js`. Es pública por diseño (va en el navegador) y solo permite lo que las reglas de la base de datos dejan al público: leer. Nunca la `service_role`.

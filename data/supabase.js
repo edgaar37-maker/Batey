@@ -177,6 +177,6 @@
     return votesCache[code];
   }
 
-  root.BateySupabase = { load: load, gov: gov, votes: votes, config: CONFIG };
+  root.BateySupabase = { load: load, gov: gov, votes: votes, docObj: docObj, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

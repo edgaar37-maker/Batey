@@ -2379,6 +2379,8 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       docRender(d, o);
     }
   }
+  // Para otros módulos (El Batey · Novedades): abrir un PDF oficial en este visor
+  window.BorinquenDocs = { open: docOpen };
   // Dibuja el PDF con PDF.js (vendor/pdfjs): funciona igual en Safari, Chrome de Android y la app.
   var PDFJS = null;
   function pdfjs() {

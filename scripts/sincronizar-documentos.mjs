@@ -77,6 +77,23 @@ async function existeR2(d) {
 async function verificadoR2(d) {
   try { return sha(await intentar(() => bajar(publicaR2(d)), 3)) === d.sha256; } catch { return false; }
 }
+// r2.dev limita las descargas seguidas: una falla en la pasada en paralelo no prueba que la copia falte.
+// Los que fallan se vuelven a comprobar uno a uno, con espera; solo cuenta como malo lo que sigue fallando.
+async function comprobarR2(lista) {
+  const malos = [];
+  await enParalelo(lista, 6, async (d) => { if (!(await verificadoR2(d))) malos.push(d); });
+  const siguen = [];
+  for (const d of malos) {
+    let ok = false;
+    for (let i = 1; i <= 4 && !ok; i++) {
+      await sleep(5000 * i);
+      try { const b = await bajar(publicaR2(d)); ok = sha(b) === d.sha256; if (!ok) break; }
+      catch (e) { console.log(`  … ${d.ruta}: ${e.message.replace(/ al descargar .*/, "")} (intento ${i})`); }
+    }
+    if (!ok) siguen.push(d.ruta);
+  }
+  return siguen;
+}
 
 // Firma AWS Signature V4 (API S3 de R2) para un PUT con el SHA-256 ya conocido.
 function hmac(k, s) { return createHmac("sha256", k).update(s).digest(); }
@@ -119,16 +136,15 @@ if (MODO === "verificar") {
   });
   console.log(`${subidos} subidos a R2 y verificados, ${presentes} ya estaban, ${docs.length} en total.`);
 } else if (MODO === "verificar-r2") {
-  const malos = [];
-  await enParalelo(docs, 6, async (d) => { if (!(await verificadoR2(d))) malos.push(d.ruta); });
+  const malos = await comprobarR2(docs);
   malos.forEach((r) => console.log(`  ✗ ${r}`));
   console.log(`${docs.length - malos.length} de ${docs.length} copias en R2 coinciden con su huella.`);
   if (malos.length) process.exit(1);
 } else {
   if (!SUPABASE_SECRET_KEY) { console.log("Falta SUPABASE_SECRET_KEY."); process.exit(1); }
   const auth = { apikey: SUPABASE_SECRET_KEY, Authorization: `Bearer ${SUPABASE_SECRET_KEY}` };
-  const listos = [], malos = [];
-  await enParalelo(docs, 6, async (d) => { (await verificadoR2(d) ? listos : malos).push(d.ruta); });
+  const malos = await comprobarR2(docs);
+  const listos = docs.map((d) => d.ruta).filter((r) => !malos.includes(r));
   if (malos.length) { malos.forEach((r) => console.log(`  ✗ falta o no coincide en R2: ${r}`)); console.log("No se borra nada de Supabase hasta que R2 tenga todas las copias."); process.exit(1); }
   let borrados = 0;
   for (let i = 0; i < listos.length; i += 100) {

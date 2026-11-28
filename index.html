@@ -1048,7 +1048,13 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 /* pestaña Cuenta */
 .usr { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
 .usr > header h2 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(36px, 9vw, 52px); line-height: 1.05; margin: 0; letter-spacing: -.02em; color: var(--ink); }
-.usr > header { padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.usr > header { padding-bottom: 10px; border-bottom: 1px solid var(--ink); display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.usr > header .uback { flex-basis: 100%; }
+.usr > header .uback .btn { margin-bottom: 4px; }
+.usr .ugear { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.usr .ugear svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.usr .uset { display: flex; flex-direction: column; gap: 14px; }
+.usr .uset[hidden], .usr .bt-mine[hidden] { display: none !important; }
 .usr .ucard { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 .usr .ucard h3 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .usr .ucard p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink2); }
@@ -1059,8 +1065,8 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 .usr .useg button + button { border-left: 1px solid var(--rule2); }
 .usr .useg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
 .usr .useg button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
-.usr select { font: inherit; font-size: 15px; padding: 9px 10px; width: 100%; box-sizing: border-box; }
-.usr ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.usr .ucard select { font: inherit; font-size: 15px; padding: 9px 10px; width: 100%; box-sizing: border-box; }
+.usr .ucard ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
 .usr .ufield { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink2); }
 .usr .ufield input { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: var(--card); border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
 .usr .ufield input:focus { outline: 2px solid var(--link); outline-offset: 0; border-color: var(--navy); }
@@ -1162,8 +1168,13 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     <p data-i18n="bateyP">A space for citizens to talk about laws, legislators and municipalities, with priority for comments that cite reputable sources.</p>
   </section>
 
-  <!-- Cuenta: acceso, idioma y preferencias (lo llena el bloque «Pestaña Cuenta» del script) -->
-  <section class="usr tab-user" id="cuenta" aria-labelledby="usrT"></section>
+  <!-- Cuenta: el perfil propio (comentarios, temas y Mi taller, lo llena data/batey-conversaciones.js)
+       y, tras el botón «Ajustes», el acceso, el idioma y las preferencias (bloque «Pestaña Cuenta» del script) -->
+  <section class="usr tab-user" id="cuenta" aria-labelledby="usrT">
+    <header class="uhead"></header>
+    <div class="batey bt-mine" id="miPerfil"></div>
+    <div class="uset" id="usrSet" hidden></div>
+  </section>
 
   <div class="ecowin" id="ecowin" role="dialog" aria-modal="true" aria-labelledby="ecoT" hidden>
   <div class="ecohead"><div><p class="eyebrow" data-i18n="ecoEyebrow">History and economy</p><h2 id="ecoT" data-i18n="ecoTitle">Puerto Rico's economic and political timeline</h2></div><button class="btn" type="button" id="ecoClose" data-i18n="ecoClose">Close ×</button></div>
@@ -3703,12 +3714,13 @@ function openHx(kind, from, opts) {
       else { note = { kind: "err", text: tt("acctE_" + (a.code || "other")) }; open(A.state().signedIn ? "account" : "signin"); }
     });
   })();
-  // Pestaña Cuenta: acceso, nombre, idioma, pueblo y pestaña de inicio.
+  // Pestaña Cuenta: muestra el perfil propio; el botón «Ajustes» abre acceso, nombre, idioma, apariencia, pueblo y pestaña de inicio.
   // Los cambios de nombre, perfil público, pueblo y pestaña de inicio quedan pendientes hasta pulsar «Guardar cambios».
   (function () {
     var box = document.getElementById("cuenta"), A = window.BateyAuth;
-    Object.assign(UI.es, { usrTheme: "Apariencia", usrThemeP: "«Sistema» sigue el modo claro u oscuro de su teléfono o computadora.", usrThemeSys: "Sistema", usrThemeLight: "Claro", usrThemeDark: "Oscuro", usrProfile: "Perfil público", usrProfileP: "Su perfil muestra su nombre visible, su presentación y el historial de los temas y comentarios que publica en El Batey. Su correo nunca se muestra.", usrBio: "Presentación (opcional)", usrBioHint: "Hasta 280 caracteres. Hable de sus intereses, no de datos personales.", usrShowPueblo: "Mostrar mi pueblo en el perfil", usrShowPuebloNone: "Escoja su pueblo abajo para poder mostrarlo.", usrViewProfile: "Ver mi perfil público", acctE_badBio: "La presentación admite hasta 280 caracteres." });
-    Object.assign(UI.en, { usrTheme: "Appearance", usrThemeP: "“System” follows the light or dark mode of your phone or computer.", usrThemeSys: "System", usrThemeLight: "Light", usrThemeDark: "Dark", usrProfile: "Public profile", usrProfileP: "Your profile shows your display name, your introduction and the history of the topics and comments you post in El Batey. Your email is never shown.", usrBio: "Introduction (optional)", usrBioHint: "Up to 280 characters. Talk about your interests, not personal data.", usrShowPueblo: "Show my town on my profile", usrShowPuebloNone: "Choose your town below to show it.", usrViewProfile: "View my public profile", acctE_badBio: "The introduction can have up to 280 characters." });
+    var head = box.querySelector(".uhead"), setBox = document.getElementById("usrSet"), mineBox = document.getElementById("miPerfil"), opened = false;
+    Object.assign(UI.es, { usrTheme: "Apariencia", usrThemeP: "«Sistema» sigue el modo claro u oscuro de su teléfono o computadora.", usrThemeSys: "Sistema", usrThemeLight: "Claro", usrThemeDark: "Oscuro", usrProfile: "Perfil público", usrProfileP: "Su perfil muestra su nombre visible, su presentación y el historial de los temas y comentarios que publica en El Batey. Su correo nunca se muestra.", usrBio: "Presentación (opcional)", usrBioHint: "Hasta 280 caracteres. Hable de sus intereses, no de datos personales.", usrShowPueblo: "Mostrar mi pueblo en el perfil", usrShowPuebloNone: "Escoja su pueblo abajo para poder mostrarlo.", usrViewProfile: "Ver mi perfil", usrSettings: "Ajustes", usrSettingsT: "Ajustes de la cuenta", usrBack: "Volver", acctE_badBio: "La presentación admite hasta 280 caracteres." });
+    Object.assign(UI.en, { usrTheme: "Appearance", usrThemeP: "“System” follows the light or dark mode of your phone or computer.", usrThemeSys: "System", usrThemeLight: "Light", usrThemeDark: "Dark", usrProfile: "Public profile", usrProfileP: "Your profile shows your display name, your introduction and the history of the topics and comments you post in El Batey. Your email is never shown.", usrBio: "Introduction (optional)", usrBioHint: "Up to 280 characters. Talk about your interests, not personal data.", usrShowPueblo: "Show my town on my profile", usrShowPuebloNone: "Choose your town below to show it.", usrViewProfile: "View my profile", usrSettings: "Settings", usrSettingsT: "Account settings", usrBack: "Back", acctE_badBio: "The introduction can have up to 280 characters." });
     var draft = {}, saving = false, note = null, noteT = null;
     function get(k) { try { return localStorage.getItem(k); } catch (x) { return null; } }
     function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (x) {} }
@@ -3755,8 +3767,12 @@ function openHx(kind, from, opts) {
         : '<p>' + esc(tt("usrSignedOut")) + '</p><div class="urow"><button type="button" class="btn primary" data-uact="in">' + esc(tt("usrSignIn")) + '</button></div>';
       function seg(name, opts, c) { return '<div class="useg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + name + '="' + o[0] + '" aria-pressed="' + (o[0] === c) + '">' + esc(o[1]) + '</button>'; }).join("") + '</div>'; }
       var focus = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : null;
-      box.innerHTML = '<header><h2 id="usrT">' + esc(tt("tabUser")) + '</h2></header>' +
-        '<div class="ucard"><h3>' + esc(tt("usrAcct")) + '</h3>' + acct + '</div>' +
+      var gear = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+      head.innerHTML = opened
+        ? '<div class="uback"><button type="button" class="btn" data-uclose>← ' + esc(tt("usrBack")) + '</button></div><h2 id="usrT">' + esc(tt("usrSettings")) + '</h2>'
+        : '<h2 id="usrT">' + esc(tt("tabUser")) + '</h2><button type="button" class="btn ugear" data-uset aria-label="' + esc(tt("usrSettingsT")) + '">' + gear + '<span>' + esc(tt("usrSettings")) + '</span></button>';
+      setBox.hidden = !opened; mineBox.hidden = opened;
+      setBox.innerHTML = '<div class="ucard"><h3>' + esc(tt("usrAcct")) + '</h3>' + acct + '</div>' +
         prof +
         '<div class="ucard"><h3>' + esc(tt("usrLang")) + '</h3>' + seg("ulang", [["es", "Español"], ["en", "English"]], lang) + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrTheme")) + '</h3><p>' + esc(tt("usrThemeP")) + '</p>' + seg("utema", [["system", tt("usrThemeSys")], ["light", tt("usrThemeLight")], ["dark", tt("usrThemeDark")]], get("pr-tema") || "system") + '</div>' +
@@ -3793,11 +3809,17 @@ function openHx(kind, from, opts) {
         render();
       });
     }
+    function openSet(v) { if (opened === v) return; opened = v; render(); window.scrollTo(0, 0); var f = head.querySelector("button"); if (f) f.focus(); }
+    window.addEventListener("cuenta:ajustes", function () { openSet(true); });
+    // Tocar «Cuenta» estando en la pestaña vuelve al perfil
+    document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest('[data-tab="user"]'); if (b && document.body.getAttribute("data-tab") === "user") openSet(false); });
     box.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
+      var b = e.target.closest("button"); if (!b || mineBox.contains(b)) return;
+      if (b.hasAttribute("data-uset")) { openSet(true); return; }
+      if (b.hasAttribute("data-uclose")) { openSet(false); return; }
       if (b.dataset.uact === "in") { if (A && A.open) A.open("signin"); return; }
       if (b.dataset.uact === "manage") { if (A && A.open) A.open("account"); return; }
-      if (b.dataset.uact === "profile") { var me = st(); if (me.id && window.BateyConversaciones && window.BateyConversaciones.openProfile) { setTab("batey"); window.BateyConversaciones.openProfile(me.id); } return; }
+      if (b.dataset.uact === "profile") { openSet(false); return; }
       if (b.dataset.uact === "out") { draft = {}; setNote(null); if (A) A.signOut(); return; }
       if (b.hasAttribute("data-usave")) { save(); return; }
       if (b.hasAttribute("data-udiscard")) { draft = {}; setNote(null); render(); return; }

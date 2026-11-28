@@ -231,7 +231,8 @@
       by: "Abierto por {a}", viewProfile: "Ver el perfil de {a}", since: "En El Batey desde {d}", profTopics: "Temas", profComments: "Comentarios",
       profNoTopics: "Aún no ha abierto temas.", profNoComments: "Aún no ha comentado.", profGone: "Este perfil no existe o la cuenta se eliminó.",
       inTopic: "En «{t}»", replyIn: "Respuesta en «{t}»", copyLink: "Copiar enlace del perfil", copied: "Enlace copiado", editMine: "Editar mi perfil",
-      profNote: "El historial muestra lo publicado que sigue visible. Lo borrado por su autor y lo oculto por moderación no aparece."
+      profNote: "El historial muestra lo publicado que sigue visible. Lo borrado por su autor y lo oculto por moderación no aparece.",
+      mineOut: "Entre para ver su perfil, sus comentarios y su taller privado. Para leer no hace falta cuenta."
     },
     en: {
       title: "El Batey", subtitle: "The new public square",
@@ -287,7 +288,8 @@
       by: "Started by {a}", viewProfile: "View {a}'s profile", since: "In El Batey since {d}", profTopics: "Topics", profComments: "Comments",
       profNoTopics: "No topics started yet.", profNoComments: "No comments yet.", profGone: "This profile does not exist or the account was deleted.",
       inTopic: "On “{t}”", replyIn: "Reply on “{t}”", copyLink: "Copy profile link", copied: "Link copied", editMine: "Edit my profile",
-      profNote: "The history shows posts that are still visible. Anything deleted by its author or hidden by moderation does not appear."
+      profNote: "The history shows posts that are still visible. Anything deleted by its author or hidden by moderation does not appear.",
+      mineOut: "Sign in to see your profile, your comments and your private workshop. Reading needs no account."
     }
   };
   var REASONS = ["insult", "harassment", "false_info", "spam", "personal_data", "other"];
@@ -307,8 +309,10 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (x) {} return null; }
 
   // ------------------------------------------------------------------
-  // Estado
+  // Estado. Hay dos instancias: El Batey (MINE = false) y el perfil propio
+  // en la pestaña Cuenta (MINE = true), cada una con su estado y su nodo.
   // ------------------------------------------------------------------
+  function instance(MINE) {
   var el, S = {
     view: "feed",            // feed | topic | law | new | log | profile
     pueblo: store("bt-pueblo") || "",
@@ -828,13 +832,14 @@
     return h + "</div>";
   }
   function viewProfile() {
-    if (S.error) return backBar() + failBox();
-    if (!S.prof) return backBar() + loadingP();
+    var bb = MINE ? "" : backBar();
+    if (S.error) return bb + failBox();
+    if (!S.prof) return bb + loadingP();
     var P = S.prof, p = P.p, u = me();
-    if (!p) return backBar() + '<p class="bt-muted">' + esc(t("profGone")) + "</p>";
+    if (!p) return bb + '<p class="bt-muted">' + esc(t("profGone")) + "</p>";
     var name = p.display_name || "—", ini = (name.trim().match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
     var meta = [p.municipality, p.created_at ? t("since", { d: fmtDate(p.created_at) }) : ""].filter(Boolean).join(" · ");
-    var own = u && u.id === p.id, tab = S.profTab === "topics" ? "topics" : S.profTab === "taller" && own ? "taller" : "comments";
+    var own = MINE && u && u.id === p.id, tab = S.profTab === "topics" ? "topics" : S.profTab === "taller" && own ? "taller" : "comments";
     var seg = '<div class="bt-seg seg" role="group">' + [["comments", "profComments"], ["topics", "profTopics"]].concat(own ? [["taller", "wsTab"]] : []).map(function (k) {
       return '<button type="button" data-act="ptab" data-tab="' + k[0] + '" aria-pressed="' + (tab === k[0]) + '"' + (tab === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
     }).join("") + "</div>";
@@ -844,14 +849,14 @@
     else body = (tab === "topics" ? '<ul class="bt-tl">' + list.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>"
       : '<ul class="bt-hist">' + list.map(histComment).join("") + "</ul>") +
       (total > list.length ? '<button type="button" class="btn bt-more" data-act="pmore">' + esc(t("more", { n: nfmt(Math.min(30, total - list.length)) })) + "</button>" : "");
-    return backBar() + '<section class="bt-prof" data-decor="">' + decor(p) +
-      '<header class="bt-pcard"><span class="bt-av" aria-hidden="true">' + esc(ini) + '</span><h2 id="bateyT">' + esc(name) + "</h2>" +
+    return bb + '<section class="bt-prof" data-decor="">' + decor(p) +
+      '<header class="bt-pcard"><span class="bt-av" aria-hidden="true">' + esc(ini) + '</span><h2 id="' + (MINE ? "miT" : "bateyT") + '">' + esc(name) + "</h2>" +
       (meta ? '<p class="bt-pmeta">' + esc(meta) + "</p>" : "<span></span>") +
       (p.bio ? '<p class="bt-bio">' + esc(p.bio).replace(/\n/g, "<br>") + "</p>" : "") +
       '<div class="bt-stats"><span><b>' + esc(nfmt(p.comments || 0)) + "</b>" + esc(t("profComments")) + "</span><span><b>" + esc(nfmt(p.topics || 0)) + "</b>" + esc(t("profTopics")) + "</span></div>" +
       '<div class="bt-pacts"><button type="button" class="bt-link" data-act="plink">' + esc(S.copied ? t("copied") : t("copyLink")) + "</button>" +
       (u && u.id === p.id ? '<button type="button" class="bt-link" data-act="pedit">' + esc(t("editMine")) + "</button>" : "") + "</div></header>" +
-      seg + body + (tab === "taller" ? "" : '<p class="bt-note">' + esc(t("profNote")) + "</p>") + "</section>" + foot();
+      seg + body + (tab === "taller" ? "" : '<p class="bt-note">' + esc(t("profNote")) + "</p>") + "</section>" + (MINE ? "" : foot());
   }
   function viewLog() {
     var body = S.error ? failBox() : S.loading ? loadingP() :
@@ -870,7 +875,8 @@
     syncDraft();
     var V = { topic: viewTopic, law: viewLaw, order: viewOrder, "new": viewNew, log: viewLog, profile: viewProfile };
     S.qs = [];
-    el.innerHTML = V[S.view] ? V[S.view]() : viewFeed();
+    el.innerHTML = MINE ? (me() ? viewProfile() : (auth() ? '<div class="bt-signin"><p>' + esc(t("mineOut")) + '</p><button type="button" class="btn primary" data-act="signin">' + esc(t("signInBtn")) + "</button></div>" : '<p class="bt-note">' + esc(t("noAuth")) + "</p>"))
+      : V[S.view] ? V[S.view]() : viewFeed();
     hydrateQuotes();
     syncHash();
     if (keep && el.querySelector("#btBody")) { el.querySelector("#btBody").value = keep[0]; if (el.querySelector("#btSrc")) el.querySelector("#btSrc").value = keep[1] || ""; }
@@ -880,7 +886,7 @@
   function profHash() { var m = /^#batey\/perfil\/([0-9a-f-]{36})$/i.exec(root.location.hash || ""); return m ? m[1] : null; }
   var hashSet = false; // solo se quita el enlace del perfil que puso este módulo
   function syncHash() {
-    if (doc.body.getAttribute("data-tab") !== "batey") return;
+    if (MINE || doc.body.getAttribute("data-tab") !== "batey") return;
     var want = S.view === "profile" && S.prof ? "#batey/perfil/" + S.prof.id : hashSet && profHash() ? "#batey" : null;
     hashSet = S.view === "profile" && !!S.prof;
     if (want && root.location.hash !== want) { try { root.history.replaceState(null, "", want); } catch (x) {} }
@@ -966,7 +972,7 @@
   function savePassage(q) {
     if (!me()) { var A = auth(); if (A && A.signIn) A.signIn(); return Promise.reject(new Error(t("errSignIn"))); }
     return rest("workshop_passages", { method: "POST", body: { doc_path: q.path, page: q.page, box: q.box, text: q.text.slice(0, 300) }, prefer: "return=minimal" })
-      .then(function () { if (S.ws) return loadWorkshop().then(render); });
+      .then(function () { root.dispatchEvent(new CustomEvent("batey:taller")); });
   }
   function submitTie(f) {
     syncDraft();
@@ -1006,7 +1012,17 @@
     });
   }
   function needAuth() { if (me()) return false; var A = auth(); if (A && A.signIn) A.signIn(); return true; }
+  // Desde el perfil propio (Cuenta), lo que abre temas, leyes u otros perfiles va a El Batey
+  var TO_BATEY = { topic: 1, law: 1, order: 1, profile: 1, wscite: 1, wstopic: 1, "new": 1, log: 1 };
+  function toTab(name) { var tb = doc.querySelector('.tabbar [data-tab="' + name + '"]'); if (tb) tb.click(); }
   function act(a, id, target) {
+    if (MINE && TO_BATEY[a] && main) {
+      if (a === "profile" && me() && target.dataset.uid === me().id) return;
+      if (a === "wscite" || a === "wstopic") { main.S.ws = S.ws; }
+      toTab("batey"); main.S.stack = []; main.S.view = "feed";
+      return main.act(a, id, target);
+    }
+    if (!MINE && a === "profile" && me() && target.dataset.uid === me().id) { toTab("user"); return; }
     switch (a) {
       case "signin": var A = auth(); if (A && A.signIn) A.signIn(); return;
       case "back": return back();
@@ -1041,7 +1057,7 @@
         var wl = wps[0] && wps[0].measure ? { id: wps[0].measure.id, code: wps[0].measure.code, law_number: wps[0].measure.law_number, title_es: "" } : null;
         return newDraft(wl, null, { title: wi.title.slice(0, 140), summary: (wi.notes || "").slice(0, 600) });
       case "pmore": S.profLimit += 30; return loadProfile(S.prof.id).then(render, function (e) { S.error = errMsg(e); render(); });
-      case "pedit": var tb = doc.querySelector('.tabbar [data-tab="user"]'); if (tb) tb.click(); return;
+      case "pedit": toTab("user"); root.dispatchEvent(new CustomEvent("cuenta:ajustes")); return;
       case "plink":
         var url = root.location.origin + root.location.pathname + "#batey/perfil/" + S.prof.id;
         var done = function () { S.copied = true; render(); setTimeout(function () { S.copied = false; if (S.view === "profile") render(); }, 2500); };
@@ -1089,7 +1105,7 @@
     });
     el.addEventListener("keydown", function (e) {
       var c = e.target.closest && e.target.closest(".bt-card, .bt-hc");
-      if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openTopic(+c.dataset.id); }
+      if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); act("topic", +c.dataset.id, c); }
     });
     el.addEventListener("input", function (e) {
       if (e.target.id === "btFind") { S.q = e.target.value; S.limit = 30; return render(); }
@@ -1116,6 +1132,18 @@
     if (root.MutationObserver) new MutationObserver(render).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
     root.addEventListener("batey:auth", function () { if (S.view === "topic" && S.topic) loadTopic(S.topic.id).then(render, render); else render(); });
     render();
+    root.addEventListener("batey:taller", function () { if (S.ws) loadWorkshop().then(render, render); });
+    if (MINE) {
+      // Perfil propio: se carga al abrir la pestaña Cuenta y se renueva al entrar o salir
+      var mineStart = function () {
+        var u = me();
+        if (doc.body.getAttribute("data-tab") !== "user" || !u) return;
+        if (!S.prof || S.prof.id !== u.id) { S.view = "profile"; S.profTab = "comments"; S.ws = null; S.prof = null; run(loadProfile(u.id)); }
+      };
+      root.addEventListener("batey:auth", function () { var u = me(); if (!u || (S.prof && S.prof.id !== u.id)) { S.prof = null; S.ws = null; } mineStart(); render(); });
+      if (root.MutationObserver) new MutationObserver(mineStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
+      return mineStart();
+    }
     // Se carga al abrir la pestaña por primera vez, para no pesar en la portada
     var started = false;
     function maybeStart() {
@@ -1128,8 +1156,8 @@
     if (root.MutationObserver) new MutationObserver(maybeStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
     maybeStart();
   }
-
-  root.BateyConversaciones = {
+  return {
+    S: S, mount: mount, act: act,
     // Desde la lista de leyes de Gobierno: muestra los temas que citan la ley
     openLaw: function (measureId) { S.stack = []; S.view = "feed"; return openLaw(measureId); },
     // Desde las órdenes ejecutivas del gobernante: temas que citan la orden
@@ -1137,11 +1165,23 @@
     openTopic: function (id) { S.stack = []; S.view = "feed"; return openTopic(id); },
     // Perfil público de una persona (id de su cuenta)
     openProfile: function (uid) { S.stack = []; S.view = "feed"; return openProfile(uid); },
-    // Desde el visor de PDF: un pasaje seleccionado queda listo para citarlo en una conversación de esa ley
     save: savePassage,
-    cite: function (q) { S.quote = q; S.stack = []; S.view = "feed"; return openLaw(q.measure.id); },
-    _state: S
+    cite: function (q) { S.quote = q; S.stack = []; S.view = "feed"; return openLaw(q.measure.id); }
   };
-  function boot() { var n = doc.getElementById("batey"); if (n) mount(n); }
+  }
+
+  var main = null;
+  main = instance(false);
+  var mine = instance(true);
+  root.BateyConversaciones = {
+    openLaw: main.openLaw, openOrder: main.openOrder, openTopic: main.openTopic,
+    // Perfil público: el propio se muestra en la pestaña Cuenta
+    openProfile: function (uid) { var A = root.BateyAuth, u = A && A.user ? A.user() : null; if (u && u.id === uid) { var tb = doc.querySelector('.tabbar [data-tab="user"]'); if (tb) tb.click(); return Promise.resolve(); } return main.openProfile(uid); },
+    // Desde el visor de PDF: guardar un pasaje en el taller, o dejarlo listo para citarlo en una conversación de esa ley
+    save: main.save,
+    cite: main.cite,
+    _state: main.S, _mine: mine.S
+  };
+  function boot() { var n = doc.getElementById("batey"), m = doc.getElementById("miPerfil"); if (n) main.mount(n); if (m) mine.mount(m); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot); else boot();
 })(window);

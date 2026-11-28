@@ -35,7 +35,8 @@ def bajar(ruta, dest):
     url = R2 + "/" + "/".join(urllib.request.quote(p) for p in ruta.split("/"))
     for i in range(4):
         try:
-            with urllib.request.urlopen(url, timeout=120) as r, open(dest, "wb") as f:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; borinquen-ocr)"})
+            with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
                 f.write(r.read())
             return
         except Exception:

@@ -44,6 +44,15 @@ def pedir(url):
 
 def main():
     lineas, portada = [f"# Sondeo de camara.pr.gov ({time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())})", ""], None
+    # Otras formas de llegar a la portada (sin www, sin https, con un navegador común)
+    for url, ua in (("https://camara.pr.gov/", None), ("http://www.camara.pr.gov/", None),
+                    (BASE + "/", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36")):
+        if ua:
+            UA["User-Agent"] = ua
+        st, tipo, cuerpo, final, seg, err = pedir(url)
+        lineas.append(f"- {url}{' (navegador común)' if ua else ''}: {st or err} · {len(cuerpo):,} bytes · {seg:.1f} s")
+    UA["User-Agent"] = "Mozilla/5.0 (compatible; investigacion-civica)"
+    lineas.append("")
     for ruta in RUTAS:
         st, tipo, cuerpo, final, seg, err = pedir(BASE + ruta)
         if ruta == "/":

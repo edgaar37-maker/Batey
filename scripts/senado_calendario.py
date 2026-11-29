@@ -199,7 +199,7 @@ def slug(s):
 def leer_listado(tipo):
     titulo, url, local = LISTADOS[tipo]
     h = pagina(url, local + ".html")
-    filas = re.findall(r"<tr>\s*<td>\s*<a href=\"([^\"]+\.pdf)\"[^>]*>(.*?)</a>\s*</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>", h, re.S | re.I)
+    filas = re.findall(r"""<tr>\s*<td>\s*<a href=["']([^"']+\.pdf)["'][^>]*>(.*?)</a>\s*</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>""", h, re.S | re.I)
     if not filas:
         raise Formato(f"{titulo}: el listado no tiene filas con PDF")
     out = []

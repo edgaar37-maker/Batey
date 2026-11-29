@@ -107,7 +107,7 @@
     ".bt-nw .btn { font-size: 12.5px; padding: 5px 10px; }",
     ".bt-new-b { display: inline-block; margin-left: 6px; font-size: 10px; letter-spacing: .04em; color: var(--t-1D6B3A, #1D6B3A); background: var(--c-E3F0E6, #E3F0E6); border-radius: 8px; padding: 1px 6px; }",
     ".bt-q { margin: 0; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 6px 6px 0; padding: 8px 8px 7px 10px; display: flex; flex-direction: column; gap: 6px; }",
-    ".bt-qimg { background: #fff; border: 1px solid var(--rule); min-height: 40px; overflow: hidden; }",
+    ".bt-qimg { background: #fff; border: 1px solid var(--rule); min-height: 40px; overflow: hidden; width: fit-content; max-width: 100%; }",
     ".bt-qimg canvas { display: block; max-width: 100%; }",
     ".bt-qimg .bt-qtx { margin: 0; padding: 6px 8px; font-family: var(--f-serif); font-size: 14px; color: var(--ink2); }",
     ".bt-q figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }",
@@ -116,6 +116,7 @@
     ".bt-q details p { margin: 4px 0 0 !important; font-size: 13px; }",
     ".bt-qatt { display: flex; flex-direction: column; gap: 6px; } .bt-qlbl { margin: 0 !important; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }",
     ".bt-c .bt-q { margin-top: 2px; }",
+    ".bt-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; } button.bt-chip { font-family: inherit; cursor: pointer; }",
     ".bt-lawpost { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; }",
     ".bt-qbanner { display: flex; flex-direction: column; gap: 8px; background: var(--c-FFF8E1, #FFF8E1); border: 1px solid var(--c-E3CF7A, #E3CF7A); border-radius: 8px; padding: 10px 12px; }",
     ".bt-qbanner p { margin: 0 !important; font-size: 14px; }",
@@ -683,7 +684,11 @@
       '<p class="bt-err" role="alert" hidden></p></form>';
   }
 
-  function tierChip(c) {
+  function tierChip(c, q, k) {
+    // Una cita de ley es una fuente oficial: el PDF de la ley guardado en la app
+    var law = q ? '<button type="button" class="bt-chip t2" data-act="qopen" data-id="' + k + '">' + esc(t("tierOfficial")) + " · " + esc(quoteLabel(q)) + "</button>" : "";
+    if (law && !c.source_url) return law;
+    if (law) return law + tierChip(c);
     if (!c.source_url) return '<span class="bt-chip t0">' + esc(t("tierNone")) + "</span>";
     return '<a class="bt-chip t' + c.source_tier + '" href="' + esc(c.source_url) + '" target="_blank" rel="noopener nofollow ugc">' + esc(c.source_tier === 2 ? t("tierOfficial") : t("tierOther")) + " · " + esc(host(c.source_url)) + "</a>";
   }
@@ -710,8 +715,12 @@
     if (d && m) d.measure = m;
     return d ? { doc: d, path: c.quote_path, page: c.quote_page, box: c.quote_box, text: c.quote_text, measure: m } : null;
   }
+  function quoteLabel(q) {
+    var m = q.measure || (q.doc && q.doc.measure) || {};
+    return (m.law_number ? t("law", { n: m.law_number }) : m.code) || (q.doc && (lang() === "en" ? q.doc.title_en : q.doc.title_es)) || t("kLaw");
+  }
   function quoteHtml(q, removable) {
-    var k = S.qs.push(q) - 1, m = q.measure || (q.doc && q.doc.measure) || {}, lbl = (m.law_number ? t("law", { n: m.law_number }) : m.code) || (q.doc && (lang() === "en" ? q.doc.title_en : q.doc.title_es)) || "";
+    var k = S.qs.push(q) - 1, lbl = quoteLabel(q);
     return '<figure class="bt-q"><div class="bt-qimg" data-q="' + k + '"><p class="bt-qtx">«' + esc(q.text) + '»</p></div><figcaption><span><b>' + esc(lbl) + "</b> · " + esc(t("qPage", { p: q.page })) + "</span>" +
       (removable ? '<button type="button" class="bt-link" data-act="qdrop">' + esc(t("qRemove")) + "</button>" : '<button type="button" class="bt-link" data-act="qopen" data-id="' + k + '">' + esc(t("qOpen")) + "</button>") +
       "</figcaption>" + (removable ? "" : "<details><summary>" + esc(t("qOcr")) + "</summary><p>" + esc(q.text) + "</p></details>") + "</figure>";
@@ -722,7 +731,7 @@
     function draw(b) {
       if (b.dataset.done) return; b.dataset.done = 1;
       var q = S.qs[+b.dataset.q]; if (!q) return;
-      var cv = doc.createElement("canvas"), w = Math.max(120, b.clientWidth || 300);
+      var cv = doc.createElement("canvas"), w = Math.max(120, ((b.parentNode && b.parentNode.clientWidth) || 320) - 20);
       D.crop(q.doc.url, q.page, q.box, cv, w).then(function () { b.innerHTML = ""; b.appendChild(cv); }, function () { b.insertAdjacentHTML("beforeend", '<p class="bt-qtx bt-muted">' + esc(t("qGone")) + "</p>"); });
     }
     if (!root.IntersectionObserver) return Array.prototype.forEach.call(boxes, draw);
@@ -741,13 +750,14 @@
       if (mine) acts.push('<button type="button" data-act="delask" data-kind="c" data-id="' + c.id + '">' + esc(t("del")) + "</button>");
       if (!mine && isMod()) acts.push('<button type="button" class="mod" data-act="mod" data-id="' + c.id + '">' + esc(t("hide")) + "</button>");
     }
+    var cq = c.quote_path && c.quote_box ? quoteObj(c) : null, ck = S.qs.length;
     var extra = S.reportFor === c.id ? reasonForm("report", c.id) : S.modFor === c.id ? reasonForm("mod", c.id) : S.sent === c.id ? '<p class="bt-ok">' + esc(t("reported")) + "</p>" : delConfirm("c", c.id);
     return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '">' +
       "<header>" + authorBtn(c.profiles ? c.author_id : null, name) + '<time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
       (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       '<p class="bt-body">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
-      (c.quote_path && c.quote_box ? (function (q) { return q ? quoteHtml(q, false) : ""; })(quoteObj(c)) : "") +
-      '<div class="bt-meta">' + tierChip(c) + '<span class="bt-acts">' + acts.join("") + "</span></div>" + extra + "</article>";
+      (cq ? quoteHtml(cq, false) : "") +
+      '<div class="bt-meta"><span class="bt-chips">' + tierChip(c, cq, ck) + "</span>" + '<span class="bt-acts">' + acts.join("") + "</span></div>" + extra + "</article>";
   }
   // La cita va dentro del post, debajo del texto propio; nunca se publica sola
   var QMIN = 20;

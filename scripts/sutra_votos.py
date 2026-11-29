@@ -5,7 +5,9 @@ calcula su huella y guarda su texto (pdftotext -layout) para extraer los votos.
 Se ejecuta en GitHub Actions (.github/workflows/votos-sutra.yml): SUTRA no responde desde
 la nube de Claude, pero sí desde GitHub.
 
-Uso: python3 scripts/sutra_votos.py <dir_texto> [--limite N]
+Uso: python3 scripts/sutra_votos.py <dir_texto> [--limite N] [--leyes 231-2026,232-2026]
+  --leyes  solo revisa esas leyes (las demás se conservan tal como estaban): lo usa la
+           actualización diaria (.github/workflows/actualizar-fuentes.yml) para las leyes nuevas.
 Escribe data/fuentes/votos-sutra-2025.json (y, sin los ya guardados, documentos-votos-2025.json): un registro por PDF de votación con la ley,
 el evento, la fecha y los totales que publica SUTRA, la URL oficial, sha256 y bytes.
 """
@@ -20,6 +22,9 @@ root = Path(__file__).resolve().parent.parent
 out_txt = Path(sys.argv[1])
 limite = int(sys.argv[sys.argv.index("--limite") + 1]) if "--limite" in sys.argv else None
 leyes = json.load(open(root / "data/fuentes/leyes-2025-2028-sutra.json"))["leyes"][:limite]
+SOLO = set(sys.argv[sys.argv.index("--leyes") + 1].split(",")) if "--leyes" in sys.argv else None
+if SOLO is not None:
+    leyes = [L for L in leyes if L["ley"] in SOLO]
 
 
 def ocr(pdf, dest):
@@ -37,7 +42,8 @@ def ocr(pdf, dest):
 # Lo hallado en la corrida anterior: si SUTRA falla (502) se conserva, y un PDF cuyo texto ya
 # está completo no se vuelve a descargar.
 _prev_path = root / "data/fuentes/votos-sutra-2025.json"
-PREVIO = json.load(open(_prev_path))["documentos"] if _prev_path.exists() else []
+_PREV_JSON = json.load(open(_prev_path)) if _prev_path.exists() else {}
+PREVIO = _PREV_JSON.get("documentos", [])
 PREV_URL = {r["url"]: r for r in PREVIO}
 
 
@@ -105,6 +111,10 @@ def una(L):
 with ThreadPoolExecutor(3) as ex:
     res = list(ex.map(una, leyes))
 todos, sin, errores = [], [], []
+if SOLO is not None:  # las leyes que no se revisaron quedan como estaban
+    todos = [r for r in PREVIO if r["ley"] not in SOLO]
+    sin = [x for x in _PREV_JSON.get("leyes_sin_votacion_pdf", []) if x not in SOLO]
+    errores = [x for x in _PREV_JSON.get("errores", []) if x.split(":")[0] not in SOLO]
 for L, sid, regs, err in res:
     todos += regs
     if not regs: sin.append(L["ley"])
@@ -118,15 +128,25 @@ rutas = [r["ruta"] for r in todos]
 dup = {r for r in rutas if rutas.count(r) > 1}
 for r in todos:  # dos PDF con el mismo nombre normalizado el mismo día: se distinguen por la huella
     if r["ruta"] in dup: r["ruta"] = r["ruta"][:-4] + "-" + r["sha256"][:8] + ".pdf"
-json.dump({"fuente": "SUTRA, Oficina de Servicios Legislativos", "consultado": __import__("datetime").date.today().isoformat(),
-           "nota": "PDF de cada votación final (trámites «Aprobado por el Senado/Cámara en Votación Final», concurrencias, reconsideraciones e informes de conferencia) en la ficha de cada ley en SUTRA.",
-           "leyes_sin_votacion_pdf": sin, "errores": errores, "documentos": todos},
-          open(root / "data/fuentes/votos-sutra-2025.json", "w"), ensure_ascii=False, indent=1)
-# Inventario para la copia en R2 (documentos-*.json): sin los PDF que ya estaban en otro inventario
-previos = {d["url"] for f in (root / "data/fuentes").glob("documentos-*.json") if f.name != "documentos-votos-2025.json"
-           for d in json.load(open(f))["documentos"]}
-json.dump({"fuente": "SUTRA, Oficina de Servicios Legislativos", "consultado": __import__("datetime").date.today().isoformat(),
-           "nota": "PDF de cada votación final de las leyes del cuatrienio (ver votos-sutra-2025.json). No repite los que ya están en documentos-medidas-2025.json.",
-           "documentos": [r for r in todos if r["url"] not in previos]},
-          open(root / "data/fuentes/documentos-votos-2025.json", "w"), ensure_ascii=False, indent=1)
+# Sin PDF nuevos ni cambios, los archivos quedan idénticos (la fecha de consulta no cambia sola):
+# así la actualización diaria solo propone cambios reales.
+_clave = lambda rs: sorted(json.dumps(r, sort_keys=True, ensure_ascii=False) for r in rs)
+igual = _PREV_JSON and _clave(PREVIO) == _clave(todos) and sorted(_PREV_JSON.get("leyes_sin_votacion_pdf", [])) == sorted(sin)
+if not igual:
+    hoy = __import__("datetime").date.today().isoformat()
+    json.dump({"fuente": "SUTRA, Oficina de Servicios Legislativos", "consultado": hoy,
+               "nota": "PDF de cada votación final (trámites «Aprobado por el Senado/Cámara en Votación Final», concurrencias, reconsideraciones e informes de conferencia) en la ficha de cada ley en SUTRA.",
+               "leyes_sin_votacion_pdf": sin, "errores": errores, "documentos": todos},
+              open(root / "data/fuentes/votos-sutra-2025.json", "w"), ensure_ascii=False, indent=1)
+    # Inventario para la copia en R2 (documentos-*.json): sin los PDF que ya estaban en otro inventario
+    previos = {d["url"] for f in (root / "data/fuentes").glob("documentos-*.json") if f.name != "documentos-votos-2025.json"
+               for d in json.load(open(f))["documentos"]}
+    json.dump({"fuente": "SUTRA, Oficina de Servicios Legislativos", "consultado": hoy,
+               "nota": "PDF de cada votación final de las leyes del cuatrienio (ver votos-sutra-2025.json). No repite los que ya están en documentos-medidas-2025.json.",
+               "documentos": [r for r in todos if r["url"] not in previos]},
+              open(root / "data/fuentes/documentos-votos-2025.json", "w"), ensure_ascii=False, indent=1)
 print(f"{len(todos)} PDF, {sum(r['bytes'] for r in todos):,} bytes; {len(sin)} leyes sin PDF de votación; {len(errores)} errores")
+# Ninguna ficha respondió: la fuente falló (la actualización diaria lo avisa)
+nuevos = [e for e in errores if SOLO is None or e.split(":")[0] in SOLO]
+if leyes and sum(1 for e in nuevos if ": ficha:" in e) == len(leyes):
+    sys.exit(1)

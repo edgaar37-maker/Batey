@@ -4,7 +4,8 @@ cada línea con su posición y la de cada palabra. Sirve para seleccionar y cita
 en el visor de PDF: lo que la gente ve sigue siendo la imagen del PDF oficial; este texto
 es aproximado y solo va por detrás (selección, búsqueda y largo de las citas).
 
-Se ejecuta en GitHub Actions (.github/workflows/ocr-leyes.yml), que alcanza la copia en R2.
+Se ejecuta en GitHub Actions (.github/workflows/ocr-leyes.yml y, para las leyes nuevas,
+actualizar-fuentes.yml), que alcanza la copia en R2 y, si aún no existe, el original en SUTRA.
 Uso: python3 scripts/ocr_leyes.py [--limite N] [--local DIR]
   --local DIR  lee los PDF de DIR/<ruta> en vez de bajarlos (para probar).
   --manifiesto ARCHIVO  otro inventario con el mismo formato (para probar).
@@ -31,8 +32,8 @@ manifiesto = Path(args[args.index("--manifiesto") + 1]) if "--manifiesto" in arg
 os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 
 
-def bajar(ruta, dest):
-    url = R2 + "/" + "/".join(urllib.request.quote(p) for p in ruta.split("/"))
+def bajar(ruta, dest, url=None):
+    url = url or R2 + "/" + "/".join(urllib.request.quote(p) for p in ruta.split("/"))
     for i in range(4):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; borinquen-ocr)"})
@@ -98,7 +99,12 @@ def leer(doc):
     with tempfile.TemporaryDirectory() as tmp:
         pdf = local / ruta if local else Path(tmp) / "doc.pdf"
         if not local:
-            bajar(ruta, pdf)
+            try:
+                bajar(ruta, pdf)
+            except Exception:
+                # Una ley nueva aún no tiene copia en R2 (se sube al fusionar): se lee el original oficial.
+                # La huella se comprueba igual abajo.
+                bajar(ruta, pdf, urllib.request.quote(doc["url"], safe=":/?=&%"))
         huella = hashlib.sha256(pdf.read_bytes()).hexdigest()
         if huella != doc["sha256"]:
             return f"huella distinta ({huella[:12]})"

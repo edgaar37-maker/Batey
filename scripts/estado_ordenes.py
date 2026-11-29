@@ -16,7 +16,13 @@ Las órdenes donde ambos no coinciden quedan anotadas en «avisos».
 
 Corre en GitHub Actions (.github/workflows/ordenes-ejecutivas.yml): los sitios .pr.gov no
 responden desde la nube de Claude. Solo usa la biblioteca estándar.
-Uso: python3 scripts/estado_ordenes.py [--limite N]
+Uso: python3 scripts/estado_ordenes.py [--limite N] [--completo]
+
+Incremental: el PDF de una orden que ya está en el inventario (misma URL, con su huella) no se
+vuelve a bajar; solo se bajan los nuevos. Con --completo se baja todo de nuevo y se compara cada
+huella: un PDF que cambió en la fuente nunca reemplaza al guardado, queda como aviso.
+Si el listado y los PDF no cambiaron, los archivos quedan idénticos (la fecha de consulta no
+cambia sola). Un listado más corto que el anterior se toma como falla de la fuente: no se escribe nada.
 """
 import datetime
 import hashlib
@@ -36,6 +42,10 @@ LISTADO = "https://www.estado.pr.gov/ordenes-ejecutivas"
 PAGINA = LISTADO + "?75a730f5_page={}"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)"}
 LIMITE = int(sys.argv[sys.argv.index("--limite") + 1]) if "--limite" in sys.argv else None
+COMPLETO = "--completo" in sys.argv
+_prev_path = root / "data/fuentes/ordenes-ejecutivas.json"
+PREV_JSON = json.load(open(_prev_path)) if _prev_path.exists() else {"ordenes": []}
+PREV = {o["url"]: o for o in PREV_JSON["ordenes"] if o.get("url") and o.get("sha256")}
 ESTATUS = {"Activa": "active", "Enmendada": "amended", "Derogada": "repealed"}
 
 
@@ -145,6 +155,8 @@ if LIMITE:
 def pdf(o):
     if not o["pdf"] or not o["pdf"].lower().split("?")[0].endswith(".pdf"):
         return o, None, "el listado no enlaza un PDF"
+    if not COMPLETO and urllib.parse.unquote(o["pdf"]) in PREV:
+        return o, "previo", None  # ya verificado en una corrida anterior
     u = urllib.parse.urlsplit(o["pdf"])
     url = urllib.parse.urlunsplit((u.scheme, u.netloc, urllib.parse.quote(urllib.parse.unquote(u.path)), u.query, ""))
     try:
@@ -175,10 +187,18 @@ with ThreadPoolExecutor(4) as ex:
             avisos.append(f"{o['numero']}: PDF no disponible ({err})")
         else:
             archivo = url.rsplit("/", 1)[1]
+            p = PREV.get(url)
+            if b == "previo":
+                huella, tam = p["sha256"], p["bytes"]
+            else:
+                huella, tam = hashlib.sha256(b).hexdigest(), len(b)
+                if p and p["sha256"] != huella:
+                    avisos.append(f"{o['numero']}: el PDF oficial cambió (huella distinta a la guardada). No se reemplazó: revisar a mano.")
+                    huella, tam = p["sha256"], p["bytes"]
             fila.update({"archivo": archivo, "ruta": f"ordenes/{o['anio'] or iso[:4]}/{slug(o['numero']) or slug(archivo[:-4])}.pdf",
-                         "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)})
+                         "sha256": huella, "bytes": tam})
         ordenes.append(fila)
-        print(f"{o['numero']:14} {iso or '?':10} {g or '?':15} " + (f"✗ {err}" if err else f"{len(b):,} bytes"))
+        print(f"{o['numero']:14} {iso or '?':10} {g or '?':15} " + (f"✗ {err}" if err else "ya verificado" if b == "previo" else f"{len(b):,} bytes"))
 
 # Dos órdenes con el mismo número normalizado: se distinguen por la huella
 rutas = [o.get("ruta") for o in ordenes]
@@ -197,13 +217,21 @@ for o in ordenes:
         docs.append({"numero": o["numero"], "fecha": o["fecha"], "tipo": "executive_order", "url": o["url"],
                      "archivo": o["archivo"], "ruta": o["ruta"], "sha256": o["sha256"], "bytes": o["bytes"]})
 
-hoy = datetime.date.today().isoformat()
-base = {"fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas", "listado": LISTADO, "consultado": hoy}
-json.dump({**base, "nota": "Listado oficial completo (todas las páginas). El gobernante sale del título de la orden cuando lo nombra; si no, del período en el cargo (data/data.js, governors). Las órdenes anteriores a 1996 están en otra página del Departamento y no se incluyen.",
-           "avisos": avisos, "ordenes": ordenes},
-          open(root / "data/fuentes/ordenes-ejecutivas.json", "w"), ensure_ascii=False, indent=1)
-json.dump({**base, "nota": "PDF oficial de cada orden ejecutiva (ver ordenes-ejecutivas.json). Sin las órdenes que el listado publica sin fecha (no se guardan como filas).", "documentos": docs},
-          open(root / "data/fuentes/documentos-ordenes-ejecutivas.json", "w"), ensure_ascii=False, indent=1)
+if LIMITE is None and len(ordenes) < len(PREV_JSON["ordenes"]):
+    print(f"✗ El listado trajo {len(ordenes)} órdenes y antes había {len(PREV_JSON['ordenes'])}: se toma como falla de la fuente y no se escribe nada.")
+    sys.exit(1)
+_doc_path = root / "data/fuentes/documentos-ordenes-ejecutivas.json"
+_prev_docs = json.load(open(_doc_path))["documentos"] if _doc_path.exists() else None
+if ordenes == PREV_JSON["ordenes"] and docs == _prev_docs:
+    print("Sin cambios en el listado ni en los PDF: los inventarios quedan como estaban.")
+else:
+    hoy = datetime.date.today().isoformat()
+    base = {"fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas", "listado": LISTADO, "consultado": hoy}
+    json.dump({**base, "nota": "Listado oficial completo (todas las páginas). El gobernante sale del título de la orden cuando lo nombra; si no, del período en el cargo (data/data.js, governors). Las órdenes anteriores a 1996 están en otra página del Departamento y no se incluyen.",
+               "avisos": avisos, "ordenes": ordenes},
+              open(root / "data/fuentes/ordenes-ejecutivas.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({**base, "nota": "PDF oficial de cada orden ejecutiva (ver ordenes-ejecutivas.json). Sin las órdenes que el listado publica sin fecha (no se guardan como filas).", "documentos": docs},
+              open(_doc_path, "w"), ensure_ascii=False, indent=1)
 print(f"{len(ordenes)} órdenes; {len(docs)} PDF, {sum(d['bytes'] for d in docs):,} bytes; {len(avisos)} avisos")
 for a in avisos:
     print("  ·", a)

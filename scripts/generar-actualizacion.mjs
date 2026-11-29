@@ -1,0 +1,175 @@
+// Genera UNA migración nueva con solo lo que cambió en las fuentes oficiales desde la
+// última versión fusionada (git BASE, por omisión HEAD): leyes nuevas o con datos
+// cambiados, el PDF de cada ley nueva, las votaciones nuevas con sus votos y las órdenes
+// ejecutivas nuevas o con estatus cambiado. Las migraciones ya fusionadas nunca se tocan.
+//
+// La usa .github/workflows/actualizar-fuentes.yml después de leer SUTRA y el Departamento
+// de Estado. Reutiliza los generadores de siempre (generar-documentos, generar-votos,
+// generar-ordenes) con inventarios recortados a lo nuevo, así el SQL es el mismo ya probado.
+//
+// Uso: node scripts/generar-actualizacion.mjs
+//   BASE=<commit>  versión con la que se compara (por omisión HEAD)
+// Escribe supabase/migrations/<AAAAMMDDHHMMSS>_actualizacion_fuentes.sql si hay algo nuevo y
+// un resumen en data/fuentes/.actualizacion/resumen.md (para la descripción de la PR).
+// Imprime «cambios=1» o «cambios=0» (para $GITHUB_OUTPUT).
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const BASE = process.env.BASE || "HEAD";
+const TMP = join(root, "data/fuentes/.actualizacion");
+mkdirSync(TMP, { recursive: true });
+const actual = (f) => existsSync(join(root, f)) ? JSON.parse(readFileSync(join(root, f), "utf8")) : null;
+const base = (f) => {
+  try { return JSON.parse(execFileSync("git", ["show", `${BASE}:${f}`], { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 })); }
+  catch { return null; }
+};
+const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
+const node = (...a) => execFileSync("node", a, { cwd: root, encoding: "utf8" }).trim();
+const partes = [], resumen = [];
+const n = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
+
+// --- 1. Leyes nuevas o con datos cambiados (listado de SUTRA) ----------------------------
+const L = "data/fuentes/leyes-2025-2028-sutra.json";
+const leyes = actual(L), leyesAntes = base(L);
+const antes = new Map((leyesAntes?.leyes || []).map((l) => [l.ley, l]));
+const nuevas = leyes.leyes.filter((l) => !antes.has(l.ley));
+const cambiadas = leyes.leyes.filter((l) => antes.has(l.ley) && JSON.stringify(antes.get(l.ley)) !== JSON.stringify(l));
+if (nuevas.length || cambiadas.length) {
+  const filas = [...nuevas, ...cambiadas];
+  const acc = leyes.consultado.slice(0, 10);
+  partes.push(`-- Leyes del cuatrienio: ${nuevas.length} nuevas y ${cambiadas.length} con datos cambiados en SUTRA
+-- (consultado el ${acc}; ${L}). Cada ley lleva su ficha oficial como fuente.
+insert into public.sources (kind, title, publisher, url, published_on, accessed_on)
+select 'official', v.title, 'Oficina de Servicios Legislativos — SUTRA', v.url, v.published_on::date, date '${acc}'
+from (values
+${filas.map((l) => `  (${q(l.ficha)}, ${q(`Ley ${l.ley} (${l.medida}) — SUTRA`)}, ${q(l.firma)})`).join(",\n")}
+) v (url, title, published_on)
+where not exists (select 1 from public.sources s where s.url = v.url and s.publisher = 'Oficina de Servicios Legislativos — SUTRA');
+
+insert into public.measures (code, origin, title_es, title_en, status_es, status_en, law_number,
+                             source_id, source_locator, signed_on, effective_on, topic_es, subtopic_es)
+select m.code, m.origin, m.title_es, null, m.status_es, m.status_en, m.law_number,
+       (select s.id from public.sources s where s.url = m.url and s.publisher = 'Oficina de Servicios Legislativos — SUTRA' order by s.id limit 1),
+       'Ficha de la ley en SUTRA', m.signed_on::date, m.effective_on::date, m.topic_es, m.subtopic_es
+from (values
+${filas.map((l) => "  (" + [l.medida, l.camara_origen, l.titulo, "Ley " + l.ley, "Law " + l.ley, l.ley, l.ficha, l.firma, l.efectividad, l.tema, l.subtema].map(q).join(", ") + ")").join(",\n")}
+) m (code, origin, title_es, status_es, status_en, law_number, url, signed_on, effective_on, topic_es, subtopic_es)
+on conflict (code) do update set
+  origin = excluded.origin, title_es = excluded.title_es, status_es = excluded.status_es, status_en = excluded.status_en,
+  law_number = excluded.law_number, source_id = excluded.source_id, source_locator = excluded.source_locator,
+  signed_on = excluded.signed_on, effective_on = excluded.effective_on,
+  topic_es = excluded.topic_es, subtopic_es = excluded.subtopic_es;
+`);
+  if (nuevas.length) resumen.push(`- **${n(nuevas.length, "ley nueva", "leyes nuevas")}** en SUTRA: ${nuevas.map((l) => `[Ley ${l.ley}](${l.ficha}) (${l.medida})`).join(", ")}`);
+  if (cambiadas.length) resumen.push(`- **${n(cambiadas.length, "ley", "leyes")} con datos cambiados** en SUTRA: ${cambiadas.map((l) => {
+    const a = antes.get(l.ley); return `Ley ${l.ley} (${Object.keys(l).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(l[k])).join(", ")})`;
+  }).join("; ")}`);
+}
+
+// Documentos nuevos de un inventario: los que no estaban (por URL) en la versión fusionada
+const nuevosDocs = (f) => {
+  const ya = new Set((base(f)?.documentos || []).map((d) => d.url));
+  const inv = actual(f);
+  return inv ? { ...inv, documentos: inv.documentos.filter((d) => !ya.has(d.url)) } : null;
+};
+const recortado = (nombre, inv) => { const p = join(TMP, nombre); writeFileSync(p, JSON.stringify(inv)); return p; };
+const sqlDe = (p) => readFileSync(p, "utf8").replace(/^-- =+\n(--.*\n)*-- =+\n/, "");
+
+// --- 2. PDF de cada ley nueva (ficha de SUTRA, trámite «Ley Núm.») -----------------------
+const dl = nuevosDocs("data/fuentes/documentos-leyes-2025.json");
+if (dl?.documentos.length) {
+  const out = join(TMP, "leyes-pdf.sql");
+  node("scripts/generar-documentos.mjs", recortado("documentos-leyes.json", dl), out);
+  partes.push(`-- PDF oficial de ${dl.documentos.length} leyes (copia exacta en R2 al fusionar; documentos.yml la verifica)\n` + sqlDe(out));
+  resumen.push(`- **PDF oficial de ${n(dl.documentos.length, "ley", "leyes")}**, verificado con su huella SHA-256: ${dl.documentos.map((d) => `Ley ${d.ley}`).join(", ")}`);
+}
+
+// --- 3. Votaciones finales nuevas (PDF de votación de SUTRA y voto de cada legislador) ----
+const dv = nuevosDocs("data/fuentes/votos-sutra-2025.json");
+if (dv?.documentos.length) {
+  const out = join(TMP, "votos.sql");
+  console.error(node("scripts/generar-votos.mjs", recortado("votos-sutra.json", dv), out));
+  partes.push(`-- ${dv.documentos.length} PDF de votación final nuevos, con los votos que se leyeron de cada uno\n` + sqlDe(out));
+  const ext = new Map(actual("data/fuentes/votos-extraidos-2025.json").votaciones.map((x) => [x.ruta, x]));
+  const est = dv.documentos.reduce((a, d) => { const e = ext.get(d.ruta)?.estado || "sin leer"; a[e] = (a[e] || 0) + 1; return a; }, {});
+  resumen.push(`- **${n(dv.documentos.length, "votación final nueva", "votaciones finales nuevas")}** (${[...new Set(dv.documentos.map((d) => "Ley " + d.ley))].join(", ")}). Lectura de los votos: ${Object.entries(est).map(([k, n]) => `${n} ${k}`).join(", ")}`);
+}
+
+// --- 4. Órdenes ejecutivas nuevas o con estatus cambiado (Departamento de Estado) ---------
+const O = "data/fuentes/ordenes-ejecutivas.json";
+const ord = actual(O), ordAntes = base(O);
+if (ord && ordAntes) {
+  const clave = (o) => `${o.numero}|${o.fecha}|${o.url}`;
+  // El listado repite algunas órdenes tal cual: se cuentan, no solo se comparan
+  const cuenta = new Map();
+  for (const o of ordAntes.ordenes) cuenta.set(clave(o), (cuenta.get(clave(o)) || 0) + 1);
+  const nuevasO = ord.ordenes.filter((o) => { const n = cuenta.get(clave(o)) || 0; if (n) { cuenta.set(clave(o), n - 1); return false; } return true; });
+  // Solo se actualiza una orden que aparece una vez (mismo número y fecha) antes y ahora: con
+  // repeticiones no se sabe cuál cambió, y queda como aviso para revisarla a mano.
+  const grupos = (lista) => lista.reduce((m, o) => m.set(`${o.numero}|${o.fecha}`, [...(m.get(`${o.numero}|${o.fecha}`) || []), o]), new Map());
+  const gAntes = grupos(ordAntes.ordenes), gAhora = grupos(ord.ordenes);
+  const porNumFecha = new Map([...gAntes].filter(([k, v]) => v.length === 1 && gAhora.get(k)?.length === 1).map(([k, v]) => [k, v[0]]));
+  const firma = (o) => JSON.stringify([o.estatus, o.titulo, o.sha256 || null]);
+  const repetidasCambiadas = [...gAhora].filter(([k, v]) => gAntes.has(k) && !porNumFecha.has(k) &&
+    JSON.stringify(v.map(firma).sort()) !== JSON.stringify(gAntes.get(k).map(firma).sort())).map(([k]) => k.split("|")[0]);
+  const conFecha = nuevasO.filter((o) => o.fecha);
+  if (conFecha.length) {
+    const out = join(TMP, "ordenes.sql");
+    node("scripts/generar-ordenes.mjs", out, recortado("ordenes.json", { ...ord, ordenes: conFecha }), "data/fuentes/documentos-ordenes-ejecutivas.json", "--sin-repetir");
+    partes.push(`-- ${conFecha.length} órdenes ejecutivas nuevas en el listado del Departamento de Estado\n` + sqlDe(out));
+    resumen.push(`- **${n(conFecha.length, "orden ejecutiva nueva", "órdenes ejecutivas nuevas")}**: ${conFecha.map((o) => o.url ? `[${o.numero}](${encodeURI(o.url)})` : o.numero).join(", ")}`);
+  }
+  // Cambios en órdenes que ya estaban: estatus (p. ej. Activa → Derogada), título o un PDF que antes no estaba
+  const cambios = [];
+  const docsO = new Map((actual("data/fuentes/documentos-ordenes-ejecutivas.json")?.documentos || []).map((d) => [d.url, d]));
+  for (const o of ord.ordenes) {
+    const a = porNumFecha.get(`${o.numero}|${o.fecha}`);
+    if (!a || !o.fecha || nuevasO.includes(o)) continue;
+    const sets = [];
+    if (a.estatus !== o.estatus) sets.push(`status = ${q(o.estatus)}`);
+    if (a.titulo !== o.titulo) sets.push(`title = ${q(o.titulo)}`);
+    const d = o.sha256 && docsO.get(o.url);
+    if (!a.sha256 && d && d.sha256 === o.sha256)
+      sets.push(`storage_path = ${q(d.ruta)}, file_name = ${q(o.archivo)}, sha256 = ${q(o.sha256)}, bytes = ${o.bytes}`);
+    if (sets.length && !cambios.some((c) => c.o.numero === o.numero && c.o.fecha === o.fecha)) cambios.push({ o, a, sets });
+  }
+  if (cambios.length) {
+    partes.push(`-- ${cambios.length} órdenes ejecutivas con datos cambiados en el listado oficial\n` + cambios.map(({ o, sets }) =>
+      `update public.executive_orders set ${sets.join(", ")}\nwhere number = ${q(o.numero)} and signed_on = ${q(o.fecha)}::date${sets.some((s) => s.startsWith("storage_path")) ? " and storage_path is null" : ""};`).join("\n") + "\n");
+    resumen.push(`- **${n(cambios.length, "orden ejecutiva", "órdenes ejecutivas")} con cambios**: ${cambios.map(({ o, a }) =>
+      `${o.numero}${a.estatus !== o.estatus ? ` (${a.estatus_es || "sin estatus"} → ${o.estatus_es || "sin estatus"})` : ""}${a.titulo !== o.titulo ? " (título)" : ""}${!a.sha256 && o.sha256 ? " (PDF ahora disponible)" : ""}`).join(", ")}`);
+  }
+  if (repetidasCambiadas.length)
+    resumen.push(`- ⚠️ Revisar a mano: ${repetidasCambiadas.join(", ")} aparecen repetidas en el listado oficial y alguna cambió; no se actualizaron solas.`);
+}
+
+// --- Migración ------------------------------------------------------------------------------
+const viejas = readdirSync(join(root, "supabase/migrations")).filter((f) => f.endsWith("_actualizacion_fuentes.sql"));
+const enBase = new Set(execFileSync("git", ["ls-tree", "--name-only", `${BASE}`, "supabase/migrations/"], { cwd: root, encoding: "utf8" }).split("\n").map((f) => f.split("/").pop()));
+for (const f of viejas) if (!enBase.has(f)) rmSync(join(root, "supabase/migrations", f)); // una propuesta anterior sin fusionar se rehace
+if (!partes.length) {
+  writeFileSync(join(TMP, "resumen.md"), "");
+  console.log("cambios=0");
+  process.exit(0);
+}
+const ultima = readdirSync(join(root, "supabase/migrations")).sort().pop().slice(0, 14);
+let ts = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
+if (ts <= ultima) ts = String(BigInt(ultima) + 1n);
+const nombre = `${ts}_actualizacion_fuentes.sql`;
+writeFileSync(join(root, "supabase/migrations", nombre), `-- =====================================================================
+-- Borinquen · Actualización de las fuentes oficiales (${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)})
+--
+-- ARCHIVO GENERADO por scripts/generar-actualizacion.mjs (flujo «Actualizar
+-- fuentes oficiales»): solo lo nuevo o cambiado en SUTRA y en el Departamento
+-- de Estado desde la última versión fusionada. Cada dato cita su fuente
+-- oficial; cada PDF lleva su huella SHA-256 y su copia exacta va a R2.
+-- No editar a mano.
+-- =====================================================================
+
+${partes.join("\n")}`);
+writeFileSync(join(TMP, "resumen.md"), resumen.join("\n") + "\n");
+console.error(`supabase/migrations/${nombre}\n${resumen.join("\n")}`);
+console.log("cambios=1");

@@ -354,8 +354,9 @@ const qp = (await owner("select storage_path p from public.measure_documents whe
 let cq;
 await ok("un comentario puede citar un pasaje de un PDF oficial", async () => {
   cq = (await as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Esto dice la ley sobre los informes.', $2, 2, '{800,1200,8400,900}', 'El municipio publicará un informe trimestral.') returning id", [t1, qp])).rows[0].id;
-  const r = (await as(null, "select quote_page p, quote_box b from public.comments where id = $1", [cq])).rows[0];
+  const r = (await as(null, "select quote_page p, quote_box b, source_tier t from public.comments where id = $1", [cq])).rows[0];
   eq([r.p, r.b], [2, [800, 1200, 8400, 900]], "cita");
+  eq(r.t, 2, "la cita de una ley cuenta como fuente oficial");
 });
 await fails("una cita sin texto propio se rechaza (la cita no se publica sola)", () =>
   as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Mire esto', $2, 1, '{0,0,9000,900}', 'Texto')", [t1, qp]), "comments_quote_needs_text");

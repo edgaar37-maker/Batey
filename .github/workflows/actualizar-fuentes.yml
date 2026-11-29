@@ -1,0 +1,214 @@
+name: Actualizar fuentes oficiales
+
+# Revisa de rutina las fuentes oficiales y propone en una PR lo nuevo o cambiado:
+#   · SUTRA (Oficina de Servicios Legislativos): listado de leyes aprobadas del cuatrienio,
+#     el PDF de cada ley nueva, sus votaciones finales (con el voto de cada legislador) y el
+#     OCR de la ley para poder citarla.
+#   · Departamento de Estado: listado de órdenes ejecutivas (nuevas y cambios de estatus) y su PDF.
+# Todo PDF nuevo se descarga del original y se verifica con su huella SHA-256. Un PDF que cambió
+# en la fuente nunca reemplaza al guardado: queda como aviso para revisarlo a mano.
+#
+# Si hay algo nuevo, genera UNA migración nueva (scripts/generar-actualizacion.mjs), corre las
+# pruebas y abre (o pone al día) la PR de la rama «datos/actualizacion-automatica». Nada llega a
+# la base ni a R2 hasta que el dueño la fusiona: entonces Supabase aplica la migración y
+# documentos.yml sube la copia exacta de cada PDF a R2.
+# Si una fuente no responde, abre un issue «Aviso: …» (GitHub lo envía por correo) y lo cierra
+# solo cuando la fuente vuelve a responder.
+#
+# Frecuencia (hora de Puerto Rico):
+#   lunes a sábado, 6:17 a. m.  lo nuevo (listados completos; solo se bajan los PDF nuevos)
+#   domingo, 6:17 a. m.         además, vuelve a bajar cada ley y revisa su huella y todas las votaciones
+#   día 1 de cada mes, 7:37 a. m. además, vuelve a bajar cada orden ejecutiva y revisa su huella
+# También se puede correr a mano: pestaña Actions → «Actualizar fuentes oficiales» → Run workflow.
+on:
+  schedule:
+    - cron: "17 10 * * 1-6"
+    - cron: "17 10 * * 0"
+    - cron: "37 11 1 * *"
+  workflow_dispatch:
+    inputs:
+      completo:
+        description: "Revisión completa: volver a bajar cada PDF y comparar su huella (tarda más)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: actualizar-fuentes
+  cancel-in-progress: false
+
+env:
+  RAMA: datos/actualizacion-automatica
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Qué se revisa hoy
+        id: modo
+        run: |
+          leyes=""; ordenes=""
+          if [ "${{ github.event.schedule }}" = "17 10 * * 0" ] || [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; fi
+          if [ "${{ github.event.schedule }}" = "37 11 1 * *" ] || [ "${{ inputs.completo }}" = "true" ]; then ordenes="--completo"; fi
+          echo "leyes=$leyes" >> "$GITHUB_OUTPUT"; echo "ordenes=$ordenes" >> "$GITHUB_OUTPUT"
+          echo "Leyes: ${leyes:-lo nuevo} · Órdenes: ${ordenes:-lo nuevo}"
+          mkdir -p data/fuentes/.actualizacion
+
+      - name: Conservar el OCR ya hecho en una propuesta anterior sin fusionar
+        run: |
+          if git fetch -q --depth 1 origin "$RAMA" 2>/dev/null; then
+            git diff --name-only --diff-filter=A HEAD FETCH_HEAD -- data/ocr | xargs -r git checkout FETCH_HEAD --
+          fi
+
+      - name: "SUTRA: leyes del cuatrienio y PDF de cada ley nueva"
+        id: leyes
+        continue-on-error: true
+        run: python3 scripts/sutra_leyes.py ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/leyes.txt; exit ${PIPESTATUS[0]}
+
+      - name: ¿Hay leyes nuevas?
+        id: nuevas
+        if: steps.leyes.outcome == 'success'
+        run: |
+          echo "leyes=$(python3 -c 'import json;print(",".join(json.load(open("data/fuentes/.actualizacion/leyes.json"))["nuevas"]))')" >> "$GITHUB_OUTPUT"
+          git diff --quiet data/fuentes/documentos-leyes-2025.json || echo "pdf=1" >> "$GITHUB_OUTPUT"
+
+      - name: Herramientas de PDF y OCR
+        if: steps.nuevas.outputs.leyes != '' || steps.nuevas.outputs.pdf == '1' || steps.modo.outputs.leyes != ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa >/dev/null
+
+      - name: "SUTRA: votaciones finales de las leyes nuevas"
+        id: votos
+        continue-on-error: true
+        if: steps.leyes.outcome == 'success' && (steps.nuevas.outputs.leyes != '' || steps.modo.outputs.leyes != '')
+        run: |
+          if [ -n "${{ steps.modo.outputs.leyes }}" ]; then sel=""; else sel="--leyes ${{ steps.nuevas.outputs.leyes }}"; fi
+          python3 scripts/sutra_votos.py data/fuentes/votos-texto $sel 2>&1 | tee data/fuentes/.actualizacion/votos.txt; st=${PIPESTATUS[0]}
+          rm -rf data/fuentes/votos-texto/tmp
+          if [ $st -eq 0 ] && ! git diff --quiet data/fuentes/votos-sutra-2025.json; then
+            python3 scripts/extraer_votos.py | tail -3
+          fi
+          exit $st
+
+      - name: OCR de las leyes nuevas (para poder citarlas)
+        id: ocr
+        continue-on-error: true
+        if: steps.nuevas.outputs.pdf == '1'
+        run: |
+          python3 scripts/ocr_leyes.py 2>&1 | grep -v ": ya$" | tee data/fuentes/.actualizacion/ocr.txt; exit ${PIPESTATUS[0]}
+
+      - name: "Departamento de Estado: órdenes ejecutivas"
+        id: ordenes
+        continue-on-error: true
+        run: |
+          st=0; python3 scripts/estado_ordenes.py ${{ steps.modo.outputs.ordenes }} > data/fuentes/.actualizacion/ordenes.txt 2>&1 || st=$?
+          grep -v "ya verificado$\|^página" data/fuentes/.actualizacion/ordenes.txt | tail -60
+          exit $st
+
+      - name: Migración con solo lo nuevo
+        id: generar
+        run: node scripts/generar-actualizacion.mjs >> "$GITHUB_OUTPUT"
+
+      - name: Pruebas de la base con la migración nueva
+        id: pruebas
+        if: steps.generar.outputs.cambios == '1'
+        run: |
+          npm ci
+          npm run test:db
+          node -e "global.window={};require('./data/data.js');require('./data/i18n.js');if(!window.PR_DATA)throw new Error('PR_DATA vacío')"
+
+      - name: Abrir o poner al día la PR
+        id: pr
+        if: steps.generar.outputs.cambios == '1' && steps.pruebas.outcome == 'success'
+        run: |
+          hoy=$(TZ=America/Puerto_Rico date +%Y-%m-%d)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$RAMA"
+          git add data supabase/migrations
+          git commit -q -m "Datos: actualización de las fuentes oficiales ($hoy)"
+          # La rama es solo de este flujo: cada día se rehace desde main con todo lo pendiente
+          git push -q -f origin "$RAMA"
+          mig=$(git diff --name-only HEAD~1 HEAD -- supabase/migrations)
+          {
+            echo "## Qué cambia"
+            echo
+            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA y Departamento de Estado)."
+            echo
+            cat data/fuentes/.actualizacion/resumen.md
+            echo
+            echo "Migración nueva: \`$mig\` (solo lo nuevo; las migraciones ya fusionadas no se tocan). Los PDF nuevos van en los inventarios \`data/fuentes/documentos-*.json\` con su huella SHA-256; al fusionar, \`documentos.yml\` sube la copia exacta a R2 y la verifica."
+            echo
+            echo "## Cómo se probó"
+            echo
+            echo "- Cada PDF nuevo se descargó del original oficial y se calculó su huella."
+            echo "- \`npm run test:db\`: todas las migraciones, incluida la nueva, en un Postgres local."
+            echo "- Corrida: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "## Qué revisar"
+            echo
+            echo "- Que lo nuevo coincida con la fuente (cada enlace lleva a la ficha o al PDF oficial)."
+            echo "- Votos marcados «deducido» o «sin_votos» en \`data/fuentes/votos-extraidos-2025.json\`."
+            grep -h "cambió\|Revisar\|ya no enlaza" data/fuentes/.actualizacion/*.txt 2>/dev/null | sed 's/^ *[·-]* */- ⚠️ /' | sort -u || true
+            echo
+            echo "Si no se fusiona hoy, mañana la PR se rehace sola con lo de hoy más lo nuevo."
+          } > data/fuentes/.actualizacion/pr.md
+          n=$(gh pr list --head "$RAMA" --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh pr edit "$n" --title "Datos: actualización de las fuentes oficiales ($hoy)" --body-file data/fuentes/.actualizacion/pr.md
+          else
+            gh pr create --base main --head "$RAMA" --title "Datos: actualización de las fuentes oficiales ($hoy)" --body-file data/fuentes/.actualizacion/pr.md
+            n=$(gh pr list --head "$RAMA" --state open --json number --jq '.[0].number')
+            gh pr edit "$n" --add-assignee "${{ github.repository_owner }}" || true
+          fi
+
+      - name: Avisar si algo falló
+        if: always()
+        env:
+          LEYES: ${{ steps.leyes.outcome }}
+          VOTOS: ${{ steps.votos.outcome }}
+          OCR: ${{ steps.ocr.outcome }}
+          ORDENES: ${{ steps.ordenes.outcome }}
+          GENERAR: ${{ steps.generar.outcome }}
+          PRUEBAS: ${{ steps.pruebas.outcome }}
+          PR: ${{ steps.pr.outcome }}
+          CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          fallas=""
+          [ "$LEYES" = "failure" ] && fallas="$fallas\n- SUTRA no respondió o su listado de leyes vino incompleto o con otro formato (no se cambió nada de las leyes)."
+          [ "$VOTOS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al buscar las votaciones de las leyes nuevas."
+          [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
+          [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
+          [ "$GENERAR" = "failure" ] && fallas="$fallas\n- No se pudo generar la migración."
+          [ "$PRUEBAS" = "failure" ] && fallas="$fallas\n- Las pruebas de la base fallaron con la migración nueva: no se abrió la PR."
+          [ "$PR" = "failure" ] && fallas="$fallas\n- No se pudo abrir la PR. Si el error dice que GitHub Actions no puede crear PR, active Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests». Los cambios quedaron en la rama \`$RAMA\`."
+          # Un PDF oficial que cambió en la fuente (huella distinta) no se reemplaza: se avisa aparte
+          cambios=$(grep -h "cambió (huella\|ya no enlaza el PDF" data/fuentes/.actualizacion/*.txt 2>/dev/null | sed 's/^ *[·-]* */- /' | sort -u || true)
+          if [ -n "$cambios" ]; then
+            t2="Revisar: un documento oficial cambió en la fuente"
+            m=$(gh issue list --state open --search "in:title \"$t2\"" --json number --jq '.[0].number')
+            c2="$(printf "La revisión del $(TZ=America/Puerto_Rico date +%Y-%m-%d) encontró PDF oficiales distintos a la copia guardada. No se reemplazó nada: la copia guardada sigue siendo la que se verificó. Hay que mirar el documento nuevo y decidir.\n\n%s\n\nDetalle: $CORRIDA" "$cambios")"
+            if [ -n "$m" ]; then gh issue comment "$m" --body "$c2"; else gh issue create --title "$t2" --body "$c2"; fi
+          fi
+          titulo="Aviso: la revisión de las fuentes oficiales falló"
+          n=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number')
+          if [ -n "$fallas" ]; then
+            cuerpo="$(printf "Revisión del $(TZ=America/Puerto_Rico date '+%Y-%m-%d %H:%M') (hora de Puerto Rico):\n$fallas\n\nDetalle: $CORRIDA\n\nSe vuelve a intentar en la próxima revisión. Este aviso se cierra solo cuando todo vuelva a responder.")"
+            if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"; else gh issue create --title "$titulo" --body "$cuerpo" --assignee "${{ github.repository_owner }}" || gh issue create --title "$titulo" --body "$cuerpo"; fi
+            exit 1
+          elif [ -n "$n" ]; then
+            gh issue comment "$n" --body "Las fuentes volvieron a responder en la revisión del $(TZ=America/Puerto_Rico date +%Y-%m-%d): $CORRIDA"
+            gh issue close "$n"
+          fi

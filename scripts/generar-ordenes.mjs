@@ -1,20 +1,23 @@
 // Genera la migración con las órdenes ejecutivas a partir del inventario verificado
 // data/fuentes/ordenes-ejecutivas.json (lo produce scripts/estado_ordenes.py en GitHub Actions).
-// Uso: node scripts/generar-ordenes.mjs [migración.sql]
+// Uso: node scripts/generar-ordenes.mjs [migración.sql [ordenes.json [documentos.json]]]
+//   (la actualización diaria le pasa solo las órdenes nuevas: scripts/generar-actualizacion.mjs)
 import { readFileSync, writeFileSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = "data/fuentes/ordenes-ejecutivas.json";
+const SRC = process.argv[3] || "data/fuentes/ordenes-ejecutivas.json";
+// --sin-repetir: no inserta una orden que ya está (mismo número y fecha); lo usa la actualización diaria
+const SIN_REPETIR = process.argv.includes("--sin-repetir");
 const OUT = process.argv[2] || "supabase/migrations/20261128080100_datos_ordenes_ejecutivas.sql";
-const man = JSON.parse(readFileSync(join(root, SRC), "utf8"));
+const man = JSON.parse(readFileSync(resolve(root, SRC), "utf8"));
 const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
 const fmt = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("es-PR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 // Solo las órdenes con fecha; un PDF que el listado enlaza en dos órdenes se guarda una vez
 // (la ruta del inventario documentos-ordenes-ejecutivas.json) y ambas filas apuntan a él
-const docs = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-ordenes-ejecutivas.json"), "utf8")).documentos;
+const docs = JSON.parse(readFileSync(resolve(root, process.argv[4] || "data/fuentes/documentos-ordenes-ejecutivas.json"), "utf8")).documentos;
 const rutaDe = new Map(docs.map((d) => [d.url, d]));
 const ords = man.ordenes.filter((o) => o.fecha).map((o) => {
   const d = o.sha256 && rutaDe.get(o.url);
@@ -59,7 +62,8 @@ select v.number, v.title, v.signed_on::date, v.status, v.governor_id, v.governor
 from (values
 ${ords.map((o) => "  (" + [o.numero, o.titulo, o.fecha, o.estatus, o.gobernante, o.gobernante ? BASIS[o.gobernante_segun] : null,
   o.ruta, o.archivo, o.sha256, o.bytes, o.url || man.listado, `Orden ejecutiva ${o.numero} (${fmt(o.fecha)})`.slice(0, 300), o.nota || null].map(q).join(", ") + ")").join(",\n")}
-) v (number, title, signed_on, status, governor_id, governor_basis, storage_path, file_name, sha256, bytes, url, src_title, note);
+) v (number, title, signed_on, status, governor_id, governor_basis, storage_path, file_name, sha256, bytes, url, src_title, note)${SIN_REPETIR ? `
+where not exists (select 1 from public.executive_orders e where e.number = v.number and e.signed_on = v.signed_on::date)` : ""};
 `;
-writeFileSync(join(root, OUT), sql);
+writeFileSync(resolve(root, OUT), sql);
 console.log(`${OUT}: ${ords.length} órdenes (${ords.filter((o) => o.sha256).length} con PDF); ${omitidas.length} sin fecha en el listado, omitidas (${omitidas.map((o) => o.numero).join(", ")})`);

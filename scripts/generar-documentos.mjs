@@ -6,13 +6,13 @@
 //   leyes:          node scripts/generar-documentos.mjs data/fuentes/documentos-leyes-2025.json \
 //                     supabase/migrations/20261127050000_datos_documentos_leyes_2025.sql
 import { readFileSync, writeFileSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = process.argv[2] || "data/fuentes/documentos-medidas-2025.json";
 const OUT = process.argv[3] || "supabase/migrations/20261126020100_datos_documentos_2025.sql";
-const man = JSON.parse(readFileSync(join(root, SRC), "utf8"));
+const man = JSON.parse(readFileSync(resolve(root, SRC), "utf8"));
 const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
 const fmt = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("es-PR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -53,7 +53,8 @@ ${docs.map((d) => "  (" + [
 ) v (code, chamber, doc_type, title_es, title_en, event_on, storage_path, file_name, sha256, bytes, url, locator)
 join public.measures m on m.code = v.code
 left join public.roll_calls rc on rc.measure_id = m.id and rc.chamber = v.chamber and rc.voted_on = v.event_on::date
-  and v.doc_type in ('vote', 'session_record');
+  and v.doc_type in ('vote', 'session_record')
+where not exists (select 1 from public.measure_documents d where d.storage_path = v.storage_path);
 `;
-writeFileSync(join(root, OUT), sql);
+writeFileSync(resolve(root, OUT), sql);
 console.log(`${OUT}: ${docs.length} documentos de ${new Set(docs.map((d) => d.medida)).size} medidas`);

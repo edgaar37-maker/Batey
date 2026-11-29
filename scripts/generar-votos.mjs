@@ -4,14 +4,16 @@
 //   · el PDF en measure_documents, atado a su votación (copia exacta en R2).
 // Entradas: data/fuentes/votos-sutra-2025.json (todos los PDF de votación, con URL oficial y SHA-256)
 //           data/fuentes/votos-extraidos-2025.json (votos leídos y su estado)
-// Uso: node scripts/generar-votos.mjs
+// Uso: node scripts/generar-votos.mjs [inventario.json migración.sql]
+//   (la actualización diaria le pasa solo los PDF de votación nuevos: scripts/generar-actualizacion.mjs)
 import { readFileSync, writeFileSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = "supabase/migrations/20261127070000_datos_votaciones_leyes_2025.sql";
-const inv = JSON.parse(readFileSync(join(root, "data/fuentes/votos-sutra-2025.json"), "utf8"));
+const INV = process.argv[2] || "data/fuentes/votos-sutra-2025.json";
+const OUT = process.argv[3] || "supabase/migrations/20261127070000_datos_votaciones_leyes_2025.sql";
+const inv = JSON.parse(readFileSync(resolve(root, INV), "utf8"));
 const ext = JSON.parse(readFileSync(join(root, "data/fuentes/votos-extraidos-2025.json"), "utf8")).votaciones;
 const prev = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-medidas-2025.json"), "utf8")).documentos;
 const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
@@ -39,11 +41,19 @@ const padron = new Set(["senate-2025", "house-2025"].flatMap((k) => window.PR_DA
 for (const v of votos) if (!padron.has(v[1]) && !extra.has(v[1])) extra.set(v[1], v[0]);
 
 const filas = (rows) => rows.map((r) => "  (" + r.map(q).join(", ") + ")").join(",\n");
+// Sin legisladores nuevos el bloque se omite (un VALUES vacío no es SQL válido)
+const personas = extra.size ? `-- Legisladores que figuran en las listas oficiales y que la base aún no tenía
+insert into public.people (full_name, source_id, source_locator)
+select v.full_name, (select s.id from public.sources s where s.url = v.url order by s.id limit 1), 'Lista oficial de votación de la Cámara'
+from (values
+${filas([...extra].map(([n, u]) => [n, u]))}
+) v (full_name, url)
+where not exists (select 1 from public.people p where p.full_name = v.full_name);` : "-- Legisladores nuevos: ninguno";
 let sql = `-- =====================================================================
 -- Borinquen · Votaciones finales de las leyes del cuatrienio 2025–2028
 --
 -- ARCHIVO GENERADO por scripts/generar-votos.mjs a partir de
--- data/fuentes/votos-sutra-2025.json (${docs.length} PDF de votación de SUTRA,
+-- ${INV} (${docs.length} PDF de votación de SUTRA,
 -- consultados el ${inv.consultado}) y data/fuentes/votos-extraidos-2025.json.
 -- No editar a mano. Cada votación cita su PDF oficial; la copia exacta está en R2.
 -- Un voto que no se pudo leer con certeza no se guarda: la votación queda solo con
@@ -58,13 +68,7 @@ ${filas(docs.map((d) => [`${d.medida}: ${d.evento} (SUTRA, ${fmt(d.fecha)})`, d.
 ) v (title, url, published_on)
 where not exists (select 1 from public.sources s where s.url = v.url);
 
--- Legisladores que figuran en las listas oficiales y que la base aún no tenía
-insert into public.people (full_name, source_id, source_locator)
-select v.full_name, (select s.id from public.sources s where s.url = v.url order by s.id limit 1), 'Lista oficial de votación de la Cámara'
-from (values
-${filas([...extra].map(([n, u]) => [n, u]))}
-) v (full_name, url)
-where not exists (select 1 from public.people p where p.full_name = v.full_name);
+${personas}
 
 -- Votaciones (una por PDF)
 create temp table _rc on commit drop as
@@ -133,6 +137,6 @@ from public.roll_calls rc join public.sources s on s.id = rc.source_id
 where d.doc_type = 'vote' and d.roll_call_id is null and rc.measure_id = d.measure_id and rc.voted_on = d.event_on
   and s.url = (select s2.url from public.sources s2 where s2.id = d.source_id);
 `;
-writeFileSync(join(root, OUT), sql);
+writeFileSync(resolve(root, OUT), sql);
 const c = ext.reduce((a, x) => (a[x.estado] = (a[x.estado] || 0) + 1, a), {});
 console.log(`${OUT}: ${rcs.length} votaciones, ${votos.length} votos individuales, ${docs.filter((d) => !d.ya).length} PDF nuevos; estados ${JSON.stringify(c)}; personas nuevas: ${[...extra.keys()].join(", ") || "ninguna"}`);

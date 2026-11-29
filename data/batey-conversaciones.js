@@ -144,6 +144,15 @@
     ".bt-sec { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -4px !important; }",
     ".bt-modbar { display: flex; justify-content: flex-end; }",
     ".bt-modbar button { all: unset; cursor: pointer; font-size: 12.5px; color: var(--t-9A2A1F, #9A2A1F); padding: 4px 8px; border-radius: 6px; }",
+    // Borrar lo propio (confirmación en línea)
+    ".bt-confirm { display: flex; flex-direction: column; gap: 8px; background: var(--c-FBEAEA, #FBEAEA); border: 1px solid var(--rule2); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }",
+    ".bt-confirm p { margin: 0 !important; font-size: 13.5px; line-height: 1.45; color: var(--ink); }",
+    ".bt-confirm .btn.danger { color: var(--t-9A2A1F, #9A2A1F); border-color: currentColor; font-weight: 600; }",
+    ".bt-head h2.bt-gone { color: var(--muted); font-style: italic; }",
+    ".bt-own { display: flex; justify-content: flex-end; margin-top: 4px; }",
+    ".bt-own button { all: unset; cursor: pointer; font-size: 12.5px; color: var(--t-9A2A1F, #9A2A1F); padding: 4px 8px; border-radius: 6px; }",
+    ".bt-own button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }",
+    ".bt-hist li .bt-confirm, .bt-tl li .bt-confirm { margin-top: 4px; }",
     // Perfil público
     ".bt-au { all: unset; cursor: pointer; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule2); text-underline-offset: 3px; }",
     ".bt-au:hover { color: var(--link); text-decoration-color: currentColor; } .bt-au:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }",
@@ -216,6 +225,10 @@
       useful: "Útil", usefulN: "Útil · {n}", report: "Reportar", del: "Borrar", hide: "Ocultar",
       tierOfficial: "Fuente oficial", tierOther: "Con fuente", tierNone: "Sin fuente",
       deleted: "Comentario eliminado por su autor.", hiddenParent: "Comentario oculto por moderación.",
+      delTopic: "Borrar tema", delYes: "Sí, borrar", delCQ: "¿Borrar este comentario? Su texto se quita y queda la marca «Comentario eliminado por su autor». Las respuestas de otras personas se conservan. No se puede deshacer.",
+      delTQ: "¿Borrar este tema? Se quitan el título y el resumen, y el tema se cierra. Si otras personas comentaron, sus comentarios se conservan bajo «Tema borrado por su autor»; si no, el tema deja de verse. No se puede deshacer.",
+      topicGone: "Tema borrado por su autor", topicGoneP: "Quien abrió este tema lo borró. Los comentarios de otras personas se conservan y no se admiten comentarios nuevos.",
+      inGone: "En un tema borrado por su autor", replyInGone: "Respuesta en un tema borrado por su autor",
       hiddenMine: "Moderación ocultó esto. Solo usted lo ve. El motivo está en el registro de moderación.",
       reportTitle: "¿Por qué reporta este comentario?", reportNote: "Detalle (opcional)", reportSend: "Enviar reporte", reported: "Reporte enviado. Moderación lo revisará.",
       modTitle: "Ocultar: motivo público", modNote: "Nota para el registro público", modSend: "Ocultar y registrar",
@@ -274,6 +287,10 @@
       useful: "Useful", usefulN: "Useful · {n}", report: "Report", del: "Delete", hide: "Hide",
       tierOfficial: "Official source", tierOther: "Cites a source", tierNone: "No source",
       deleted: "Comment deleted by its author.", hiddenParent: "Comment hidden by moderation.",
+      delTopic: "Delete topic", delYes: "Yes, delete", delCQ: "Delete this comment? Its text is removed and the mark “Comment deleted by its author” remains. Other people’s replies are kept. This cannot be undone.",
+      delTQ: "Delete this topic? Its title and summary are removed and the topic is closed. If other people commented, their comments are kept under “Topic deleted by its author”; otherwise the topic disappears. This cannot be undone.",
+      topicGone: "Topic deleted by its author", topicGoneP: "The person who started this topic deleted it. Other people’s comments are kept and no new comments are accepted.",
+      inGone: "On a topic deleted by its author", replyInGone: "Reply on a topic deleted by its author",
       hiddenMine: "Moderation hid this. Only you can see it. The reason is in the moderation log.",
       reportTitle: "Why are you reporting this comment?", reportNote: "Details (optional)", reportSend: "Send report", reported: "Report sent. Moderation will review it.",
       modTitle: "Hide: public reason", modNote: "Note for the public log", modSend: "Hide and log",
@@ -324,7 +341,7 @@
     measures: null, draft: null, tieOpen: false,
     log: [], loading: false, error: null,
     prof: null, profTab: "comments", profLimit: 30, copied: false,
-    replyTo: null, reportFor: null, modFor: null, sent: null, stack: []
+    replyTo: null, reportFor: null, modFor: null, sent: null, delFor: null, stack: []
   };
 
   // ------------------------------------------------------------------
@@ -458,7 +475,8 @@
     return Promise.all([
       rest("public_profiles?select=id,display_name,bio,municipality,created_at,topics,comments&id=eq." + uid),
       rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&created_by=eq." + uid + "&order=created_at.desc&limit=" + n),
-      rest("profile_comments?select=id,topic_id,parent_id,body,source_url,source_tier,useful_count,created_at,topic_title,topic_municipality&author_id=eq." + uid + "&order=created_at.desc&limit=" + n)
+      rest("profile_comments?select=id,topic_id,parent_id,body,source_url,source_tier,useful_count,created_at,topic_title,topic_municipality,topic_status&author_id=eq." + uid + "&order=created_at.desc&limit=" + n)
+        .catch(function () { return rest("profile_comments?select=id,topic_id,parent_id,body,source_url,source_tier,useful_count,created_at,topic_title,topic_municipality&author_id=eq." + uid + "&order=created_at.desc&limit=" + n); }) // sin la migración de temas borrados
     ]).then(function (r) {
       S.prof = { id: uid, p: r[0][0] || null, topics: r[1], comments: r[2] };
       return loadLinks(r[1].map(function (x) { return x.id; }));
@@ -496,13 +514,13 @@
     return t("kIdea");
   }
   function countLbl(n) { return !n ? t("noComments") : n === 1 ? t("oneComment") : t("nComments", { n: nfmt(n) }); }
-  function topicCard(x, links) {
+  function topicCard(x, links, extra) {
     var chips = (links || []).map(function (l) { return linkChip(l, false); }).join("");
     return '<li><div class="bt-card" role="button" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + " · " + esc(x.municipality || t("pais")) + "</span>" +
       '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
       (chips ? '<span class="bt-links">' + chips + "</span>" : "") +
       '<span class="bt-cm">' + (x.comments != null ? (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") : "") +
-      "<span>" + esc(t("active", { d: fmtDate(x.last_activity_at) })) + "</span></span></div></li>";
+      "<span>" + esc(t("active", { d: fmtDate(x.last_activity_at) })) + "</span></span></div>" + (extra || "") + "</li>";
   }
   function authorBtn(uid, name, cls) {
     if (!uid || !name) return "<b>" + esc(name || "—") + "</b>";
@@ -670,6 +688,15 @@
       '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t(which === "report" ? "reportSend" : "modSend")) + '</button><button class="btn" type="button" data-act="cancel">' + esc(t("cancel")) + "</button></div></form>";
   }
   // Cita de un pasaje: la imagen recortada del PDF oficial (se dibuja al verse), su lugar y el texto OCR
+  // Confirmación en línea para borrar lo propio (kind: c = comentario, t = tema)
+  function delAsk(kind, id) {
+    return '<div class="bt-own"><button type="button" data-act="delask" data-kind="' + kind + '" data-id="' + id + '">' + esc(t(kind === "t" ? "delTopic" : "del")) + "</button></div>";
+  }
+  function delConfirm(kind, id) {
+    if (S.delFor !== kind + id) return "";
+    return '<div class="bt-confirm" role="group" aria-label="' + esc(t(kind === "t" ? "delTopic" : "del")) + '"><p>' + esc(t(kind === "t" ? "delTQ" : "delCQ")) + "</p>" +
+      '<div class="bt-row"><button type="button" class="btn danger" data-act="delyes" data-kind="' + kind + '" data-id="' + id + '">' + esc(t("delYes")) + '</button><button type="button" class="btn" data-act="delno">' + esc(t("cancel")) + "</button></div></div>";
+  }
   function quoteObj(c) {
     var B = root.BateySupabase, d = c.qdoc && B && B.docObj ? B.docObj(c.qdoc) : null;
     var m = c.qdoc && c.qdoc.measures;
@@ -701,14 +728,14 @@
     if (c.status === "deleted") return '<article class="bt-c gone"><p>' + esc(t("deleted")) + "</p></article>";
     var acts = [];
     if (c.status === "visible") {
-      if (!isReply) acts.push('<button type="button" data-act="reply" data-id="' + c.id + '">' + esc(t("reply")) + "</button>");
+      if (!isReply && S.topic && S.topic.status === "visible") acts.push('<button type="button" data-act="reply" data-id="' + c.id + '">' + esc(t("reply")) + "</button>");
       if (!mine) acts.push('<button type="button" data-act="useful" data-id="' + c.id + '" aria-pressed="' + !!S.mine[c.id] + '"' + (S.mine[c.id] ? ' class="on"' : "") + ">" + esc(c.useful_count ? t("usefulN", { n: nfmt(c.useful_count) }) : t("useful")) + "</button>");
       else if (c.useful_count) acts.push('<span class="bt-n">' + esc(t("usefulN", { n: nfmt(c.useful_count) })) + "</span>");
       if (!mine && u) acts.push('<button type="button" data-act="report" data-id="' + c.id + '">' + esc(t("report")) + "</button>");
-      if (mine) acts.push('<button type="button" data-act="del" data-id="' + c.id + '">' + esc(t("del")) + "</button>");
+      if (mine) acts.push('<button type="button" data-act="delask" data-kind="c" data-id="' + c.id + '">' + esc(t("del")) + "</button>");
       if (!mine && isMod()) acts.push('<button type="button" class="mod" data-act="mod" data-id="' + c.id + '">' + esc(t("hide")) + "</button>");
     }
-    var extra = S.reportFor === c.id ? reasonForm("report", c.id) : S.modFor === c.id ? reasonForm("mod", c.id) : S.sent === c.id ? '<p class="bt-ok">' + esc(t("reported")) + "</p>" : "";
+    var extra = S.reportFor === c.id ? reasonForm("report", c.id) : S.modFor === c.id ? reasonForm("mod", c.id) : S.sent === c.id ? '<p class="bt-ok">' + esc(t("reported")) + "</p>" : delConfirm("c", c.id);
     return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '">' +
       "<header>" + authorBtn(c.profiles ? c.author_id : null, name) + '<time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
       (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
@@ -744,7 +771,8 @@
   function viewTopic() {
     if (S.error) return backBar() + failBox();
     if (!S.topic) return backBar() + loadingP();
-    var tp = S.topic, u = me(), mod = isMod() && u && tp.created_by !== u.id;
+    var tp = S.topic, u = me(), mod = isMod() && u && tp.created_by !== u.id, gone = tp.status === "deleted";
+    var own = u && tp.created_by === u.id && !gone ? delAsk("t", tp.id) + delConfirm("t", tp.id) : "";
     var links = tp.links.map(function (l) { return linkChip(l, mod); }).join("");
     var tie = "";
     if (u && tp.status === "visible") {
@@ -752,9 +780,9 @@
         : '<button type="button" class="bt-link" data-act="tie">+ ' + esc(t("tie")) + "</button>";
     }
     return backBar() +
-      '<header class="bt-head"><p class="eyebrow">' + esc(tp.municipality || t("pais")) + " · " + esc(kindOf(tp.links)) + '</p><h2 id="bateyT">' + esc(tp.title) + "</h2>" +
-      (tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") +
-      (tp.created_by && tp.created_by_name ? '<p class="bt-by">' + t("by", { a: authorBtn(tp.created_by, tp.created_by_name) }) + "</p>" : "") + "</header>" +
+      '<header class="bt-head"><p class="eyebrow">' + esc(tp.municipality || t("pais")) + " · " + esc(kindOf(tp.links)) + '</p><h2 id="bateyT"' + (gone ? ' class="bt-gone"' : "") + ">" + esc(gone ? t("topicGone") : tp.title) + "</h2>" +
+      (gone ? '<p class="bt-lede">' + esc(t("topicGoneP")) + "</p>" : tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") +
+      (!gone && tp.created_by && tp.created_by_name ? '<p class="bt-by">' + t("by", { a: authorBtn(tp.created_by, tp.created_by_name) }) + "</p>" : "") + "</header>" + own +
       (tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       (links ? '<div class="bt-links">' + links + "</div>" : "") + tie +
       (S.modFor === "topic" ? reasonForm("modtopic", tp.id) : mod && tp.status === "visible" ? '<div class="bt-modbar"><button type="button" data-act="modtopic">' + esc(t("hideTopic")) + "</button></div>" : "") +
@@ -793,13 +821,14 @@
   // aquí: decor() devuelve las piezas extra y data-decor el tema visual.
   // Pendiente de aprobación; por ahora el perfil es igual para todos.
   function decor() { return ""; }
-  function histComment(c) {
-    var where = t(c.parent_id ? "replyIn" : "inTopic", { t: c.topic_title });
+  function histComment(c, own) {
+    var where = c.topic_status === "deleted" ? t(c.parent_id ? "replyInGone" : "inGone") : t(c.parent_id ? "replyIn" : "inTopic", { t: c.topic_title });
     return '<li><div class="bt-hc" role="button" tabindex="0" data-act="topic" data-id="' + c.topic_id + '">' +
       '<span class="bt-hw"><b>' + esc(where) + '</b><time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></span>" +
       '<span class="bt-hb">' + esc(c.body).replace(/\n/g, "<br>") + "</span>" +
       '<span class="bt-hm">' + esc(c.topic_municipality || t("pais")) + (c.source_url ? " · " + esc(c.source_tier === 2 ? t("tierOfficial") : t("tierOther")) + " · " + esc(host(c.source_url)) : "") +
-      (c.useful_count ? " · " + esc(t("usefulN", { n: nfmt(c.useful_count) })) : "") + "</span></div></li>";
+      (c.useful_count ? " · " + esc(t("usefulN", { n: nfmt(c.useful_count) })) : "") + "</span></div>" +
+      (own ? delAsk("c", c.id) + delConfirm("c", c.id) : "") + "</li>";
   }
   function wsPassage(q) {
     var I = S.ws.ideas, opts = '<option value="">' + esc(t("wsMove")) + "</option>" + (q.idea ? '<option value="0">' + esc(t("wsNoIdea")) + "</option>" : "") +
@@ -846,8 +875,9 @@
     var list = P[tab] || [], total = tab === "topics" ? p.topics : p.comments, body;
     if (tab === "taller") body = workshopHtml();
     else if (!list.length) body = '<p class="bt-muted">' + esc(t(tab === "topics" ? "profNoTopics" : "profNoComments")) + "</p>";
-    else body = (tab === "topics" ? '<ul class="bt-tl">' + list.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>"
-      : '<ul class="bt-hist">' + list.map(histComment).join("") + "</ul>") +
+    var mine = u && u.id === p.id;
+    if (tab !== "taller" && list.length) body = (tab === "topics" ? '<ul class="bt-tl">' + list.map(function (x) { return topicCard(x, S.links[x.id], mine ? delAsk("t", x.id) + delConfirm("t", x.id) : ""); }).join("") + "</ul>"
+      : '<ul class="bt-hist">' + list.map(function (c) { return histComment(c, mine); }).join("") + "</ul>") +
       (total > list.length ? '<button type="button" class="btn bt-more" data-act="pmore">' + esc(t("more", { n: nfmt(Math.min(30, total - list.length)) })) + "</button>" : "");
     return bb + '<section class="bt-prof" data-decor="">' + decor(p) +
       '<header class="bt-pcard"><span class="bt-av" aria-hidden="true">' + esc(ini) + '</span><h2 id="' + (MINE ? "miT" : "bateyT") + '">' + esc(name) + "</h2>" +
@@ -906,13 +936,13 @@
   // ------------------------------------------------------------------
   function go(view, loader) {
     S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics, order: S.order, orderTopics: S.orderTopics, prof: S.prof, profTab: S.profTab });
-    S.view = view; S.error = null; S.replyTo = S.reportFor = S.modFor = S.sent = null; S.tieOpen = false;
+    S.view = view; S.error = null; S.replyTo = S.reportFor = S.modFor = S.sent = S.delFor = null; S.tieOpen = false;
     root.scrollTo(0, 0);
     return loader ? run(loader) : (render(), Promise.resolve());
   }
   function back() {
     var p = S.stack.pop() || { view: "feed" };
-    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.order = p.order || null; S.orderTopics = p.orderTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "comments"; S.error = null; S.modFor = S.reportFor = null;
+    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.order = p.order || null; S.orderTopics = p.orderTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "comments"; S.error = null; S.modFor = S.reportFor = S.delFor = null;
     if (S.view === "profile" && S.prof) return run(loadProfile(S.prof.id));
     if (S.view === "feed") return run(S.fTab === "news" ? loadNews() : loadFeed());
     if (S.view === "topic" && S.topic) return run(loadTopic(S.topic.id));
@@ -1073,6 +1103,10 @@
       case "tie": if (needAuth()) return; S.tieOpen = true; S.draft = { mode: "tie", tie: "law", law: null, lawq: "" }; render(); return loadMeasures().then(render, render);
       case "untie": S.tieOpen = false; S.draft = null; return render();
       case "modtopic": S.modFor = "topic"; return render();
+      case "delask": S.delFor = target.dataset.kind + id; S.reportFor = S.modFor = null; render();
+        var cf = el.querySelector(".bt-confirm .danger"); if (cf) { cf.focus(); cf.scrollIntoView({ block: "nearest" }); } return;
+      case "delno": S.delFor = null; return render();
+      case "delyes": return delMine(target.dataset.kind, id, target);
       case "unlink": S.modFor = null; return render(), showLinkMod(id);
     }
     if (needAuth()) return;
@@ -1086,7 +1120,26 @@
       return p.then(function () { if (on) delete S.mine[id]; else S.mine[id] = 1; if (c) c.useful_count += on ? -1 : 1; render(); },
         function (e) { target.disabled = false; if (root.console) console.warn(errMsg(e)); });
     }
-    if (a === "del") return rest("rpc/delete_my_comment", { method: "POST", body: { p_id: id } }).then(function () { return loadTopic(S.topic.id); }).then(render, function (e) { S.error = errMsg(e); render(); });
+  }
+  // Un tema borrado sale de la línea de tiempo y de Novedades sin esperar a recargar
+  function forget(id) {
+    S.feed = S.feed.filter(function (x) { return x.id !== id; });
+    if (S.news) S.news = S.news.filter(function (e) { return !(e.k === "topic" && e.id === id); });
+    if (el && S.view === "feed") render();
+  }
+  // Borrar lo propio: la base comprueba que sea del autor (delete_my_comment, delete_my_topic)
+  function delMine(kind, id, btn) {
+    if (needAuth()) return;
+    btn.disabled = true;
+    return rest(kind === "t" ? "rpc/delete_my_topic" : "rpc/delete_my_comment", { method: "POST", body: { p_id: id } }).then(function () {
+      S.delFor = null;
+      if (kind === "t") forget(id);
+      // La otra vista (El Batey o Cuenta) también se pone al día
+      try { root.dispatchEvent(new CustomEvent("batey:borrado", { detail: { src: S, kind: kind, id: id } })); } catch (x) {}
+      if (S.view === "topic" && S.topic && !(kind === "t" && S.topic.id === id)) return loadTopic(S.topic.id);
+      if (kind === "t" && S.view === "topic") return back();
+      if (S.prof) return loadProfile(S.prof.id);
+    }).then(render, function (e) { S.delFor = null; S.error = errMsg(e); render(); });
   }
   // Moderación de un enlace: el formulario va debajo de los enlaces
   function showLinkMod(id) {
@@ -1099,6 +1152,13 @@
   // ------------------------------------------------------------------
   function mount(node) {
     addCss(); el = node; el.classList.add("bt");
+    root.addEventListener("batey:borrado", function (e) {
+      var d = e.detail || {};
+      if (d.src === S) return;
+      if (d.kind === "t") forget(d.id);
+      var p = S.view === "topic" && S.topic ? loadTopic(S.topic.id) : S.prof ? loadProfile(S.prof.id) : null;
+      if (p) p.then(render, function () {});
+    });
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]");
       if (b) { e.preventDefault(); e.stopPropagation(); act(b.dataset.act, b.dataset.id ? +b.dataset.id : null, b); }

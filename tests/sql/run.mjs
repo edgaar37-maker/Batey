@@ -404,6 +404,28 @@ await ok("su autor borra su comentario y queda solo la marca", async () => {
   eq((await as(null, "select status::text s, body, source_url from public.comments where id = $1", [c1])).rows[0], { s: "deleted", body: "[eliminado]", source_url: null }, "borrado");
 });
 await fails("nadie borra el comentario de otro", () => as(U, "select public.delete_my_comment($1)", [c2]), "no es tuyo");
+await ok("su autor borra un tema sin respuestas de otros y deja de verse", async () => {
+  const t = (await as(U, "select public.create_topic('Tema que se borrará sin respuestas') id")).rows[0].id;
+  await as(U, "insert into public.comments (topic_id, body) values ($1, 'Mi propia nota.')", [t]);
+  await as(U, "select public.delete_my_topic($1)", [t]);
+  eq((await owner("select status::text s, title, summary from public.topics where id = $1", [t])).rows[0], { s: "deleted", title: "[eliminado]", summary: null }, "marca");
+  eq((await as(null, "select count(*)::int n from public.topics where id = $1", [t])).rows[0].n, 0, "público");
+  eq((await as(null, "select count(*)::int n from public.topic_feed where id = $1", [t])).rows[0].n, 0, "línea de tiempo");
+});
+await ok("un tema borrado con respuestas de otros las conserva, sin el nombre del autor", async () => {
+  const t = (await as(U, "select public.create_topic('Tema con respuestas de otra persona', 'Resumen del autor') id")).rows[0].id;
+  await as(U2, "insert into public.comments (topic_id, body) values ($1, 'Mi respuesta se queda.')", [t]);
+  await as(U, "select public.delete_my_topic($1)", [t]);
+  eq((await as(null, "select status::text s, title, summary, created_by_name n, comments from public.topic_feed where id = $1", [t])).rows[0],
+    { s: "deleted", title: "[eliminado]", summary: null, n: null, comments: 1 }, "tema");
+  eq((await as(null, "select body, topic_status::text ts from public.profile_comments where topic_id = $1 and author_id = $2", [t, U2])).rows[0],
+    { body: "Mi respuesta se queda.", ts: "deleted" }, "perfil de quien respondió");
+  let closed = false;
+  try { await as(U2, "insert into public.comments (topic_id, body) values ($1, 'Otra más.')", [t]); } catch (e) { closed = e.message.includes("no está disponible"); }
+  if (!closed) throw new Error("el tema borrado admitió un comentario");
+});
+await fails("nadie borra el tema de otro", () => as(U, "select public.delete_my_topic($1)", [t3]), "no es tuyo");
+await fails("sin sesión no se borra un tema", () => as(null, "select public.delete_my_topic($1)", [t3]));
 await ok("ya no existen hilos por legislador", async () => {
   eq((await owner("select count(*)::int n from information_schema.columns where table_schema = 'public' and table_name = 'comments' and column_name in ('person_id', 'measure_id', 'municipality')")).rows[0].n, 0, "columnas viejas");
 });

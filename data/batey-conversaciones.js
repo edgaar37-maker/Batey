@@ -114,6 +114,8 @@
     ".bt-q figcaption b { color: var(--link); font-weight: 600; }",
     ".bt-q details { font-size: 12.5px; color: var(--muted); } .bt-q summary { cursor: pointer; }",
     ".bt-q details p { margin: 4px 0 0 !important; font-size: 13px; }",
+    ".bt-qatt { display: flex; flex-direction: column; gap: 6px; } .bt-qlbl { margin: 0 !important; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }",
+    ".bt-c .bt-q { margin-top: 2px; }",
     ".bt-qbanner { display: flex; flex-direction: column; gap: 8px; background: var(--c-FFF8E1, #FFF8E1); border: 1px solid var(--c-E3CF7A, #E3CF7A); border-radius: 8px; padding: 10px 12px; }",
     ".bt-qbanner p { margin: 0 !important; font-size: 14px; }",
     ".bt-ws { display: flex; flex-direction: column; gap: 10px; }",
@@ -192,12 +194,13 @@
       back: "Volver", more: "Ver {n} más",
       wsTab: "🔒 Mi taller", wsLock: "Solo usted ve su taller. Nada se publica hasta que lo lleve a El Batey.",
       wsNewIdea: "Nueva idea", wsIdeaT: "Título de la idea", wsNotes: "Notas (opcional)", wsSave: "Guardar", wsEdit: "Editar", wsDel: "Borrar",
-      wsDelQ: "¿Borrar esta idea? Sus pasajes se quedan en el taller, sin idea.", wsToTopic: "Abrir tema en El Batey", wsCite: "Citar en El Batey",
+      wsDelQ: "¿Borrar esta idea? Sus pasajes se quedan en el taller, sin idea.", wsToTopic: "Abrir tema en El Batey", wsCite: "Citar en un comentario",
       wsMove: "Mover a…", wsNoIdea: "Sin idea", wsLoose: "Pasajes sin idea", wsRemove: "Quitar", wsEmpty: "Su taller está vacío. Abra una ley, seleccione un pasaje y toque «Guardar en mi taller», o anote una idea.",
       wsMeta: "{n} pasajes · editada {d}", wsMeta1: "1 pasaje · editada {d}", wsMeta0: "Sin pasajes · editada {d}", wsErrT: "Escriba un título.",
-      qPage: "pág. {p}", qOpen: "Ver en la ley ↗", qOcr: "Texto aproximado (leído por OCR)", qRemove: "Quitar la cita ×",
-      qReady: "Pasaje listo para citar. Elija una conversación sobre esta ley o abra una nueva; la cita irá en su comentario.", qDrop: "Descartar la cita",
-      qNote: "Una cita por comentario. Se muestra la imagen del documento oficial.", qGone: "La cita no se pudo mostrar; abra el documento oficial.",
+      qPage: "pág. {p}", qOpen: "Ver en la ley ↗", qOcr: "Texto aproximado (leído por OCR)", qRemove: "Quitar la cita ×", qAttached: "Cita adjunta a su comentario", qFirst: "Primer comentario (con la cita)",
+      qWrite: "Escriba lo que piensa sobre este pasaje; la cita acompaña su texto.", errQShort: "Escriba su propio texto (al menos {n} caracteres); la cita no se publica sola.",
+      qReady: "Pasaje listo para adjuntar. Elija una conversación sobre esta ley o abra una nueva y escriba su comentario: la cita va dentro de él, nunca sola.", qDrop: "Descartar la cita",
+      qNote: "Una cita por comentario, debajo de su texto. Se muestra la imagen del documento oficial.", qGone: "La cita no se pudo mostrar; abra el documento oficial.",
       fTopics: "Temas", fNews: "Novedades",
       newsLede: "Lo más reciente que entró a Borinquen, por su fecha oficial: leyes firmadas, órdenes ejecutivas, votaciones, vetos y temas nuevos. Cada entrada trae su documento oficial.",
       nLaw: "Ley firmada", nOrder: "Orden ejecutiva", nViewOrder: "Ver la orden", nVote: "Votación", nVeto: "Veto", nTopic: "Tema nuevo",
@@ -258,12 +261,13 @@
       back: "Back", more: "Show {n} more",
       wsTab: "🔒 My workshop", wsLock: "Only you see your workshop. Nothing is published until you take it to El Batey.",
       wsNewIdea: "New idea", wsIdeaT: "Idea title", wsNotes: "Notes (optional)", wsSave: "Save", wsEdit: "Edit", wsDel: "Delete",
-      wsDelQ: "Delete this idea? Its passages stay in the workshop, without an idea.", wsToTopic: "Start a topic in El Batey", wsCite: "Quote in El Batey",
+      wsDelQ: "Delete this idea? Its passages stay in the workshop, without an idea.", wsToTopic: "Start a topic in El Batey", wsCite: "Quote in a comment",
       wsMove: "Move to…", wsNoIdea: "No idea", wsLoose: "Passages without an idea", wsRemove: "Remove", wsEmpty: "Your workshop is empty. Open a law, select a passage and tap «Save to my workshop», or jot down an idea.",
       wsMeta: "{n} passages · edited {d}", wsMeta1: "1 passage · edited {d}", wsMeta0: "No passages · edited {d}", wsErrT: "Write a title.",
-      qPage: "p. {p}", qOpen: "View in the law ↗", qOcr: "Approximate text (OCR)", qRemove: "Remove quote ×",
-      qReady: "Passage ready to quote. Pick a conversation about this law or start a new one; the quote goes in your comment.", qDrop: "Discard the quote",
-      qNote: "One quote per comment. It shows the image of the official document.", qGone: "The quote could not be shown; open the official document.",
+      qPage: "p. {p}", qOpen: "View in the law ↗", qOcr: "Approximate text (OCR)", qRemove: "Remove quote ×", qAttached: "Quote attached to your comment", qFirst: "First comment (with the quote)",
+      qWrite: "Write what you think about this passage; the quote goes with your text.", errQShort: "Write your own text (at least {n} characters); a quote is never posted on its own.",
+      qReady: "Passage ready to attach. Pick a conversation about this law or start a new one and write your comment: the quote goes inside it, never on its own.", qDrop: "Discard the quote",
+      qNote: "One quote per comment, below your text. It shows the image of the official document.", qGone: "The quote could not be shown; open the official document.",
       fTopics: "Topics", fNews: "What's new",
       newsLede: "The latest that came into Borinquen, by official date: signed laws, executive orders, roll calls, vetoes and new topics. Each entry carries its official document.",
       nLaw: "Signed law", nOrder: "Executive order", nViewOrder: "View the order", nVote: "Roll call", nVeto: "Veto", nTopic: "New topic",
@@ -673,6 +677,7 @@
       '<label><input type="radio" name="scope" value="pueblo"' + (d.scope === "pueblo" ? " checked" : "") + ">" + esc(t("pueblo")) + "</label></div>" +
       (d.scope === "pueblo" ? puebloSelect("muni", d.muni) : "") + "</fieldset>" +
       "<fieldset><legend>" + esc(t("tTie")) + "</legend>" + tieFields(d) + "</fieldset>" +
+      (S.quote ? "<fieldset><legend>" + esc(t("qFirst")) + '</legend><label class="sr" for="btBody">' + esc(t("qFirst")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" required placeholder="' + esc(t("qWrite")) + '">' + esc(d.body || "") + "</textarea>" + quoteAttached() + "</fieldset>" : "") +
       '<p class="bt-rules">' + esc(t("rules")) + '</p><div class="bt-row"><button class="btn primary" type="submit">' + esc(t("create")) + "</button></div>" +
       '<p class="bt-err" role="alert" hidden></p></form>';
   }
@@ -739,17 +744,22 @@
     return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '">' +
       "<header>" + authorBtn(c.profiles ? c.author_id : null, name) + '<time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
       (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
-      (c.quote_path && c.quote_box ? (function (q) { return q ? quoteHtml(q, false) : ""; })(quoteObj(c)) : "") +
       '<p class="bt-body">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
+      (c.quote_path && c.quote_box ? (function (q) { return q ? quoteHtml(q, false) : ""; })(quoteObj(c)) : "") +
       '<div class="bt-meta">' + tierChip(c) + '<span class="bt-acts">' + acts.join("") + "</span></div>" + extra + "</article>";
+  }
+  // La cita va dentro del post, debajo del texto propio; nunca se publica sola
+  var QMIN = 20;
+  function quoteAttached() {
+    return S.quote ? '<div class="bt-qatt"><p class="bt-qlbl">' + esc(t("qAttached")) + "</p>" + quoteHtml(S.quote, true) + '<p class="bt-rules">' + esc(t("qNote")) + "</p></div>" : "";
   }
   function composer() {
     if (!me()) return signInBox();
     var parent = S.replyTo && S.comments.filter(function (c) { return c.id === S.replyTo; })[0];
     return '<form class="bt-form" data-form="post">' +
-      (S.quote ? quoteHtml(S.quote, true) + '<p class="bt-rules">' + esc(t("qNote")) + "</p>" : "") +
       (parent ? '<p class="bt-replying">' + esc(t("replyTo", { a: (parent.profiles && parent.profiles.display_name) || "—" })) + ' <button type="button" class="bt-link" data-act="noreply">' + esc(t("cancel")) + "</button></p>" : "") +
-      '<label class="sr" for="btBody">' + esc(t("write")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" placeholder="' + esc(t("write")) + '" required></textarea>' +
+      '<label class="sr" for="btBody">' + esc(t("write")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" placeholder="' + esc(t(S.quote ? "qWrite" : "write")) + '" required>' + esc(S.pendingBody || "") + "</textarea>" +
+      quoteAttached() +
       '<label class="sr" for="btSrc">' + esc(t("srcLbl")) + '</label><input id="btSrc" name="src" type="url" inputmode="url" maxlength="500" placeholder="' + esc(t("srcPh")) + '"' + (S.srcOpen ? "" : " hidden") + ">" +
       '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("send")) + "</button>" + (S.srcOpen ? "" : '<button type="button" class="bt-link bt-srcadd" data-act="src">+ ' + esc(t("srcAdd")) + "</button>") + "</div>" +
       '<p class="bt-err" role="alert" hidden></p></form>';
@@ -925,7 +935,7 @@
   function syncDraft() {
     var f = el && el.querySelector("form[data-form=topic], form[data-form=tie]"), d = S.draft;
     if (!f || !d) return;
-    ["title", "summary", "evTitle", "evOn", "evUrl"].forEach(function (k) { if (f.elements[k]) d[k] = f.elements[k].value; });
+    ["title", "summary", "evTitle", "evOn", "evUrl", "body"].forEach(function (k) { if (f.elements[k]) d[k] = f.elements[k].value; });
     if (f.elements.muni) d.muni = f.elements.muni.value;
     if (f.elements.btLawQ) d.lawq = f.elements.btLawQ.value;
     if (f.elements.btOrdQ) d.orderq = f.elements.btOrdQ.value;
@@ -981,13 +991,19 @@
     if (title.length < 5 || title.length > 140) return showErr(f, t("errTitle"));
     if (d.scope === "pueblo" && !muni) return showErr(f, t("errPueblo"));
     var tie = readTie(f, d); if (tie.err) return showErr(f, tie.err);
+    var Q = S.quote, body = f.body ? f.body.value.trim() : "";
+    if (Q && body.length < QMIN) return showErr(f, t("errQShort", { n: QMIN }));
     var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("creating");
     rest("rpc/create_topic", { method: "POST", body: { p_title: title, p_summary: f.summary.value.trim() || null, p_municipality: muni || null,
       p_measure_id: tie.measure || null, p_order_id: tie.order || undefined, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null } })
       .then(function (id) {
         if (muni) { S.pueblo = muni; store("bt-pueblo", muni); }
         S.stack = [{ view: "feed" }]; S.view = "topic"; S.topic = null; S.draft = null;
-        return run(loadTopic(id));
+        if (!Q) return run(loadTopic(id));
+        // Primer comentario: el texto propio con la cita adjunta. Si falla, el tema queda abierto con el borrador listo.
+        return run(rest("comments", { method: "POST", body: quoteRow({ topic_id: id, body: body }, Q), prefer: "return=minimal" })
+          .then(function () { if (Q === S.quote) S.quote = null; }, function () { S.pendingBody = body; })
+          .then(function () { return loadTopic(id); }));
       }, function (e) { btn.disabled = false; btn.textContent = t("create"); showErr(f, errMsg(e)); });
   }
   function submitIdea(f) {
@@ -1012,18 +1028,20 @@
     rest("topic_links", { method: "POST", body: row, prefer: "return=minimal" }).then(function () { S.tieOpen = false; S.draft = null; return loadTopic(S.topic.id); })
       .then(render, function (e) { f.querySelector("[type=submit]").disabled = false; showErr(f, errMsg(e)); });
   }
+  function quoteRow(row, Q) { row.quote_path = Q.path; row.quote_page = Q.page; row.quote_box = Q.box; row.quote_text = Q.text.slice(0, 300); return row; }
   function post(f) {
     var body = f.body.value.trim(), src = f.src.value.trim();
     if (body.length < 2) return showErr(f, t("errShort"));
+    if (S.quote && body.length < QMIN) return showErr(f, t("errQShort", { n: QMIN }));
     if (src && !/^https?:\/\/\S+$/i.test(src)) return showErr(f, t("errUrl"));
     var row = { topic_id: S.topic.id, body: body };
     if (src) row.source_url = src;
     if (S.replyTo) row.parent_id = S.replyTo;
     var Q = S.quote;
-    if (Q) { row.quote_path = Q.path; row.quote_page = Q.page; row.quote_box = Q.box; row.quote_text = Q.text.slice(0, 300); }
+    if (Q) quoteRow(row, Q);
     var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
     rest("comments", { method: "POST", body: row, prefer: "return=minimal" }).then(function () {
-      f.body.value = ""; f.src.value = ""; S.replyTo = null; S.srcOpen = false; if (Q === S.quote) S.quote = null; return loadTopic(S.topic.id);
+      f.body.value = ""; f.src.value = ""; S.pendingBody = null; S.replyTo = null; S.srcOpen = false; if (Q === S.quote) S.quote = null; return loadTopic(S.topic.id);
     }).then(render, function (e) { btn.disabled = false; btn.textContent = t("send"); showErr(f, errMsg(e)); });
   }
   function submitReason(f) {

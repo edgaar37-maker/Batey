@@ -203,6 +203,33 @@
     return ordersCache[k];
   }
 
-  root.BateySupabase = { load: load, gov: gov, orders: orders, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, docObj: docObj, config: CONFIG };
+  // Calendario de la Cámara y el Senado: eventos desde hace `dias` días en adelante y el PDF de
+  // cada sesión de esas fechas (Orden de los Asuntos, Calendario de Órdenes). Hora de Puerto Rico.
+  var calCache = null;
+  function hoyPR(menos) { return new Date(Date.now() - 4 * 3600e3 - (menos || 0) * 864e5).toISOString().slice(0, 10); }
+  function calendar(fetchImpl, dias) {
+    if (calCache) return calCache;
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var desde = hoyPR(dias == null ? 21 : dias);
+    calCache = Promise.all([
+      get("legislative_events?select=chamber,source_event_id,starts_on,starts_at,session_name,title,category,committee,place,chair,description,measure_codes,status,sources(url)" +
+        "&starts_on=gte." + desde + "&order=starts_on,starts_at,source_event_id&limit=1000", fetchImpl),
+      get("session_documents?select=chamber,kind,session_on,title,storage_path,file_name,bytes,sources(url)&session_on=gte." + desde + "&order=session_on,kind,id", fetchImpl)
+        .catch(function () { return []; })
+    ]).then(function (res) {
+      var docs = res[1].map(function (r) { var d = docObj({ doc_type: r.kind, title_es: r.title, title_en: r.title, event_on: r.session_on, storage_path: r.storage_path, file_name: r.file_name, bytes: r.bytes, sources: r.sources }); d.chamber = r.chamber; return d; });
+      return {
+        since: desde, today: hoyPR(0), docs: docs,
+        events: res[0].map(function (r) {
+          return { chamber: r.chamber, id: r.source_event_id, date: r.starts_on, time: r.starts_at ? r.starts_at.slice(0, 5) : null, session: r.session_name,
+            title: r.title, category: r.category, committee: r.committee, place: r.place, chair: r.chair, description: r.description,
+            measures: r.measure_codes || [], withdrawn: r.status === "withdrawn", url: r.sources && r.sources.url };
+        })
+      };
+    }).catch(function (e) { calCache = null; throw e; });
+    return calCache;
+  }
+
+  root.BateySupabase = { load: load, gov: gov, orders: orders, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, docObj: docObj, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

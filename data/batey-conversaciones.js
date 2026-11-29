@@ -98,6 +98,16 @@
     ".bt-card:hover { border-color: var(--ink2); } .bt-card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }",
     ".bt-ct { font-weight: 600; color: var(--ink); line-height: 1.3; font-size: 15.5px; }",
     ".bt-cs { font-size: 13px; color: var(--ink2); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }",
+    ".bt-cs.bt-full { display: block; -webkit-line-clamp: unset; overflow: visible; white-space: pre-line; font-size: 14px; }",
+    ".bt-pv { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--rule); }",
+    ".bt-pvl { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }",
+    ".bt-pvh { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; } .bt-pvh b { color: var(--ink); } .bt-pvh time { color: var(--muted); white-space: nowrap; }",
+    ".bt-pvb { margin: 0 !important; color: var(--ink) !important; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; max-width: none !important; }",
+    ".bt-pv.last .bt-pvb { font-size: 14px; color: var(--ink2) !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }",
+    ".bt-card .bt-q { cursor: auto; }",
+    ".bt-c.op { border-color: var(--ink2); padding: 14px; } .bt-c.op .bt-body { font-size: 16px; }",
+    ".bt-oplbl { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 !important; }",
+    ".bt-compose { margin-top: 6px; }",
     ".bt-cm { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }",
     ".bt-cm b { color: var(--link); font-weight: 600; }",
     ".bt-kind { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }",
@@ -109,7 +119,7 @@
     ".bt-q { margin: 0; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 6px 6px 0; padding: 8px 8px 7px 10px; display: flex; flex-direction: column; gap: 6px; }",
     ".bt-qimg { background: #fff; border: 1px solid var(--rule); min-height: 40px; overflow: hidden; width: fit-content; max-width: 100%; }",
     ".bt-qimg canvas { display: block; max-width: 100%; }",
-    ".bt-qimg .bt-qtx { margin: 0; padding: 6px 8px; font-family: var(--f-serif); font-size: 14px; color: var(--ink2); }",
+    ".bt-qimg .bt-qtx { margin: 0; padding: 6px 8px; font-family: var(--f-serif); font-size: 14px; color: #3a3a3a; }",
     ".bt-q figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }",
     ".bt-q figcaption b { color: var(--link); font-weight: 600; }",
     ".bt-q details { font-size: 12.5px; color: var(--muted); } .bt-q summary { cursor: pointer; }",
@@ -223,7 +233,7 @@
       // comentarios
       write: "Escriba su comentario", srcLbl: "Fuente (enlace, opcional pero recomendado)", srcPh: "Fuente: https://…", srcAdd: "Añadir fuente",
       send: "Publicar", sending: "Publicando…", cancel: "Cancelar", reply: "Responder", replyTo: "Respondiendo a {a}",
-      comments: "Comentarios", empty: "Aún no hay comentarios en este tema.",
+      comments: "Comentarios", empty: "Aún no hay comentarios en este tema.", lastC: "Último comentario", op: "Publicación original", emptyOp: "Aún no hay respuestas. Puede escribir la primera abajo.",
       signIn: "Entre para abrir temas, comentar, votar «útil» o reportar.", signInBtn: "Entrar o crear cuenta",
       noAuth: "Las cuentas de usuario no están disponibles: por ahora El Batey es de solo lectura.",
       rules: "Hable de hechos, leyes y propuestas, no de personas. Sin insultos, sin datos personales y sin promover candidatos ni partidos. Cite la fuente cuando dé un dato.",
@@ -286,7 +296,7 @@
       orderTopics: "Conversations citing this order", orderNone: "No topic cites this order yet.", orderNew: "Start a topic about this order", orderBy: "Signed by {g}", orderOrig: "Official PDF (Department of State)", eo_active: "In force", eo_amended: "Amended", eo_repealed: "Repealed", lawTopics: "Conversations citing this law", lawNone: "No topic cites this law yet.", lawNew: "Start a topic about this law", ficha: "Official SUTRA record",
       write: "Write your comment", srcLbl: "Source (link, optional but recommended)", srcPh: "Source: https://…", srcAdd: "Add a source",
       send: "Post", sending: "Posting…", cancel: "Cancel", reply: "Reply", replyTo: "Replying to {a}",
-      comments: "Comments", empty: "No comments on this topic yet.",
+      comments: "Comments", empty: "No comments on this topic yet.", lastC: "Latest comment", op: "Original post", emptyOp: "No replies yet. You can write the first one below.",
       signIn: "Sign in to start topics, comment, vote “useful” or report.", signInBtn: "Sign in or create an account",
       noAuth: "User accounts are not available: for now El Batey is read-only.",
       rules: "Discuss facts, laws and proposals, not people. No insults, no personal data and no promoting candidates or parties. Cite your source when you give a figure.",
@@ -342,7 +352,7 @@
     q: "", limit: 30, feed: [], links: {},
     quote: null, qs: [], ws: null, wsForm: null,
     fTab: store("bt-ftab") === "news" ? "news" : "topics", news: null, newsLimit: 30, docs: [],
-    topic: null, comments: [], mine: {},
+    topic: null, comments: [], mine: {}, prev: {},
     law: null, lawTopics: [],
     measures: null, draft: null, tieOpen: false,
     log: [], loading: false, error: null,
@@ -384,11 +394,27 @@
       var by = {}; r.forEach(function (l) { (by[l.topic_id] = by[l.topic_id] || []).push(l); }); return by;
     });
   }
+  // Las listas muestran la publicación de cada tema (no solo su título): topic_feed trae
+  // el id de la publicación original y del último comentario, y aquí se leen esos comentarios.
+  var PREV = ",first_comment_id,last_comment_id";
+  function feedRows(q) {
+    return rest("topic_feed?select=id,title,summary,municipality,created_at,last_activity_at,comments" + PREV + q)
+      .catch(function () { return rest("topic_feed?select=id,title,summary,municipality,created_at,last_activity_at,comments" + q); }); // sin la migración de vista previa
+  }
+  function loadPreviews(rows) {
+    var ids = [];
+    rows.forEach(function (x) { [x.first_comment_id, x.last_comment_id].forEach(function (i) { if (i && !S.prev[i] && ids.indexOf(i) < 0) ids.push(i); }); });
+    if (!ids.length) return Promise.resolve();
+    var q = "&id=in.(" + ids.join(",") + ")&status=eq.visible";
+    return rest(CMT_SEL + QUOTE_SEL + q).catch(function () { return rest(CMT_SEL + q); }).then(function (r) {
+      r.forEach(function (c) { S.prev[c.id] = c; });
+    }, function () {}); // sin vista previa, la lista sigue funcionando
+  }
   function loadFeed() {
     // País y pueblos en una sola línea de tiempo; cada tema dice de dónde es
-    return rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&order=last_activity_at.desc&limit=200")
-      .then(function (r) { S.feed = r; return loadLinks(r.map(function (x) { return x.id; })); })
-      .then(function (by) { S.links = by; });
+    return feedRows("&status=eq.visible&order=last_activity_at.desc&limit=200")
+      .then(function (r) { S.feed = r; return Promise.all([loadLinks(r.map(function (x) { return x.id; })), loadPreviews(r)]); })
+      .then(function (q) { S.links = q[0]; });
   }
   // Novedades: lo último de cada tipo, mezclado por su fecha oficial
   var DOC_SEL = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))";
@@ -399,7 +425,7 @@
       rest("measures?select=id,code,law_number,title_es,signed_on,sources(url)," + DOC_SEL + "&law_number=not.is.null&signed_on=not.is.null&order=signed_on.desc,id.desc&limit=" + n),
       rest("roll_calls?select=id,chamber,voted_on,outcome,voice_vote,yes_count,no_count,sources(url)," + M + "," + DOC_SEL + "&order=voted_on.desc,id.desc&limit=" + n),
       rest("measure_documents?select=id,doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url)," + M + "&doc_type=eq.veto&order=event_on.desc,id.desc&limit=" + n),
-      rest("topic_feed?select=id,title,summary,municipality,created_at&status=eq.visible&order=created_at.desc&limit=" + n),
+      feedRows("&status=eq.visible&order=created_at.desc&limit=" + n).then(function (r) { return loadPreviews(r).then(function () { return r; }); }),
       root.BateySupabase && root.BateySupabase.ORDER_SEL ? rest("executive_orders?select=" + root.BateySupabase.ORDER_SEL + "&order=signed_on.desc,number.desc&limit=" + n).catch(function () { return []; }) : Promise.resolve([])
     ]).then(function (r) {
       var B = root.BateySupabase, D = function (x) { return x && B && B.docObj ? B.docObj(x) : null; }, out = [];
@@ -451,7 +477,7 @@
       if (!ids.length) { S.lawTopics = []; return; }
       // Cada tema con su conteo y todos sus enlaces (la ley puede compartir tema con otras)
       return Promise.all([
-        rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc"),
+        feedRows("&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc").then(function (r) { return loadPreviews(r).then(function () { return r; }); }),
         loadLinks(ids)
       ]).then(function (q) { S.lawTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
     });
@@ -467,7 +493,7 @@
       var ids = r[1].map(function (x) { return x.topic_id; });
       if (!ids.length) { S.orderTopics = []; return; }
       return Promise.all([
-        rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc"),
+        feedRows("&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc").then(function (r) { return loadPreviews(r).then(function () { return r; }); }),
         loadLinks(ids)
       ]).then(function (q) { S.orderTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
     });
@@ -520,11 +546,24 @@
     return t("kIdea");
   }
   function countLbl(n) { return !n ? t("noComments") : n === 1 ? t("oneComment") : t("nComments", { n: nfmt(n) }); }
+  // Un comentario dentro de una tarjeta de la lista: autor, fecha, texto completo y su cita (sin acciones)
+  function prevPost(c, cls, lbl) {
+    var q = c.quote_path && c.quote_box ? quoteObj(c) : null, name = (c.profiles && c.profiles.display_name) || "—";
+    return '<div class="bt-pv ' + cls + '">' + (lbl ? '<span class="bt-pvl">' + esc(lbl) + "</span>" : "") +
+      '<span class="bt-pvh"><b>' + esc(name) + '</b><time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></span>" +
+      '<p class="bt-pvb">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
+      (q ? quoteHtml(q, false).replace(/<details>[\s\S]*?<\/details>/, "") : "") + "</div>";
+  }
+  // La publicación original del tema y, si hay más, el comentario más reciente
+  function cardPosts(x) {
+    var f = S.prev[x.first_comment_id], l = S.prev[x.last_comment_id];
+    return (f ? prevPost(f, "op", "") : "") + (l && (!f || l.id !== f.id) ? prevPost(l, "last", t("lastC")) : "");
+  }
   function topicCard(x, links, extra) {
-    var chips = (links || []).map(function (l) { return linkChip(l, false); }).join("");
-    return '<li><div class="bt-card" role="button" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + " · " + esc(x.municipality || t("pais")) + "</span>" +
-      '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
-      (chips ? '<span class="bt-links">' + chips + "</span>" : "") +
+    var chips = (links || []).map(function (l) { return linkChip(l, false); }).join(""), posts = cardPosts(x);
+    return '<li><div class="bt-card" role="' + (posts ? "article" : "button") + '" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + " · " + esc(x.municipality || t("pais")) + "</span>" +
+      '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs bt-full">' + esc(x.summary) + "</span>" : "") +
+      (chips ? '<span class="bt-links">' + chips + "</span>" : "") + posts +
       '<span class="bt-cm">' + (x.comments != null ? (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") : "") +
       "<span>" + esc(t("active", { d: fmtDate(x.last_activity_at) })) + "</span></span></div>" + (extra || "") + "</li>";
   }
@@ -564,9 +603,10 @@
     var mLbl = (m.law_number ? t("law", { n: m.law_number }) + " · " : "") + (m.code || "");
     if (k === "topic") {
       var x = e.x;
-      return '<li><div class="bt-card" role="button" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(t("nTopic")) + " · " + esc(x.municipality || t("pais")) + (fresh ? '<span class="bt-new-b">' + esc(t("nNew")) + "</span>" : "") + "</span>" +
-        '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
-        '<span class="bt-cm"><span>' + esc(fmtDate(e.d)) + "</span></span></div></li>";
+      var posts = cardPosts(x);
+      return '<li><div class="bt-card" role="' + (posts ? "article" : "button") + '" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(t("nTopic")) + " · " + esc(x.municipality || t("pais")) + (fresh ? '<span class="bt-new-b">' + esc(t("nNew")) + "</span>" : "") + "</span>" +
+        '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs bt-full">' + esc(x.summary) + "</span>" : "") + posts +
+        '<span class="bt-cm">' + (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "") + "<span>" + esc(fmtDate(e.d)) + "</span></span></div></li>";
     }
     if (k === "order") {
       var o = e.o; kind = t("nOrder"); title = o.number + (o.status ? " · " + t("eo_" + o.status) : ""); sub = o.title; btns.push(docBtn("nViewOrder"));
@@ -738,7 +778,7 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } }); }, { rootMargin: "300px 0px" });
     Array.prototype.forEach.call(boxes, function (b) { io.observe(b); });
   }
-  function commentHtml(c, isReply) {
+  function commentHtml(c, isReply, op) {
     var u = me(), mine = u && c.author_id === u.id, name = (c.profiles && c.profiles.display_name) || "—";
     if (c.status === "deleted") return '<article class="bt-c gone"><p>' + esc(t("deleted")) + "</p></article>";
     var acts = [];
@@ -752,7 +792,7 @@
     }
     var cq = c.quote_path && c.quote_box ? quoteObj(c) : null, ck = S.qs.length;
     var extra = S.reportFor === c.id ? reasonForm("report", c.id) : S.modFor === c.id ? reasonForm("mod", c.id) : S.sent === c.id ? '<p class="bt-ok">' + esc(t("reported")) + "</p>" : delConfirm("c", c.id);
-    return '<article class="bt-c' + (c.status === "hidden" ? " hid" : "") + '">' +
+    return '<article class="bt-c' + (op ? " op" : "") + (c.status === "hidden" ? " hid" : "") + '">' + (op ? '<p class="bt-oplbl">' + esc(t("op")) + "</p>" : "") +
       "<header>" + authorBtn(c.profiles ? c.author_id : null, name) + '<time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
       (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       '<p class="bt-body">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
@@ -775,24 +815,36 @@
       '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("send")) + "</button>" + (S.srcOpen ? "" : '<button type="button" class="bt-link bt-srcadd" data-act="src">+ ' + esc(t("srcAdd")) + "</button>") + "</div>" +
       '<p class="bt-err" role="alert" hidden></p></form>';
   }
-  function threadHtml() {
-    var byId = {}, tops = [], kids = {};
+  // La conversación se lee en orden: la publicación original arriba (si el tema no trae
+  // resumen, es el primer comentario), luego cada comentario por fecha con sus respuestas,
+  // y la caja para escribir al final.
+  function threadParts() {
+    var byId = {}, tops = [], kids = {}, op = null;
     S.comments.forEach(function (c) { byId[c.id] = c; });
     S.comments.forEach(function (c) { if (c.parent_id == null) tops.push(c); else (kids[c.parent_id] = kids[c.parent_id] || []).push(c); });
-    Object.keys(kids).forEach(function (p) { if (!byId[p]) tops.push({ id: +p, ghost: true, source_tier: -1, useful_count: 0, created_at: kids[p][0].created_at }); });
+    Object.keys(kids).forEach(function (p) { if (!byId[p]) tops.push({ id: +p, ghost: true, created_at: kids[p][0].created_at }); });
     tops = tops.filter(function (c) { return c.status !== "deleted" || kids[c.id]; });
-    tops.sort(function (a, b) { return (b.source_tier - a.source_tier) || (b.useful_count - a.useful_count) || (a.created_at < b.created_at ? 1 : -1); });
-    if (!tops.length) return '<p class="bt-muted">' + esc(t("empty")) + "</p>";
-    return '<div class="bt-thread">' + tops.map(function (c) {
-      var top = c.ghost ? '<article class="bt-c gone"><p>' + esc(t("hiddenParent")) + "</p></article>" : commentHtml(c, false);
-      var rs = (kids[c.id] || []).map(function (r) { return commentHtml(r, true); }).join("");
-      return '<div class="bt-group">' + top + (rs ? '<div class="bt-replies">' + rs + "</div>" : "") + "</div>";
-    }).join("") + "</div>";
+    tops.sort(function (a, b) { return a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : a.id - b.id; });
+    if (S.topic && !S.topic.summary && tops.length && !tops[0].ghost && tops[0].status === "visible") {
+      op = tops.shift();
+      tops = (kids[op.id] || []).concat(tops); // las respuestas a la publicación son la conversación
+      delete kids[op.id];
+    }
+    return { op: op, tops: tops, kids: kids };
+  }
+  function groupHtml(c, kids) {
+    var top = c.ghost ? '<article class="bt-c gone"><p>' + esc(t("hiddenParent")) + "</p></article>" : commentHtml(c, false);
+    var rs = (kids[c.id] || []).map(function (r) { return commentHtml(r, true); }).join("");
+    return '<div class="bt-group">' + top + (rs ? '<div class="bt-replies">' + rs + "</div>" : "") + "</div>";
+  }
+  function threadHtml(P) {
+    if (!P.tops.length) return '<p class="bt-muted">' + esc(t(P.op ? "emptyOp" : "empty")) + "</p>";
+    return '<div class="bt-thread">' + P.tops.map(function (c) { return groupHtml(c, P.kids); }).join("") + "</div>";
   }
   function viewTopic() {
     if (S.error) return backBar() + failBox();
     if (!S.topic) return backBar() + loadingP();
-    var tp = S.topic, u = me(), mod = isMod() && u && tp.created_by !== u.id, gone = tp.status === "deleted";
+    var tp = S.topic, u = me(), mod = isMod() && u && tp.created_by !== u.id, gone = tp.status === "deleted", P = threadParts();
     var own = u && tp.created_by === u.id && !gone ? delAsk("t", tp.id) + delConfirm("t", tp.id) : "";
     var links = tp.links.map(function (l) { return linkChip(l, mod); }).join("");
     var tie = "";
@@ -807,8 +859,9 @@
       (tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       (links ? '<div class="bt-links">' + links + "</div>" : "") + tie +
       (S.modFor === "topic" ? reasonForm("modtopic", tp.id) : mod && tp.status === "visible" ? '<div class="bt-modbar"><button type="button" data-act="modtopic">' + esc(t("hideTopic")) + "</button></div>" : "") +
-      '<p class="bt-sec">' + esc(t("comments")) + " · " + esc(nfmt(tp.comments || 0)) + "</p>" +
-      (tp.status === "visible" ? composer() : "") + threadHtml() + foot();
+      (P.op ? commentHtml(P.op, false, true) : "") +
+      '<p class="bt-sec">' + esc(t("comments")) + " · " + esc(nfmt(Math.max(0, (tp.comments || 0) - (P.op ? 1 : 0)))) + "</p>" +
+      threadHtml(P) + (tp.status === "visible" ? '<div class="bt-compose">' + composer() + "</div>" : "") + foot();
   }
   // Con una cita lista, se comenta aquí mismo: el comentario va a la conversación de la ley
   // (la crea el sistema la primera vez), sin abrir un tema a mano
@@ -1072,7 +1125,9 @@
     if (src && !/^https?:\/\/\S+$/i.test(src)) return showErr(f, t("errUrl"));
     var row = { topic_id: S.topic.id, body: body };
     if (src) row.source_url = src;
-    if (S.replyTo) row.parent_id = S.replyTo;
+    // Solo se responde a comentarios principales: responder a una respuesta (las de la
+    // publicación original se leen como parte del hilo) la cuelga de su principal
+    if (S.replyTo) { var rc = S.comments.filter(function (c) { return c.id === S.replyTo; })[0]; row.parent_id = (rc && rc.parent_id) || S.replyTo; }
     var Q = S.quote;
     if (Q) quoteRow(row, Q);
     var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");

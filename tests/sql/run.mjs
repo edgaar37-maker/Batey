@@ -347,6 +347,12 @@ await fails("el cliente no decide prioridad ni votos", () =>
 await ok("se responde a un comentario en el mismo tema", async () => {
   await as(U2, "insert into public.comments (topic_id, parent_id, body) values ($1, $2, 'Gracias por la fuente.')", [t1, c1]);
 });
+await ok("la línea de tiempo trae la publicación original y el último comentario de cada tema", async () => {
+  const r = (await as(null, "select first_comment_id f, last_comment_id l from public.topic_feed where id = $1", [t1])).rows[0];
+  const last = (await as(null, "select id from public.comments where topic_id = $1 and status = 'visible' order by created_at desc, id desc limit 1", [t1])).rows[0].id;
+  eq([r.f, r.l], [c1, last], "primero y último");
+  eq((await as(null, "select first_comment_id f from public.topic_feed where id = $1", [t2])).rows[0].f, null, "tema sin comentarios");
+});
 await fails("una respuesta no cambia de tema", () =>
   as(U2, "insert into public.comments (topic_id, parent_id, body) values ($1, $2, 'Fuera de lugar')", [t2, c1]), "mismo tema");
 console.log("\nCitas de leyes");

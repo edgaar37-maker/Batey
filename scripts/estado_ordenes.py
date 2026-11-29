@@ -16,11 +16,13 @@ Las órdenes donde ambos no coinciden quedan anotadas en «avisos».
 
 Corre en GitHub Actions (.github/workflows/ordenes-ejecutivas.yml): los sitios .pr.gov no
 responden desde la nube de Claude. Solo usa la biblioteca estándar.
-Uso: python3 scripts/estado_ordenes.py [--limite N] [--completo]
+Uso: python3 scripts/estado_ordenes.py [--limite N] [--completo | --turno D/M]
 
 Incremental: el PDF de una orden que ya está en el inventario (misma URL, con su huella) no se
 vuelve a bajar; solo se bajan los nuevos. Con --completo se baja todo de nuevo y se compara cada
-huella: un PDF que cambió en la fuente nunca reemplaza al guardado, queda como aviso.
+huella: un PDF que cambió en la fuente nunca reemplaza al guardado, queda como aviso. Con
+--turno D/M se hace lo mismo con una de cada M órdenes (siempre las mismas para cada D): con
+D = día % M, cada día revisa una parte igual y en M días se revisan todas.
 Si el listado y los PDF no cambiaron, los archivos quedan idénticos (la fecha de consulta no
 cambia sola). Un listado más corto que el anterior se toma como falla de la fuente: no se escribe nada.
 """
@@ -43,6 +45,12 @@ PAGINA = LISTADO + "?75a730f5_page={}"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)"}
 LIMITE = int(sys.argv[sys.argv.index("--limite") + 1]) if "--limite" in sys.argv else None
 COMPLETO = "--completo" in sys.argv
+TURNO = tuple(map(int, sys.argv[sys.argv.index("--turno") + 1].split("/"))) if "--turno" in sys.argv else None
+
+
+def en_turno(clave):
+    """Con --turno D/M se vuelve a bajar una de cada M órdenes ya verificadas: siempre las mismas para D."""
+    return TURNO is not None and int(hashlib.sha256(clave.encode()).hexdigest(), 16) % TURNO[1] == TURNO[0] % TURNO[1]
 _prev_path = root / "data/fuentes/ordenes-ejecutivas.json"
 PREV_JSON = json.load(open(_prev_path)) if _prev_path.exists() else {"ordenes": []}
 PREV = {o["url"]: o for o in PREV_JSON["ordenes"] if o.get("url") and o.get("sha256")}
@@ -155,7 +163,7 @@ if LIMITE:
 def pdf(o):
     if not o["pdf"] or not o["pdf"].lower().split("?")[0].endswith(".pdf"):
         return o, None, "el listado no enlaza un PDF"
-    if not COMPLETO and urllib.parse.unquote(o["pdf"]) in PREV:
+    if not COMPLETO and urllib.parse.unquote(o["pdf"]) in PREV and not en_turno(urllib.parse.unquote(o["pdf"])):
         return o, "previo", None  # ya verificado en una corrida anterior
     u = urllib.parse.urlsplit(o["pdf"])
     url = urllib.parse.urlunsplit((u.scheme, u.netloc, urllib.parse.quote(urllib.parse.unquote(u.path)), u.query, ""))

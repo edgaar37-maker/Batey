@@ -1,7 +1,8 @@
 // Genera UNA migración nueva con solo lo que cambió en las fuentes oficiales desde la
 // última versión fusionada (git BASE, por omisión HEAD): leyes nuevas o con datos
 // cambiados, el PDF de cada ley nueva, las votaciones nuevas con sus votos y las órdenes
-// ejecutivas nuevas o con estatus cambiado. Las migraciones ya fusionadas nunca se tocan.
+// ejecutivas nuevas o con estatus cambiado, y el calendario del Senado (eventos y PDF de cada
+// sesión). Las migraciones ya fusionadas nunca se tocan.
 //
 // La usa .github/workflows/actualizar-fuentes.yml después de leer SUTRA y el Departamento
 // de Estado. Reutiliza los generadores de siempre (generar-documentos, generar-votos,
@@ -146,6 +147,70 @@ if (ord && ordAntes) {
     resumen.push(`- ⚠️ Revisar a mano: ${repetidasCambiadas.join(", ")} aparecen repetidas en el listado oficial y alguna cambió; no se actualizaron solas.`);
 }
 
+// --- 5. Calendario del Senado: eventos nuevos, cambiados o retirados y PDF de cada sesión ----
+const C = "data/fuentes/calendario-senado.json";
+const cal = actual(C), calAntes = base(C);
+if (cal) {
+  const SEN = "Senado de Puerto Rico";
+  const prev = new Map((calAntes?.eventos || []).map((e) => [e.id, e]));
+  const filas = cal.eventos.filter((e) => JSON.stringify(prev.get(e.id)) !== JSON.stringify(e));
+  if (filas.length) {
+    const acc = cal.consultado;
+    const nuevosE = filas.filter((e) => !prev.has(e.id)), retirados = filas.filter((e) => e.estado === "retirado" && prev.get(e.id)?.estado !== "retirado");
+    const arr = (a) => a.length ? `array[${a.map(q).join(", ")}]::text[]` : "'{}'::text[]";
+    partes.push(`-- Calendario del Senado: ${filas.length} eventos nuevos o cambiados (consultado el ${acc}; ${C}).
+-- Cada evento lleva su página oficial como fuente.
+insert into public.sources (kind, title, publisher, url, accessed_on)
+select 'official', v.title, '${SEN}', v.url, date '${acc}'
+from (values
+${filas.map((e) => `  (${q(e.url)}, ${q(`Calendario legislativo del Senado, evento ${e.id} (${e.fecha})`)})`).join(",\n")}
+) v (url, title)
+where not exists (select 1 from public.sources s where s.url = v.url and s.publisher = '${SEN}');
+
+insert into public.legislative_events (chamber, source_event_id, starts_on, starts_at, session_name, title, category,
+                                       committee, place, chair, description, measure_codes, status, source_id)
+select 'senate', e.id, e.starts_on::date, e.starts_at::time, e.session_name, e.title, e.category,
+       e.committee, e.place, e.chair, e.description, e.measure_codes, e.status,
+       (select s.id from public.sources s where s.url = e.url and s.publisher = '${SEN}' order by s.id limit 1)
+from (values
+${filas.map((e) => "  (" + [String(e.id), e.url, e.fecha, e.hora, e.sesion, e.titulo, e.categoria, e.comision, e.lugar, e.encargado, e.descripcion].map(q).join(", ") + `, ${arr(e.medidas || [])}, ${q(e.estado === "retirado" ? "withdrawn" : "scheduled")})`).join(",\n")}
+) e (id, url, starts_on, starts_at, session_name, title, category, committee, place, chair, description, measure_codes, status)
+on conflict (chamber, source_event_id) do update set
+  starts_on = excluded.starts_on, starts_at = excluded.starts_at, session_name = excluded.session_name,
+  title = excluded.title, category = excluded.category, committee = excluded.committee, place = excluded.place,
+  chair = excluded.chair, description = excluded.description, measure_codes = excluded.measure_codes,
+  status = excluded.status, source_id = excluded.source_id;
+`);
+    const prox = nuevosE.filter((e) => e.fecha >= acc).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+    resumen.push(`- **Calendario del Senado**: ${n(nuevosE.length, "evento nuevo", "eventos nuevos")}, ${filas.length - nuevosE.length - retirados.length} con cambios y ${retirados.length} retirados.` +
+      (prox.length ? ` Próximos: ${prox.slice(0, 15).map((e) => `[${e.fecha} ${e.hora || ""} ${e.titulo}](${e.url})`).join("; ")}${prox.length > 15 ? "…" : ""}` : "") +
+      (retirados.length ? ` Retirados: ${retirados.map((e) => `[${e.fecha} ${e.titulo}](${e.url})`).join("; ")}` : ""));
+  }
+}
+const ds = nuevosDocs("data/fuentes/documentos-calendario-senado.json");
+if (ds?.documentos.length) {
+  const SEN = "Senado de Puerto Rico";
+  const docs = ds.documentos;
+  partes.push(`-- ${docs.length} PDF de sesiones del Senado (Orden de los Asuntos y Calendario de Órdenes Especiales).
+-- Copia exacta en R2 al fusionar; documentos.yml la verifica con su huella.
+insert into public.sources (kind, title, publisher, url, published_on, accessed_on)
+select 'official', v.title, '${SEN}', v.url, v.published_on::date, date '${ds.consultado}'
+from (values
+${docs.map((d) => `  (${q(d.url)}, ${q(`${d.titulo} — Senado, sesión del ${d.fecha}`)}, ${q(d.fecha)})`).join(",\n")}
+) v (url, title, published_on)
+where not exists (select 1 from public.sources s where s.url = v.url and s.publisher = '${SEN}');
+
+insert into public.session_documents (chamber, kind, session_on, title, session_name, storage_path, file_name, sha256, bytes, source_id)
+select 'senate', d.kind, d.session_on::date, d.title, d.session_name, d.storage_path, d.file_name, d.sha256, d.bytes::int,
+       (select s.id from public.sources s where s.url = d.url and s.publisher = '${SEN}' order by s.id limit 1)
+from (values
+${docs.map((d) => "  (" + [d.tipo, d.fecha, d.titulo, d.sesion, d.ruta, d.archivo, d.sha256, d.bytes, d.url].map(q).join(", ") + ")").join(",\n")}
+) d (kind, session_on, title, session_name, storage_path, file_name, sha256, bytes, url)
+on conflict (storage_path) do nothing;
+`);
+  resumen.push(`- **${n(docs.length, "PDF de sesión", "PDF de sesiones")} del Senado**, verificados con su huella SHA-256: ${docs.map((d) => `[${d.titulo} ${d.fecha}](${d.url})`).join(", ")}`);
+}
+
 // --- Migración ------------------------------------------------------------------------------
 const viejas = readdirSync(join(root, "supabase/migrations")).filter((f) => f.endsWith("_actualizacion_fuentes.sql"));
 const enBase = new Set(execFileSync("git", ["ls-tree", "--name-only", `${BASE}`, "supabase/migrations/"], { cwd: root, encoding: "utf8" }).split("\n").map((f) => f.split("/").pop()));
@@ -164,7 +229,7 @@ writeFileSync(join(root, "supabase/migrations", nombre), `-- ===================
 --
 -- ARCHIVO GENERADO por scripts/generar-actualizacion.mjs (flujo «Actualizar
 -- fuentes oficiales»): solo lo nuevo o cambiado en SUTRA y en el Departamento
--- de Estado desde la última versión fusionada. Cada dato cita su fuente
+-- de Estado y el Senado desde la última versión fusionada. Cada dato cita su fuente
 -- oficial; cada PDF lleva su huella SHA-256 y su copia exacta va a R2.
 -- No editar a mano.
 -- =====================================================================

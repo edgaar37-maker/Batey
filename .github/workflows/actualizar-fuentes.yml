@@ -5,6 +5,10 @@ name: Actualizar fuentes oficiales
 #     el PDF de cada ley nueva, sus votaciones finales (con el voto de cada legislador) y el
 #     OCR de la ley para poder citarla.
 #   · Departamento de Estado: listado de órdenes ejecutivas (nuevas y cambios de estatus) y su PDF.
+#   · Senado: calendario de vistas públicas y sesiones (eventos nuevos, cambiados o retirados) y el
+#     PDF de cada sesión (Orden de los Asuntos y Calendario de Órdenes Especiales del Día).
+#   · Cámara: por ahora solo un sondeo de camara.pr.gov (qué responde y en qué formato), que queda
+#     en el resumen de la corrida; no cambia datos ni abre avisos.
 # Todo PDF nuevo se descarga del original y se verifica con su huella SHA-256. Un PDF que cambió
 # en la fuente nunca reemplaza al guardado: queda como aviso para revisarlo a mano.
 #
@@ -15,16 +19,17 @@ name: Actualizar fuentes oficiales
 # Si una fuente no responde, abre un issue «Aviso: …» (GitHub lo envía por correo) y lo cierra
 # solo cuando la fuente vuelve a responder.
 #
-# Frecuencia (hora de Puerto Rico):
-#   lunes a sábado, 6:17 a. m.  lo nuevo (listados completos; solo se bajan los PDF nuevos)
-#   domingo, 6:17 a. m.         además, vuelve a bajar cada ley y revisa su huella y todas las votaciones
-#   día 1 de cada mes, 7:37 a. m. además, vuelve a bajar cada orden ejecutiva y revisa su huella
-# También se puede correr a mano: pestaña Actions → «Actualizar fuentes oficiales» → Run workflow.
+# Frecuencia: todos los días a las 6:17 a. m. (hora de Puerto Rico), y todos los días igual:
+#   · listados completos de leyes, órdenes y calendario del Senado; se bajan los PDF nuevos;
+#   · además se vuelve a bajar una parte fija de lo ya guardado y se compara su huella: 1/7 de
+#     las leyes (con sus votaciones) y 1/30 de las órdenes ejecutivas, de modo que cada ley se
+#     revisa una vez por semana y cada orden una vez al mes, sin un día más pesado que otro.
+#     La parte de cada día sale del número del día (--turno D/M) y siempre toca las mismas.
+# También se puede correr a mano: pestaña Actions → «Actualizar fuentes oficiales» → Run workflow
+# (con «completo», revisa todo de una vez).
 on:
   schedule:
-    - cron: "17 10 * * 1-6"
-    - cron: "17 10 * * 0"
-    - cron: "37 11 1 * *"
+    - cron: "17 10 * * *"
   workflow_dispatch:
     inputs:
       completo:
@@ -60,11 +65,12 @@ jobs:
       - name: Qué se revisa hoy
         id: modo
         run: |
-          leyes=""; ordenes=""
-          if [ "${{ github.event.schedule }}" = "17 10 * * 0" ] || [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; fi
-          if [ "${{ github.event.schedule }}" = "37 11 1 * *" ] || [ "${{ inputs.completo }}" = "true" ]; then ordenes="--completo"; fi
-          echo "leyes=$leyes" >> "$GITHUB_OUTPUT"; echo "ordenes=$ordenes" >> "$GITHUB_OUTPUT"
-          echo "Leyes: ${leyes:-lo nuevo} · Órdenes: ${ordenes:-lo nuevo}"
+          # Número del día en Puerto Rico (UTC−4, sin cambio de hora): decide la parte fija que se revisa hoy
+          dia=$(( ($(date -u +%s) - 4*3600) / 86400 ))
+          leyes="--turno $((dia % 7))/7"; ordenes="--turno $((dia % 30))/30"; completo=""
+          if [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; ordenes="--completo"; completo=1; fi
+          echo "leyes=$leyes" >> "$GITHUB_OUTPUT"; echo "ordenes=$ordenes" >> "$GITHUB_OUTPUT"; echo "completo=$completo" >> "$GITHUB_OUTPUT"
+          echo "Leyes: lo nuevo y $leyes · Órdenes: lo nuevo y $ordenes"
           mkdir -p data/fuentes/.actualizacion
 
       - name: Conservar el OCR ya hecho en una propuesta anterior sin fusionar
@@ -83,18 +89,20 @@ jobs:
         if: steps.leyes.outcome == 'success'
         run: |
           echo "leyes=$(python3 -c 'import json;print(",".join(json.load(open("data/fuentes/.actualizacion/leyes.json"))["nuevas"]))')" >> "$GITHUB_OUTPUT"
+          # Votaciones que se revisan hoy: las de las leyes nuevas y las del turno del día
+          echo "votos=$(python3 -c 'import json;r=json.load(open("data/fuentes/.actualizacion/leyes.json"));print(",".join(dict.fromkeys(r["nuevas"]+r.get("revisadas",[]))))')" >> "$GITHUB_OUTPUT"
           git diff --quiet data/fuentes/documentos-leyes-2025.json || echo "pdf=1" >> "$GITHUB_OUTPUT"
 
       - name: Herramientas de PDF y OCR
-        if: steps.nuevas.outputs.leyes != '' || steps.nuevas.outputs.pdf == '1' || steps.modo.outputs.leyes != ''
+        if: steps.nuevas.outputs.votos != '' || steps.nuevas.outputs.pdf == '1' || steps.modo.outputs.completo == '1'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa >/dev/null
 
-      - name: "SUTRA: votaciones finales de las leyes nuevas"
+      - name: "SUTRA: votaciones finales de las leyes nuevas y las del turno del día"
         id: votos
         continue-on-error: true
-        if: steps.leyes.outcome == 'success' && (steps.nuevas.outputs.leyes != '' || steps.modo.outputs.leyes != '')
+        if: steps.leyes.outcome == 'success' && (steps.nuevas.outputs.votos != '' || steps.modo.outputs.completo == '1')
         run: |
-          if [ -n "${{ steps.modo.outputs.leyes }}" ]; then sel=""; else sel="--leyes ${{ steps.nuevas.outputs.leyes }}"; fi
+          if [ -n "${{ steps.modo.outputs.completo }}" ]; then sel=""; else sel="--leyes ${{ steps.nuevas.outputs.votos }}"; fi
           python3 scripts/sutra_votos.py data/fuentes/votos-texto $sel 2>&1 | tee data/fuentes/.actualizacion/votos.txt; st=${PIPESTATUS[0]}
           rm -rf data/fuentes/votos-texto/tmp
           if [ $st -eq 0 ] && ! git diff --quiet data/fuentes/votos-sutra-2025.json; then
@@ -115,6 +123,18 @@ jobs:
         run: |
           st=0; python3 scripts/estado_ordenes.py ${{ steps.modo.outputs.ordenes }} > data/fuentes/.actualizacion/ordenes.txt 2>&1 || st=$?
           grep -v "ya verificado$\|^página" data/fuentes/.actualizacion/ordenes.txt | tail -60
+          exit $st
+
+      - name: "Senado: calendario de vistas y sesiones, y PDF de cada sesión"
+        id: senado
+        continue-on-error: true
+        run: python3 scripts/senado_calendario.py 2>&1 | tee data/fuentes/.actualizacion/senado.txt; exit ${PIPESTATUS[0]}
+
+      - name: "Cámara: sondeo de camara.pr.gov (solo informe)"
+        continue-on-error: true
+        run: |
+          st=0; python3 scripts/camara_sondeo.py > /dev/null || st=$?
+          cat data/fuentes/.actualizacion/camara.md >> "$GITHUB_STEP_SUMMARY"
           exit $st
 
       - name: Migración con solo lo nuevo
@@ -145,7 +165,7 @@ jobs:
           {
             echo "## Qué cambia"
             echo
-            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA y Departamento de Estado)."
+            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, Departamento de Estado y Senado)."
             echo
             cat data/fuentes/.actualizacion/resumen.md
             echo
@@ -161,6 +181,7 @@ jobs:
             echo
             echo "- Que lo nuevo coincida con la fuente (cada enlace lleva a la ficha o al PDF oficial)."
             echo "- Votos marcados «deducido» o «sin_votos» en \`data/fuentes/votos-extraidos-2025.json\`."
+            echo "- Eventos del Senado «retirados»: el Senado quitó la página del evento antes de la fecha."
             grep -h "cambió\|Revisar\|ya no enlaza" data/fuentes/.actualizacion/*.txt 2>/dev/null | sed 's/^ *[·-]* */- ⚠️ /' | sort -u || true
             echo
             echo "Si no se fusiona hoy, mañana la PR se rehace sola con lo de hoy más lo nuevo."
@@ -181,6 +202,7 @@ jobs:
           VOTOS: ${{ steps.votos.outcome }}
           OCR: ${{ steps.ocr.outcome }}
           ORDENES: ${{ steps.ordenes.outcome }}
+          SENADO: ${{ steps.senado.outcome }}
           GENERAR: ${{ steps.generar.outcome }}
           PRUEBAS: ${{ steps.pruebas.outcome }}
           PR: ${{ steps.pr.outcome }}
@@ -191,6 +213,7 @@ jobs:
           [ "$VOTOS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al buscar las votaciones de las leyes nuevas."
           [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
+          [ "$SENADO" = "failure" ] && fallas="$fallas\n- El Senado (senado.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario), o no se pudo bajar algún PDF de sesión (se vuelve a intentar en la próxima revisión)."
           [ "$GENERAR" = "failure" ] && fallas="$fallas\n- No se pudo generar la migración."
           [ "$PRUEBAS" = "failure" ] && fallas="$fallas\n- Las pruebas de la base fallaron con la migración nueva: no se abrió la PR."
           [ "$PR" = "failure" ] && fallas="$fallas\n- No se pudo abrir la PR. Si el error dice que GitHub Actions no puede crear PR, active Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests». Los cambios quedaron en la rama \`$RAMA\`."

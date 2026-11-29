@@ -353,20 +353,38 @@ console.log("\nCitas de leyes");
 const qp = (await owner("select storage_path p from public.measure_documents where doc_type = 'law' order by id limit 1")).rows[0].p;
 let cq;
 await ok("un comentario puede citar un pasaje de un PDF oficial", async () => {
-  cq = (await as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Esto dice la ley.', $2, 2, '{800,1200,8400,900}', 'El municipio publicará un informe trimestral.') returning id", [t1, qp])).rows[0].id;
+  cq = (await as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Esto dice la ley sobre los informes.', $2, 2, '{800,1200,8400,900}', 'El municipio publicará un informe trimestral.') returning id", [t1, qp])).rows[0].id;
   const r = (await as(null, "select quote_page p, quote_box b from public.comments where id = $1", [cq])).rows[0];
   eq([r.p, r.b], [2, [800, 1200, 8400, 900]], "cita");
 });
+await fails("una cita sin texto propio se rechaza (la cita no se publica sola)", () =>
+  as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Mire esto', $2, 1, '{0,0,9000,900}', 'Texto')", [t1, qp]), "comments_quote_needs_text");
 await fails("una cita de más de 300 caracteres se rechaza", () =>
-  as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Larga', $2, 1, '{0,0,9000,900}', repeat('a', 301))", [t1, qp]), "quote_text");
+  as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Un comentario largo sobre la cita', $2, 1, '{0,0,9000,900}', repeat('a', 301))", [t1, qp]), "quote_text");
 await fails("un recuadro de más del 30 % de la página se rechaza", () =>
-  as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Grande', $2, 1, '{0,0,10000,6000}', 'Texto')", [t1, qp]), "quote_box");
+  as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Un comentario sobre la cita grande', $2, 1, '{0,0,10000,6000}', 'Texto')", [t1, qp]), "quote_box");
 await fails("un recuadro fuera de la página se rechaza", () =>
-  as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Fuera', $2, 1, '{9000,0,2000,500}', 'Texto')", [t1, qp]), "quote_box");
+  as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Un comentario sobre la cita de fuera', $2, 1, '{9000,0,2000,500}', 'Texto')", [t1, qp]), "quote_box");
 await fails("una cita incompleta se rechaza", () =>
   as(U, "insert into public.comments (topic_id, body, quote_path, quote_text) values ($1, 'Incompleta', $2, 'Texto')", [t1, qp]), "comments_quote_complete");
 await fails("solo se citan documentos oficiales cargados", () =>
   as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Inventada', 'medidas/0/no-existe.pdf', 1, '{0,0,100,100}', 'Texto')", [t1]));
+await ok("citar una ley abre su conversación una sola vez, sin tema a mano", async () => {
+  const mid = (await owner("select measure_id m from public.measure_documents where storage_path = $1", [qp])).rows[0].m;
+  const a = (await as(U, "select public.law_topic($1) t", [mid])).rows[0].t;
+  const b = (await as(U2, "select public.law_topic($1) t", [mid])).rows[0].t;
+  eq(a, b, "misma conversación");
+  const t = (await as(null, "select created_by, law_of from public.topics where id = $1", [a])).rows[0];
+  eq([t.created_by, Number(t.law_of)], [null, Number(mid)], "del sistema y de la ley");
+  eq((await as(null, "select count(*)::int n from public.topic_links where topic_id = $1 and measure_id = $2", [a, mid])).rows[0].n, 1, "enlace a la ley");
+  await as(U2, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Comento este pasaje de la ley.', $2, 1, '{0,0,9000,900}', 'Texto')", [a, qp]);
+});
+await fails("nadie borra la conversación de una ley", async () => {
+  const mid = (await owner("select measure_id m from public.measure_documents where storage_path = $1", [qp])).rows[0].m;
+  const t = (await as(U, "select public.law_topic($1) t", [mid])).rows[0].t;
+  await as(U, "select public.delete_my_topic($1)", [t]);
+});
+await fails("sin sesión no se abre la conversación de una ley", () => as(null, "select public.law_topic(1)"));
 await ok("borrar el comentario propio quita la cita", async () => {
   await as(U, "select public.delete_my_comment($1)", [cq]);
   const r = (await as(null, "select quote_path, quote_text from public.comments where id = $1", [cq])).rows[0];

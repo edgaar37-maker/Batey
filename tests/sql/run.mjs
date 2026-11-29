@@ -1,7 +1,7 @@
 // Pruebas del modelo de datos: ejecuta las migraciones en un Postgres local
 // (PGlite) y verifica las reglas de permisos. Uso: npm run test:db
 import { PGlite } from "@electric-sql/pglite";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -195,7 +195,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json")
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && !f.startsWith("documentos-calendario-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -294,6 +294,38 @@ await fails("la misma orden no se amarra dos veces al mismo tema", () =>
   as(U2, "insert into public.topic_links (topic_id, kind, order_id) values ($1, 'order', $2)", [t3, oe]));
 await fails("un enlace de orden no lleva ley", () =>
   as(U2, "insert into public.topic_links (topic_id, kind, order_id, measure_id) values ($1, 'order', $2, $3)", [t2, oe, law]));
+
+console.log("\nCalendario legislativo");
+const leerSi = (f) => existsSync(join(root, f)) ? JSON.parse(readFileSync(join(root, f), "utf8")) : null;
+await ok("cada evento del calendario del Senado queda en la base con su página oficial", async () => {
+  const cal = leerSi("data/fuentes/calendario-senado.json");
+  const r = (await as(null, `select e.source_event_id, e.starts_on::text d, e.status, s.url from public.legislative_events e
+    join public.sources s on s.id = e.source_id where e.chamber = 'senate'`)).rows;
+  eq(r.length, cal ? cal.eventos.length : 0, "eventos");
+  const by = new Map(r.map((x) => [x.source_event_id, x]));
+  for (const e of cal?.eventos || []) {
+    const x = by.get(String(e.id));
+    if (!x || x.url !== e.url || x.d !== e.fecha || x.status !== (e.estado === "retirado" ? "withdrawn" : "scheduled")) throw new Error("no coincide: evento " + e.id);
+  }
+});
+await ok("cada PDF de sesión del inventario queda en la base, con su fuente y huella", async () => {
+  const inv = leerSi("data/fuentes/documentos-calendario-senado.json");
+  const r = (await as(null, "select d.storage_path, d.sha256, d.bytes, s.url from public.session_documents d join public.sources s on s.id = d.source_id")).rows;
+  eq(r.length, inv ? inv.documentos.length : 0, "documentos de sesión");
+  const by = new Map(r.map((x) => [x.storage_path, x]));
+  for (const d of inv?.documentos || []) { const x = by.get(d.ruta); if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url) throw new Error("no coincide: " + d.ruta); }
+});
+const evSrc = (await owner("insert into public.sources (kind, title, publisher, url) values ('official', 'Evento de prueba', 'Senado de Puerto Rico', 'https://senado.pr.gov/calendariolegislativo?id=999999') returning id")).rows[0].id;
+const ev = (await owner("insert into public.legislative_events (chamber, source_event_id, starts_on, starts_at, title, measure_codes, source_id) values ('senate', '999999', '2026-12-01', '10:00', 'Vista Pública, Proyecto del Senado 1', array['P. del S. 1'], $1) returning id", [evSrc])).rows[0].id;
+await ok("el calendario se lee sin sesión y se busca por medida", async () => {
+  eq((await as(null, "select id from public.legislative_events where measure_codes @> array['P. del S. 1']")).rows.map((x) => x.id), [ev], "por medida");
+});
+await fails("nadie escribe directamente en el calendario", () =>
+  as(E, "update public.legislative_events set title = 'otra' where id = $1", [ev]));
+await fails("un evento no se repite en la misma cámara", () =>
+  owner("insert into public.legislative_events (chamber, source_event_id, starts_on, title, source_id) values ('senate', '999999', '2026-12-01', 'Otra', $1)", [evSrc]));
+await fails("un evento retirado usa un estado conocido", () =>
+  owner("update public.legislative_events set status = 'cancelado' where id = $1", [ev]));
 
 await fails("sin sesión no se comenta", () => as(null, "insert into public.comments (topic_id, body) values ($1, 'Hola')", [t1]));
 await ok("se comenta un tema y la prioridad la calcula la base", async () => {

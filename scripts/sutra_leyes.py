@@ -11,10 +11,12 @@ la nube de Claude, pero sí desde GitHub. Solo usa la biblioteca estándar.
   2. Para cada ley que todavía no tiene su PDF en un inventario (documentos-*.json), abre su
      ficha, toma el PDF del trámite «Ley Núm.», lo descarga, calcula su SHA-256 y lo añade a
      data/fuentes/documentos-leyes-2025.json. La copia en R2 la hace documentos.yml al fusionar.
-  3. Con --completo, además vuelve a bajar el PDF de cada ley ya guardada y compara su huella.
+  3. Con --turno D/M, vuelve a bajar el PDF de una de cada M leyes ya guardadas (las del turno D,
+     siempre las mismas para cada D) y compara su huella; con D = día % M, cada día revisa una
+     parte igual y en M días se revisan todas. Con --completo, todas a la vez.
      Una huella distinta nunca reemplaza nada: queda como aviso para revisarla a mano.
 
-Uso: python3 scripts/sutra_leyes.py [--completo] [--listado ARCHIVO.html] [--sin-pdf]
+Uso: python3 scripts/sutra_leyes.py [--completo | --turno D/M] [--listado ARCHIVO.html] [--sin-pdf]
   --listado  lee el listado de un archivo (para probar sin red)
   --sin-pdf  no busca PDF (para probar)
 Escribe un resumen en data/fuentes/.actualizacion/leyes.json (no se sube al repositorio).
@@ -36,6 +38,12 @@ LISTADO = S.BASE + "/prontuarios/leyes-aprobadas"
 FICHA = LISTADO + "/"
 args = sys.argv[1:]
 COMPLETO = "--completo" in args
+TURNO = tuple(map(int, args[args.index("--turno") + 1].split("/"))) if "--turno" in args else None
+
+
+def en_turno(clave):
+    """La misma clave cae siempre en el mismo turno (no depende del orden del listado)."""
+    return TURNO is not None and int(hashlib.sha256(clave.encode()).hexdigest(), 16) % TURNO[1] == TURNO[0] % TURNO[1]
 
 
 def intentar(fn, veces=5):
@@ -157,7 +165,8 @@ def main():
         con_pdf = {d["medida"] for d in todos if d.get("tipo") == "law"}
         por_ley = {d["ley"]: d for d in inv["documentos"]}
         buscar = [l for l in leyes if l["medida"] not in con_pdf]
-        revisar = [l for l in leyes if l["ley"] in por_ley] if COMPLETO else []
+        revisar = [l for l in leyes if l["ley"] in por_ley and (COMPLETO or en_turno(l["ley"]))]
+        resumen["revisadas"] = [l["ley"] for l in revisar]
         fallas = []
 
         def una(L):
@@ -170,7 +179,7 @@ def main():
             for L, hallados, err in ex.map(una, buscar + revisar):
                 if err:
                     fallas.append(f"{L['ley']}: ficha: {err}"); continue
-                if L["ley"] in por_ley and COMPLETO:
+                if L["ley"] in por_ley and L in revisar:
                     d0 = por_ley[L["ley"]]
                     if not any(S.BASE + h == d0["url"] for _, _, h in hallados):
                         resumen["avisos"].append(f"Ley {L['ley']}: la ficha ya no enlaza el PDF guardado ({d0['archivo']})")

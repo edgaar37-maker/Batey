@@ -1,0 +1,52 @@
+name: Sondeo de calendarios (Cámara y Senado)
+
+# Prueba los lectores de calendario contra las páginas oficiales, sin cambiar nada del
+# repositorio: el de la Cámara (scripts/camara_sondeo.py, solo informe) y el del Senado
+# (scripts/senado_calendario.py, sin bajar PDF). El informe queda en el resumen de la corrida
+# y el calendario leído del Senado como artefacto. Corre a mano, o solo cuando una rama que no es
+# main cambia alguno de esos lectores. La revisión diaria de verdad es «Actualizar fuentes oficiales».
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - scripts/camara_sondeo.py
+      - scripts/senado_calendario.py
+      - .github/workflows/sondeo-calendarios.yml
+
+permissions:
+  contents: read
+
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Cámara: qué responde camara.pr.gov"
+        continue-on-error: true
+        run: |
+          st=0; python3 scripts/camara_sondeo.py || st=$?
+          cat data/fuentes/.actualizacion/camara.md >> "$GITHUB_STEP_SUMMARY"
+          exit $st
+      - name: "Senado: leer el calendario completo (sin PDF)"
+        run: |
+          python3 scripts/senado_calendario.py --sin-pdf | tail -5 | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, collections
+          d = json.load(open("data/fuentes/calendario-senado.json"))
+          e = d["eventos"]
+          print(f"\n## Senado: {len(e)} eventos (números {e[0]['id']}–{e[-1]['id']}, {e[0]['fecha']} a {max(x['fecha'] for x in e)})\n")
+          print("Categorías: " + ", ".join(f"{k or 'sin categoría'} {n}" for k, n in collections.Counter(x["categoria"] for x in e).most_common()))
+          print("\nÚltimos 10:\n")
+          for x in e[-10:]:
+              print(f"- {x['id']} · {x['fecha']} {x['hora'] or ''} · {x['titulo']} · {x['comision'] or ''} · medidas: {', '.join(x['medidas']) or '-'}")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calendarios
+          path: |
+            data/fuentes/calendario-senado.json
+            data/fuentes/.actualizacion/
+          if-no-files-found: ignore

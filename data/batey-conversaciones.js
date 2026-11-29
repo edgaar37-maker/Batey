@@ -116,6 +116,7 @@
     ".bt-q details p { margin: 4px 0 0 !important; font-size: 13px; }",
     ".bt-qatt { display: flex; flex-direction: column; gap: 6px; } .bt-qlbl { margin: 0 !important; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }",
     ".bt-c .bt-q { margin-top: 2px; }",
+    ".bt-lawpost { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; }",
     ".bt-qbanner { display: flex; flex-direction: column; gap: 8px; background: var(--c-FFF8E1, #FFF8E1); border: 1px solid var(--c-E3CF7A, #E3CF7A); border-radius: 8px; padding: 10px 12px; }",
     ".bt-qbanner p { margin: 0 !important; font-size: 14px; }",
     ".bt-ws { display: flex; flex-direction: column; gap: 10px; }",
@@ -197,7 +198,7 @@
       wsDelQ: "¿Borrar esta idea? Sus pasajes se quedan en el taller, sin idea.", wsToTopic: "Abrir tema en El Batey", wsCite: "Citar en un comentario",
       wsMove: "Mover a…", wsNoIdea: "Sin idea", wsLoose: "Pasajes sin idea", wsRemove: "Quitar", wsEmpty: "Su taller está vacío. Abra una ley, seleccione un pasaje y toque «Guardar en mi taller», o anote una idea.",
       wsMeta: "{n} pasajes · editada {d}", wsMeta1: "1 pasaje · editada {d}", wsMeta0: "Sin pasajes · editada {d}", wsErrT: "Escriba un título.",
-      qPage: "pág. {p}", qOpen: "Ver en la ley ↗", qOcr: "Texto aproximado (leído por OCR)", qRemove: "Quitar la cita ×", qAttached: "Cita adjunta a su comentario", qFirst: "Primer comentario (con la cita)",
+      qPage: "pág. {p}", qOpen: "Ver en la ley ↗", qOcr: "Texto aproximado (leído por OCR)", qRemove: "Quitar la cita ×", qOnLaw: "Su comentario sobre la {l}", qOrTopic: "O lleve la cita a una conversación sobre esta ley", qAttached: "Cita adjunta a su comentario", qFirst: "Primer comentario (con la cita)",
       qWrite: "Escriba lo que piensa sobre este pasaje; la cita acompaña su texto.", errQShort: "Escriba su propio texto (al menos {n} caracteres); la cita no se publica sola.",
       qReady: "Pasaje listo para adjuntar. Elija una conversación sobre esta ley o abra una nueva y escriba su comentario: la cita va dentro de él, nunca sola.", qDrop: "Descartar la cita",
       qNote: "Una cita por comentario, debajo de su texto. Se muestra la imagen del documento oficial.", qGone: "La cita no se pudo mostrar; abra el documento oficial.",
@@ -264,7 +265,7 @@
       wsDelQ: "Delete this idea? Its passages stay in the workshop, without an idea.", wsToTopic: "Start a topic in El Batey", wsCite: "Quote in a comment",
       wsMove: "Move to…", wsNoIdea: "No idea", wsLoose: "Passages without an idea", wsRemove: "Remove", wsEmpty: "Your workshop is empty. Open a law, select a passage and tap «Save to my workshop», or jot down an idea.",
       wsMeta: "{n} passages · edited {d}", wsMeta1: "1 passage · edited {d}", wsMeta0: "No passages · edited {d}", wsErrT: "Write a title.",
-      qPage: "p. {p}", qOpen: "View in the law ↗", qOcr: "Approximate text (OCR)", qRemove: "Remove quote ×", qAttached: "Quote attached to your comment", qFirst: "First comment (with the quote)",
+      qPage: "p. {p}", qOpen: "View in the law ↗", qOcr: "Approximate text (OCR)", qRemove: "Remove quote ×", qOnLaw: "Your comment on {l}", qOrTopic: "Or take the quote to a conversation about this law", qAttached: "Quote attached to your comment", qFirst: "First comment (with the quote)",
       qWrite: "Write what you think about this passage; the quote goes with your text.", errQShort: "Write your own text (at least {n} characters); a quote is never posted on its own.",
       qReady: "Passage ready to attach. Pick a conversation about this law or start a new one and write your comment: the quote goes inside it, never on its own.", qDrop: "Discard the quote",
       qNote: "One quote per comment, below your text. It shows the image of the official document.", qGone: "The quote could not be shown; open the official document.",
@@ -799,6 +800,17 @@
       '<p class="bt-sec">' + esc(t("comments")) + " · " + esc(nfmt(tp.comments || 0)) + "</p>" +
       (tp.status === "visible" ? composer() : "") + threadHtml() + foot();
   }
+  // Con una cita lista, se comenta aquí mismo: el comentario va a la conversación de la ley
+  // (la crea el sistema la primera vez), sin abrir un tema a mano
+  function lawComposer(m) {
+    if (!me()) return '<div class="bt-qbanner">' + quoteHtml(S.quote, false).replace(/<details>[\s\S]*?<\/details>/, "") + signInBox() + "</div>";
+    return '<form class="bt-form bt-lawpost" data-form="lawpost"><p class="bt-lbl">' + esc(t("qOnLaw", { l: lawLabel(m) })) + "</p>" +
+      '<label class="sr" for="btBody">' + esc(t("write")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" required placeholder="' + esc(t("qWrite")) + '">' + esc(S.pendingBody || "") + "</textarea>" +
+      quoteAttached() +
+      '<label class="sr" for="btSrc">' + esc(t("srcLbl")) + '</label><input id="btSrc" name="src" type="url" inputmode="url" maxlength="500" placeholder="' + esc(t("srcPh")) + '"' + (S.srcOpen ? "" : " hidden") + ">" +
+      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("send")) + "</button>" + (S.srcOpen ? "" : '<button type="button" class="bt-link bt-srcadd" data-act="src">+ ' + esc(t("srcAdd")) + "</button>") + "</div>" +
+      '<p class="bt-err" role="alert" hidden></p></form>';
+  }
   function viewLaw() {
     if (S.error) return backBar() + failBox();
     if (!S.law) return backBar() + loadingP();
@@ -806,10 +818,10 @@
     return backBar() +
       '<header class="bt-head"><p class="eyebrow">' + esc(t("kLaw")) + (m.law_number ? " · " + esc(m.code) : "") + '</p><h2 id="bateyT">' + esc(lawLabel(m)) + '</h2><p class="bt-lede">' + esc(title) + "</p>" +
       (src ? '<p class="bt-lede"><a class="bt-link" href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(t("ficha")) + " ↗</a></p>" : "") + "</header>" +
-      (S.quote ? '<div class="bt-qbanner"><p>' + esc(t("qReady")) + "</p>" + quoteHtml(S.quote, false).replace(/<details>[\s\S]*?<\/details>/, "") + '<button type="button" class="bt-link" data-act="qdrop">' + esc(t("qDrop")) + "</button></div>" : "") +
-      '<p class="bt-sec">' + esc(t("lawTopics")) + "</p>" +
+      (S.quote ? lawComposer(m) : "") +
+      '<p class="bt-sec">' + esc(t(S.quote ? "qOrTopic" : "lawTopics")) + "</p>" +
       (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("lawNone")) + "</p>") +
-      '<button type="button" class="btn primary bt-new" data-act="lawnew">+ ' + esc(t("lawNew")) + "</button>" + foot();
+      '<button type="button" class="btn' + (S.quote ? "" : " primary") + ' bt-new" data-act="lawnew">+ ' + esc(t("lawNew")) + "</button>" + foot();
   }
   function viewOrder() {
     if (S.error) return backBar() + failBox();
@@ -1029,6 +1041,20 @@
       .then(render, function (e) { f.querySelector("[type=submit]").disabled = false; showErr(f, errMsg(e)); });
   }
   function quoteRow(row, Q) { row.quote_path = Q.path; row.quote_page = Q.page; row.quote_box = Q.box; row.quote_text = Q.text.slice(0, 300); return row; }
+  function submitLawPost(f) {
+    var body = f.body.value.trim(), src = f.src.value.trim(), Q = S.quote, law = S.law;
+    if (!Q || !law) return;
+    if (body.length < QMIN) return showErr(f, t("errQShort", { n: QMIN }));
+    if (src && !/^https?:\/\/\S+$/i.test(src)) return showErr(f, t("errUrl"));
+    var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
+    rest("rpc/law_topic", { method: "POST", body: { p_measure_id: law.id } }).then(function (tid) {
+      var row = quoteRow({ topic_id: tid, body: body }, Q); if (src) row.source_url = src;
+      return rest("comments", { method: "POST", body: row, prefer: "return=minimal" }).then(function () { return tid; });
+    }).then(function (tid) {
+      if (Q === S.quote) S.quote = null; S.pendingBody = null; S.srcOpen = false;
+      return openTopic(tid);
+    }, function (e) { S.pendingBody = body; btn.disabled = false; btn.textContent = t("send"); showErr(f, errMsg(e)); });
+  }
   function post(f) {
     var body = f.body.value.trim(), src = f.src.value.trim();
     if (body.length < 2) return showErr(f, t("errShort"));
@@ -1113,7 +1139,7 @@
         return;
       case "new": return newDraft(null);
       case "lawnew": return newDraft(S.law);
-      case "src": S.srcOpen = true; render(); var si = el.querySelector("#btSrc"); if (si) si.focus(); return;
+      case "src": S.srcOpen = true; var tb = el.querySelector("#btBody"); if (tb && tb.value) S.pendingBody = tb.value; render(); var si = el.querySelector("#btSrc"); if (si) si.focus(); return;
       case "noreply": S.replyTo = null; return render();
       case "cancel": S.reportFor = S.modFor = null; return render();
       case "pick": S.draft.law = (S.measures || []).filter(function (m) { return m.id === id; })[0] || null; return render();
@@ -1203,6 +1229,7 @@
       var f = e.target; e.preventDefault();
       if (f.dataset.form === "post") post(f);
       else if (f.dataset.form === "topic") submitTopic(f);
+      else if (f.dataset.form === "lawpost") submitLawPost(f);
       else if (f.dataset.form === "tie") submitTie(f);
       else if (f.dataset.form === "idea") submitIdea(f);
       else submitReason(f);

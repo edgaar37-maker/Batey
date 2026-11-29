@@ -369,6 +369,22 @@ await fails("una cita incompleta se rechaza", () =>
   as(U, "insert into public.comments (topic_id, body, quote_path, quote_text) values ($1, 'Incompleta', $2, 'Texto')", [t1, qp]), "comments_quote_complete");
 await fails("solo se citan documentos oficiales cargados", () =>
   as(U, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Inventada', 'medidas/0/no-existe.pdf', 1, '{0,0,100,100}', 'Texto')", [t1]));
+await ok("citar una ley abre su conversación una sola vez, sin tema a mano", async () => {
+  const mid = (await owner("select measure_id m from public.measure_documents where storage_path = $1", [qp])).rows[0].m;
+  const a = (await as(U, "select public.law_topic($1) t", [mid])).rows[0].t;
+  const b = (await as(U2, "select public.law_topic($1) t", [mid])).rows[0].t;
+  eq(a, b, "misma conversación");
+  const t = (await as(null, "select created_by, law_of from public.topics where id = $1", [a])).rows[0];
+  eq([t.created_by, Number(t.law_of)], [null, Number(mid)], "del sistema y de la ley");
+  eq((await as(null, "select count(*)::int n from public.topic_links where topic_id = $1 and measure_id = $2", [a, mid])).rows[0].n, 1, "enlace a la ley");
+  await as(U2, "insert into public.comments (topic_id, body, quote_path, quote_page, quote_box, quote_text) values ($1, 'Comento este pasaje de la ley.', $2, 1, '{0,0,9000,900}', 'Texto')", [a, qp]);
+});
+await fails("nadie borra la conversación de una ley", async () => {
+  const mid = (await owner("select measure_id m from public.measure_documents where storage_path = $1", [qp])).rows[0].m;
+  const t = (await as(U, "select public.law_topic($1) t", [mid])).rows[0].t;
+  await as(U, "select public.delete_my_topic($1)", [t]);
+});
+await fails("sin sesión no se abre la conversación de una ley", () => as(null, "select public.law_topic(1)"));
 await ok("borrar el comentario propio quita la cita", async () => {
   await as(U, "select public.delete_my_comment($1)", [cq]);
   const r = (await as(null, "select quote_path, quote_text from public.comments where id = $1", [cq])).rows[0];

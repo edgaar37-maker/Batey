@@ -1,12 +1,18 @@
 {
  "fuente": "Senado de Puerto Rico: perfil oficial de cada senador (senado.pr.gov)",
  "consultado": "2026-11-30",
- "nota": "Teléfonos y correos tal como los publica el perfil oficial de cada senador. Los datos que aparecen en todos los perfiles (pie del sitio) se descartan.",
+ "nota": "Teléfonos y correos tal como los publica el perfil oficial de cada senador. Un correo que aparece en todos los perfiles (pie del sitio) se descarta. Un correo que no termina en @senado.pr.gov se guarda tal cual, con una nota.",
  "senadores": [
   {
    "nombre": "Thomas Rivera Schatz",
    "url": "https://senado.pr.gov/hon-thomas-rivera-schatz",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "trivera@senado.pr.gov"
    ],
@@ -18,7 +24,13 @@
   {
    "nombre": "Carmelo J. Ríos Santiago",
    "url": "https://senado.pr.gov/hon-carmelo-j-r-os-santiago",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "crios@senado.pr.gov"
    ],
@@ -30,7 +42,13 @@
   {
    "nombre": "Marissa Jiménez Santoni",
    "url": "https://senado.pr.gov/hon-marissa-jim-nez-santoni",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "majimenez@senado.pr.gov"
    ],
@@ -42,7 +60,13 @@
   {
    "nombre": "Gregorio Matías Rosario",
    "url": "https://senado.pr.gov/hon-gregorio-matias-rosario",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "gmatias@senado.pr.gov"
    ],
@@ -54,7 +78,13 @@
   {
    "nombre": "Juan Oscar Morales Rodríguez",
    "url": "https://senado.pr.gov/hon-juan-oscar-morales",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "jumorales@senado.pr.gov"
    ],
@@ -66,7 +96,13 @@
   {
    "nombre": "Luis Javier Hernández Ortiz",
    "url": "https://senado.pr.gov/luis-javier-hern-ndez-ortiz",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "luhernandez@senado.pr.gov"
    ],
@@ -78,7 +114,13 @@
   {
    "nombre": "Marially González Huertas",
    "url": "https://senado.pr.gov/hon-marially-gonz-lez-huertas",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "magonzalez@senado.pr.gov"
    ],
@@ -90,7 +132,13 @@
   {
    "nombre": "María de L. Santiago Negrón",
    "url": "https://senado.pr.gov/hon-maria-de-l-santiago-negron",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "mlsantiago@senado.pr.gov"
    ],
@@ -102,7 +150,13 @@
   {
    "nombre": "Adrián González Costa",
    "url": "https://senado.pr.gov/adrian-gonzalez-costa",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "adgonzalez@senado.pr.gov"
    ],
@@ -114,7 +168,13 @@
   {
    "nombre": "José L. Dalmau Santiago",
    "url": "https://senado.pr.gov/hon-josé-l-dalmau-santiago",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "jldalmau@senado.pr.gov"
    ],
@@ -126,7 +186,13 @@
   {
    "nombre": "Nitza Moran Trinidad",
    "url": "https://senado.pr.gov/hon-nitza-mor-n-trinidad",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "nmoran@senado.pr.gov"
    ],
@@ -138,7 +204,13 @@
   {
    "nombre": "Migdalia Padilla Alvelo",
    "url": "https://senado.pr.gov/hon-migdalia-padilla-alvelo",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "mpadilla@senado.pr.gov"
    ],
@@ -150,7 +222,13 @@
   {
    "nombre": "Brenda Pérez Soto",
    "url": "https://senado.pr.gov/brenda-pérez-soto",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "bperez@senado.pr.gov"
    ],
@@ -162,7 +240,13 @@
   {
    "nombre": "Héctor Gabriel González López",
    "url": "https://senado.pr.gov/héctor-gabriel-gonzález-lópez",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "hgonzalez@senado.pr.gov"
    ],
@@ -174,7 +258,13 @@
   {
    "nombre": "Karen Michelle Román Rodríguez",
    "url": "https://senado.pr.gov/hon-karen-michelle-román-rodríguez",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "kmroman@senado.pr.gov"
    ],
@@ -186,7 +276,13 @@
   {
    "nombre": "Jeison Rosa Ramos",
    "url": "https://senado.pr.gov/jeison-rosa-ramos",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "jrosa@senado.pr.gov"
    ],
@@ -198,7 +294,13 @@
   {
    "nombre": "Jamie Barlucea Rodríguez",
    "url": "https://senado.pr.gov/jamie-barlucea-rodríguez",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "jbarlucea@senado.pr.gov"
    ],
@@ -210,7 +312,13 @@
   {
    "nombre": "Wilmer Reyes Berríos",
    "url": "https://senado.pr.gov/wilmer-reyes-berríos",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "wreyes@senado.pr.gov"
    ],
@@ -222,7 +330,13 @@
   {
    "nombre": "Rafael Santos Ortiz",
    "url": "https://senado.pr.gov/rafael-santos-ortiz",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "rasantos@senado.pr.gov"
    ],
@@ -234,7 +348,13 @@
   {
    "nombre": "Wanda M. Soto Tolentino",
    "url": "https://senado.pr.gov/hon-wanda-m-soto-tolentino",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "wsoto@senado.pr.gov"
    ],
@@ -246,7 +366,13 @@
   {
    "nombre": "Luis Daniel Colón La Santa",
    "url": "https://senado.pr.gov/luis-daniel-colón-la-santa",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "ldcolon@senado.pr.gv"
    ],
@@ -258,7 +384,13 @@
   {
    "nombre": "Héctor Joaquín Sánchez Álvarez",
    "url": "https://senado.pr.gov/héctor-joaquín-sánchez-álvarez",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "hsanchez@senado.pr.gov"
    ],
@@ -270,7 +402,13 @@
   {
    "nombre": "Ángel Toledo López",
    "url": "https://senado.pr.gov/ángel-toledo-lópez",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "atoledo@senado.pr.gov"
    ],
@@ -282,7 +420,13 @@
   {
    "nombre": "Roxanna I. Soto Aguilú",
    "url": "https://senado.pr.gov/roxanna-i-soto-aguilú",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "risoto@senado.pr.gov"
    ],
@@ -294,7 +438,13 @@
   {
    "nombre": "José A. Santiago Rivera",
    "url": "https://senado.pr.gov/josé-a-santiago-rivera",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "jsantiago@senado.pr.gov"
    ],
@@ -306,7 +456,13 @@
   {
    "nombre": "Ada M. Álvarez Conde",
    "url": "https://senado.pr.gov/hon-ada-m-álvarez-conde",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "aalvarez@senado.pr.gov"
    ],
@@ -318,7 +474,13 @@
   {
    "nombre": "Joanne M. Rodríguez Veve",
    "url": "https://senado.pr.gov/hon-joanne-m-rodriguez-veve",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "joarodriguez@senado.pr.gov"
    ],
@@ -330,7 +492,13 @@
   {
    "nombre": "Eliezer Molina Pérez",
    "url": "https://senado.pr.gov/hon-eliezer-molina-pérez",
-   "telefonos": [],
+   "telefonos": [
+    {
+     "numero": "(787) 724-2030",
+     "ext": null,
+     "texto": "787-724-2030"
+    }
+   ],
    "correos": [
     "emolina@senado.pr.gov"
    ],

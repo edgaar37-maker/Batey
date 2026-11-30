@@ -358,6 +358,7 @@ details.listcard summary { cursor: pointer; font-family: var(--f-serif); font-we
 .plink { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .plink:hover { text-decoration-color: currentColor; color: var(--accent, inherit); }
 .plink.guess { text-decoration-style: dotted; }
+button.plink { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; text-align: left; }
 .dirline { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
 .dirline a { color: inherit; }
 .lead { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
@@ -1818,7 +1819,10 @@ html.sen-lock { overflow: hidden; }
     var a = m.seat === "al" ? tt("atLarge") : t.chamber === "senate" ? tt("distSen", { a: m.area }) : tt("distHouse", { d: m.district }) + (m.places ? " · " + m.places : "");
     return a + (m.added ? " · " + tt("addedSeat") : "");
   }
+  function senTermOf(m) { var t = null; Object.keys(D.members).forEach(function (k) { if (!t && /^senate-\d{4}$/.test(k) && D.members[k].members.indexOf(m) >= 0) t = k.slice(7); }); return t; }
   function nameLink(m) {
+    // Senadores: el nombre abre su pantalla propia en Borinquen (ahí está el enlace al perfil oficial)
+    var st = senTermOf(m); if (st) return '<button type="button" class="plink" data-sen="' + esc(m.name) + '" data-sent="' + st + '">' + esc(m.name) + '</button>';
     if (!m.url) return esc(m.name);
     var weak = m.url_ok === false || m.url_ok === "index";
     return '<a class="plink' + (weak ? ' guess' : '') + '" href="' + m.url + '" target="_blank" rel="noopener" title="' + esc(tt(m.url_ok === "index" ? "linkIndex" : m.url_ok === false ? "linkGuess" : m.url.indexOf("web.archive.org") > -1 ? "linkArchive" : "linkOfficial")) + '">' + esc(m.name) + '</a>';
@@ -2113,7 +2117,7 @@ html.sen-lock { overflow: hidden; }
     }
     svg.classList.toggle("has-hl", !!set);
     Array.prototype.forEach.call(ps, function (p) { p.classList.toggle("dim", !!set && !set[+p.dataset.i]); p.classList.toggle("pin", +p.dataset.i === ELEC.pin); });
-    var idle = !html; if (idle && box.classList.contains("idle") && box.firstChild) { /* keep idle content as is */ } else { box.className = "einfo" + (idle ? " idle" : ""); box.innerHTML = html || elecIdle(); }
+    var idle = !html; if (idle && box.classList.contains("idle") && box.firstChild) { /* keep idle content as is */ } else { box.className = "einfo" + (idle ? " idle" : ""); var nh = html || elecIdle(); /* no rehacer el recuadro si no cambió: perdería el clic en sus enlaces */ if (box.__h !== nh || box.__f !== box.firstChild) { box.innerHTML = nh; box.__h = nh; box.__f = box.firstChild; } }
     Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd)); });
   }
   function elecIdle() {
@@ -4285,10 +4289,10 @@ function openHx(kind, from, opts) {
     function ini(m) { return '<span class="ini" style="background:' + pcol(m.party) + '">' + esc(m.name.split(/\s+/).filter(function (w) { return /^[A-ZÁÉÍÓÚÑ]/.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join("")) + '</span>'; }
     function photo(m) {
       var f = m.foto;
-      if (!f) return '<figure class="sen-ph"><div class="ph">' + ini(m) + '</div><figcaption>' + esc(tt("senNoPhoto")) + '</figcaption></figure>';
+      if (!f) return '<figure class="sen-ph"><div class="ph" title="' + esc(tt("senNoPhoto")) + '">' + ini(m) + '</div></figure>';
       var r2 = BateySupabase.config.docs + "/" + f.r.split("/").map(encodeURIComponent).join("/");
       // Copia exacta en R2; si aún no está allí, la del perfil oficial; si tampoco, las iniciales.
-      return '<figure class="sen-ph"><div class="ph"><img src="' + esc(r2) + '" data-alt="' + esc(f.u) + '" alt="' + esc(m.name) + '" loading="lazy" decoding="async"></div><figcaption><a href="' + esc(m.url || f.u) + '" target="_blank" rel="noopener">' + esc(tt("senPhoto")) + ' &#8599;</a></figcaption></figure>';
+      return '<figure class="sen-ph"><div class="ph"><img src="' + esc(r2) + '" data-alt="' + esc(f.u) + '" alt="' + esc(m.name) + '" title="' + esc(tt("senPhoto")) + '" loading="lazy" decoding="async"></div></figure>';
     }
     function card(term, m) {
       var es = lang === "es", s = '<section class="sen-card">' + photo(m) + '<div><h2 id="senT">' + esc(m.name) + '</h2><p class="sen-pty"><i class="sw" style="background:' + pcol(m.party) + '"></i>' + esc(pname(m.party)) + '</p></div><dl class="hxdl">';
@@ -4299,7 +4303,7 @@ function openHx(kind, from, opts) {
       if (m.seat === "d") { var mate = D.members["senate-" + term].members.filter(function (o) { return o !== m && o.seat === "d" && o.area === m.area; })[0]; if (mate) s += '<dt>' + esc(tt("hxMate")) + '</dt><dd><button type="button" class="lnk" data-sen="' + esc(mate.name) + '" data-sent="' + term + '">' + esc(mate.name) + '</button> <small>' + esc(mate.party) + '</small></dd>'; }
       if (m.note_es) s += '<dt>' + esc(tt("hxNote")) + '</dt><dd>' + esc(es ? m.note_es : m.note_en) + '</dd>';
       var ts = terms().filter(function (t) { return find(t, m.name); });
-      if (ts.length > 1) s += '<dt>' + esc(tt("senTerms")) + '</dt><dd class="sen-terms">' + ts.map(function (t) { return t === term ? '<b>' + esc(termLbl(t)) + '</b>' : '<button type="button" class="lnk" data-sen="' + esc(m.name) + '" data-sent="' + t + '">' + esc(termLbl(t)) + '</button>'; }).join(" · ") + '</dd>';
+      if (ts.length > 1) s += '<dt>' + esc(tt("senTerms")) + '</dt><dd class="sen-terms">' + ts.slice().reverse().map(function (t) { return t === term ? '<b>' + esc(termLbl(t)) + '</b>' : '<button type="button" class="lnk" data-sen="' + esc(m.name) + '" data-sent="' + t + '">' + esc(termLbl(t)) + '</button>'; }).join(" · ") + '</dd>';
       s += '</dl>';
       if (m.url) s += '<p class="hxact">' + nameLink({ name: tt("hxProfile") + " ↗", url: m.url, url_ok: m.url_ok }) + '</p>';
       return s + '</section>';
@@ -4342,14 +4346,12 @@ function openHx(kind, from, opts) {
       // Resumen al lado de la lista (no como una tarjeta más): barra vertical apilada con sus conteos;
       // cada conteo filtra la lista.
       var keys = ["y", "n", "x", "a"].concat(u ? ["u"] : []), cnt = function (k) { return k === "u" ? u : c[k]; };
-      var s = '<div class="sen-vw"><aside class="sen-sum" aria-label="' + esc(tt("senSumH")) + '"><p class="sen-big"><b>' + N(c.y + c.n + c.a) + '</b> ' + esc(tt("senOf", { n: N(R.length) })) + '</p><p class="sen-cap">' + esc(tt("senSumCap")) + '</p>';
+      var s = '<div class="sen-vw"><aside class="sen-sum" aria-label="' + esc(tt("senSumH")) + '"><p class="sen-big"><b>' + N(c.y + c.n + c.a) + '</b> ' + esc(tt("senOf", { n: N(R.length) })) + '</p>';
       s += '<div class="sen-vbw"><div class="sen-vb" role="img" aria-label="' + esc(keys.map(function (k) { return (k === "u" ? tt("senU") : tt("vt_" + k)) + " " + cnt(k); }).join(", ")) + '">' + keys.map(function (k) { return cnt(k) ? '<i class="vt-' + k + '" style="flex:' + cnt(k) + '"></i>' : ''; }).join("") + '</div>';
       s += '<ul class="sen-lg">' + keys.map(function (k) { var n = cnt(k); return '<li><button type="button" data-senv="' + k + '" aria-pressed="' + (S.v === k) + '"' + (n ? '' : ' disabled') + '><i class="vsw vt-' + k + '"></i><span>' + esc(k === "u" ? tt("senU") : tt("vt_" + k)) + '</span><b>' + N(n) + '</b><small>' + (n && Math.round(100 * n / R.length) === 0 ? "<1" : R.length ? Math.round(100 * n / R.length) : 0) + '%</small></button></li>'; }).join("") + '</ul></div>';
-      s += '<p class="note">' + esc(tt("senLgHint")) + '</p><p class="note">' + esc(tt("senRange", { a: fmtDate(dates[0] || ""), b: fmtDate(dates[dates.length - 1] || "") })) + '</p>';
-      if (u) s += '<p class="note">' + tt("senSumU", { u: N(u) }) + '</p>';
-      s += '<p class="note">' + esc(tt("senSrc")) + '</p></aside><div class="sen-main">';
+      s += '</aside><div class="sen-main">';
       s += '<div class="sen-f"><input class="search" type="search" id="senQ" placeholder="' + esc(tt("senQ")) + '" aria-label="' + esc(tt("senQ")) + '" value="' + esc(S.q) + '">';
-      s += '<label title="' + esc(tt("senDivWhy")) + '"><input type="checkbox" id="senDiv"' + (S.div ? ' checked' : '') + '> ' + esc(tt("senDiv")) + '</label></div>';
+      s += '</div>';
       return s + '<div id="senList" class="sen-sec">' + listHtml() + '</div></div></div>';
     }
     function render() {
@@ -4359,7 +4361,7 @@ function openHx(kind, from, opts) {
       el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-senx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("senEyebrow", { t: termLbl(S.term) })) + '</p></header>' +
         '<div class="sen-b"><div class="sen-in">' + card(S.term, m) + '<section class="sen-sec"><h3>' + esc(tt("senVH")) + '</h3><div id="senV">' + votesHtml() + '</div></section></div></div>';
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
-        img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { var fig = img.closest(".sen-ph"); img.parentNode.innerHTML = ini(m); fig.querySelector("figcaption").textContent = tt("senNoPhoto"); } });
+        img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { img.parentNode.title = tt("senNoPhoto"); img.parentNode.innerHTML = ini(m); } });
       });
     }
     function refreshList() { var b = el && el.querySelector("#senList"); if (b) b.innerHTML = listHtml(); }
@@ -4410,6 +4412,11 @@ function openHx(kind, from, opts) {
     }
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     window.addEventListener("hashchange", fromHash);
+    // Nombres de senadores en el resto de la página (mapa, listas, liderato): abren esta pantalla
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-sen]"); if (!b || b.closest(".sen")) return;
+      if (open(b.dataset.sent || "2025", b.dataset.sen)) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
     return { open: open, close: close, fromHash: fromHash, isOpen: function () { return !!S; } };
   })();
   // Pestañas inferiores: Gobierno, Estructura (organigrama y economía) y El Batey

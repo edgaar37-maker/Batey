@@ -130,6 +130,10 @@ jobs:
         continue-on-error: true
         run: python3 scripts/senado_calendario.py 2>&1 | tee data/fuentes/.actualizacion/senado.txt; exit ${PIPESTATUS[0]}
 
+      - name: "Senado: teléfono y correo de cada senador en su perfil oficial"
+        continue-on-error: true
+        run: python3 scripts/senado_contactos.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/contactos.txt; exit ${PIPESTATUS[0]}
+
       - name: "Cámara: sondeo de camara.pr.gov (solo informe)"
         continue-on-error: true
         run: |
@@ -165,7 +169,7 @@ jobs:
           {
             echo "## Qué cambia"
             echo
-            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, Departamento de Estado y Senado)."
+            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, Departamento de Estado y Senado, incluido el contacto de cada senador)."
             echo
             cat data/fuentes/.actualizacion/resumen.md
             echo

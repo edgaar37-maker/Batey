@@ -114,6 +114,17 @@ def main():
             comunes = {k for k, n in cuenta.items() if n >= len(out) * 0.6}
             for s in out:
                 s[campo] = [x for x in s[campo] if (x[clave] if clave else x) not in comunes]
+    # Si nada cambió, se conserva la fecha anterior (la revisión diaria no deja cambios vacíos)
+    try:
+        prev = json.loads(SALIDA.read_text(encoding="utf-8"))
+        clave = lambda L: [(x["nombre"], [t["numero"] + "|" + str(t["ext"]) for t in x["telefonos"]], x["correos"]) for x in L]
+        if clave(prev["senadores"]) == clave(out) and not errores:
+            hoy = prev["consultado"]
+    except (OSError, ValueError, KeyError):
+        pass
+    if errores and len(errores) == len(gente):
+        print("Ningún perfil respondió: se deja el archivo anterior")
+        sys.exit(1)
     SALIDA.write_text(json.dumps({"fuente": "Senado de Puerto Rico: perfil oficial de cada senador (senado.pr.gov)", "consultado": hoy,
                                   "nota": "Teléfonos y correos tal como los publica el perfil oficial de cada senador. Un correo que aparece en todos los perfiles (pie del sitio) se descarta. Un correo que no termina en @senado.pr.gov se guarda tal cual, con una nota.",
                                   "senadores": out, "errores": errores}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

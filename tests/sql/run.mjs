@@ -220,6 +220,16 @@ await ok("cada foto de senador sale del inventario de fotos oficiales", async ()
     if (!d || d.url !== m.foto.u || d.persona !== m.name || d.cuatrienio !== t || !/^[0-9a-f]{64}$/.test(d.sha256) || !(d.bytes > 0)) throw new Error("no coincide: " + m.name);
   }
 });
+// Contacto de los senadores: lo que muestra la página es lo que guardó el lector de perfiles oficiales.
+await ok("el contacto de cada senador sale de su perfil oficial", async () => {
+  const C = JSON.parse(readFileSync(join(root, "data/fuentes/senado-contactos.json"), "utf8"));
+  const ctx = {}; new Function("window", readFileSync(join(root, "data/data.js"), "utf8"))(ctx);
+  const por = new Map(C.senadores.map((x) => [x.nombre, x]));
+  for (const m of ctx.PR_DATA.members["senate-2025"].members.filter((x) => x.contacto)) {
+    const x = por.get(m.name);
+    if (!x || x.url !== m.contacto.u || JSON.stringify(x.correos) !== JSON.stringify(m.contacto.mail) || JSON.stringify(x.telefonos.map((t) => t.numero)) !== JSON.stringify(m.contacto.tel.map((t) => t.n))) throw new Error("no coincide: " + m.name);
+  }
+});
 await ok("las leyes del cuatrienio tienen el PDF de la ley firmada (salvo 126-2025 y 128-2025, solo en Word en SUTRA)", async () => {
   const r = (await as(null, `select m.law_number from public.measures m where m.law_number is not null
     and not exists (select 1 from public.measure_documents d where d.measure_id = m.id and d.doc_type = 'law') order by 1`)).rows;

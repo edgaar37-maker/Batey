@@ -38,7 +38,7 @@
     M.members.forEach(function (m, i) { old[m.name] = m; order[m.name] = i; });
     var list = rows.map(function (r) {
       var name = r.people.full_name, prev = old[name] || {}, m = {};
-      ["url", "url_ok", "places", "note_en", "note_es", "foto"].forEach(function (k) { if (prev[k] !== undefined) m[k] = prev[k]; });
+      ["url", "url_ok", "places", "note_en", "note_es", "foto", "contacto"].forEach(function (k) { if (prev[k] !== undefined) m[k] = prev[k]; });
       m.name = name;
       m.party = r.party_code === "IND" ? "Ind." : r.party_code;
       m.seat = SEAT[r.seat_type];

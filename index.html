@@ -1243,6 +1243,9 @@ html.sen-lock { overflow: hidden; }
 .sen-l > li.vy { border-left-color: #2E7D4F; } .sen-l > li.vn { border-left-color: #B3261E; } .sen-l > li.va { border-left-color: #D9A21B; } .sen-l > li.vx { border-left-color: #B9B5AA; } .sen-l > li.vu { border-left-style: dashed; }
 .sen-l .m { font-weight: 600; font-size: 14px; color: var(--ink); }
 .sen-l .m small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.sen-l .m { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.sen-lw { font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.3; border-radius: 999px; padding: 2px 10px; border: 1px solid var(--c-9FB3CC, #9FB3CC); background: var(--c-E4EBF4, #E4EBF4); color: var(--link); cursor: pointer; white-space: nowrap; }
+.sen-lw:hover { text-decoration: underline; } .sen-lw:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; } .sen-lw[aria-busy="true"] { opacity: .6; cursor: progress; }
 .sen-l .t { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sen-l .t.open { -webkit-line-clamp: unset; display: block; }
 .sen-l .t { cursor: pointer; }
@@ -4274,12 +4277,12 @@ function openHx(kind, from, opts) {
       senVH: "Votaciones finales en el Senado", senLoading: "Cargando las votaciones…", senFail: "No se pudieron cargar las votaciones. Intente de nuevo más tarde.", senNoTerm: "Las votaciones de este cuatrienio aún no están cargadas.",
       senSum: "Votó en <b>{v}</b> de las <b>{n}</b> votaciones finales del Senado registradas entre el {a} y el {b}.", senSumU: "En <b>{u}</b> no se pudo leer su voto del PDF oficial («sin registro individual»).", senSumH: "Resumen de sus votos", senClear: "ver todas", senLgHint: "Toque un conteo para ver esas votaciones.", senOf: "de {n} votaciones", senSumCap: "en las que votó (a favor, en contra o abstenido)", senRange: "Votaciones finales del {a} al {b}.",
       senSrc: "Fuente: el PDF oficial de cada votación final (SUTRA), con su copia exacta guardada en Borinquen.", senQ: "Buscar medida, ley o tema", senAll: "Todas", senDiv: "Solo votaciones divididas", senDivWhy: "Con al menos un voto en contra.",
-      senNone: "Ninguna votación coincide con la búsqueda.", senMore: "Mostrar {n} más", senShown: "{s} de {n}", senU: "Sin registro individual", senPass: "Aprobada", senFailV: "Derrotada", senLaw: "Ley {l}", senPdf: "Ver PDF de la votación", senOrig: "Original" });
+      senNone: "Ninguna votación coincide con la búsqueda.", senMore: "Mostrar {n} más", senShown: "{s} de {n}", senU: "Sin registro individual", senPass: "Aprobada", senFailV: "Derrotada", senLaw: "Ley {l}", senLawOpen: "Ver el texto de la ley", senPdf: "Ver PDF de la votación", senOrig: "Original" });
     Object.assign(UI.en, { senEyebrow: "Senate · {t}", senBack: "Back", senOpen: "Profile and votes", senTerms: "In the Senate:", senPhoto: "Photo: official profile at senado.pr.gov", senNoPhoto: "No official photo loaded for this term.", senTel: "Phone", senMail: "Email", senExt: "ext. {x}", senCtSrc: "Source: official profile, checked {d}", senMailOdd: "(as shown on the official profile; the Senate domain is senado.pr.gov)",
       senVH: "Final votes in the Senate", senLoading: "Loading the votes…", senFail: "The votes could not be loaded. Please try again later.", senNoTerm: "Votes for this term are not loaded yet.",
       senSum: "Voted in <b>{v}</b> of the <b>{n}</b> Senate final votes recorded between {a} and {b}.", senSumU: "In <b>{u}</b> the vote could not be read from the official PDF (“no individual record”).", senSumH: "Summary of their votes", senClear: "show all", senLgHint: "Tap a count to see those votes.", senOf: "of {n} votes", senSumCap: "in which they voted (yes, no or abstained)", senRange: "Final votes from {a} to {b}.",
       senSrc: "Source: the official PDF of each final vote (SUTRA), with an exact copy kept in Borinquen.", senQ: "Search bill, law or topic", senAll: "All", senDiv: "Only split votes", senDivWhy: "At least one vote against.",
-      senNone: "No vote matches the search.", senMore: "Show {n} more", senShown: "{s} of {n}", senU: "No individual record", senPass: "Passed", senFailV: "Defeated", senLaw: "Law {l}", senPdf: "View vote PDF", senOrig: "Original" });
+      senNone: "No vote matches the search.", senMore: "Show {n} more", senShown: "{s} of {n}", senU: "No individual record", senPass: "Passed", senFailV: "Defeated", senLaw: "Law {l}", senLawOpen: "View the law text", senPdf: "View vote PDF", senOrig: "Original" });
     var PAGE = 25, VOTES_TERMS = { "2025": true }, el = null, S = null;
     function slug(n) { return fold(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
     function terms() { return Object.keys(D.members).filter(function (k) { return /^senate-\d{4}$/.test(k); }).map(function (k) { return k.slice(7); }).sort(); }
@@ -4317,7 +4320,7 @@ function openHx(kind, from, opts) {
       return s + '</section>';
     }
     function rowHtml(r) {
-      var es = lang === "es", k = r.vote || "u", s = '<li class="v' + k + '"><span class="m">' + esc(r.code || "") + (r.law ? ' <small>· ' + esc(tt("senLaw", { l: r.law })) + '</small>' : '') + '</span>';
+      var es = lang === "es", k = r.vote || "u", s = '<li class="v' + k + '"><span class="m">' + esc(r.code || "") + (r.law ? ' <button type="button" class="sen-lw" data-senlaw="' + esc(r.law) + '" title="' + esc(tt("senLawOpen")) + '">' + esc(tt("senLaw", { l: r.law })) + '</button>' : '') + '</span>';
       s += '<span class="v">' + (r.vote ? '<i class="vsw vt-' + r.vote + '"></i>' + esc(tt("vt_" + r.vote)) : '<i class="vsw"></i>' + esc(tt("senU"))) + '</span>';
       var title = es ? r.title_es : (r.title_en || r.title_es); if (title) s += '<p class="t" title="' + esc(title) + '">' + esc(title) + '</p>';
       var ev = es ? r.event_es : (r.event_en || r.event_es);
@@ -4378,6 +4381,17 @@ function openHx(kind, from, opts) {
       var my = S, t = +S.term;
       BateySupabase.memberVotes(S.name, "senate", t + "-01-01", (t + 4) + "-01-01").then(function (rows) { if (S !== my) return; my.rows = rows; render(); }, function () { if (S !== my) return; my.err = true; render(); });
     }
+    // La ley que salió de la medida: abre su PDF oficial en el visor (o su ficha en SUTRA si aún no hay copia)
+    function openLaw(b) {
+      if (b.getAttribute("aria-busy") === "true" || !window.BateySupabase) return;
+      b.setAttribute("aria-busy", "true");
+      BateySupabase.gov().then(function (G) {
+        b.removeAttribute("aria-busy");
+        var l = G.laws.filter(function (x) { return x.law === b.dataset.senlaw; })[0];
+        if (l && l.pdf) { if (!l.pdf.measure && l.id) l.pdf.measure = { id: l.id, code: l.code, law_number: l.law }; window.BorinquenDocs.open(l.pdf); }
+        else if (l && l.ficha) window.open(l.ficha, "_blank", "noopener");
+      }, function () { b.removeAttribute("aria-busy"); });
+    }
     function ensureEl() {
       if (el) return;
       el = document.createElement("div"); el.className = "sen"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "senT"); el.hidden = true;
@@ -4388,6 +4402,7 @@ function openHx(kind, from, opts) {
         var o = t.closest("[data-sen]"); if (o) { open(o.dataset.sent || S.term, o.dataset.sen); return; }
         var v = t.closest("[data-senv]"); if (v) { S.v = v.dataset.senv === S.v ? "all" : v.dataset.senv; S.n = PAGE; el.querySelectorAll("[data-senv]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.senv === S.v)); }); refreshList(); return; }
         if (t.closest("[data-senmore]")) { S.n += PAGE; refreshList(); return; }
+        var lw = t.closest("[data-senlaw]"); if (lw) { openLaw(lw); return; }
         var ti = t.closest(".sen-l .t"); if (ti) ti.classList.toggle("open");
       });
       el.addEventListener("input", function (e) { if (e.target.id === "senQ") { S.q = e.target.value; S.n = PAGE; refreshList(); } });

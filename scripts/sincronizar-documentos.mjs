@@ -54,6 +54,9 @@ async function bajar(url) {
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} al descargar ${url}`), { status: res.status });
   return Buffer.from(await res.arrayBuffer());
 }
+// Tipo según la extensión: PDF oficiales y fotos de los perfiles oficiales.
+const TIPOS = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
+const tipoDe = (ruta) => TIPOS[ruta.split(".").pop().toLowerCase()] || "application/octet-stream";
 const rutaUrl = (ruta) => ruta.split("/").map(encodeURIComponent).join("/");
 const publicaR2 = (d) => `${R2_PUBLICA}/${rutaUrl(d.ruta)}`;
 const publicaSupabase = (d) => `${SUPABASE}/storage/v1/object/public/documentos/${rutaUrl(d.ruta)}`;
@@ -101,7 +104,7 @@ async function subirR2(d, body) {
   const host = `${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
   const path = `/${R2_BUCKET}/${rutaUrl(d.ruta)}`;
   const fecha = new Date().toISOString().replace(/[-:]|\.\d{3}/g, ""), dia = fecha.slice(0, 8);
-  const h = { "cache-control": "public, max-age=31536000, immutable", "content-type": "application/pdf",
+  const h = { "cache-control": "public, max-age=31536000, immutable", "content-type": tipoDe(d.ruta),
     host, "x-amz-content-sha256": d.sha256, "x-amz-date": fecha };
   const nombres = Object.keys(h).sort();
   const canon = ["PUT", path, "", ...nombres.map((k) => `${k}:${h[k]}`), "", nombres.join(";"), d.sha256].join("\n");

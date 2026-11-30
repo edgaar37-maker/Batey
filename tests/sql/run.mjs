@@ -659,5 +659,35 @@ await ok("la importación queda en el historial", async () => {
   if (n === 0) throw new Error("sin registros");
 });
 
+console.log("\nAutores de las leyes (SUTRA)");
+await ok("cada ley del cuatrienio tiene al menos un autor, con su fuente", async () => {
+  const r = (await as(null, `select count(*)::int n from public.measures m where m.law_number like '%-202_'
+    and not exists (select 1 from public.measure_sponsors s where s.measure_id = m.id)`)).rows[0].n;
+  eq(r, 0, "leyes sin autores");
+  const s = (await as(null, `select count(*)::int n from public.measure_sponsors s join public.sources f on f.id = s.source_id
+    where f.url ~ '^https://sutra\\.oslpr\\.org/medidas/\\d+$'`)).rows[0].n;
+  const t = (await as(null, "select count(*)::int n from public.measure_sponsors")).rows[0].n;
+  eq(s, t, "autores con ficha de SUTRA como fuente");
+});
+await ok("cada autor que no es una delegación está atado a un legislador de su cuerpo", async () => {
+  const r = (await as(null, `select count(*)::int n from public.measure_sponsors s where not s.is_group and (s.person_id is null
+    or not exists (select 1 from public.memberships m where m.person_id = s.person_id and m.body = s.chamber))
+    and not exists (select 1 from public.people p where p.id = s.person_id and p.full_name = 'Vimarie Peña Dávila')`)).rows[0].n;
+  eq(r, 0, "autores sin atar o en otro cuerpo");
+});
+await ok("Ley 14-2025 (P. del S. 1): autor y 7 coautores, en el orden de SUTRA", async () => {
+  const r = (await as(null, `select s.role, coalesce(p.full_name, s.name_source) n from public.measure_sponsors s
+    join public.measures m on m.id = s.measure_id left join public.people p on p.id = s.person_id
+    where m.code = 'P. del S. 1' order by s.position`)).rows;
+  eq(r.length, 8, "autores"); eq(r[0], { role: "author", n: "Thomas Rivera Schatz" }, "primer autor");
+  eq(r.filter((x) => x.role === "coauthor").length, 7, "coautores");
+});
+await ok("las medidas de administración quedan marcadas (Ley 1-2025: A-001)", async () => {
+  const r = (await as(null, "select admin_code, admin_bill from public.measures where code = 'P. de la C. 267'")).rows[0];
+  eq(r, { admin_code: "A-001", admin_bill: true }, "P. de la C. 267");
+});
+await fails("el público no puede añadir autores", () => as(U, `insert into public.measure_sponsors (measure_id, position, role, name_source, source_member_id, source_id)
+  values (1, 1, 'author', 'Alguien', 'M-1', 1)`));
+
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);
 process.exit(failed ? 1 : 0);

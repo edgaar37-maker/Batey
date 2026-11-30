@@ -1,0 +1,30 @@
+✓ Thomas Rivera Schatz: 1 teléfonos, 1 correos
+✓ Carmelo J. Ríos Santiago: 1 teléfonos, 1 correos
+✓ Marissa Jiménez Santoni: 1 teléfonos, 1 correos
+✓ Gregorio Matías Rosario: 1 teléfonos, 1 correos
+✓ Juan Oscar Morales Rodríguez: 1 teléfonos, 1 correos
+✓ Luis Javier Hernández Ortiz: 1 teléfonos, 1 correos
+✓ Marially González Huertas: 1 teléfonos, 1 correos
+✓ María de L. Santiago Negrón: 1 teléfonos, 1 correos
+✓ Adrián González Costa: 1 teléfonos, 1 correos
+✓ José L. Dalmau Santiago: 1 teléfonos, 1 correos
+✓ Nitza Moran Trinidad: 1 teléfonos, 1 correos
+✓ Migdalia Padilla Alvelo: 1 teléfonos, 1 correos
+✓ Brenda Pérez Soto: 1 teléfonos, 1 correos
+✓ Héctor Gabriel González López: 1 teléfonos, 1 correos
+✓ Karen Michelle Román Rodríguez: 1 teléfonos, 1 correos
+✓ Jeison Rosa Ramos: 1 teléfonos, 1 correos
+✓ Jamie Barlucea Rodríguez: 1 teléfonos, 1 correos
+✓ Wilmer Reyes Berríos: 1 teléfonos, 1 correos
+✓ Rafael Santos Ortiz: 1 teléfonos, 1 correos
+✓ Wanda M. Soto Tolentino: 1 teléfonos, 1 correos
+✓ Luis Daniel Colón La Santa: 1 teléfonos, 1 correos
+✓ Héctor Joaquín Sánchez Álvarez: 1 teléfonos, 1 correos
+✓ Ángel Toledo López: 1 teléfonos, 1 correos
+✓ Roxanna I. Soto Aguilú: 1 teléfonos, 1 correos
+✓ José A. Santiago Rivera: 1 teléfonos, 1 correos
+✓ Ada M. Álvarez Conde: 1 teléfonos, 1 correos
+✓ Joanne M. Rodríguez Veve: 1 teléfonos, 1 correos
+✓ Eliezer Molina Pérez: 1 teléfonos, 1 correos
+28 perfiles leídos, 0 con error
+data/data.js: contacto de 28 senadores

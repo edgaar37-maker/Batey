@@ -211,13 +211,25 @@ on conflict (storage_path) do nothing;
   resumen.push(`- **${n(docs.length, "PDF de sesión", "PDF de sesiones")} del Senado**, verificados con su huella SHA-256: ${docs.map((d) => `[${d.titulo} ${d.fecha}](${d.url})`).join(", ")}`);
 }
 
+// --- Contacto de los senadores (data/data.js; no va en la base) ------------------------------
+let otros = false;
+{
+  const ruta = "data/fuentes/senado-contactos.json", ahora = actual(ruta);
+  let antes = null; try { antes = JSON.parse(execFileSync("git", ["show", `${BASE}:${ruta}`], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch { /* aún no existe en main */ }
+  if (ahora && JSON.stringify(ahora.senadores) !== JSON.stringify(antes && antes.senadores)) {
+    const viejo = new Map(((antes && antes.senadores) || []).map((x) => [x.nombre, x]));
+    const cambiados = ahora.senadores.filter((x) => JSON.stringify([x.telefonos, x.correos]) !== JSON.stringify(viejo.has(x.nombre) ? [viejo.get(x.nombre).telefonos, viejo.get(x.nombre).correos] : null));
+    if (cambiados.length) { otros = true; resumen.push(`- **Contacto de ${n(cambiados.length, "senador", "senadores")}** cambió en su perfil oficial: ${cambiados.map((x) => `[${x.nombre}](${x.url})`).join(", ")}`); }
+  }
+}
+
 // --- Migración ------------------------------------------------------------------------------
 const viejas = readdirSync(join(root, "supabase/migrations")).filter((f) => f.endsWith("_actualizacion_fuentes.sql"));
 const enBase = new Set(execFileSync("git", ["ls-tree", "--name-only", `${BASE}`, "supabase/migrations/"], { cwd: root, encoding: "utf8" }).split("\n").map((f) => f.split("/").pop()));
 for (const f of viejas) if (!enBase.has(f)) rmSync(join(root, "supabase/migrations", f)); // una propuesta anterior sin fusionar se rehace
 if (!partes.length) {
-  writeFileSync(join(TMP, "resumen.md"), "");
-  console.log("cambios=0");
+  writeFileSync(join(TMP, "resumen.md"), otros ? resumen.join("\n") + "\n" : "");
+  console.log(otros ? "cambios=1" : "cambios=0");
   process.exit(0);
 }
 const ultima = readdirSync(join(root, "supabase/migrations")).sort().pop().slice(0, 14);

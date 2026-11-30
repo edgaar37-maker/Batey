@@ -1252,6 +1252,7 @@ html.sen-lock { overflow: hidden; }
 .sen-l .docb { grid-column: 1 / -1; }
 .sen-more { align-self: center; }
 .sen-card .lnk { text-align: left; }
+.sen-ct a { color: var(--link); overflow-wrap: anywhere; } .sen-card dd small a { color: var(--muted); }
 .sen .note { padding: 0; font-size: 12.5px; }
 @media (max-width: 560px) {
   .sen-card { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 12px; }
@@ -4269,12 +4270,12 @@ function openHx(kind, from, opts) {
   // perfil oficial y todas sus votaciones finales del cuatrienio, con el PDF oficial de cada una.
   // Sirve para cualquier cuatrienio de D.members["senate-<año>"]: lo que no está cargado se dice.
   var SEN = (function () {
-    Object.assign(UI.es, { senEyebrow: "Senado · {t}", senBack: "Volver", senOpen: "Ficha y votaciones", senTerms: "En el Senado:", senPhoto: "Foto: perfil oficial en senado.pr.gov", senNoPhoto: "Sin foto oficial cargada para este cuatrienio.",
+    Object.assign(UI.es, { senEyebrow: "Senado · {t}", senBack: "Volver", senOpen: "Ficha y votaciones", senTerms: "En el Senado:", senPhoto: "Foto: perfil oficial en senado.pr.gov", senNoPhoto: "Sin foto oficial cargada para este cuatrienio.", senTel: "Teléfono", senMail: "Correo", senExt: "ext. {x}", senCtSrc: "Fuente: perfil oficial, consultado el {d}", senMailOdd: "(así aparece en el perfil oficial; el dominio del Senado es senado.pr.gov)",
       senVH: "Votaciones finales en el Senado", senLoading: "Cargando las votaciones…", senFail: "No se pudieron cargar las votaciones. Intente de nuevo más tarde.", senNoTerm: "Las votaciones de este cuatrienio aún no están cargadas.",
       senSum: "Votó en <b>{v}</b> de las <b>{n}</b> votaciones finales del Senado registradas entre el {a} y el {b}.", senSumU: "En <b>{u}</b> no se pudo leer su voto del PDF oficial («sin registro individual»).", senSumH: "Resumen de sus votos", senClear: "ver todas", senLgHint: "Toque un conteo para ver esas votaciones.", senOf: "de {n} votaciones", senSumCap: "en las que votó (a favor, en contra o abstenido)", senRange: "Votaciones finales del {a} al {b}.",
       senSrc: "Fuente: el PDF oficial de cada votación final (SUTRA), con su copia exacta guardada en Borinquen.", senQ: "Buscar medida, ley o tema", senAll: "Todas", senDiv: "Solo votaciones divididas", senDivWhy: "Con al menos un voto en contra.",
       senNone: "Ninguna votación coincide con la búsqueda.", senMore: "Mostrar {n} más", senShown: "{s} de {n}", senU: "Sin registro individual", senPass: "Aprobada", senFailV: "Derrotada", senLaw: "Ley {l}", senPdf: "Ver PDF de la votación", senOrig: "Original" });
-    Object.assign(UI.en, { senEyebrow: "Senate · {t}", senBack: "Back", senOpen: "Profile and votes", senTerms: "In the Senate:", senPhoto: "Photo: official profile at senado.pr.gov", senNoPhoto: "No official photo loaded for this term.",
+    Object.assign(UI.en, { senEyebrow: "Senate · {t}", senBack: "Back", senOpen: "Profile and votes", senTerms: "In the Senate:", senPhoto: "Photo: official profile at senado.pr.gov", senNoPhoto: "No official photo loaded for this term.", senTel: "Phone", senMail: "Email", senExt: "ext. {x}", senCtSrc: "Source: official profile, checked {d}", senMailOdd: "(as shown on the official profile; the Senate domain is senado.pr.gov)",
       senVH: "Final votes in the Senate", senLoading: "Loading the votes…", senFail: "The votes could not be loaded. Please try again later.", senNoTerm: "Votes for this term are not loaded yet.",
       senSum: "Voted in <b>{v}</b> of the <b>{n}</b> Senate final votes recorded between {a} and {b}.", senSumU: "In <b>{u}</b> the vote could not be read from the official PDF (“no individual record”).", senSumH: "Summary of their votes", senClear: "show all", senLgHint: "Tap a count to see those votes.", senOf: "of {n} votes", senSumCap: "in which they voted (yes, no or abstained)", senRange: "Final votes from {a} to {b}.",
       senSrc: "Source: the official PDF of each final vote (SUTRA), with an exact copy kept in Borinquen.", senQ: "Search bill, law or topic", senAll: "All", senDiv: "Only split votes", senDivWhy: "At least one vote against.",
@@ -4302,6 +4303,13 @@ function openHx(kind, from, opts) {
       if (m.places) s += '<dt>' + esc(tt("hxPlaces")) + '</dt><dd>' + esc(m.places) + '</dd>'; else if (mus.length) s += '<dt>' + esc(tt("hxPlaces")) + '</dt><dd>' + esc(mus.join(", ")) + '</dd>';
       if (m.seat === "d") { var mate = D.members["senate-" + term].members.filter(function (o) { return o !== m && o.seat === "d" && o.area === m.area; })[0]; if (mate) s += '<dt>' + esc(tt("hxMate")) + '</dt><dd><button type="button" class="lnk" data-sen="' + esc(mate.name) + '" data-sent="' + term + '">' + esc(mate.name) + '</button> <small>' + esc(mate.party) + '</small></dd>'; }
       if (m.note_es) s += '<dt>' + esc(tt("hxNote")) + '</dt><dd>' + esc(es ? m.note_es : m.note_en) + '</dd>';
+      // Contacto de la oficina, tal como lo publica su perfil oficial (scripts/senado_contactos.py)
+      var ct = m.contacto;
+      if (ct && term === ELEC.term) {
+        if (ct.tel && ct.tel.length) s += '<dt>' + esc(tt("senTel")) + '</dt><dd class="sen-ct">' + ct.tel.map(function (t) { var dg = t.n.replace(/\D/g, ""); return '<a href="tel:+1' + dg + (t.x ? ';ext=' + esc(t.x.split(/\D/)[0]) : '') + '">' + esc(t.n) + '</a>' + (t.x ? ' <small>' + esc(tt("senExt", { x: t.x })) + '</small>' : ''); }).join('<br>') + '</dd>';
+        if (ct.mail && ct.mail.length) s += '<dt>' + esc(tt("senMail")) + '</dt><dd class="sen-ct">' + ct.mail.map(function (c) { var odd = (ct.mailOdd || []).indexOf(c) >= 0; return odd ? esc(c) + ' <small>' + esc(tt("senMailOdd")) + '</small>' : '<a href="mailto:' + esc(c) + '">' + esc(c) + '</a>'; }).join('<br>') + '</dd>';
+        s += '<dt></dt><dd><small><a href="' + esc(ct.u) + '" target="_blank" rel="noopener">' + esc(tt("senCtSrc", { d: fmtDate(ct.d) })) + ' &#8599;</a></small></dd>';
+      }
       var ts = terms().filter(function (t) { return find(t, m.name); });
       if (ts.length > 1) s += '<dt>' + esc(tt("senTerms")) + '</dt><dd class="sen-terms">' + ts.slice().reverse().map(function (t) { return t === term ? '<b>' + esc(termLbl(t)) + '</b>' : '<button type="button" class="lnk" data-sen="' + esc(m.name) + '" data-sent="' + t + '">' + esc(termLbl(t)) + '</button>'; }).join(" · ") + '</dd>';
       s += '</dl>';

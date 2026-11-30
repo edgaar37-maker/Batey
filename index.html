@@ -4424,8 +4424,19 @@ function openHx(kind, from, opts) {
     }
     function close(user) {
       if (!el || el.hidden) return;
+      var back = S && { term: S.term, name: S.name };
       el.hidden = true; el.innerHTML = ""; S = null; document.documentElement.classList.remove("sen-lock");
-      if (user && /^#gobierno\/senado\//.test(location.hash)) { if (history.state && history.state.sen) history.back(); else try { history.replaceState(null, "", "#gobierno"); } catch (x) {} }
+      if (!user || !/^#gobierno\/senado\//.test(location.hash)) return;
+      if (history.state && history.state.sen) { history.back(); return; }
+      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve al Senado,
+      // con el senador escogido, en vez de a la página principal
+      try { history.replaceState(null, "", "#gobierno"); } catch (x) {}
+      if (!HX && back && back.term === ELEC.term) toSenate(back.name);
+    }
+    function toSenate(name) {
+      var m = find(ELEC.term, name), fr = document.querySelector('.hxbtn[data-hx="senate"]');
+      openHx("senate", fr, { noAnim: true });
+      if (HX && m) { var k = hxItemIndex(m); if (k >= 0) hxSelect({ t: "m", k: k }); }
     }
     function fromHash() {
       var mm = /^#gobierno\/senado\/(\d{4})\/([^/]+)$/.exec(location.hash);

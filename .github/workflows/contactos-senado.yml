@@ -1,0 +1,33 @@
+name: Contacto de los senadores
+
+# Lee el teléfono y el correo de la oficina de cada senador en su perfil oficial
+# (senado.pr.gov; GitHub sí lo alcanza) y sube el resultado como commit a la misma rama
+# para revisarlo en la PR. No usa secretos ni escribe en la base.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**", "datos/**"]
+    paths: ["scripts/senado_contactos.py", ".github/workflows/contactos-senado.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contactos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contactos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer los perfiles oficiales
+        run: python3 scripts/senado_contactos.py --aplicar | tee data/fuentes/senado-contactos-registro.txt
+      - name: Subir el resultado a la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/senado-contactos.json data/fuentes/senado-contactos-registro.txt data/data.js
+          git commit -m "Contacto de los senadores desde su perfil oficial" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

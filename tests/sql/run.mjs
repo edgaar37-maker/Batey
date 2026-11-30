@@ -195,7 +195,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && !f.startsWith("documentos-calendario-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -205,6 +205,19 @@ await ok("cada PDF del inventario queda atado a su medida, con su fuente y huell
   for (const d of MAN) {
     const x = by.get(d.ruta);
     if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url || x.code !== d.medida) throw new Error("no coincide: " + d.ruta);
+  }
+});
+// Fotos de los perfiles oficiales: cada foto que muestra la página está en el inventario
+// (copia exacta en R2, con su URL oficial y su huella), y viceversa.
+await ok("cada foto de senador sale del inventario de fotos oficiales", async () => {
+  const fotos = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-fotos-senado.json"), "utf8")).documentos;
+  const ctx = {}; new Function("window", readFileSync(join(root, "data/data.js"), "utf8"))(ctx);
+  const usadas = Object.entries(ctx.PR_DATA.members).filter(([k]) => k.startsWith("senate-"))
+    .flatMap(([k, M]) => M.members.filter((m) => m.foto).map((m) => ({ t: k.slice(7), m })));
+  eq(usadas.length, fotos.length, "fotos");
+  for (const { t, m } of usadas) {
+    const d = fotos.find((x) => x.ruta === m.foto.r);
+    if (!d || d.url !== m.foto.u || d.persona !== m.name || d.cuatrienio !== t || !/^[0-9a-f]{64}$/.test(d.sha256) || !(d.bytes > 0)) throw new Error("no coincide: " + m.name);
   }
 });
 await ok("las leyes del cuatrienio tienen el PDF de la ley firmada (salvo 126-2025 y 128-2025, solo en Word en SUTRA)", async () => {

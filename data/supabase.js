@@ -38,7 +38,7 @@
     M.members.forEach(function (m, i) { old[m.name] = m; order[m.name] = i; });
     var list = rows.map(function (r) {
       var name = r.people.full_name, prev = old[name] || {}, m = {};
-      ["url", "url_ok", "places", "note_en", "note_es"].forEach(function (k) { if (prev[k] !== undefined) m[k] = prev[k]; });
+      ["url", "url_ok", "places", "note_en", "note_es", "foto"].forEach(function (k) { if (prev[k] !== undefined) m[k] = prev[k]; });
       m.name = name;
       m.party = r.party_code === "IND" ? "Ind." : r.party_code;
       m.seat = SEAT[r.seat_type];
@@ -177,6 +177,45 @@
     return votesCache[code];
   }
 
+  // Votaciones de un legislador: todas las votaciones finales de su cuerpo entre dos fechas
+  // (su cuatrienio) y, en cada una, su voto si se pudo leer del PDF oficial (null si no).
+  // Se pide solo al abrir la pantalla del legislador.
+  var rcCache = {}, memberCache = {};
+  function rollCalls(chamber, from, to, fetchImpl) {
+    var k = chamber + "|" + from + "|" + to;
+    if (rcCache[k]) return rcCache[k];
+    var all = [];
+    function page(off) {
+      return get("roll_calls?select=id,voted_on,outcome,yes_count,no_count,abstain_count,absent_count,note_es,note_en,sources(url)," +
+        "measures(code,law_number,title_es,title_en,status_es,status_en),measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))" +
+        "&chamber=eq." + chamber + "&voted_on=gte." + from + "&voted_on=lt." + to + "&order=voted_on.desc,id.desc&limit=1000&offset=" + off, fetchImpl)
+        .then(function (r) { all = all.concat(r); return r.length === 1000 ? page(off + 1000) : all; });
+    }
+    rcCache[k] = page(0).catch(function (e) { delete rcCache[k]; throw e; });
+    return rcCache[k];
+  }
+  function memberVotes(name, chamber, from, to, fetchImpl) {
+    var k = name + "|" + chamber + "|" + from;
+    if (memberCache[k]) return memberCache[k];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    memberCache[k] = Promise.all([
+      rollCalls(chamber, from, to, fetchImpl),
+      get("roll_call_votes?select=roll_call_id,value,people!inner(full_name)&people.full_name=eq." + encodeURIComponent(name) + "&limit=5000", fetchImpl)
+    ]).then(function (res) {
+      var mine = {}; res[1].forEach(function (x) { if (VOTE[x.value]) mine[x.roll_call_id] = VOTE[x.value]; });
+      return res[0].map(function (r) {
+        var m = r.measures || {}, d = (r.measure_documents || []).map(docObj)[0] || null;
+        return {
+          id: r.id, date: r.voted_on, outcome: r.outcome, code: m.code, law: m.law_number, title_es: m.title_es, title_en: m.title_en,
+          status_es: m.status_es, status_en: m.status_en, event_es: d && d.title_es, event_en: d && d.title_en,
+          count: { y: r.yes_count, n: r.no_count, a: r.abstain_count, x: r.absent_count }, note_es: r.note_es, note_en: r.note_en,
+          vote: mine[r.id] || null, doc: d, source: r.sources && r.sources.url
+        };
+      });
+    }).catch(function (e) { delete memberCache[k]; throw e; });
+    return memberCache[k];
+  }
+
   // Órdenes ejecutivas de uno o más gobernantes (ids de data/data.js), las más recientes primero.
   // Cada una con su PDF guardado en R2 (doc) si existe; original = PDF oficial en docs.pr.gov.
   var ORDER_SEL = "id,number,title,signed_on,status,governor_id,storage_path,file_name,sha256,bytes,sources(url)";
@@ -230,6 +269,6 @@
     return calCache;
   }
 
-  root.BateySupabase = { load: load, gov: gov, orders: orders, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, docObj: docObj, config: CONFIG };
+  root.BateySupabase = { load: load, gov: gov, orders: orders, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, memberVotes: memberVotes, docObj: docObj, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

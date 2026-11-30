@@ -96,7 +96,8 @@
     ".bt-tl > li::before { content: ''; position: absolute; left: -16px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--navy); box-sizing: border-box; }",
     ".bt-card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 4px; width: 100%; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }",
     ".bt-card:hover { border-color: var(--ink2); } .bt-card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }",
-    ".bt-ct { font-weight: 600; color: var(--ink); line-height: 1.3; font-size: 15.5px; }",
+    ".bt-ct { font-weight: 600; color: var(--ink); line-height: 1.3; font-size: 15.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }",
+    ".bt-lawt { font-size: 14px; line-height: 1.45; }",
     ".bt-cs { font-size: 13px; color: var(--ink2); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }",
     ".bt-cs.bt-full { display: block; -webkit-line-clamp: unset; overflow: visible; white-space: pre-line; font-size: 14px; }",
     ".bt-pv { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--rule); }",
@@ -201,7 +202,7 @@
       pais: "País", pueblo: "Mi pueblo", choosePueblo: "Escoja su pueblo",
       newTopic: "Abrir un tema", findTopics: "Buscar en los temas", none: "No hay temas que coincidan.",
       emptyAll: "Aún no hay temas. Puede abrir el primero.", emptyPais: "Aún no hay temas del país. Puede abrir el primero.", emptyPueblo: "Aún no hay temas de {p}. Puede abrir el primero.",
-      nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios", active: "Actividad: {d}",
+      nComments: "{n} comentarios", oneComment: "1 comentario", noComments: "Sin comentarios",
       kLaw: "Ley", kOrder: "Orden ejecutiva", kEvent: "Evento", kIdea: "Idea", law: "Ley {n}",
       back: "Volver", more: "Ver {n} más",
       wsTab: "🔒 Mi taller", wsLock: "Solo usted ve su taller. Nada se publica hasta que lo lleve a El Batey.",
@@ -268,7 +269,7 @@
       pais: "Island-wide", pueblo: "My town", choosePueblo: "Choose your town",
       newTopic: "Start a topic", findTopics: "Search topics", none: "No topics match.",
       emptyAll: "No topics yet. You can start the first one.", emptyPais: "No island-wide topics yet. You can start the first one.", emptyPueblo: "No topics for {p} yet. You can start the first one.",
-      nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments", active: "Active: {d}",
+      nComments: "{n} comments", oneComment: "1 comment", noComments: "No comments",
       kLaw: "Law", kOrder: "Executive order", kEvent: "Event", kIdea: "Idea", law: "Act {n}",
       back: "Back", more: "Show {n} more",
       wsTab: "🔒 My workshop", wsLock: "Only you see your workshop. Nothing is published until you take it to El Batey.",
@@ -559,13 +560,43 @@
     var f = S.prev[x.first_comment_id], l = S.prev[x.last_comment_id];
     return (f ? prevPost(f, "op", "") : "") + (l && (!f || l.id !== f.id) ? prevPost(l, "last", t("lastC")) : "");
   }
+  // Título corto de una tarjeta: si el tema lleva el título oficial de la ley (lo pone el sistema
+  // o el borrador), se muestra solo su frase clave (el nombre entre comillas o la primera cláusula).
+  // La etiqueta «Ley N-AAAA» ya identifica la ley; el título completo se ve al abrir el tema.
+  var LAW_PREFIX = /^(?:Ley|Law)\s+\S+?\s*[:·]\s*/;
+  function keyPhrase(s) {
+    s = String(s || "").trim();
+    // SUTRA a veces omite la comilla de cierre: el nombre termina también en «;» o en « enmendar»
+    // (o en «, a los fines», «con el fin»). Solo cuenta un nombre que empieza con mayúscula.
+    var re = /[“"«]([^”"»;]{6,}?)(?:[”"»;]|\s+(?:y\s+)?(?:para\s+)?enmendar\s|,?\s+(?:a los fines|con el fin|con el propósito)|$)/g, q;
+    while ((q = re.exec(s))) {
+      if (/^[A-ZÁÉÍÓÚÑ0-9]/.test(q[1].trim())) return q[1].trim().replace(/[,.\s]+$/, "") + (q.index + q[0].length >= s.length && !/[”"»]$/.test(q[0]) ? "…" : "");
+      re.lastIndex = q.index + 1;
+    }
+    var k = s.match(/conocid[ao]s? como (?:la |el )?([A-ZÁÉÍÓÚÑ][^,;]{6,}?)(?:,|;|\.\s|\s+(?:a los fines|con el fin)|$)/);
+    if (k) return k[1].trim();
+    var c = s.replace(/^Para\s+/i, "").split(/;|\.\s|,?\s+(?:a fin de|a los fines|con el fin|con el propósito|y para|según enmendad)/)[0].trim();
+    return c ? c.charAt(0).toUpperCase() + c.slice(1) : s;
+  }
+  function lawOf(links) { return (links || []).filter(function (l) { return l.kind === "law" && l.measures; })[0]; }
+  function isLawTitle(title) { return LAW_PREFIX.test(String(title || "")); }
+  function cardTitle(x, links) {
+    if (!isLawTitle(x.title)) return x.title;
+    var l = lawOf(links);
+    return keyPhrase(l && l.measures.title_es ? l.measures.title_es : String(x.title).replace(LAW_PREFIX, ""));
+  }
+  // Al abrir el tema: el título oficial completo de la ley, con su etiqueta
+  function fullLawTitle(tp) {
+    if (!isLawTitle(tp.title)) return "";
+    var l = lawOf(tp.links), full = l && l.measures.title_es ? l.measures.title_es : String(tp.title).replace(LAW_PREFIX, "");
+    return '<p class="bt-lede bt-lawt"><b>' + esc(l ? lawLabel(l.measures) : String(tp.title).match(LAW_PREFIX)[0].replace(/\s*[:·]\s*$/, "")) + ".</b> " + esc(full) + "</p>";
+  }
   function topicCard(x, links, extra) {
     var chips = (links || []).map(function (l) { return linkChip(l, false); }).join(""), posts = cardPosts(x);
     return '<li><div class="bt-card" role="' + (posts ? "article" : "button") + '" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + " · " + esc(x.municipality || t("pais")) + "</span>" +
-      '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs bt-full">' + esc(x.summary) + "</span>" : "") +
+      '<span class="bt-ct">' + esc(cardTitle(x, links)) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
       (chips ? '<span class="bt-links">' + chips + "</span>" : "") + posts +
-      '<span class="bt-cm">' + (x.comments != null ? (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") : "") +
-      "<span>" + esc(t("active", { d: fmtDate(x.last_activity_at) })) + "</span></span></div>" + (extra || "") + "</li>";
+      (x.comments != null ? '<span class="bt-cm">' + (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") + "</span>" : "") + "</div>" + (extra || "") + "</li>";
   }
   function authorBtn(uid, name, cls) {
     if (!uid || !name) return "<b>" + esc(name || "—") + "</b>";
@@ -605,7 +636,7 @@
       var x = e.x;
       var posts = cardPosts(x);
       return '<li><div class="bt-card" role="' + (posts ? "article" : "button") + '" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(t("nTopic")) + " · " + esc(x.municipality || t("pais")) + (fresh ? '<span class="bt-new-b">' + esc(t("nNew")) + "</span>" : "") + "</span>" +
-        '<span class="bt-ct">' + esc(x.title) + "</span>" + (x.summary ? '<span class="bt-cs bt-full">' + esc(x.summary) + "</span>" : "") + posts +
+        '<span class="bt-ct">' + esc(cardTitle(x, null)) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") + posts +
         '<span class="bt-cm">' + (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "") + "<span>" + esc(fmtDate(e.d)) + "</span></span></div></li>";
     }
     if (k === "order") {
@@ -853,8 +884,8 @@
         : '<button type="button" class="bt-link" data-act="tie">+ ' + esc(t("tie")) + "</button>";
     }
     return backBar() +
-      '<header class="bt-head"><p class="eyebrow">' + esc(tp.municipality || t("pais")) + " · " + esc(kindOf(tp.links)) + '</p><h2 id="bateyT"' + (gone ? ' class="bt-gone"' : "") + ">" + esc(gone ? t("topicGone") : tp.title) + "</h2>" +
-      (gone ? '<p class="bt-lede">' + esc(t("topicGoneP")) + "</p>" : tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") +
+      '<header class="bt-head"><p class="eyebrow">' + esc(tp.municipality || t("pais")) + " · " + esc(kindOf(tp.links)) + '</p><h2 id="bateyT"' + (gone ? ' class="bt-gone"' : "") + ">" + esc(gone ? t("topicGone") : cardTitle(tp, tp.links)) + "</h2>" +
+      (gone ? '<p class="bt-lede">' + esc(t("topicGoneP")) + "</p>" : (tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") + fullLawTitle(tp)) +
       (!gone && tp.created_by && tp.created_by_name ? '<p class="bt-by">' + t("by", { a: authorBtn(tp.created_by, tp.created_by_name) }) + "</p>" : "") + "</header>" + own +
       (tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       (links ? '<div class="bt-links">' + links + "</div>" : "") + tie +

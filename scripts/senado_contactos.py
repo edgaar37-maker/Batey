@@ -102,9 +102,10 @@ def main():
             errores.append({"nombre": m["name"], "url": m["url"], "error": str(e)[:200]})
             print(f"✗ {m['name']}: {e}")
         time.sleep(1)
-    # Lo que se repite en todos los perfiles es del sitio, no de la oficina: se descarta
+    # Un correo que se repite en todos los perfiles es del sitio, no de la oficina: se descarta.
+    # (El teléfono sí se conserva: cada perfil publica el número general del Senado.)
     if len(out) > 3:
-        for campo, clave in (("telefonos", "numero"), ("correos", None)):
+        for campo, clave in (("correos", None),):
             cuenta = {}
             for s in out:
                 for x in s[campo]:
@@ -114,7 +115,7 @@ def main():
             for s in out:
                 s[campo] = [x for x in s[campo] if (x[clave] if clave else x) not in comunes]
     SALIDA.write_text(json.dumps({"fuente": "Senado de Puerto Rico: perfil oficial de cada senador (senado.pr.gov)", "consultado": hoy,
-                                  "nota": "Teléfonos y correos tal como los publica el perfil oficial de cada senador. Los datos que aparecen en todos los perfiles (pie del sitio) se descartan.",
+                                  "nota": "Teléfonos y correos tal como los publica el perfil oficial de cada senador. Un correo que aparece en todos los perfiles (pie del sitio) se descarta. Un correo que no termina en @senado.pr.gov se guarda tal cual, con una nota.",
                                   "senadores": out, "errores": errores}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(out)} perfiles leídos, {len(errores)} con error")
     if "--aplicar" in args:
@@ -131,6 +132,10 @@ def aplicar():
         if not s:
             continue
         nuevo = {"tel": [{"n": t["numero"], **({"x": t["ext"]} if t["ext"] else {})} for t in s["telefonos"]], "mail": s["correos"], "u": s["url"], "d": C["consultado"]}
+        # Se muestra tal como lo publica el perfil; si el dominio no es el del Senado, se marca
+        raros = [c for c in s["correos"] if not c.endswith("@senado.pr.gov")]
+        if raros:
+            nuevo["mailOdd"] = raros
         if not nuevo["tel"] and not nuevo["mail"]:
             m.pop("contacto", None)
             continue

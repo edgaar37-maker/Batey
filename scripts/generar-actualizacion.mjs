@@ -1,6 +1,6 @@
 // Genera UNA migración nueva con solo lo que cambió en las fuentes oficiales desde la
 // última versión fusionada (git BASE, por omisión HEAD): leyes nuevas o con datos
-// cambiados, el PDF de cada ley nueva, las votaciones nuevas con sus votos y las órdenes
+// cambiados, el PDF de cada ley nueva, las votaciones nuevas con sus votos, los autores de cada ley y las órdenes
 // ejecutivas nuevas o con estatus cambiado, y el calendario del Senado (eventos y PDF de cada
 // sesión). Las migraciones ya fusionadas nunca se tocan.
 //
@@ -97,6 +97,23 @@ if (dv?.documentos.length) {
   const ext = new Map(actual("data/fuentes/votos-extraidos-2025.json").votaciones.map((x) => [x.ruta, x]));
   const est = dv.documentos.reduce((a, d) => { const e = ext.get(d.ruta)?.estado || "sin leer"; a[e] = (a[e] || 0) + 1; return a; }, {});
   resumen.push(`- **${n(dv.documentos.length, "votación final nueva", "votaciones finales nuevas")}** (${[...new Set(dv.documentos.map((d) => "Ley " + d.ley))].join(", ")}). Lectura de los votos: ${Object.entries(est).map(([k, n]) => `${n} ${k}`).join(", ")}`);
+}
+
+// --- 3b. Autores y coautores de las leyes nuevas o con autores cambiados (pestaña «Autores» de SUTRA) ---
+const AU = "data/fuentes/autores-leyes-2025.json";
+const au = actual(AU), auAntes = base(AU);
+if (au) {
+  const prev = new Map((auAntes?.leyes || []).map((l) => [l.ley, JSON.stringify(l)]));
+  const filas = au.leyes.filter((l) => prev.get(l.ley) !== JSON.stringify(l));
+  if (filas.length) {
+    const out = join(TMP, "autores.sql");
+    console.error(node("scripts/generar-autores.mjs", recortado("autores.json", { ...au, leyes: filas }), out));
+    const nuevasA = filas.filter((l) => !prev.has(l.ley));
+    partes.push(`-- Autores y coautores (SUTRA) de ${n(filas.length, "ley", "leyes")}: ${nuevasA.length} nuevas y ${filas.length - nuevasA.length} con cambios\n` + sqlDe(out));
+    const sin = [...new Set(filas.flatMap((l) => l.autores.filter((a) => !a.grupo && !a.persona).map((a) => `${a.nombre_sutra} (${a.cargo_sutra})`)))];
+    resumen.push(`- **Autores de ${n(filas.length, "ley", "leyes")}** según SUTRA: ${filas.map((l) => `[Ley ${l.ley}](${l.ficha_medida})${prev.has(l.ley) ? " (cambió)" : ""}`).join(", ")}` +
+      (sin.length ? `. ⚠️ Sin atar a un legislador de la base (se muestran sin enlace): ${sin.join(", ")}` : ""));
+  }
 }
 
 // --- 4. Órdenes ejecutivas nuevas o con estatus cambiado (Departamento de Estado) ---------

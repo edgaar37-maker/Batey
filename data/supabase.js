@@ -177,6 +177,72 @@
     return votesCache[code];
   }
 
+  // Autores y coautores de una medida (al abrir una ley), en el orden de SUTRA, y si es una
+  // medida de administración. person = nombre del legislador en la base (null si es la delegación
+  // de un partido o no se pudo atar). Si la base aún no tiene la tabla o no responde, se leen de
+  // data/fuentes/autores-leyes-2025.json (la misma lectura de SUTRA, guardada como evidencia).
+  var authorsCache = {}, authorsFile = null;
+  function authorObj(a) {
+    return { role: a.role, person: a.person, name: a.name, title: a.title, chamber: a.chamber, party: a.party, group: !!a.group };
+  }
+  function authorsByCode(fetchImpl) {
+    if (!authorsFile) authorsFile = fetchImpl("data/fuentes/autores-leyes-2025.json").then(function (r) {
+      if (!r.ok) throw new Error("autores " + r.status); return r.json();
+    }).then(function (j) {
+      var by = {}; j.leyes.forEach(function (l) { by[l.medida] = l; }); return by;
+    }).catch(function (e) { authorsFile = null; throw e; });
+    return authorsFile;
+  }
+  function authorsFromFile(code, fetchImpl) {
+    return authorsByCode(fetchImpl).then(function (by) {
+      var l = by[code]; if (!l) return null;
+      return { admin: l.administracion, source: l.ficha_medida, list: l.autores.map(function (a) {
+        return authorObj({ role: a.rol === "coautor" ? "coauthor" : "author", person: a.persona, name: a.nombre_sutra, title: a.cargo_sutra, chamber: a.camara, party: a.partido, group: a.grupo });
+      }) };
+    });
+  }
+  function authors(code, fetchImpl) {
+    if (authorsCache[code]) return authorsCache[code];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    authorsCache[code] = get("measures?select=admin_code,measure_sponsors(position,role,is_group,chamber,party_code,name_source,title_source,people(full_name),sources(url))" +
+      "&measure_sponsors.order=position&code=eq." + encodeURIComponent(code), fetchImpl).then(function (rows) {
+      var m = rows[0], S = (m && m.measure_sponsors) || [];
+      if (!S.length) return authorsFromFile(code, fetchImpl);
+      return { admin: m.admin_code, source: S[0].sources && S[0].sources.url, list: S.map(function (a) {
+        return authorObj({ role: a.role, person: a.people && a.people.full_name, name: a.name_source, title: a.title_source, chamber: a.chamber, party: a.party_code, group: a.is_group });
+      }) };
+    }, function () { return authorsFromFile(code, fetchImpl); }).catch(function (e) { delete authorsCache[code]; throw e; });
+    return authorsCache[code];
+  }
+
+  // Leyes de las que un legislador es autor o coautor (nombre como en la base), las más recientes
+  // primero. Si la base aún no tiene la tabla, se leen de data/fuentes/autores-leyes-2025.json y se
+  // completan con las leyes de la base (gov()).
+  var authoredCache = {};
+  function authored(name, fetchImpl) {
+    if (authoredCache[name]) return authoredCache[name];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var sort = function (L) { return L.sort(function (a, b) { return a.signed < b.signed ? 1 : a.signed > b.signed ? -1 : 0; }); };
+    function fromFile() {
+      return Promise.all([authorsByCode(fetchImpl), gov(fetchImpl)]).then(function (r) {
+        var by = r[0], laws = {}; r[1].laws.forEach(function (l) { laws[l.code] = l; });
+        var out = [];
+        Object.keys(by).forEach(function (code) {
+          var x = by[code], a = x.autores.filter(function (a) { return a.persona === name; })[0], l = laws[code];
+          if (a && l) out.push({ role: a.rol === "coautor" ? "coauthor" : "author", code: code, law: l.law, title: l.title, signed: l.signed, source: x.ficha_medida });
+        });
+        return sort(out);
+      });
+    }
+    authoredCache[name] = get("measure_sponsors?select=role,sources(url),measures!inner(code,law_number,title_es,signed_on),people!inner(full_name)" +
+      "&people.full_name=eq." + encodeURIComponent(name) + "&limit=2000", fetchImpl).then(function (rows) {
+      return sort(rows.filter(function (r) { return r.measures.law_number; }).map(function (r) {
+        return { role: r.role, code: r.measures.code, law: r.measures.law_number, title: r.measures.title_es, signed: r.measures.signed_on, source: r.sources && r.sources.url };
+      }));
+    }, fromFile).catch(function (e) { delete authoredCache[name]; throw e; });
+    return authoredCache[name];
+  }
+
   // Votaciones de un legislador: todas las votaciones finales de su cuerpo entre dos fechas
   // (su cuatrienio) y, en cada una, su voto si se pudo leer del PDF oficial (null si no).
   // Se pide solo al abrir la pantalla del legislador.
@@ -269,6 +335,6 @@
     return calCache;
   }
 
-  root.BateySupabase = { load: load, gov: gov, orders: orders, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, memberVotes: memberVotes, docObj: docObj, config: CONFIG };
+  root.BateySupabase = { load: load, gov: gov, orders: orders, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, memberVotes: memberVotes, docObj: docObj, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

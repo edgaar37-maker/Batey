@@ -968,6 +968,13 @@ html.hx-lock { overflow: hidden; }
 .lvn li span { color: var(--muted); font-size: 12px; }
 .lvn li b { font-weight: 500; }
 .lvn li .lvleg { font-size: 13px; font-weight: 500; text-align: left; justify-self: start; }
+.lau .aul { margin: 0 0 2px; font-size: 12.5px; color: var(--muted); }
+.lau .aulst { padding: 0 0 6px; }
+.lau details.vgrp .aulst { padding: 2px 10px 8px; }
+.lau .aun { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; font-size: 13px; }
+.lau .aun small { color: var(--muted); font-size: 11.5px; }
+.lau .auadm { margin: 0 0 8px; }
+.govl .lau h4 { margin: 12px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
 .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
 .ecowin { position: fixed; inset: 0; z-index: 25; background: var(--bg, var(--bg)); display: flex; flex-direction: column; }
 .ecowin[hidden] { display: none; }
@@ -1254,6 +1261,9 @@ html.sen-lock { overflow: hidden; }
 .sen-l .r { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; }
 .sen-l .docb { grid-column: 1 / -1; }
 .sen-more { align-self: center; }
+.sen-ausum { margin: 0 0 10px; font-size: 14px; color: var(--ink2); } .sen-ausum b { font-variant-numeric: tabular-nums; color: var(--ink); }
+.sen-au .v { font-weight: 500; color: var(--muted); }
+.sen-au .e a { color: var(--link); }
 .sen-card .lnk { text-align: left; }
 .sen-ct a { color: var(--link); overflow-wrap: anywhere; } .sen-card dd small a { color: var(--muted); }
 .sen .note { padding: 0; font-size: 12.5px; }
@@ -3614,6 +3624,7 @@ function openHx(kind, from, opts) {
     var o = document.createElement("div"); o.className = "govx docv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", tt("govTitle"));
     o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("govTitle")) + ' · ' + (g ? esc(g.start.slice(0, 4) + '\u2013' + (g.end ? g.end.slice(0, 4) : tt("present"))) : ELEC.term) + '</p><h3>' + esc(g ? gname(g) : "") + '</h3><small>' + esc(tt(GOV.full ? "govSub" : "govSubEO")) + '</small></div><div class="docb"><button type="button" class="btn sm" data-govx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="govb"><p class="docv-msg dark">' + esc(tt("docLoading")) + '</p></div>';
     document.body.appendChild(o); document.documentElement.classList.add("hx-lock");
+    o.addEventListener("toggle", function (e) { if (e.target.open) AUT.fill(e.target); }, true);
     o.querySelector("[data-govx]").focus(); document.addEventListener("keydown", govKey, true);
     if (!window.BateySupabase) { govFail(o); return; }
     if (!GOV.full) { GOV.data = { laws: [], vetoes: [] }; govRender(o); return; }
@@ -3625,6 +3636,50 @@ function openHx(kind, from, opts) {
     var k = lawDoc(l);
     return (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewLaw")) + '</button>' : '') + (l.ficha ? '<a class="btn sm" href="' + esc(l.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (l.id && window.BateyConversaciones ? '<button type="button" class="btn sm" data-btlaw="' + l.id + '">' + esc(tt("lawsTalk")) + '</button>' : '');
   }
+  // Autores y coautores de una ley según SUTRA (pestaña «Autores» de la ficha de la medida).
+  // AUT.slot(code) deja el lugar; AUT.fill(raíz) lo llena al abrir la ley. Cada senador lleva a su
+  // ficha; los representantes y las delegaciones de partido se muestran sin enlace.
+  var AUT = (function () {
+    Object.assign(UI.es, { auH: "Autoría", auMain: "Presentada por", auCo: "Coautores ({n})", auLoading: "Cargando los autores…", auFail: "No se pudieron cargar los autores; están en la ficha de la medida en SUTRA.",
+      auNone: "SUTRA no lista autores para esta medida.", auAdm: "Medida de administración {c}: la propuso la Rama Ejecutiva, según SUTRA.", auSen: "Senado", auHouse: "Cámara",
+      auGroup: "Miembros del {p}", auGroupS: "Delegación en el Senado", auGroupH: "Delegación en la Cámara", auSrc: "Fuente: pestaña «Autores» de la medida en SUTRA", auOpen: "Ver la ficha de {n}" });
+    Object.assign(UI.en, { auH: "Authorship", auMain: "Filed by", auCo: "Co-authors ({n})", auLoading: "Loading the authors…", auFail: "The authors could not be loaded; they are in the bill's SUTRA record.",
+      auNone: "SUTRA lists no authors for this bill.", auAdm: "Administration bill {c}: proposed by the Executive Branch, according to SUTRA.", auSen: "Senate", auHouse: "House",
+      auGroup: "{p} members", auGroupS: "Senate delegation", auGroupH: "House delegation", auSrc: "Source: the bill's “Autores” tab in SUTRA", auOpen: "Open {n}'s profile" });
+    function slot(code) { return '<div class="lau" data-au="' + esc(code) + '"><h4>' + esc(tt("auH")) + '</h4><p class="note">' + esc(tt("auLoading")) + '</p></div>'; }
+    function member(a) { var M = a.person && a.chamber && D.members[a.chamber + "-2025"]; return M ? M.members.filter(function (m) { return m.name === a.person; })[0] || null : null; }
+    function li(a) {
+      var m = member(a), party = (m && m.party) || (a.party === "I" ? "Ind." : a.party) || "—";
+      var name = a.group ? tt("auGroup", { p: a.party || "" }) : (a.person || String(a.name).replace(/\s+-$/, ""));
+      var where = a.group ? tt(a.chamber === "senate" ? "auGroupS" : "auGroupH") : a.chamber ? tt(a.chamber === "senate" ? "auSen" : "auHouse") : "";
+      var who = a.chamber === "senate" && m ? '<button type="button" class="lnk lvleg" data-auleg data-name="' + esc(m.name) + '" title="' + esc(tt("auOpen", { n: m.name })) + '">' + esc(name) + '</button>' : '<b>' + esc(name) + '</b>';
+      return '<li><i class="sw" style="background:' + pcol(party) + '"></i><span>' + esc(party) + '</span><span class="aun">' + who + (where ? '<small>' + esc(where) + '</small>' : '') + '</span></li>';
+    }
+    function html(r) {
+      if (!r || !r.list.length) return '<h4>' + esc(tt("auH")) + '</h4><p class="note">' + esc(tt("auNone")) + '</p>';
+      var main = r.list.filter(function (a) { return a.role === "author"; }), co = r.list.filter(function (a) { return a.role !== "author"; });
+      var s = '<h4>' + esc(tt("auH")) + '</h4>';
+      if (r.admin) s += '<p class="note auadm">' + esc(tt("auAdm", { c: r.admin })) + '</p>';
+      if (main.length) s += '<p class="aul">' + esc(tt("auMain")) + '</p><ul class="lvn aulst">' + main.map(li).join("") + '</ul>';
+      if (co.length) s += '<details class="vgrp"><summary>' + esc(tt("auCo", { n: co.length })) + '</summary><ul class="lvn aulst">' + co.map(li).join("") + '</ul></details>';
+      if (r.source) s += '<p class="note"><a href="' + esc(r.source) + '" target="_blank" rel="noopener">' + esc(tt("auSrc")) + ' &#8599;</a></p>';
+      return s;
+    }
+    function fill(root) {
+      (root || document).querySelectorAll(".lau[data-au]:not([data-done])").forEach(function (el) {
+        if (el.closest("details:not([open])")) return; // se llena al abrir la ley
+        el.setAttribute("data-done", "");
+        if (!window.BateySupabase || !BateySupabase.authors) { el.innerHTML = '<h4>' + esc(tt("auH")) + '</h4><p class="note">' + esc(tt("auFail")) + '</p>'; return; }
+        BateySupabase.authors(el.dataset.au).then(function (r) { el.innerHTML = html(r); }, function () { el.innerHTML = '<h4>' + esc(tt("auH")) + '</h4><p class="note">' + esc(tt("auFail")) + '</p>'; });
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-auleg]") : null; if (!b) return;
+      if (b.closest(".govx")) govClose();
+      if (typeof SEN !== "undefined" && SEN.open("2025", b.dataset.name)) return;
+    });
+    return { slot: slot, fill: fill };
+  })();
   function govFail(o) { o.querySelector(".govb").innerHTML = '<p class="docv-msg dark">' + esc(tt("govFail")) + '</p>'; }
   function govRender(o) {
     var G = GOV.data, es = lang === "es", b = o.querySelector(".govb");
@@ -3635,7 +3690,7 @@ function openHx(kind, from, opts) {
       var q = fold(GOV.q), L = G.laws.filter(function (l) { return !q || fold(l.law + " " + l.code + " " + l.title).indexOf(q) >= 0; });
       h += '<label class="hxq govq"><span>' + esc(tt("govFind")) + '</span><input type="search" class="search" data-govq value="' + esc(GOV.q) + '" autocomplete="off"></label><p class="note">' + esc(tt("govLawsNote")) + '</p>';
       h += '<ul class="govl">' + L.slice(0, GOV.n).map(function (l) {
-        return '<li><details><summary><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span>' + esc(fmtDate(l.signed)) + ' · ' + esc(l.code) + '</span></summary><p>' + esc(l.title) + '</p><p class="docb">' + lawBtns(l) + '</p></details></li>';
+        return '<li><details><summary><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span>' + esc(fmtDate(l.signed)) + ' · ' + esc(l.code) + '</span></summary><p>' + esc(l.title) + '</p><p class="docb">' + lawBtns(l) + '</p>' + AUT.slot(l.code) + '</details></li>';
       }).join("") + '</ul>';
       if (L.length > GOV.n) h += '<button type="button" class="btn govmore" data-govmore>' + esc(tt("govMore", { n: Math.min(40, L.length - GOV.n) })) + '</button>';
       if (!L.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
@@ -4216,6 +4271,7 @@ function openHx(kind, from, opts) {
       return s;
     }
     function fillVotes() {
+      AUT.fill(box);
       box.querySelectorAll(".lvs[data-li]:not([data-done])").forEach(function (el) {
         var l = view[+el.dataset.li]; el.setAttribute("data-done", "");
         if (!l || !BateySupabase.votes) { el.innerHTML = localVotes(l); return; }
@@ -4225,6 +4281,7 @@ function openHx(kind, from, opts) {
     function body(l, i) {
       var s = '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
       if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
+      s += AUT.slot(l.code);
       s += '<h4>' + esc(tt("lawsVotes")) + '</h4><div class="lvs" data-li="' + i + '"><p class="note">' + esc(tt("lawsVLoading")) + '</p></div>';
       return s;
     }
@@ -4277,12 +4334,18 @@ function openHx(kind, from, opts) {
       senVH: "Votaciones finales en el Senado", senLoading: "Cargando las votaciones…", senFail: "No se pudieron cargar las votaciones. Intente de nuevo más tarde.", senNoTerm: "Las votaciones de este cuatrienio aún no están cargadas.",
       senSum: "Votó en <b>{v}</b> de las <b>{n}</b> votaciones finales del Senado registradas entre el {a} y el {b}.", senSumU: "En <b>{u}</b> no se pudo leer su voto del PDF oficial («sin registro individual»).", senSumH: "Resumen de sus votos", senClear: "ver todas", senLgHint: "Toque un conteo para ver esas votaciones.", senOf: "de {n} votaciones", senSumCap: "en las que votó (a favor, en contra o abstenido)", senRange: "Votaciones finales del {a} al {b}.",
       senSrc: "Fuente: el PDF oficial de cada votación final (SUTRA), con su copia exacta guardada en Borinquen.", senQ: "Buscar medida, ley o tema", senAll: "Todas", senDiv: "Solo votaciones divididas", senDivWhy: "Con al menos un voto en contra.",
-      senNone: "Ninguna votación coincide con la búsqueda.", senMore: "Mostrar {n} más", senShown: "{s} de {n}", senU: "Sin registro individual", senPass: "Aprobada", senFailV: "Derrotada", senLaw: "Ley {l}", senLawOpen: "Ver el texto de la ley", senPdf: "Ver PDF de la votación", senOrig: "Original" });
+      senNone: "Ninguna votación coincide con la búsqueda.", senMore: "Mostrar {n} más", senShown: "{s} de {n}", senU: "Sin registro individual", senPass: "Aprobada", senFailV: "Derrotada", senLaw: "Ley {l}", senLawOpen: "Ver el texto de la ley", senPdf: "Ver PDF de la votación", senOrig: "Original",
+      senAuH: "Leyes de su autoría", senAuSum: "Autor en <b>{a}</b> y coautor en <b>{c}</b> de las leyes del cuatrienio, según SUTRA.", senAuSumA: "Autor en <b>{a}</b> de las leyes del cuatrienio, según SUTRA.", senAuSumC: "Coautor en <b>{c}</b> de las leyes del cuatrienio, según SUTRA.", senAuNone: "SUTRA no lo lista como autor ni coautor de ninguna ley de este cuatrienio.",
+      senAuLoading: "Cargando las leyes de su autoría…", senAuFail: "No se pudieron cargar las leyes de su autoría. Intente de nuevo más tarde.", senAuNoTerm: "Los autores de las leyes de este cuatrienio aún no están cargados.",
+      senAuA: "Autor", senAuC: "Coautor", senAuSrc: "Ficha en SUTRA", senAuNote: "Fuente: la pestaña «Autores» de la ficha de cada medida en SUTRA. Incluye solo las medidas que se convirtieron en ley." });
     Object.assign(UI.en, { senEyebrow: "Senate · {t}", senBack: "Back", senOpen: "Profile and votes", senTerms: "In the Senate:", senPhoto: "Photo: official profile at senado.pr.gov", senNoPhoto: "No official photo loaded for this term.", senTel: "Phone", senMail: "Email", senExt: "ext. {x}", senCtSrc: "Source: official profile, checked {d}", senMailOdd: "(as shown on the official profile; the Senate domain is senado.pr.gov)",
       senVH: "Final votes in the Senate", senLoading: "Loading the votes…", senFail: "The votes could not be loaded. Please try again later.", senNoTerm: "Votes for this term are not loaded yet.",
       senSum: "Voted in <b>{v}</b> of the <b>{n}</b> Senate final votes recorded between {a} and {b}.", senSumU: "In <b>{u}</b> the vote could not be read from the official PDF (“no individual record”).", senSumH: "Summary of their votes", senClear: "show all", senLgHint: "Tap a count to see those votes.", senOf: "of {n} votes", senSumCap: "in which they voted (yes, no or abstained)", senRange: "Final votes from {a} to {b}.",
       senSrc: "Source: the official PDF of each final vote (SUTRA), with an exact copy kept in Borinquen.", senQ: "Search bill, law or topic", senAll: "All", senDiv: "Only split votes", senDivWhy: "At least one vote against.",
-      senNone: "No vote matches the search.", senMore: "Show {n} more", senShown: "{s} of {n}", senU: "No individual record", senPass: "Passed", senFailV: "Defeated", senLaw: "Law {l}", senLawOpen: "View the law text", senPdf: "View vote PDF", senOrig: "Original" });
+      senNone: "No vote matches the search.", senMore: "Show {n} more", senShown: "{s} of {n}", senU: "No individual record", senPass: "Passed", senFailV: "Defeated", senLaw: "Law {l}", senLawOpen: "View the law text", senPdf: "View vote PDF", senOrig: "Original",
+      senAuH: "Laws they authored", senAuSum: "Author of <b>{a}</b> and co-author of <b>{c}</b> of this term's laws, according to SUTRA.", senAuSumA: "Author of <b>{a}</b> of this term's laws, according to SUTRA.", senAuSumC: "Co-author of <b>{c}</b> of this term's laws, according to SUTRA.", senAuNone: "SUTRA does not list them as author or co-author of any law of this term.",
+      senAuLoading: "Loading the laws they authored…", senAuFail: "The laws they authored could not be loaded. Please try again later.", senAuNoTerm: "The authors of this term's laws are not loaded yet.",
+      senAuA: "Author", senAuC: "Co-author", senAuSrc: "SUTRA record", senAuNote: "Source: the “Autores” tab of each bill's SUTRA record. Only bills that became law are included." });
     var PAGE = 25, VOTES_TERMS = { "2025": true }, el = null, S = null;
     function slug(n) { return fold(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
     function terms() { return Object.keys(D.members).filter(function (k) { return /^senate-\d{4}$/.test(k); }).map(function (k) { return k.slice(7); }).sort(); }
@@ -4365,12 +4428,27 @@ function openHx(kind, from, opts) {
       s += '</div>';
       return s + '<div id="senList" class="sen-sec">' + listHtml() + '</div></div></div>';
     }
+    function auHtml() {
+      if (!VOTES_TERMS[S.term]) return '<p class="note">' + esc(tt("senAuNoTerm")) + '</p>';
+      if (S.auErr) return '<p class="note">' + esc(tt("senAuFail")) + '</p>';
+      if (!S.au) return '<p class="note">' + esc(tt("senAuLoading")) + '</p>';
+      if (!S.au.length) return '<p class="note">' + esc(tt("senAuNone")) + '</p>';
+      var a = S.au.filter(function (x) { return x.role === "author"; }).length, N = function (n) { return n.toLocaleString("es-PR"); };
+      var s = '<p class="sen-ausum">' + tt(a === S.au.length ? "senAuSumA" : a ? "senAuSum" : "senAuSumC", { a: N(a), c: N(S.au.length - a) }) + '</p><ul class="sen-l sen-au">' + S.au.slice(0, S.an).map(function (x) {
+        return '<li><span class="m">' + esc(x.code) + ' <button type="button" class="sen-lw" data-senlaw="' + esc(x.law) + '" title="' + esc(tt("senLawOpen")) + '">' + esc(tt("senLaw", { l: x.law })) + '</button></span>' +
+          '<span class="v">' + esc(tt(x.role === "author" ? "senAuA" : "senAuC")) + '</span><p class="t" title="' + esc(x.title) + '">' + esc(x.title) + '</p>' +
+          '<p class="e">' + esc(tt("lawsSigned", { d: fmtDate(x.signed) })) + (x.source ? ' · <a href="' + esc(x.source) + '" target="_blank" rel="noopener">' + esc(tt("senAuSrc")) + ' &#8599;</a>' : '') + '</p></li>';
+      }).join("") + '</ul>';
+      if (S.au.length > S.an) s += '<button type="button" class="btn sen-more" data-senaumore>' + esc(tt("senMore", { n: Math.min(PAGE, S.au.length - S.an) })) + '</button>';
+      return s + '<p class="note">' + esc(tt("senAuNote")) + '</p>';
+    }
     function render() {
       if (!el || !S) return;
       var m = find(S.term, S.name); if (!m) { close(); return; }
       S.name = m.name;
       el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-senx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("senEyebrow", { t: termLbl(S.term) })) + '</p></header>' +
-        '<div class="sen-b"><div class="sen-in">' + card(S.term, m) + '<section class="sen-sec"><h3>' + esc(tt("senVH")) + '</h3><div id="senV">' + votesHtml() + '</div></section></div></div>';
+        '<div class="sen-b"><div class="sen-in">' + card(S.term, m) + '<section class="sen-sec"><h3>' + esc(tt("senVH")) + '</h3><div id="senV">' + votesHtml() + '</div></section>' +
+        '<section class="sen-sec"><h3>' + esc(tt("senAuH")) + '</h3><div id="senAu">' + auHtml() + '</div></section></div></div>';
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
         img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { img.parentNode.title = tt("senNoPhoto"); img.parentNode.innerHTML = ini(m); } });
       });
@@ -4380,6 +4458,9 @@ function openHx(kind, from, opts) {
       if (!VOTES_TERMS[S.term] || !window.BateySupabase || !BateySupabase.memberVotes) { if (VOTES_TERMS[S.term]) S.err = true; return; }
       var my = S, t = +S.term;
       BateySupabase.memberVotes(S.name, "senate", t + "-01-01", (t + 4) + "-01-01").then(function (rows) { if (S !== my) return; my.rows = rows; render(); }, function () { if (S !== my) return; my.err = true; render(); });
+      // Leyes de su autoría: se dibuja solo su sección (no se pierde lo escrito en el buscador de votaciones)
+      var au = function () { var b = el && el.querySelector("#senAu"); if (b && S === my) b.innerHTML = auHtml(); };
+      if (BateySupabase.authored) BateySupabase.authored(S.name).then(function (L) { my.au = L; au(); }, function () { my.auErr = true; au(); });
     }
     // La ley que salió de la medida: abre su PDF oficial en el visor (o su ficha en SUTRA si aún no hay copia)
     function openLaw(b) {
@@ -4402,6 +4483,7 @@ function openHx(kind, from, opts) {
         var o = t.closest("[data-sen]"); if (o) { open(o.dataset.sent || S.term, o.dataset.sen); return; }
         var v = t.closest("[data-senv]"); if (v) { S.v = v.dataset.senv === S.v ? "all" : v.dataset.senv; S.n = PAGE; el.querySelectorAll("[data-senv]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.senv === S.v)); }); refreshList(); return; }
         if (t.closest("[data-senmore]")) { S.n += PAGE; refreshList(); return; }
+        if (t.closest("[data-senaumore]")) { S.an += PAGE; var ab = el.querySelector("#senAu"); if (ab) ab.innerHTML = auHtml(); return; }
         var lw = t.closest("[data-senlaw]"); if (lw) { openLaw(lw); return; }
         var ti = t.closest(".sen-l .t"); if (ti) ti.classList.toggle("open");
       });
@@ -4414,7 +4496,7 @@ function openHx(kind, from, opts) {
       var m = find(term, name); if (!m) return false;
       ensureEl();
       var wasOpen = !!S;
-      S = { term: String(term), name: m.name, rows: null, err: false, q: "", v: "all", div: false, n: PAGE };
+      S = { term: String(term), name: m.name, rows: null, err: false, q: "", v: "all", div: false, n: PAGE, au: null, auErr: false, an: 10 };
       if (!fromHash) { var h = hashOf(S.term, m); try { if (wasOpen) history.replaceState({ sen: 1 }, "", h); else history.pushState({ sen: 1 }, "", h); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render(); load();

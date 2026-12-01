@@ -11,6 +11,8 @@ name: Actualizar fuentes oficiales
 #     PDF de cada sesión (Orden de los Asuntos y Calendario de Órdenes Especiales del Día).
 #   · Gobernación: foto y contacto de quien gobierna (fortaleza.pr.gov) y retrato de cada
 #     exgobernador desde 1993 (nga.org). Una foto guardada nunca se reemplaza.
+#   · Comisionado residente: medidas que presentó o copatrocinó en la Cámara federal (Congress.gov),
+#     oficina en Washington y comisiones (Clerk), oficina en Puerto Rico (sitio oficial) y foto.
 #   · Cámara: por ahora solo un sondeo de camara.pr.gov (qué responde y en qué formato), que queda
 #     en el resumen de la corrida; no cambia datos ni abre avisos.
 # Todo PDF nuevo se descarga del original y se verifica con su huella SHA-256. Un PDF que cambió
@@ -155,6 +157,12 @@ jobs:
       - name: "Gobernación: foto y contacto de quien gobierna (fortaleza.pr.gov) y retrato de cada exgobernador (nga.org)"
         continue-on-error: true
         run: python3 scripts/gobernantes_perfiles.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/gobernantes.txt; exit ${PIPESTATUS[0]}
+
+      - name: "Comisionado residente: perfil, medidas (Congress.gov), oficinas y comisiones (Clerk), foto"
+        continue-on-error: true
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 scripts/comisionados_perfiles.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/comisionados.txt; exit ${PIPESTATUS[0]}
 
       - name: "Cámara: sondeo de camara.pr.gov (solo informe)"
         continue-on-error: true

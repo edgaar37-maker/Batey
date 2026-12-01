@@ -1,0 +1,150 @@
+{
+ "fuente": "Foto oficial de la Cámara federal: Secretaría (clerk.house.gov) para quien ocupa el cargo; Oficina del Historiador de la Cámara (history.house.gov) o Congress.gov para los anteriores. Obras del gobierno de EE. UU. (dominio público).",
+ "consultado": "2026-12-01",
+ "nota": "Una fila por persona. Una foto guardada no se reemplaza: si la fuente cambia de foto, se informa para revisarla.",
+ "documentos": [
+  {
+   "persona": "Antonio Fernós-Isern",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/F/F000087.jpg",
+   "archivo": "F000087.jpg",
+   "ruta": "personas/comisionados/antonio-fernos-isern-ce753dcc.jpg",
+   "sha256": "ce753dcc336587b16863f116816eb5de18a470765d2eb253eaf09a7b2cf6ac78",
+   "bytes": 70850,
+   "perfil": "https://bioguide.congress.gov/search/bio/F000087"
+  },
+  {
+   "persona": "Santiago Polanco-Abreu",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/P/P000405.jpg",
+   "archivo": "P000405.jpg",
+   "ruta": "personas/comisionados/santiago-polanco-abreu-a44f9e14.jpg",
+   "sha256": "a44f9e14b9bb752b79f105bebf76b0c98078d88e999f6f64c69ec6275e5e1db8",
+   "bytes": 28201,
+   "perfil": "https://bioguide.congress.gov/search/bio/P000405"
+  },
+  {
+   "persona": "Jorge Luis Córdova Díaz",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/C/C000775.jpg",
+   "archivo": "C000775.jpg",
+   "ruta": "personas/comisionados/jorge-luis-cordova-diaz-a7faefd2.jpg",
+   "sha256": "a7faefd26fbb8a8c7a6903a8af742c9d242ebf56da15c87b1218b93606668282",
+   "bytes": 27222,
+   "perfil": "https://www.congress.gov/member/C000775"
+  },
+  {
+   "persona": "Jaime Benítez Rexach",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/B/B000362.jpg",
+   "archivo": "B000362.jpg",
+   "ruta": "personas/comisionados/jaime-benitez-rexach-531cc252.jpg",
+   "sha256": "531cc252724f74bb88f79f52484fd8ef5314c5f3c181eb784312fbf36613e54a",
+   "bytes": 46053,
+   "perfil": "https://www.congress.gov/member/B000362"
+  },
+  {
+   "persona": "Baltasar Corrada del Río",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/C/C000788.jpg",
+   "archivo": "C000788.jpg",
+   "ruta": "personas/comisionados/baltasar-corrada-del-rio-495d3265.jpg",
+   "sha256": "495d3265033719df646b7aa6872a481d13913e9b9b0bad4246699c6e2e17ed84",
+   "bytes": 35100,
+   "perfil": "https://www.congress.gov/member/C000788"
+  },
+  {
+   "persona": "Jaime B. Fuster",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/F/F000435.jpg",
+   "archivo": "F000435.jpg",
+   "ruta": "personas/comisionados/jaime-b-fuster-7f153b85.jpg",
+   "sha256": "7f153b85b1d05b9bdc7135d7ce53c12e4523899305a4b50e9a2181cb2f49b4e7",
+   "bytes": 56396,
+   "perfil": "https://www.congress.gov/member/F000435"
+  },
+  {
+   "persona": "Antonio J. Colorado",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/C/C000646.jpg",
+   "archivo": "C000646.jpg",
+   "ruta": "personas/comisionados/antonio-j-colorado-365781e4.jpg",
+   "sha256": "365781e4291d1a4ba72bd90a37d2beee9e403c0a9b0cc07f1a12c80b66d1f937",
+   "bytes": 44264,
+   "perfil": "https://www.congress.gov/member/C000646"
+  },
+  {
+   "persona": "Carlos Romero Barceló",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/R/R000417.jpg",
+   "archivo": "R000417.jpg",
+   "ruta": "personas/comisionados/carlos-romero-barcelo-d88582bc.jpg",
+   "sha256": "d88582bcffae8396578ff030fd85daf4101c0a4433468dddc360add8f60099a6",
+   "bytes": 57688,
+   "perfil": "https://www.congress.gov/member/R000417"
+  },
+  {
+   "persona": "Aníbal Acevedo Vilá",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/A/A000359.jpg",
+   "archivo": "A000359.jpg",
+   "ruta": "personas/comisionados/anibal-acevedo-vila-5b9650d2.jpg",
+   "sha256": "5b9650d29b83c936fca76afb7123e49ff9818fcfe9aee91c3981a079148364ce",
+   "bytes": 76905,
+   "perfil": "https://www.congress.gov/member/A000359"
+  },
+  {
+   "persona": "Luis G. Fortuño",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/F/F000452.jpg",
+   "archivo": "F000452.jpg",
+   "ruta": "personas/comisionados/luis-g-fortuno-be5545a6.jpg",
+   "sha256": "be5545a68070e5f978659966b7fd15341303ee5dd5a588c31631900278a637bb",
+   "bytes": 42209,
+   "perfil": "https://www.congress.gov/member/F000452"
+  },
+  {
+   "persona": "Pedro Pierluisi",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/P/P000596.jpg",
+   "archivo": "P000596.jpg",
+   "ruta": "personas/comisionados/pedro-pierluisi-97cdaab3.jpg",
+   "sha256": "97cdaab36bb381109b46fdd27e80146f29bbbecb99cf3abed3bc932f120edd7a",
+   "bytes": 66613,
+   "perfil": "https://www.congress.gov/member/P000596"
+  },
+  {
+   "persona": "Jenniffer González Colón",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://historycms.house.gov/uploadedImages/People/Listing/G/G000582.jpg",
+   "archivo": "G000582.jpg",
+   "ruta": "personas/comisionados/jenniffer-gonzalez-colon-608008a6.jpg",
+   "sha256": "608008a65ac70b959af654260c0acce9cb3fed0e4535a32a06f9f7938094f740",
+   "bytes": 83421,
+   "perfil": "https://www.congress.gov/member/G000582"
+  },
+  {
+   "persona": "Pablo José Hernández Rivera",
+   "cuerpo": "resident-commissioner",
+   "tipo": "photo",
+   "url": "https://clerk.house.gov/images/members/H001103.jpg",
+   "archivo": "H001103.jpg",
+   "ruta": "personas/comisionados/pablo-jose-hernandez-rivera-ce31a1a2.jpg",
+   "sha256": "ce31a1a23db48b33d6d9b8ff1ba684a8de00a9108335454b305419baccd1c2ba",
+   "bytes": 54786,
+   "perfil": "https://www.congress.gov/member/H001103"
+  }
+ ]
+}

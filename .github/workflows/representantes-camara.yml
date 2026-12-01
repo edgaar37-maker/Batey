@@ -1,0 +1,34 @@
+name: Perfil oficial de los representantes
+
+# Lee el listado y el perfil oficial de cada representante en camara.pr.gov (GitHub sí lo
+# alcanza): cargo, distrito, partido, teléfono, correo, comisión que preside y foto oficial
+# (con su huella SHA-256). Sube el resultado como commit a la misma rama para revisarlo en la
+# PR. No usa secretos ni escribe en la base; las fotos van a R2 al fusionar (documentos.yml).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**", "datos/**", "fase-*/**"]
+    paths: ["scripts/camara_representantes.py", ".github/workflows/representantes-camara.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: representantes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  perfiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer los perfiles oficiales
+        run: python3 scripts/camara_representantes.py --aplicar | tee data/fuentes/camara-representantes-registro.txt; exit ${PIPESTATUS[0]}
+      - name: Subir el resultado a la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/camara-representantes.json data/fuentes/documentos-fotos-camara.json data/fuentes/camara-representantes-registro.txt data/data.js
+          git commit -m "Perfil oficial de los representantes (camara.pr.gov)" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

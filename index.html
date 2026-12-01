@@ -1288,6 +1288,10 @@ html.sen-lock { overflow: hidden; }
 .sen-ct a { color: var(--link); overflow-wrap: anywhere; } .sen-card dd small a { color: var(--muted); }
 .sen .note { padding: 0; font-size: 12.5px; }
 .gfst-active { background: #2E7D4F; } .gfst-amended { background: var(--accent); } .gfst-repealed { background: #B9B5AA; }
+.gf { --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
+.gf .sen-l > li.gfo-active { border-left-color: var(--gfo-active); } .gf .sen-l > li.gfo-amended { border-left-color: var(--gfo-amended); } .gf .sen-l > li.gfo-repealed { border-left-color: var(--gfo-repealed); }
+.gf-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink); border: 1px solid var(--gfc); background: color-mix(in srgb, var(--gfc) 16%, transparent); }
+.gf-tag.gfo-active { --gfc: var(--gfo-active); } .gf-tag.gfo-amended { --gfc: var(--gfo-amended); } .gf-tag.gfo-repealed { --gfc: var(--gfo-repealed); }
 .gf .gf-st { justify-content: flex-start; flex: none; }
 .gf-au { grid-column: 1 / -1; font-size: 13px; }
 .gf-au > summary { cursor: pointer; color: var(--link); font-weight: 600; font-size: 12.5px; }
@@ -4687,7 +4691,8 @@ function openHx(kind, from, opts) {
       return S.eo.filter(function (x) { return (S.st === "all" || x.status === S.st) && (!q || fold(x.number + " " + x.title).indexOf(q) >= 0); });
     }
     function eoRow(x) {
-      return '<li><span class="m">' + esc(x.number) + '</span>' + (x.status ? '<span class="v"><em class="eost eost-' + x.status + '">' + esc(tt("eo_" + x.status)) + '</em></span>' : '<span></span>') +
+      // El estado lleva el mismo color que su conteo en el resumen (punto, etiqueta y borde de la tarjeta)
+      return '<li' + (x.status ? ' class="gfo-' + x.status + '"' : '') + '><span class="m">' + esc(x.number) + '</span>' + (x.status ? '<span class="v"><span class="gf-tag gfo-' + x.status + '"><i class="vsw gfst-' + x.status + '"></i>' + esc(tt("eo_" + x.status)) + '</span></span>' : '<span></span>') +
         '<p class="t" title="' + esc(x.title) + '">' + esc(x.title) + '</p><p class="e">' + esc(fmtDate(x.signed)) + '</p><p class="docb">' + eoBtns(x) + '</p></li>';
     }
     function eoList() {

@@ -1212,6 +1212,17 @@ html.sen-lock { overflow: hidden; }
 .sen-ph { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .sen-ph .ph { width: 140px; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: var(--card); border: 1px solid var(--rule); display: grid; place-items: center; }
 .sen-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+.sen-phb { all: unset; box-sizing: border-box; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.sen-phb:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Visor de la foto oficial: se abre al tocarla y se cierra al tocar fuera, con ×, Esc o atrás */
+.sen-lb { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); background: rgba(10, 12, 16, .88); cursor: zoom-out; animation: senLb .15s ease-out; }
+.sen-lb img { max-width: min(92vw, 640px); max-height: calc(100dvh - 140px); width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.45); background: #222; cursor: default; }
+.sen-lb p { margin: 0; color: #F2F0EA; font-size: 13px; text-align: center; line-height: 1.4; max-width: 640px; cursor: default; }
+.sen-lb p b { display: block; font-size: 16px; font-weight: 600; }
+.sen-lb p a { color: #B9D3F5; }
+.sen-lb .sen-lbx { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: 12px; font-size: 15px; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.35); }
+@keyframes senLb { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sen-lb { animation: none; } }
 .sen-ph .ini { font-family: var(--f-serif); font-size: 40px; color: #fff; width: 100%; height: 100%; display: grid; place-items: center; }
 .sen-ph figcaption { font-size: 11px; color: var(--muted); line-height: 1.35; }
 .sen-ph figcaption a { color: var(--link); }
@@ -4369,9 +4380,11 @@ function openHx(kind, from, opts) {
     // La misma pantalla sirve para la Cámara (#gobierno/camara/<cuatrienio>/<nombre>): T() usa la
     // versión «h_» de un texto cuando la ficha es de un representante.
     Object.assign(UI.es, { h_senEyebrow: "Cámara · {t}", h_senTerms: "En la Cámara:", h_senPhoto: "Foto: perfil oficial en camara.pr.gov", h_senMailOdd: "(así aparece en el perfil oficial; el dominio de la Cámara es camara.pr.gov)",
+      senPhZoom: "Ampliar la foto", senPhClose: "Cerrar",
       h_senVH: "Votaciones finales en la Cámara", senCom: "Preside", senComV: "Vicepreside", senSince: "Desde su primera votación registrada, el {d}.",
       senUNote: "En las votaciones «sin registro individual» no se pudo leer su voto del PDF oficial; el PDF está en cada una.", h_senUNote: "Algunas actas de votación de la Cámara son escaneadas y no siempre se puede leer el voto de cada representante. En esas aparece «Sin registro individual»; el PDF oficial está en cada una." });
     Object.assign(UI.en, { h_senEyebrow: "House · {t}", h_senTerms: "In the House:", h_senPhoto: "Photo: official profile at camara.pr.gov", h_senMailOdd: "(as shown on the official profile; the House domain is camara.pr.gov)",
+      senPhZoom: "Enlarge the photo", senPhClose: "Close",
       h_senVH: "Final votes in the House", senCom: "Chairs", senComV: "Vice-chairs", senSince: "Since their first recorded vote, on {d}.",
       senUNote: "In votes with “no individual record” their vote could not be read from the official PDF; the PDF is attached to each one.", h_senUNote: "Some House roll-call records are scanned and each member's vote cannot always be read. Those show “No individual record”; the official PDF is attached to each one." });
     var PAGE = 25, VOTES_TERMS = { "2025": true }, el = null, S = null;
@@ -4390,7 +4403,7 @@ function openHx(kind, from, opts) {
       if (!f) return '<figure class="sen-ph"><div class="ph" title="' + esc(tt("senNoPhoto")) + '">' + ini(m) + '</div></figure>';
       var r2 = BateySupabase.config.docs + "/" + f.r.split("/").map(encodeURIComponent).join("/");
       // Copia exacta en R2; si aún no está allí, la del perfil oficial; si tampoco, las iniciales.
-      return '<figure class="sen-ph"><div class="ph"><img src="' + esc(r2) + '" data-alt="' + esc(f.u) + '" alt="' + esc(m.name) + '" title="' + esc(T("senPhoto")) + '" loading="lazy" decoding="async"></div></figure>';
+      return '<figure class="sen-ph"><div class="ph"><button type="button" class="sen-phb" data-senph aria-label="' + esc(tt("senPhZoom") + ": " + m.name) + '"><img src="' + esc(r2) + '" data-alt="' + esc(f.u) + '" alt="' + esc(m.name) + '" title="' + esc(T("senPhoto")) + '" loading="lazy" decoding="async"></button></div></figure>';
     }
     function card(term, m) {
       var es = lang === "es", ch = S.ch, s = '<section class="sen-card">' + photo(m) + '<div><h2 id="senT">' + esc(m.name) + '</h2><p class="sen-pty"><i class="sw" style="background:' + pcol(m.party) + '"></i>' + esc(pname(m.party)) + '</p></div><dl class="hxdl">';
@@ -4539,8 +4552,9 @@ function openHx(kind, from, opts) {
         '<section class="sen-sec" id="senAuSec"><h3>' + esc(tt("senAuH")) + '</h3><div id="senAu">' + auHtml() + '</div></section>' +
         // Medidas presentadas: por ahora solo se leen las de los senadores (scripts/sutra_medidas_senado.py)
         (S.ch === "senate" ? '<section class="sen-sec" id="senFlSec"><h3>' + esc(tt("senFlH")) + '</h3><div id="senFl">' + flHtml() + '</div></section>' : '') + '</div></div>';
+      if (lb) el.appendChild(lb); // el visor sigue abierto si la ficha se vuelve a dibujar (p. ej., al llegar los votos)
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
-        img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { img.parentNode.title = tt("senNoPhoto"); img.parentNode.innerHTML = ini(m); } });
+        img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { var ph = img.closest(".ph"); ph.title = tt("senNoPhoto"); ph.innerHTML = ini(m); } });
       });
     }
     function refreshList() { var b = el && el.querySelector("#senList"); if (b) b.innerHTML = listHtml(); }
@@ -4576,13 +4590,34 @@ function openHx(kind, from, opts) {
         else if (l && l.ficha) window.open(l.ficha, "_blank", "noopener");
       }, function () { b.removeAttribute("aria-busy"); });
     }
+    // Visor de la foto: ocupa la pantalla sobre la ficha. Se agrega una entrada al historial para que
+    // «atrás» (o el gesto del teléfono) lo cierre sin salir de la ficha.
+    var lb = null;
+    function lbOpen(btn) {
+      var img = btn.querySelector("img"), m = S && find(S.term, S.name, S.ch); if (!img || !m || lb) return;
+      lb = document.createElement("div"); lb.className = "sen-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", m.name);
+      lb.innerHTML = '<button type="button" class="btn sm sen-lbx" data-senlbx>' + esc(tt("senPhClose")) + ' &times;</button><img src="' + esc(img.currentSrc || img.src) + '" alt="' + esc(m.name) + '">' +
+        '<p><b>' + esc(m.name) + '</b>' + (m.foto && m.foto.u ? '<a href="' + esc(m.foto.u) + '" target="_blank" rel="noopener">' + esc(T("senPhoto")) + ' &#8599;</a>' : esc(T("senPhoto"))) + '</p>';
+      lb.addEventListener("click", function (e) { if (e.target.closest("img, p") && !e.target.closest("[data-senlbx]")) return; lbClose(true); });
+      el.appendChild(lb); lb.querySelector("[data-senlbx]").focus({ preventScroll: true });
+      try { history.pushState({ sen: 1, senph: 1 }, "", location.href); } catch (x) {}
+    }
+    function lbClose(user) {
+      if (!lb) return;
+      lb.remove(); lb = null;
+      var b = el && el.querySelector("[data-senph]"); if (b) b.focus({ preventScroll: true });
+      if (user && history.state && history.state.senph) history.back();
+    }
+    window.addEventListener("popstate", function () { if (lb && !(history.state && history.state.senph)) lbClose(false); });
     function ensureEl() {
       if (el) return;
       el = document.createElement("div"); el.className = "sen"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "senT"); el.hidden = true;
       document.body.appendChild(el);
       el.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null; if (!t) return;
+        if (t.closest(".sen-lb")) return;
         if (t.closest("[data-senx]")) { close(true); return; }
+        var pb = t.closest("[data-senph]"); if (pb) { lbOpen(pb); return; }
         var o = t.closest("[data-sen]"); if (o) { open(o.dataset.sent || S.term, o.dataset.sen, false, o.dataset.sench || S.ch); return; }
         var v = t.closest("[data-senv]"); if (v) { S.v = v.dataset.senv === S.v ? "all" : v.dataset.senv; S.n = PAGE; el.querySelectorAll("[data-senv]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.senv === S.v)); }); refreshList(); return; }
         if (t.closest("[data-senmore]")) { S.n += PAGE; refreshList(); return; }
@@ -4600,7 +4635,11 @@ function openHx(kind, from, opts) {
         if (e.target.id === "senDiv") { S.div = e.target.checked; S.n = PAGE; refreshList(); }
         if (e.target.id === "senFlK" || e.target.id === "senFlS") { S[e.target.id === "senFlK" ? "fk" : "fs"] = e.target.value; S.fn = 10; var fb = el.querySelector("#senFlL"); if (fb) fb.innerHTML = flListHtml(); }
       });
-      el.addEventListener("keydown", function (e) { if (e.key === "Escape" && !document.querySelector(".docv:not([hidden])")) { e.preventDefault(); close(true); } });
+      el.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (lb) { e.preventDefault(); lbClose(true); return; }
+        if (!document.querySelector(".docv:not([hidden])")) { e.preventDefault(); close(true); }
+      });
     }
     // Abre la pantalla; fromHash = viene de la dirección (no se vuelve a escribir en el historial)
     function open(term, name, fromHash, ch) {
@@ -4619,6 +4658,7 @@ function openHx(kind, from, opts) {
     function close(user) {
       if (!el || el.hidden) return;
       var back = S && { term: S.term, name: S.name, ch: S.ch };
+      if (lb) { lb.remove(); lb = null; }
       el.hidden = true; el.innerHTML = ""; S = null; document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#gobierno\/(senado|camara)\//.test(location.hash)) return;
       if (history.state && history.state.sen) { history.back(); return; }

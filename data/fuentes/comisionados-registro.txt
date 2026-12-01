@@ -1,0 +1,40 @@
+Clave de Congress.gov: DEMO_KEY (límite bajo)
+✓ Pablo José Hernández Rivera: perfil de Congress.gov (Pablo José Hernández); {'autor': 33, 'coautor': 229}
+✓ Pablo José Hernández Rivera: Clerk: 1419 Longworth House Office Building, Washington, DC 20515-5401 · (202) 225-2615 · 2 comisiones
+✓ Pablo José Hernández Rivera: oficina en Puerto Rico: {'direccion': 'Centro de Bellas Artes Calle Padial, esquina Calle Ruiz Belvis Caguas, PR 00725', 'telefono': '(787) 230-7959', 'url': 'https://hernandez.house.gov/contact/office-locations'}
+✓ Pablo José Hernández Rivera: foto https://clerk.house.gov/images/members/H001103.jpg (54786 bytes)
+✓ Pablo José Hernández Rivera: 33 medidas como autor, 229 como coautor
+✓ Antonio Fernós-Isern: foto https://historycms.house.gov/uploadedImages/People/Listing/F/F000087.jpg (70850 bytes)
+✓ Santiago Polanco-Abreu: foto https://historycms.house.gov/uploadedImages/People/Listing/P/P000405.jpg (28201 bytes)
+✓ Jorge Luis Córdova Díaz: perfil de Congress.gov (Jorge Córdova Díaz); {'autor': None, 'coautor': None}
+✓ Jorge Luis Córdova Díaz: foto https://historycms.house.gov/uploadedImages/People/Listing/C/C000775.jpg (27222 bytes)
+✓ Jorge Luis Córdova Díaz: 0 medidas como autor, 0 como coautor
+✓ Jaime Benítez Rexach: perfil de Congress.gov (Jamie Benitez); {'autor': 25, 'coautor': 143}
+✓ Jaime Benítez Rexach: foto https://historycms.house.gov/uploadedImages/People/Listing/B/B000362.jpg (46053 bytes)
+✓ Jaime Benítez Rexach: 25 medidas como autor, 143 como coautor
+✓ Baltasar Corrada del Río: perfil de Congress.gov (Baltasar Corrada); {'autor': 83, 'coautor': 1669}
+✓ Baltasar Corrada del Río: foto https://historycms.house.gov/uploadedImages/People/Listing/C/C000788.jpg (35100 bytes)
+✗ Baltasar Corrada del Río: medidas: https://api.congress.gov/v3/member/C000788/cosponsored-legislation?limit=250&offset=0&format=json&
+✗ Jaime B. Fuster: perfil de Congress.gov: ya se alcanzó el límite
+✓ Jaime B. Fuster: foto https://historycms.house.gov/uploadedImages/People/Listing/F/F000435.jpg (56396 bytes)
+✗ Jaime B. Fuster: medidas: ya se alcanzó el límite
+✗ Antonio J. Colorado: perfil de Congress.gov: ya se alcanzó el límite
+✓ Antonio J. Colorado: foto https://historycms.house.gov/uploadedImages/People/Listing/C/C000646.jpg (44264 bytes)
+✗ Antonio J. Colorado: medidas: ya se alcanzó el límite
+✗ Carlos Romero Barceló: perfil de Congress.gov: ya se alcanzó el límite
+✓ Carlos Romero Barceló: foto https://historycms.house.gov/uploadedImages/People/Listing/R/R000417.jpg (57688 bytes)
+✗ Carlos Romero Barceló: medidas: ya se alcanzó el límite
+✗ Aníbal Acevedo Vilá: perfil de Congress.gov: ya se alcanzó el límite
+✓ Aníbal Acevedo Vilá: foto https://historycms.house.gov/uploadedImages/People/Listing/A/A000359.jpg (76905 bytes)
+✗ Aníbal Acevedo Vilá: medidas: ya se alcanzó el límite
+✗ Luis G. Fortuño: perfil de Congress.gov: ya se alcanzó el límite
+✓ Luis G. Fortuño: foto https://historycms.house.gov/uploadedImages/People/Listing/F/F000452.jpg (42209 bytes)
+✗ Luis G. Fortuño: medidas: ya se alcanzó el límite
+✗ Pedro Pierluisi: perfil de Congress.gov: ya se alcanzó el límite
+✓ Pedro Pierluisi: foto https://historycms.house.gov/uploadedImages/People/Listing/P/P000596.jpg (66613 bytes)
+✗ Pedro Pierluisi: medidas: ya se alcanzó el límite
+✗ Jenniffer González Colón: perfil de Congress.gov: ya se alcanzó el límite
+✓ Jenniffer González Colón: foto https://historycms.house.gov/uploadedImages/People/Listing/G/G000582.jpg (83421 bytes)
+✗ Jenniffer González Colón: medidas: ya se alcanzó el límite
+13 comisionados leídos, 15 errores, 13 fotos nuevas · Aviso: límite de Congress.gov alcanzado; sigue la próxima vez
+data/data.js: 13 comisionados, 13 con foto

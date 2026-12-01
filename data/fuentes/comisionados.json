@@ -1,0 +1,444 @@
+{
+ "fuente": "Congress.gov (API v3 de la Biblioteca del Congreso), Secretaría de la Cámara federal (clerk.house.gov), Oficina del Historiador de la Cámara (history.house.gov) y el sitio oficial de la oficina",
+ "consultado": "2026-12-01",
+ "nota": "Datos tal como los publica cada fuente. El partido local y las fechas del cargo son los que ya tenía la app (coinciden con el Directorio biográfico). La oficina en Washington y las comisiones son las del Clerk, solo para quien ocupa el cargo hoy.",
+ "comisionados": [
+  {
+   "id": "fernos-isern",
+   "bioguide": "F000087",
+   "persona": "Antonio Fernós-Isern",
+   "perfil": "https://bioguide.congress.gov/search/bio/F000087",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/F000087",
+   "nota_api": "Congress.gov no tiene perfil ni medidas de este comisionado (salió antes de 1973).",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/F/F000087.jpg",
+   "foto": {
+    "sha256": "ce753dcc336587b16863f116816eb5de18a470765d2eb253eaf09a7b2cf6ac78",
+    "bytes": 70850,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "polanco-abreu",
+   "bioguide": "P000405",
+   "persona": "Santiago Polanco-Abreu",
+   "perfil": "https://bioguide.congress.gov/search/bio/P000405",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/P000405",
+   "nota_api": "Congress.gov no tiene perfil ni medidas de este comisionado (salió antes de 1973).",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/P/P000405.jpg",
+   "foto": {
+    "sha256": "a44f9e14b9bb752b79f105bebf76b0c98078d88e999f6f64c69ec6275e5e1db8",
+    "bytes": 28201,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "cordova-diaz",
+   "bioguide": "C000775",
+   "persona": "Jorge Luis Córdova Díaz",
+   "perfil": "https://www.congress.gov/member/C000775",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/C000775",
+   "api": {
+    "nombre": "Jorge Córdova Díaz",
+    "sitio": null,
+    "foto_api": "https://www.congress.gov/img/member/5d0a761be92c293e76277cc6562a60c9_200.jpg",
+    "foto_atribucion": "Image courtesy of the Library of Congress",
+    "partido": [
+     "New Progressive"
+    ],
+    "periodos": [
+     {
+      "congreso": 91,
+      "inicio": 1969,
+      "fin": 1971
+     },
+     {
+      "congreso": 92,
+      "inicio": 1971,
+      "fin": 1973
+     }
+    ],
+    "direccion_api": null,
+    "telefono_api": null,
+    "conteo": {
+     "autor": null,
+     "coautor": null
+    }
+   },
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/C/C000775.jpg",
+   "foto": {
+    "sha256": "a7faefd26fbb8a8c7a6903a8af742c9d242ebf56da15c87b1218b93606668282",
+    "bytes": 27222,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "benitez",
+   "bioguide": "B000362",
+   "persona": "Jaime Benítez Rexach",
+   "perfil": "https://www.congress.gov/member/B000362",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/B000362",
+   "api": {
+    "nombre": "Jamie Benitez",
+    "sitio": null,
+    "foto_api": "https://www.congress.gov/img/member/b000362_200.jpg",
+    "foto_atribucion": "Collection of the U.S. House of Representatives",
+    "partido": [
+     "Democratic"
+    ],
+    "periodos": [
+     {
+      "congreso": 93,
+      "inicio": 1973,
+      "fin": 1975
+     },
+     {
+      "congreso": 94,
+      "inicio": 1975,
+      "fin": 1977
+     }
+    ],
+    "direccion_api": null,
+    "telefono_api": null,
+    "conteo": {
+     "autor": 25,
+     "coautor": 143
+    }
+   },
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/B/B000362.jpg",
+   "foto": {
+    "sha256": "531cc252724f74bb88f79f52484fd8ef5314c5f3c181eb784312fbf36613e54a",
+    "bytes": 46053,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "corrada",
+   "bioguide": "C000788",
+   "persona": "Baltasar Corrada del Río",
+   "perfil": "https://www.congress.gov/member/C000788",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/C000788",
+   "api": {
+    "nombre": "Baltasar Corrada",
+    "sitio": null,
+    "foto_api": "https://www.congress.gov/img/member/c000788_200.jpg",
+    "foto_atribucion": "Collection of the U.S. House of Representatives",
+    "partido": [
+     "Independent"
+    ],
+    "periodos": [
+     {
+      "congreso": 95,
+      "inicio": 1977,
+      "fin": 1979
+     },
+     {
+      "congreso": 96,
+      "inicio": 1979,
+      "fin": 1981
+     },
+     {
+      "congreso": 97,
+      "inicio": 1981,
+      "fin": 1983
+     },
+     {
+      "congreso": 98,
+      "inicio": 1983,
+      "fin": 1985
+     },
+     {
+      "congreso": 99,
+      "inicio": 1985,
+      "fin": 1987
+     }
+    ],
+    "direccion_api": null,
+    "telefono_api": null,
+    "conteo": {
+     "autor": 83,
+     "coautor": 1669
+    }
+   },
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/C/C000788.jpg",
+   "foto": {
+    "sha256": "495d3265033719df646b7aa6872a481d13913e9b9b0bad4246699c6e2e17ed84",
+    "bytes": 35100,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "fuster",
+   "bioguide": "F000435",
+   "persona": "Jaime B. Fuster",
+   "perfil": "https://www.congress.gov/member/F000435",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/F000435",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/F/F000435.jpg",
+   "foto": {
+    "sha256": "7f153b85b1d05b9bdc7135d7ce53c12e4523899305a4b50e9a2181cb2f49b4e7",
+    "bytes": 56396,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "colorado",
+   "bioguide": "C000646",
+   "persona": "Antonio J. Colorado",
+   "perfil": "https://www.congress.gov/member/C000646",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/C000646",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/C/C000646.jpg",
+   "foto": {
+    "sha256": "365781e4291d1a4ba72bd90a37d2beee9e403c0a9b0cc07f1a12c80b66d1f937",
+    "bytes": 44264,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "romero-barcelo",
+   "bioguide": "R000417",
+   "persona": "Carlos Romero Barceló",
+   "perfil": "https://www.congress.gov/member/R000417",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/R000417",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/R/R000417.jpg",
+   "foto": {
+    "sha256": "d88582bcffae8396578ff030fd85daf4101c0a4433468dddc360add8f60099a6",
+    "bytes": 57688,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "acevedo-vila",
+   "bioguide": "A000359",
+   "persona": "Aníbal Acevedo Vilá",
+   "perfil": "https://www.congress.gov/member/A000359",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/A000359",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/A/A000359.jpg",
+   "foto": {
+    "sha256": "5b9650d29b83c936fca76afb7123e49ff9818fcfe9aee91c3981a079148364ce",
+    "bytes": 76905,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "fortuno",
+   "bioguide": "F000452",
+   "persona": "Luis G. Fortuño",
+   "perfil": "https://www.congress.gov/member/F000452",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/F000452",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/F/F000452.jpg",
+   "foto": {
+    "sha256": "be5545a68070e5f978659966b7fd15341303ee5dd5a588c31631900278a637bb",
+    "bytes": 42209,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "pierluisi",
+   "bioguide": "P000596",
+   "persona": "Pedro Pierluisi",
+   "perfil": "https://www.congress.gov/member/P000596",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/P000596",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/P/P000596.jpg",
+   "foto": {
+    "sha256": "97cdaab36bb381109b46fdd27e80146f29bbbecb99cf3abed3bc932f120edd7a",
+    "bytes": 66613,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "gonzalez-colon",
+   "bioguide": "G000582",
+   "persona": "Jenniffer González Colón",
+   "perfil": "https://www.congress.gov/member/G000582",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/G000582",
+   "foto_url": "https://historycms.house.gov/uploadedImages/People/Listing/G/G000582.jpg",
+   "foto": {
+    "sha256": "608008a65ac70b959af654260c0acce9cb3fed0e4535a32a06f9f7938094f740",
+    "bytes": 83421,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "history.house.gov"
+   },
+   "consultado": "2026-12-01"
+  },
+  {
+   "id": "hernandez",
+   "bioguide": "H001103",
+   "persona": "Pablo José Hernández Rivera",
+   "perfil": "https://www.congress.gov/member/H001103",
+   "bioguide_url": "https://bioguide.congress.gov/search/bio/H001103",
+   "api": {
+    "nombre": "Pablo José Hernández",
+    "sitio": "https://hernandez.house.gov/",
+    "foto_api": "https://www.congress.gov/img/member/67742d980b34857ecc9090e3_200.jpg",
+    "foto_atribucion": "Image courtesy of the Member",
+    "partido": [
+     "Democratic"
+    ],
+    "periodos": [
+     {
+      "congreso": 119,
+      "inicio": 2025,
+      "fin": null
+     }
+    ],
+    "direccion_api": "1419 Longworth House Office Building",
+    "telefono_api": "(202) 225-2615",
+    "conteo": {
+     "autor": 33,
+     "coautor": 229
+    }
+   },
+   "washington": {
+    "direccion": "1419 Longworth House Office Building, Washington, DC 20515-5401",
+    "telefono": "(202) 225-2615",
+    "url": "https://clerk.house.gov/xml/lists/MemberData.xml"
+   },
+   "comisiones": [
+    {
+     "codigo": "HM00",
+     "nombre": "Committee on Homeland Security",
+     "subcomisiones": [
+      "Counterterrorism and Intelligence",
+      "Emergency Management and Technology"
+     ],
+     "puesto": null
+    },
+    {
+     "codigo": "II00",
+     "nombre": "Committee on Natural Resources",
+     "subcomisiones": [
+      "Oversight and Investigations",
+      "Indian and Insular Affairs"
+     ],
+     "puesto": null
+    }
+   ],
+   "comisiones_url": "https://clerk.house.gov/xml/lists/MemberData.xml",
+   "puerto_rico": {
+    "direccion": "Centro de Bellas Artes Calle Padial, esquina Calle Ruiz Belvis Caguas, PR 00725",
+    "telefono": "(787) 230-7959",
+    "url": "https://hernandez.house.gov/contact/office-locations"
+   },
+   "foto_url": "https://clerk.house.gov/images/members/H001103.jpg",
+   "foto": {
+    "sha256": "ce31a1a23db48b33d6d9b8ff1ba684a8de00a9108335454b305419baccd1c2ba",
+    "bytes": 54786,
+    "tipo": "image/jpeg",
+    "ext": "jpg",
+    "fuente": "clerk.house.gov"
+   },
+   "consultado": "2026-12-01"
+  }
+ ],
+ "errores": [
+  {
+   "id": "corrada",
+   "fuente": "congress.gov medidas",
+   "error": "https://api.congress.gov/v3/member/C000788/cosponsored-legislation?limit=250&offset=0&format=json&"
+  },
+  {
+   "id": "fuster",
+   "fuente": "congress.gov perfil",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "fuster",
+   "fuente": "congress.gov medidas",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "colorado",
+   "fuente": "congress.gov perfil",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "colorado",
+   "fuente": "congress.gov medidas",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "romero-barcelo",
+   "fuente": "congress.gov perfil",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "romero-barcelo",
+   "fuente": "congress.gov medidas",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "acevedo-vila",
+   "fuente": "congress.gov perfil",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "acevedo-vila",
+   "fuente": "congress.gov medidas",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "fortuno",
+   "fuente": "congress.gov perfil",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "fortuno",
+   "fuente": "congress.gov medidas",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "pierluisi",
+   "fuente": "congress.gov perfil",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "pierluisi",
+   "fuente": "congress.gov medidas",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "gonzalez-colon",
+   "fuente": "congress.gov perfil",
+   "error": "ya se alcanzó el límite"
+  },
+  {
+   "id": "gonzalez-colon",
+   "fuente": "congress.gov medidas",
+   "error": "ya se alcanzó el límite"
+  }
+ ],
+ "avisos": []
+}

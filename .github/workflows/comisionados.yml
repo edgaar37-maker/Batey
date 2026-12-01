@@ -1,0 +1,41 @@
+name: Ficha de cada comisionado residente
+
+# Lee en Congress.gov (API v3) el perfil y las medidas de cada comisionado residente (autor y
+# coautor, con su último trámite), en la Secretaría de la Cámara federal (clerk.house.gov) la oficina
+# en Washington y las comisiones de quien ocupa el cargo, en su sitio oficial la oficina en Puerto
+# Rico, y la foto oficial (Clerk o la Oficina del Historiador de la Cámara) con su huella SHA-256.
+# Sube el resultado como commit a la misma rama para revisarlo en la PR. No escribe en la base; las
+# fotos van a R2 al fusionar (documentos.yml).
+# Clave de Congress.gov: secreto CONGRESS_API_KEY (gratis en https://api.data.gov/signup/). Sin él usa
+# DEMO_KEY, con un límite bajo: lo que no alcance sigue en la próxima corrida.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**", "datos/**", "fase-*/**"]
+    paths: ["scripts/comisionados_perfiles.py", ".github/workflows/comisionados.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comisionados-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  perfiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer Congress.gov, el Clerk y el sitio oficial
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 scripts/comisionados_perfiles.py --aplicar | tee data/fuentes/comisionados-registro.txt; exit ${PIPESTATUS[0]}
+      - name: Subir el resultado a la rama
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/comisionados.json data/fuentes/documentos-fotos-comisionados.json data/fuentes/medidas-comisionados.json data/fuentes/comisionados-registro.txt data/data.js
+          git commit -m "Ficha de cada comisionado residente (Congress.gov, Clerk y sitio oficial)" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

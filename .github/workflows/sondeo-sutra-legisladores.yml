@@ -11,12 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p tmp-sondeo; cd tmp-sondeo
+          rm -rf tmp-sondeo; mkdir -p tmp-sondeo; cd tmp-sondeo
           ua="Mozilla/5.0 (compatible; investigacion-civica)"
-          for u in "legisladores/M-896-152385" "legisladores/M-896" "legisladores" "medidas" "medidas?autor=896" "prontuarios" ; do
+          for u in "informes/medida/api?medida=152385" "informes/medida/api?medida=163069" "medidas?num_medida=PS0001" "medidas?per_page=50&page=60" "medidas/163069" "medidas/152420" ; do
             f=$(echo "$u" | tr '/?=&' '____'); curl -sSL -A "$ua" -m 60 -o "$f.html" -w "$u %{http_code} %{size_download}\n" "https://sutra.oslpr.org/$u" || echo "$u fallo"
           done
           ls -la
-          cd ..; gzip -9 tmp-sondeo/*.html
+          cd ..; gzip -9 tmp-sondeo/*.html; git rm -rq --cached tmp-sondeo 2>/dev/null || true
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tmp-sondeo && git commit -qm "temporal: páginas de sondeo [skip ci]" && git push -q

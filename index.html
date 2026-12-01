@@ -1291,6 +1291,10 @@ html.sen-lock { overflow: hidden; }
 .gf { --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
 .gf .sen-l > li.gfo-active { border-left-color: var(--gfo-active); } .gf .sen-l > li.gfo-amended { border-left-color: var(--gfo-amended); } .gf .sen-l > li.gfo-repealed { border-left-color: var(--gfo-repealed); }
 .gf-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink); border: 1px solid var(--gfc); background: color-mix(in srgb, var(--gfc) 16%, transparent); }
+/* Enlaces entre órdenes: «Enmendada por OE-…», «Deroga a OE-…» */
+.gf-rel { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.gf-rel .lnk { font-size: inherit; font-variant-numeric: tabular-nums; }
+.sen-l li.gf-hit { outline: 2px solid var(--link); outline-offset: 2px; transition: outline-color .8s; }
 .gf-tag.gfo-active { --gfc: var(--gfo-active); } .gf-tag.gfo-amended { --gfc: var(--gfo-amended); } .gf-tag.gfo-repealed { --gfc: var(--gfo-repealed); }
 .gf .gf-st { justify-content: flex-start; flex: none; }
 .gf-au { grid-column: 1 / -1; font-size: 13px; }
@@ -4637,13 +4641,15 @@ function openHx(kind, from, opts) {
       gfProfF: "Biografía oficial", gfProfN: "Perfil en nga.org",
       gfEOH: "Órdenes ejecutivas", gfEOSum: "<b>{n}</b> órdenes ejecutivas firmadas entre el {a} y el {b}, según el registro del Departamento de Estado.", gfEOSum0: "No hay órdenes ejecutivas cargadas de este periodo.", gfStatus: "Estado de cada orden", gfAll: "Todas",
       gfLawH: "Leyes firmadas", gfLawSum: "<b>{n}</b> leyes firmadas del cuatrienio 2025–2029, según SUTRA.", gfVetoH: "Vetos", gfVetoSum: "<b>{n}</b> vetos en los documentos oficiales cargados hasta ahora.", gfVetoSum1: "<b>1</b> veto en los documentos oficiales cargados hasta ahora.", gfNotLoaded: "Las leyes firmadas y los vetos de este periodo aún no están cargados. Se añadirán con su fuente oficial (SUTRA), nunca sin ella.",
-      gfLawQ: "Buscar ley, medida o título", gfEOQ: "Buscar orden por número o título", gfAuthors: "Autoría de la medida", gfLoading: "Cargando…", gfJump: "Ir a otra sección" });
+      gfLawQ: "Buscar ley, medida o título", gfEOQ: "Buscar orden por número o título", gfAuthors: "Autoría de la medida", gfLoading: "Cargando…", gfJump: "Ir a otra sección",
+      gfAmendedTag: "Activa · enmendada", gfAmendedBy: "Enmendada por", gfAmends: "Enmienda a", gfRepealedBy: "Derogada por", gfRepeals: "Deroga a", gfRelSrc: "Según el título oficial de cada orden en el registro del Departamento de Estado" });
     Object.assign(UI.en, { gfEyebrow: "Governorship · {t}", gfRoleM: "Governor of Puerto Rico", gfRoleF: "Governor of Puerto Rico", gfRole: "Office", gfPeriod: "Term", gfNow: "in office", gfOther: "Other term",
       gfPhotoF: "Photo: official biography at fortaleza.pr.gov", gfPhotoN: "Photo: former governor's profile at nga.org (National Governors Association)", gfAddr: "Mailing address", gfCtSrc: "Source: fortaleza.pr.gov (Contáctenos), checked {d}", gfCtWho: "Governor's Office (Citizen Services)",
       gfProfF: "Official biography", gfProfN: "Profile at nga.org",
       gfEOH: "Executive orders", gfEOSum: "<b>{n}</b> executive orders signed between {a} and {b}, according to the Department of State registry.", gfEOSum0: "No executive orders are loaded for this term.", gfStatus: "Status of each order", gfAll: "All",
       gfLawH: "Signed laws", gfLawSum: "<b>{n}</b> laws signed in the 2025–2029 term, according to SUTRA.", gfVetoH: "Vetoes", gfVetoSum: "<b>{n}</b> vetoes in the official documents loaded so far.", gfVetoSum1: "<b>1</b> veto in the official documents loaded so far.", gfNotLoaded: "Signed laws and vetoes for this term are not loaded yet. They will be added with their official source (SUTRA), never without it.",
-      gfLawQ: "Search law, bill or title", gfEOQ: "Search order by number or title", gfAuthors: "Bill authorship", gfLoading: "Loading…", gfJump: "Go to another section" });
+      gfLawQ: "Search law, bill or title", gfEOQ: "Search order by number or title", gfAuthors: "Bill authorship", gfLoading: "Loading…", gfJump: "Go to another section",
+      gfAmendedTag: "In force · amended", gfAmendedBy: "Amended by", gfAmends: "Amends", gfRepealedBy: "Repealed by", gfRepeals: "Repeals", gfRelSrc: "According to each order's official title in the Department of State registry" });
     // Gobernadoras (así las titula su biografía oficial o su perfil); el resto, «Gobernador»
     var FEM = { calderon: true, vazquez: true, gonzalez: true };
     // Leyes y vetos cargados en la base: solo los del cuatrienio 2025–2029
@@ -4687,13 +4693,50 @@ function openHx(kind, from, opts) {
     }
     // --- Órdenes ejecutivas: resumen por estado al lado de la lista (como el resumen de votos) ---
     function eoFiltered() {
-      var q = fold(S.eq.trim());
+      var q = fold(S.eq.trim()), k = BateySupabase.eoKey(S.eq);
+      // Un número exacto (p. ej., desde el enlace de otra orden) muestra solo esa orden
+      if (k && S.eo.some(function (x) { return BateySupabase.eoKey(x.number) === k; })) return S.eo.filter(function (x) { return BateySupabase.eoKey(x.number) === k; });
       return S.eo.filter(function (x) { return (S.st === "all" || x.status === S.st) && (!q || fold(x.number + " " + x.title).indexOf(q) >= 0); });
     }
+    // El título oficial repite «Orden ejecutiva de la gobernadora… Hon. …,»; en la ficha del gobernante
+    // se muestra solo el propósito. El título completo se guarda tal cual, sale al pasar el puntero y se busca entero.
+    function eoShort(t, names) {
+      var re = /^\s*(?:(?:orden|order)\s+(?:e,?jecut\S*|administrativa)|oe|executive\s+orde[nr])(?:\s+(?:issued\s+by|of))?(?:\s+(?:de\s+la|del|the)\s+(?:gob\S*|gov\S*)(?:\s+interin[oa])?)?(?:\s+(?:del\s+gobierno\s+de\s+puerto\s+rico|del\s+estado\s+libre\s+a\S*(?:\s+de\s+puerto\s+rico)?|de\s+puerto\s+rico|of\s+puerto\s+rico|of\s+the\s+commonwealth\s+of\s+puerto\s+rico))?(?=[\s,.]|$)/i;
+      var m = re.exec(t); if (!m) return t;
+      if (/^\s*-/.test(t.slice(m[0].length))) return t;
+      var r = t.slice(m[0].length).replace(/^[\s,.]+/, "");
+      // El nombre de quien firma («Hon. Nombre Apellido»), hasta la coma o hasta donde empieza el propósito
+      var n = /^((?:the\s+)?hon(?:orable)?[.,]?\s*)?([^,]{3,60}?)(?:\s*,\s*|\.?\s+(?=(?:para|a\s+los\s+fines|con\s+el\s+prop|to|for|in\s+order|issued|amending|[a-z]+ando|[a-z]+iendo)\b))/i.exec(r);
+      if (n && (n[1] || names.some(function (w) { return fold(n[2]).indexOf(w) >= 0; }))) r = r.slice(n[0].length);
+      r = r.replace(/^[\s,.]+/, "");
+      if (r.length < 8) return t;
+      return r.charAt(0).toUpperCase() + r.slice(1);
+    }
+    function eoNames() { var g = govById[S.id]; return g ? fold(person(g)).split(/[^a-z]+/).filter(function (w) { return w.length > 3; }).slice(-2) : []; }
+    // Órdenes que esta enmienda o deroga, y las que la enmendaron o derogaron (BateySupabase.orderLinks),
+    // cada una como enlace a esa orden, aunque sea de otro gobernante
+    function eoRel(x) {
+      var r = S.links && S.links[BateySupabase.eoKey(x.number)]; if (!r) return "";
+      var s = ["amendedBy", "repealedBy", "amends", "repeals"].filter(function (f) { return r[f].length; }).map(function (f) {
+        return '<span>' + esc(tt("gf" + f.charAt(0).toUpperCase() + f.slice(1))) + ' ' + r[f].map(function (o) { return '<button type="button" class="lnk" data-gfeo="' + esc(o.number) + '" data-gfeog="' + esc(o.gov || "") + '">' + esc(o.number) + '</button>'; }).join(", ") + '</span>';
+      });
+      return s.length ? '<p class="gf-rel" title="' + esc(tt("gfRelSrc")) + '">' + s.join("") + '</p>' : "";
+    }
     function eoRow(x) {
-      // El estado lleva el mismo color que su conteo en el resumen (punto, etiqueta y borde de la tarjeta)
-      return '<li' + (x.status ? ' class="gfo-' + x.status + '"' : '') + '><span class="m">' + esc(x.number) + '</span>' + (x.status ? '<span class="v"><span class="gf-tag gfo-' + x.status + '"><i class="vsw gfst-' + x.status + '"></i>' + esc(tt("eo_" + x.status)) + '</span></span>' : '<span></span>') +
-        '<p class="t" title="' + esc(x.title) + '">' + esc(x.title) + '</p><p class="e">' + esc(fmtDate(x.signed)) + '</p><p class="docb">' + eoBtns(x) + '</p></li>';
+      // El estado lleva el mismo color que su conteo en el resumen (punto, etiqueta y borde de la tarjeta).
+      // Una orden enmendada sigue vigente: «Activa · enmendada» (derogada = ya no aplica).
+      return '<li' + (x.status ? ' class="gfo-' + x.status + '"' : '') + ' data-gfn="' + esc(x.number) + '"><span class="m">' + esc(x.number) + '</span>' + (x.status ? '<span class="v"><span class="gf-tag gfo-' + x.status + '"><i class="vsw gfst-' + x.status + '"></i>' + esc(x.status === "amended" ? tt("gfAmendedTag") : tt("eo_" + x.status)) + '</span></span>' : '<span></span>') +
+        '<p class="t" title="' + esc(x.title) + '">' + esc(eoShort(x.title, eoNames())) + '</p>' + eoRel(x) + '<p class="e">' + esc(fmtDate(x.signed)) + '</p><p class="docb">' + eoBtns(x) + '</p></li>';
+    }
+    // Ir a otra orden: si es de este gobernante, se busca en la lista; si no, se abre la ficha de quien la firmó
+    function eoGo(num, gov) {
+      if (gov && gov !== S.id) { if (open(gov, false, num)) return; }
+      S.eq = num; S.st = "all"; S.en = PAGE;
+      var q = el.querySelector("#gfEOQ"); if (q) q.value = num;
+      el.querySelectorAll("[data-gfst]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      part("gfEOL", eoList());
+      var li = el.querySelector('#gfEOL li[data-gfn="' + num + '"]') || el.querySelector("#gfEOQ");
+      if (li) { li.scrollIntoView({ behavior: "smooth", block: "center" }); li.classList.add("gf-hit"); setTimeout(function () { li.classList.remove("gf-hit"); }, 1600); }
     }
     function eoList() {
       var L = eoFiltered(), shown = L.slice(0, S.en);
@@ -4763,7 +4806,9 @@ function openHx(kind, from, opts) {
     function load() {
       var my = S;
       if (!window.BateySupabase) { S.eoErr = true; if (S.laws) S.lwErr = true; return; }
-      BateySupabase.orders([S.id]).then(function (E) { if (S !== my) return; my.eo = E; part("gfEO", eoHtml()); }, function () { if (S !== my) return; my.eoErr = true; part("gfEO", eoHtml()); });
+      BateySupabase.orders([S.id]).then(function (E) { if (S !== my) return; my.eo = E; part("gfEO", eoHtml()); if (my.q) eoGo(my.q); }, function () { if (S !== my) return; my.eoErr = true; part("gfEO", eoHtml()); });
+      // Los enlaces entre órdenes llegan aparte; si no responden, la lista se queda sin ellos
+      if (BateySupabase.orderLinks) BateySupabase.orderLinks().then(function (L) { if (S !== my) return; my.links = L; if (my.eo && el.querySelector("#gfEOL")) part("gfEOL", eoList()); }, function () {});
       if (S.laws) BateySupabase.gov().then(function (G) { if (S !== my) return; my.lw = G; part("gfLaw", lawHtml()); part("gfVeto", vetoHtml()); var j = el.querySelector("#gfEO .sen-jump"); if (j) j.outerHTML = jumpHtml(); },
         function () { if (S !== my) return; my.lwErr = true; part("gfLaw", lawHtml()); part("gfVeto", vetoHtml()); });
     }
@@ -4793,6 +4838,7 @@ function openHx(kind, from, opts) {
         if (t.closest("[data-gfx]")) { close(true); return; }
         var pb = t.closest("[data-gfph]"); if (pb) { lbOpen(pb); return; }
         var go = t.closest("[data-gfgo]"); if (go) { open(go.dataset.gfgo); return; }
+        var eg = t.closest("[data-gfeo]"); if (eg) { eoGo(eg.dataset.gfeo, eg.dataset.gfeog); return; }
         var st = t.closest("[data-gfst]"); if (st) { S.st = st.dataset.gfst === S.st ? "all" : st.dataset.gfst; S.en = PAGE; el.querySelectorAll("[data-gfst]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.gfst === S.st)); }); part("gfEOL", eoList()); return; }
         var mo = t.closest("[data-gfmore]"); if (mo) { if (mo.dataset.gfmore === "eo") { S.en += PAGE; part("gfEOL", eoList()); } else { S.ln += PAGE; part("gfLawL", lawList()); } return; }
         var jp = t.closest("[data-gfjump]"); if (jp) { var sec = el.querySelector("#" + jp.dataset.gfjump); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
@@ -4815,12 +4861,13 @@ function openHx(kind, from, opts) {
       });
     }
     // Abre la ficha; fromHash = viene de la dirección (no se vuelve a escribir en el historial)
-    function open(id, fromHash) {
+    // q = número de una orden a buscar al abrir (enlace desde otra orden: «Volver» regresa a esa ficha)
+    function open(id, fromHash, q) {
       var g = govById[id]; if (!has(g)) return false;
       ensureEl();
       var wasOpen = !!S;
-      S = { id: g.id, laws: !!LAWS[g.id], eo: null, eoErr: false, eq: "", en: PAGE, st: "all", lw: null, lwErr: false, lq: "", ln: PAGE };
-      if (!fromHash) { var h = hashOf(g); try { if (wasOpen) history.replaceState({ gf: 1 }, "", h); else history.pushState({ gf: 1 }, "", h); } catch (x) {} }
+      S = { id: g.id, laws: !!LAWS[g.id], eo: null, eoErr: false, eq: "", en: PAGE, st: "all", lw: null, lwErr: false, lq: "", ln: PAGE, q: q || "", links: null };
+      if (!fromHash) { var h = hashOf(g); try { if (wasOpen && !q) history.replaceState({ gf: 1 }, "", h); else history.pushState({ gf: 1 }, "", h); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render(); load();
       var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;

@@ -4477,10 +4477,11 @@ function openHx(kind, from, opts) {
         if (S !== my) return;
         // Quien llegó al escaño a mitad del cuatrienio (p. ej., por elección especial) no figura en las
         // votaciones de antes: se omiten las que tienen votos individuales leídos pero ninguno suyo,
-        // anteriores a su primera votación registrada. Las que no tienen votos leídos se quedan.
+        // anteriores a su primera votación registrada.
         var first = rows.filter(function (r) { return r.vote; }).map(function (r) { return r.date; }).sort()[0];
-        var before = first ? rows.filter(function (r) { return r.date < first && !r.vote && r.nind > 0; }) : [];
-        if (before.length) { my.since = first; rows = rows.filter(function (r) { return before.indexOf(r) < 0; }); }
+        // (y también las sin votos leídos de esas mismas fechas o antes: aún no ocupaba el escaño).
+        var cut = first ? rows.filter(function (r) { return r.date < first && !r.vote && r.nind > 0; }).map(function (r) { return r.date; }).sort().pop() : null;
+        if (cut) { my.since = first; rows = rows.filter(function (r) { return r.date > cut; }); }
         my.rows = rows; render();
       }, function () { if (S !== my) return; my.err = true; render(); });
       // Leyes de su autoría: se dibuja solo su sección (no se pierde lo escrito en el buscador de votaciones)

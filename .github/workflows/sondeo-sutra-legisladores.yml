@@ -1,0 +1,20 @@
+name: Sondeo temporal de SUTRA (legisladores)
+# Temporal: se borra antes de abrir la PR. Baja páginas públicas de SUTRA para ver su formato.
+on:
+  push:
+    branches: [fase-6/proyectos-senador]
+permissions:
+  contents: read
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out; cd out
+          ua="Mozilla/5.0 (compatible; investigacion-civica)"
+          for u in "legisladores/M-896-152385" "legisladores/M-896" "legisladores" "medidas" "medidas?autor=896" "prontuarios" ; do
+            f=$(echo "$u" | tr '/?=&' '____'); curl -sSL -A "$ua" -m 60 -o "$f.html" -w "$u %{http_code} %{size_download}\n" "https://sutra.oslpr.org/$u" || echo "$u fallo"
+          done
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with: { name: sondeo, path: out }

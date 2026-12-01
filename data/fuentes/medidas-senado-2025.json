@@ -1,8 +1,8 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-01T14:28:01Z",
- "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, retirada o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
+ "consultado": "2026-12-01T14:30:37Z",
+ "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
    "nombre": "Thomas Rivera Schatz",
@@ -6978,8 +6978,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-17",
    "ley": null,
    "autores": [
     {
@@ -7704,8 +7704,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-17",
    "ley": null,
    "autores": [
     {
@@ -7737,8 +7737,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-17",
    "ley": null,
    "autores": [
     {
@@ -7770,8 +7770,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-17",
    "ley": null,
    "autores": [
     {
@@ -7803,8 +7803,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-17",
    "ley": null,
    "autores": [
     {
@@ -7902,8 +7902,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-16"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-16",
    "ley": null,
    "autores": [
     {
@@ -7935,8 +7935,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-16"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-16",
    "ley": null,
    "autores": [
     {
@@ -8259,8 +8259,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-12",
    "ley": null,
    "autores": [
     {
@@ -8292,8 +8292,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -8325,8 +8325,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -8580,8 +8580,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -8646,8 +8646,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -8679,8 +8679,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -8943,8 +8943,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -8976,8 +8976,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -9009,8 +9009,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -9042,8 +9042,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -9075,8 +9075,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -9198,8 +9198,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-11"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
     {
@@ -9702,8 +9702,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-11-02"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-11-02",
    "ley": null,
    "autores": [
     {
@@ -10059,8 +10059,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-10-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-10-29",
    "ley": null,
    "autores": [
     {
@@ -10092,8 +10092,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-10-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-10-29",
    "ley": null,
    "autores": [
     {
@@ -10125,8 +10125,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-10-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-10-29",
    "ley": null,
    "autores": [
     {
@@ -12912,8 +12912,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-10-19"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-10-19",
    "ley": null,
    "autores": [
     {
@@ -15471,8 +15471,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-10-05"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-10-05",
    "ley": null,
    "autores": [
     {
@@ -15615,7 +15615,7 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-10-01"
    },
-   "etapa": "comision",
+   "etapa": "aprobada_senado",
    "etapa_fecha": "2026-10-01",
    "ley": null,
    "autores": [
@@ -16248,8 +16248,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-28"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-28",
    "ley": null,
    "autores": [
     {
@@ -16281,8 +16281,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-28"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-28",
    "ley": null,
    "autores": [
     {
@@ -16314,8 +16314,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-28"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-28",
    "ley": null,
    "autores": [
     {
@@ -16347,8 +16347,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-28"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-28",
    "ley": null,
    "autores": [
     {
@@ -16380,8 +16380,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-28"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-28",
    "ley": null,
    "autores": [
     {
@@ -17604,8 +17604,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-21"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-21",
    "ley": null,
    "autores": [
     {
@@ -17682,8 +17682,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-17",
    "ley": null,
    "autores": [
     {
@@ -17961,8 +17961,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-17",
    "ley": null,
    "autores": [
     {
@@ -18384,8 +18384,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-14"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-14",
    "ley": null,
    "autores": [
     {
@@ -19057,7 +19057,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-09-08"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-09-08",
    "ley": null,
    "autores": [
@@ -19180,8 +19180,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-08"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-08",
    "ley": null,
    "autores": [
     {
@@ -19213,8 +19213,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-08"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-08",
    "ley": null,
    "autores": [
     {
@@ -19246,8 +19246,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-09-08"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-09-08",
    "ley": null,
    "autores": [
     {
@@ -19844,8 +19844,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-27"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-27",
    "ley": null,
    "autores": [
     {
@@ -20288,8 +20288,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-27"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-27",
    "ley": null,
    "autores": [
     {
@@ -22202,8 +22202,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-20",
    "ley": null,
    "autores": [
     {
@@ -22235,8 +22235,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-20",
    "ley": null,
    "autores": [
     {
@@ -22268,8 +22268,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-20",
    "ley": null,
    "autores": [
     {
@@ -22346,8 +22346,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-20",
    "ley": null,
    "autores": [
     {
@@ -22424,7 +22424,7 @@
     "evento": "Res. Conj. 61-2026",
     "fecha": "2026-09-04"
    },
-   "etapa": "gobernador",
+   "etapa": "firmada",
    "etapa_fecha": "2026-09-04",
    "ley": null,
    "autores": [
@@ -22616,8 +22616,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -22649,8 +22649,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -22763,8 +22763,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23087,8 +23087,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23120,8 +23120,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23153,8 +23153,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23606,8 +23606,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23639,8 +23639,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23672,8 +23672,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23705,8 +23705,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23738,8 +23738,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23783,8 +23783,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23816,8 +23816,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-08-17"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -23849,8 +23849,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-30",
    "ley": null,
    "autores": [
     {
@@ -24146,7 +24146,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-11-12"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-11-12",
    "ley": null,
    "autores": [
@@ -24344,8 +24344,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-30",
    "ley": null,
    "autores": [
     {
@@ -24377,8 +24377,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-30",
    "ley": null,
    "autores": [
     {
@@ -24410,8 +24410,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-30",
    "ley": null,
    "autores": [
     {
@@ -24707,7 +24707,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-10-26"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-10-26",
    "ley": null,
    "autores": [
@@ -25625,7 +25625,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-11-11"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-11-11",
    "ley": null,
    "autores": [
@@ -25826,8 +25826,8 @@
     "evento": "Res. Conj. 50-2026",
     "fecha": "2026-08-01"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-13",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-08-01",
    "ley": null,
    "autores": [
     {
@@ -25973,8 +25973,8 @@
     "evento": "Res. Conj. 56-2026",
     "fecha": "2026-08-12"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-13",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-08-12",
    "ley": null,
    "autores": [
     {
@@ -26096,8 +26096,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-22",
    "ley": null,
    "autores": [
     {
@@ -26174,8 +26174,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-19"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-19",
    "ley": null,
    "autores": [
     {
@@ -26438,8 +26438,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-19"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-19",
    "ley": null,
    "autores": [
     {
@@ -26471,8 +26471,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-19"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-19",
    "ley": null,
    "autores": [
     {
@@ -26990,7 +26990,7 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-11"
    },
-   "etapa": "comision",
+   "etapa": "aprobada_senado",
    "etapa_fecha": "2026-06-11",
    "ley": null,
    "autores": [
@@ -27182,8 +27182,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-08"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-08",
    "ley": null,
    "autores": [
     {
@@ -27497,8 +27497,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-08"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-08",
    "ley": null,
    "autores": [
     {
@@ -28415,8 +28415,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-06-01"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-06-01",
    "ley": null,
    "autores": [
     {
@@ -28604,7 +28604,7 @@
     "evento": "Res. Conj. 38-2026",
     "fecha": "2026-07-07"
    },
-   "etapa": "gobernador",
+   "etapa": "firmada",
    "etapa_fecha": "2026-07-07",
    "ley": null,
    "autores": [
@@ -28781,8 +28781,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-10-22"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-05-28",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-10-22",
    "ley": null,
    "autores": [
     {
@@ -29201,8 +29201,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29258,8 +29258,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29315,8 +29315,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29372,8 +29372,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29429,8 +29429,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29486,8 +29486,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29543,8 +29543,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29600,8 +29600,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29657,8 +29657,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29714,8 +29714,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29771,8 +29771,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29828,8 +29828,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29885,8 +29885,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29942,8 +29942,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -29999,8 +29999,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -30056,8 +30056,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -30113,8 +30113,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -30170,8 +30170,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -30227,8 +30227,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-26",
    "ley": null,
    "autores": [
     {
@@ -30950,8 +30950,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-21"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-21",
    "ley": null,
    "autores": [
     {
@@ -30983,8 +30983,8 @@
     "evento": "Res. Conj. 88-2026",
     "fecha": "2026-11-17"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-05",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-11-17",
    "ley": null,
    "autores": [
     {
@@ -31094,8 +31094,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-05-28"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-05-14",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-05-28",
    "ley": null,
    "autores": [
     {
@@ -31676,8 +31676,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-14"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-14",
    "ley": null,
    "autores": [
     {
@@ -31709,7 +31709,7 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-14"
    },
-   "etapa": "comision",
+   "etapa": "aprobada_senado",
    "etapa_fecha": "2026-05-14",
    "ley": null,
    "autores": [
@@ -31808,8 +31808,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-14"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-14",
    "ley": null,
    "autores": [
     {
@@ -31910,8 +31910,8 @@
     "evento": "Pendiente de Votación Final en Senado",
     "fecha": "2026-09-21"
    },
-   "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-09-21",
+   "etapa": "comision",
+   "etapa_fecha": "2026-05-14",
    "ley": null,
    "autores": [
     {
@@ -33548,8 +33548,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-07"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-07",
    "ley": null,
    "autores": [
     {
@@ -33956,7 +33956,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-06-15"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-06-15",
    "ley": null,
    "autores": [
@@ -34022,8 +34022,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-22"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-05-07",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-22",
    "ley": null,
    "autores": [
     {
@@ -34193,8 +34193,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-04"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-04",
    "ley": null,
    "autores": [
     {
@@ -34331,8 +34331,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-04"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-04",
    "ley": null,
    "autores": [
     {
@@ -34364,8 +34364,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-05-04"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-05-04",
    "ley": null,
    "autores": [
     {
@@ -34508,8 +34508,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-04-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-04-30",
    "ley": null,
    "autores": [
     {
@@ -34685,8 +34685,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-04-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-04-30",
    "ley": null,
    "autores": [
     {
@@ -35333,8 +35333,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-04-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-04-20",
    "ley": null,
    "autores": [
     {
@@ -35480,8 +35480,8 @@
     "evento": "Res. Conj. 63-2026",
     "fecha": "2026-09-25"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-09-14",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-09-25",
    "ley": null,
    "autores": [
     {
@@ -35513,8 +35513,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-22"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-04-20",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-22",
    "ley": null,
    "autores": [
     {
@@ -35693,8 +35693,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-04-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-04-20",
    "ley": null,
    "autores": [
     {
@@ -35726,8 +35726,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-04-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-04-20",
    "ley": null,
    "autores": [
     {
@@ -36750,7 +36750,7 @@
     "fecha": "2026-10-13"
    },
    "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-09-24",
+   "etapa_fecha": "2026-10-05",
    "ley": null,
    "autores": [
     {
@@ -37325,8 +37325,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-23"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-04-09",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-23",
    "ley": null,
    "autores": [
     {
@@ -37661,8 +37661,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-04-09"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-04-09",
    "ley": null,
    "autores": [
     {
@@ -37827,7 +37827,7 @@
     "fecha": "2026-05-21"
    },
    "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-05-18",
+   "etapa_fecha": "2026-05-21",
    "ley": null,
    "autores": [
     {
@@ -38075,8 +38075,8 @@
     "evento": "Res. Conj. 68-2026",
     "fecha": "2026-10-19"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-10-09",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-10-19",
    "ley": null,
    "autores": [
     {
@@ -39086,8 +39086,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-26",
    "ley": null,
    "autores": [
     {
@@ -39251,8 +39251,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-26",
    "ley": null,
    "autores": [
     {
@@ -39284,8 +39284,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-26",
    "ley": null,
    "autores": [
     {
@@ -39548,8 +39548,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-23"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-23",
    "ley": null,
    "autores": [
     {
@@ -39770,8 +39770,8 @@
     "evento": "Res. Conj. 62-2026",
     "fecha": "2026-09-24"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-09-14",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-09-24",
    "ley": null,
    "autores": [
     {
@@ -40400,8 +40400,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-19"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-19",
    "ley": null,
    "autores": [
     {
@@ -40511,8 +40511,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-03-30"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-03-19",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-03-30",
    "ley": null,
    "autores": [
     {
@@ -40887,8 +40887,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-22"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-03-19",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-22",
    "ley": null,
    "autores": [
     {
@@ -41178,8 +41178,8 @@
     "evento": "Res. Conj. 76-2026",
     "fecha": "2026-11-03"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-10-23",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-11-03",
    "ley": null,
    "autores": [
     {
@@ -41358,8 +41358,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-12",
    "ley": null,
    "autores": [
     {
@@ -41541,8 +41541,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-12",
    "ley": null,
    "autores": [
     {
@@ -41574,8 +41574,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-12",
    "ley": null,
    "autores": [
     {
@@ -41901,8 +41901,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-12",
    "ley": null,
    "autores": [
     {
@@ -43043,8 +43043,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-05"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-05",
    "ley": null,
    "autores": [
     {
@@ -43076,8 +43076,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-05"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-05",
    "ley": null,
    "autores": [
     {
@@ -43109,8 +43109,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-03-05"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-03-05",
    "ley": null,
    "autores": [
     {
@@ -43220,7 +43220,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-06-19"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-06-19",
    "ley": null,
    "autores": [
@@ -43730,8 +43730,8 @@
     "evento": "Res. Conj. 60-2026",
     "fecha": "2026-08-17"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-20",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -43763,8 +43763,8 @@
     "evento": "Res. Conj. 59-2026",
     "fecha": "2026-08-17"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-20",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-08-17",
    "ley": null,
    "autores": [
     {
@@ -43886,8 +43886,8 @@
     "evento": "Res. Conj. 49-2026",
     "fecha": "2026-08-01"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-07",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-08-01",
    "ley": null,
    "autores": [
     {
@@ -43919,8 +43919,8 @@
     "evento": "Res. Conj. 74-2026",
     "fecha": "2026-10-28"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-10-16",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-10-28",
    "ley": null,
    "autores": [
     {
@@ -44360,8 +44360,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-02-23"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-02-23",
    "ley": null,
    "autores": [
     {
@@ -44417,8 +44417,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-02-23"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-02-23",
    "ley": null,
    "autores": [
     {
@@ -45222,7 +45222,7 @@
     "fecha": "2026-05-28"
    },
    "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-05-18",
+   "etapa_fecha": "2026-05-21",
    "ley": null,
    "autores": [
     {
@@ -45287,8 +45287,8 @@
     "evento": "Pendiente de Votación Final en Senado",
     "fecha": "2026-10-01"
    },
-   "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-10-01",
+   "etapa": "comision",
+   "etapa_fecha": "2026-02-19",
    "ley": null,
    "autores": [
     {
@@ -46688,7 +46688,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-09-28"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-09-28",
    "ley": null,
    "autores": [
@@ -46778,8 +46778,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-04"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-02-12",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-04",
    "ley": null,
    "autores": [
     {
@@ -47306,8 +47306,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-02-09"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-02-09",
    "ley": null,
    "autores": [
     {
@@ -48029,8 +48029,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-02-05"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-02-05",
    "ley": null,
    "autores": [
     {
@@ -48161,7 +48161,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-06-25"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-06-25",
    "ley": null,
    "autores": [
@@ -48485,8 +48485,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-02-02"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-02-02",
    "ley": null,
    "autores": [
     {
@@ -48749,8 +48749,8 @@
     "evento": "Res. Conj. 69-2026",
     "fecha": "2026-10-21"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-10-09",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-10-21",
    "ley": null,
    "autores": [
     {
@@ -49001,7 +49001,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-02-05"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-02-05",
    "ley": null,
    "autores": [
@@ -49100,8 +49100,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-09-17"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-02-02",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-09-17",
    "ley": null,
    "autores": [
     {
@@ -49245,7 +49245,7 @@
     "fecha": "2026-11-12"
    },
    "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-05-18",
+   "etapa_fecha": "2026-05-21",
    "ley": null,
    "autores": [
     {
@@ -50324,8 +50324,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-02-02"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-02-02",
    "ley": null,
    "autores": [
     {
@@ -51968,8 +51968,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-29",
    "ley": null,
    "autores": [
     {
@@ -52001,8 +52001,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-29",
    "ley": null,
    "autores": [
     {
@@ -52163,8 +52163,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-29",
    "ley": null,
    "autores": [
     {
@@ -52196,8 +52196,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-29",
    "ley": null,
    "autores": [
     {
@@ -52229,8 +52229,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-29",
    "ley": null,
    "autores": [
     {
@@ -52262,8 +52262,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-29",
    "ley": null,
    "autores": [
     {
@@ -52295,8 +52295,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-29",
    "ley": null,
    "autores": [
     {
@@ -52328,8 +52328,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-29",
    "ley": null,
    "autores": [
     {
@@ -53441,8 +53441,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-05-14"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-01-29",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-05-14",
    "ley": null,
    "autores": [
     {
@@ -53723,8 +53723,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-26",
    "ley": null,
    "autores": [
     {
@@ -53756,8 +53756,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-26"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-26",
    "ley": null,
    "autores": [
     {
@@ -53879,8 +53879,8 @@
     "evento": "Res. Conj. 52-2026",
     "fecha": "2026-08-06"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-15",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-08-06",
    "ley": null,
    "autores": [
     {
@@ -55202,8 +55202,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-22",
    "ley": null,
    "autores": [
     {
@@ -55259,8 +55259,8 @@
     "evento": "Res. Conj. 9-2026",
     "fecha": "2026-02-10"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-01-30",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-02-10",
    "ley": null,
    "autores": [
     {
@@ -55616,8 +55616,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-22",
    "ley": null,
    "autores": [
     {
@@ -55649,8 +55649,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-22",
    "ley": null,
    "autores": [
     {
@@ -56531,8 +56531,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-20",
    "ley": null,
    "autores": [
     {
@@ -56564,8 +56564,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-20",
    "ley": null,
    "autores": [
     {
@@ -56891,8 +56891,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-25"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-01-14",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-25",
    "ley": null,
    "autores": [
     {
@@ -57089,7 +57089,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-09-14"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-09-14",
    "ley": null,
    "autores": [
@@ -57419,8 +57419,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-20",
    "ley": null,
    "autores": [
     {
@@ -59024,8 +59024,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-08"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-01-12",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-08",
    "ley": null,
    "autores": [
     {
@@ -59180,8 +59180,8 @@
     "evento": "Res. Conj. 8-2026",
     "fecha": "2026-02-08"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-01-30",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-02-08",
    "ley": null,
    "autores": [
     {
@@ -59249,8 +59249,8 @@
     "evento": "Res. Conj. 33-2026",
     "fecha": "2026-06-16"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-06-12",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-06-16",
    "ley": null,
    "autores": [
     {
@@ -60743,7 +60743,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-06-15"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-06-15",
    "ley": null,
    "autores": [
@@ -61466,7 +61466,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-06-25"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-06-25",
    "ley": null,
    "autores": [
@@ -61499,7 +61499,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-04-27"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-04-27",
    "ley": null,
    "autores": [
@@ -61544,8 +61544,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-22"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-01-12",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-22",
    "ley": null,
    "autores": [
     {
@@ -61793,7 +61793,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-06-11"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-06-11",
    "ley": null,
    "autores": [
@@ -62054,8 +62054,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-12",
    "ley": null,
    "autores": [
     {
@@ -62087,8 +62087,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-12",
    "ley": null,
    "autores": [
     {
@@ -62231,8 +62231,8 @@
     "evento": "Res. Conj. 67-2026",
     "fecha": "2026-10-19"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-09-22",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-10-19",
    "ley": null,
    "autores": [
     {
@@ -62387,8 +62387,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-10-29"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2026-01-12",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-10-29",
    "ley": null,
    "autores": [
     {
@@ -62420,8 +62420,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -62453,8 +62453,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-12",
    "ley": null,
    "autores": [
     {
@@ -62486,8 +62486,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-12"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2026-01-12",
    "ley": null,
    "autores": [
     {
@@ -62564,8 +62564,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -62597,8 +62597,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -62630,8 +62630,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2026-01-20"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -62663,7 +62663,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-01-12"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-01-12",
    "ley": null,
    "autores": [
@@ -62696,8 +62696,8 @@
     "evento": "Res. Conj. 23-2026",
     "fecha": "2026-04-15"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-04-07",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-04-15",
    "ley": null,
    "autores": [
     {
@@ -62972,8 +62972,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -63005,8 +63005,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -63038,8 +63038,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -63071,8 +63071,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -63104,8 +63104,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-18",
    "ley": null,
    "autores": [
     {
@@ -63170,8 +63170,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-18"
    },
-   "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-06-08",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-18",
    "ley": null,
    "autores": [
     {
@@ -63395,8 +63395,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-13"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-13",
    "ley": null,
    "autores": [
     {
@@ -63428,8 +63428,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-13"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-13",
    "ley": null,
    "autores": [
     {
@@ -63551,8 +63551,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-10"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-10",
    "ley": null,
    "autores": [
     {
@@ -63584,8 +63584,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-10"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-10",
    "ley": null,
    "autores": [
     {
@@ -63650,8 +63650,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-10"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-10",
    "ley": null,
    "autores": [
     {
@@ -63788,8 +63788,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-10"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-10",
    "ley": null,
    "autores": [
     {
@@ -63995,8 +63995,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-06"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-06",
    "ley": null,
    "autores": [
     {
@@ -64352,8 +64352,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-11-05"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-11-05",
    "ley": null,
    "autores": [
     {
@@ -64853,8 +64853,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-30",
    "ley": null,
    "autores": [
     {
@@ -64931,7 +64931,7 @@
     "evento": "Referido a Comisión(es)",
     "fecha": "2026-11-09"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-11-02",
    "ley": null,
    "autores": [
@@ -65114,8 +65114,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-30",
    "ley": null,
    "autores": [
     {
@@ -65180,8 +65180,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-30",
    "ley": null,
    "autores": [
     {
@@ -65684,8 +65684,8 @@
     "evento": "En el Calendario de Ordenes Especiales del Senado",
     "fecha": "2026-05-04"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-20",
    "ley": null,
    "autores": [
     {
@@ -65858,8 +65858,8 @@
     "evento": "Res. Conj. 35-2026",
     "fecha": "2026-06-25"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-06-17",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-06-25",
    "ley": null,
    "autores": [
     {
@@ -65903,8 +65903,8 @@
     "evento": "Res. Conj. 10-2026",
     "fecha": "2026-02-12"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-02-06",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-02-12",
    "ley": null,
    "autores": [
     {
@@ -65936,8 +65936,8 @@
     "evento": "Res. Conj. 34-2026",
     "fecha": "2026-06-25"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-06-17",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-06-25",
    "ley": null,
    "autores": [
     {
@@ -66389,8 +66389,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-27"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-27",
    "ley": null,
    "autores": [
     {
@@ -66422,8 +66422,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-27"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-27",
    "ley": null,
    "autores": [
     {
@@ -66521,8 +66521,8 @@
     "evento": "Res. Conj. 19-2026",
     "fecha": "2026-03-06"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-02-23",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-03-06",
    "ley": null,
    "autores": [
     {
@@ -67832,8 +67832,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-11-13"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-10-20",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-11-13",
    "ley": null,
    "autores": [
     {
@@ -68573,8 +68573,8 @@
     "evento": "Res. Conj. 21-2026",
     "fecha": "2026-03-10"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-03-03",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-03-10",
    "ley": null,
    "autores": [
     {
@@ -70382,8 +70382,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-14"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-14",
    "ley": null,
    "autores": [
     {
@@ -70427,8 +70427,8 @@
     "evento": "Res. Conj. 13-2026",
     "fecha": "2026-02-26"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-02-23",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-02-26",
    "ley": null,
    "autores": [
     {
@@ -70556,8 +70556,8 @@
     "evento": "Res. Conj. 24-2026",
     "fecha": "2026-04-16"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-04-07",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-04-16",
    "ley": null,
    "autores": [
     {
@@ -70754,8 +70754,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-14"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-14",
    "ley": null,
    "autores": [
     {
@@ -70937,8 +70937,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-09"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-09",
    "ley": null,
    "autores": [
     {
@@ -71627,8 +71627,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-11-12"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-10-09",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-11-12",
    "ley": null,
    "autores": [
     {
@@ -72428,7 +72428,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-01"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-10-01",
    "ley": null,
    "autores": [
@@ -72933,7 +72933,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-01"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-10-01",
    "ley": null,
    "autores": [
@@ -73186,7 +73186,7 @@
     "fecha": "2026-05-28"
    },
    "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-05-18",
+   "etapa_fecha": "2026-05-21",
    "ley": null,
    "autores": [
     {
@@ -73323,8 +73323,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-10-01"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-10-01",
    "ley": null,
    "autores": [
     {
@@ -73401,7 +73401,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-01"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-10-01",
    "ley": null,
    "autores": [
@@ -73689,8 +73689,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-29",
    "ley": null,
    "autores": [
     {
@@ -73767,8 +73767,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-02-19"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-09-29",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-02-19",
    "ley": null,
    "autores": [
     {
@@ -74010,8 +74010,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-29",
    "ley": null,
    "autores": [
     {
@@ -74043,8 +74043,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-29",
    "ley": null,
    "autores": [
     {
@@ -74076,8 +74076,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-29",
    "ley": null,
    "autores": [
     {
@@ -74109,8 +74109,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-01-12"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-09-29",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-01-12",
    "ley": null,
    "autores": [
     {
@@ -74334,8 +74334,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-29",
    "ley": null,
    "autores": [
     {
@@ -74478,8 +74478,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-09-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-09-22",
    "ley": null,
    "autores": [
     {
@@ -74646,8 +74646,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-09-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-09-22",
    "ley": null,
    "autores": [
     {
@@ -75330,8 +75330,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-22",
    "ley": null,
    "autores": [
     {
@@ -75408,8 +75408,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-01-14"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-09-22",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-01-14",
    "ley": null,
    "autores": [
     {
@@ -75441,8 +75441,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-22",
    "ley": null,
    "autores": [
     {
@@ -75507,8 +75507,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-22"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-22",
    "ley": null,
    "autores": [
     {
@@ -75654,8 +75654,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-25"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-09-15",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-25",
    "ley": null,
    "autores": [
     {
@@ -75903,8 +75903,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-15"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-15",
    "ley": null,
    "autores": [
     {
@@ -75936,8 +75936,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-15"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-15",
    "ley": null,
    "autores": [
     {
@@ -75969,8 +75969,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-15"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-15",
    "ley": null,
    "autores": [
     {
@@ -76638,7 +76638,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-09-08"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-09-08",
    "ley": null,
    "autores": [
@@ -76671,7 +76671,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-09-08"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-09-08",
    "ley": null,
    "autores": [
@@ -77163,8 +77163,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-09-03"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-09-03",
    "ley": null,
    "autores": [
     {
@@ -78021,8 +78021,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-01-12"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-08-28",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-01-12",
    "ley": null,
    "autores": [
     {
@@ -78156,8 +78156,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-08-25"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-08-25",
    "ley": null,
    "autores": [
     {
@@ -78258,8 +78258,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-08-25"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-08-25",
    "ley": null,
    "autores": [
     {
@@ -78819,7 +78819,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-08-21"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-08-21",
    "ley": null,
    "autores": [
@@ -79191,8 +79191,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-08-25"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-08-25",
    "ley": null,
    "autores": [
     {
@@ -79224,8 +79224,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-08-25"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-08-25",
    "ley": null,
    "autores": [
     {
@@ -79639,7 +79639,7 @@
     "fecha": "2026-05-21"
    },
    "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-05-18",
+   "etapa_fecha": "2026-05-21",
    "ley": null,
    "autores": [
     {
@@ -79903,8 +79903,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-08-18"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-08-18",
    "ley": null,
    "autores": [
     {
@@ -79936,8 +79936,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-08-21"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-08-18",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-08-21",
    "ley": null,
    "autores": [
     {
@@ -80149,8 +80149,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-08-21"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-08-18",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-08-21",
    "ley": null,
    "autores": [
     {
@@ -80650,8 +80650,8 @@
     "evento": "Res. Conj. 29-2026",
     "fecha": "2026-05-20"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-05-14",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-05-20",
    "ley": null,
    "autores": [
     {
@@ -80986,8 +80986,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-06-30"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-06-30",
    "ley": null,
    "autores": [
     {
@@ -81280,8 +81280,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-06-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-06-29",
    "ley": null,
    "autores": [
     {
@@ -81325,8 +81325,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-06-29"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-06-29",
    "ley": null,
    "autores": [
     {
@@ -81802,8 +81802,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-20"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-06-28",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-20",
    "ley": null,
    "autores": [
     {
@@ -82003,8 +82003,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-06-25"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-06-25",
    "ley": null,
    "autores": [
     {
@@ -82351,8 +82351,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-06-24"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-06-24",
    "ley": null,
    "autores": [
     {
@@ -82720,8 +82720,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-27"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-06-19",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-27",
    "ley": null,
    "autores": [
     {
@@ -82993,8 +82993,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-05-28"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-06-16",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-05-28",
    "ley": null,
    "autores": [
     {
@@ -83323,8 +83323,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-15"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-06-12",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-15",
    "ley": null,
    "autores": [
     {
@@ -83574,8 +83574,8 @@
     "evento": "Res. Conj. 52-2025",
     "fecha": "2025-12-19"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2025-11-20",
+   "etapa": "firmada",
+   "etapa_fecha": "2025-12-19",
    "ley": null,
    "autores": [
     {
@@ -83856,8 +83856,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-06-09"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-06-09",
    "ley": null,
    "autores": [
     {
@@ -84093,8 +84093,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-11-13"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-06-09",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-11-13",
    "ley": null,
    "autores": [
     {
@@ -85052,7 +85052,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-06-11"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-06-11",
    "ley": null,
    "autores": [
@@ -85163,8 +85163,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-22"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-05-29",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-22",
    "ley": null,
    "autores": [
     {
@@ -85274,8 +85274,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-05-27"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-05-27",
    "ley": null,
    "autores": [
     {
@@ -85307,8 +85307,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-05-27"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-05-27",
    "ley": null,
    "autores": [
     {
@@ -86033,7 +86033,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-06-19"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-06-19",
    "ley": null,
    "autores": [
@@ -86459,8 +86459,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-05-19"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-05-19",
    "ley": null,
    "autores": [
     {
@@ -87056,8 +87056,8 @@
     "evento": "Res. Conj. 11-2026",
     "fecha": "2026-02-13"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-02-06",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-02-13",
    "ley": null,
    "autores": [
     {
@@ -87173,8 +87173,8 @@
     "evento": "Res. Conj. 22-2026",
     "fecha": "2026-04-14"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-04-07",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-04-14",
    "ley": null,
    "autores": [
     {
@@ -87353,8 +87353,8 @@
     "evento": "Res. Conj. 45-2026",
     "fecha": "2026-07-30"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-02",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-07-30",
    "ley": null,
    "autores": [
     {
@@ -87386,8 +87386,8 @@
     "evento": "Res. Conj. 39-2026",
     "fecha": "2026-07-15"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-02",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-07-15",
    "ley": null,
    "autores": [
     {
@@ -87419,8 +87419,8 @@
     "evento": "Res. Conj. 50-2025",
     "fecha": "2025-12-19"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2025-11-20",
+   "etapa": "firmada",
+   "etapa_fecha": "2025-12-19",
    "ley": null,
    "autores": [
     {
@@ -87575,8 +87575,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-27"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-05-19",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-27",
    "ley": null,
    "autores": [
     {
@@ -88700,8 +88700,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-02"
    },
-   "etapa": "aprobada_senado",
-   "etapa_fecha": "2025-09-29",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-02",
    "ley": null,
    "autores": [
     {
@@ -89051,8 +89051,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-11-03"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-05-12",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-11-03",
    "ley": null,
    "autores": [
     {
@@ -90390,8 +90390,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-05-05"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-05-02",
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-05-05",
    "ley": null,
    "autores": [
     {
@@ -92832,8 +92832,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-23"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-04-22",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-23",
    "ley": null,
    "autores": [
     {
@@ -93609,8 +93609,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-04-22"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-04-21",
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-04-22",
    "ley": null,
    "autores": [
     {
@@ -94122,8 +94122,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-08"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-04-22",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-08",
    "ley": null,
    "autores": [
     {
@@ -94590,7 +94590,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2025-08-18"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-08-18",
    "ley": null,
    "autores": [
@@ -94623,7 +94623,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2025-08-18"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-08-18",
    "ley": null,
    "autores": [
@@ -99212,8 +99212,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-05-27"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-04-03",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-05-27",
    "ley": null,
    "autores": [
     {
@@ -100601,8 +100601,8 @@
     "evento": "Res. Conj. 45-2025",
     "fecha": "2025-12-07"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2025-12-05",
+   "etapa": "firmada",
+   "etapa_fecha": "2025-12-07",
    "ley": null,
    "autores": [
     {
@@ -100973,8 +100973,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-03-31"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-03-31",
    "ley": null,
    "autores": [
     {
@@ -101006,8 +101006,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-03-31"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-03-31",
    "ley": null,
    "autores": [
     {
@@ -101039,8 +101039,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-03-31"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-03-31",
    "ley": null,
    "autores": [
     {
@@ -101072,7 +101072,7 @@
     "evento": "Res. Conj. 11-2025",
     "fecha": "2025-06-23"
    },
-   "etapa": "gobernador",
+   "etapa": "firmada",
    "etapa_fecha": "2025-06-23",
    "ley": null,
    "autores": [
@@ -101117,8 +101117,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-02-17"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-03-31",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-02-17",
    "ley": null,
    "autores": [
     {
@@ -102426,8 +102426,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-06-23"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-03-19",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-06-23",
    "ley": null,
    "autores": [
     {
@@ -102868,7 +102868,7 @@
     "fecha": "2026-05-21"
    },
    "etapa": "aprobada_senado",
-   "etapa_fecha": "2026-05-18",
+   "etapa_fecha": "2026-05-21",
    "ley": null,
    "autores": [
     {
@@ -103266,8 +103266,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-16"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-03-19",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-16",
    "ley": null,
    "autores": [
     {
@@ -103671,8 +103671,8 @@
     "evento": "Res. Conj. 18-2025",
     "fecha": "2025-07-12"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2025-07-02",
+   "etapa": "firmada",
+   "etapa_fecha": "2025-07-12",
    "ley": null,
    "autores": [
     {
@@ -104301,7 +104301,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2025-08-18"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-08-18",
    "ley": null,
    "autores": [
@@ -105555,8 +105555,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-25"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-03-10",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-25",
    "ley": null,
    "autores": [
     {
@@ -105813,8 +105813,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-06"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-03-10",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-06",
    "ley": null,
    "autores": [
     {
@@ -106401,7 +106401,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-03-06"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-03-06",
    "ley": null,
    "autores": [
@@ -106692,8 +106692,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-16"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-03-06",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-16",
    "ley": null,
    "autores": [
     {
@@ -106860,7 +106860,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2026-01-20"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-01-20",
    "ley": null,
    "autores": [
@@ -107910,8 +107910,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-06-25"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-02-27",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-06-25",
    "ley": null,
    "autores": [
     {
@@ -108210,8 +108210,8 @@
     "evento": "Res. Conj. 44-2026",
     "fecha": "2026-07-30"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-07-02",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-07-30",
    "ley": null,
    "autores": [
     {
@@ -108804,8 +108804,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-02-27"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-02-24",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-02-27",
    "ley": null,
    "autores": [
     {
@@ -109230,8 +109230,8 @@
     "evento": "Res. Conj. 7-2025",
     "fecha": "2025-05-14"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2025-05-12",
+   "etapa": "firmada",
+   "etapa_fecha": "2025-05-14",
    "ley": null,
    "autores": [
     {
@@ -111969,7 +111969,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-02-10"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-02-10",
    "ley": null,
    "autores": [
@@ -112248,8 +112248,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-02-10"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-02-10",
    "ley": null,
    "autores": [
     {
@@ -112596,8 +112596,8 @@
     "evento": "Texto de Aprobación Final en Senado",
     "fecha": "2025-02-06"
    },
-   "etapa": "radicada",
-   "etapa_fecha": null,
+   "etapa": "aprobada_senado",
+   "etapa_fecha": "2025-02-06",
    "ley": null,
    "autores": [
     {
@@ -113076,7 +113076,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2025-11-10"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-11-10",
    "ley": null,
    "autores": [
@@ -113232,7 +113232,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-02-03"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-02-03",
    "ley": null,
    "autores": [
@@ -113364,7 +113364,7 @@
     "evento": "Aprobado sin enmiendas",
     "fecha": "2025-02-03"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-02-03",
    "ley": null,
    "autores": [
@@ -114300,8 +114300,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-27"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-30",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-27",
    "ley": null,
    "autores": [
     {
@@ -114366,7 +114366,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-01-27"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-01-27",
    "ley": null,
    "autores": [
@@ -114525,7 +114525,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-01-27"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-01-27",
    "ley": null,
    "autores": [
@@ -114726,8 +114726,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-02-17"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-27",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-02-17",
    "ley": null,
    "autores": [
     {
@@ -115383,7 +115383,7 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-01-16"
    },
-   "etapa": "comision",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-01-16",
    "ley": null,
    "autores": [
@@ -115554,8 +115554,8 @@
     "evento": "Res. Conj. 32-2025",
     "fecha": "2025-09-09"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2025-08-27",
+   "etapa": "firmada",
+   "etapa_fecha": "2025-09-09",
    "ley": null,
    "autores": [
     {
@@ -115599,8 +115599,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-01-23"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-16",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-01-23",
    "ley": null,
    "autores": [
     {
@@ -116022,8 +116022,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-06-25"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-16",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-06-25",
    "ley": null,
    "autores": [
     {
@@ -116271,8 +116271,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2026-11-12"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-16",
+   "etapa": "derrotada",
+   "etapa_fecha": "2026-11-12",
    "ley": null,
    "autores": [
     {
@@ -116349,7 +116349,7 @@
     "evento": "Res. Conj. 4-2025",
     "fecha": "2025-04-11"
    },
-   "etapa": "gobernador",
+   "etapa": "firmada",
    "etapa_fecha": "2025-04-11",
    "ley": null,
    "autores": [
@@ -116517,8 +116517,8 @@
     "evento": "Res. Conj. 24-2025",
     "fecha": "2025-07-15"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2025-07-02",
+   "etapa": "firmada",
+   "etapa_fecha": "2025-07-15",
    "ley": null,
    "autores": [
     {
@@ -119006,8 +119006,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-08-21"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-16",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-08-21",
    "ley": null,
    "autores": [
     {
@@ -120011,7 +120011,7 @@
     "evento": "Derrotada por Cámara en Votación Final",
     "fecha": "2026-02-17"
    },
-   "etapa": "aprobada_ambos",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-02-17",
    "ley": null,
    "autores": [
@@ -120524,7 +120524,7 @@
     "evento": "Derrotada por Cámara en Votación Final",
     "fecha": "2026-02-17"
    },
-   "etapa": "aprobada_ambos",
+   "etapa": "derrotada",
    "etapa_fecha": "2026-02-17",
    "ley": null,
    "autores": [
@@ -122235,8 +122235,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-06"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-16",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-06",
    "ley": null,
    "autores": [
     {
@@ -122445,7 +122445,7 @@
     "evento": "Derrotada por el Senado en Votación Final",
     "fecha": "2025-08-18"
    },
-   "etapa": "aprobada_senado",
+   "etapa": "derrotada",
    "etapa_fecha": "2025-08-18",
    "ley": null,
    "autores": [
@@ -122907,8 +122907,8 @@
     "evento": "Res. Conj. 6-2025",
     "fecha": "2025-05-14"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2025-05-12",
+   "etapa": "firmada",
+   "etapa_fecha": "2025-05-14",
    "ley": null,
    "autores": [
     {
@@ -123531,8 +123531,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-10-01"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-16",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-10-01",
    "ley": null,
    "autores": [
     {
@@ -123597,8 +123597,8 @@
     "evento": "Derrotado a viva voz",
     "fecha": "2025-06-19"
    },
-   "etapa": "comision",
-   "etapa_fecha": "2025-01-16",
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-06-19",
    "ley": null,
    "autores": [
     {

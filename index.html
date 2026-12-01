@@ -1836,10 +1836,10 @@ html.sen-lock { overflow: hidden; }
     var a = m.seat === "al" ? tt("atLarge") : t.chamber === "senate" ? tt("distSen", { a: m.area }) : tt("distHouse", { d: m.district }) + (m.places ? " · " + m.places : "");
     return a + (m.added ? " · " + tt("addedSeat") : "");
   }
-  function senTermOf(m) { var t = null; Object.keys(D.members).forEach(function (k) { if (!t && /^senate-\d{4}$/.test(k) && D.members[k].members.indexOf(m) >= 0) t = k.slice(7); }); return t; }
+  function legTermOf(m) { var t = null; Object.keys(D.members).forEach(function (k) { if (!t && /^(senate|house)-\d{4}$/.test(k) && D.members[k].members.indexOf(m) >= 0) t = { ch: k.slice(0, -5), t: k.slice(-4) }; }); return t; }
   function nameLink(m) {
-    // Senadores: el nombre abre su pantalla propia en Borinquen (ahí está el enlace al perfil oficial)
-    var st = senTermOf(m); if (st) return '<button type="button" class="plink" data-sen="' + esc(m.name) + '" data-sent="' + st + '">' + esc(m.name) + '</button>';
+    // Senadores y representantes: el nombre abre su pantalla propia en Borinquen (ahí está el enlace al perfil oficial)
+    var st = legTermOf(m); if (st) return '<button type="button" class="plink" data-sen="' + esc(m.name) + '" data-sent="' + st.t + '" data-sench="' + st.ch + '">' + esc(m.name) + '</button>';
     if (!m.url) return esc(m.name);
     var weak = m.url_ok === false || m.url_ok === "index";
     return '<a class="plink' + (weak ? ' guess' : '') + '" href="' + m.url + '" target="_blank" rel="noopener" title="' + esc(tt(m.url_ok === "index" ? "linkIndex" : m.url_ok === false ? "linkGuess" : m.url.indexOf("web.archive.org") > -1 ? "linkArchive" : "linkOfficial")) + '">' + esc(m.name) + '</a>';
@@ -2553,7 +2553,7 @@ html.sen-lock { overflow: hidden; }
   }
   function hxMemberDetail(k) {
     var H = HX, it = H.data.items[k], m = it && it.m, es = lang === "es"; if (!it) return "";
-    var s = '<button type="button" class="lnk hxback" data-hxback>&larr; ' + esc(tt("hxBack")) + '</button><div class="hxperson"><i class="sw big" style="background:' + pcol(it.party) + '"></i><div><h4 class="hxname">' + (H.kind === "senate" && m ? '<button type="button" class="lnk" data-hxsen>' + esc(it.name) + '</button>' : esc(it.name || pname(it.party))) + '</h4><p>' + esc(pname(it.party)) + '</p></div></div>';
+    var s = '<button type="button" class="lnk hxback" data-hxback>&larr; ' + esc(tt("hxBack")) + '</button><div class="hxperson"><i class="sw big" style="background:' + pcol(it.party) + '"></i><div><h4 class="hxname">' + ((H.kind === "senate" || H.kind === "house") && m ? '<button type="button" class="lnk" data-hxsen>' + esc(it.name) + '</button>' : esc(it.name || pname(it.party))) + '</h4><p>' + esc(pname(it.party)) + '</p></div></div>';
     if (H.kind === "mayors") return s.replace('<h4 class="hxname">' + esc(it.name), '<h4 class="hxname">' + esc(it.name)) + hxMuniDetail(it.muni, true);
     if (!m) return s + '<p class="note">' + esc(tt("hxNoNames")) + '</p>';
     s += '<dl class="hxdl">';
@@ -2566,7 +2566,7 @@ html.sen-lock { overflow: hidden; }
     if (m.note_es) s += '<dt>' + esc(tt("hxNote")) + '</dt><dd>' + esc(es ? m.note_es : m.note_en) + '</dd>';
     s += '</dl>';
     var act = [];
-    if (H.kind === "senate") act.push('<button type="button" class="btn pri" data-hxsen>' + esc(tt("senOpen")) + '</button>');
+    if (H.kind === "senate" || H.kind === "house") act.push('<button type="button" class="btn pri" data-hxsen>' + esc(tt("senOpen")) + '</button>');
     if (mus.length && hxMapOk(H.kind)) act.push('<button type="button" class="btn" data-hxonmap>' + esc(tt("hxOnMap")) + '</button>');
     if (m.url) act.push(nameLink({ name: tt("hxProfile") + " ↗", url: m.url, url_ok: m.url_ok }));
     if (act.length) s += '<p class="hxact">' + act.join(" ") + '</p>';
@@ -3036,7 +3036,7 @@ function openHx(kind, from, opts) {
       var gvb = tg.closest("[data-hxgov]"); if (gvb) { var gid = gvb.dataset.hxgov; closeHx(true); select("gov", gid); return; }
       var pn = tg.closest("[data-hxpanel]"); if (pn) { closeHx(true); select("munis", "munis"); return; }
       var dkb = tg.closest("[data-hxdk]"); if (dkb) { var dk = dkb.dataset.hxdk, key = H.kind === "senate" ? dk : +dk, same3 = H.sel && H.sel.t === "d" && String(H.sel.key) === dk; hxSelect(same3 ? null : { t: "d", key: key }); return; }
-      if (tg.closest("[data-hxsen]") && H.sel && H.sel.t === "m") { var sm = H.data.items[H.sel.k] && H.data.items[H.sel.k].m; if (sm) SEN.open(ELEC.term, sm.name); return; }
+      if (tg.closest("[data-hxsen]") && H.sel && H.sel.t === "m") { var sm = H.data.items[H.sel.k] && H.data.items[H.sel.k].m; if (sm) SEN.open(ELEC.term, sm.name, false, H.kind); return; }
       var sfb = tg.closest("[data-hxsf]"); if (sfb) { hxSeatF(sfb.dataset.hxsf); return; }
       var vb = tg.closest("[data-hxvote]"); if (vb) { var vi = +vb.dataset.hxvote; if (vb.closest(".hxvotes .hxvl")) vtOpen(H.vote === vi ? null : vi); else vtOpen(vi, true); return; }
       if (tg.closest("[data-hxvoff]")) { vtOpen(null); return; }
@@ -3640,8 +3640,8 @@ function openHx(kind, from, opts) {
     return (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewLaw")) + '</button>' : '') + (l.ficha ? '<a class="btn sm" href="' + esc(l.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (l.id && window.BateyConversaciones ? '<button type="button" class="btn sm" data-btlaw="' + l.id + '">' + esc(tt("lawsTalk")) + '</button>' : '');
   }
   // Autores y coautores de una ley según SUTRA (pestaña «Autores» de la ficha de la medida).
-  // AUT.slot(code) deja el lugar; AUT.fill(raíz) lo llena al abrir la ley. Cada senador lleva a su
-  // ficha; los representantes y las delegaciones de partido se muestran sin enlace.
+  // AUT.slot(code) deja el lugar; AUT.fill(raíz) lo llena al abrir la ley. Cada senador y cada
+  // representante lleva a su ficha; las delegaciones de partido se muestran sin enlace.
   var AUT = (function () {
     Object.assign(UI.es, { auH: "Autoría", auMain: "Presentada por", auCo: "Coautores ({n})", auLoading: "Cargando los autores…", auFail: "No se pudieron cargar los autores; están en la ficha de la medida en SUTRA.",
       auNone: "SUTRA no lista autores para esta medida.", auAdm: "Medida de administración {c}: la propuso la Rama Ejecutiva, según SUTRA.", auSen: "Senado", auHouse: "Cámara",
@@ -3655,7 +3655,7 @@ function openHx(kind, from, opts) {
       var m = member(a), party = (m && m.party) || (a.party === "I" ? "Ind." : a.party) || "—";
       var name = a.group ? tt("auGroup", { p: a.party || "" }) : (a.person || String(a.name).replace(/\s+-$/, ""));
       var where = a.group ? tt(a.chamber === "senate" ? "auGroupS" : "auGroupH") : a.chamber ? tt(a.chamber === "senate" ? "auSen" : "auHouse") : "";
-      var who = a.chamber === "senate" && m ? '<button type="button" class="lnk lvleg" data-auleg data-name="' + esc(m.name) + '" title="' + esc(tt("auOpen", { n: m.name })) + '">' + esc(name) + '</button>' : '<b>' + esc(name) + '</b>';
+      var who = m ? '<button type="button" class="lnk lvleg" data-auleg data-auch="' + esc(a.chamber) + '" data-name="' + esc(m.name) + '" title="' + esc(tt("auOpen", { n: m.name })) + '">' + esc(name) + '</button>' : '<b>' + esc(name) + '</b>';
       return '<li><i class="sw" style="background:' + pcol(party) + '"></i><span>' + esc(party) + '</span><span class="aun">' + who + (where ? '<small>' + esc(where) + '</small>' : '') + '</span></li>';
     }
     function html(r) {
@@ -3679,7 +3679,7 @@ function openHx(kind, from, opts) {
     document.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-auleg]") : null; if (!b) return;
       if (b.closest(".govx")) govClose();
-      if (typeof SEN !== "undefined" && SEN.open("2025", b.dataset.name)) return;
+      if (typeof SEN !== "undefined" && SEN.open("2025", b.dataset.name, false, b.dataset.auch)) return;
     });
     return { slot: slot, fill: fill };
   })();
@@ -4322,16 +4322,17 @@ function openHx(kind, from, opts) {
       var t = e.target.closest ? e.target : null; if (!t) return;
       var tg = t.closest("[data-lawtog]");
       if (tg) { var up = tg.classList.contains("lawup"); shown = !shown; render(); if (up) document.getElementById("lawentry").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
-      var lg = t.closest("[data-lawleg]"); if (lg) { if (lg.dataset.lawleg === "senate" && SEN.open("2025", lg.dataset.name)) return; openLeg(lg.dataset.lawleg, lg.dataset.name, lg); return; }
+      var lg = t.closest("[data-lawleg]"); if (lg) { if (SEN.open("2025", lg.dataset.name, false, lg.dataset.lawleg)) return; openLeg(lg.dataset.lawleg, lg.dataset.name, lg); return; }
       var bl = t.closest("[data-btlaw]");
       if (bl) { setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); }
     });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     load();
   })();
-  // Pantalla propia de cada senador (#gobierno/senado/<cuatrienio>/<nombre>): ficha con la foto del
-  // perfil oficial y todas sus votaciones finales del cuatrienio, con el PDF oficial de cada una.
-  // Sirve para cualquier cuatrienio de D.members["senate-<año>"]: lo que no está cargado se dice.
+  // Pantalla propia de cada senador (#gobierno/senado/<cuatrienio>/<nombre>) y de cada representante
+  // (#gobierno/camara/<cuatrienio>/<nombre>): ficha con la foto del perfil oficial y todas sus
+  // votaciones finales del cuatrienio, con el PDF oficial de cada una. Sirve para cualquier
+  // cuatrienio de D.members["senate-<año>"] y ["house-<año>"]: lo que no está cargado se dice.
   var SEN = (function () {
     Object.assign(UI.es, { senEyebrow: "Senado · {t}", senBack: "Volver", senOpen: "Ficha y votaciones", senTerms: "En el Senado:", senPhoto: "Foto: perfil oficial en senado.pr.gov", senNoPhoto: "Sin foto oficial cargada para este cuatrienio.", senTel: "Teléfono", senMail: "Correo", senExt: "ext. {x}", senCtSrc: "Fuente: perfil oficial, consultado el {d}", senMailOdd: "(así aparece en el perfil oficial; el dominio del Senado es senado.pr.gov)",
       senVH: "Votaciones finales en el Senado", senLoading: "Cargando las votaciones…", senFail: "No se pudieron cargar las votaciones. Intente de nuevo más tarde.", senNoTerm: "Las votaciones de este cuatrienio aún no están cargadas.",
@@ -4359,12 +4360,23 @@ function openHx(kind, from, opts) {
       senFlKind: "Type", senFlStage: "Stage", senFlAllK: "All types ({n})", senFlAllS: "All stages ({n})", senFlQ: "Search their measures", senFlFiled: "Filed {d}", senFlLast: "Latest event: {e} ({d})",
       senFlNote: "Source: each legislator's page and each measure's record in SUTRA. The stage comes from the events SUTRA publishes; the latest event is shown as SUTRA writes it (in Spanish).",
       st_radicada: "Filed", st_comision: "In committee", st_aprobada_senado: "Passed the Senate", st_aprobada_camara: "Passed the House", st_aprobada_ambos: "Passed both chambers", st_gobernador: "Sent to the governor", st_vetada: "Vetoed", st_derrotada: "Defeated", st_retirada: "Withdrawn", st_firmada: "Signed", st_ley: "Law" });
+    // La misma pantalla sirve para la Cámara (#gobierno/camara/<cuatrienio>/<nombre>): T() usa la
+    // versión «h_» de un texto cuando la ficha es de un representante.
+    Object.assign(UI.es, { h_senEyebrow: "Cámara · {t}", h_senTerms: "En la Cámara:", h_senPhoto: "Foto: perfil oficial en camara.pr.gov", h_senMailOdd: "(así aparece en el perfil oficial; el dominio de la Cámara es camara.pr.gov)",
+      h_senVH: "Votaciones finales en la Cámara", senCom: "Preside", senComV: "Vicepreside", senSince: "Desde su primera votación registrada, el {d}.",
+      senUNote: "En las votaciones «sin registro individual» no se pudo leer su voto del PDF oficial; el PDF está en cada una.", h_senUNote: "Algunas actas de votación de la Cámara son escaneadas y no siempre se puede leer el voto de cada representante. En esas aparece «Sin registro individual»; el PDF oficial está en cada una." });
+    Object.assign(UI.en, { h_senEyebrow: "House · {t}", h_senTerms: "In the House:", h_senPhoto: "Photo: official profile at camara.pr.gov", h_senMailOdd: "(as shown on the official profile; the House domain is camara.pr.gov)",
+      h_senVH: "Final votes in the House", senCom: "Chairs", senComV: "Vice-chairs", senSince: "Since their first recorded vote, on {d}.",
+      senUNote: "In votes with “no individual record” their vote could not be read from the official PDF; the PDF is attached to each one.", h_senUNote: "Some House roll-call records are scanned and each member's vote cannot always be read. Those show “No individual record”; the official PDF is attached to each one." });
     var PAGE = 25, VOTES_TERMS = { "2025": true }, el = null, S = null;
+    var CH = { senate: { pre: "senate-", hash: "senado", hx: "senate" }, house: { pre: "house-", hash: "camara", hx: "house" } };
+    function chOf(c) { return c === "house" ? "house" : "senate"; }
+    function T(k, o) { return tt(S && S.ch === "house" && UI.es["h_" + k] != null ? "h_" + k : k, o); }
     function slug(n) { return fold(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-    function terms() { return Object.keys(D.members).filter(function (k) { return /^senate-\d{4}$/.test(k); }).map(function (k) { return k.slice(7); }).sort(); }
+    function terms(ch) { var re = new RegExp("^" + CH[chOf(ch)].pre + "\\d{4}$"); return Object.keys(D.members).filter(function (k) { return re.test(k); }).map(function (k) { return k.slice(-4); }).sort(); }
     function termLbl(t) { return t + "–" + (+t + 4); }
-    function find(term, key) { var M = D.members["senate-" + term], f = fold(key), sl = slug(key); return M ? M.members.filter(function (m) { return m.name === key; })[0] || M.members.filter(function (m) { return fold(m.name) === f || slug(m.name) === sl; })[0] || null : null; }
-    function hashOf(term, m) { return "#gobierno/senado/" + term + "/" + slug(m.name); }
+    function find(term, key, ch) { var M = D.members[CH[chOf(ch)].pre + term], f = fold(key), sl = slug(key); return M ? M.members.filter(function (m) { return m.name === key; })[0] || M.members.filter(function (m) { return fold(m.name) === f || slug(m.name) === sl; })[0] || null : null; }
+    function hashOf(term, m, ch) { return "#gobierno/" + CH[chOf(ch)].hash + "/" + term + "/" + slug(m.name); }
     // Sin foto: iniciales sobre el color del partido
     function ini(m) { return '<span class="ini" style="background:' + pcol(m.party) + '">' + esc(m.name.split(/\s+/).filter(function (w) { return /^[A-ZÁÉÍÓÚÑ]/.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join("")) + '</span>'; }
     function photo(m) {
@@ -4372,25 +4384,27 @@ function openHx(kind, from, opts) {
       if (!f) return '<figure class="sen-ph"><div class="ph" title="' + esc(tt("senNoPhoto")) + '">' + ini(m) + '</div></figure>';
       var r2 = BateySupabase.config.docs + "/" + f.r.split("/").map(encodeURIComponent).join("/");
       // Copia exacta en R2; si aún no está allí, la del perfil oficial; si tampoco, las iniciales.
-      return '<figure class="sen-ph"><div class="ph"><img src="' + esc(r2) + '" data-alt="' + esc(f.u) + '" alt="' + esc(m.name) + '" title="' + esc(tt("senPhoto")) + '" loading="lazy" decoding="async"></div></figure>';
+      return '<figure class="sen-ph"><div class="ph"><img src="' + esc(r2) + '" data-alt="' + esc(f.u) + '" alt="' + esc(m.name) + '" title="' + esc(T("senPhoto")) + '" loading="lazy" decoding="async"></div></figure>';
     }
     function card(term, m) {
-      var es = lang === "es", s = '<section class="sen-card">' + photo(m) + '<div><h2 id="senT">' + esc(m.name) + '</h2><p class="sen-pty"><i class="sw" style="background:' + pcol(m.party) + '"></i>' + esc(pname(m.party)) + '</p></div><dl class="hxdl">';
+      var es = lang === "es", ch = S.ch, s = '<section class="sen-card">' + photo(m) + '<div><h2 id="senT">' + esc(m.name) + '</h2><p class="sen-pty"><i class="sw" style="background:' + pcol(m.party) + '"></i>' + esc(pname(m.party)) + '</p></div><dl class="hxdl">';
       if (m.role_es) s += '<dt>' + esc(tt("hxRole")) + '</dt><dd>' + esc(es ? m.role_es : m.role_en) + '</dd>';
-      s += '<dt>' + esc(tt("hxSeat")) + '</dt><dd>' + esc(m.seat === "d" ? tt("distSen", { a: m.area }) : tt(m.added ? "hxAdded" : "hxAl")) + '</dd>';
-      var mus = !m.places && m.seat === "d" && term === ELEC.term ? D.map.munis.filter(function (mu) { return areasOf(mu).indexOf(m.area) >= 0; }).map(function (mu) { return mu.n; }) : [];
+      s += '<dt>' + esc(tt("hxSeat")) + '</dt><dd>' + esc(m.seat === "d" ? (ch === "house" ? tt("distHouse", { d: m.district }) : tt("distSen", { a: m.area })) : tt(m.added ? "hxAdded" : "hxAl")) + '</dd>';
+      var mus = !m.places && m.seat === "d" && ch === "senate" && term === ELEC.term ? D.map.munis.filter(function (mu) { return areasOf(mu).indexOf(m.area) >= 0; }).map(function (mu) { return mu.n; }) : [];
       if (m.places) s += '<dt>' + esc(tt("hxPlaces")) + '</dt><dd>' + esc(m.places) + '</dd>'; else if (mus.length) s += '<dt>' + esc(tt("hxPlaces")) + '</dt><dd>' + esc(mus.join(", ")) + '</dd>';
-      if (m.seat === "d") { var mate = D.members["senate-" + term].members.filter(function (o) { return o !== m && o.seat === "d" && o.area === m.area; })[0]; if (mate) s += '<dt>' + esc(tt("hxMate")) + '</dt><dd><button type="button" class="lnk" data-sen="' + esc(mate.name) + '" data-sent="' + term + '">' + esc(mate.name) + '</button> <small>' + esc(mate.party) + '</small></dd>'; }
+      if (m.seat === "d" && ch === "senate") { var mate = D.members["senate-" + term].members.filter(function (o) { return o !== m && o.seat === "d" && o.area === m.area; })[0]; if (mate) s += '<dt>' + esc(tt("hxMate")) + '</dt><dd><button type="button" class="lnk" data-sen="' + esc(mate.name) + '" data-sent="' + term + '" data-sench="senate">' + esc(mate.name) + '</button> <small>' + esc(mate.party) + '</small></dd>'; }
       if (m.note_es) s += '<dt>' + esc(tt("hxNote")) + '</dt><dd>' + esc(es ? m.note_es : m.note_en) + '</dd>';
+      // Comisión que preside, tal como la publica su perfil oficial (scripts/camara_representantes.py)
+      if (m.comisiones && term === ELEC.term) m.comisiones.forEach(function (c) { s += '<dt>' + esc(tt(/^vice/i.test(c.c) ? "senComV" : "senCom")) + '</dt><dd>' + esc(c.n) + '</dd>'; });
       // Contacto de la oficina, tal como lo publica su perfil oficial (scripts/senado_contactos.py)
       var ct = m.contacto;
       if (ct && term === ELEC.term) {
         if (ct.tel && ct.tel.length) s += '<dt>' + esc(tt("senTel")) + '</dt><dd class="sen-ct">' + ct.tel.map(function (t) { var dg = t.n.replace(/\D/g, ""); return '<a href="tel:+1' + dg + (t.x ? ';ext=' + esc(t.x.split(/\D/)[0]) : '') + '">' + esc(t.n) + '</a>' + (t.x ? ' <small>' + esc(tt("senExt", { x: t.x })) + '</small>' : ''); }).join('<br>') + '</dd>';
-        if (ct.mail && ct.mail.length) s += '<dt>' + esc(tt("senMail")) + '</dt><dd class="sen-ct">' + ct.mail.map(function (c) { var odd = (ct.mailOdd || []).indexOf(c) >= 0; return odd ? esc(c) + ' <small>' + esc(tt("senMailOdd")) + '</small>' : '<a href="mailto:' + esc(c) + '">' + esc(c) + '</a>'; }).join('<br>') + '</dd>';
+        if (ct.mail && ct.mail.length) s += '<dt>' + esc(tt("senMail")) + '</dt><dd class="sen-ct">' + ct.mail.map(function (c) { var odd = (ct.mailOdd || []).indexOf(c) >= 0; return odd ? esc(c) + ' <small>' + esc(T("senMailOdd")) + '</small>' : '<a href="mailto:' + esc(c) + '">' + esc(c) + '</a>'; }).join('<br>') + '</dd>';
         s += '<dt></dt><dd><small><a href="' + esc(ct.u) + '" target="_blank" rel="noopener">' + esc(tt("senCtSrc", { d: fmtDate(ct.d) })) + ' &#8599;</a></small></dd>';
       }
-      var ts = terms().filter(function (t) { return find(t, m.name); });
-      if (ts.length > 1) s += '<dt>' + esc(tt("senTerms")) + '</dt><dd class="sen-terms">' + ts.slice().reverse().map(function (t) { return t === term ? '<b>' + esc(termLbl(t)) + '</b>' : '<button type="button" class="lnk" data-sen="' + esc(m.name) + '" data-sent="' + t + '">' + esc(termLbl(t)) + '</button>'; }).join(" · ") + '</dd>';
+      var ts = terms(ch).filter(function (t) { return find(t, m.name, ch); });
+      if (ts.length > 1) s += '<dt>' + esc(T("senTerms")) + '</dt><dd class="sen-terms">' + ts.slice().reverse().map(function (t) { return t === term ? '<b>' + esc(termLbl(t)) + '</b>' : '<button type="button" class="lnk" data-sen="' + esc(m.name) + '" data-sent="' + t + '" data-sench="' + ch + '">' + esc(termLbl(t)) + '</button>'; }).join(" · ") + '</dd>';
       s += '</dl>';
       if (m.url) s += '<p class="hxact">' + nameLink({ name: tt("hxProfile") + " ↗", url: m.url, url_ok: m.url_ok }) + '</p>';
       return s + '</section>';
@@ -4427,7 +4441,7 @@ function openHx(kind, from, opts) {
       if (!VOTES_TERMS[S.term]) return '<p class="note">' + esc(tt("senNoTerm")) + '</p>';
       if (S.err) return '<p class="note">' + esc(tt("senFail")) + '</p>';
       if (!S.rows) return '<p class="note">' + esc(tt("senLoading")) + '</p>';
-      var c = { y: 0, n: 0, a: 0, x: 0 }, u = 0, R = S.rows;
+      var c = { y: 0, n: 0, a: 0, x: 0 }, u = 0, R = S.rows, since = S.since;
       R.forEach(function (r) { if (r.vote) c[r.vote]++; else u++; });
       var dates = R.map(function (r) { return r.date; }).sort(), N = function (n) { return n.toLocaleString("es-PR"); };
       // Resumen al lado de la lista (no como una tarjeta más): barra vertical apilada con sus conteos;
@@ -4436,6 +4450,8 @@ function openHx(kind, from, opts) {
       var s = '<div class="sen-vw"><aside class="sen-sum" aria-label="' + esc(tt("senSumH")) + '"><p class="sen-big"><b>' + N(c.y + c.n + c.a) + '</b> ' + esc(tt("senOf", { n: N(R.length) })) + '</p>';
       s += '<div class="sen-vbw"><div class="sen-vb" role="img" aria-label="' + esc(keys.map(function (k) { return (k === "u" ? tt("senU") : tt("vt_" + k)) + " " + cnt(k); }).join(", ")) + '">' + keys.map(function (k) { return cnt(k) ? '<i class="vt-' + k + '" style="flex:' + cnt(k) + '"></i>' : ''; }).join("") + '</div>';
       s += '<ul class="sen-lg">' + keys.map(function (k) { var n = cnt(k); return '<li><button type="button" data-senv="' + k + '" aria-pressed="' + (S.v === k) + '"' + (n ? '' : ' disabled') + '><i class="vsw vt-' + k + '"></i><span>' + esc(k === "u" ? tt("senU") : tt("vt_" + k)) + '</span><b>' + N(n) + '</b><small>' + (n && Math.round(100 * n / R.length) === 0 ? "<1" : R.length ? Math.round(100 * n / R.length) : 0) + '%</small></button></li>'; }).join("") + '</ul></div>';
+      if (since) s += '<p class="note">' + esc(tt("senSince", { d: fmtDate(since) })) + '</p>';
+      if (u) s += '<p class="note">' + esc(T("senUNote")) + '</p>';
       s += '</aside><div class="sen-main">';
       s += '<div class="sen-f"><input class="search" type="search" id="senQ" placeholder="' + esc(tt("senQ")) + '" aria-label="' + esc(tt("senQ")) + '" value="' + esc(S.q) + '">';
       s += '</div>';
@@ -4503,12 +4519,13 @@ function openHx(kind, from, opts) {
     }
     function render() {
       if (!el || !S) return;
-      var m = find(S.term, S.name); if (!m) { close(); return; }
+      var m = find(S.term, S.name, S.ch); if (!m) { close(); return; }
       S.name = m.name;
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-senx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("senEyebrow", { t: termLbl(S.term) })) + '</p></header>' +
-        '<div class="sen-b"><div class="sen-in">' + card(S.term, m) + '<section class="sen-sec"><h3>' + esc(tt("senVH")) + '</h3><div id="senV">' + votesHtml() + '</div></section>' +
+      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-senx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(T("senEyebrow", { t: termLbl(S.term) })) + '</p></header>' +
+        '<div class="sen-b"><div class="sen-in">' + card(S.term, m) + '<section class="sen-sec"><h3>' + esc(T("senVH")) + '</h3><div id="senV">' + votesHtml() + '</div></section>' +
         '<section class="sen-sec"><h3>' + esc(tt("senAuH")) + '</h3><div id="senAu">' + auHtml() + '</div></section>' +
-        '<section class="sen-sec"><h3>' + esc(tt("senFlH")) + '</h3><div id="senFl">' + flHtml() + '</div></section></div></div>';
+        // Medidas presentadas: por ahora solo se leen las de los senadores (scripts/sutra_medidas_senado.py)
+        (S.ch === "senate" ? '<section class="sen-sec"><h3>' + esc(tt("senFlH")) + '</h3><div id="senFl">' + flHtml() + '</div></section>' : '') + '</div></div>';
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
         img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { img.parentNode.title = tt("senNoPhoto"); img.parentNode.innerHTML = ini(m); } });
       });
@@ -4517,12 +4534,22 @@ function openHx(kind, from, opts) {
     function load() {
       if (!VOTES_TERMS[S.term] || !window.BateySupabase || !BateySupabase.memberVotes) { if (VOTES_TERMS[S.term]) S.err = true; return; }
       var my = S, t = +S.term;
-      BateySupabase.memberVotes(S.name, "senate", t + "-01-01", (t + 4) + "-01-01").then(function (rows) { if (S !== my) return; my.rows = rows; render(); }, function () { if (S !== my) return; my.err = true; render(); });
+      BateySupabase.memberVotes(S.name, S.ch, t + "-01-01", (t + 4) + "-01-01").then(function (rows) {
+        if (S !== my) return;
+        // Quien llegó al escaño a mitad del cuatrienio (p. ej., por elección especial) no figura en las
+        // votaciones de antes: se omiten las que tienen votos individuales leídos pero ninguno suyo,
+        // anteriores a su primera votación registrada.
+        var first = rows.filter(function (r) { return r.vote; }).map(function (r) { return r.date; }).sort()[0];
+        // (y también las sin votos leídos de esas mismas fechas o antes: aún no ocupaba el escaño).
+        var cut = first ? rows.filter(function (r) { return r.date < first && !r.vote && r.nind > 0; }).map(function (r) { return r.date; }).sort().pop() : null;
+        if (cut) { my.since = first; rows = rows.filter(function (r) { return r.date > cut; }); }
+        my.rows = rows; render();
+      }, function () { if (S !== my) return; my.err = true; render(); });
       // Leyes de su autoría: se dibuja solo su sección (no se pierde lo escrito en el buscador de votaciones)
       var au = function () { var b = el && el.querySelector("#senAu"); if (b && S === my) b.innerHTML = auHtml(); };
       if (BateySupabase.authored) BateySupabase.authored(S.name).then(function (L) { my.au = L; au(); }, function () { my.auErr = true; au(); });
       var fl = function () { var b = el && el.querySelector("#senFl"); if (b && S === my) b.innerHTML = flHtml(); };
-      if (BateySupabase.filed) BateySupabase.filed(S.name).then(function (L) { my.fl = L; fl(); }, function () { my.flErr = true; fl(); });
+      if (S.ch === "senate" && BateySupabase.filed) BateySupabase.filed(S.name).then(function (L) { my.fl = L; fl(); }, function () { my.flErr = true; fl(); });
     }
     // La ley que salió de la medida: abre su PDF oficial en el visor (o su ficha en SUTRA si aún no hay copia)
     function openLaw(b) {
@@ -4542,7 +4569,7 @@ function openHx(kind, from, opts) {
       el.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null; if (!t) return;
         if (t.closest("[data-senx]")) { close(true); return; }
-        var o = t.closest("[data-sen]"); if (o) { open(o.dataset.sent || S.term, o.dataset.sen); return; }
+        var o = t.closest("[data-sen]"); if (o) { open(o.dataset.sent || S.term, o.dataset.sen, false, o.dataset.sench || S.ch); return; }
         var v = t.closest("[data-senv]"); if (v) { S.v = v.dataset.senv === S.v ? "all" : v.dataset.senv; S.n = PAGE; el.querySelectorAll("[data-senv]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.senv === S.v)); }); refreshList(); return; }
         if (t.closest("[data-senmore]")) { S.n += PAGE; refreshList(); return; }
         if (t.closest("[data-senflmore]")) { S.fn += PAGE; var fb = el.querySelector("#senFlL"); if (fb) fb.innerHTML = flListHtml(); return; }
@@ -4561,12 +4588,13 @@ function openHx(kind, from, opts) {
       el.addEventListener("keydown", function (e) { if (e.key === "Escape" && !document.querySelector(".docv:not([hidden])")) { e.preventDefault(); close(true); } });
     }
     // Abre la pantalla; fromHash = viene de la dirección (no se vuelve a escribir en el historial)
-    function open(term, name, fromHash) {
-      var m = find(term, name); if (!m) return false;
+    function open(term, name, fromHash, ch) {
+      ch = chOf(ch);
+      var m = find(term, name, ch); if (!m) return false;
       ensureEl();
       var wasOpen = !!S;
-      S = { term: String(term), name: m.name, rows: null, err: false, q: "", v: "all", div: false, n: PAGE, au: null, auErr: false, an: 10, fl: null, flErr: false, fn: 10, fq: "", fk: "all", fs: "all" };
-      if (!fromHash) { var h = hashOf(S.term, m); try { if (wasOpen) history.replaceState({ sen: 1 }, "", h); else history.pushState({ sen: 1 }, "", h); } catch (x) {} }
+      S = { ch: ch, term: String(term), name: m.name, rows: null, err: false, q: "", v: "all", div: false, n: PAGE, au: null, auErr: false, an: 10, since: null, fl: null, flErr: false, fn: 10, fq: "", fk: "all", fs: "all" };
+      if (!fromHash) { var h = hashOf(S.term, m, ch); try { if (wasOpen) history.replaceState({ sen: 1 }, "", h); else history.pushState({ sen: 1 }, "", h); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render(); load();
       var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
@@ -4575,32 +4603,32 @@ function openHx(kind, from, opts) {
     }
     function close(user) {
       if (!el || el.hidden) return;
-      var back = S && { term: S.term, name: S.name };
+      var back = S && { term: S.term, name: S.name, ch: S.ch };
       el.hidden = true; el.innerHTML = ""; S = null; document.documentElement.classList.remove("sen-lock");
-      if (!user || !/^#gobierno\/senado\//.test(location.hash)) return;
+      if (!user || !/^#gobierno\/(senado|camara)\//.test(location.hash)) return;
       if (history.state && history.state.sen) { history.back(); return; }
-      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve al Senado,
-      // con el senador escogido, en vez de a la página principal
+      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve al Senado o
+      // a la Cámara, con el legislador escogido, en vez de a la página principal
       try { history.replaceState(null, "", "#gobierno"); } catch (x) {}
-      if (!HX && back && back.term === ELEC.term) toSenate(back.name);
+      if (!HX && back && back.term === ELEC.term) toChamber(back.ch, back.name);
     }
-    function toSenate(name) {
-      var m = find(ELEC.term, name), fr = document.querySelector('.hxbtn[data-hx="senate"]');
-      openHx("senate", fr, { noAnim: true });
+    function toChamber(ch, name) {
+      var k = CH[chOf(ch)].hx, m = find(ELEC.term, name, ch), fr = document.querySelector('.hxbtn[data-hx="' + k + '"]');
+      openHx(k, fr, { noAnim: true });
       if (HX && m) { var k = hxItemIndex(m); if (k >= 0) hxSelect({ t: "m", k: k }); }
     }
     function fromHash() {
-      var mm = /^#gobierno\/senado\/(\d{4})\/([^/]+)$/.exec(location.hash);
-      if (mm) { var nm = decodeURIComponent(mm[2]); if (!S || S.term !== mm[1] || slug(S.name) !== slug(nm)) open(mm[1], nm, true); return true; }
+      var mm = /^#gobierno\/(senado|camara)\/(\d{4})\/([^/]+)$/.exec(location.hash);
+      if (mm) { var ch = mm[1] === "camara" ? "house" : "senate", nm = decodeURIComponent(mm[3]); if (!S || S.ch !== ch || S.term !== mm[2] || slug(S.name) !== slug(nm)) open(mm[2], nm, true, ch); return true; }
       if (S) close(false);
       return false;
     }
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     window.addEventListener("hashchange", fromHash);
-    // Nombres de senadores en el resto de la página (mapa, listas, liderato): abren esta pantalla
+    // Nombres de senadores y representantes en el resto de la página (mapa, listas, liderato): abren esta pantalla
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-sen]"); if (!b || b.closest(".sen")) return;
-      if (open(b.dataset.sent || "2025", b.dataset.sen)) { e.preventDefault(); e.stopPropagation(); }
+      if (open(b.dataset.sent || "2025", b.dataset.sen, false, b.dataset.sench)) { e.preventDefault(); e.stopPropagation(); }
     }, true);
     return { open: open, close: close, fromHash: fromHash, isOpen: function () { return !!S; } };
   })();

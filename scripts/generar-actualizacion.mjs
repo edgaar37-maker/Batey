@@ -261,6 +261,19 @@ let otros = false;
   }
 }
 
+// --- Perfil oficial de los representantes (data/data.js y fotos; no va en la base) ----------
+{
+  const ruta = "data/fuentes/camara-representantes.json", ahora = actual(ruta);
+  let antes = null; try { antes = JSON.parse(execFileSync("git", ["show", `${BASE}:${ruta}`], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch { /* aún no existe en main */ }
+  if (ahora) {
+    const campos = (x) => JSON.stringify([x.telefonos, x.correos, x.comisiones, x.foto_url, x.partido, x.distrito]);
+    const viejo = new Map(((antes && antes.representantes) || []).map((x) => [x.url, campos(x)]));
+    const cambiados = ahora.representantes.filter((x) => viejo.get(x.url) !== campos(x));
+    if (cambiados.length) { otros = true; resumen.push(`- **Perfil oficial de ${n(cambiados.length, "representante", "representantes")}** cambió (contacto, comisión, foto, partido o distrito): ${cambiados.map((x) => `[${x.persona || x.nombre}](${x.url})`).join(", ")}`); }
+    for (const a of ahora.avisos || []) resumen.push(`- ⚠️ ${a}`);
+  }
+}
+
 // --- Migración ------------------------------------------------------------------------------
 const viejas = readdirSync(join(root, "supabase/migrations")).filter((f) => f.endsWith("_actualizacion_fuentes.sql"));
 const enBase = new Set(execFileSync("git", ["ls-tree", "--name-only", `${BASE}`, "supabase/migrations/"], { cwd: root, encoding: "utf8" }).split("\n").map((f) => f.split("/").pop()));

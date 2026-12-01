@@ -109,7 +109,7 @@ def perfil(url):
         cargo = plano(m.group(1)) if m else None
     # La foto oficial: la imagen destacada del perfil
     foto = None
-    k = h.find("theme-post-featured-image")
+    k = h.find("theme-post-featured-image", t0)
     if k > 0:
         m = re.search(r'(?is)<img[^>]+src="([^"]+/wp-content/uploads/[^"]+)"', h[k:k + 3000])
         foto = html.unescape(m.group(1)) if m else None

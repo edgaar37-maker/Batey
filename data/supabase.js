@@ -38,7 +38,7 @@
     M.members.forEach(function (m, i) { old[m.name] = m; order[m.name] = i; });
     var list = rows.map(function (r) {
       var name = r.people.full_name, prev = old[name] || {}, m = {};
-      ["url", "url_ok", "places", "note_en", "note_es", "foto", "contacto"].forEach(function (k) { if (prev[k] !== undefined) m[k] = prev[k]; });
+      ["url", "url_ok", "places", "note_en", "note_es", "foto", "contacto", "comisiones"].forEach(function (k) { if (prev[k] !== undefined) m[k] = prev[k]; });
       m.name = name;
       m.party = r.party_code === "IND" ? "Ind." : r.party_code;
       m.seat = SEAT[r.seat_type];
@@ -252,7 +252,7 @@
     if (rcCache[k]) return rcCache[k];
     var all = [];
     function page(off) {
-      return get("roll_calls?select=id,voted_on,outcome,yes_count,no_count,abstain_count,absent_count,note_es,note_en,sources(url)," +
+      return get("roll_calls?select=id,voted_on,outcome,yes_count,no_count,abstain_count,absent_count,note_es,note_en,sources(url),roll_call_votes(count)," +
         "measures(code,law_number,title_es,title_en,status_es,status_en),measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))" +
         "&chamber=eq." + chamber + "&voted_on=gte." + from + "&voted_on=lt." + to + "&order=voted_on.desc,id.desc&limit=1000&offset=" + off, fetchImpl)
         .then(function (r) { all = all.concat(r); return r.length === 1000 ? page(off + 1000) : all; });
@@ -275,7 +275,9 @@
           id: r.id, date: r.voted_on, outcome: r.outcome, code: m.code, law: m.law_number, title_es: m.title_es, title_en: m.title_en,
           status_es: m.status_es, status_en: m.status_en, event_es: d && d.title_es, event_en: d && d.title_en,
           count: { y: r.yes_count, n: r.no_count, a: r.abstain_count, x: r.absent_count }, note_es: r.note_es, note_en: r.note_en,
-          vote: mine[r.id] || null, doc: d, source: r.sources && r.sources.url
+          vote: mine[r.id] || null, doc: d, source: r.sources && r.sources.url,
+          // cuántos votos individuales se leyeron del PDF (0 = «sin registro individual» para todos)
+          nind: r.roll_call_votes && r.roll_call_votes[0] ? r.roll_call_votes[0].count : 0
         };
       });
     }).catch(function (e) { delete memberCache[k]; throw e; });

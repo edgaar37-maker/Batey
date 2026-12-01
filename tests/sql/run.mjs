@@ -230,6 +230,30 @@ await ok("el contacto de cada senador sale de su perfil oficial", async () => {
     if (!x || x.url !== m.contacto.u || JSON.stringify(x.correos) !== JSON.stringify(m.contacto.mail) || JSON.stringify(x.telefonos.map((t) => t.numero)) !== JSON.stringify(m.contacto.tel.map((t) => t.n))) throw new Error("no coincide: " + m.name);
   }
 });
+await ok("cada foto de representante sale del inventario de fotos oficiales", async () => {
+  const fotos = JSON.parse(readFileSync(join(root, "data/fuentes/documentos-fotos-camara.json"), "utf8")).documentos;
+  const ctx = {}; new Function("window", readFileSync(join(root, "data/data.js"), "utf8"))(ctx);
+  const usadas = Object.entries(ctx.PR_DATA.members).filter(([k]) => k.startsWith("house-"))
+    .flatMap(([k, M]) => M.members.filter((m) => m.foto).map((m) => ({ t: k.slice(6), m })));
+  eq(usadas.length, fotos.length, "fotos");
+  for (const { t, m } of usadas) {
+    const d = fotos.find((x) => x.ruta === m.foto.r);
+    if (!d || d.url !== m.foto.u || d.persona !== m.name || d.cuatrienio !== t || d.cuerpo !== "house" || !/^[0-9a-f]{64}$/.test(d.sha256) || !(d.bytes > 0)) throw new Error("no coincide: " + m.name);
+  }
+});
+// Representantes: contacto y comisiones tal como los leyó el lector de perfiles oficiales (camara.pr.gov)
+await ok("el contacto y la comisión de cada representante salen de su perfil oficial", async () => {
+  const C = JSON.parse(readFileSync(join(root, "data/fuentes/camara-representantes.json"), "utf8"));
+  const ctx = {}; new Function("window", readFileSync(join(root, "data/data.js"), "utf8"))(ctx);
+  const por = new Map(C.representantes.filter((x) => x.persona).map((x) => [x.persona, x]));
+  for (const m of ctx.PR_DATA.members["house-2025"].members) {
+    const x = por.get(m.name);
+    if (!x) { if (m.contacto || m.comisiones) throw new Error("sin perfil oficial: " + m.name); continue; }
+    const ct = m.contacto || { tel: [], mail: [], u: x.url };
+    if (m.url !== x.url || ct.u !== x.url || JSON.stringify(x.correos) !== JSON.stringify(ct.mail) || JSON.stringify(x.telefonos) !== JSON.stringify(ct.tel.map((t) => t.n))) throw new Error("no coincide: " + m.name);
+    if (JSON.stringify(x.comisiones.map((c) => c.comision)) !== JSON.stringify((m.comisiones || []).map((c) => c.n))) throw new Error("comisiones: " + m.name);
+  }
+});
 await ok("las leyes del cuatrienio tienen el PDF de la ley firmada (salvo 126-2025 y 128-2025, solo en Word en SUTRA)", async () => {
   const r = (await as(null, `select m.law_number from public.measures m where m.law_number is not null
     and not exists (select 1 from public.measure_documents d where d.measure_id = m.id and d.doc_type = 'law') order by 1`)).rows;

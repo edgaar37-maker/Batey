@@ -140,6 +140,10 @@ jobs:
         continue-on-error: true
         run: python3 scripts/senado_contactos.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/contactos.txt; exit ${PIPESTATUS[0]}
 
+      - name: "Cámara: perfil oficial de cada representante (contacto, comisión, foto)"
+        continue-on-error: true
+        run: python3 scripts/camara_representantes.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/representantes.txt; exit ${PIPESTATUS[0]}
+
       - name: "Cámara: sondeo de camara.pr.gov (solo informe)"
         continue-on-error: true
         run: |
@@ -175,7 +179,7 @@ jobs:
           {
             echo "## Qué cambia"
             echo
-            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, incluidos los autores de cada ley; Departamento de Estado y Senado, incluido el contacto de cada senador)."
+            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, incluidos los autores de cada ley; Departamento de Estado, Senado y Cámara, incluido el perfil oficial de cada senador y representante)."
             echo
             cat data/fuentes/.actualizacion/resumen.md
             echo

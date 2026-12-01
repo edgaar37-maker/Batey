@@ -1220,6 +1220,7 @@ html.sen-lock { overflow: hidden; }
 .sen-lb p { margin: 0; color: #F2F0EA; font-size: 13px; text-align: center; line-height: 1.4; max-width: 640px; cursor: default; }
 .sen-lb p b { display: block; font-size: 16px; font-weight: 600; }
 .sen-lb p a { color: #B9D3F5; }
+.sen-lb p span { display: block; }
 .sen-lb .sen-lbx { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: 12px; font-size: 15px; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.35); }
 @keyframes senLb { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sen-lb { animation: none; } }
@@ -4317,11 +4318,11 @@ function openHx(kind, from, opts) {
     // La misma pantalla sirve para la Cámara (#gobierno/camara/<cuatrienio>/<nombre>): T() usa la
     // versión «h_» de un texto cuando la ficha es de un representante.
     Object.assign(UI.es, { h_senEyebrow: "Cámara · {t}", h_senTerms: "En la Cámara:", h_senPhoto: "Foto: perfil oficial en camara.pr.gov", h_senMailOdd: "(así aparece en el perfil oficial; el dominio de la Cámara es camara.pr.gov)",
-      senPhZoom: "Ampliar la foto", senPhClose: "Cerrar",
+      senPhZoom: "Ampliar la foto", senPhClose: "Cerrar", senPhLatest: "Foto oficial más reciente ({b}, {t}).", senPhS: "Senado", senPhH: "Cámara",
       h_senVH: "Votaciones finales en la Cámara", senCom: "Preside", senComV: "Vicepreside", senSince: "Desde su primera votación registrada, el {d}.",
       senUNote: "En las votaciones «sin registro individual» no se pudo leer su voto del PDF oficial; el PDF está en cada una.", h_senUNote: "Algunas actas de votación de la Cámara son escaneadas y no siempre se puede leer el voto de cada representante. En esas aparece «Sin registro individual»; el PDF oficial está en cada una." });
     Object.assign(UI.en, { h_senEyebrow: "House · {t}", h_senTerms: "In the House:", h_senPhoto: "Photo: official profile at camara.pr.gov", h_senMailOdd: "(as shown on the official profile; the House domain is camara.pr.gov)",
-      senPhZoom: "Enlarge the photo", senPhClose: "Close",
+      senPhZoom: "Enlarge the photo", senPhClose: "Close", senPhLatest: "Most recent official photo ({b}, {t}).", senPhS: "Senate", senPhH: "House",
       h_senVH: "Final votes in the House", senCom: "Chairs", senComV: "Vice-chairs", senSince: "Since their first recorded vote, on {d}.",
       senUNote: "In votes with “no individual record” their vote could not be read from the official PDF; the PDF is attached to each one.", h_senUNote: "Some House roll-call records are scanned and each member's vote cannot always be read. Those show “No individual record”; the official PDF is attached to each one." });
     var PAGE = 25, VOTES_TERMS = { "2025": true }, el = null, S = null;
@@ -4335,12 +4336,37 @@ function openHx(kind, from, opts) {
     function hashOf(term, m, ch) { return "#gobierno/" + CH[chOf(ch)].hash + "/" + term + "/" + slug(m.name); }
     // Sin foto: iniciales sobre el color del partido
     function ini(m) { return '<span class="ini" style="background:' + pcol(m.party) + '">' + esc(m.name.split(/\s+/).filter(function (w) { return /^[A-ZÁÉÍÓÚÑ]/.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join("")) + '</span>'; }
+    // Misma persona en otro cuatrienio (o en el otro cuerpo): primero por su perfil oficial (la misma dirección,
+    // o la misma con el sufijo «-2» que añade el sitio, y del mismo partido); si no, por el nombre completo idéntico,
+    // en el mismo cuerpo y del mismo partido. Nunca por parecido: un homónimo se queda sin foto.
+    function pid(u) { var x = /camara\.pr\.gov\/team\/([^\/?#]+)/.exec(u || ""); if (x) return "camara:" + x[1].toLowerCase(); x = /senado\.pr\.gov\/(hon-[^\/?#]+)/.exec(u || ""); return x ? "senado:" + x[1].toLowerCase() : ""; }
+    function same(a, ach, b, bch) {
+      if (a === b) return true;
+      var ia = pid(a.url), ib = pid(b.url);
+      if (ia && ia === ib) return true;
+      if (ia && ib && a.party === b.party && ia.replace(/-\d+$/, "") === ib.replace(/-\d+$/, "")) return true;
+      return ach === bch && a.party === b.party && fold(a.name) === fold(b.name);
+    }
+    // Foto oficial más reciente de la persona: la del cuatrienio más nuevo en que hay una cargada.
+    function fotoOf(m, ch) {
+      var best = null;
+      Object.keys(D.members).forEach(function (k) {
+        var g = /^(senate|house)-(\d{4})$/.exec(k); if (!g) return;
+        D.members[k].members.forEach(function (o) {
+          if (o.foto && o.foto.r && same(m, ch, o, g[1]) && (!best || g[2] > best.t || (g[2] === best.t && g[1] === ch && best.ch !== ch))) best = { f: o.foto, ch: g[1], t: g[2], own: o === m };
+        });
+      });
+      return best;
+    }
+    function phSrc(p) { return tt(p.ch === "house" ? "h_senPhoto" : "senPhoto"); }
     function photo(m) {
-      var f = m.foto;
-      if (!f) return '<figure class="sen-ph"><div class="ph" title="' + esc(tt("senNoPhoto")) + '">' + ini(m) + '</div></figure>';
-      var r2 = BateySupabase.config.docs + "/" + f.r.split("/").map(encodeURIComponent).join("/");
+      var p = fotoOf(m, S.ch);
+      if (!p) return '<figure class="sen-ph"><div class="ph" title="' + esc(tt("senNoPhoto")) + '">' + ini(m) + '</div></figure>';
+      var f = p.f, r2 = BateySupabase.config.docs + "/" + f.r.split("/").map(encodeURIComponent).join("/");
       // Copia exacta en R2; si aún no está allí, la del perfil oficial; si tampoco, las iniciales.
-      return '<figure class="sen-ph"><div class="ph"><button type="button" class="sen-phb" data-senph aria-label="' + esc(tt("senPhZoom") + ": " + m.name) + '"><img src="' + esc(r2) + '" data-alt="' + esc(f.u) + '" alt="' + esc(m.name) + '" title="' + esc(T("senPhoto")) + '" loading="lazy" decoding="async"></button></div></figure>';
+      // Si la foto es de otro cuatrienio (o del otro cuerpo), se dice debajo.
+      var cap = p.own ? "" : '<figcaption>' + esc(tt("senPhLatest", { b: tt(p.ch === "house" ? "senPhH" : "senPhS"), t: termLbl(p.t) })) + '</figcaption>';
+      return '<figure class="sen-ph"><div class="ph"><button type="button" class="sen-phb" data-senph aria-label="' + esc(tt("senPhZoom") + ": " + m.name) + '"><img src="' + esc(r2) + '" data-alt="' + esc(f.u) + '" alt="' + esc(m.name) + '" title="' + esc(phSrc(p)) + '" loading="lazy" decoding="async"></button></div>' + cap + '</figure>';
     }
     function card(term, m) {
       var es = lang === "es", ch = S.ch, s = '<section class="sen-card">' + photo(m) + '<div><h2 id="senT">' + esc(m.name) + '</h2><p class="sen-pty"><i class="sw" style="background:' + pcol(m.party) + '"></i>' + esc(pname(m.party)) + '</p></div><dl class="hxdl">';
@@ -4532,9 +4558,10 @@ function openHx(kind, from, opts) {
     var lb = null;
     function lbOpen(btn) {
       var img = btn.querySelector("img"), m = S && find(S.term, S.name, S.ch); if (!img || !m || lb) return;
+      var pf = fotoOf(m, S.ch);
       lb = document.createElement("div"); lb.className = "sen-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", m.name);
       lb.innerHTML = '<button type="button" class="btn sm sen-lbx" data-senlbx>' + esc(tt("senPhClose")) + ' &times;</button><img src="' + esc(img.currentSrc || img.src) + '" alt="' + esc(m.name) + '">' +
-        '<p><b>' + esc(m.name) + '</b>' + (m.foto && m.foto.u ? '<a href="' + esc(m.foto.u) + '" target="_blank" rel="noopener">' + esc(T("senPhoto")) + ' &#8599;</a>' : esc(T("senPhoto"))) + '</p>';
+        '<p><b>' + esc(m.name) + '</b>' + (pf && pf.f.u ? '<a href="' + esc(pf.f.u) + '" target="_blank" rel="noopener">' + esc(phSrc(pf)) + ' &#8599;</a>' : '') + (pf && !pf.own ? '<span>' + esc(tt("senPhLatest", { b: tt(pf.ch === "house" ? "senPhH" : "senPhS"), t: termLbl(pf.t) })) + '</span>' : '') + '</p>';
       lb.addEventListener("click", function (e) { if (e.target.closest("img, p") && !e.target.closest("[data-senlbx]")) return; lbClose(true); });
       el.appendChild(lb); lb.querySelector("[data-senlbx]").focus({ preventScroll: true });
       try { history.pushState({ sen: 1, senph: 1 }, "", location.href); } catch (x) {}

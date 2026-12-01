@@ -1,11 +1,11 @@
 Clave de Congress.gov: DEMO_KEY (límite bajo)
 ✓ Pablo José Hernández Rivera: perfil de Congress.gov (Pablo José Hernández); {'autor': 33, 'coautor': 229}
 ✓ Pablo José Hernández Rivera: Clerk: 1419 Longworth House Office Building, Washington, DC 20515-5401 · (202) 225-2615 · 2 comisiones
-✓ Pablo José Hernández Rivera: oficina en Puerto Rico: {'direccion': 'Centro de Bellas Artes, Calle Padial, esquina Calle Ruiz Belvis, Caguas, PR, 00725', 'telefono': '(787) 230-7959', 'url': 'https://hernandez.house.gov/contact/office-locations'}
+✓ Pablo José Hernández Rivera: oficina en Puerto Rico: {'direccion': 'Centro de Bellas Artes, Calle Padial, esquina Calle Ruiz Belvis, Caguas, PR 00725', 'telefono': '(787) 230-7959', 'url': 'https://hernandez.house.gov/contact/office-locations'}
 ✓ Pablo José Hernández Rivera: 33 medidas como autor, 229 como coautor
 ✓ Jorge Luis Córdova Díaz: perfil de Congress.gov (Jorge Córdova Díaz); {'autor': None, 'coautor': None}
 ✓ Baltasar Corrada del Río: perfil de Congress.gov (Baltasar Corrada); {'autor': 83, 'coautor': 1669}
-✗ Baltasar Corrada del Río: medidas: https://api.congress.gov/v3/member/C000788/cosponsored-legislation?limit=250&offset=1250&format=json&
+✗ Baltasar Corrada del Río: medidas: https://api.congress.gov/v3/member/C000788/cosponsored-legislation?limit=250&offset=1000&format=json&
 ✗ Jaime B. Fuster: perfil de Congress.gov: ya se alcanzó el límite
 ✗ Jaime B. Fuster: medidas: ya se alcanzó el límite
 ✗ Antonio J. Colorado: perfil de Congress.gov: ya se alcanzó el límite

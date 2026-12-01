@@ -348,7 +348,7 @@
    ],
    "comisiones_url": "https://clerk.house.gov/xml/lists/MemberData.xml",
    "puerto_rico": {
-    "direccion": "Centro de Bellas Artes, Calle Padial, esquina Calle Ruiz Belvis, Caguas, PR, 00725",
+    "direccion": "Centro de Bellas Artes, Calle Padial, esquina Calle Ruiz Belvis, Caguas, PR 00725",
     "telefono": "(787) 230-7959",
     "url": "https://hernandez.house.gov/contact/office-locations"
    },
@@ -367,7 +367,7 @@
   {
    "id": "corrada",
    "fuente": "congress.gov medidas",
-   "error": "https://api.congress.gov/v3/member/C000788/cosponsored-legislation?limit=250&offset=1250&format=json&"
+   "error": "https://api.congress.gov/v3/member/C000788/cosponsored-legislation?limit=250&offset=1000&format=json&"
   },
   {
    "id": "fuster",

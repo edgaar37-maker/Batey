@@ -258,6 +258,7 @@ def oficina_pr(sitio):
             x = TEL.search(m.group(2))
             d = re.sub(r"\s*¶\s*", ", ", m.group(1)).strip(" ,")
             d = re.sub(r",\s*,", ",", re.sub(r"\s+", " ", d))
+            d = re.sub(r"\b(PR|Puerto Rico),\s*(00\d{3})", r"\1 \2", d)
             return {"direccion": d, "telefono": f"({x.group(1)}) {x.group(2)}-{x.group(3)}", "url": base + ruta}
         i = t.upper().find("PUERTO RICO")
         if i >= 0:

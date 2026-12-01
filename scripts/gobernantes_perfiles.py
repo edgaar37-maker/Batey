@@ -109,8 +109,11 @@ def fortaleza():
     """Gobernante en funciones según La Fortaleza: nombre, foto y contacto de la oficina."""
     h = bajar(BIO)
     t = plano(h)
-    m = re.search(r"Biograf[íi]a de la? Gobernador[a]?\s+(.+?)\s+Gobernador[a]? de Puerto Rico", t)
-    nombre = m.group(1).strip() if m else None
+    # El título «Biografía de la Gobernadora <nombre> Gobernadora de Puerto Rico» (el menú también
+    # dice «Biografía de la Gobernadora»: se toma la coincidencia más corta)
+    m = sorted(re.findall(r"Biograf[íi]a de la? Gobernador[a]?\s+(.+?)\s+Gobernador[a]? de Puerto Rico", t), key=len)
+    m = [x for x in (re.split(r"Biograf[íi]a de la? Gobernador[a]?\s+", y)[-1] for y in m) if len(x) < 80]
+    nombre = m[0].strip() if m else None
     # La foto va como fondo de «.gobernadora_bust» (o «gobernador_bust») en la hoja de estilo del sitio
     foto = None
     for css in re.findall(r'<link[^>]+href="([^"]+\.css)"', h):

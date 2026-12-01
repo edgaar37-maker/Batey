@@ -1,0 +1,106 @@
+{
+ "fuente": "Foto de quien gobierna hoy en La Fortaleza (fortaleza.pr.gov); retrato de cada exgobernador en su perfil de la Asociación Nacional de Gobernadores (nga.org)",
+ "consultado": "2026-12-01",
+ "nota": "Una fila por persona (Pedro Pierluisi tiene una sola foto para sus dos periodos). Una foto guardada no se reemplaza: si la fuente cambia de foto, se informa para revisarla.",
+ "documentos": [
+  {
+   "persona": "Pedro Rosselló",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://www.nga.org/wp-content/uploads/2018/11/Pedro_Rossello.jpg",
+   "archivo": "Pedro_Rossello.jpg",
+   "ruta": "personas/gobernantes/pedro-rossello-3ad81bb7.jpg",
+   "sha256": "3ad81bb77c8fda737be153dd12689b4be949bad0c0916f500acb7edcc9ab93d7",
+   "bytes": 15760,
+   "perfil": "https://www.nga.org/governor/pedro-rossello/"
+  },
+  {
+   "persona": "Sila M. Calderón",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://www.nga.org/wp-content/uploads/2018/11/Puerto_Rican_Governor_Sila_Calderon_at_the_Pentagon_Feb_27_2001.jpg",
+   "archivo": "Puerto_Rican_Governor_Sila_Calderon_at_the_Pentagon_Feb_27_2001.jpg",
+   "ruta": "personas/gobernantes/sila-m-calderon-ba5dbbd6.jpg",
+   "sha256": "ba5dbbd6c231cd95c1528338b25e9fec9d026dbe35be361a4dccccefd7cde901",
+   "bytes": 281830,
+   "perfil": "https://www.nga.org/governor/sila-m-calderon/"
+  },
+  {
+   "persona": "Aníbal Acevedo Vilá",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://www.nga.org/wp-content/uploads/2018/11/Anibal_Acevedo_Vila.jpg",
+   "archivo": "Anibal_Acevedo_Vila.jpg",
+   "ruta": "personas/gobernantes/anibal-acevedo-vila-7313328c.jpg",
+   "sha256": "7313328cbf441fd6c379305dbc297e972be9f4e88687ebce392d770fc2fdb0ec",
+   "bytes": 19590,
+   "perfil": "https://www.nga.org/governor/anibal-acevedo-vila/"
+  },
+  {
+   "persona": "Luis G. Fortuño",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://www.nga.org/wp-content/uploads/2018/11/Luis_Fortuno.jpg",
+   "archivo": "Luis_Fortuno.jpg",
+   "ruta": "personas/gobernantes/luis-g-fortuno-24b4b46e.jpg",
+   "sha256": "24b4b46eff9d18cedfc8d835a76aea81ca800b3519b6efd7d011959c03056eae",
+   "bytes": 304421,
+   "perfil": "https://www.nga.org/governor/luis-g-fortuno/"
+  },
+  {
+   "persona": "Alejandro García Padilla",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://www.nga.org/wp-content/uploads/2018/11/AlejandroGarciaPadillaretratooficial.jpg",
+   "archivo": "AlejandroGarciaPadillaretratooficial.jpg",
+   "ruta": "personas/gobernantes/alejandro-garcia-padilla-31c3ac46.jpg",
+   "sha256": "31c3ac467ad7aa2b52a91fa2096bff58de18136c58dba6947e5c2a82096c07ec",
+   "bytes": 323579,
+   "perfil": "https://www.nga.org/governor/alejandro-garcia-padilla/"
+  },
+  {
+   "persona": "Ricardo Rosselló",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://www.nga.org/wp-content/uploads/2018/10/Rossello_Ricardo_AIF2018.png",
+   "archivo": "Rossello_Ricardo_AIF2018.png",
+   "ruta": "personas/gobernantes/ricardo-rossello-280e1037.png",
+   "sha256": "280e1037ed06fc46794f7e429d7bd102222bcc587473ccb9dfd9726e3f952843",
+   "bytes": 100336,
+   "perfil": "https://www.nga.org/governor/ricardo-rossello/"
+  },
+  {
+   "persona": "Pedro Pierluisi",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://www.nga.org/wp-content/uploads/2021/01/Governor_Pierluisi_Apr2023_square.jpg",
+   "archivo": "Governor_Pierluisi_Apr2023_square.jpg",
+   "ruta": "personas/gobernantes/pedro-pierluisi-d88c76a6.jpg",
+   "sha256": "d88c76a6089bfc4481d0e24323e6bb8326abea4a2b03933c03aab3a49b4e1df8",
+   "bytes": 1061978,
+   "perfil": "https://www.nga.org/governor/pedro-pierluisi/"
+  },
+  {
+   "persona": "Wanda Vázquez Garced",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://www.nga.org/wp-content/uploads/2019/09/Wandavazquezgarced.jpg",
+   "archivo": "Wandavazquezgarced.jpg",
+   "ruta": "personas/gobernantes/wanda-vazquez-garced-e15c35db.jpg",
+   "sha256": "e15c35dbd8b87cb5eab3f46e1952bd3ffb282365e52b7c8997b115c841499a6e",
+   "bytes": 75210,
+   "perfil": "https://www.nga.org/governor/wanda-vazquez/"
+  },
+  {
+   "persona": "Jenniffer González Colón",
+   "cuerpo": "governor",
+   "tipo": "photo",
+   "url": "https://cdn.prod.website-files.com/6078c37d5979559c7a2e362b/6a74d941b7b853817b71f317_Foto Gobernadora.jpg",
+   "archivo": "6a74d941b7b853817b71f317_Foto Gobernadora.jpg",
+   "ruta": "personas/gobernantes/jenniffer-gonzalez-colon-b41d21d3.jpg",
+   "sha256": "b41d21d36d4950eb6f4e3794861da477eeb060505d7e809bf7066ecd57b86873",
+   "bytes": 1530231,
+   "perfil": "https://www.fortaleza.pr.gov/gobernadora"
+  }
+ ]
+}

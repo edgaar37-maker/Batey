@@ -1,0 +1,34 @@
+name: Ficha de cada gobernante
+
+# Lee la foto y el contacto de quien gobierna hoy en fortaleza.pr.gov y el retrato de cada
+# exgobernador (1993 en adelante) en su perfil de nga.org (GitHub sí alcanza ambos), con la huella
+# SHA-256 de cada foto. Sube el resultado como commit a la misma rama para revisarlo en la PR.
+# No usa secretos ni escribe en la base; las fotos van a R2 al fusionar (documentos.yml).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**", "datos/**", "fase-*/**"]
+    paths: ["scripts/gobernantes_perfiles.py", ".github/workflows/gobernantes.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gobernantes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  perfiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer La Fortaleza y los perfiles de nga.org
+        run: python3 scripts/gobernantes_perfiles.py --aplicar | tee data/fuentes/gobernantes-registro.txt; exit ${PIPESTATUS[0]}
+      - name: Subir el resultado a la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/gobernantes.json data/fuentes/documentos-fotos-gobernantes.json data/fuentes/gobernantes-registro.txt data/data.js
+          git commit -m "Ficha de cada gobernante (fortaleza.pr.gov y nga.org)" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

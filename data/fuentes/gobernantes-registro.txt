@@ -1,0 +1,12 @@
+✓ Jenniffer González Colón (fortaleza): foto sí
+✓ Pedro Rosselló (nga): foto sí
+✓ Sila M. Calderón (nga): foto sí
+✓ Aníbal Acevedo Vilá (nga): foto sí
+✓ Luis G. Fortuño (nga): foto sí
+✓ Alejandro García Padilla (nga): foto sí
+✓ Ricardo Rosselló (nga): foto sí
+✓ Pedro Pierluisi (nga): foto sí
+✓ Wanda Vázquez Garced (nga): foto sí
+✓ Pedro Pierluisi (nga): foto sí
+10 gobernantes, 0 con error, 0 fotos nuevas
+data/data.js: perfil de 10 gobernantes, 9 fotos

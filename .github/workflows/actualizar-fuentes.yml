@@ -9,6 +9,8 @@ name: Actualizar fuentes oficiales
 #   · Departamento de Estado: listado de órdenes ejecutivas (nuevas y cambios de estatus) y su PDF.
 #   · Senado: calendario de vistas públicas y sesiones (eventos nuevos, cambiados o retirados) y el
 #     PDF de cada sesión (Orden de los Asuntos y Calendario de Órdenes Especiales del Día).
+#   · Gobernación: foto y contacto de quien gobierna (fortaleza.pr.gov) y retrato de cada
+#     exgobernador desde 1993 (nga.org). Una foto guardada nunca se reemplaza.
 #   · Cámara: por ahora solo un sondeo de camara.pr.gov (qué responde y en qué formato), que queda
 #     en el resumen de la corrida; no cambia datos ni abre avisos.
 # Todo PDF nuevo se descarga del original y se verifica con su huella SHA-256. Un PDF que cambió
@@ -150,6 +152,10 @@ jobs:
         continue-on-error: true
         run: python3 scripts/camara_representantes.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/representantes.txt; exit ${PIPESTATUS[0]}
 
+      - name: "Gobernación: foto y contacto de quien gobierna (fortaleza.pr.gov) y retrato de cada exgobernador (nga.org)"
+        continue-on-error: true
+        run: python3 scripts/gobernantes_perfiles.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/gobernantes.txt; exit ${PIPESTATUS[0]}
+
       - name: "Cámara: sondeo de camara.pr.gov (solo informe)"
         continue-on-error: true
         run: |
@@ -185,7 +191,7 @@ jobs:
           {
             echo "## Qué cambia"
             echo
-            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, incluidos los autores de cada ley y las medidas de cada senador; Departamento de Estado, Senado y Cámara, incluido el perfil oficial de cada senador y representante)."
+            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, incluidos los autores de cada ley y las medidas de cada senador; Departamento de Estado, Senado y Cámara, incluido el perfil oficial de cada senador y representante; La Fortaleza y nga.org para la ficha de cada gobernante)."
             echo
             cat data/fuentes/.actualizacion/resumen.md
             echo

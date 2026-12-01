@@ -274,6 +274,20 @@ let otros = false;
   }
 }
 
+// --- Ficha de cada gobernante (data/data.js y fotos; no va en la base) ------------------------
+{
+  const ruta = "data/fuentes/gobernantes.json", ahora = actual(ruta);
+  let antes = null; try { antes = JSON.parse(execFileSync("git", ["show", `${BASE}:${ruta}`], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch { /* aún no existe en main */ }
+  if (ahora) {
+    const ct = (c) => JSON.stringify(c && [c.telefonos, c.correos, c.direccion]);
+    if (antes && ct(ahora.contacto) !== ct(antes.contacto)) { otros = true; resumen.push(`- **Contacto de la Oficina de la Gobernación** cambió en [fortaleza.pr.gov](${ahora.contacto.url})`); }
+    const viejo = new Map(((antes && antes.gobernantes) || []).map((x) => [x.id, x.foto_url]));
+    const cambiados = ahora.gobernantes.filter((x) => viejo.get(x.id) !== x.foto_url);
+    if (cambiados.length) { otros = true; resumen.push(`- **Foto de ${n(cambiados.length, "gobernante", "gobernantes")}** nueva o distinta en la fuente: ${cambiados.map((x) => `[${x.persona}](${x.url})`).join(", ")}`); }
+    for (const a of ahora.avisos || []) resumen.push(`- ⚠️ ${a}`);
+  }
+}
+
 // --- Migración ------------------------------------------------------------------------------
 const viejas = readdirSync(join(root, "supabase/migrations")).filter((f) => f.endsWith("_actualizacion_fuentes.sql"));
 const enBase = new Set(execFileSync("git", ["ls-tree", "--name-only", `${BASE}`, "supabase/migrations/"], { cwd: root, encoding: "utf8" }).split("\n").map((f) => f.split("/").pop()));

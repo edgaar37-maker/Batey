@@ -71,7 +71,8 @@ CLAVE = os.environ.get("CONGRESS_API_KEY") or "DEMO_KEY"
 
 # Comisionados residentes desde 1946 (los cuatrienios que cubre la app empiezan en 1949).
 # Partido local (PPD/PNP), caucus en la Cámara federal y fechas del cargo: ya estaban en la app
-# (index.html, lista RCS) y coinciden con el Directorio biográfico del Congreso.
+# (antes en index.html, lista RCS; ahora en data/data.js, commissioners) y coinciden con el
+# Directorio biográfico del Congreso.
 COMISIONADOS = [
     ("fernos-isern", "F000087", "Antonio Fernós-Isern", "PPD", "D", "1946-09-11", "1965-01-03"),
     ("polanco-abreu", "P000405", "Santiago Polanco-Abreu", "PPD", "D", "1965-01-03", "1969-01-03"),
@@ -101,6 +102,8 @@ EDIFICIO = {"CHOB": "Cannon House Office Building", "LHOB": "Longworth House Off
 
 # Congress.gov no tiene perfil ni medidas de estos (respondió 404): no se consultan
 SIN_API = {"F000087", "P000405"}
+# Congress.gov tiene el perfil, pero no las medidas (su registro de autores empieza en 1973)
+SIN_MEDIDAS = {"C000775"}
 
 
 class Limite(Exception):
@@ -243,13 +246,19 @@ def oficina_pr(sitio):
     base = sitio.rstrip("/")
     for ruta in ("/contact/office-locations", "/contact/offices", "/contact", "/offices", ""):
         try:
-            t = plano(bajar(base + ruta, intentos=2))
+            h = bajar(base + ruta, intentos=2)
         except Exception:
             continue
+        # Cada línea de la dirección (párrafo o salto <br>) se separa con «, »
+        h = re.sub(r"(?i)<br\s*/?>|</(?:p|div|li|span|h\d)>", " ¶ ", h)
+        t = plano(h)
+        t = re.sub(r"\s*¶\s*(?:¶\s*)*", " ¶ ", t)
         # Un bloque que termina en un código postal de Puerto Rico (006xx–009xx) seguido de un teléfono 787/939
-        for m in re.finditer(r"(?:PUERTO RICO|Puerto Rico Office|PUERTO RICO OFFICE|SAN JUAN)\s+(.{8,160}?,?\s*(?:PR|Puerto Rico)\s+00[6-9]\d\d(?:-\d{4})?)\s*(?:Phone|Tel[^:]*)?:?\s*(\(?(?:787|939)\)?[\s.\-]?\d{3}[\s.\-]?\d{4})", t):
+        for m in re.finditer(r"(?:PUERTO RICO|Puerto Rico Office|PUERTO RICO OFFICE|SAN JUAN)\s*¶?\s*(.{8,160}?,?\s*(?:PR|Puerto Rico)\s+00[6-9]\d\d(?:-\d{4})?)\s*¶?\s*(?:Phone|Tel[^:]*)?:?\s*(\(?(?:787|939)\)?[\s.\-]?\d{3}[\s.\-]?\d{4})", t):
             x = TEL.search(m.group(2))
-            return {"direccion": re.sub(r"\s+", " ", m.group(1)).strip(), "telefono": f"({x.group(1)}) {x.group(2)}-{x.group(3)}", "url": base + ruta}
+            d = re.sub(r"\s*¶\s*", ", ", m.group(1)).strip(" ,")
+            d = re.sub(r",\s*,", ",", re.sub(r"\s+", " ", d))
+            return {"direccion": d, "telefono": f"({x.group(1)}) {x.group(2)}-{x.group(3)}", "url": base + ruta}
     return None
 
 
@@ -353,7 +362,7 @@ def main():
             except Exception:
                 pass
         # Medidas: quien ocupa el cargo, siempre; los anteriores, solo si faltan
-        if bio not in SIN_API and (fin is None or bio not in med):
+        if bio not in SIN_API and bio not in SIN_MEDIDAS and (fin is None or bio not in med):
             try:
                 if limite:
                     raise Limite("ya se alcanzó el límite")

@@ -95,24 +95,30 @@ CORREO = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 CARGO_COMISION = re.compile(r"^(President[ea]|Vicepresident[ea]|Vice-?president[ea])$", re.I)
 
 
+TITULO = 'data-widget_type="theme-post-title'
+FOTO = 'data-widget_type="theme-post-featured-image'
+
+
 def perfil(url):
     h = bajar(url)
-    t0 = max(h.find("theme-post-title"), 0)
+    t0 = max(h.find(TITULO), 0)
     nombre = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", h[t0:])
     nombre = plano(nombre.group(1)) if nombre else None
     # El cargo es el h2 que sigue al nombre, antes de la foto (no todos tienen cargo)
     cargo = None
     if nombre:
         i = h.find("</h1>", t0)
-        j = h.find("theme-post-featured-image", i)
+        j = h.find(FOTO, i)
         m = re.search(r"(?is)<h2[^>]*>(.*?)</h2>", h[i:j if j > 0 else i + 3000])
         cargo = plano(m.group(1)) if m else None
     # La foto oficial: la imagen destacada del perfil
     foto = None
-    k = h.find("theme-post-featured-image", t0)
+    k = h.find(FOTO, t0)
     if k > 0:
-        m = re.search(r'(?is)<img[^>]+src="([^"]+/wp-content/uploads/[^"]+)"', h[k:k + 3000])
+        m = re.search(r'(?is)<img[^>]+?(?:data-src|src)="(https?://[^"]+/wp-content/uploads/[^"]+)"', h[k:k + 6000])
         foto = html.unescape(m.group(1)) if m else None
+    if not foto:
+        print('  (sin foto en el perfil: ' + ('sin bloque de foto' if k < 0 else re.sub(r'\s+', ' ', h[k:k + 500])) + ')')
     # Los datos: <div class="diputado-info"><p><strong>Etiqueta:</strong> valor</p>…
     info = re.search(r'(?is)<div class="diputado-info">(.*?)(?:<div class="social-links"|</div>)', h)
     bloque = info.group(1) if info else ""

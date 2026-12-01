@@ -4,7 +4,8 @@ name: Actualizar fuentes oficiales
 #   · SUTRA (Oficina de Servicios Legislativos): listado de leyes aprobadas del cuatrienio,
 #     el PDF de cada ley nueva, sus votaciones finales (con el voto de cada legislador), sus
 #     autores y coautores (pestaña «Autores» de la ficha de la medida) y el OCR de la ley para
-#     poder citarla.
+#     poder citarla; además, todas las medidas que presentó cada senador (página del legislador
+#     y ficha de cada medida: etapa y último evento).
 #   · Departamento de Estado: listado de órdenes ejecutivas (nuevas y cambios de estatus) y su PDF.
 #   · Senado: calendario de vistas públicas y sesiones (eventos nuevos, cambiados o retirados) y el
 #     PDF de cada sesión (Orden de los Asuntos y Calendario de Órdenes Especiales del Día).
@@ -99,6 +100,11 @@ jobs:
         continue-on-error: true
         run: python3 scripts/sutra_autores.py ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/autores.txt; exit ${PIPESTATUS[0]}
 
+      - name: "SUTRA: medidas de cada senador (nuevas, con eventos recientes y las del turno del día)"
+        id: medidas
+        continue-on-error: true
+        run: python3 scripts/sutra_medidas_senado.py ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/medidas.txt; exit ${PIPESTATUS[0]}
+
       - name: Herramientas de PDF y OCR
         if: steps.nuevas.outputs.votos != '' || steps.nuevas.outputs.pdf == '1' || steps.modo.outputs.completo == '1'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa >/dev/null
@@ -179,7 +185,7 @@ jobs:
           {
             echo "## Qué cambia"
             echo
-            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, incluidos los autores de cada ley; Departamento de Estado, Senado y Cámara, incluido el perfil oficial de cada senador y representante)."
+            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, incluidos los autores de cada ley y las medidas de cada senador; Departamento de Estado, Senado y Cámara, incluido el perfil oficial de cada senador y representante)."
             echo
             cat data/fuentes/.actualizacion/resumen.md
             echo
@@ -215,6 +221,7 @@ jobs:
           LEYES: ${{ steps.leyes.outcome }}
           VOTOS: ${{ steps.votos.outcome }}
           AUTORES: ${{ steps.autores.outcome }}
+          MEDIDAS: ${{ steps.medidas.outcome }}
           OCR: ${{ steps.ocr.outcome }}
           ORDENES: ${{ steps.ordenes.outcome }}
           SENADO: ${{ steps.senado.outcome }}
@@ -227,6 +234,7 @@ jobs:
           [ "$LEYES" = "failure" ] && fallas="$fallas\n- SUTRA no respondió o su listado de leyes vino incompleto o con otro formato (no se cambió nada de las leyes)."
           [ "$VOTOS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al buscar las votaciones de las leyes nuevas."
           [ "$AUTORES" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer los autores de las leyes (se conservan los que ya estaban)."
+          [ "$MEDIDAS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer las medidas de los senadores (se conservan las que ya estaban)."
           [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
           [ "$SENADO" = "failure" ] && fallas="$fallas\n- El Senado (senado.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario), o no se pudo bajar algún PDF de sesión (se vuelve a intentar en la próxima revisión)."

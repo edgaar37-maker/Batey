@@ -243,6 +243,40 @@
     return authoredCache[name];
   }
 
+  // Todas las medidas en las que un senador figura como autor o coautor (radicadas en el cuatrienio),
+  // con su etapa y su último evento según SUTRA; las más recientes primero. Si la base aún no tiene
+  // esas columnas, se leen de data/fuentes/medidas-senado-2025.json.
+  var filedCache = {}, filedFile = null;
+  function filed(name, fetchImpl) {
+    if (filedCache[name]) return filedCache[name];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var sort = function (L) { return L.sort(function (a, b) { return a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : a.code < b.code ? 1 : -1; }); };
+    function fromFile() {
+      filedFile = filedFile || fetchImpl("data/fuentes/medidas-senado-2025.json").then(function (r) {
+        if (!r.ok) throw new Error("medidas " + r.status); return r.json();
+      }).catch(function (e) { filedFile = null; throw e; });
+      return filedFile.then(function (F) {
+        var out = [];
+        F.medidas.forEach(function (m) {
+          var a = m.autores.filter(function (a) { return a.persona === name; })[0];
+          if (a) out.push({ role: a.rol === "coautor" ? "coauthor" : "author", code: m.medida, kind: m.tipo, filed: m.radicada, stage: m.etapa, stageOn: m.etapa_fecha,
+            last: m.ultimo_evento && m.ultimo_evento.evento, lastOn: m.ultimo_evento && m.ultimo_evento.fecha, law: m.ley, title: m.titulo, admin: m.administracion, source: m.ficha_medida });
+        });
+        return sort(out);
+      });
+    }
+    filedCache[name] = get("measure_sponsors?select=role,sources(url),measures!inner(code,law_number,title_es,admin_code,kind_es,filed_on,stage,stage_on,last_event_es,last_event_on),people!inner(full_name)" +
+      "&people.full_name=eq." + encodeURIComponent(name) + "&measures.filed_on=not.is.null&limit=5000", fetchImpl).then(function (rows) {
+      if (!rows.length) return fromFile();
+      return sort(rows.map(function (r) {
+        var m = r.measures;
+        return { role: r.role, code: m.code, kind: m.kind_es, filed: m.filed_on, stage: m.stage, stageOn: m.stage_on, last: m.last_event_es, lastOn: m.last_event_on,
+          law: m.law_number, title: m.title_es, admin: m.admin_code, source: r.sources && r.sources.url };
+      }));
+    }, fromFile).catch(function (e) { delete filedCache[name]; throw e; });
+    return filedCache[name];
+  }
+
   // Votaciones de un legislador: todas las votaciones finales de su cuerpo entre dos fechas
   // (su cuatrienio) y, en cada una, su voto si se pudo leer del PDF oficial (null si no).
   // Se pide solo al abrir la pantalla del legislador.
@@ -337,6 +371,6 @@
     return calCache;
   }
 
-  root.BateySupabase = { load: load, gov: gov, orders: orders, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, memberVotes: memberVotes, docObj: docObj, config: CONFIG };
+  root.BateySupabase = { load: load, gov: gov, orders: orders, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

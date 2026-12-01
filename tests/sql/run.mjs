@@ -713,5 +713,33 @@ await ok("las medidas de administración quedan marcadas (Ley 1-2025: A-001)", a
 await fails("el público no puede añadir autores", () => as(U, `insert into public.measure_sponsors (measure_id, position, role, name_source, source_member_id, source_id)
   values (1, 1, 'author', 'Alguien', 'M-1', 1)`));
 
+console.log("\nMedidas presentadas por los senadores (SUTRA)");
+await ok("cada medida radicada tiene su ficha de SUTRA, su etapa y al menos un autor", async () => {
+  const r = (await as(null, `select count(*)::int n,
+      count(*) filter (where m.sutra_id is null or m.stage is null or m.kind_es is null)::int faltan,
+      count(*) filter (where not exists (select 1 from public.measure_sponsors s where s.measure_id = m.id))::int sin_autor,
+      count(*) filter (where not exists (select 1 from public.sources f where f.id = m.source_id))::int sin_fuente
+    from public.measures m where m.filed_on is not null`)).rows[0];
+  eq(r, { n: 2609, faltan: 0, sin_autor: 0, sin_fuente: 0 }, "medidas radicadas");
+});
+await ok("Thomas Rivera Schatz figura en 505 medidas, como en su página de SUTRA", async () => {
+  const r = (await as(null, `select count(distinct m.id)::int n from public.measure_sponsors s join public.people p on p.id = s.person_id
+    join public.measures m on m.id = s.measure_id where p.full_name = 'Thomas Rivera Schatz' and m.filed_on is not null`)).rows[0].n;
+  eq(r, 505, "medidas");
+});
+await ok("P. del S. 31: radicado el 2 ene. 2025, ley el 9 abr. 2025", async () => {
+  const r = (await as(null, "select kind_es, filed_on::text, stage, stage_on::text, law_number, sutra_id from public.measures where code = 'P. del S. 31'")).rows[0];
+  eq(r, { kind_es: "Proyecto del Senado", filed_on: "2025-01-02", stage: "ley", stage_on: "2025-04-09", law_number: "3-2025", sutra_id: 152420 }, "P. del S. 31");
+});
+await ok("una medida que ya estaba conserva su título y estado, y recibe el trámite", async () => {
+  const r = (await as(null, "select title_es, stage, filed_on::text from public.measures where code = 'R. C. del S. 204'")).rows[0];
+  eq(r, { title_es: "Por los 250 años de Estados Unidos, pide al Presidente y al Congreso admitir a Puerto Rico como estado.", stage: "aprobada_senado", filed_on: "2026-08-20" }, "R. C. del S. 204");
+});
+await ok("una medida nueva entra con el título y la etapa de SUTRA (R. del S. 1)", async () => {
+  const r = (await as(null, "select origin, status_es, stage, title_en, law_number from public.measures where code = 'R. del S. 1'")).rows[0];
+  eq(r, { origin: "senate", status_es: "Aprobada por el Senado", stage: "aprobada_senado", title_en: null, law_number: null }, "R. del S. 1");
+});
+await fails("la etapa solo admite los valores definidos", () => owner("update public.measures set stage = 'inventada' where code = 'R. del S. 1'"), "check");
+
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);
 process.exit(failed ? 1 : 0);

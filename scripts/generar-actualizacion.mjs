@@ -1,6 +1,7 @@
 // Genera UNA migración nueva con solo lo que cambió en las fuentes oficiales desde la
 // última versión fusionada (git BASE, por omisión HEAD): leyes nuevas o con datos
-// cambiados, el PDF de cada ley nueva, las votaciones nuevas con sus votos, los autores de cada ley y las órdenes
+// cambiados, el PDF de cada ley nueva, las votaciones nuevas con sus votos, los autores de cada ley, las medidas de
+// cada senador y las órdenes
 // ejecutivas nuevas o con estatus cambiado, y el calendario del Senado (eventos y PDF de cada
 // sesión). Las migraciones ya fusionadas nunca se tocan.
 //
@@ -112,6 +113,26 @@ if (au) {
     partes.push(`-- Autores y coautores (SUTRA) de ${n(filas.length, "ley", "leyes")}: ${nuevasA.length} nuevas y ${filas.length - nuevasA.length} con cambios\n` + sqlDe(out));
     const sin = [...new Set(filas.flatMap((l) => l.autores.filter((a) => !a.grupo && !a.persona).map((a) => `${a.nombre_sutra} (${a.cargo_sutra})`)))];
     resumen.push(`- **Autores de ${n(filas.length, "ley", "leyes")}** según SUTRA: ${filas.map((l) => `[Ley ${l.ley}](${l.ficha_medida})${prev.has(l.ley) ? " (cambió)" : ""}`).join(", ")}` +
+      (sin.length ? `. ⚠️ Sin atar a un legislador de la base (se muestran sin enlace): ${sin.join(", ")}` : ""));
+  }
+}
+
+// --- 3c. Medidas de cada senador nuevas o con trámite cambiado (página del legislador y ficha en SUTRA) ---
+const MS = "data/fuentes/medidas-senado-2025.json";
+const ms = actual(MS), msAntes = base(MS);
+if (ms) {
+  const prev = new Map((msAntes?.medidas || []).map((m) => [m.sutra, m]));
+  const filas = ms.medidas.filter((m) => JSON.stringify(prev.get(m.sutra)) !== JSON.stringify(m));
+  if (filas.length) {
+    const out = join(TMP, "medidas.sql");
+    console.error(node("scripts/generar-medidas.mjs", recortado("medidas.json", { ...ms, medidas: filas }), out));
+    const nuevasM = filas.filter((m) => !prev.has(m.sutra));
+    const etapa = filas.filter((m) => prev.has(m.sutra) && prev.get(m.sutra).etapa !== m.etapa);
+    partes.push(`-- Medidas de los senadores (SUTRA): ${nuevasM.length} nuevas y ${filas.length - nuevasM.length} con cambios\n` + sqlDe(out));
+    const lista = (L) => L.slice(0, 30).map((m) => `[${m.medida}](${m.ficha_medida})`).join(", ") + (L.length > 30 ? ` y ${L.length - 30} más` : "");
+    const sin = [...new Set(filas.flatMap((m) => m.autores.filter((a) => !a.grupo && !a.persona).map((a) => `${a.nombre_sutra} (${a.cargo_sutra})`)))];
+    resumen.push(`- **Medidas de los senadores** según SUTRA: ${n(nuevasM.length, "nueva", "nuevas")}${nuevasM.length ? ` (${lista(nuevasM)})` : ""}; ` +
+      `${n(etapa.length, "cambió de etapa", "cambiaron de etapa")}${etapa.length ? ` (${lista(etapa)})` : ""}; ${filas.length - nuevasM.length - etapa.length} con otro cambio (último evento, título o autores)` +
       (sin.length ? `. ⚠️ Sin atar a un legislador de la base (se muestran sin enlace): ${sin.join(", ")}` : ""));
   }
 }

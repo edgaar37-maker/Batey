@@ -254,11 +254,14 @@ def oficina_pr(sitio):
         t = plano(h)
         t = re.sub(r"\s*¶\s*(?:¶\s*)*", " ¶ ", t)
         # Un bloque que termina en un código postal de Puerto Rico (006xx–009xx) seguido de un teléfono 787/939
-        for m in re.finditer(r"(?:PUERTO RICO|Puerto Rico Office|PUERTO RICO OFFICE|SAN JUAN)\s*¶?\s*(.{8,160}?,?\s*(?:PR|Puerto Rico)\s+00[6-9]\d\d(?:-\d{4})?)\s*¶?\s*(?:Phone|Tel[^:]*)?:?\s*(\(?(?:787|939)\)?[\s.\-]?\d{3}[\s.\-]?\d{4})", t):
+        for m in re.finditer(r"(?:PUERTO RICO|Puerto Rico Office|PUERTO RICO OFFICE|SAN JUAN)[\s¶:]*(.{8,300}?,?[\s¶]*(?:PR|Puerto Rico)[\s¶]+00[6-9]\d\d(?:-\d{4})?)[\s¶]*(?:Phone|Tel[^:¶]*)?[\s¶:]*(\(?(?:787|939)\)?[\s.\-]?\d{3}[\s.\-]?\d{4})", t):
             x = TEL.search(m.group(2))
             d = re.sub(r"\s*¶\s*", ", ", m.group(1)).strip(" ,")
             d = re.sub(r",\s*,", ",", re.sub(r"\s+", " ", d))
             return {"direccion": d, "telefono": f"({x.group(1)}) {x.group(2)}-{x.group(3)}", "url": base + ruta}
+        i = t.upper().find("PUERTO RICO")
+        if i >= 0:
+            print(f"· {base + ruta}: no se pudo leer la oficina; texto: {t[i:i + 240]!r}")
     return None
 
 

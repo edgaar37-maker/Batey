@@ -1,0 +1,1341 @@
+{
+ "fuente": "Cámara de Representantes de Puerto Rico: listado y perfil oficial de cada representante (camara.pr.gov)",
+ "listado": "https://www.camara.pr.gov/representante/",
+ "consultado": "2026-12-01",
+ "nota": "Datos tal como los publica el perfil oficial de cada representante. Un dato que el perfil no publica queda vacío. Partido y distrito se comparan con la base y las diferencias se informan, sin cambiarla.",
+ "representantes": [
+  {
+   "url": "https://www.camara.pr.gov/team/carlos-johnny-mendez-nunez/",
+   "nombre": "Carlos ‘Johnny’ Méndez Núñez",
+   "cargo": "Presidente",
+   "distrito": "36 - Culebra, Vieques, Río Grande, Fajardo, Ceiba y Luquillo",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-4998"
+   ],
+   "correos": [
+    "cmendez@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 36 - Culebra, Vieques, Río Grande, Fajardo, Ceiba y Luquillo",
+    "Partido: PNP",
+    "Correo electrónico: cmendez@camara.pr.gov",
+    "Teléfono: (787) 622-4998"
+   ],
+   "persona": "Carlos \"Johnny\" Méndez Núñez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/yashira-lebron-rodriguez/",
+   "nombre": "Yashira Lebrón Rodríguez",
+   "cargo": "Vice-Presidenta",
+   "distrito": "8 - Bayamón",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 722-0801"
+   ],
+   "correos": [
+    "ylebron@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Calendario y Reglas Especiales de Debate"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 8 - Bayamón",
+    "Partido: PNP",
+    "Correo electrónico: ylebron@camara.pr.gov",
+    "Teléfono: (787) 722-0801",
+    "Presidente: Comisión de Calendario y Reglas Especiales de Debate"
+   ],
+   "persona": "Yashira Lebrón Rodríguez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/angel-r-pena-ramirez/",
+   "nombre": "Ángel R. Peña Ramírez",
+   "cargo": "Vice-Presidente",
+   "distrito": "33 - San Lorenzo, Juncos y Las Piedras",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-4961"
+   ],
+   "correos": [
+    "anpena@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Ética"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 33 - San Lorenzo, Juncos y Las Piedras",
+    "Partido: PNP",
+    "Correo electrónico: anpena@camara.pr.gov",
+    "Teléfono: 787-622-4961",
+    "Presidente: Comisión de Ética"
+   ],
+   "persona": "Ángel R. Peña Ramírez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/jose-e-torres-zamora/",
+   "nombre": "José E. Torres Zamora",
+   "cargo": "Portavoz",
+   "distrito": "Acumulación",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-3803"
+   ],
+   "correos": [
+    "jotorres@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Calendario y Reglas Especiales de Debate"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PNP",
+    "Correo electrónico: jotorres@camara.pr.gov",
+    "Teléfono: 787-622-3803",
+    "Presidente: Comisión de Calendario y Reglas Especiales de Debate"
+   ],
+   "persona": "José E. Torres Zamora"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/wilson-j-roman-lopez/",
+   "nombre": "Wilson J. Román López",
+   "cargo": "Portavoz Alterno - PNP",
+   "distrito": "17- Aguadilla y Moca",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 723-5840"
+   ],
+   "correos": [
+    "wroman@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 17- Aguadilla y Moca",
+    "Partido: PNP",
+    "Correo electrónico: wroman@camara.pr.gov",
+    "Teléfono: (787) 723-5840"
+   ],
+   "persona": "Wilson J. Román López"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/hector-e-ferrer-santiago/",
+   "nombre": "Héctor E. Ferrer Santiago",
+   "cargo": "Portavoz - PPD",
+   "distrito": "Acumulación",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 723-8745"
+   ],
+   "correos": [
+    "hferrer@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PPD",
+    "Correo electrónico: hferrer@camara.pr.gov",
+    "Teléfono: 787-723-8745"
+   ],
+   "persona": "Héctor E. Ferrer Santiago"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/domingo-j-torres-garcia/",
+   "nombre": "Domingo J. Torres García",
+   "cargo": "Portavoz Alterno - PPD",
+   "distrito": "25 - Jayuya, Ponce y Juana Díaz",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 622-3808"
+   ],
+   "correos": [
+    "djtorres@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 25 - Jayuya, Ponce y Juana Díaz",
+    "Partido: PPD",
+    "Correo electrónico: djtorres@camara.pr.gov",
+    "Teléfono: 787-622-3808"
+   ],
+   "persona": "Domingo J. Torres García"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/denis-marquez-lebron/",
+   "nombre": "Denis Márquez Lebrón",
+   "cargo": "Portavoz - PIP",
+   "distrito": "Acumulación",
+   "partido": "PIP",
+   "telefonos": [
+    "(787) 725-1216"
+   ],
+   "correos": [
+    "dmarquez@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PIP",
+    "Correo electrónico: dmarquez@camara.pr.gov",
+    "Teléfono: 787-725-1216"
+   ],
+   "persona": "Denis Márquez Lebrón"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/adriana-gutierrez-colon/",
+   "nombre": "Adriana Gutiérrez Colón",
+   "cargo": "Portavoz Alterna - PIP",
+   "distrito": "Acumulación",
+   "partido": "PIP",
+   "telefonos": [
+    "(787) 722-2508"
+   ],
+   "correos": [
+    "agutierrez@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PIP",
+    "Correo electrónico: agutierrez@camara.pr.gov",
+    "Teléfono: 787-722-2508"
+   ],
+   "persona": "Adriana Gutiérrez Colón"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/lisie-j-burgos-muniz/",
+   "nombre": "Lisie J. Burgos Muñiz",
+   "cargo": "Portavoz - PD",
+   "distrito": "Acumulación",
+   "partido": "PD",
+   "telefonos": [
+    "(787) 622-4979"
+   ],
+   "correos": [
+    "lburgos@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PD",
+    "Correo electrónico: lburgos@camara.pr.gov",
+    "Teléfono: 787-622-4979"
+   ],
+   "persona": "Lisie J. Burgos Muñiz"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/eddie-charbonier-chinea/",
+   "nombre": "Eddie Charbonier Chinea",
+   "cargo": null,
+   "distrito": "1- San Juan",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 725-9169"
+   ],
+   "correos": [
+    "echarbonier@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Hacienda"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 1- San Juan",
+    "Partido: PNP",
+    "Correo electrónico: echarbonier@camara.pr.gov",
+    "Teléfono: (787) 725-9169",
+    "Presidente: Comisión de Hacienda"
+   ],
+   "persona": "Eddie Charbonier Chinea"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/ricardo-chino-rey-ocasio-ramos/",
+   "nombre": "Ricardo ‘Chino’ Rey Ocasio Ramos",
+   "cargo": null,
+   "distrito": "2 - San Juan",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-3802"
+   ],
+   "correos": [
+    "rocasio@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión Adultos Mayores y Bienestar Social"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 2 - San Juan",
+    "Partido: PNP",
+    "Correo electrónico: rocasio@camara.pr.gov",
+    "Teléfono: 787-622-3802",
+    "Presidente: Comisión Adultos Mayores y Bienestar Social"
+   ],
+   "persona": "Ricardo \"Chino\" Rey Ocasio Ramos"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/jose-hernandez-concepcion/",
+   "nombre": "José Hernández Concepción",
+   "cargo": null,
+   "distrito": "3 - San Juan",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-4488"
+   ],
+   "correos": [
+    "jhernandez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión Transportación e Infraestructura"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 3 - San Juan",
+    "Partido: PNP",
+    "Correo electrónico: jhernandez@camara.pr.gov",
+    "Teléfono: 787-622-4488",
+    "Presidente: Comisión Transportación e Infraestructura"
+   ],
+   "persona": "José Hernández Concepción"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/victor-l-pares-otero/",
+   "nombre": "Víctor L. Parés Otero",
+   "cargo": null,
+   "distrito": "4 - San Juan",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 723-6380"
+   ],
+   "correos": [
+    "vpares@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Gobierno"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 4 - San Juan",
+    "Partido: PNP",
+    "Correo electrónico: vpares@camara.pr.gov",
+    "Teléfono: (787) 723-6380",
+    "Presidente: Comisión de Gobierno"
+   ],
+   "persona": "Víctor L. Parés Otero"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/jorge-navarro-suarez/",
+   "nombre": "Jorge Navarro Suárez",
+   "cargo": null,
+   "distrito": "5 - Aguas Buenas, San Juan y Guaynabo",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 724-4464"
+   ],
+   "correos": [
+    "jnavarro@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 5 - Aguas Buenas, San Juan y Guaynabo",
+    "Partido: PNP",
+    "Correo electrónico: jnavarro@camara.pr.gov",
+    "Teléfono: 787-724-4464"
+   ],
+   "persona": "Jorge Navarro Suárez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/angel-morey-noble/",
+   "nombre": "Ángel Morey Noble",
+   "cargo": null,
+   "distrito": "6 - Guaynabo, Cataño y Bayamón",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 722-4290"
+   ],
+   "correos": [
+    "amorey@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 6 - Guaynabo, Cataño y Bayamón",
+    "Partido: PNP",
+    "Correo electrónico: amorey@camara.pr.gov",
+    "Teléfono: 787-722-4290"
+   ],
+   "persona": "Ángel Morey Noble"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/luis-perez-ortiz/",
+   "nombre": "Luis Pérez Ortiz",
+   "cargo": null,
+   "distrito": "7- Bayamón",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 729-7160"
+   ],
+   "correos": [
+    "lperez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión Asuntos Municipales"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 7- Bayamón",
+    "Partido: PNP",
+    "Correo electrónico: lperez@camara.pr.gov",
+    "Teléfono: 787-729-7160",
+    "Presidente: Comisión Asuntos Municipales"
+   ],
+   "persona": "Luis Pérez Ortiz"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/felix-pacheco-burgos/",
+   "nombre": "Félix Pacheco Burgos",
+   "cargo": null,
+   "distrito": "9 - Bayamón, Toa Alta",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 723-4820"
+   ],
+   "correos": [
+    "fpacheco@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Seguridad Pública"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 9 - Bayamón, Toa Alta",
+    "Partido: PNP",
+    "Correo electrónico: fpacheco@camara.pr.gov",
+    "Teléfono: 787-723-4820",
+    "Presidente: Comisión de Seguridad Pública"
+   ],
+   "persona": "Félix Pacheco Burgos"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/pedro-j-pelle-santiago-guzman/",
+   "nombre": "Pedro J. ‘Pelle’ Santiago Guzmán",
+   "cargo": null,
+   "distrito": "10 - Cataño y Toa Baja",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 723-1816"
+   ],
+   "correos": [
+    "psantiago@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Asuntos Interiores"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 10 - Cataño y Toa Baja",
+    "Partido: PNP",
+    "Correo electrónico: psantiago@camara.pr.gov",
+    "Teléfono: 787-723-1816",
+    "Presidente: Comisión de Asuntos Interiores"
+   ],
+   "persona": "Pedro J. \"Pelle\" Santiago Guzmán"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/elinette-gonzalez-aguayo/",
+   "nombre": "Elinette González Aguayo",
+   "cargo": null,
+   "distrito": "11 - Vega Alta, Vega Baja y Dorado",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-4486"
+   ],
+   "correos": [
+    "elgonzalez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Recursos Naturales"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 11 - Vega Alta, Vega Baja y Dorado",
+    "Partido: PNP",
+    "Correo electrónico: elgonzalez@camara.pr.gov",
+    "Teléfono: 787-622-4486",
+    "Presidente: Comisión de Recursos Naturales"
+   ],
+   "persona": "Elinette González Aguayo"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/edgardo-feliciano-sanchez/",
+   "nombre": "Edgardo Feliciano Sánchez",
+   "cargo": null,
+   "distrito": "12 - Morovis, Manatí y Vega Baja",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 622-4965"
+   ],
+   "correos": [
+    "efeliciano@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 12 - Morovis, Manatí y Vega Baja",
+    "Partido: PPD",
+    "Correo electrónico: efeliciano@camara.pr.gov",
+    "Teléfono: 787-622-4965"
+   ],
+   "persona": "Edgardo Feliciano Sánchez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/jerry-nieves-rosario/",
+   "nombre": "Jerry Nieves Rosario",
+   "cargo": null,
+   "distrito": "13 - Manatí, Florida, Barceloneta y Arecibo",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 723-6136"
+   ],
+   "correos": [
+    "jnieves@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 13 - Manatí, Florida, Barceloneta y Arecibo",
+    "Partido: PNP",
+    "Correo electrónico: jnieves@camara.pr.gov",
+    "Teléfono: 787-723-6136"
+   ],
+   "persona": "Jerry Nieves Rosario"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/edgar-robles-rivera/",
+   "nombre": "Edgar Robles Rivera",
+   "cargo": null,
+   "distrito": "14 - Arecibo y Hatillo",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 725-9189"
+   ],
+   "correos": [
+    "erobles@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Asuntos del Consumidor"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 14 - Arecibo y Hatillo",
+    "Partido: PNP",
+    "Correo electrónico: erobles@camara.pr.gov",
+    "Teléfono: 787-725-9189",
+    "Presidente: Comisión de Asuntos del Consumidor"
+   ],
+   "persona": "Edgar Robles Rivera"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/joel-i-franqui-atiles/",
+   "nombre": "Joel I. Franqui Atiles",
+   "cargo": null,
+   "distrito": "15 - Hatillo, Camuy y Quebradillas",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 721-4949"
+   ],
+   "correos": [
+    "jfranqui@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 15 - Hatillo, Camuy y Quebradillas",
+    "Partido: PNP",
+    "Correo electrónico: jfranqui@camara.pr.gov",
+    "Teléfono: 787-721-4949"
+   ],
+   "persona": "Joel I. Franqui Atiles"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/reinaldo-reyfigueroa/",
+   "nombre": "Reinaldo ‘Rey’ Figueroa",
+   "cargo": null,
+   "distrito": "16 - Isabela, San Sebastián, Aguadilla",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 977-2456"
+   ],
+   "correos": [
+    "reifigueroa@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 16 - Isabela, San Sebastián, Aguadilla",
+    "Partido: PPD",
+    "Correo electrónico: reifigueroa@camara.pr.gov",
+    "Teléfono: 787-977-2456"
+   ],
+   "persona": "Reinaldo \"Rey\" Figueroa"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/odalys-gonzalez-gonzalez/",
+   "nombre": "Odalys González González",
+   "cargo": null,
+   "distrito": "18 - Aguada, Rincón, Moca y Añasco",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 725-9925"
+   ],
+   "correos": [
+    "odgonzalez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión Región Oeste"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 18 - Aguada, Rincón, Moca y Añasco",
+    "Partido: PNP",
+    "Correo electrónico: odgonzalez@camara.pr.gov",
+    "Teléfono: 787-725-9925",
+    "Presidente: Comisión Región Oeste"
+   ],
+   "persona": "Odalys González González"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/lilibeth-lilly-rosas/",
+   "nombre": "Lilibeth ‘Lilly’ Rosas",
+   "cargo": null,
+   "distrito": "19 - Mayagüez y San Germán",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 622-4381"
+   ],
+   "correos": [
+    "lrosas@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 19 - Mayagüez y San Germán",
+    "Partido: PPD",
+    "Correo electrónico: lrosas@camara.pr.gov",
+    "Teléfono: 787-622-4381"
+   ],
+   "persona": "Lilibeth \"Lilly\" Rosas"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/emilio-carlo-acosta/",
+   "nombre": "Emilio Carlo Acosta",
+   "cargo": null,
+   "distrito": "20 - Cabo Rojo, Hormigueros, San Germán",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 724-0313"
+   ],
+   "correos": [
+    "ecarlo@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 20 - Cabo Rojo, Hormigueros, San Germán",
+    "Partido: PNP",
+    "Correo electrónico: ecarlo@camara.pr.gov",
+    "Teléfono: 787-724-0313"
+   ],
+   "persona": "Emilio Carlo Acosta"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/omayra-m-martinez-vazquez/",
+   "nombre": "Omayra M. Martínez Vázquez",
+   "cargo": null,
+   "distrito": "21 - Yauco, Guánica, Maricao, Lajas, Sabana Grande y Las Marías",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 723-8424"
+   ],
+   "correos": [
+    "omartinez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Vivienda y Desarrollo Urbano"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 21 - Yauco, Guánica, Maricao, Lajas, Sabana Grande y Las Marías",
+    "Partido: PNP",
+    "Correo electrónico: omartinez@camara.pr.gov",
+    "Teléfono: 787-723-8424",
+    "Presidente: Comisión de Vivienda y Desarrollo Urbano"
+   ],
+   "persona": "Omayra M. Martínez Vázquez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/joe-joito-colon-rodriguez/",
+   "nombre": "Joe ‘Joito’ Colón Rodríguez",
+   "cargo": null,
+   "distrito": "22 - Adjuntas, Lares, Utuado, Jayuya y Ciales",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-4885"
+   ],
+   "correos": [
+    "joecolon@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Agricultura"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 22 - Adjuntas, Lares, Utuado, Jayuya y Ciales",
+    "Partido: PNP",
+    "Correo electrónico: joecolon@camara.pr.gov",
+    "Teléfono: 787-622-4885",
+    "Presidente: Comisión de Agricultura"
+   ],
+   "persona": "Joe \"Joito\" Colón Rodríguez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/ensol-a-rodriguez-torres/",
+   "nombre": "Ensol A. Rodríguez Torres",
+   "cargo": null,
+   "distrito": "23 - Ponce, Yauco, Peñuelas, Guayanilla y Adjuntas",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 722-3539"
+   ],
+   "correos": [
+    "enrodriguez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Asuntos de la Juventud"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 23 - Ponce, Yauco, Peñuelas, Guayanilla y Adjuntas",
+    "Partido: PNP",
+    "Correo electrónico: enrodriguez@camara.pr.gov",
+    "Teléfono: 787-722-3539",
+    "Presidente: Comisión de Asuntos de la Juventud"
+   ],
+   "persona": "Ensol A. Rodríguez Torres"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/angel-a-fourquet-cordero/",
+   "nombre": "Ángel A. Fourquet Cordero",
+   "cargo": null,
+   "distrito": "24 - Ponce",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 725-4431"
+   ],
+   "correos": [
+    "afourquet@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 24 - Ponce",
+    "Partido: PPD",
+    "Correo electrónico: afourquet@camara.pr.gov",
+    "Teléfono: 787-725-4431"
+   ],
+   "persona": "Ángel A. Fourquet Cordero"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/luis-josean-jimenez-torres/",
+   "nombre": "Luis ‘Josean’ Jiménez Torres",
+   "cargo": null,
+   "distrito": "26 - Orocovis, Barranquitas, Coamo, Corozal y Villalba",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 721-4103"
+   ],
+   "correos": [
+    "luijimenez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Recreación y Deportes"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 26 - Orocovis, Barranquitas, Coamo, Corozal y Villalba",
+    "Partido: PNP",
+    "Correo electrónico: luijimenez@camara.pr.gov",
+    "Teléfono: 787-721-4103",
+    "Presidente: Comisión de Recreación y Deportes"
+   ],
+   "persona": "Luis \"Josean\" Jiménez Torres"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/estrella-martinez-soto/",
+   "nombre": "Estrella Martínez Soto",
+   "cargo": null,
+   "distrito": "27 - Aibonito, Coamo, Juana Diaz, Santa Isabel y Salinas",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 725-6807"
+   ],
+   "correos": [
+    "emartinez@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 27 - Aibonito, Coamo, Juana Diaz, Santa Isabel y Salinas",
+    "Partido: PPD",
+    "Correo electrónico: emartinez@camara.pr.gov",
+    "Teléfono: 787-725-6807"
+   ],
+   "persona": "Estrella Martínez Soto"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/axel-chino-roque-gracia/",
+   "nombre": "Axel «Chino» Roque Gracia",
+   "cargo": null,
+   "distrito": "28 - Comerío, Corozal, Naranjito, y Barranquitas",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 721-6040"
+   ],
+   "correos": [
+    "aroque@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Turismo"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 28 - Comerío, Corozal, Naranjito, y Barranquitas",
+    "Partido: PNP",
+    "Correo electrónico: aroque@camara.pr.gov",
+    "Teléfono: 787-721-6040",
+    "Presidente: Comisión de Turismo"
+   ],
+   "persona": "Axel \"Chino\" Roque Gracia"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/gretchen-hau/",
+   "nombre": "Gretchen Hau",
+   "cargo": null,
+   "distrito": "29 – Cidra and Cayey",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 722-4375"
+   ],
+   "correos": [
+    "ghau@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 29 – Cidra and Cayey",
+    "Partido: PPD",
+    "Correo electrónico: ghau@camara.pr.gov",
+    "Teléfono: 787-722-4375"
+   ],
+   "persona": "Gretchen Hau"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/fernando-sanabria-colon/",
+   "nombre": "Fernando Sanabria Colón",
+   "cargo": null,
+   "distrito": "30 - Arroyo, Guayama, Salinas y Santa Isabel",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 722-4296"
+   ],
+   "correos": [
+    "fsanabria@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Región Sur"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 30 - Arroyo, Guayama, Salinas y Santa Isabel",
+    "Partido: PNP",
+    "Correo electrónico: fsanabria@camara.pr.gov",
+    "Teléfono: 787-722-4296",
+    "Presidente: Comisión de Región Sur"
+   ],
+   "persona": "Fernando Sanabria Colón"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/roberto-lopez-roman/",
+   "nombre": "Roberto López Román",
+   "cargo": null,
+   "distrito": "31 - Caguas y Gurabo",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 725-9133"
+   ],
+   "correos": [
+    "roblopez@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 31 - Caguas y Gurabo",
+    "Partido: PNP",
+    "Correo electrónico: roblopez@camara.pr.gov",
+    "Teléfono: 787-725-9133"
+   ],
+   "persona": "Roberto J. López Román"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/jose-conny-varela/",
+   "nombre": "José ‘Conny’ Varela",
+   "cargo": null,
+   "distrito": "32 - Caguas",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 725-3928"
+   ],
+   "correos": [
+    "jvarela@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 32 - Caguas",
+    "Partido: PPD",
+    "Correo electrónico: jvarela@camara.pr.gov",
+    "Teléfono: 787-725-3928"
+   ],
+   "persona": "José \"Conny\" Varela"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/christian-muriel-sanchez/",
+   "nombre": "Christian Muriel Sánchez",
+   "cargo": null,
+   "distrito": "34 - Yabucoa, Maunabo, Patillas y San Lorenzo",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 977-4295"
+   ],
+   "correos": [
+    "cmuriel@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Cooperativismo"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 34 - Yabucoa, Maunabo, Patillas y San Lorenzo",
+    "Partido: PNP",
+    "Correo electrónico: cmuriel@camara.pr.gov",
+    "Teléfono: 787-977-4295",
+    "Presidente: Comisión de Cooperativismo"
+   ],
+   "persona": "Christian Muriel Sánchez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/sol-y-higgins-cuadrado/",
+   "nombre": "Sol Y. Higgins Cuadrado",
+   "cargo": null,
+   "distrito": "35 - Las Piedras, Humacao y Naguabo",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 622-4975"
+   ],
+   "correos": [
+    "shiggins@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 35 - Las Piedras, Humacao y Naguabo",
+    "Partido: PPD",
+    "Correo electrónico: shiggins@camara.pr.gov",
+    "Teléfono: 787-622-4975"
+   ],
+   "persona": "Sol Y. Higgins Cuadrado"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/carmen-medina-calderon/",
+   "nombre": "Carmen Medina Calderón",
+   "cargo": null,
+   "distrito": "37 - Río Grande, Loíza, Canóvanas",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-4997"
+   ],
+   "correos": [
+    "cmedina@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Región Este"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 37 - Río Grande, Loíza, Canóvanas",
+    "Partido: PNP",
+    "Correo electrónico: cmedina@camara.pr.gov",
+    "Teléfono: 787-622-4997",
+    "Presidente: Comisión de Región Este"
+   ],
+   "persona": "Carmen Medina Calderón"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/wanda-del-valle-correa/",
+   "nombre": "Wanda del Valle Correa",
+   "cargo": null,
+   "distrito": "38- Canóvanas, Carolina y Trujillo Alto",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 725-3898"
+   ],
+   "correos": [
+    "wdelvalle@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Asuntos de la Mujer"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 38- Canóvanas, Carolina y Trujillo Alto",
+    "Partido: PNP",
+    "Correo electrónico: wdelvalle@camara.pr.gov",
+    "Teléfono: (787) 725-3898",
+    "Presidente: Comisión de Asuntos de la Mujer"
+   ],
+   "persona": "Wanda del Valle Correa"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/roberto-rivera-ruiz-de-porras/",
+   "nombre": "Roberto Rivera Ruiz de Porras",
+   "cargo": null,
+   "distrito": "39 - Carolina y Trujillo Alto",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 622-4893"
+   ],
+   "correos": [
+    "rrivera@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 39 - Carolina y Trujillo Alto",
+    "Partido: PPD",
+    "Correo electrónico: rrivera@camara.pr.gov",
+    "Teléfono: (787) 622-4893"
+   ],
+   "persona": "Roberto Rivera Ruiz de Porras"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/sergio-estevez-velez/",
+   "nombre": "Sergio Estévez Vélez",
+   "cargo": null,
+   "distrito": "40 - Carolina",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 721-3901"
+   ],
+   "correos": [
+    "sestevez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Pequeños y Medianos Negocios"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: 40 - Carolina",
+    "Partido: PNP",
+    "Correo electrónico: sestevez@camara.pr.gov",
+    "Teléfono: 787-721-3901",
+    "Presidente: Comisión de Pequeños y Medianos Negocios"
+   ],
+   "persona": "Sergio Estévez Vélez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/tatiana-perez-ramirez/",
+   "nombre": "Tatiana Pérez Ramírez",
+   "cargo": null,
+   "distrito": "Acumulación",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 622-4992"
+   ],
+   "correos": [
+    "tperez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Educación"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PNP",
+    "Correo electrónico: tperez@camara.pr.gov",
+    "Teléfono: 787-622-4992",
+    "Presidente: Comisión de Educación"
+   ],
+   "persona": "Tatiana Pérez Ramírez"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/jose-j-perez-cordero-2/",
+   "nombre": "José J. Pérez Cordero",
+   "cargo": null,
+   "distrito": "Acumulación",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 721-5007"
+   ],
+   "correos": [
+    "joperez@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Jurídico"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PNP",
+    "Correo electrónico: joperez@camara.pr.gov",
+    "Teléfono: (787) 721-5007",
+    "Presidente: Comisión de Jurídico"
+   ],
+   "persona": "José J. Pérez Cordero"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/swanny-e-vargas-laureano/",
+   "nombre": "Swanny E. Vargas Laureano",
+   "cargo": null,
+   "distrito": "Acumulación",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 725-0911"
+   ],
+   "correos": [
+    "svargas@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PPD",
+    "Correo electrónico: svargas@camara.pr.gov",
+    "Teléfono: 787-725-0911"
+   ],
+   "persona": "Swanny E. Vargas Laureano"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/gabriel-rodriguez-aguilo/",
+   "nombre": "Gabriel Rodríguez Aguiló",
+   "cargo": null,
+   "distrito": "Acumulación",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 725-2727"
+   ],
+   "correos": [],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Salud"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PNP",
+    "Teléfono: 787-725-2727",
+    "Presidente: Comisión de Salud"
+   ],
+   "persona": "Gabriel Rodríguez Aguiló"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/maria-de-lourdes-ramos-rivera/",
+   "nombre": "María de Lourdes Ramos Rivera",
+   "cargo": null,
+   "distrito": "Acumulación",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 725-5115"
+   ],
+   "correos": [
+    "lramos@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión Sistema de Retiro"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PNP",
+    "Correo electrónico: lramos@camara.pr.gov",
+    "Teléfono: (787) 725-5115",
+    "Presidente: Comisión Sistema de Retiro"
+   ],
+   "persona": "María de Lourdes Ramos Rivera"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/ramon-torres-cruz/",
+   "nombre": "Ramón Torres Cruz",
+   "cargo": null,
+   "distrito": "Acumulación",
+   "partido": "PPD",
+   "telefonos": [
+    "(787) 977-2418"
+   ],
+   "correos": [
+    "ramtorres@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PPD",
+    "Correo electrónico: ramtorres@camara.pr.gov",
+    "Teléfono: 787-977-2418"
+   ],
+   "persona": "Ramón Torres Cruz"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/jose-f-aponte-hernandez/",
+   "nombre": "José F. Aponte Hernández",
+   "cargo": null,
+   "distrito": "Acumulación",
+   "partido": "PNP",
+   "telefonos": [
+    "(787) 723-1090"
+   ],
+   "correos": [
+    "japonte@camara.pr.gov"
+   ],
+   "comisiones": [
+    {
+     "cargo": "Presidente",
+     "comision": "Comisión de Asuntos Federales y Veteranos"
+    }
+   ],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PNP",
+    "Correo electrónico: japonte@camara.pr.gov",
+    "Teléfono: 787-723-1090",
+    "Presidente: Comisión de Asuntos Federales y Veteranos"
+   ],
+   "persona": "José F. Aponte Hernández"
+  },
+  {
+   "url": "https://www.camara.pr.gov/team/nelie-lebron-robles/",
+   "nombre": "Nelie Lebrón Robles",
+   "cargo": null,
+   "distrito": "Acumulación",
+   "partido": "PIP",
+   "telefonos": [
+    "(787) 723-8489"
+   ],
+   "correos": [
+    "nlebron@camara.pr.gov"
+   ],
+   "comisiones": [],
+   "foto_url": null,
+   "extracto": [
+    "Distrito: Acumulación",
+    "Partido: PIP",
+    "Correo electrónico: nlebron@camara.pr.gov",
+    "Teléfono: 787-723-8489"
+   ],
+   "persona": "Nelie Lebrón Robles"
+  }
+ ],
+ "errores": [],
+ "avisos": []
+}

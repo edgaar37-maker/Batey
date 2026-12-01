@@ -344,6 +344,68 @@
     return ordersCache[k];
   }
 
+  // Enlaces entre órdenes: cuál enmienda o deroga a cuál, leído del título oficial de cada orden
+  // («…para enmendar el Boletín Administrativo Núm. OE-2026-035…») y de la nota que el Departamento
+  // de Estado añade al título de la orden afectada («…Enmendada por la Orden Ejecutiva Núm. OE-2026-056.»).
+  // Solo cuenta un número OE-AAAA-N (o AAAA-N tras «Núm.») escrito justo después del verbo (sin otras palabras de por medio)
+  // y que exista en el registro; nunca se adivina. La base devuelve solo las órdenes cuyo título
+  // menciona una enmienda o derogación (title ~* …), unas 650.
+  var LINK_RE = "enmend|enmiend|amend|derog|repeal|rescind|revoc|sin efecto";
+  function eoKey(n) { var m = /^OE-(\d{4})-(\d+)$/i.exec(String(n || "").trim()); return m ? m[1] + "-" + (+m[2]) : null; }
+  function orderRefs(title) {
+    var out = [], t = String(title || ""), vr = /\b(enmend\w*|enmiend\w*|amend\w*|derog\w*|revoc\w*|repeal\w*|rescind\w*|(?:dej\w*\s+)?sin\s+efecto)/gi, v;
+    // Palabras que pueden ir entre el verbo y el número («enmendar el Boletín Administrativo Núm.»)
+    var gap = /^(?:[\s,.:;()–-]+|(?:t[eé]cnica|a|al|la|el|lo|los|las|del|de|y|and|the|of|por|mediante|by|bolet[a-záéíóúñ]*|administr[a-záéíóúñ]*|bulletins?|[oó]rden(?:es)?|ordenes|ejecut[a-záéíóúñ]*|executive|orders?|n[uú]m(?:s|ero|eros)?|nos?)(?![a-záéíóúñ]))/i;
+    while ((v = vr.exec(t))) {
+      // «…Núm. OE-2024-017, según enmendado por…» describe a la orden citada, no a esta
+      if (/\b(seg[uú]n|as)\s+$/i.test(t.slice(0, v.index))) continue;
+      var kind = /enm|amend/i.test(v[1]) ? "amends" : "repeals", i = vr.lastIndex, pas = false, any = false, n = 0;
+      while (i < t.length && n++ < 40) {
+        var rest = t.slice(i), m = /^OE[\s\-–]*(\d{4})[\s\-–]+(\d{1,3})(?!\d)/i.exec(rest) || (any || /n[uú]m\w*\W*$/i.test(t.slice(0, i)) ? /^(\d{4})-(\d{1,3})(?![\d-])/.exec(rest) : null);
+        if (m) { out.push({ kind: kind, passive: pas, key: m[1] + "-" + (+m[2]) }); any = true; i += m[0].length; continue; }
+        var g = gap.exec(rest); if (!g) break;
+        if (/^(por|mediante|by)$/i.test(g[0].trim())) { if (any) break; pas = true; }
+        i += g[0].length;
+      }
+    }
+    return out;
+  }
+  // Devuelve { "2026-35": { amendedBy: [...], amends: [...], repealedBy: [...], repeals: [...] } }, cada
+  // entrada { number, gov, signed } de la otra orden. Se descarta un enlace si las fechas no cuadran
+  // (una orden no enmienda a otra firmada después).
+  // rows: órdenes con título que menciona enmienda o derogación; all: número, fecha y gobernante de todas.
+  function buildOrderLinks(rows, all) {
+    var by = {}, L = {};
+    (all || rows).forEach(function (r) { var k = eoKey(r.number); if (k && !by[k]) by[k] = r; });
+    function add(k, f, o) { var x = L[k] || (L[k] = { amendedBy: [], amends: [], repealedBy: [], repeals: [] }); if (!x[f].some(function (y) { return y.number === o.number; })) x[f].push({ number: o.number, gov: o.governor_id, signed: o.signed_on }); }
+    rows.forEach(function (r) {
+      var me = eoKey(r.number); if (!me || by[me].number !== r.number) return;
+      orderRefs(r.title).forEach(function (x) {
+        var o = by[x.key]; if (!o || x.key === me) return;
+        // activa: «r enmienda a o»; pasiva: «r fue enmendada por o»
+        var src = x.passive ? o : r, dst = x.passive ? r : o;
+        if (src.signed_on && dst.signed_on && src.signed_on < dst.signed_on) return;
+        var sk = eoKey(src.number), dk = eoKey(dst.number);
+        add(sk, x.kind, dst); add(dk, x.kind === "amends" ? "amendedBy" : "repealedBy", src);
+      });
+    });
+    return L;
+  }
+  var linksCache = null;
+  function orderLinks(fetchImpl) {
+    if (linksCache) return linksCache;
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    function pages(q, off, acc) {
+      return get("executive_orders?select=" + q + "&order=signed_on,number&limit=1000&offset=" + off, fetchImpl)
+        .then(function (r) { acc = acc.concat(r); return r.length === 1000 ? pages(q, off + 1000, acc) : acc; });
+    }
+    linksCache = Promise.all([
+      pages("number,title,signed_on,governor_id&title=imatch." + encodeURIComponent(LINK_RE), 0, []),
+      pages("number,signed_on,governor_id", 0, [])
+    ]).then(function (res) { return buildOrderLinks(res[0], res[1]); }).catch(function (e) { linksCache = null; throw e; });
+    return linksCache;
+  }
+
   // Calendario de la Cámara y el Senado: eventos desde hace `dias` días en adelante y el PDF de
   // cada sesión de esas fechas (Orden de los Asuntos, Calendario de Órdenes). Hora de Puerto Rico.
   var calCache = null;
@@ -371,6 +433,6 @@
     return calCache;
   }
 
-  root.BateySupabase = { load: load, gov: gov, orders: orders, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, config: CONFIG };
+  root.BateySupabase = { load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

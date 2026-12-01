@@ -39,7 +39,7 @@ RECIENTE = 45  # días
 PREFIJOS = {"PS": "P. del S.", "PC": "P. de la C.", "RS": "R. del S.", "RC": "R. de la C.",
             "RCS": "R. C. del S.", "RCC": "R. C. de la C.", "RKS": "R. Conc. del S.", "RKC": "R. Conc. de la C."}
 ETAPAS = ["radicada", "comision", "aprobada_senado", "aprobada_camara", "aprobada_ambos", "gobernador",
-          "vetada", "retirada", "ley"]
+          "vetada", "derrotada", "retirada", "firmada", "ley"]
 
 
 def codigo(sutra):
@@ -123,15 +123,19 @@ def etapa(eventos, ley):
     hitos = {}
     for e in eventos:
         f = A.fold(e["evento"])
-        if "veto" in f:
-            k = "vetada"
+        if re.fullmatch(r"res\. conj\. \d+-\d{4}", f):
+            k = "firmada"  # resolución conjunta firmada (su número es de resolución, no de ley)
+        elif "veto" in f:
+            k = "vetada"  # «Veto Expreso», «Veto de Bolsillo»
+        elif re.match(r"derrotad", f):
+            k = "derrotada"  # «Derrotado a viva voz», «Derrotada por el Senado en Votación Final»
         elif re.match(r"retirad", f):
-            k = "retirada"
+            k = "retirada"  # «Retirada por su Autor»
         elif re.search(r"enviad[oa] al? (la )?gobernador", f):
             k = "gobernador"
-        elif "votacion final" in f and "senado" in f:
-            k = "aprobada_senado"
-        elif "votacion final" in f and "camara" in f:
+        elif re.match(r"aprobad[oa] por el senado", f):
+            k = "aprobada_senado"  # «… en Votación Final», «… conforme a la Regla 18.3»
+        elif re.match(r"aprobad[oa] por (la )?camara", f):
             k = "aprobada_camara"
         elif re.match(r"referid[oa] a comision", f):
             k = "comision"
@@ -214,7 +218,8 @@ def main():
                 "ficha_medida": x["ficha_medida"], "radicada": r["radicada"] or lst["radicada"],
                 "titulo": r["titulo"] or lst["titulo"], "administracion": r["administracion"],
                 "eventos": len(r["eventos"]),
-                "ultimo_evento": r["eventos"][-1] if r["eventos"] else None,
+                # El de fecha más reciente (a igual fecha, el que SUTRA pone después)
+                "ultimo_evento": max(reversed(r["eventos"]), key=lambda e: e["fecha"]) if r["eventos"] else None,
                 "etapa": et, "etapa_fecha": et_f, "ley": x["ley"], "autores": x["autores"]}, None
         except Exception as e:
             return sid, None, str(e)
@@ -244,7 +249,7 @@ def main():
             "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. "
                     "«etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), "
                     "aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador "
-                    "(enviada al gobernador o la gobernadora), vetada, retirada o ley; «etapa_fecha» es la fecha del evento. "
+                    "(enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. "
                     "«ultimo_evento» es el último evento tal como lo escribe SUTRA. Los autores siguen las mismas reglas "
                     "que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
             "senadores": senadores, "medidas": medidas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

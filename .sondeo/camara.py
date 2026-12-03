@@ -2,20 +2,20 @@ import re, html, urllib.request, json
 UA = {"User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)"}
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r: return r.read().decode("utf-8", "replace")
-def lin(h):
-    t = re.sub(r"<(script|style).*?</\1>", "\n", h, flags=re.S); t = html.unescape(re.sub(r"<[^>]+>", "\n", t))
-    return [x.strip() for x in t.split("\n") if x.strip()]
 B = "https://www.camara.pr.gov"
+x = json.loads(get(B + "/wp-json/weekly-class/v1"))
+print("== weekly-class rutas:", list(x.get("routes", {}).keys()))
+for r, v in x.get("routes", {}).items():
+    print(r, [(e.get("methods"), list((e.get("args") or {}).keys())) for e in v.get("endpoints", [])])
 h = get(B + "/calendario/")
-i = h.find("evento-detalle"); print("== calendario: contexto HTML alrededor del primer evento"); print(h[max(0, i-3000):i+1500])
-print("== scripts/ajax:", sorted(set(re.findall(r'(admin-ajax\.php[^"\']*|wp-json/[^"\']+|action["\']?\s*[:=]\s*["\'][a-z_]+)', h)))[:40])
-L = lin(h); k = next((n for n, x in enumerate(L) if "Calendario" in x), 0); print(L[k:k+120])
-for eid in (100684, 100688):
-    e = get(f"{B}/evento-detalle/?event_id={eid}"); L = lin(e)
-    k = next((n for n, x in enumerate(L) if re.search(r"Vista|Sesi|Reuni|Fecha", x)), 0)
-    print(f"== evento {eid}", L[k-10:k+60])
-    print(sorted(set(re.findall(r'href="([^"]+\.pdf)"', e)))[:10])
-for u in ("/asesiones/", "/calendario-de-ordenes-especiales/", "/wp-json/wp/v2/types/audiencias", "/wp-json/wp/v2/audiencias?per_page=5"):
-    try:
-        x = get(B + u); print("==", u, len(x)); print(x[:1500] if u.startswith("/wp-json") else lin(x)[:80]); print(sorted(set(re.findall(r'href="([^"]+\.pdf)"', x)))[:15])
-    except Exception as ex: print("==", u, "ERROR", ex)
+f = h[h.find("<form"):h.find("</form>")]
+print("== form:", re.findall(r'<form[^>]*>', h)[:3], sorted(set(re.findall(r'name="([^"]+)"', f))))
+ev = re.findall(r'evento-detalle/\?event_id=(\d+)', h); print("== eventos en /calendario/:", len(set(ev)), sorted(set(ev))[:5], sorted(set(ev))[-5:])
+print("fechas:", re.findall(r"Fecha: ([^<]+)<", h)[:3], re.findall(r"Fecha: ([^<]+)<", h)[-3:])
+print("paginación:", sorted(set(re.findall(r'href="([^"]*(?:page|paged|pg)[^"]*)"', h)))[:10])
+for u in ("/wp-json/wp/v2/class?per_page=3&_fields=id,date,modified,link,title,meta", "/wp-json/wp/v2/types/class"):
+    try: print("==", u, get(B + u)[:2500])
+    except Exception as e: print("==", u, "ERROR", e)
+o = get(B + "/calendario-de-ordenes-especiales/")
+print("== ordenes especiales ajax/scripts:", sorted(set(re.findall(r'(?:action|nonce|ajaxurl|data-[a-z-]+)["\']?\s*[:=]\s*["\']([^"\']{3,80})', o)))[:60])
+i = o.find("Filtros"); print(o[i:i+4000])

@@ -1,0 +1,45 @@
+name: Contenido de los ZIP del repertorio
+
+# Corre scripts/zip_miembros.py: abre cada ZIP del Instituto de Estadísticas (copia exacta en R2,
+# huella comprobada), lista sus archivos con la huella de cada uno y sube data/fuentes/zip/*.json
+# como commit a la misma rama. Incremental. La revisión diaria hace lo mismo con los ZIP nuevos.
+# La nube de Claude no alcanza R2; GitHub sí.
+on:
+  workflow_dispatch:
+    inputs:
+      producto:
+        description: "Solo este informe (vacío: todos)"
+        type: string
+        default: ""
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths:
+      - scripts/zip_miembros.py
+      - .github/workflows/zip-miembros.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zip-miembros-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  indexar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir los ZIP
+        run: |
+          args=""
+          [ -n "${{ inputs.producto }}" ] && args="--producto ${{ inputs.producto }}"
+          python3 scripts/zip_miembros.py $args | tail -n 60 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Subir el resultado a la rama
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/zip
+          git commit -m "Contenido de los ZIP del repertorio (archivos y huellas)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done; exit 1

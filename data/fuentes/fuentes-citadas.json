@@ -2420,6 +2420,17 @@
    ]
   },
   {
+   "id": "cita-1a8a1wr",
+   "url": "https://sutra.oslpr.org/medidas/160341",
+   "url_citada": "https://sutra.oslpr.org/medidas/160341",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1110 (Ley 231-2026)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
    "id": "cita-1jlyhwz",
    "url": "https://sutra.oslpr.org/medidas/152740",
    "url_citada": "https://sutra.oslpr.org/medidas/152740",
@@ -2457,6 +2468,17 @@
    "url": "https://sutra.oslpr.org/medidas/160561",
    "url_citada": "https://sutra.oslpr.org/medidas/160561",
    "titulo": "Ficha de la medida en SUTRA: P. de la C. 1164 (Ley 208-2026)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-n89lcs",
+   "url": "https://sutra.oslpr.org/medidas/160685",
+   "url_citada": "https://sutra.oslpr.org/medidas/160685",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1173 (Ley 237-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -2563,6 +2585,17 @@
    ]
   },
   {
+   "id": "cita-nyycc8",
+   "url": "https://sutra.oslpr.org/medidas/152770",
+   "url_citada": "https://sutra.oslpr.org/medidas/152770",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 133 (Ley 235-2026)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
    "id": "cita-p2wr44",
    "url": "https://sutra.oslpr.org/medidas/152774",
    "url_citada": "https://sutra.oslpr.org/medidas/152774",
@@ -2633,6 +2666,17 @@
    "url": "https://sutra.oslpr.org/medidas/152782",
    "url_citada": "https://sutra.oslpr.org/medidas/152782",
    "titulo": "Ficha de la medida en SUTRA: P. de la C. 143 (Ley 144-2025)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-l6z5wj",
+   "url": "https://sutra.oslpr.org/medidas/152784",
+   "url_citada": "https://sutra.oslpr.org/medidas/152784",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 144 (Ley 236-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -4305,6 +4349,17 @@
    "url": "https://sutra.oslpr.org/medidas/158835",
    "url_citada": "https://sutra.oslpr.org/medidas/158835",
    "titulo": "Ficha de la medida en SUTRA: P. de la C. 891 (Ley 176-2026)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-191456a",
+   "url": "https://sutra.oslpr.org/medidas/159023",
+   "url_citada": "https://sutra.oslpr.org/medidas/159023",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 911 (Ley 233-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -6737,10 +6792,11 @@
    "id": "cita-1te0nvp",
    "url": "https://sutra.oslpr.org/medidas/160909",
    "url_citada": "https://sutra.oslpr.org/medidas/160909",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 1185",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1185 (Ley 234-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -10146,10 +10202,11 @@
    "id": "cita-dnim15",
    "url": "https://sutra.oslpr.org/medidas/162187",
    "url_citada": "https://sutra.oslpr.org/medidas/162187",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 1463",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1463 (Ley 238-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -12504,6 +12561,17 @@
    "url": "https://sutra.oslpr.org/medidas/163074",
    "url_citada": "https://sutra.oslpr.org/medidas/163074",
    "titulo": "Ficha de la medida en SUTRA: P. del S. 1656",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-4w9v5z",
+   "url": "https://sutra.oslpr.org/medidas/163076",
+   "url_citada": "https://sutra.oslpr.org/medidas/163076",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1657",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -21620,10 +21688,11 @@
    "id": "cita-40lq0e",
    "url": "https://sutra.oslpr.org/medidas/159597",
    "url_citada": "https://sutra.oslpr.org/medidas/159597",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 899",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 899 (Ley 232-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },

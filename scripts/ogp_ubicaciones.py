@@ -15,8 +15,9 @@ puntuación. Lo que no se ubica queda en «sin_ubicar» y la página abre el doc
 Salida: data/fuentes/ogp-ubicaciones.json
   docs.<c|g|f>: documento (URL oficial, ruta en R2, huella, páginas)
   nodos.<id>.<c|g|f>: [AF2025, AF2026, AF2027] → {"p": página, "box": [x, y, ancho, alto]} o null
-     (box en centésimas de por ciento de la página, como las citas del visor), "fila": true si
+     (box en centésimas de por ciento de la página, como las citas del visor; row: la fila completa), "fila": true si
      el número no está impreso tal cual (p. ej. «-» por cero) y se marca la fila completa.
+     "no_aparece": la entidad no tiene fila en ese informe (sus cifras son cero).
   nodos.<id>.rel: cifras de las líneas relacionadas (b.rel), mismo formato.
   total: el total del gobierno (O.total) en el consolidado.
 
@@ -147,7 +148,7 @@ def ubicar(paginas, valores, nombre):
                 break
         if hit is not None:
             usados.add(hit)
-            res.append({"p": pi + 1, "box": caja([f["w"][hit]], pg["W"], pg["H"]), "txt": f["w"][hit][4]})
+            res.append({"p": pi + 1, "box": caja([f["w"][hit]], pg["W"], pg["H"]), "txt": f["w"][hit][4], "row": caja(f["w"], pg["W"], pg["H"], 1)})
         elif v is not None:
             res.append({"p": pi + 1, "box": caja(f["w"], pg["W"], pg["H"]), "fila": True})
         else:
@@ -161,7 +162,7 @@ def main():
     cit = {d["url"]: d for d in json.load(open(os.path.join(RAIZ, "data", "fuentes", "documentos-citados.json"), encoding="utf-8"))["documentos"]}
     nodos = O["nodes"] if isinstance(O["nodes"], list) else list(O["nodes"].values())
     out = {"nota": "Página y lugar de cada cifra de presupuesto en los PDF oficiales de la OGP (scripts/ogp_ubicaciones.py). "
-                   "box = [x, y, ancho, alto] en centésimas de por ciento de la página; «fila»: se marca la fila porque el número no está impreso tal cual.",
+                   "box = [x, y, ancho, alto] en centésimas de por ciento de la página (row: la fila completa); «fila»: se marca la fila porque el número no está impreso tal cual.",
            "generado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "docs": {}, "nodos": {}, "total": None, "sin_ubicar": []}
     pdfs = {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -193,7 +194,7 @@ def main():
     ok = falta = 0
     for n in nodos:
         b = n.get("bud")
-        if not b or b.get("shared"):
+        if not b:
             continue
         nombre = n.get("bk") or n.get("es") or ""
         r = {}
@@ -205,13 +206,15 @@ def main():
             cuenta = sum(1 for v in b[k] if v)
             if u:
                 ok += cuenta
+            elif not cuenta:
+                r[k] = "no_aparece"  # todo en cero: la entidad no tiene fila en este informe
             else:
                 falta += cuenta
                 out["sin_ubicar"].append({"nodo": n["id"], "doc": k, "valores": b[k]})
         if b.get("rel") and "c" in pdfs:
             r["rel"] = []
             for rel in b["rel"]:
-                u = ubicar(pdfs["c"], [None, None, rel["c"][2]], rel.get("es", ""))
+                u = ubicar(pdfs["c"], rel["c"], rel.get("es", ""))
                 r["rel"].append(u[2] if u else None)
                 if not u:
                     out["sin_ubicar"].append({"nodo": n["id"], "doc": "c", "rel": rel.get("es"), "valores": rel["c"]})

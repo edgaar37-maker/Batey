@@ -132,7 +132,10 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/aafaf/cita-zwrz5i-gpr-fy25-debt-affordability-report.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "sha256": "442fb66eea1d4330a000f84fdb9b61a1bb66bcefbae6f58255ec84871a8c7539",
+   "bytes": 480559,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-8ahpxq",
@@ -145,7 +148,10 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/aafaf/cita-8ahpxq-gov-of-pr-fiscal-and-econ-update-dic-2025.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "sha256": "7761572d1fbb7293700abecac416e7d9eba8870accb82b7e744e676104afc66d",
+   "bytes": 1238047,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-fdya8i",
@@ -202,7 +208,10 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/crs/cita-16zktau-2026-10-20_r49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
-   "formato": "html"
+   "formato": "html",
+   "sha256": "512afbfb868a5514eda802bff381c36a2d9bbff42c369fad52519d84c11fbfec",
+   "bytes": 309334,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-18grfq7",
@@ -369,7 +378,10 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/jretiro/cita-9j792i-prgers_gasb73_fy-2024-2025.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "sha256": "6784f45ab90f26e76391731f301e0530844fc117ff5b7b19fdc269657f95b8e8",
+   "bytes": 460750,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-1xnpip7",
@@ -492,7 +504,10 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/ogp/cita-1ijk8e7-fy27-fondo-general-por-agencia-ipf.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "sha256": "93da6f0e49ed90d035c1fa8591ecb2601814240a7ca74b2b5c0f7901c6eaf338",
+   "bytes": 121483,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-l88hlv",
@@ -505,7 +520,10 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/ogp/cita-l88hlv-fy27-consolidado-por-agencia-ipf.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "sha256": "c7fa9eebee8d9010e006f7b91ab9eb970324a153c7d2cb36a0cff047418379d0",
+   "bytes": 123704,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-yx9w9t",
@@ -518,7 +536,10 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/ogp/cita-yx9w9t-fy27-fondos-federales-por-agencia-ipf.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "sha256": "b24089bfbbb71b1bef24dea89214c88520fef671c33d8d072090a36d63d5d3c5",
+   "bytes": 114073,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-1qrgk44",
@@ -532,7 +553,10 @@
     "estructura/gabinete"
    ],
    "ruta": "citadas/ogp/cita-1qrgk44-estructura-gpr.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "sha256": "37dee7798de51ba17a2b307dcf44c31c936fb8abcec1a396b1cd7b46a23c52b6",
+   "bytes": 193282,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-xcdsu3",
@@ -622,7 +646,10 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/tsupremo/cita-fohxp2-mensaje-acp-juramento-juez-asociado-2016.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "sha256": "f0e650b07a9e869e14c4d17fb2f3ea6a7e066455bf4dd8b468c7a9aa863feb0a",
+   "bytes": 307011,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-1rqd7p5",

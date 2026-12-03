@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: listado de nombramientos (/medidas?num_medida=NM) y ficha de cada uno (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-03T22:50:03Z",
+ "consultado": "2026-12-03T23:06:47Z",
  "nota": "Cada nombramiento que la gobernadora envió a la Asamblea Legislativa en el cuatrienio, con su trámite tal como lo publica SUTRA. El estado sale del último evento decisivo (confirmado, rechazado, retirado o expirado); si no hay ninguno, está en trámite. Nombre y cargo salen del título solo cuando dice «<nombre> como <cargo>».",
  "nombramientos": [
   {
@@ -1355,6 +1355,96 @@
    ]
   },
   {
+   "sutra": 162860,
+   "codigo_sutra": "NM0496",
+   "numero": 496,
+   "ficha": "https://sutra.oslpr.org/medidas/162860",
+   "radicada": "2026-11-05",
+   "titulo": "Lcda. Sarell M. Correa Velázquez como Jueza Municipal del Tribunal de Primera Instancia.",
+   "nominado": "Lcda. Sarell M. Correa Velázquez",
+   "cargo": "Jueza Municipal del Tribunal de Primera Instancia",
+   "estado": "confirmado",
+   "estado_evento": "Confirmado por Senado",
+   "estado_fecha": "2026-11-16",
+   "ultimo_evento": {
+    "evento": "Notificado a la Gobernadora",
+    "fecha": "2026-11-16"
+   },
+   "votos": {
+    "senado": {
+     "a_favor": 27,
+     "en_contra": 0,
+     "abstenidos": 0,
+     "ausentes": 1,
+     "evento": "Confirmado por Senado",
+     "fecha": "2026-11-16"
+    }
+   },
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-11-05",
+     "documentos": [
+      "/SutraFilesGen/162860/0496– Lcda. Sarell M. Correa Velázquez.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-11-05",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "1er Informe Comisión proponiendo la confirmación",
+     "fecha": "2026-11-16",
+     "documentos": [
+      "/SutraFilesGen/162860/0496 - Lcda. Sarell M. Correa informe.pdf"
+     ],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Remitido a la Comisión de Reglas y Calendario del Senado",
+     "fecha": "2026-11-16",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "En el Calendario de Ordenes Especiales del Senado",
+     "fecha": "2026-11-16",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "Confirmado por Senado",
+     "fecha": "2026-11-16",
+     "documentos": [
+      "/SutraFilesGen/162860/NM0496-VOT.pdf"
+     ],
+     "votos": {
+      "a_favor": 27,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    },
+    {
+     "evento": "Notificado a la Gobernadora",
+     "fecha": "2026-11-16",
+     "documentos": [
+      "/SutraFilesGen/162860/NM0496-NOT.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
    "sutra": 162745,
    "codigo_sutra": "NM0495",
    "numero": 495,
@@ -1485,6 +1575,85 @@
      "documentos": [
       "/SutraFilesGen/162740/NM0494-NOT.pdf"
      ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 162744,
+   "codigo_sutra": "NM0493",
+   "numero": 493,
+   "ficha": "https://sutra.oslpr.org/medidas/162744",
+   "radicada": "2026-10-23",
+   "titulo": "Lcda. Brenda L. Huertas Acevedo como Procuradora de Asuntos de Menores del Departamento de Justicia.",
+   "nominado": "Lcda. Brenda L. Huertas Acevedo",
+   "cargo": "Procuradora de Asuntos de Menores del Departamento de Justicia",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-11-16",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-11-16"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-10-23",
+     "documentos": [
+      "/SutraFilesGen/162744/0493-Lcda. Brenda L. Huertas Acevedo.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-10-23",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-11-16",
+     "documentos": [
+      "/SutraFilesGen/162744/0493- RETIRO- Lcda. Brenda L. Huertas Acevedo.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 162743,
+   "codigo_sutra": "NM0492",
+   "numero": 492,
+   "ficha": "https://sutra.oslpr.org/medidas/162743",
+   "radicada": "2026-10-23",
+   "titulo": "Hon. Yazdel A. Ramos Colón como Jueza Superior del Tribunal de Primera Instancia.",
+   "nominado": "Hon. Yazdel A. Ramos Colón",
+   "cargo": "Jueza Superior del Tribunal de Primera Instancia",
+   "estado": "en_tramite",
+   "estado_evento": null,
+   "estado_fecha": null,
+   "ultimo_evento": {
+    "evento": "Referido a Comisión(es)",
+    "fecha": "2026-10-22"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-10-22",
+     "documentos": [
+      "/SutraFilesGen/162743/0492- Hon. Yazdel A. Ramos Colón .pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-10-22",
+     "documentos": [],
      "votos": null
     }
    ]
@@ -1844,6 +2013,51 @@
      "fecha": "2026-10-19",
      "documentos": [
       "/SutraFilesGen/162414/NM0488-NOT.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 162413,
+   "codigo_sutra": "NM0487",
+   "numero": 487,
+   "ficha": "https://sutra.oslpr.org/medidas/162413",
+   "radicada": "2026-09-30",
+   "titulo": "Lcda. Doryanne Ramos Dávila como Fiscal Auxiliar II del Departamento de Justicia.",
+   "nominado": "Lcda. Doryanne Ramos Dávila",
+   "cargo": "Fiscal Auxiliar II del Departamento de Justicia",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-11-16",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-11-16"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-09-28",
+     "documentos": [
+      "/SutraFilesGen/162413/0487- Lcda. Doryanne Ramos Dávila.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-09-30",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-11-16",
+     "documentos": [
+      "/SutraFilesGen/162413/0487-RETIRO- Lcda. Doryanne Ramos Dávila .pdf"
      ],
      "votos": null
     }
@@ -2345,6 +2559,51 @@
    ]
   },
   {
+   "sutra": 162188,
+   "codigo_sutra": "NM0480",
+   "numero": 480,
+   "ficha": "https://sutra.oslpr.org/medidas/162188",
+   "radicada": "2026-09-11",
+   "titulo": "Lcda. Elba Cruz Rodríguez como Procuradora de Asuntos de Menores del Departamento de Justicia.",
+   "nominado": "Lcda. Elba Cruz Rodríguez",
+   "cargo": "Procuradora de Asuntos de Menores del Departamento de Justicia",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-11-16",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-11-16"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-09-11",
+     "documentos": [
+      "/SutraFilesGen/162188/0480-Lcda. Elba Cruz Rodríguez.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-09-11",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-11-16",
+     "documentos": [
+      "/SutraFilesGen/162188/0480- RETIRO- Lcda. Elba Cruz Rodríguez.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
    "sutra": 161923,
    "codigo_sutra": "NM0479",
    "numero": 479,
@@ -2564,6 +2823,51 @@
      "fecha": "2026-08-31",
      "documentos": [
       "/SutraFilesGen/161901/NM0477-NOT.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 161900,
+   "codigo_sutra": "NM0476",
+   "numero": 476,
+   "ficha": "https://sutra.oslpr.org/medidas/161900",
+   "radicada": "2026-08-17",
+   "titulo": "Lcda. Iris Lizette Colucci Bisot como Procuradora de Asuntos de Familia del Departamento de Justicia",
+   "nominado": "Lcda. Iris Lizette Colucci Bisot",
+   "cargo": "Procuradora de Asuntos de Familia del Departamento de Justicia",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-11-16",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-11-16"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-08-17",
+     "documentos": [
+      "/SutraFilesGen/161900/NM0476.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-08-17",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-11-16",
+     "documentos": [
+      "/SutraFilesGen/161900/0476-RETIRO- Lcda. Iriz Lizette Colucci Bisot .pdf"
      ],
      "votos": null
     }
@@ -5503,6 +5807,96 @@
    ]
   },
   {
+   "sutra": 161557,
+   "codigo_sutra": "NM0442",
+   "numero": 442,
+   "ficha": "https://sutra.oslpr.org/medidas/161557",
+   "radicada": "2026-06-23",
+   "titulo": "Hon. Marieli Paradizo Pérez para un ascenso como Jueza Superior del Tribunal de Primera Instancia.",
+   "nominado": "Hon. Marieli Paradizo Pérez",
+   "cargo": "Ascenso a Jueza Superior del Tribunal de Primera Instancia",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-06-25",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-06-25"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-06-23",
+     "documentos": [
+      "/SutraFilesGen/161557/nm442.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-06-23",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-06-25",
+     "documentos": [
+      "/SutraFilesGen/161557/RETIRO0442-Hon. Marieli Paradizo Pérez .pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 161556,
+   "codigo_sutra": "NM0441",
+   "numero": 441,
+   "ficha": "https://sutra.oslpr.org/medidas/161556",
+   "radicada": "2026-06-23",
+   "titulo": "Lcdo. Francisco A. Quiñones Rivera como Juez Superior del Tribunal de Primera Instancia.",
+   "nominado": "Lcdo. Francisco A. Quiñones Rivera",
+   "cargo": "Juez Superior del Tribunal de Primera Instancia",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-06-25",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-06-25"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-06-23",
+     "documentos": [
+      "/SutraFilesGen/161556/nm441.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-06-23",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-06-25",
+     "documentos": [
+      "/SutraFilesGen/161556/RETIRO0441 Lcdo. Francisco A. Quiñones Rivera.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
    "sutra": 161539,
    "codigo_sutra": "NM0440",
    "numero": 440,
@@ -6037,6 +6431,96 @@
      "fecha": "2026-06-22",
      "documentos": [
       "/SutraFilesGen/161511/NM0433-not.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 161510,
+   "codigo_sutra": "NM0432",
+   "numero": 432,
+   "ficha": "https://sutra.oslpr.org/medidas/161510",
+   "radicada": "2026-06-15",
+   "titulo": "0432- Sr. Jorge Arturo Colón Rivera como Miembro de la Junta de Instituciones Postsecundarias.",
+   "nominado": "0432- Sr. Jorge Arturo Colón Rivera",
+   "cargo": "Miembro de la Junta de Instituciones Postsecundarias",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-06-23",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-06-23"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-06-15",
+     "documentos": [
+      "/SutraFilesGen/161510/NM432.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-06-15",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-06-23",
+     "documentos": [
+      "/SutraFilesGen/161510/0432- RETIRO- Sr. Jorge A. Colón Rivera.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 161505,
+   "codigo_sutra": "NM0431",
+   "numero": 431,
+   "ficha": "https://sutra.oslpr.org/medidas/161505",
+   "radicada": "2026-06-15",
+   "titulo": "Sr. Jorge L. Alicea Santos como Miembro de la Junta de Instituciones Postsecundarias.",
+   "nominado": "Sr. Jorge L. Alicea Santos",
+   "cargo": "Miembro de la Junta de Instituciones Postsecundarias",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-06-23",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-06-23"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-06-15",
+     "documentos": [
+      "/SutraFilesGen/161505/NM431.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-06-15",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-06-23",
+     "documentos": [
+      "/SutraFilesGen/161505/0431- RETIRO- Sr. Jorge L. Alicea Santos.pdf"
      ],
      "votos": null
     }
@@ -7597,6 +8081,51 @@
    ]
   },
   {
+   "sutra": 161358,
+   "codigo_sutra": "NM0409",
+   "numero": 409,
+   "ficha": "https://sutra.oslpr.org/medidas/161358",
+   "radicada": "2026-05-29",
+   "titulo": "Dra. Carmen M. Pereles Centeno para un nuevo término como Miembro de la Junta de Instituciones Postsecundarias.",
+   "nominado": "Dra. Carmen M. Pereles Centeno para un nuevo término",
+   "cargo": "Miembro de la Junta de Instituciones Postsecundarias",
+   "estado": "retirado",
+   "estado_evento": "Nombramiento retirado por la Gobernadora",
+   "estado_fecha": "2026-06-12",
+   "ultimo_evento": {
+    "evento": "Nombramiento retirado por la Gobernadora",
+    "fecha": "2026-06-12"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-05-29",
+     "documentos": [
+      "/SutraFilesGen/161358/nm409.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-05-29",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nombramiento retirado por la Gobernadora",
+     "fecha": "2026-06-12",
+     "documentos": [
+      "/SutraFilesGen/161358/0409 RETIRO– Dra. Carmen M. Pereles Centeno.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
    "sutra": 161261,
    "codigo_sutra": "NM0408",
    "numero": 408,
@@ -8401,6 +8930,51 @@
      "fecha": "2026-05-11",
      "documentos": [
       "/SutraFilesGen/161058/0399-notificación a la gobernadora.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 161057,
+   "codigo_sutra": "NM0398",
+   "numero": 398,
+   "ficha": "https://sutra.oslpr.org/medidas/161057",
+   "radicada": "2026-04-23",
+   "titulo": "Lcdo. Jowen Santos Hilerio como Comisionado de la Comisión Industrial de Puerto Rico.",
+   "nominado": "Lcdo. Jowen Santos Hilerio",
+   "cargo": "Comisionado de la Comisión Industrial de Puerto Rico",
+   "estado": "en_tramite",
+   "estado_evento": null,
+   "estado_fecha": null,
+   "ultimo_evento": {
+    "evento": "Nominado solicita se retire el Nombramiento",
+    "fecha": "2026-05-05"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-04-23",
+     "documentos": [
+      "/SutraFilesGen/161057/0398– Lcdo. Jowen Santos Hilerio.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2026-04-23",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Nominado solicita se retire el Nombramiento",
+     "fecha": "2026-05-05",
+     "documentos": [
+      "/SutraFilesGen/161057/0398-RETIRO-0398-Lcdo. Jowen Santos Hilerio.pdf"
      ],
      "votos": null
     }
@@ -17264,6 +17838,96 @@
      "fecha": "2025-10-20",
      "documentos": [
       "/SutraFilesGen/158742/0295 - notificación a la gobernadora.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 158301,
+   "codigo_sutra": "NM0294",
+   "numero": 294,
+   "ficha": "https://sutra.oslpr.org/medidas/158301",
+   "radicada": "2025-09-05",
+   "titulo": "Lcda. Taileen Y. Negrón Rivera como Comisionada en la Comisión de Practicaje, en capacidad de representante del interés público.",
+   "nominado": "Lcda. Taileen Y. Negrón Rivera",
+   "cargo": "Comisionada en la Comisión de Practicaje, en capacidad de representante del interés público",
+   "estado": "confirmado",
+   "estado_evento": "Confirmado por Senado",
+   "estado_fecha": "2025-10-27",
+   "ultimo_evento": {
+    "evento": "Notificado a la Gobernadora",
+    "fecha": "2025-10-27"
+   },
+   "votos": {
+    "senado": {
+     "a_favor": 28,
+     "en_contra": 0,
+     "abstenidos": 0,
+     "ausentes": 0,
+     "evento": "Confirmado por Senado",
+     "fecha": "2025-10-27"
+    }
+   },
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2025-09-05",
+     "documentos": [
+      "/SutraFiles/anejos/158301/0294- Lcda.  Taileen Y. Negrón Rivera.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2025-09-05",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "1er Informe Comisión proponiendo la confirmación",
+     "fecha": "2025-10-27",
+     "documentos": [
+      "/SutraFilesGen/158301/0294 informe.pdf"
+     ],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Remitido a la Comisión de Reglas y Calendario del Senado",
+     "fecha": "2025-10-27",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "En el Calendario de Ordenes Especiales del Senado",
+     "fecha": "2025-10-27",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "Confirmado por Senado",
+     "fecha": "2025-10-27",
+     "documentos": [
+      "/SutraFilesGen/158301/0294vot.pdf"
+     ],
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    },
+    {
+     "evento": "Notificado a la Gobernadora",
+     "fecha": "2025-10-27",
+     "documentos": [
+      "/SutraFilesGen/158301/0294 - notificación a la gobernadora.pdf"
      ],
      "votos": null
     }
@@ -33008,6 +33672,140 @@
    ]
   },
   {
+   "sutra": 154753,
+   "codigo_sutra": "NM0108",
+   "numero": 108,
+   "ficha": "https://sutra.oslpr.org/medidas/154753",
+   "radicada": "2025-04-02",
+   "titulo": "Hon. Jorge Rafael Rivera Rueda como Presidente de la Comisión Estatal de Elecciones.",
+   "nominado": "Hon. Jorge Rafael Rivera Rueda",
+   "cargo": "Presidente de la Comisión Estatal de Elecciones",
+   "estado": "confirmado",
+   "estado_evento": "Confirmado por Cámara",
+   "estado_fecha": "2025-04-07",
+   "ultimo_evento": {
+    "evento": "Notificado a la Gobernadora",
+    "fecha": "2025-04-07"
+   },
+   "votos": {
+    "senado": {
+     "a_favor": 20,
+     "en_contra": 8,
+     "abstenidos": 0,
+     "ausentes": 0,
+     "evento": "Confirmado por Senado",
+     "fecha": "2025-04-07"
+    },
+    "camara": {
+     "a_favor": 37,
+     "en_contra": 13,
+     "abstenidos": 0,
+     "ausentes": 3,
+     "evento": "Confirmado por Cámara",
+     "fecha": "2025-04-07"
+    }
+   },
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2025-04-02",
+     "documentos": [
+      "/SutraFiles/anejos/154753/0108-.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2025-04-02",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "1er Informe Comisión proponiendo la confirmación",
+     "fecha": "2025-04-07",
+     "documentos": [
+      "/SutraFiles/anejos/154753/0108-informe.pdf"
+     ],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Remitido a la Comisión de Reglas y Calendario del Senado",
+     "fecha": "2025-04-07",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "En el Calendario de Ordenes Especiales del Senado",
+     "fecha": "2025-04-07",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "Confirmado por Senado",
+     "fecha": "2025-04-07",
+     "documentos": [
+      "/SutraFiles/anejos/154753/0108-vot.pdf"
+     ],
+     "votos": {
+      "a_favor": 20,
+      "en_contra": 8,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    },
+    {
+     "evento": "1er Informe de Comisión proponiendo la confirmación",
+     "fecha": "2025-04-07",
+     "documentos": [
+      "/SutraFiles/anejos/154753/Informe positivo Cámara  nombramiento del Juez Jorge Rafael Rivera Rueda como Presidente de la Comision Estatal de Elecciones.docx"
+     ],
+     "votos": null,
+     "detalle": [
+      "Comisión de Gobierno"
+     ]
+    },
+    {
+     "evento": "Remitido a la Comisión de Calendarios de la Cámara",
+     "fecha": "2025-04-07",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "En el Calendario de Ordenes Especiales de la Cámara",
+     "fecha": "2025-04-07",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "Confirmado por Cámara",
+     "fecha": "2025-04-07",
+     "documentos": [
+      "/SutraFiles/anejos/154753/Nombramiento Jorge R. Rivera Rueda.pdf"
+     ],
+     "votos": {
+      "a_favor": 37,
+      "en_contra": 13,
+      "abstenidos": 0,
+      "ausentes": 3
+     }
+    },
+    {
+     "evento": "Notificado a la Gobernadora",
+     "fecha": "2025-04-07",
+     "documentos": [
+      "/SutraFiles/anejos/154753/0108- notificacion gob.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
    "sutra": 154491,
    "codigo_sutra": "NM0107",
    "numero": 107,
@@ -36733,6 +37531,140 @@
      "fecha": "2025-04-07",
      "documentos": [
       "/SutraFiles/anejos/153991/0066 notificacion gob.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 153990,
+   "codigo_sutra": "NM0065",
+   "numero": 65,
+   "ficha": "https://sutra.oslpr.org/medidas/153990",
+   "radicada": "2025-02-26",
+   "titulo": "Loisse Herger como Miembro de la Junta de Directores de Puerto Rico como Destino (DMO)",
+   "nominado": "Loisse Herger",
+   "cargo": "Miembro de la Junta de Directores de Puerto Rico como Destino (DMO)",
+   "estado": "confirmado",
+   "estado_evento": "Confirmado por Camara",
+   "estado_fecha": "2025-04-03",
+   "ultimo_evento": {
+    "evento": "Notificado a la Gobernadora",
+    "fecha": "2025-04-03"
+   },
+   "votos": {
+    "senado": {
+     "a_favor": 25,
+     "en_contra": 2,
+     "abstenidos": 0,
+     "ausentes": 1,
+     "evento": "Confirmado por Senado",
+     "fecha": "2025-03-31"
+    },
+    "camara": {
+     "a_favor": 48,
+     "en_contra": 3,
+     "abstenidos": 0,
+     "ausentes": 2,
+     "evento": "Confirmado por Camara",
+     "fecha": "2025-04-03"
+    }
+   },
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2025-02-26",
+     "documentos": [
+      "/SutraFiles/anejos/153990/0065.pdf"
+     ],
+     "votos": null
+    },
+    {
+     "evento": "Referido a Comisión(es)",
+     "fecha": "2025-02-28",
+     "documentos": [],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "1er Informe Comisión proponiendo la confirmación",
+     "fecha": "2025-03-31",
+     "documentos": [
+      "/SutraFiles/anejos/153990/0065-informe.pdf"
+     ],
+     "votos": null,
+     "detalle": [
+      "Comisión de Innovación, Reforma y Nombramientos"
+     ]
+    },
+    {
+     "evento": "Remitido a la Comisión de Reglas y Calendario del Senado",
+     "fecha": "2025-03-31",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "En el Calendario de Ordenes Especiales del Senado",
+     "fecha": "2025-03-31",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "Confirmado por Senado",
+     "fecha": "2025-03-31",
+     "documentos": [
+      "/SutraFiles/anejos/153990/Votacion-0065.pdf"
+     ],
+     "votos": {
+      "a_favor": 25,
+      "en_contra": 2,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    },
+    {
+     "evento": "1er Informe de Comisión proponiendo la confirmación",
+     "fecha": "2025-03-31",
+     "documentos": [
+      "/SutraFiles/anejos/153990/Inf. positivo Cámara  nombramiento de Loisse Heger Anadon Junta de directores de PR (DMO) (1).docx"
+     ],
+     "votos": null,
+     "detalle": [
+      "Comisión de Gobierno"
+     ]
+    },
+    {
+     "evento": "Remitido a la Comisión de Calendarios de la Cámara",
+     "fecha": "2025-03-31",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "En el Calendario de Ordenes Especiales de la Cámara",
+     "fecha": "2025-04-03",
+     "documentos": [],
+     "votos": null
+    },
+    {
+     "evento": "Confirmado por Camara",
+     "fecha": "2025-04-03",
+     "documentos": [
+      "/SutraFiles/anejos/153990/Nombrabiento Loisse Herger Anadón (DMO).pdf"
+     ],
+     "votos": {
+      "a_favor": 48,
+      "en_contra": 3,
+      "abstenidos": 0,
+      "ausentes": 2
+     }
+    },
+    {
+     "evento": "Notificado a la Gobernadora",
+     "fecha": "2025-04-03",
+     "documentos": [
+      "/SutraFiles/anejos/153990/0065-not.pdf"
      ],
      "votos": null
     }

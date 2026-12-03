@@ -346,10 +346,11 @@ await fails("un enlace de orden no lleva ley", () =>
 
 console.log("\nCalendario legislativo");
 const leerSi = (f) => existsSync(join(root, f)) ? JSON.parse(readFileSync(join(root, f), "utf8")) : null;
-await ok("cada evento del calendario del Senado queda en la base con su página oficial", async () => {
-  const cal = leerSi("data/fuentes/calendario-senado.json");
+for (const [ch, f, nom] of [["senate", "calendario-senado.json", "del Senado"], ["house", "calendario-camara.json", "de la Cámara"]])
+await ok(`cada evento del calendario ${nom} queda en la base con su página oficial`, async () => {
+  const cal = leerSi("data/fuentes/" + f);
   const r = (await as(null, `select e.source_event_id, e.starts_on::text d, e.status, s.url from public.legislative_events e
-    join public.sources s on s.id = e.source_id where e.chamber = 'senate'`)).rows;
+    join public.sources s on s.id = e.source_id where e.chamber = $1`, [ch])).rows;
   eq(r.length, cal ? cal.eventos.length : 0, "eventos");
   const by = new Map(r.map((x) => [x.source_event_id, x]));
   for (const e of cal?.eventos || []) {
@@ -358,11 +359,12 @@ await ok("cada evento del calendario del Senado queda en la base con su página 
   }
 });
 await ok("cada PDF de sesión del inventario queda en la base, con su fuente y huella", async () => {
-  const inv = leerSi("data/fuentes/documentos-calendario-senado.json");
-  const r = (await as(null, "select d.storage_path, d.sha256, d.bytes, s.url from public.session_documents d join public.sources s on s.id = d.source_id")).rows;
-  eq(r.length, inv ? inv.documentos.length : 0, "documentos de sesión");
+  const inv = ["documentos-calendario-senado.json", "documentos-calendario-camara.json"].flatMap((f) => leerSi("data/fuentes/" + f)?.documentos || []);
+  const r = (await as(null, "select d.chamber, d.storage_path, d.sha256, d.bytes, s.url from public.session_documents d join public.sources s on s.id = d.source_id")).rows;
+  eq(r.length, inv.length, "documentos de sesión");
   const by = new Map(r.map((x) => [x.storage_path, x]));
-  for (const d of inv?.documentos || []) { const x = by.get(d.ruta); if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url) throw new Error("no coincide: " + d.ruta); }
+  for (const d of inv) { if (by.get(d.ruta)?.chamber !== d.camara) throw new Error("cuerpo distinto: " + d.ruta); }
+  for (const d of inv) { const x = by.get(d.ruta); if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url) throw new Error("no coincide: " + d.ruta); }
 });
 const evSrc = (await owner("insert into public.sources (kind, title, publisher, url) values ('official', 'Evento de prueba', 'Senado de Puerto Rico', 'https://senado.pr.gov/calendariolegislativo?id=999999') returning id")).rows[0].id;
 const ev = (await owner("insert into public.legislative_events (chamber, source_event_id, starts_on, starts_at, title, measure_codes, source_id) values ('senate', '999999', '2026-12-01', '10:00', 'Vista Pública, Proyecto del Senado 1', array['P. del S. 999999'], $1) returning id", [evSrc])).rows[0].id;

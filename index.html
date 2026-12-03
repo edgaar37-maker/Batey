@@ -3190,6 +3190,8 @@ function openHx(kind, from, opts) {
   function fuIds(list, k) { return list.map(function (x) { return citaId(x[k || "url"]); }).join(","); }
   function fuBtn(cita, n) { return '<button type="button" class="btn sm fu-see" data-fubox="" data-fucita="' + esc(cita) + '">' + esc(n === 1 ? tt("fuSee1") : n ? tt("fuSeeN", { n: n }) : tt("fuSee")) + '</button>'; }
   function fuSrcBlock(cita, n, h) { return '<' + (h || "h3") + '>' + esc(tt("sources")) + '</' + (h || "h3") + '><p class="orgsrc">' + fuBtn(cita, n) + '</p>'; }
+  // Foto oficial: su colección en el repertorio (documentos de la app), con la URL oficial por si aún no está
+  function fuPh(coll, u, txt) { return '<a href="#estructura/fuentes/' + coll + '" data-fuo="' + coll + '" data-fuu="' + esc(u) + '">' + txt + '</a>'; }
   function fuA(u, txt, title) { var id = citaId(u); return '<a href="#estructura/fuentes/' + id + '" data-fuo="' + id + '" data-fuu="' + esc(u) + '"' + (title ? ' title="' + title + '"' : '') + '>' + txt + '</a>'; }
   function orgChart() {
     var O = D.org, N = O.nodes, mx = 1, by = orgNodes(), sec = O.sector;
@@ -3709,7 +3711,7 @@ function openHx(kind, from, opts) {
       if (r.admin) s += '<p class="note auadm">' + esc(tt("auAdm", { c: r.admin })) + '</p>';
       if (main.length) s += '<p class="aul">' + esc(tt("auMain")) + '</p><ul class="lvn aulst">' + main.map(li).join("") + '</ul>';
       if (co.length) s += '<details class="vgrp"><summary>' + esc(tt("auCo", { n: co.length })) + '</summary><ul class="lvn aulst">' + co.map(li).join("") + '</ul></details>';
-      if (r.source) s += '<p class="note"><a href="' + esc(r.source) + '" target="_blank" rel="noopener">' + esc(tt("auSrc")) + ' &#8599;</a></p>';
+      if (r.source) s += '<p class="note">' + fuA(r.source, esc(tt("auSrc"))) + '</p>';
       return s;
     }
     function fill(root) {
@@ -4492,7 +4494,7 @@ function openHx(kind, from, opts) {
       var s = '<p class="sen-ausum">' + tt(a === S.au.length ? "senAuSumA" : a ? "senAuSum" : "senAuSumC", { a: N(a), c: N(S.au.length - a) }) + '</p><ul class="sen-l sen-au">' + S.au.slice(0, S.an).map(function (x) {
         return '<li><span class="m">' + esc(x.code) + ' <button type="button" class="sen-lw" data-senlaw="' + esc(x.law) + '" title="' + esc(tt("senLawOpen")) + '">' + esc(tt("senLaw", { l: x.law })) + '</button></span>' +
           '<span class="v">' + esc(tt(x.role === "author" ? "senAuA" : "senAuC")) + '</span><p class="t" title="' + esc(x.title) + '">' + esc(x.title) + '</p>' +
-          '<p class="e">' + esc(tt("lawsSigned", { d: fmtDate(x.signed) })) + (x.source ? ' · <a href="' + esc(x.source) + '" target="_blank" rel="noopener">' + esc(tt("senAuSrc")) + ' &#8599;</a>' : '') + '</p></li>';
+          '<p class="e">' + esc(tt("lawsSigned", { d: fmtDate(x.signed) })) + (x.source ? ' · ' + fuA(x.source, esc(tt("senAuSrc"))) : '') + '</p></li>';
       }).join("") + '</ul>';
       if (S.au.length > S.an) s += '<button type="button" class="btn sen-more" data-senaumore>' + esc(tt("senMore", { n: Math.min(PAGE, S.au.length - S.an) })) + '</button>';
       return s + '<p class="note">' + esc(tt("senAuNote")) + '</p>';
@@ -4516,7 +4518,7 @@ function openHx(kind, from, opts) {
       return '<li class="fl-' + esc(x.stage) + '"><span class="m">' + esc(x.code) + (law ? ' <button type="button" class="sen-lw" data-senlaw="' + esc(x.law) + '" title="' + esc(tt("senLawOpen")) + '">' + esc(tt("senLaw", { l: x.law })) + '</button>' : ' <span class="sen-st">' + esc(tt("st_" + x.stage)) + '</span>') + '</span>' +
         '<span class="v">' + esc(tt(x.role === "author" ? "senAuA" : "senAuC")) + '</span>' + (x.title ? '<p class="t" title="' + esc(x.title) + '">' + esc(x.title) + '</p>' : '') +
         '<p class="e">' + esc([kindLbl(x.kind), x.filed ? tt("senFlFiled", { d: fmtDate(x.filed) }) : ""].filter(Boolean).join(" · ")) +
-        (x.source ? ' · <a href="' + esc(x.source) + '" target="_blank" rel="noopener">' + esc(tt("senAuSrc")) + ' &#8599;</a>' : '') +
+        (x.source ? ' · ' + fuA(x.source, esc(tt("senAuSrc"))) : '') +
         (x.last ? '<br>' + esc(tt("senFlLast", { e: x.last, d: fmtDate(x.lastOn) })) : '') + '</p></li>';
     }
     function flListHtml() {
@@ -4598,7 +4600,7 @@ function openHx(kind, from, opts) {
       var pf = fotoOf(m, S.ch);
       lb = document.createElement("div"); lb.className = "sen-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", m.name);
       lb.innerHTML = '<button type="button" class="btn sm sen-lbx" data-senlbx>' + esc(tt("senPhClose")) + ' &times;</button><img src="' + esc(img.currentSrc || img.src) + '" alt="' + esc(m.name) + '">' +
-        '<p><b>' + esc(m.name) + '</b>' + (pf && pf.f.u ? '<a href="' + esc(pf.f.u) + '" target="_blank" rel="noopener">' + esc(phSrc(pf)) + ' &#8599;</a>' : '') + (pf && !pf.own ? '<span>' + esc(tt("senPhLatest", { b: tt(pf.ch === "house" ? "senPhH" : "senPhS"), t: termLbl(pf.t) })) + '</span>' : '') + '</p>';
+        '<p><b>' + esc(m.name) + '</b>' + (pf && pf.f.u ? fuPh(pf.ch === "house" ? "fotos-camara" : "fotos-senado", pf.f.u, esc(phSrc(pf))) : '') + (pf && !pf.own ? '<span>' + esc(tt("senPhLatest", { b: tt(pf.ch === "house" ? "senPhH" : "senPhS"), t: termLbl(pf.t) })) + '</span>' : '') + '</p>';
       lb.addEventListener("click", function (e) { if (e.target.closest("img, p") && !e.target.closest("[data-senlbx]")) return; lbClose(true); });
       el.appendChild(lb); lb.querySelector("[data-senlbx]").focus({ preventScroll: true });
       try { history.pushState({ sen: 1, senph: 1 }, "", location.href); } catch (x) {}
@@ -4875,7 +4877,7 @@ function openHx(kind, from, opts) {
       var img = btn.querySelector("img"), g = S && govById[S.id]; if (!img || !g || lb) return;
       lb = document.createElement("div"); lb.className = "sen-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", person(g));
       lb.innerHTML = '<button type="button" class="btn sm sen-lbx" data-gflbx>' + esc(tt("senPhClose")) + ' &times;</button><img src="' + esc(img.currentSrc || img.src) + '" alt="' + esc(person(g)) + '">' +
-        '<p><b>' + esc(person(g)) + '</b><a href="' + esc(g.foto.p || g.foto.u) + '" target="_blank" rel="noopener">' + esc(photoSrc(g)) + ' &#8599;</a></p>';
+        '<p><b>' + esc(person(g)) + '</b>' + fuPh(/nga\.org/.test(g.foto.u || "") ? "fotos-gobernantes-nga" : "fotos-gobernantes-fortaleza", g.foto.p || g.foto.u, esc(photoSrc(g))) + '</p>';
       lb.addEventListener("click", function (e) { if (e.target.closest("img, p") && !e.target.closest("[data-gflbx]")) return; lbClose(true); });
       el.appendChild(lb); lb.querySelector("[data-gflbx]").focus({ preventScroll: true });
       try { history.pushState({ gf: 1, gfph: 1 }, "", location.href); } catch (x) {}
@@ -5033,7 +5035,7 @@ function openHx(kind, from, opts) {
     function comHtml(r) {
       if (!r.comisiones || !r.comisiones.length) return '<p class="note">' + esc(tt("rcComNone")) + '</p>';
       return '<ul class="rc-com">' + r.comisiones.map(function (c) { return '<li><b>' + esc(c.n) + '</b>' + (c.s && c.s.length ? '<ul>' + c.s.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '') + '</li>'; }).join("") +
-        '</ul><p class="note"><a href="' + esc(r.comisionesU) + '" target="_blank" rel="noopener">' + esc(tt("rcComSrc", { d: fmtDate((r.contacto && r.contacto.d) || "") })) + ' &#8599;</a></p>';
+        '</ul><p class="note">' + fuA(r.comisionesU, esc(tt("rcComSrc", { d: fmtDate((r.contacto && r.contacto.d) || "") }))) + '</p>';
     }
     // --- Medidas (data/fuentes/medidas-comisionados.json; se baja una vez al abrir la primera ficha) ---
     function loadFile() {
@@ -5109,7 +5111,7 @@ function openHx(kind, from, opts) {
       var img = btn.querySelector("img"), r = S && byId(S.id); if (!img || !r || lb) return;
       lb = document.createElement("div"); lb.className = "sen-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", r.name);
       lb.innerHTML = '<button type="button" class="btn sm sen-lbx" data-rclbx>' + esc(tt("senPhClose")) + ' &times;</button><img src="' + esc(img.currentSrc || img.src) + '" alt="' + esc(r.name) + '">' +
-        '<p><b>' + esc(r.name) + '</b><a href="' + esc(r.foto.u) + '" target="_blank" rel="noopener">' + esc(photoSrc(r)) + ' &#8599;</a></p>';
+        '<p><b>' + esc(r.name) + '</b>' + fuPh("fotos-comisionados", r.foto.u, esc(photoSrc(r))) + '</p>';
       lb.addEventListener("click", function (e) { if (e.target.closest("img, p") && !e.target.closest("[data-rclbx]")) return; lbClose(true); });
       el.appendChild(lb); lb.querySelector("[data-rclbx]").focus({ preventScroll: true });
       try { history.pushState({ rc: 1, rcph: 1 }, "", location.href); } catch (x) {}

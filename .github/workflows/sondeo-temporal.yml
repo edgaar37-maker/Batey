@@ -2,7 +2,7 @@
 name: Sondeo SUTRA (temporal)
 on:
   push:
-    branches: [datos/estado-medidas-vetos]
+    branches: [claude/project-thread-t8ti6w]
     paths: [.sondeo/**, .github/workflows/sondeo-temporal.yml]
 jobs:
   sondeo:

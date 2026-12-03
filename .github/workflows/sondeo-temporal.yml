@@ -1,0 +1,13 @@
+# Temporal: explora el calendario de camara.pr.gov. Se borra antes de la PR.
+name: Sondeo Cámara (temporal)
+on:
+  push:
+    branches: [datos/calendario-camara]
+    paths: [.sondeo/**, .github/workflows/sondeo-temporal.yml]
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .sondeo/camara.py || true

@@ -1,0 +1,40 @@
+name: Ubicación de las cifras de presupuesto (OGP)
+
+# Corre scripts/ogp_ubicaciones.py: busca en los PDF oficiales de la OGP (copia exacta en R2) la página
+# y la fila de cada cifra de presupuesto del organigrama y sube data/fuentes/ogp-ubicaciones.json como
+# commit a la misma rama. La nube de Claude no alcanza docs.pr.gov ni R2; GitHub sí.
+# Corre a mano (pestaña Actions → Run workflow) o cuando una rama que no es main cambia el programa
+# o los datos del organigrama.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths:
+      - scripts/ogp_ubicaciones.py
+      - .github/workflows/ogp-ubicaciones.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ogp-ubicaciones-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ubicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Ubicar las cifras
+        run: python3 scripts/ogp_ubicaciones.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Subir el resultado a la rama
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/ogp-ubicaciones.json
+          git commit -m "Ubicación de las cifras de presupuesto en los PDF de la OGP" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

@@ -3192,7 +3192,7 @@ function openHx(kind, from, opts) {
     function col(n) { var k = kidsOf(n.id); return '<div class="dcol">' + bx(n) + (k.length ? '<div class="kids">' + k.map(function (x) { return bx(x); }).join("") + '</div>' : '') + '</div>'; }
     function list(s) { return inSec(s).map(function (n) { return bx(n); }).join(""); }
     var lg = [["gob", "orgLgGov"], ["leg", "orgL"], ["jud", "orgJ"], ["dep", "orgLgDep"], ["agy", "orgLgAgy"], ["corp", "orgLgCorp"]];
-    var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><p class="eyebrow">' + esc(tt("orgEyebrow")) + '</p><h3 class="ig-title">' + esc(tt("orgTitle2")) + '</h3></div></div>';
+    var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><p class="eyebrow">' + esc(tt("orgEyebrow")) + '</p><h3 class="ig-title">' + esc(tt("orgTitle2")) + '</h3></div><button type="button" class="btn sm" data-fubox="" title="' + esc(tt("fuEntSub")) + '">' + esc(tt("fuEntBtn")) + '</button></div>';
     h += '<div class="ostats"><div class="ost"><span class="l">' + esc(tt("orgStatBud")) + '</span><b>' + money(O.total[2]) + '</b><small>' + esc(tt("orgStatBudSub", { p: money(O.total[1]), c: pctTxt(O.total[2], O.total[1]) })) + '</small></div>' +
       '<div class="ost"><span class="l">' + esc(tt("orgStatEmp")) + '</span><b>' + fmtN(sec.total) + '</b><small>' + esc(tt("orgStatEmpSub", { a: fmtN(sec.depts), b: fmtN(sec.corps), c: fmtN(sec.munis), d: fmtN(sec.judicial), e: fmtN(sec.legislative) })) + '. ' + esc(tt("orgStatEmpNote")) + '</small></div></div>';
     h += '<div class="olg" aria-hidden="true">' + lg.map(function (x) { return '<span><i class="c-' + x[0] + '"></i>' + esc(tt(x[1])) + '</span>'; }).join("") + '</div>';
@@ -5184,7 +5184,7 @@ function openHx(kind, from, opts) {
   // entidad → producto → archivos → fechas, y el original solo con «Ver original».
   // Datos: scripts/repertorio_fuentes.py → migración (tablas source_*) y data/fuentes/repertorio-fuentes.json.
   var FUE = (function () {
-    Object.assign(UI.es, { fuH: "Fuentes de datos", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFail: "No se pudieron cargar las fuentes.",
+    Object.assign(UI.es, { fuH: "Fuentes de datos", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFilesLoading: "Cargando los archivos copiados…", fuEntSub: "Informes de cada agencia, con copia exacta de cada archivo y la fecha del próximo informe.", fuEntBtn: "Fuentes de datos", fuFilesFail: "No se pudieron cargar los archivos copiados.", fuFail: "No se pudieron cargar las fuentes.",
       fuNone: "No hay informes actuales de esta entidad en el inventario del Instituto de Estadísticas.", fuLate: "Atrasados ({n})", fuBoxBtn: "Caja de fuentes de esta entidad ({n})", fuBoxAll: "Caja de fuentes",
       fuNext: "Próximo informe: {d}", fuNextP: "Próximo informe: {d} (cubre {p})", fuLast: "Último dato: {p}", fuEvery: "se esperaba {f}", fuNoData: "Sin datos en el sitio del Instituto", fuNoCal: "El calendario de 2027 aún no se publica",
       fuBy: "Producido por {a}", fuPubInst: "publicado por el Instituto de Estadísticas",
@@ -5202,7 +5202,7 @@ function openHx(kind, from, opts) {
       fuCopyNone: "Pendiente: la copia exacta de cada archivo (con su huella digital) se guarda en la próxima fase, para no depender del sitio del gobierno.", fuOrig: "Ver original", fuExt: "Enlaces externos del producto",
       fuCalPast: "ya pasó", fuCalNone: "Este producto no está en el calendario oficial de 2026.", fuLaw: "Ley que lo exige", fuLawNone: "No hay una ley confirmada que exija este informe.",
       fuSrc: "Fuente de este registro", fuPeriod: "Periodo", fuHist: "Fecha en el historial", fuPage: "Página", fuTable: "Tabla o gráfica", fuDate: "Fecha del dato", fuNotFound: "Ese informe no está en el repertorio.", fuCopied: "Copia guardada el {d} · huella {h}…", fuDl: "Descargar copia", fuQtr: "trimestre {q} de {y}", fuAllAg: "Ver todas las entidades", fuFilesMore: "Y {n} archivos anteriores, también copiados.", fuCalPastN: "Fechas ya pasadas ({n})", fuWeek: "semana {w} de {y}" });
-    Object.assign(UI.en, { fuH: "Data sources", fuIntro: "Reports and data this entity produces, according to the Statistics Institute inventory (which publishes them). Tap one to see where it comes from.", fuLoading: "Loading sources…", fuFail: "The sources could not be loaded.",
+    Object.assign(UI.en, { fuH: "Data sources", fuIntro: "Reports and data this entity produces, according to the Statistics Institute inventory (which publishes them). Tap one to see where it comes from.", fuLoading: "Loading sources…", fuFilesLoading: "Loading copied files…", fuEntSub: "Reports from each agency, with an exact copy of every file and the date of the next report.", fuEntBtn: "Data sources", fuFilesFail: "The copied files could not be loaded.", fuFail: "The sources could not be loaded.",
       fuNone: "The Statistics Institute inventory lists no current reports from this entity.", fuLate: "Behind schedule ({n})", fuBoxBtn: "This entity's source box ({n})", fuBoxAll: "Source box",
       fuNext: "Next report: {d}", fuNextP: "Next report: {d} (covers {p})", fuLast: "Latest data: {p}", fuEvery: "expected {f}", fuNoData: "No data on the Institute's site", fuNoCal: "The 2027 calendar is not published yet",
       fuBy: "Produced by {a}", fuPubInst: "published by the Statistics Institute",
@@ -5257,7 +5257,7 @@ function openHx(kind, from, opts) {
     function index(D0) {
       var A = {}, P = {}, byNode = {}, boxByNode = {};
       D0.agencies.forEach(function (a) { A[a.id] = a; });
-      D0.products.forEach(function (p) { p.rel = []; p.files = []; p.ag = p.agency_id ? A[p.agency_id] : null; p.prop = p.proposed_agency_id ? A[p.proposed_agency_id] : null; P[p.id] = p; });
+      D0.products.forEach(function (p) { p.rel = []; p.files = []; p.filesOk = !!D0.files; p.ag = p.agency_id ? A[p.agency_id] : null; p.prop = p.proposed_agency_id ? A[p.proposed_agency_id] : null; P[p.id] = p; });
       D0.releases.forEach(function (r) { if (P[r.product_id]) P[r.product_id].rel.push(r); });
       (D0.files || []).forEach(function (f) { if (P[f.product_id]) P[f.product_id].files.push(f); });
       D0.products.forEach(function (p) {
@@ -5385,7 +5385,8 @@ function openHx(kind, from, opts) {
         '<dt>' + esc(tt("fuLaw")) + '</dt><dd>' + (p.law_citation ? (p.law_url ? '<a href="' + esc(p.law_url) + '" target="_blank" rel="noopener">' + esc(p.law_citation) + (p.law_locator ? ', ' + esc(p.law_locator) : '') + ' &#8599;</a>' : esc(p.law_citation)) : '<span class="note">' + esc(tt("fuLawNone")) + '</span>') + '</dd></dl></li>';
       // 3. Archivos
       s += '<li><span>' + esc(tt("fuStepFi")) + '</span><dl class="hxdl"><dt>' + esc(tt("fuFiles")) + '</dt><dd>' + N(p.files_on_site || 0) + (p.formats ? ' <small>(' + esc(p.formats) + ')</small>' : '') + '</dd></dl>';
-      if (p.files.length) s += '<ul class="fu-files">' + p.files.slice(0, 50).map(function (f) {
+      if (!p.filesOk) s += '<p class="note">' + esc(tt(p.filesErr ? "fuFilesFail" : "fuFilesLoading")) + '</p>';
+      else if (p.files.length) s += '<ul class="fu-files">' + p.files.slice(0, 50).map(function (f) {
         var u = f.storage_path ? BateySupabase.config.docs + "/" + f.storage_path.split("/").map(encodeURIComponent).join("/") : null;
         return '<li><b>' + esc(f.file_name || f.original_url.split("/").pop()) + '</b>' + (f.period_end ? ' <small>' + esc(tt("fuHist")) + ': ' + esc(fmtDate(f.period_start || f.period_end)) + (f.period_start && f.period_end && f.period_start !== f.period_end ? tt("rangeTo") + esc(fmtDate(f.period_end)) : '') + '</small>' : '') +
           (f.note && /^Inconsistencia/.test(f.note) ? '<small class="fu-warn">' + esc(f.note) + '</small>' : '') +
@@ -5408,6 +5409,8 @@ function openHx(kind, from, opts) {
     }
     function render() {
       if (!el || !S) return;
+      var fp = R && S.id && R.P[S.id];
+      if (fp && !fp.filesOk && !fp.filesP) fp.filesP = BateySupabase.repFiles(fp.id).then(function (f) { fp.files = f; fp.filesOk = true; if (S && S.id === fp.id) render(); }, function () { fp.filesP = null; fp.filesErr = true; if (S && S.id === fp.id) render(); });
       var body = !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>') : boxHtml();
       el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-fux>&larr; ' + esc(tt("fuBack")) + '</button><p class="eyebrow">' + esc(tt("fuEyebrow")) + '</p></header><div class="sen-b"><div class="sen-in">' + body + '</div></div>';
     }

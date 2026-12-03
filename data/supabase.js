@@ -477,14 +477,28 @@
       get("source_agencies?select=id,name,kind,org_node,relation,note&order=id", fetchImpl),
       get("source_products?select=" + REP_SEL + "&order=title&limit=2000", fetchImpl),
       get("source_releases?select=product_id,series,scheduled_on,period_label,sources(title,url,accessed_on,notes)&order=scheduled_on&limit=5000", fetchImpl),
-      get("source_files?select=product_id,original_url,storage_path,file_name,sha256,bytes,format,period_start,period_end,published_on,copied_at,note&order=period_end.desc.nullslast&limit=10000", fetchImpl),
     ]).then(function (res) {
       if (!res[1].length) throw new Error("repertorio vacío");
-      return { agencies: res[0], products: res[1], releases: res[2], files: res[3], from: "db" };
+      // Los archivos (miles) se piden al abrir la ficha de cada informe: repFiles(id).
+      return { agencies: res[0], products: res[1], releases: res[2], files: null, from: "db" };
     }).catch(function () { return json(); }).catch(function (e) { repCache = null; throw e; });
     return repCache;
   }
 
-  root.BateySupabase = { load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, config: CONFIG };
+  // Archivos copiados de un informe. Supabase entrega a lo sumo 1,000 filas por pedido: se pide por páginas.
+  var FILE_SEL = "product_id,original_url,storage_path,file_name,sha256,bytes,format,period_start,period_end,published_on,copied_at,note";
+  function repFiles(id, fetchImpl) {
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var out = [];
+    var page = function (off) {
+      return get("source_files?select=" + FILE_SEL + "&product_id=eq." + encodeURIComponent(id) + "&order=period_end.desc.nullslast,file_name&limit=1000&offset=" + off, fetchImpl).then(function (r) {
+        out = out.concat(r);
+        return r.length === 1000 ? page(off + 1000) : out;
+      });
+    };
+    return page(0);
+  }
+
+  root.BateySupabase = { repFiles: repFiles, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

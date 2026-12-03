@@ -1,0 +1,4 @@
+{
+ "nota": "Informes que una ley exige publicar. Solo con ley confirmada en su texto oficial: sin esto, un producto atrasado se queda en amarillo y nunca pasa a rojo. Cada entrada: producto (id en repertorio-fuentes.json), cita (p. ej. «Ley 209-2003, Art. 6(d)»), lugar (página o párrafo donde abre la ley), url (texto oficial), medida (código de la medida si la ley está en la app).",
+ "informes": []
+}

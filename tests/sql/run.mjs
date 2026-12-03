@@ -741,5 +741,30 @@ await ok("una medida nueva entra con el título y la etapa de SUTRA (R. del S. 1
 });
 await fails("la etapa solo admite los valores definidos", () => owner("update public.measures set stage = 'inventada' where code = 'R. del S. 1'"), "check");
 
+console.log("\nRepertorio de fuentes (Instituto de Estadísticas)");
+await ok("el público lee entidades, productos y el calendario oficial", async () => {
+  const r = (await as(null, `select (select count(*)::int from public.source_agencies) a, (select count(*)::int from public.source_products) p,
+    (select count(*)::int from public.source_releases) c, (select count(*)::int from public.source_products where placement = 'structure') e`)).rows[0];
+  eq(r, { a: 94, p: 814, c: 288, e: 102 }, "conteos");
+});
+await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
+  const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,
+      count(*) filter (where p.placement = 'structure' and (a.org_node is null or a.relation = 'sucesora'))::int mal
+    from public.source_products p left join public.sources s on s.id = p.source_id left join public.source_agencies a on a.id = p.agency_id`)).rows[0];
+  eq(r, { sin_fuente: 0, mal: 0 }, "fuentes y agencias");
+});
+await ok("el IPC es del DTRH (recuadro trab) y su próxima fecha del calendario es el 28 dic. 2026", async () => {
+  const r = (await as(null, `select a.org_node, min(r.scheduled_on)::text prox from public.source_products p join public.source_agencies a on a.id = p.agency_id
+    join public.source_releases r on r.product_id = p.id and r.scheduled_on >= '2026-12-03' where p.id = 'indice-de-precios-al-consumidor-ipc' group by a.org_node`)).rows[0];
+  eq(r, { org_node: "trab", prox: "2026-12-28" }, "IPC");
+});
+await ok("una agencia propuesta no se aplica sola: el producto queda sin agencia y en la caja", async () => {
+  const r = (await as(null, "select count(*)::int n from public.source_products where proposed_agency_id is not null and (agency_id is not null or placement <> 'archive')")).rows[0].n;
+  eq(r, 0, "propuestas aplicadas");
+});
+await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
+await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>
+  owner("insert into public.source_files (product_id, original_url, storage_path) values ('delitos-tipo-i', 'https://example.org/a.pdf', 'estadisticas/a.pdf')"), "check");
+
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);
 process.exit(failed ? 1 : 0);

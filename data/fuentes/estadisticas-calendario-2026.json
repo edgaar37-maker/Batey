@@ -1,0 +1,1382 @@
+{
+ "anio": 2026,
+ "fuente": {
+  "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69839e5a89f02c749a17abf5_CaPE-2026.zip",
+  "pagina": "https://www.estadisticas.pr.gov/calendario-de-publicacion",
+  "consultado": "2026-12-03",
+  "sha256_zip": "c18ef31260e4e71d83dd73850203e1923527879ced416426e4c4d19b4025d83d",
+  "sha256_ics": "5c49455e9a4291b36e174e9d538f52e3c67c135367cf5f247da194ef24711bdf",
+  "archivo_ics": "CaPE-2026.ics"
+ },
+ "fechas": 288,
+ "series": [
+  {
+   "serie": "Accidentes fatales",
+   "entidad": "Policía de Puerto Rico",
+   "fechas": [
+    [
+     "2026-01-15",
+     "Dec-25"
+    ],
+    [
+     "2026-02-17",
+     "Jan-26"
+    ],
+    [
+     "2026-03-16",
+     "Feb-26"
+    ],
+    [
+     "2026-04-15",
+     "Mar-26"
+    ],
+    [
+     "2026-05-15",
+     "Apr-26"
+    ],
+    [
+     "2026-06-15",
+     "May-26"
+    ],
+    [
+     "2026-07-15",
+     "Jun-26"
+    ],
+    [
+     "2026-08-14",
+     "Jul-26"
+    ],
+    [
+     "2026-09-14",
+     "Aug-26"
+    ],
+    [
+     "2026-10-15",
+     "Sep-26"
+    ],
+    [
+     "2026-11-16",
+     "Oct-26"
+    ],
+    [
+     "2026-12-15",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Beneficiarios Plan de Salud del Gobierno y Platino",
+   "entidad": "Administración de Seguros de Salud",
+   "fechas": [
+    [
+     "2026-01-21",
+     "Dec-25"
+    ],
+    [
+     "2026-02-20",
+     "Jan-26"
+    ],
+    [
+     "2026-03-20",
+     "Feb-26"
+    ],
+    [
+     "2026-04-21",
+     "Mar-26"
+    ],
+    [
+     "2026-05-21",
+     "Apr-26"
+    ],
+    [
+     "2026-06-22",
+     "May-26"
+    ],
+    [
+     "2026-07-21",
+     "Jun-26"
+    ],
+    [
+     "2026-08-21",
+     "Jul-26"
+    ],
+    [
+     "2026-09-21",
+     "Aug-26"
+    ],
+    [
+     "2026-10-21",
+     "Sep-26"
+    ],
+    [
+     "2026-11-20",
+     "Oct-26"
+    ],
+    [
+     "2026-12-21",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Carga y pasajeros aéreos y marítimos",
+   "entidad": "Autoridad de los Puertos",
+   "fechas": [
+    [
+     "2026-03-31",
+     "2025 T4"
+    ],
+    [
+     "2026-06-29",
+     "2026 T1"
+    ],
+    [
+     "2026-09-28",
+     "2026 T2"
+    ],
+    [
+     "2026-12-29",
+     "2026 T3"
+    ]
+   ]
+  },
+  {
+   "serie": "Comercio externo",
+   "entidad": "Instituto de Estadísticas",
+   "fechas": [
+    [
+     "2026-01-29",
+     "Nov-25"
+    ]
+   ]
+  },
+  {
+   "serie": "Delitos tipo I",
+   "entidad": "Policía de Puerto Rico",
+   "fechas": [
+    [
+     "2026-01-12",
+     "Dec-25"
+    ],
+    [
+     "2026-02-11",
+     "Jan-26"
+    ],
+    [
+     "2026-03-11",
+     "Feb-26"
+    ],
+    [
+     "2026-04-10",
+     "Mar-26"
+    ],
+    [
+     "2026-05-11",
+     "Apr-26"
+    ],
+    [
+     "2026-06-12",
+     "May-26"
+    ],
+    [
+     "2026-07-13",
+     "Jun-26"
+    ],
+    [
+     "2026-08-11",
+     "Jul-26"
+    ],
+    [
+     "2026-09-11",
+     "Aug-26"
+    ],
+    [
+     "2026-10-13",
+     "Sep-26"
+    ],
+    [
+     "2026-11-13",
+     "Oct-26"
+    ],
+    [
+     "2026-12-14",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Estadísticas de Puestos Ocupados en Gobierno",
+   "entidad": "Instituto de Estadísticas",
+   "fechas": [
+    [
+     "2026-02-05",
+     "Nov-25"
+    ],
+    [
+     "2026-02-19",
+     "Dec-25"
+    ]
+   ]
+  },
+  {
+   "serie": "Estadísticas mensuales de la CFSE",
+   "entidad": "Corporación del Fondo del Seguro del Estado",
+   "fechas": [
+    [
+     "2026-01-12",
+     "Nov-25"
+    ],
+    [
+     "2026-02-12",
+     "Dec-25"
+    ],
+    [
+     "2026-03-16",
+     "Jan-26"
+    ],
+    [
+     "2026-04-13",
+     "Feb-26"
+    ],
+    [
+     "2026-05-13",
+     "Mar-26"
+    ],
+    [
+     "2026-06-12",
+     "Apr-26"
+    ],
+    [
+     "2026-07-13",
+     "May-26"
+    ],
+    [
+     "2026-08-12",
+     "Jun-26"
+    ],
+    [
+     "2026-09-11",
+     "Jul-26"
+    ],
+    [
+     "2026-10-13",
+     "Aug-26"
+    ],
+    [
+     "2026-11-12",
+     "Sep-26"
+    ],
+    [
+     "2026-12-14",
+     "Oct-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Generación, consumo, costo, ingresos y clientes del sistema eléctrico de Puerto Rico",
+   "entidad": "LUMA Energy",
+   "fechas": [
+    [
+     "2026-01-21",
+     "Dec-25"
+    ],
+    [
+     "2026-02-20",
+     "Jan-26"
+    ],
+    [
+     "2026-03-20",
+     "Feb-26"
+    ],
+    [
+     "2026-04-21",
+     "Mar-26"
+    ],
+    [
+     "2026-05-21",
+     "Apr-26"
+    ],
+    [
+     "2026-06-22",
+     "May-26"
+    ],
+    [
+     "2026-07-21",
+     "Jun-26"
+    ],
+    [
+     "2026-08-21",
+     "Jul-26"
+    ],
+    [
+     "2026-09-21",
+     "Aug-26"
+    ],
+    [
+     "2026-10-21",
+     "Sep-26"
+    ],
+    [
+     "2026-11-20",
+     "Oct-26"
+    ],
+    [
+     "2026-12-21",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "HIV AIDS Surveillance Reports",
+   "entidad": "Departamento de Salud",
+   "fechas": [
+    [
+     "2026-01-08",
+     "Dec-25"
+    ],
+    [
+     "2026-02-09",
+     "Jan-26"
+    ],
+    [
+     "2026-03-09",
+     "Feb-26"
+    ],
+    [
+     "2026-04-08",
+     "Mar-26"
+    ],
+    [
+     "2026-05-08",
+     "Apr-26"
+    ],
+    [
+     "2026-06-08",
+     "May-26"
+    ],
+    [
+     "2026-07-08",
+     "Jun-26"
+    ],
+    [
+     "2026-08-10",
+     "Jul-26"
+    ],
+    [
+     "2026-09-08",
+     "Aug-26"
+    ],
+    [
+     "2026-10-08",
+     "Sep-26"
+    ],
+    [
+     "2026-11-09",
+     "Oct-26"
+    ],
+    [
+     "2026-12-08",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Indice de precios al consumidor",
+   "entidad": "Departamento del Trabajo y Recursos Humanos",
+   "fechas": [
+    [
+     "2026-01-26",
+     "Dec-25"
+    ],
+    [
+     "2026-02-26",
+     "Jan-26"
+    ],
+    [
+     "2026-03-26",
+     "Feb-26"
+    ],
+    [
+     "2026-04-24",
+     "Mar-26"
+    ],
+    [
+     "2026-05-26",
+     "Apr-26"
+    ],
+    [
+     "2026-06-26",
+     "May-26"
+    ],
+    [
+     "2026-07-28",
+     "Jun-26"
+    ],
+    [
+     "2026-08-26",
+     "Jul-26"
+    ],
+    [
+     "2026-09-25",
+     "Aug-26"
+    ],
+    [
+     "2026-10-26",
+     "Sep-26"
+    ],
+    [
+     "2026-11-25",
+     "Oct-26"
+    ],
+    [
+     "2026-12-28",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Informe del Origen de los Registros Hoteleros",
+   "entidad": "Compañía de Turismo",
+   "fechas": [
+    [
+     "2026-02-27",
+     "Dec-25"
+    ],
+    [
+     "2026-02-27",
+     "Jan-26"
+    ],
+    [
+     "2026-03-27",
+     "Feb-26"
+    ],
+    [
+     "2026-04-24",
+     "Mar-26"
+    ],
+    [
+     "2026-05-29",
+     "Apr-26"
+    ],
+    [
+     "2026-06-26",
+     "May-26"
+    ],
+    [
+     "2026-07-24",
+     "Jun-26"
+    ],
+    [
+     "2026-08-28",
+     "Jul-26"
+    ],
+    [
+     "2026-09-25",
+     "Aug-26"
+    ],
+    [
+     "2026-10-23",
+     "Sep-26"
+    ],
+    [
+     "2026-11-27",
+     "Oct-26"
+    ],
+    [
+     "2026-12-30",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Informe semanal de Enfermedades Arbovirales",
+   "entidad": "Departamento de Salud",
+   "fechas": [
+    [
+     "2026-01-05",
+     "Semana 51 2025"
+    ],
+    [
+     "2026-01-13",
+     "Semana 52 2025"
+    ],
+    [
+     "2026-01-20",
+     "Semana 1 2026"
+    ],
+    [
+     "2026-01-27",
+     "Semana 2 2026"
+    ],
+    [
+     "2026-02-03",
+     "Semana 3 2026"
+    ],
+    [
+     "2026-02-10",
+     "Semana 4 2026"
+    ],
+    [
+     "2026-02-17",
+     "Semana 5 2026"
+    ],
+    [
+     "2026-02-24",
+     "Semana 6 2026"
+    ],
+    [
+     "2026-03-03",
+     "Semana 7 2026"
+    ],
+    [
+     "2026-03-10",
+     "Semana 8 2026"
+    ],
+    [
+     "2026-03-17",
+     "Semana 9 2026"
+    ],
+    [
+     "2026-03-24",
+     "Semana 10 2026"
+    ],
+    [
+     "2026-03-31",
+     "Semana 11 2026"
+    ],
+    [
+     "2026-04-07",
+     "Semana 12 2026"
+    ],
+    [
+     "2026-04-14",
+     "Semana 13 2026"
+    ],
+    [
+     "2026-04-21",
+     "Semana 14 2026"
+    ],
+    [
+     "2026-04-28",
+     "Semana 15 2026"
+    ],
+    [
+     "2026-05-05",
+     "Semana 16 2026"
+    ],
+    [
+     "2026-05-12",
+     "Semana 17 2026"
+    ],
+    [
+     "2026-05-19",
+     "Semana 18 2026"
+    ],
+    [
+     "2026-05-26",
+     "Semana 19 2026"
+    ],
+    [
+     "2026-06-02",
+     "Semana 20 2026"
+    ],
+    [
+     "2026-06-09",
+     "Semana 21 2026"
+    ],
+    [
+     "2026-06-16",
+     "Semana 22 2026"
+    ],
+    [
+     "2026-06-23",
+     "Semana 23 2026"
+    ],
+    [
+     "2026-06-30",
+     "Semana 24 2026"
+    ],
+    [
+     "2026-07-07",
+     "Semana 25 2026"
+    ],
+    [
+     "2026-07-14",
+     "Semana 26 2026"
+    ],
+    [
+     "2026-07-21",
+     "Semana 27 2026"
+    ],
+    [
+     "2026-07-28",
+     "Semana 28 2026"
+    ],
+    [
+     "2026-08-04",
+     "Semana 29 2026"
+    ],
+    [
+     "2026-08-11",
+     "Semana 30 2026"
+    ],
+    [
+     "2026-08-18",
+     "Semana 31 2026"
+    ],
+    [
+     "2026-08-25",
+     "Semana 32 2026"
+    ],
+    [
+     "2026-09-01",
+     "Semana 33 2026"
+    ],
+    [
+     "2026-09-08",
+     "Semana 34 2026"
+    ],
+    [
+     "2026-09-15",
+     "Semana 35 2026"
+    ],
+    [
+     "2026-09-22",
+     "Semana 36 2026"
+    ],
+    [
+     "2026-09-29",
+     "Semana 37 2026"
+    ],
+    [
+     "2026-10-06",
+     "Semana 38 2026"
+    ],
+    [
+     "2026-10-13",
+     "Semana 39 2026"
+    ],
+    [
+     "2026-10-20",
+     "Semana 40 2026"
+    ],
+    [
+     "2026-10-27",
+     "Semana 41 2026"
+    ],
+    [
+     "2026-11-03",
+     "Semana 42 2026"
+    ],
+    [
+     "2026-11-10",
+     "Semana 43 2026"
+    ],
+    [
+     "2026-11-17",
+     "Semana 44 2026"
+    ],
+    [
+     "2026-11-24",
+     "Semana 45 2026"
+    ],
+    [
+     "2026-12-01",
+     "Semana 46 2026"
+    ],
+    [
+     "2026-12-08",
+     "Semana 47 2026"
+    ],
+    [
+     "2026-12-15",
+     "Semana 48 2026"
+    ],
+    [
+     "2026-12-22",
+     "Semana 49 2026"
+    ],
+    [
+     "2026-12-29",
+     "Semana 50 2026"
+    ]
+   ]
+  },
+  {
+   "serie": "Ingresos netos al fondo general",
+   "entidad": "Departamento de Hacienda",
+   "fechas": [
+    [
+     "2026-01-12",
+     "Oct-25"
+    ],
+    [
+     "2026-02-09",
+     "Nov-25"
+    ],
+    [
+     "2026-03-12",
+     "Dec-25"
+    ],
+    [
+     "2026-04-13",
+     "Jan-26"
+    ],
+    [
+     "2026-05-11",
+     "Feb-26"
+    ],
+    [
+     "2026-06-10",
+     "Mar-26"
+    ],
+    [
+     "2026-07-10",
+     "Apr-26"
+    ],
+    [
+     "2026-08-10",
+     "May-26"
+    ],
+    [
+     "2026-09-09",
+     "Jun-26"
+    ],
+    [
+     "2026-10-09",
+     "Jul-26"
+    ],
+    [
+     "2026-11-09",
+     "Aug-26"
+    ],
+    [
+     "2026-12-10",
+     "Sep-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Ingresos y egresos en las instituciones correccionales",
+   "entidad": "Departamento de Corrección",
+   "fechas": [
+    [
+     "2026-01-20",
+     "Nov-25"
+    ],
+    [
+     "2026-02-19",
+     "Dec-25"
+    ],
+    [
+     "2026-03-24",
+     "Jan-26"
+    ],
+    [
+     "2026-04-20",
+     "Feb-26"
+    ],
+    [
+     "2026-05-20",
+     "Mar-26"
+    ],
+    [
+     "2026-06-22",
+     "Apr-26"
+    ],
+    [
+     "2026-07-20",
+     "May-26"
+    ],
+    [
+     "2026-08-19",
+     "Jun-26"
+    ],
+    [
+     "2026-09-21",
+     "Jul-26"
+    ],
+    [
+     "2026-10-19",
+     "Aug-26"
+    ],
+    [
+     "2026-11-20",
+     "Sep-26"
+    ],
+    [
+     "2026-12-21",
+     "Oct-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Mercado y Finanzas de Cooperativas de Ahorro y Crédito",
+   "entidad": "Corporación Pública para la Supervisión y Seguro de Cooperativas",
+   "fechas": [
+    [
+     "2026-03-16",
+     "2025 T4"
+    ],
+    [
+     "2026-06-15",
+     "2026 T1"
+    ],
+    [
+     "2026-09-15",
+     "2026 T2"
+    ]
+   ]
+  },
+  {
+   "serie": "Mercado y Finanzas de Instituciones Financieras",
+   "entidad": "Oficina del Comisionado de Instituciones Financieras",
+   "fechas": [
+    [
+     "2026-02-27",
+     "2025 T3"
+    ],
+    [
+     "2026-05-29",
+     "2025 T4"
+    ],
+    [
+     "2026-08-31",
+     "2026 T1"
+    ],
+    [
+     "2026-11-30",
+     "2026 T2"
+    ]
+   ]
+  },
+  {
+   "serie": "Monthly Statistics Report",
+   "entidad": "Compañía de Turismo",
+   "fechas": [
+    [
+     "2026-01-30",
+     "Nov-25"
+    ],
+    [
+     "2026-02-27",
+     "Dec-25"
+    ],
+    [
+     "2026-03-27",
+     "Jan-26"
+    ],
+    [
+     "2026-04-24",
+     "Feb-26"
+    ],
+    [
+     "2026-05-29",
+     "Mar-26"
+    ],
+    [
+     "2026-06-26",
+     "Apr-26"
+    ],
+    [
+     "2026-07-24",
+     "May-26"
+    ],
+    [
+     "2026-08-28",
+     "Jun-26"
+    ],
+    [
+     "2026-09-25",
+     "Jul-26"
+    ],
+    [
+     "2026-10-23",
+     "Aug-26"
+    ],
+    [
+     "2026-11-27",
+     "Sep-26"
+    ],
+    [
+     "2026-12-30",
+     "Oct-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Movimiento de pasajeros de cruceros en el Viejo San Juan",
+   "entidad": "Compañía de Turismo",
+   "fechas": [
+    [
+     "2026-01-16",
+     "Dec-25"
+    ],
+    [
+     "2026-02-20",
+     "Jan-26"
+    ],
+    [
+     "2026-03-20",
+     "Feb-26"
+    ],
+    [
+     "2026-04-17",
+     "Mar-26"
+    ],
+    [
+     "2026-05-15",
+     "Apr-26"
+    ],
+    [
+     "2026-06-18",
+     "May-26"
+    ],
+    [
+     "2026-07-17",
+     "Jun-26"
+    ],
+    [
+     "2026-08-21",
+     "Jul-26"
+    ],
+    [
+     "2026-09-18",
+     "Aug-26"
+    ],
+    [
+     "2026-10-16",
+     "Sep-26"
+    ],
+    [
+     "2026-11-20",
+     "Oct-26"
+    ],
+    [
+     "2026-12-18",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Población correccional",
+   "entidad": "Departamento de Corrección",
+   "fechas": [
+    [
+     "2026-01-12",
+     "Dec-25"
+    ],
+    [
+     "2026-02-11",
+     "Jan-26"
+    ],
+    [
+     "2026-03-11",
+     "Feb-26"
+    ],
+    [
+     "2026-04-10",
+     "Mar-26"
+    ],
+    [
+     "2026-05-11",
+     "Apr-26"
+    ],
+    [
+     "2026-06-11",
+     "May-26"
+    ],
+    [
+     "2026-07-10",
+     "Jun-26"
+    ],
+    [
+     "2026-08-11",
+     "Jul-26"
+    ],
+    [
+     "2026-09-10",
+     "Aug-26"
+    ],
+    [
+     "2026-10-13",
+     "Sep-26"
+    ],
+    [
+     "2026-11-12",
+     "Oct-26"
+    ],
+    [
+     "2026-12-11",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico Commonwealth population and demographic components of population change; Voting-age (18+) Population Estimates",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-01-27",
+     "1-Jul-25"
+    ],
+    [
+     "2026-12-31",
+     "1-Jul-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico Commonwealth population by age and sex",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-06-30",
+     "1-Jul-25"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico Community Survey 1 year estimates",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-09-30",
+     "2025"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico Community Survey 1-Year PUMS Files",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-10-31",
+     "2025"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico Community Survey 5 years estimates",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-12-31",
+     "2021-2025"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico Community Survey 5-Year Estimates",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-01-29",
+     "2020-2024"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico Community Survey 5-Year PUMS Files",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-03-05",
+     "2020-2024"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico municipio population",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-03-31",
+     "1-Jul-25"
+    ]
+   ]
+  },
+  {
+   "serie": "Puerto Rico municipio population by age and sex",
+   "entidad": "U.S. Census Bureau",
+   "fechas": [
+    [
+     "2026-06-30",
+     "1-Jul-25"
+    ]
+   ]
+  },
+  {
+   "serie": "Purchasing Managers Index for Manufacturing",
+   "entidad": "Instituto de Estadísticas",
+   "fechas": [
+    [
+     "2026-01-02",
+     "Nov-25"
+    ],
+    [
+     "2026-02-02",
+     "Dec-25"
+    ],
+    [
+     "2026-03-03",
+     "Jan-26"
+    ],
+    [
+     "2026-04-01",
+     "Feb-26"
+    ],
+    [
+     "2026-05-01",
+     "Mar-26"
+    ],
+    [
+     "2026-06-01",
+     "Apr-26"
+    ],
+    [
+     "2026-07-01",
+     "May-26"
+    ],
+    [
+     "2026-08-03",
+     "Jun-26"
+    ],
+    [
+     "2026-09-01",
+     "Jul-26"
+    ],
+    [
+     "2026-10-01",
+     "Aug-26"
+    ],
+    [
+     "2026-11-02",
+     "Sep-26"
+    ],
+    [
+     "2026-12-01",
+     "Oct-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Quarterly Data Series on Business Employment Dynamics",
+   "entidad": "U.S. Bureau of Labor Statistics",
+   "fechas": [
+    [
+     "2026-02-26",
+     "2025 T2"
+    ]
+   ]
+  },
+  {
+   "serie": "Quarterly House Price Index",
+   "entidad": "U.S. Federal Housing Finance Agency",
+   "fechas": [
+    [
+     "2026-02-24",
+     "2025 T4"
+    ],
+    [
+     "2026-05-26",
+     "2026 T1"
+    ],
+    [
+     "2026-08-25",
+     "2026 T2"
+    ],
+    [
+     "2026-11-24",
+     "2026 T3"
+    ]
+   ]
+  },
+  {
+   "serie": "State Employment and Unemployment",
+   "entidad": "U.S. Bureau of Labor Statistics",
+   "fechas": [
+    [
+     "2026-01-07",
+     "Nov-25"
+    ],
+    [
+     "2026-01-27",
+     "Dec-25"
+    ]
+   ]
+  },
+  {
+   "serie": "Ventas al detalle",
+   "entidad": "Departamento de Desarrollo Económico",
+   "fechas": [
+    [
+     "2026-01-15",
+     "Nov-25"
+    ],
+    [
+     "2026-02-17",
+     "Dec-25"
+    ],
+    [
+     "2026-03-16",
+     "Jan-26"
+    ],
+    [
+     "2026-04-15",
+     "Feb-26"
+    ],
+    [
+     "2026-05-15",
+     "Mar-26"
+    ],
+    [
+     "2026-06-15",
+     "Apr-26"
+    ],
+    [
+     "2026-07-15",
+     "May-26"
+    ],
+    [
+     "2026-08-17",
+     "Jun-26"
+    ],
+    [
+     "2026-09-15",
+     "Jul-26"
+    ],
+    [
+     "2026-10-15",
+     "Aug-26"
+    ],
+    [
+     "2026-11-16",
+     "Sep-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Ventas y producción de cemento",
+   "entidad": "Departamento de Desarrollo Económico",
+   "fechas": [
+    [
+     "2026-01-15",
+     "Dec-25"
+    ],
+    [
+     "2026-02-17",
+     "Jan-26"
+    ],
+    [
+     "2026-03-16",
+     "Feb-26"
+    ],
+    [
+     "2026-04-15",
+     "Mar-26"
+    ],
+    [
+     "2026-05-15",
+     "Apr-26"
+    ],
+    [
+     "2026-06-15",
+     "May-26"
+    ],
+    [
+     "2026-07-15",
+     "Jun-26"
+    ],
+    [
+     "2026-08-17",
+     "Jul-26"
+    ],
+    [
+     "2026-09-15",
+     "Aug-26"
+    ],
+    [
+     "2026-10-15",
+     "Sep-26"
+    ],
+    [
+     "2026-11-16",
+     "Oct-26"
+    ],
+    [
+     "2026-12-15",
+     "Nov-26"
+    ]
+   ]
+  },
+  {
+   "serie": "Índice de Costo de Vida",
+   "entidad": "Instituto de Estadísticas",
+   "fechas": [
+    [
+     "2026-06-17",
+     "2026 T1"
+    ],
+    [
+     "2026-09-16",
+     "2026 T2"
+    ],
+    [
+     "2026-11-17",
+     "2026 T3"
+    ]
+   ]
+  },
+  {
+   "serie": "Índice de actividad económica",
+   "entidad": "Departamento de Desarrollo Económico",
+   "fechas": [
+    [
+     "2026-01-28",
+     "Oct-25"
+    ],
+    [
+     "2026-02-27",
+     "Nov-25"
+    ],
+    [
+     "2026-03-27",
+     "Dec-25"
+    ],
+    [
+     "2026-04-28",
+     "Jan-26"
+    ],
+    [
+     "2026-05-28",
+     "Feb-26"
+    ],
+    [
+     "2026-06-29",
+     "Mar-26"
+    ],
+    [
+     "2026-07-28",
+     "Apr-26"
+    ],
+    [
+     "2026-08-28",
+     "May-26"
+    ],
+    [
+     "2026-09-28",
+     "Jun-26"
+    ],
+    [
+     "2026-10-28",
+     "Jul-26"
+    ],
+    [
+     "2026-11-30",
+     "Aug-26"
+    ]
+   ]
+  }
+ ]
+}

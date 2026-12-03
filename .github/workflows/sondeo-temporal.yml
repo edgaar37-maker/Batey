@@ -1,0 +1,13 @@
+# Temporal: explora SUTRA para leer el estado de cada medida y los vetos. Se borra antes de la PR.
+name: Sondeo SUTRA (temporal)
+on:
+  push:
+    branches: [datos/estado-medidas-vetos]
+    paths: [.sondeo/**, .github/workflows/sondeo-temporal.yml]
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .sondeo/sutra.py || true

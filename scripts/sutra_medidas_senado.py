@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Todas las medidas que presentó cada senador del cuatrienio, con su trámite, según SUTRA.
+"""Todas las medidas que presentó cada senador (o, con --camara house, cada representante) del
+cuatrienio, con su trámite, según SUTRA.
 
   · La página del legislador en SUTRA (https://sutra.oslpr.org/legisladores/M-<n>) lista cada
     medida en la que figura como autor o coautor: número de SUTRA, código (PS0031, RS0012…),
@@ -9,17 +10,20 @@
     (pestaña «Eventos»: nombre y fecha de cada uno) y, si llegó a ser ley, su número.
   · El estado se deriva solo de los eventos que SUTRA publica (ver etapa()); además se guarda el
     último evento tal cual lo escribe SUTRA.
+  · Si un evento es un veto («Veto Expreso», «Veto de Bolsillo»), se guarda en «veto» con su fecha
+    y, si SUTRA lo publica, la ruta de su PDF (scripts/sutra_vetos.py lo copia con su huella).
 
-El M-<n> de cada senador sale de data/fuentes/autores-leyes-2025.json (scripts/sutra_autores.py
-lo ata por nombre y cuerpo). Corre en GitHub Actions (SUTRA no responde desde la nube de Claude).
+El M-<n> de cada legislador sale de data/fuentes/autores-leyes-2025.json (scripts/sutra_autores.py
+lo ata por nombre y cuerpo); si falta, del directorio de SUTRA (/directorio), por nombre exacto. Corre en GitHub Actions (SUTRA no responde desde la nube de Claude).
 
   · Las medidas nuevas se leen siempre; las que tuvieron un evento en los últimos 45 días, todos
     los días; las demás, en su turno (--turno D/M, 1/7 cada día); con --completo, todas.
 
-Uso: python3 scripts/sutra_medidas_senado.py [--completo | --turno D/M] [--html DIR]
+Uso: python3 scripts/sutra_medidas_senado.py [--camara house] [--completo | --turno D/M] [--html DIR]
      (--html lee DIR/legisladores_<M-n>.html y DIR/<id>.html en vez de SUTRA, para probar)
-Escribe data/fuentes/medidas-senado-2025.json y un resumen en data/fuentes/.actualizacion/medidas.json.
-Sale con 1 si SUTRA no respondió para ningún senador; lo que falló se conserva como estaba.
+Escribe data/fuentes/medidas-senado-2025.json (o medidas-camara-2025.json) y un resumen en
+data/fuentes/.actualizacion/medidas.json (o medidas-camara.json).
+Sale con 1 si SUTRA no respondió para ningún legislador; lo que falló se conserva como estaba.
 """
 import datetime, html as H, json, re, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -31,8 +35,12 @@ import sutra_autores as A     # leer, armar, padron, intentar, en_turno, espacio
 
 root = Path(__file__).resolve().parent.parent
 FUENTES = root / "data/fuentes"
-OUT = FUENTES / "medidas-senado-2025.json"
 args = sys.argv[1:]
+CAMARA = args[args.index("--camara") + 1] if "--camara" in args else "senate"
+OUT = FUENTES / ("medidas-senado-2025.json" if CAMARA == "senate" else "medidas-camara-2025.json")
+LEG = "senadores" if CAMARA == "senate" else "representantes"  # clave de la lista en el archivo
+CUERPO = "Senado" if CAMARA == "senate" else "Cámara de Representantes"  # como lo escribe SUTRA
+RESUMEN = "medidas.json" if CAMARA == "senate" else "medidas-camara.json"
 COMPLETO = "--completo" in args
 HTML = Path(args[args.index("--html") + 1]) if "--html" in args else None
 RECIENTE = 45  # días
@@ -67,7 +75,7 @@ def legislador(h):
     """Medidas de la página de un legislador: [{sutra, codigo_sutra, radicada, titulo}]."""
     L = lineas(h)
     campo = lambda k: L[L.index(k) + 1] if k in L else None
-    if campo("Cuatrienio") != "2025-2028" or campo("Cuerpo") != "Senado":
+    if campo("Cuatrienio") != "2025-2028" or campo("Cuerpo") != CUERPO:
         raise ValueError(f"la página es de {campo('Cuerpo')} {campo('Cuatrienio')}")
     out = []
     for m in re.finditer(r'<a href="/medidas/(\d+)">(.*?)</a>', h, flags=re.S):
@@ -111,7 +119,15 @@ def ficha(h):
     # La firma de la ley cuenta como un evento más en la pestaña
     if n_ev is not None and n_ev != len(eventos) + bool(ley):
         raise ValueError(f"la ficha dice {n_ev} eventos y se leyeron {len(eventos) + bool(ley)}")
-    r.update({"tipo": tipo, "radicada": iso(rad), "titulo": tit, "eventos": eventos, "ley": ley})
+    veto = None
+    for e in eventos:
+        if "veto" in A.fold(e["evento"]):
+            veto = {"evento": e["evento"], "fecha": e["fecha"], "documento": None}
+    if veto:  # el PDF del veto, si SUTRA lo publica en los trámites (el de bolsillo no tiene)
+        for d in S.docs_de(S.text(h)):
+            if "veto" in A.fold(d["evento"]) and d["ruta"].lower().endswith(".pdf"):
+                veto["documento"] = d["ruta"]
+    r.update({"tipo": tipo, "radicada": iso(rad), "titulo": tit, "eventos": eventos, "ley": ley, "veto": veto})
     return r
 
 
@@ -156,21 +172,49 @@ def get(nombre, url):
     return (HTML / nombre).read_text(encoding="utf-8") if HTML else A.intentar(lambda: S.get(url))
 
 
+def directorio(faltan):
+    """M-<n> de los legisladores que faltan, del directorio de SUTRA (cuatrienio actual), por nombre
+    exacto (sin acentos ni espacios dobles). Nunca adivina: un nombre que no aparece igual queda fuera."""
+    quiero = {A.fold(A.espacios(n)): n for n in faltan}
+    hall = {}
+    for pag in range(1, 40):
+        h = get(f"directorio_{pag}.html", f"{S.BASE}/directorio?page={pag}")
+        enl = re.findall(r'href="/legisladores/(M-\d+)(?:-[A-Z]+)?"[^>]*>(.*?)</a>', h, flags=re.S)
+        if not enl:
+            break
+        for mid, t in enl:
+            n = A.fold(A.espacios(H.unescape(re.sub(r"<[^>]+>", " ", t))))
+            if n in quiero:
+                hall[quiero[n]] = mid
+        if len(hall) == len(quiero) or f"?page={pag + 1}" not in h:
+            break
+    return hall
+
+
 def main():
     autores = json.loads((FUENTES / "autores-leyes-2025.json").read_text(encoding="utf-8"))
     P = A.padron()
     sen = {}
     for l in autores["leyes"]:
         for a in l["autores"]:
-            if a["camara"] == "senate" and a["persona"]:
+            if a["camara"] == CAMARA and a["persona"]:
                 sen.setdefault(a["persona"], a["sutra_id"])
-    faltan = [n for n in P["senate"] if n not in sen]
+    previo = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {LEG: [], "medidas": []}
+    for s_ in previo[LEG]:
+        sen.setdefault(s_["nombre"], s_["sutra_id"])
+    faltan = [n for n in P[CAMARA] if n not in sen]
     if faltan:
-        raise SystemExit(f"Sin número de SUTRA para: {', '.join(faltan)}")
-    previo = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"senadores": [], "medidas": []}
+        try:
+            sen.update(directorio(faltan))
+        except Exception as e:
+            print(f"Directorio de SUTRA: {e}")
+    sin_id = [n for n in P[CAMARA] if n not in sen]
+    if sin_id and CAMARA == "senate":
+        raise SystemExit(f"Sin número de SUTRA para: {', '.join(sin_id)}")
     ya = {m["sutra"]: m for m in previo["medidas"]}
-    listas = {s["nombre"]: s for s in previo["senadores"]}
-    resumen = {"senadores": [], "leidas": [], "nuevas": [], "cambiadas": [], "fallas": []}
+    listas = {s["nombre"]: s for s in previo[LEG]}
+    resumen = {LEG: [], "leidas": [], "nuevas": [], "cambiadas": [], "fallas": [],
+               "sin_numero": sin_id}  # legisladores sin M-<n>: sus medidas solo entran si otro autor las lista
     listado = {}  # sutra -> fila del listado
 
     def pagina(nombre):
@@ -181,10 +225,10 @@ def main():
             return nombre, None, str(e)
 
     with ThreadPoolExecutor(1 if HTML else 3) as ex:
-        for nombre, filas, err in ex.map(pagina, P["senate"]):
+        for nombre, filas, err in ex.map(pagina, [n for n in P[CAMARA] if n in sen]):
             if err:
                 resumen["fallas"].append(f"{nombre} ({sen[nombre]}): {err}"); continue
-            resumen["senadores"].append(nombre)
+            resumen[LEG].append(nombre)
             listas[nombre] = {"nombre": nombre, "sutra_id": sen[nombre], "pagina": f"{S.BASE}/legisladores/{sen[nombre]}",
                               "medidas": [f["sutra"] for f in filas]}
             for f in filas:
@@ -220,7 +264,9 @@ def main():
                 "eventos": len(r["eventos"]),
                 # El de fecha más reciente (a igual fecha, el que SUTRA pone después)
                 "ultimo_evento": max(reversed(r["eventos"]), key=lambda e: e["fecha"]) if r["eventos"] else None,
-                "etapa": et, "etapa_fecha": et_f, "ley": x["ley"], "autores": x["autores"]}, None
+                "etapa": et, "etapa_fecha": et_f, "ley": x["ley"],
+                "veto": r["veto"] and {**r["veto"], "documento": r["veto"]["documento"] and S.BASE + r["veto"]["documento"]},
+                "autores": x["autores"]}, None
         except Exception as e:
             return sid, None, str(e)
 
@@ -237,32 +283,33 @@ def main():
     vigentes = {s for l in listas.values() for s in l["medidas"]}
     medidas = sorted((m for s, m in ya.items() if s in vigentes),
                      key=lambda m: (m["radicada"] or "", m["codigo_sutra"]), reverse=True)
-    senadores = [listas[n] for n in P["senate"] if n in listas]
+    senadores = [listas[n] for n in P[CAMARA] if n in listas]
     cambio = (resumen["nuevas"] or resumen["cambiadas"] or len(medidas) != len(previo["medidas"])
-              or senadores != previo["senadores"])
+              or senadores != previo[LEG])
     if cambio or not OUT.exists():
         ahora = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         OUT.write_text(json.dumps({
             "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador "
                       "(/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
             "cuatrienio": "2025-2028", "consultado": ahora,
-            "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. "
+            "nota": f"Cada medida en la que un {'senador' if CAMARA == 'senate' else 'representante'} del cuatrienio figura como autor o coautor según su página en SUTRA. "
                     "«etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), "
                     "aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador "
                     "(enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. "
-                    "«ultimo_evento» es el último evento tal como lo escribe SUTRA. Los autores siguen las mismas reglas "
+                    "«ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o "
+                    "Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas "
                     "que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
-            "senadores": senadores, "medidas": medidas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            LEG: senadores, "medidas": medidas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     resumen["eventos"] = dict(sorted(nombres.items(), key=lambda x: -x[1]))
     (FUENTES / ".actualizacion").mkdir(exist_ok=True)
-    (FUENTES / ".actualizacion/medidas.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Medidas del Senado: {len(resumen['senadores'])} de {len(P['senate'])} senadores; {len(medidas)} medidas; "
+    (FUENTES / ".actualizacion" / RESUMEN).write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Medidas de {'el Senado' if CAMARA == 'senate' else 'la Cámara'}: {len(resumen[LEG])} de {len(P[CAMARA])} {LEG}; {len(medidas)} medidas; "
           f"{len(resumen['leidas'])} fichas leídas, {len(resumen['nuevas'])} nuevas, {len(resumen['cambiadas'])} con cambios")
     for f in resumen["fallas"][:50]:
         print(f"  · no se pudo leer {f}")
     if len(resumen["fallas"]) > 50:
         print(f"  · … y {len(resumen['fallas']) - 50} fallas más")
-    return 1 if not resumen["senadores"] else 0
+    return 1 if not resumen[LEG] else 0
 
 
 if __name__ == "__main__":

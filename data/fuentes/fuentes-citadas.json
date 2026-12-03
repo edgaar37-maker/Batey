@@ -259,6 +259,48 @@
    "tipo": "medio",
    "nodo": null,
    "relacion": null
+  },
+  {
+   "id": "univision",
+   "nombre": "Univision",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "loc",
+   "nombre": "Biblioteca del Congreso de EE. UU. (Law Library)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "arroyo",
+   "nombre": "Municipio de Arroyo",
+   "tipo": "municipal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "lexjuris",
+   "nombre": "LexJuris de Puerto Rico",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "justia",
+   "nombre": "Justia",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "leyespr-cloudfront",
+   "nombre": "Leyes de Puerto Rico anotadas (copia publicada en d1tvxue8o4w0fl.cloudfront.net)",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
   }
  ],
  "sin_entidad": [],
@@ -319,6 +361,17 @@
    ]
   },
   {
+   "id": "cita-t6p0vx",
+   "url": "https://arroyopr.gov/en/facultades-legislatura",
+   "url_citada": "https://arroyopr.gov/en/facultades-legislatura",
+   "titulo": "Municipio de Arroyo: composición y elección de la Legislatura Municipal (Art. 1.022)",
+   "entidad": "arroyo",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
    "id": "cita-1loqlvj",
    "url": "https://ballotpedia.org/Puerto_Rico_mayors",
    "url_citada": "https://ballotpedia.org/Puerto_Rico_mayors",
@@ -327,6 +380,17 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1cn9jvq",
+   "url": "https://ballotpedia.org/Puerto_Rico_gubernatorial_election,_2024",
+   "url_citada": "https://ballotpedia.org/Puerto_Rico_gubernatorial_election,_2024",
+   "titulo": "Ballotpedia, Puerto Rico gubernatorial election, 2024",
+   "entidad": "ballotpedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
    ]
   },
   {
@@ -1265,6 +1329,22 @@
    ]
   },
   {
+   "id": "cita-2slm6",
+   "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE Proclama Elecciones Generales.pdf",
+   "url_citada": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE Proclama Elecciones Generales.pdf",
+   "titulo": "CEE: proclama de las Elecciones Generales 2024",
+   "entidad": "cee",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/cee/cita-2slm6-2024-cee-proclama-elecciones-generales.pdf",
+   "formato": "pdf",
+   "sha256": "87f1a983e3800fe0d8105acea001068192c20135b83ceb70112a08688d5e5518",
+   "bytes": 2825291,
+   "copiado": "2026-12-03"
+  },
+  {
    "id": "cita-i76qhx",
    "url": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
    "url_citada": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
@@ -1385,6 +1465,17 @@
    ]
   },
   {
+   "id": "cita-bf4k61",
+   "url": "https://www.electionspuertorico.org/referencia/system.html",
+   "url_citada": "https://www.electionspuertorico.org/referencia/system.html",
+   "titulo": "Elections in Puerto Rico (electionspuertorico.org)",
+   "entidad": "electionspr",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
    "id": "cita-18grfq7",
    "url": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-el-secretario-de-correccion-y-rehabilitacion/",
    "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-el-secretario-de-correccion-y-rehabilitacion/",
@@ -1481,6 +1572,17 @@
    "tipo": "Noticia",
    "lugares": [
     "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-f82tgi",
+   "url": "https://www.elnuevodia.com/noticias/politica/notas/hiram-torres-montalvo-es-el-nuevo-alcalde-de-catano/",
+   "url_citada": "https://www.elnuevodia.com/noticias/politica/notas/hiram-torres-montalvo-es-el-nuevo-alcalde-de-catano/",
+   "titulo": "El Nuevo Día: Hiram Torres Montalvo es el nuevo alcalde de Cataño",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/alcaldias"
    ]
   },
   {
@@ -1799,6 +1901,50 @@
    ]
   },
   {
+   "id": "cita-lr4whe",
+   "url": "https://law.justia.com/constitution/puerto-rico/article-iii/section-7",
+   "url_citada": "https://law.justia.com/constitution/puerto-rico/article-iii/section-7",
+   "titulo": "Constitution of Puerto Rico, Art. III §7 (Justia)",
+   "entidad": "justia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-hed8fr",
+   "url": "https://www.lexjuris.com/ordenanzas/Bayamon/2000-2019/RN-100-2008-2009-Reglamento-Legislatura.pdf",
+   "url_citada": "https://www.lexjuris.com/ordenanzas/Bayamon/2000-2019/RN-100-2008-2009-Reglamento-Legislatura.pdf",
+   "titulo": "Reglamento interno, Legislatura Municipal de Bayamón",
+   "entidad": "lexjuris",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-7l51ic",
+   "url": "https://d1tvxue8o4w0fl.cloudfront.net/statute/laws-of-puerto-rico/title-twenty-one-municipalities/subtitle-6-autonomous-municipalities/chapter-207-municipal-legislative-power/4151-composition",
+   "url_citada": "https://d1tvxue8o4w0fl.cloudfront.net/statute/laws-of-puerto-rico/title-twenty-one-municipalities/subtitle-6-autonomous-municipalities/chapter-207-municipal-legislative-power/4151-composition",
+   "titulo": "P.R. Laws tit. 21 § 4151: composition by population",
+   "entidad": "leyespr-cloudfront",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-15vx96r",
+   "url": "https://blogs.loc.gov/law/2022/12/the-commonwealth-of-puerto-rico-and-its-municipal-government-structure/",
+   "url_citada": "https://blogs.loc.gov/law/2022/12/the-commonwealth-of-puerto-rico-and-its-municipal-government-structure/",
+   "titulo": "Library of Congress: Puerto Rico and its municipal government structure (Código Municipal, Ley 107-2020)",
+   "entidad": "loc",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
    "id": "cita-13xz37t",
    "url": "https://www.metro.pr/noticias/2025/10/29/anibal-jose-torres-se-convierte-oficialmente-en-el-alcalde-de-dorado/",
    "url_citada": "https://www.metro.pr/noticias/2025/10/29/anibal-jose-torres-se-convierte-oficialmente-en-el-alcalde-de-dorado/",
@@ -2055,7 +2201,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-03: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-03: <urlopen error timed out>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2069,7 +2215,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-03: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-03: <urlopen error timed out>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -2134,6 +2280,22 @@
    "formato": "pdf",
    "sha256": "37dee7798de51ba17a2b307dcf44c31c936fb8abcec1a396b1cd7b46a23c52b6",
    "bytes": 193282,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-11dya08",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Documentos-Gerencia-Municipal/Presentacion-Preparacion-y-Aprobacion-Presupuesto-Municipal.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Documentos-Gerencia-Municipal/Presentacion-Preparacion-y-Aprobacion-Presupuesto-Municipal.pdf",
+   "titulo": "OGP: preparación y aprobación del presupuesto municipal",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-11dya08-presentacion-preparacion-y-aprobacion-presupuesto-municipal.pdf",
+   "formato": "pdf",
+   "sha256": "92c0589240c3866d3e9cc71fbde38ec5870c499c3f17d1e7497000536f7bd264",
+   "bytes": 2459169,
    "copiado": "2026-12-03"
   },
   {
@@ -2815,6 +2977,17 @@
    "copiado": "2026-12-03"
   },
   {
+   "id": "cita-82pptx",
+   "url": "https://www.univision.com/local/puerto-rico-wste/elecciones-estados-unidos-2020/como-votar-en-cada-una-de-las-papeletas-de-puerto-rico-en-las-elecciones",
+   "url_citada": "https://www.univision.com/local/puerto-rico-wste/elecciones-estados-unidos-2020/como-votar-en-cada-una-de-las-papeletas-de-puerto-rico-en-las-elecciones",
+   "titulo": "Univision, how to vote on each ballot",
+   "entidad": "univision",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
    "id": "cita-yml6oe",
    "url": "https://bioguide.congress.gov/search/bio/F000087",
    "url_citada": "https://bioguide.congress.gov/search/bio/F000087",
@@ -2977,6 +3150,17 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-s9fttk",
+   "url": "https://en.wikipedia.org/wiki/Puerto_Rico_elections",
+   "url_citada": "https://en.wikipedia.org/wiki/Puerto_Rico_elections",
+   "titulo": "Elections in Puerto Rico (Wikipedia)",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
    ]
   },
   {

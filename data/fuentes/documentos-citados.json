@@ -22,6 +22,15 @@
    "bytes": 480559
   },
   {
+   "producto": "cita-2slm6",
+   "tipo": "citado",
+   "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE Proclama Elecciones Generales.pdf",
+   "archivo": "cita-2slm6-2024-cee-proclama-elecciones-generales.pdf",
+   "ruta": "citadas/cee/cita-2slm6-2024-cee-proclama-elecciones-generales.pdf",
+   "sha256": "87f1a983e3800fe0d8105acea001068192c20135b83ceb70112a08688d5e5518",
+   "bytes": 2825291
+  },
+  {
    "producto": "cita-i76qhx",
    "tipo": "citado",
    "url": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
@@ -65,6 +74,15 @@
    "ruta": "citadas/jretiro/cita-9j792i-prgers_gasb73_fy-2024-2025.pdf",
    "sha256": "6784f45ab90f26e76391731f301e0530844fc117ff5b7b19fdc269657f95b8e8",
    "bytes": 460750
+  },
+  {
+   "producto": "cita-11dya08",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Documentos-Gerencia-Municipal/Presentacion-Preparacion-y-Aprobacion-Presupuesto-Municipal.pdf",
+   "archivo": "cita-11dya08-presentacion-preparacion-y-aprobacion-presupuesto-municipal.pdf",
+   "ruta": "citadas/ogp/cita-11dya08-presentacion-preparacion-y-aprobacion-presupuesto-municipal.pdf",
+   "sha256": "92c0589240c3866d3e9cc71fbde38ec5870c499c3f17d1e7497000536f7bd264",
+   "bytes": 2459169
   },
   {
    "producto": "cita-1ijk8e7",

@@ -68,6 +68,12 @@ ENTIDADES = [
     ("pbs", "PBS", "medio", None, None),
     ("cnn", "CNN", "medio", None, None),
     ("nbc", "NBC News", "medio", None, None),
+    ("univision", "Univision", "medio", None, None),
+    ("loc", "Biblioteca del Congreso de EE. UU. (Law Library)", "federal", None, None),
+    ("arroyo", "Municipio de Arroyo", "municipal", None, None),
+    ("lexjuris", "LexJuris de Puerto Rico", "otro", None, None),
+    ("justia", "Justia", "otro", None, None),
+    ("leyespr-cloudfront", "Leyes de Puerto Rico anotadas (copia publicada en d1tvxue8o4w0fl.cloudfront.net)", "otro", None, None),
 ]
 
 # URL → entidad que produce el documento (primera regla que cuadra)
@@ -84,6 +90,8 @@ REGLAS = [
     (r"whitehouse\.archives\.gov", "casablanca"), (r"energy\.gov", "doe"), (r"brookings\.edu", "brookings"), (r"aclu\.org", "aclu"),
     (r"electionspuertorico\.org", "electionspr"), (r"ballotpedia\.org", "ballotpedia"), (r"gist\.github\.com", "github-gist"),
     (r"pbs\.org", "pbs"), (r"cnn\.com", "cnn"), (r"nbcnews\.com", "nbc"),
+    (r"univision\.com", "univision"), (r"loc\.gov", "loc"), (r"arroyopr\.gov", "arroyo"), (r"lexjuris\.com", "lexjuris"),
+    (r"justia\.com", "justia"), (r"d1tvxue8o4w0fl\.cloudfront\.net/statute/laws-of-puerto-rico", "leyespr-cloudfront"),
 ]
 MEDIOS = {e[0] for e in ENTIDADES if e[2] == "medio"}
 OFICIAL = {"ogp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "gao", "fema", "doe", "uscongreso"}
@@ -135,6 +143,8 @@ def juntar(D):
     def walk_all(o, lugares):
         for l in lugares: walk(o, l)
     for k, lugares in SECCIONES.items(): walk_all(D.get(k), lugares)
+    # Fuentes de las reglas electorales (alcaldías y escaños), en data.js bajo rulesSources
+    for sub, lugares in (("munis", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
     # Enlaces sin título propio: perfiles y contactos oficiales, actas de votación, biografías
     for key, M in (D.get("members") or {}).items():
         cuerpo = "senador" if key.startswith("senate") else "representante"

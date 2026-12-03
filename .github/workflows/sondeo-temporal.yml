@@ -1,0 +1,13 @@
+# Temporal: explora los nombramientos del Senado. Se borra antes de la PR.
+name: Sondeo Senado (temporal)
+on:
+  push:
+    branches: [datos/nombramientos-senado]
+    paths: [.sondeo/**, .github/workflows/sondeo-temporal.yml]
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .sondeo/senado.py || true

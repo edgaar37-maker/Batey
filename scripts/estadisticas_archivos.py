@@ -29,7 +29,7 @@ MESES = {m: i + 1 for i, m in enumerate(["January", "February", "March", "April"
 def pedir(url, intentos=4):
     for i in range(intentos):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=":/?=&%"), headers=UA), timeout=120) as r:
                 return r.read()
         except Exception as e:
             if i == intentos - 1: raise
@@ -51,15 +51,26 @@ def leer_ficha(pid):
         for trozo in h.split("w-dyn-item")[1:] or [h]:
             m = re.search(r'class="fecha-text[^"]*"[^>]*>([^<]*)<', trozo)
             for u in CDN.findall(trozo):
-                u = html.unescape(u)
+                u = urllib.parse.unquote(html.unescape(u))  # como los demás inventarios: la URL legible; se codifica al bajar
                 if u in seen: continue
                 seen.add(u); out.append((u, fecha(m.group(1)) if m else None))
         for u in CDN.findall(h):  # documentos de la ficha fuera del historial (manuales, metadatos)
-            u = html.unescape(u)
+            u = urllib.parse.unquote(html.unescape(u))  # como los demás inventarios: la URL legible; se codifica al bajar
             if u not in seen: seen.add(u); out.append((u, None))
         for k, n in re.findall(r'href="\?([0-9a-f]+_page)=(\d+)"', h):
             cola.append(f"?{k}={n}")
     return out
+
+ACTIVOS = re.compile(r"\.(css|js|svg|ico|woff2?)$", re.I)
+
+def limpiar(prods):
+    """Quita lo que es del diseño del sitio, no del informe: hojas de estilo y archivos que
+    aparecen en tres o más fichas distintas (logos, íconos)."""
+    from collections import Counter
+    c = Counter(u for v in prods.values() for u in {f["url"] for f in v["archivos"]})
+    for v in prods.values():
+        v["archivos"] = [f for f in v["archivos"] if not ACTIVOS.search(f["url"]) and c[f["url"]] < 3]
+    return prods
 
 def nombre(u):
     f = urllib.parse.unquote(u.rsplit("/", 1)[-1])
@@ -79,7 +90,7 @@ def seleccion(R):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--solo", nargs="*"); ap.add_argument("--sin-bajar", action="store_true"); ap.add_argument("--sondeo", action="store_true")
+    ap.add_argument("--solo", nargs="*"); ap.add_argument("--sin-bajar", action="store_true"); ap.add_argument("--sondeo", action="store_true"); ap.add_argument("--solo-limpiar", action="store_true")
     a = ap.parse_args()
     if a.sondeo:
         for u in [SITIO + "/", SITIO + "/productos/delitos-tipo-i", "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69839e5a89f02c749a17abf5_CaPE-2026.zip"]:
@@ -87,10 +98,10 @@ def main():
             except Exception as e: print("FALLA", u, e)
         return
     R = json.load(open(REP, encoding="utf-8"))
-    ids = a.solo or seleccion(R)
+    ids = [] if a.solo_limpiar else (a.solo or seleccion(R))
     try: prev = json.load(open(SAL, encoding="utf-8"))["productos"]
     except FileNotFoundError: prev = {}
-    hoy = date.today().isoformat()
+    hoy = date.today().isoformat() if not a.solo_limpiar else json.load(open(SAL, encoding="utf-8"))["consultado"]
     prods, docs, usadas, total, fallos = {}, [], set(), 0, 0
     for i, pid in enumerate(ids, 1):
         viejo = {f["url"]: f for f in (prev.get(pid) or {}).get("archivos", [])}
@@ -114,13 +125,13 @@ def main():
                 except Exception as e:
                     x["nota"] = f"No se pudo bajar el {hoy}: {e}"; fallos += 1
             arch.append(x)
-            if x.get("sha256"): docs.append({"producto": pid, "fecha": f, "tipo": "estadistica", "url": u, "archivo": nm, "ruta": r, "sha256": x["sha256"], "bytes": x["bytes"]})
         prods[pid] = {"pagina": f"{SITIO}/productos/{pid}", "consultado": hoy, "archivos": arch}
         print(f"[{i}/{len(ids)}] {pid}: {len(arch)} archivos")
     for pid, v in prev.items():  # lo que no se volvió a leer se conserva
-        if pid not in prods:
-            prods[pid] = v
-            docs += [{"producto": pid, "fecha": f["fecha"], "tipo": "estadistica", "url": f["url"], "archivo": f["archivo"], "ruta": f["ruta"], "sha256": f["sha256"], "bytes": f["bytes"]} for f in v["archivos"] if f.get("sha256")]
+        if pid not in prods: prods[pid] = v
+    limpiar(prods)
+    docs = [{"producto": pid, "fecha": f["fecha"], "tipo": "estadistica", "url": f["url"], "archivo": f["archivo"], "ruta": f["ruta"], "sha256": f["sha256"], "bytes": f["bytes"]}
+            for pid, v in prods.items() for f in v["archivos"] if f.get("sha256")]
     json.dump({"sitio": SITIO, "consultado": hoy, "productos": prods}, open(SAL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto", "listado": SITIO + "/productos", "consultado": hoy,
                "nota": "Copia exacta de cada archivo de los informes actuales y de los que traen Excel o CSV (ver estadisticas-archivos.json).",

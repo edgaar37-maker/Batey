@@ -30,7 +30,7 @@ const base = (f) => {
 };
 const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
 const node = (...a) => execFileSync("node", a, { cwd: root, encoding: "utf8" }).trim();
-const partes = [], resumen = [];
+const partes = [], resumen = [], pendientes = [], dudasVotos = [];
 const n = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
 
 // --- 1. Leyes nuevas o con datos cambiados (listado de SUTRA) ----------------------------
@@ -98,6 +98,8 @@ if (dv?.documentos.length) {
   const ext = new Map(actual("data/fuentes/votos-extraidos-2025.json").votaciones.map((x) => [x.ruta, x]));
   const est = dv.documentos.reduce((a, d) => { const e = ext.get(d.ruta)?.estado || "sin leer"; a[e] = (a[e] || 0) + 1; return a; }, {});
   resumen.push(`- **${n(dv.documentos.length, "votación final nueva", "votaciones finales nuevas")}** (${[...new Set(dv.documentos.map((d) => "Ley " + d.ley))].join(", ")}). Lectura de los votos: ${Object.entries(est).map(([k, n]) => `${n} ${k}`).join(", ")}`);
+  const raras = dv.documentos.filter((d) => (ext.get(d.ruta)?.estado || "sin leer") !== "completo");
+  if (raras.length) dudasVotos.push(`Votaciones cuyo voto por legislador no cuadra del todo con los totales oficiales (estado «deducido», «sin_votos» o sin leer): ${[...new Set(raras.map((d) => "Ley " + d.ley))].join(", ")}. Ver data/fuentes/votos-extraidos-2025.json.`);
 }
 
 // --- 3b. Autores y coautores de las leyes nuevas o con autores cambiados (pestaña «Autores» de SUTRA) ---
@@ -307,10 +309,67 @@ let otros = false;
   }
 }
 
+// --- 6. Instituto de Estadísticas: archivos nuevos de cada informe (fase 4 del repertorio) -------
+// estadisticas_archivos.py ya bajó cada archivo nuevo y calculó su huella; aquí van a source_files
+// (con el mismo generador de siempre, que salta lo que ya está en migraciones anteriores) y se pone
+// al día el último periodo de cada informe para que su color (al día / atrasado) sea el correcto.
+{
+  const E = "data/fuentes/estadisticas-archivos.json";
+  const ea = actual(E), eb = base(E);
+  if (ea && eb) {
+    const vistos = new Set(Object.values(eb.productos).flatMap((v) => v.archivos.map((f) => f.url)));
+    const nuevosE = Object.entries(ea.productos).flatMap(([pid, v]) => v.archivos.filter((f) => f.sha256 && !vistos.has(f.url)).map((f) => ({ pid, ...f })));
+    if (nuevosE.length) {
+      const out = join(TMP, "estadisticas.sql");
+      node("scripts/generar-archivos-estadisticas.mjs", out, E);
+      const sqlE = readFileSync(out, "utf8").replace(/^--[^\n]*\n/gm, "").trim();
+      if (/insert into public\.source_files[\s\S]*\(values\s*\n\s*\(/.test(sqlE)) partes.push(`-- ${nuevosE.length} archivos nuevos del Instituto de Estadísticas (copia exacta en R2 al publicar; documentos.yml la verifica)\n${sqlE}\n`);
+      // Último periodo y última subida de cada informe con archivos nuevos (la subida sale del id del archivo en el CDN: segundos Unix en hexadecimal)
+      const REPF = "data/fuentes/repertorio-fuentes.json", rep = actual(REPF);
+      const porProd = {};
+      for (const f of nuevosE) {
+        const sub = /\/([0-9a-f]{8})[0-9a-f]{16}_/.exec(f.url);
+        const x = (porProd[f.pid] ||= { per: null, sub: null, n: 0 }); x.n++;
+        if (f.fecha && (!x.per || f.fecha > x.per)) x.per = f.fecha;
+        if (sub) { const d = new Date(parseInt(sub[1], 16) * 1000).toISOString().slice(0, 10); if (!x.sub || d > x.sub) x.sub = d; }
+      }
+      const ups = [];
+      for (const [pid, x] of Object.entries(porProd)) {
+        const p = rep && rep.productos.find((r) => r.id === pid);
+        if (!p) continue;
+        const per = x.per ? x.per.slice(0, 7) : null;
+        const sets = [];
+        if (per && (!p.ultimo_periodo || per > p.ultimo_periodo)) { sets.push(`last_period = ${q(per)}`); p.ultimo_periodo = per; }
+        if (x.sub && (!p.ultima_subida || x.sub > p.ultima_subida)) { sets.push(`last_upload = ${q(x.sub)}::date`); p.ultima_subida = x.sub; }
+        p.archivos = (p.archivos || 0) + x.n; sets.push(`files_on_site = files_on_site + ${x.n}`);
+        ups.push(`update public.source_products set ${sets.join(", ")} where id = ${q(pid)};`);
+      }
+      if (ups.length) { partes.push(`-- Último periodo, última subida y número de archivos de cada informe con archivos nuevos\n${ups.join("\n")}\n`); writeFileSync(join(root, REPF), JSON.stringify(rep, null, 1) + "\n"); }
+      const tit = Object.fromEntries((rep?.productos || []).map((p) => [p.id, p.titulo]));
+      resumen.push(`- **${n(nuevosE.length, "archivo nuevo", "archivos nuevos")} del Instituto de Estadísticas**, verificados con su huella SHA-256: ${Object.entries(porProd).map(([pid, x]) => `${tit[pid] || pid} (${x.n})`).join(", ")}`);
+    }
+  }
+}
+
+// --- 7. Datos extraídos con las recetas (scripts/extraer_datos.py) ---------------------------
+// Los publicados se muestran en la página; los pendientes entran a la base sin mostrarse y
+// quedan en la lista de dudas para el dueño (no detienen la publicación de lo demás).
+{
+  const { sqlDatos } = await import("./generar-datos-extraidos.mjs");
+  const d = sqlDatos(BASE);
+  if (d.sql) { partes.push(d.sql); resumen.push(...d.resumen); }
+  for (const v of d.pendientes) pendientes.push(v);
+}
+
 // --- Migración ------------------------------------------------------------------------------
 const viejas = readdirSync(join(root, "supabase/migrations")).filter((f) => f.endsWith("_actualizacion_fuentes.sql"));
 const enBase = new Set(execFileSync("git", ["ls-tree", "--name-only", `${BASE}`, "supabase/migrations/"], { cwd: root, encoding: "utf8" }).split("\n").map((f) => f.split("/").pop()));
 for (const f of viejas) if (!enBase.has(f)) rmSync(join(root, "supabase/migrations", f)); // una propuesta anterior sin fusionar se rehace
+// Dudas: lo que impide publicar sola la actualización (queda en la PR para el dueño). Un dato extraído
+// pendiente NO impide publicar: entra a la base sin mostrarse y se lista aparte (pendientes.md).
+const dudas = [...dudasVotos, ...resumen.filter((l) => l.startsWith("- ⚠️")).map((l) => l.replace(/^- ⚠️\s*/, ""))];
+writeFileSync(join(TMP, "dudas.md"), dudas.map((d) => "- " + d).join("\n") + (dudas.length ? "\n" : ""));
+writeFileSync(join(TMP, "pendientes.md"), pendientes.map((v) => `- \`${v.id}\` · ${v.receta} · ${v.entidad || ""} · ${v.campo} = ${Number(v.valor).toLocaleString("es-PR")} (${v.periodo}) · [archivo](${v.url})${v.pagina ? `, página ${v.pagina}` : ""}: ${v.motivo}`).join("\n") + (pendientes.length ? "\n" : ""));
 if (!partes.length) {
   writeFileSync(join(TMP, "resumen.md"), otros ? resumen.join("\n") + "\n" : "");
   console.log(otros ? "cambios=1" : "cambios=0");

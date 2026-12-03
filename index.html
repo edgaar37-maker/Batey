@@ -1348,7 +1348,11 @@ html.sen-lock { overflow: hidden; }
 .fu-chain > li { position: relative; display: flex; flex-direction: column; gap: 6px; }
 .fu-chain > li::before { content: ""; position: absolute; left: -25px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--accent); }
 .fu-chain > li > span { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-.fu-cal, .fu-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.fu-cal, .emp-l { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.emp-l li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.emp-l small { flex-basis: 100%; color: var(--muted); font-size: 12.5px; }
+.emp-l small.fu-warn { color: var(--ink); }
+.fu-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .fu-cal li { display: flex; gap: 10px; flex-wrap: wrap; } .fu-cal li b { min-width: 9.5em; font-weight: 500; } .fu-cal.past li { color: var(--muted); } .fu-cal small { color: var(--muted); }
 .fu-files li { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-top: 1px solid var(--rule); } .fu-files small { color: var(--muted); }
 .fu-files small.fu-warn { color: var(--ink); border-left: 3px solid var(--fu-amarillo); padding-left: 6px; }
@@ -3305,7 +3309,7 @@ function openHx(kind, from, opts) {
     var big = '<div class="oxbig">';
     if (b) big += '<div><span>' + esc(tt("ocvBud27")) + '</span><b>' + (b.shared ? esc(tt("orgShared")) : money(b.c[2])) + '</b>' + (b.shared ? '' : '<small>' + pctTxt(b.c[2], b.c[1]) + ' ' + esc(tt("ocvChg")) + '</small>') + '</div>';
     if (b && !b.shared) big += '<div><span>' + esc(tt("ocvShare")) + '</span><b>' + (b.c[2] / O.total[2] * 100).toLocaleString(NL(), { maximumFractionDigits: 2 }) + '%</b></div>';
-    big += '<div><span>' + esc(tt("orgEmpH")) + '</span><b>' + (n.emp ? fmtN(n.emp.n) : '—') + '</b>' + (n.emp ? '' : '<small>' + esc(tt("ocvEmpS")) + '</small>') + '</div>';
+    big += EMP.big(n);
     if (n.debt) n.debt.forEach(function (d) { if (d.m != null) big += '<div><span>' + esc(es ? d.sh_es : d.sh_en) + '</span><b>' + money(d.m * 1000) + '</b></div>'; });
     big += '</div>';
     var rel = "", par = n.par ? orgNodes()[n.par] : null, ks = L.kids[id] || [];
@@ -3678,8 +3682,7 @@ function openHx(kind, from, opts) {
       var ck = hd.chk === "checked" ? "orgChkOk" : hd.chk === "cab" ? "orgChkCab" : "orgChkJan";
       left += '<div class="ohead"><b>' + esc(hd.name) + '</b><span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + '<small>' + esc(tt(ck)) + '</small></div>';
     } else left += '<p class="note">' + esc(tt("orgNoHead")) + '</p>';
-    if (n.emp) left += '<h3>' + esc(tt("orgEmpH")) + '</h3><p><b>' + esc(tt("orgEmpN", { n: fmtN(n.emp.n) })) + '</b></p>';
-    else if (n.emp_grp) left += '<h3>' + esc(tt("orgEmpH")) + '</h3><p>' + esc(tt("orgEmpGrp", { w: lang === "es" ? n.emp_grp.es : n.emp_grp.en, n: fmtN(n.emp_grp.n) })) + '</p>';
+    left += EMP.block(n);
     if (n.notes.length) left += '<h3>' + esc(tt("orgNotesH")) + '</h3>' + n.notes.map(function (k) { return '<p class="fnote"><b>' + esc(tt("orgNoteLbl", { n: k })) + '.</b> ' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</p>'; }).join("");
     if (FUE) left += FUE.slot(n.id);
     right = '<h3>' + esc(tt("orgBudH")) + '</h3>' + (n.bud ? budBlock(n) : '<p class="note">' + esc(tt("orgNoBudTxt")) + '</p>');
@@ -5200,6 +5203,54 @@ function openHx(kind, from, opts) {
   // del próximo informe; los atrasados, plegados. Lo demás va a la «caja de fuentes» (#estructura/fuentes),
   // ligado a la entidad que lo creó. Cada producto tiene su ficha visual (#estructura/fuentes/<id>):
   // entidad → producto → archivos → fechas, y el original solo con «Ver original».
+  // ----- Empleados de cada entidad: dato extraído de los informes (recetas de extracción) -----
+  // Datos: scripts/extraer_datos.py → tabla extracted_values (solo los publicados) o data/fuentes/datos-extraidos.json.
+  // Se muestra el más reciente (o el de data.js si es más nuevo); cada cifra lleva su botón «Fuente»
+  // que abre el informe en el repertorio en el archivo, la página o la celda exacta.
+  var EMP = (function () {
+    Object.assign(UI.es, { empPO: "{n} puestos ocupados ({d})", empAct: "{n} empleados activos ({d})", empRecent: "Lo más reciente", empOther: "Otras cifras con fuente",
+      empHowT: "Cómo se obtiene", empHowTabla: "Leído directo de la hoja de cálculo oficial ({l}).", empHowClaude: "Leído del PDF oficial (página {p}) y comprobado: el número está impreso en esa página.", empRev: "Revisado a mano.", empPress: "Según la prensa", empSrc: "Fuente" });
+    Object.assign(UI.en, { empPO: "{n} occupied positions ({d})", empAct: "{n} active employees ({d})", empRecent: "Most recent", empOther: "Other figures with a source",
+      empHowT: "How it is obtained", empHowTabla: "Read directly from the official spreadsheet ({l}).", empHowClaude: "Read from the official PDF (page {p}) and checked: the number is printed on that page.", empRev: "Reviewed by hand.", empPress: "According to the press", empSrc: "Source" });
+    var L = null;
+    function vals(id) { return (L || []).filter(function (v) { return v.org_node === id && (v.field === "puestos_ocupados" || v.field === "empleados_activos"); })
+      .sort(function (a, b) { return a.period < b.period ? 1 : a.period > b.period ? -1 : (a.field === "puestos_ocupados" ? -1 : 1); }); }
+    function best(n) {
+      var v = vals(n.id).filter(function (x) { return x.field === "puestos_ocupados"; })[0];
+      if (v && (!n.emp || !n.emp.ym || v.period.slice(0, 7) >= n.emp.ym)) return { n: v.value_num, d: v.period, v: v };
+      return n.emp ? { n: n.emp.n, d: n.emp.ym, v: null } : null;
+    }
+    function per(d) { return d ? fmtDate(d.length > 7 ? d.slice(0, 10) : d) : ""; }
+    function srcBtn(v) { return '<button type="button" class="btn sm fu-src" data-fuo="' + esc(v.product_id) + '"' + (v.page ? ' data-fup="' + v.page + '"' : '') + (v.locator ? ' data-fut="' + esc(v.locator) + '"' : '') + ' data-fuf="' + esc(v.period) + '" title="' + esc(tt("fuSrcT")) + '">' + esc(tt("empSrc")) + '</button>'; }
+    function line(v) {
+      var t = tt(v.field === "empleados_activos" ? "empAct" : "empPO", { n: fmtN(v.value_num), d: per(v.period) });
+      var how = v.method === "claude" ? tt("empHowClaude", { p: v.page }) : tt("empHowTabla", { l: v.locator || "" });
+      var rec = v.extraction_recipes || {};
+      return '<li><b>' + esc(t) + '</b> ' + srcBtn(v) + '<small>' + esc(rec.title || "") + '. ' + esc(how) + (v.reviewed ? ' ' + esc(tt("empRev")) : '') + '</small>' + (v.note ? '<small class="fu-warn">' + esc(v.note) + '</small>' : '') + '</li>';
+    }
+    function has(n) { return !!best(n); }
+    function big(n) {
+      var b = best(n);
+      return '<div data-empb="' + esc(n.id) + '"><span>' + esc(tt("orgEmpH")) + '</span><b>' + (b ? fmtN(b.n) : '—') + '</b><small>' + (b ? esc(per(b.d)) : esc(tt("ocvEmpS"))) + '</small></div>';
+    }
+    function block(n) {
+      var b = best(n), V = vals(n.id), s = '<div data-empp="' + esc(n.id) + '">';
+      if (!b && !n.emp_grp) return s + '</div>';
+      s += '<h3>' + esc(tt("orgEmpH")) + '</h3>';
+      if (!b) s += '<p>' + esc(tt("orgEmpGrp", { w: lang === "es" ? n.emp_grp.es : n.emp_grp.en, n: fmtN(n.emp_grp.n) })) + '</p>';
+      if (b && b.v) s += '<ul class="emp-l">' + line(b.v) + '</ul>';
+      else if (b) s += '<p><b>' + esc(tt("orgEmpN", { n: fmtN(b.n) })) + '</b> <small class="note">' + esc(tt("empPress")) + '</small></p>';
+      var rest = V.filter(function (v) { return !b || v !== b.v; });
+      if (rest.length) s += '<p class="note">' + esc(tt("empOther")) + '</p><ul class="emp-l">' + rest.map(line).join("") + '</ul>';
+      return s + '</div>';
+    }
+    function refresh() {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-empb]"), function (e) { var n = orgNodes()[e.dataset.empb]; if (n) e.outerHTML = big(n); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-empp]"), function (e) { var n = orgNodes()[e.dataset.empp]; if (n) e.outerHTML = block(n); });
+    }
+    if (window.BateySupabase && BateySupabase.datos) BateySupabase.datos().then(function (r) { L = r; refresh(); }, function () {});
+    return { has: has, big: big, block: block, refresh: refresh };
+  })();
   // Datos: scripts/repertorio_fuentes.py → migración (tablas source_*) y data/fuentes/repertorio-fuentes.json.
   var FUE = (function () {
     Object.assign(UI.es, { fuH: "Fuentes de datos", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFilesLoading: "Cargando los archivos copiados…", orgSrcAll: "Fuentes de esta página", fuEntSub: "Informes de cada agencia, con copia exacta de cada archivo y la fecha del próximo informe.", fuEntBtn: "Fuentes de datos", fuFilesFail: "No se pudieron cargar los archivos copiados.", fuFail: "No se pudieron cargar las fuentes.",

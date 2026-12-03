@@ -15,13 +15,21 @@ name: Actualizar fuentes oficiales
 #     oficina en Washington y comisiones (Clerk), oficina en Puerto Rico (sitio oficial) y foto.
 #   · Cámara: por ahora solo un sondeo de camara.pr.gov (qué responde y en qué formato), que queda
 #     en el resumen de la corrida; no cambia datos ni abre avisos.
+#   · Instituto de Estadísticas (fase 4 del repertorio de fuentes): archivos nuevos de cada informe
+#     actual (todos los días) y de 1/7 del archivo histórico; se bajan y se verifican con su huella.
+#   · Recetas de extracción (data/fuentes/recetas-extraccion.json): datos concretos de los informes
+#     (p. ej. puestos ocupados por agencia). Excel/CSV se leen sin IA; un PDF lo lee Claude (secreto
+#     ANTHROPIC_API_KEY) y luego se comprueba que el número está impreso en la página que dice. Un
+#     dato dudoso queda «pendiente» (no se muestra) y se avisa en el issue «Revisar: datos extraídos».
 # Todo PDF nuevo se descarga del original y se verifica con su huella SHA-256. Un PDF que cambió
 # en la fuente nunca reemplaza al guardado: queda como aviso para revisarlo a mano.
 #
 # Si hay algo nuevo, genera UNA migración nueva (scripts/generar-actualizacion.mjs), corre las
-# pruebas y abre (o pone al día) la PR de la rama «datos/actualizacion-automatica». Nada llega a
-# la base ni a R2 hasta que el dueño la fusiona: entonces Supabase aplica la migración y
-# documentos.yml sube la copia exacta de cada PDF a R2.
+# pruebas y abre (o pone al día) la PR de la rama «datos/actualizacion-automatica».
+# Publicación (decidido por el dueño el 3 dic 2026): si las pruebas pasan y no hay dudas, la PR se
+# fusiona sola; Supabase aplica la migración, Cloudflare publica la página y este flujo lanza
+# documentos.yml para subir la copia exacta de cada PDF a R2. Si hay dudas (avisos «⚠️» o votos que
+# no cuadran del todo), la PR queda abierta para el dueño con la lista en «Qué revisar».
 # Si una fuente no responde, abre un issue «Aviso: …» (GitHub lo envía por correo) y lo cierra
 # solo cuando la fuente vuelve a responder.
 #
@@ -42,11 +50,16 @@ on:
         description: "Revisión completa: volver a bajar cada PDF y comparar su huella (tarda más)"
         type: boolean
         default: false
+      aprobar:
+        description: "Aprobar datos extraídos pendientes ya revisados (ids separados por coma, del issue «Revisar: datos extraídos»)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write
 
 concurrency:
   group: actualizar-fuentes
@@ -76,6 +89,7 @@ jobs:
           leyes="--turno $((dia % 7))/7"; ordenes="--turno $((dia % 30))/30"; completo=""
           if [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; ordenes="--completo"; completo=1; fi
           echo "leyes=$leyes" >> "$GITHUB_OUTPUT"; echo "ordenes=$ordenes" >> "$GITHUB_OUTPUT"; echo "completo=$completo" >> "$GITHUB_OUTPUT"
+          echo "estadisticas=--turno $((dia % 7))/7" >> "$GITHUB_OUTPUT"
           echo "Leyes: lo nuevo y $leyes · Órdenes: lo nuevo y $ordenes"
           mkdir -p data/fuentes/.actualizacion
 
@@ -140,6 +154,26 @@ jobs:
           st=0; python3 scripts/estado_ordenes.py ${{ steps.modo.outputs.ordenes }} > data/fuentes/.actualizacion/ordenes.txt 2>&1 || st=$?
           grep -v "ya verificado$\|^página" data/fuentes/.actualizacion/ordenes.txt | tail -60
           exit $st
+
+      - name: "Instituto de Estadísticas: archivos nuevos de cada informe (actuales y 1/7 del archivo)"
+        id: estadisticas
+        continue-on-error: true
+        run: |
+          st=0; python3 scripts/estadisticas_archivos.py ${{ steps.modo.outputs.estadisticas }} > data/fuentes/.actualizacion/estadisticas.txt 2>&1 || st=$?
+          grep -v ": [0-9]* archivos$" data/fuentes/.actualizacion/estadisticas.txt | tail -30
+          exit $st
+
+      - name: "Recetas de extracción: datos de los informes (Excel sin IA; PDF con Claude)"
+        id: recetas
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APROBAR: ${{ inputs.aprobar }}
+        run: |
+          if [ -n "$APROBAR" ]; then python3 scripts/extraer_datos.py --aprobar "$APROBAR"; fi
+          command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
+          if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
+          python3 scripts/extraer_datos.py 2>&1 | tee data/fuentes/.actualizacion/recetas.txt; exit ${PIPESTATUS[0]}
 
       - name: "Senado: calendario de vistas y sesiones, y PDF de cada sesión"
         id: senado
@@ -218,6 +252,17 @@ jobs:
             echo "- Eventos del Senado «retirados»: el Senado quitó la página del evento antes de la fecha."
             grep -h "cambió\|Revisar\|ya no enlaza\|sin atar" data/fuentes/.actualizacion/*.txt 2>/dev/null | sed 's/^ *[·-]* */- ⚠️ /' | sort -u || true
             echo
+            if [ -s data/fuentes/.actualizacion/dudas.md ]; then
+              echo
+              echo "**No se publicó sola** porque hay algo que conviene mirar antes:"
+              cat data/fuentes/.actualizacion/dudas.md
+            fi
+            if [ -s data/fuentes/.actualizacion/pendientes.md ]; then
+              echo
+              echo "Datos extraídos **pendientes de revisar** (entran a la base sin mostrarse; lista también en el issue «Revisar: datos extraídos»):"
+              cat data/fuentes/.actualizacion/pendientes.md
+            fi
+            echo
             echo "Si no se fusiona hoy, mañana la PR se rehace sola con lo de hoy más lo nuevo."
           } > data/fuentes/.actualizacion/pr.md
           n=$(gh pr list --head "$RAMA" --state open --json number --jq '.[0].number')
@@ -228,6 +273,24 @@ jobs:
             n=$(gh pr list --head "$RAMA" --state open --json number --jq '.[0].number')
             gh pr edit "$n" --add-assignee "${{ github.repository_owner }}" || true
           fi
+          echo "numero=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar sola la actualización rutinaria
+        id: publicar
+        if: steps.pr.outcome == 'success' && steps.pr.outputs.numero != ''
+        run: |
+          n="${{ steps.pr.outputs.numero }}"
+          if [ -s data/fuentes/.actualizacion/dudas.md ]; then
+            echo "Hay dudas: la PR #$n queda abierta para el dueño." | tee -a "$GITHUB_STEP_SUMMARY"
+            gh pr comment "$n" --body "No se publicó sola: hay algo que conviene revisar (ver «Qué revisar»). Al fusionarla, todo lo demás se publica igual." || true
+            exit 0
+          fi
+          # Lo rutinario se publica solo (las pruebas ya pasaron con la migración nueva)
+          gh api -X PUT "repos/${{ github.repository }}/pulls/$n/merge" -f merge_method=squash \
+            -f commit_title="Datos: actualización de las fuentes oficiales ($(TZ=America/Puerto_Rico date +%Y-%m-%d)) (#$n)"
+          echo "Publicada sola: PR #$n." | tee -a "$GITHUB_STEP_SUMMARY"
+          # Una fusión hecha por este flujo no dispara otros flujos: se lanza a mano la copia a R2
+          gh workflow run documentos.yml --ref main
 
       - name: Avisar si algo falló
         if: always()
@@ -238,6 +301,9 @@ jobs:
           MEDIDAS: ${{ steps.medidas.outcome }}
           OCR: ${{ steps.ocr.outcome }}
           ORDENES: ${{ steps.ordenes.outcome }}
+          ESTADISTICAS: ${{ steps.estadisticas.outcome }}
+          RECETAS: ${{ steps.recetas.outcome }}
+          PUBLICAR: ${{ steps.publicar.outcome }}
           SENADO: ${{ steps.senado.outcome }}
           GENERAR: ${{ steps.generar.outcome }}
           PRUEBAS: ${{ steps.pruebas.outcome }}
@@ -252,6 +318,9 @@ jobs:
           [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
           [ "$SENADO" = "failure" ] && fallas="$fallas\n- El Senado (senado.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario), o no se pudo bajar algún PDF de sesión (se vuelve a intentar en la próxima revisión)."
+          [ "$ESTADISTICAS" = "failure" ] && fallas="$fallas\n- El sitio del Instituto de Estadísticas (estadisticas.pr.gov) no respondió o cambió su formato (se conservan los archivos que ya estaban)."
+          [ "$RECETAS" = "failure" ] && fallas="$fallas\n- No se pudieron leer los datos de los informes con las recetas de extracción (no se publicó ningún dato nuevo de los informes)."
+          [ "$PUBLICAR" = "failure" ] && fallas="$fallas\n- No se pudo publicar sola la actualización (¿protección de la rama main?). La PR quedó abierta: se puede fusionar a mano."
           [ "$GENERAR" = "failure" ] && fallas="$fallas\n- No se pudo generar la migración."
           [ "$PRUEBAS" = "failure" ] && fallas="$fallas\n- Las pruebas de la base fallaron con la migración nueva: no se abrió la PR."
           [ "$PR" = "failure" ] && fallas="$fallas\n- No se pudo abrir la PR. Si el error dice que GitHub Actions no puede crear PR, active Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests». Los cambios quedaron en la rama \`$RAMA\`."
@@ -262,6 +331,13 @@ jobs:
             m=$(gh issue list --state open --search "in:title \"$t2\"" --json number --jq '.[0].number')
             c2="$(printf "La revisión del $(TZ=America/Puerto_Rico date +%Y-%m-%d) encontró PDF oficiales distintos a la copia guardada. No se reemplazó nada: la copia guardada sigue siendo la que se verificó. Hay que mirar el documento nuevo y decidir.\n\n%s\n\nDetalle: $CORRIDA" "$cambios")"
             if [ -n "$m" ]; then gh issue comment "$m" --body "$c2"; else gh issue create --title "$t2" --body "$c2"; fi
+          fi
+          # Datos extraídos pendientes: no se muestran hasta que el dueño los apruebe
+          if [ -s data/fuentes/.actualizacion/pendientes.md ]; then
+            t3="Revisar: datos extraídos pendientes"
+            m=$(gh issue list --state open --search "in:title \"$t3\"" --json number --jq '.[0].number')
+            c3="$(printf "La revisión del $(TZ=America/Puerto_Rico date +%Y-%m-%d) sacó estos datos de los informes, pero no los publicó porque algo no cuadra (cambio grande, baja confianza o primer dato de un PDF). Mientras tanto, la página sigue mostrando el dato anterior.\n\n%s\n\nPara publicar los que estén bien: Actions → «Actualizar fuentes oficiales» → Run workflow, y en «Aprobar datos extraídos» escribe los ids separados por coma. O pídeselo a Claude.\n\nDetalle: $CORRIDA" "$(cat data/fuentes/.actualizacion/pendientes.md)")"
+            if [ -n "$m" ]; then gh issue comment "$m" --body "$c3"; else gh issue create --title "$t3" --body "$c3" --assignee "${{ github.repository_owner }}" || gh issue create --title "$t3" --body "$c3"; fi
           fi
           titulo="Aviso: la revisión de las fuentes oficiales falló"
           n=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number')

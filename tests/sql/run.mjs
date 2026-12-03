@@ -782,7 +782,9 @@ await ok("cada archivo del Instituto tiene copia en R2, huella y fecha de copia"
   const r = (await as(null, `select count(*)::int n, count(*) filter (where storage_path is null or sha256 is null or copied_at is null)::int faltan,
     count(distinct product_id)::int productos from public.source_files f
     where exists (select 1 from public.source_products p where p.id = f.product_id and p.origin = 'instituto')`)).rows[0];
-  eq(r, { n: 6239, faltan: 0, productos: 599 }, "archivos");
+  // La revisión diaria (fase 4) añade archivos nuevos: al menos los 6,239 iniciales, todos con copia
+  if (r.n < 6239 || r.productos < 599) throw new Error("archivos: se esperaban al menos 6,239 de 599 informes, hay " + r.n + " de " + r.productos);
+  eq(r.faltan, 0, "archivos sin copia");
 });
 await ok("el archivo de Accidentes fatales que el sitio puso en Delitos Tipo I lleva nota visible", async () => {
   const r = (await as(null, `select count(*) filter (where note like 'Inconsistencia%')::int n,
@@ -802,6 +804,31 @@ await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio c
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>
   owner("insert into public.source_files (product_id, original_url, storage_path) values ('delitos-tipo-i', 'https://example.org/a.pdf', 'estadisticas/a.pdf')"), "check");
+
+console.log("\nRecetas de extracción y datos extraídos");
+const REC = leerSi("data/fuentes/recetas-extraccion.json"), DX = leerSi("data/fuentes/datos-extraidos.json");
+await ok("cada receta del archivo está en la base, atada a su informe del repertorio", async () => {
+  const r = (await as(null, "select r.id, r.method, p.id is not null tiene from public.extraction_recipes r left join public.source_products p on p.id = r.product_id order by r.id")).rows;
+  eq(r.map((x) => [x.id, x.method, x.tiene]), (REC?.recetas || []).map((x) => [x.id, x.metodo, true]).sort((a, b) => a[0] < b[0] ? -1 : 1), "recetas");
+});
+await ok("el público solo ve los datos publicados, cada uno con su archivo copiado", async () => {
+  const pub = (DX?.valores || []).filter((v) => v.estado === "publicado");
+  const r = (await as(null, `select v.id, v.status, f.sha256 from public.extracted_values v
+    join public.source_files f on f.product_id = v.product_id and f.original_url = v.original_url order by v.id`)).rows;
+  eq(r.length, pub.length, "datos visibles");
+  const by = new Map((DX?.valores || []).map((v) => [v.id, v]));
+  for (const x of r) { const v = by.get(x.id); if (!v || x.status !== "publicado" || x.sha256 !== v.sha256) throw new Error("no coincide: " + x.id); }
+  const todos = (await owner("select count(*)::int n from public.extracted_values")).rows[0].n;
+  eq(todos, (DX?.valores || []).length, "datos en la base (publicados y pendientes)");
+});
+await fails("un dato pendiente exige su motivo", () => owner(`insert into public.extracted_values (id, recipe_id, field, org_node, value_num, period, product_id, original_url, method, status, extracted_at)
+  select 'ffffffffff', r.id, 'puestos_ocupados', 'corr', 1, '2026-01', f.product_id, f.original_url, 'tabla', 'pendiente', now()
+  from public.extraction_recipes r join public.source_files f on f.product_id = r.product_id limit 1`), "check");
+await fails("un dato de PDF exige página y modelo", () => owner(`insert into public.extracted_values (id, recipe_id, field, org_node, value_num, period, product_id, original_url, method, status, extracted_at)
+  select 'fffffffffe', r.id, 'puestos_ocupados', 'corr', 1, '2026-01', f.product_id, f.original_url, 'claude', 'publicado', now()
+  from public.extraction_recipes r join public.source_files f on f.product_id = r.product_id limit 1`), "check");
+await fails("nadie del público escribe datos extraídos", () => as(U, `insert into public.extracted_values (id, recipe_id, field, value_num, period, product_id, original_url, method, status, extracted_at)
+  values ('eeeeeeeeee', 'x', 'campo', 1, '2026-01', 'x', 'https://x', 'tabla', 'publicado', now())`));
 
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);
 process.exit(failed ? 1 : 0);

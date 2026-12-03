@@ -1,0 +1,58 @@
+name: Datos de los informes (recetas de extracción)
+
+# Corre las recetas de extracción (scripts/extraer_datos.py) sobre el archivo más reciente de cada
+# informe y sube data/fuentes/datos-extraidos.json como commit a la misma rama, para revisarlo en
+# la PR. La revisión diaria («Actualizar fuentes oficiales») hace lo mismo cada mañana y publica.
+# Corre a mano (pestaña Actions → Run workflow) o cuando una rama que no es main cambia las recetas
+# o el programa. Un PDF necesita el secreto ANTHROPIC_API_KEY; sin él, esa receta se salta.
+on:
+  workflow_dispatch:
+    inputs:
+      receta:
+        description: "Solo esta receta (vacío: todas)"
+        type: string
+        default: ""
+      rehacer:
+        description: "Volver a leer el archivo más reciente aunque ya se haya leído"
+        type: boolean
+        default: false
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths:
+      - data/fuentes/recetas-extraccion.json
+      - scripts/extraer_datos.py
+      - .github/workflows/datos-extraidos.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-extraidos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extraer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+          if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
+      - name: Recetas de extracción
+        run: |
+          args=""
+          [ -n "${{ inputs.receta }}" ] && args="--receta ${{ inputs.receta }}"
+          [ "${{ inputs.rehacer }}" = "true" ] && args="$args --rehacer"
+          python3 scripts/extraer_datos.py $args | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Subir el resultado a la rama
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/datos-extraidos.json
+          git commit -m "Datos extraídos de los informes (recetas de extracción)" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

@@ -521,6 +521,33 @@
     return page(0);
   }
 
-  root.BateySupabase = { repFiles: repFiles, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, config: CONFIG };
+  // Datos extraídos de los informes con las recetas de extracción (solo los publicados): de la base;
+  // si no responde, de data/fuentes/datos-extraidos.json (lo mismo que carga la migración).
+  var datosCache = null;
+  var DATO_SEL = "id,recipe_id,field,org_node,value_num,period,product_id,original_url,page,locator,quote,method,model,note,reviewed,extraction_recipes(title,note)";
+  function datos(fetchImpl) {
+    if (datosCache) return datosCache;
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var json = function () {
+      return Promise.all([
+        fetchImpl("data/fuentes/datos-extraidos.json").then(function (r) { if (!r.ok) throw new Error("datos " + r.status); return r.json(); }),
+        fetchImpl("data/fuentes/recetas-extraccion.json").then(function (r) { return r.ok ? r.json() : { recetas: [] }; })
+      ]).then(function (res) {
+        var R = {}; res[1].recetas.forEach(function (r) { R[r.id] = { title: r.titulo, note: r.nota }; });
+        return res[0].valores.filter(function (v) { return v.estado === "publicado"; }).map(function (v) {
+          return { id: v.id, recipe_id: v.receta, field: v.campo, org_node: v.entidad, value_num: v.valor, period: v.periodo, product_id: v.producto, original_url: v.url,
+            page: v.pagina, locator: v.ubicacion, quote: v.cita, method: v.metodo, model: v.modelo, note: v.nota, reviewed: v.revisado || null, extraction_recipes: R[v.receta] || null };
+        });
+      });
+    };
+    datosCache = getAll("extracted_values?select=" + DATO_SEL + "&status=eq.publicado&order=id", fetchImpl)
+      .then(function (r) { if (!r.length) throw new Error("sin datos"); return r; })
+      .catch(function () { return json(); })
+      .then(function (L) { L.forEach(function (v) { v.value_num = Number(v.value_num); }); return L; })
+      .catch(function (e) { datosCache = null; throw e; });
+    return datosCache;
+  }
+
+  root.BateySupabase = { repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

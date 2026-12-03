@@ -1,0 +1,570 @@
+{
+ "nota": "Recetas de extracción: qué dato se saca de cada informe del repertorio, cómo y con qué control. Las lee scripts/extraer_datos.py en la revisión diaria. Un dato solo se publica si pasa la validación; si no, queda «pendiente de revisar» con su motivo.",
+ "recetas": [
+  {
+   "id": "puestos-ocupados-gobierno",
+   "producto": "estadisticas-de-puestos-ocupados-en-el-gobierno",
+   "titulo": "Estadísticas de Puestos Ocupados en el Gobierno (Instituto de Estadísticas, con el registro de la Oficina del Contralor)",
+   "metodo": "tabla",
+   "lectura": {
+    "archivo": "EPOG\\.series\\.\\d{4}\\.xlsx$",
+    "hoja": "total",
+    "columna_fecha": "CYYYYMM",
+    "columna": "PO.Tot.{codigo}"
+   },
+   "campos": [
+    {
+     "id": "puestos_ocupados",
+     "etiqueta": "Puestos ocupados (todos los tipos)",
+     "tipo": "entero",
+     "por_entidad": true
+    }
+   ],
+   "validacion": {
+    "cambio_max": 0.15,
+    "minimo": 1,
+    "repetido_meses": 3
+   },
+   "nota": "Serie mensual del Registro de Puestos Ocupados de la Oficina del Contralor, preparada por el Instituto de Estadísticas. El Instituto imputa el dato que falta con la última cifra que informó la agencia: si la cifra se repite tres meses o más, se muestra una nota.",
+   "entidades": {
+    "aaa": {
+     "codigo": "3020",
+     "nombre": "Autoridad de Acueductos y Alcantarillados de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "aafaf": {
+     "codigo": "3518",
+     "nombre": "Autoridad de Asesoría Financiera y Agencia Fiscal de Puerto Rico",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "aapp": {
+     "codigo": "3512",
+     "nombre": "Autoridad para Alianzas Público Privadas de Puerto Rico",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "acaa": {
+     "codigo": "3080",
+     "nombre": "Administración de Compensaciones por Accidentes de Automóviles",
+     "regla": "mismo nombre"
+    },
+    "act": {
+     "codigo": "3125",
+     "nombre": "Autoridad de Carreteras y Transportación de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "acuden": {
+     "codigo": "2251",
+     "nombre": "Administración para el Cuidado y Desarrollo Integral de la Niñez",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "adea": {
+     "codigo": "1532",
+     "nombre": "Administración para el Desarrollo de Empresas Agropecuarias",
+     "regla": "mismo nombre"
+    },
+    "adfan": {
+     "codigo": "2256",
+     "nombre": "Administración de Familias y Niños",
+     "regla": "mismo nombre"
+    },
+    "adsef": {
+     "codigo": "2252",
+     "nombre": "Administración de Desarrollo Socioeconómico de la Familia",
+     "regla": "mismo nombre"
+    },
+    "adt": {
+     "codigo": "3045",
+     "nombre": "Administración de Terrenos de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "aee": {
+     "codigo": "3075",
+     "nombre": "Autoridad de Energía Eléctrica de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "aep": {
+     "codigo": "3145",
+     "nombre": "Autoridad de Edificios Públicos",
+     "regla": "mismo nombre"
+    },
+    "afi": {
+     "codigo": "3090",
+     "nombre": "Autoridad para el Financiamiento de la Infraestructura de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "afv": {
+     "codigo": "3175",
+     "nombre": "Autoridad para el Financiamiento de la Vivienda de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "agric": {
+     "codigo": "1000",
+     "nombre": "Departamento de Agricultura",
+     "regla": "mismo nombre"
+    },
+    "artesmus": {
+     "codigo": "3191",
+     "nombre": "Corporación de las Artes Musicales",
+     "regla": "mismo nombre"
+    },
+    "arv": {
+     "codigo": "2254",
+     "nombre": "Administración de Rehabilitación Vocacional",
+     "regla": "mismo nombre"
+    },
+    "asem": {
+     "codigo": "2160",
+     "nombre": "Administración de Servicios Médicos de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "ases": {
+     "codigo": "2129",
+     "nombre": "Administración de Seguros de Salud de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "asg": {
+     "codigo": "2166",
+     "nombre": "Administración de Servicios Generales de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "assmca": {
+     "codigo": "2245",
+     "nombre": "Administración de Servicios de Salud Mental y Contra la Adicción",
+     "regla": "mismo nombre"
+    },
+    "asume": {
+     "codigo": "2253",
+     "nombre": "Administración para el Sustento de Menores",
+     "regla": "mismo nombre"
+    },
+    "ati": {
+     "codigo": "3515",
+     "nombre": "Autoridad de Transporte Integrado de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "avp": {
+     "codigo": "1302",
+     "nombre": "Administración de Vivienda Pública",
+     "regla": "mismo nombre"
+    },
+    "bde": {
+     "codigo": "3088",
+     "nombre": "Banco de Desarrollo Económico para Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "bellas": {
+     "codigo": "3193",
+     "nombre": "Corporación del Centro de Bellas Artes de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "cam": {
+     "codigo": "2000",
+     "nombre": "Cámara de Representantes",
+     "regla": "mismo nombre"
+    },
+    "cancer": {
+     "codigo": "3072",
+     "nombre": "Centro de Cáncer de la Universidad de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "cantera": {
+     "codigo": "3210",
+     "nombre": "Compañía para el Desarrollo Integral de la Península de Cantera",
+     "regla": "mismo nombre"
+    },
+    "cardio": {
+     "codigo": "2191",
+     "nombre": "Corporación del Centro Cardiovascular de Puerto Rico y el Caribe",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "casp": {
+     "codigo": "1531",
+     "nombre": "Comisión Apelativa del Servicio Público",
+     "regla": "mismo nombre"
+    },
+    "cc": {
+     "codigo": "3159",
+     "nombre": "Autoridad del Distrito del Centro de Convenciones de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "cdc": {
+     "codigo": "2180",
+     "nombre": "Comisión de Derechos Civiles",
+     "regla": "mismo nombre"
+    },
+    "cdcoop": {
+     "codigo": "1528",
+     "nombre": "Comisión de Desarrollo Cooperativo de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "cee": {
+     "codigo": "1410",
+     "nombre": "Comisión Estatal de Elecciones",
+     "regla": "mismo nombre"
+    },
+    "cfse": {
+     "codigo": "3165",
+     "nombre": "Corporación del Fondo del Seguro del Estado",
+     "regla": "mismo nombre"
+    },
+    "cipa": {
+     "codigo": "2182",
+     "nombre": "Comisión de Investigación, Procesamiento y Apelación",
+     "regla": "mismo nombre"
+    },
+    "comind": {
+     "codigo": "1411",
+     "nombre": "Comisión Industrial de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "conserv": {
+     "codigo": "3194",
+     "nombre": "Corporación del Conservatorio de Música de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "corr": {
+     "codigo": "2099",
+     "nombre": "Departamento de Corrección y Rehabilitación",
+     "regla": "mismo nombre"
+    },
+    "cossec": {
+     "codigo": "3225",
+     "nombre": "Corporación Pública para la Supervisión y Seguro de Cooperativas de Puerto Rico",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "csa": {
+     "codigo": "3104",
+     "nombre": "Corporación de Seguros Agrícolas de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "cst": {
+     "codigo": "2181",
+     "nombre": "Comisión de Seguridad en el Tránsito",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "daco": {
+     "codigo": "2196",
+     "nombre": "Departamento de Asuntos del Consumidor",
+     "regla": "mismo nombre"
+    },
+    "ddec": {
+     "codigo": "3185",
+     "nombre": "Departamento de Desarrollo Económico y Comercio",
+     "regla": "mismo nombre"
+    },
+    "defens": {
+     "codigo": "1545",
+     "nombre": "Defensoría de las Personas con Impedimentos del Estado Libre Asociado de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "diabetes": {
+     "codigo": "3226",
+     "nombre": "Centro de Investigaciones Educación y Servicios Médicos para la Diabetes",
+     "regla": "mismo nombre"
+    },
+    "drna": {
+     "codigo": "2230",
+     "nombre": "Departamento de Recursos Naturales y Ambientales",
+     "regla": "mismo nombre"
+    },
+    "dsp": {
+     "codigo": "1551",
+     "nombre": "Departamento de Seguridad Pública de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "dtop": {
+     "codigo": "2280",
+     "nombre": "Departamento de Transportación y Obras Públicas",
+     "regla": "mismo nombre"
+    },
+    "eapd": {
+     "codigo": "3196",
+     "nombre": "Escuela de Artes Plásticas de Puerto Rico",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "educ": {
+     "codigo": "1201",
+     "nombre": "Departamento de Educación de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "enlace": {
+     "codigo": "3127",
+     "nombre": "Corporación del Proyecto Enlace del Caño Martín Peña",
+     "regla": "mismo nombre"
+    },
+    "estado": {
+     "codigo": "1020",
+     "nombre": "Departamento de Estado",
+     "regla": "mismo nombre"
+    },
+    "familia": {
+     "codigo": "2250",
+     "nombre": "Departamento de la Familia",
+     "regla": "mismo nombre"
+    },
+    "fei": {
+     "codigo": "2199",
+     "nombre": "Oficina del Panel sobre el Fiscal Especial Independiente",
+     "regla": "mismo nombre"
+    },
+    "fgn": {
+     "codigo": "1423",
+     "nombre": "Fideicomiso Institucional de la Guardia Nacional de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "gn": {
+     "codigo": "1422",
+     "nombre": "Guardia Nacional de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "gob": {
+     "codigo": "1437",
+     "nombre": "Oficina del Gobernador",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "hac": {
+     "codigo": "1031",
+     "nombre": "Departamento de Hacienda",
+     "regla": "mismo nombre"
+    },
+    "icf": {
+     "codigo": "2294",
+     "nombre": "Negociado de Ciencias Forenses",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "icp": {
+     "codigo": "3190",
+     "nombre": "Instituto de Cultura Puertorriqueña",
+     "regla": "mismo nombre"
+    },
+    "inst": {
+     "codigo": "1527",
+     "nombre": "Instituto de Estadísticas de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "jlbp": {
+     "codigo": "2297",
+     "nombre": "Junta de Libertad Bajo Palabra",
+     "regla": "mismo nombre"
+    },
+    "jp": {
+     "codigo": "1427",
+     "nombre": "Junta de Planificación de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "jretiro": {
+     "codigo": "1552",
+     "nombre": "Junta de Retiro del Gobierno de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "jrsp": {
+     "codigo": "3526",
+     "nombre": "Junta Reglamentadora de Servicio Público de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "jrt": {
+     "codigo": "1428",
+     "nombre": "Junta de Relaciones del Trabajo de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "juegos": {
+     "codigo": "1553",
+     "nombre": "Comision de Juegos del Gobierno de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "just": {
+     "codigo": "2200",
+     "nombre": "Departamento de Justicia",
+     "regla": "mismo nombre"
+    },
+    "oat": {
+     "codigo": "2300",
+     "nombre": "Oficina de Administración de los Tribunales",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "oatrh": {
+     "codigo": "1431",
+     "nombre": "Oficina de Administración y Transformación de los Recursos Humanos del Gobierno de Puerto",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "ocelec": {
+     "codigo": "1537",
+     "nombre": "Oficina del Contralor Electoral",
+     "regla": "mismo nombre"
+    },
+    "ocif": {
+     "codigo": "1453",
+     "nombre": "Oficina del Comisionado de Instituciones Financieras",
+     "regla": "mismo nombre"
+    },
+    "ocs": {
+     "codigo": "1436",
+     "nombre": "Oficina del Comisionado de Seguros del Estado Libre Asociado de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "odsec": {
+     "codigo": "1524",
+     "nombre": "Oficina para el Desarrollo Socioeconómico y Comunitario de Puerto Rico",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "oech": {
+     "codigo": "1465",
+     "nombre": "Oficina Estatal de Conservación Histórica",
+     "regla": "mismo nombre"
+    },
+    "oeg": {
+     "codigo": "1452",
+     "nombre": "Oficina de Ética Gubernamental de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "ogp": {
+     "codigo": "1430",
+     "nombre": "Oficina de Gerencia y Presupuesto",
+     "regla": "mismo nombre"
+    },
+    "oig": {
+     "codigo": "1529",
+     "nombre": "Oficina del Inspector General de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "osl": {
+     "codigo": "2004",
+     "nombre": "Oficina de Servicios Legislativos de la Asamblea Legislativa de Puerto Rico",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "pRFAA": {
+     "codigo": "2292",
+     "nombre": "Administración de Asuntos Federales de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "pmujeres": {
+     "codigo": "1413",
+     "nombre": "Oficina de la Procuradora de las Mujeres",
+     "regla": "mismo nombre"
+    },
+    "pridco": {
+     "codigo": "3180",
+     "nombre": "Compañía de Fomento Industrial de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "prits": {
+     "codigo": "1470",
+     "nombre": "Puerto Rico Innovation and Technology Service",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "procciud": {
+     "codigo": "2291",
+     "nombre": "Oficina del Procurador del Ciudadano",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "procedad": {
+     "codigo": "1459",
+     "nombre": "Oficina del Procurador de las Personas de Edad Avanzada",
+     "regla": "mismo nombre"
+    },
+    "procpac": {
+     "codigo": "2246",
+     "nombre": "Oficina de la Procuradora del Paciente",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "puertoponce": {
+     "codigo": "4758",
+     "nombre": "Autoridad del Puerto de Ponce",
+     "regla": "mismo nombre"
+    },
+    "puertos": {
+     "codigo": "3135",
+     "nombre": "Autoridad de los Puertos de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "pveterano": {
+     "codigo": "1516",
+     "nombre": "Oficina del Procurador del Veterano del Estado Libre Asociado de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "recdep": {
+     "codigo": "1405",
+     "nombre": "Departamento de Recreación y Deportes",
+     "regla": "mismo nombre"
+    },
+    "roosevelt": {
+     "codigo": "3227",
+     "nombre": "Autoridad para el Redesarrollo de los Terrenos y Facilidades de la Estación Naval Roosevel",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "salud": {
+     "codigo": "2235",
+     "nombre": "Departamento de Salud",
+     "regla": "mismo nombre"
+    },
+    "sen": {
+     "codigo": "2006",
+     "nombre": "Senado de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "sup": {
+     "codigo": "2005",
+     "nombre": "Superintendencia del Capitolio Estatal de la Asamblea Legislativa de Puerto Rico",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "tierras": {
+     "codigo": "3000",
+     "nombre": "Autoridad de Tierras de Puerto Rico",
+     "regla": "mismo nombre"
+    },
+    "trab": {
+     "codigo": "2265",
+     "nombre": "Departamento del Trabajo y Recursos Humanos",
+     "regla": "revisado a mano (mismas siglas o nombre nuevo de la misma entidad)"
+    },
+    "viv": {
+     "codigo": "1300",
+     "nombre": "Departamento de la Vivienda",
+     "regla": "mismo nombre"
+    },
+    "wipr": {
+     "codigo": "3031",
+     "nombre": "Corporación de Puerto Rico para la Difusión Pública",
+     "regla": "mismo nombre"
+    }
+   }
+  },
+  {
+   "id": "empleados-dcr-roster",
+   "producto": "empleados-por-ubicacion-segun-el-roster",
+   "titulo": "Empleados por ubicación según el roster (Departamento de Corrección y Rehabilitación)",
+   "metodo": "claude",
+   "lectura": {
+    "archivo": "\\.pdf$"
+   },
+   "entidad": "corr",
+   "campos": [
+    {
+     "id": "fecha_corte",
+     "etiqueta": "Fecha del roster",
+     "tipo": "fecha",
+     "instrucciones": "Fecha de corte del informe (aparece en la portada, p. ej. «31 de enero de 2026»)."
+    },
+    {
+     "id": "puestos_ocupados",
+     "etiqueta": "Puestos ocupados (total)",
+     "tipo": "entero",
+     "instrucciones": "Total de puestos ocupados del Departamento en la fecha del roster, de la tabla «Puestos Ocupados por Estatus, Total» (fila Total, columna Total). No sumar a mano: copiar el número impreso."
+    },
+    {
+     "id": "empleados_activos",
+     "etiqueta": "Empleados activos (total)",
+     "tipo": "entero",
+     "instrucciones": "Total de empleados activos (los puestos ocupados menos los que están en licencia), de la fila «Activos Total» o de la tabla por categoría. Copiar el número impreso del mes del roster, no el del mes anterior."
+    }
+   ],
+   "validacion": {
+    "cambio_max": 0.15,
+    "minimo": 1,
+    "confianza_min": "alta",
+    "modelo": "claude-haiku-5-5"
+   },
+   "nota": "Informe mensual del propio Departamento (Secretaría Auxiliar de Recursos Humanos). Es PDF: Claude lee el número y la página exacta; si la confianza no es alta o el número cambia mucho, queda pendiente de revisar."
+  }
+ ]
+}

@@ -3193,6 +3193,16 @@ function openHx(kind, from, opts) {
   function fuSrcBlock(cita, n, h) { return '<' + (h || "h3") + '>' + esc(tt("sources")) + '</' + (h || "h3") + '><p class="orgsrc">' + fuBtn(cita, n) + '</p>'; }
   // Foto oficial: su colección en el repertorio (documentos de la app), con la URL oficial por si aún no está
   function fuPh(coll, u, txt) { return '<a href="#estructura/fuentes/' + coll + '" data-fuo="' + coll + '" data-fuu="' + esc(u) + '">' + txt + '</a>'; }
+  // El atributo download no sirve con otro dominio (las copias están en R2): se baja como blob para no salir de la app
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[download]"); if (!a || a.origin === location.origin || e.defaultPrevented) return;
+    e.preventDefault();
+    var href = a.href.replace(/\?download=[^#]*$/, "");
+    fetch(href).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      var o = URL.createObjectURL(b), x = document.createElement("a"); x.href = o; x.download = a.getAttribute("download") || href.split("/").pop(); document.body.appendChild(x); x.click(); x.remove();
+      setTimeout(function () { URL.revokeObjectURL(o); }, 4000);
+    }).catch(function () { window.open(a.href, "_blank", "noopener"); });
+  });
   function fuA(u, txt, title) { var id = citaId(u); return '<a href="#estructura/fuentes/' + id + '" data-fuo="' + id + '" data-fuu="' + esc(u) + '"' + (title ? ' title="' + title + '"' : '') + '>' + txt + '</a>'; }
   function orgChart() {
     var O = D.org, N = O.nodes, mx = 1, by = orgNodes(), sec = O.sector;
@@ -5193,7 +5203,7 @@ function openHx(kind, from, opts) {
   // Datos: scripts/repertorio_fuentes.py → migración (tablas source_*) y data/fuentes/repertorio-fuentes.json.
   var FUE = (function () {
     Object.assign(UI.es, { fuH: "Fuentes de datos", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFilesLoading: "Cargando los archivos copiados…", orgSrcAll: "Fuentes de esta página", fuEntSub: "Informes de cada agencia, con copia exacta de cada archivo y la fecha del próximo informe.", fuEntBtn: "Fuentes de datos", fuFilesFail: "No se pudieron cargar los archivos copiados.", fuFail: "No se pudieron cargar las fuentes.",
-      fuNone: "No hay informes actuales de esta entidad en el inventario del Instituto de Estadísticas.", fuLate: "Atrasados ({n})", fuBoxBtn: "Fuentes", fuBoxAll: "Fuentes", fuSee: "Ver las fuentes", fuSee1: "Ver la fuente", fuSeeN: "Ver las {n} fuentes", fuThisData: "Fuentes de este dato", fuListDot: "Informes recurrentes: {n}. Estatus: {s}", fuSrcB: "Fuente", fuSrcT: "Versiones anteriores y procedencia en el repertorio de fuentes", fuViewT: "Ver el informe más reciente",
+      fuNone: "No hay informes actuales de esta entidad en el inventario del Instituto de Estadísticas.", fuLate: "Atrasados ({n})", fuBoxBtn: "Fuentes", fuBoxAll: "Fuentes", fuSee: "Ver las fuentes", fuSee1: "Ver la fuente", fuSeeN: "Ver las {n} fuentes", fuThisData: "Fuentes de este dato", fuView: "Ver", fuFilesShow: "Mostrar {n} más", fuListDot: "Informes recurrentes: {n}. Estatus: {s}", fuSrcB: "Fuente", fuSrcT: "Versiones anteriores y procedencia en el repertorio de fuentes", fuViewT: "Ver el informe más reciente",
       fuNext: "Próximo informe: {d}", fuNextP: "Próximo informe: {d} (cubre {p})", fuLast: "Último dato: {p}", fuEvery: "se esperaba {f}", fuNoData: "Sin datos en el sitio del Instituto", fuNoCal: "El calendario de 2027 aún no se publica",
       fuBy: "Producido por {a}", fuPubInst: "publicado por el Instituto de Estadísticas",
       f_Diario: "cada día", f_Semanal: "cada semana", f_Quincenal: "cada quince días", f_Mensual: "cada mes", f_Trimestre: "cada trimestre", f_Anual: "cada año", "f_Cada 5 Años": "cada cinco años", f_Decenal: "cada diez años",
@@ -5211,7 +5221,7 @@ function openHx(kind, from, opts) {
       fuCalPast: "ya pasó", fuCalNone: "Este producto no está en el calendario oficial de 2026.", fuLaw: "Ley que lo exige", fuLawNone: "No hay una ley confirmada que exija este informe.",
       fuSrc: "Fuente de este registro", fuPeriod: "Periodo", fuHist: "Fecha en el historial", fuPage: "Página", fuTable: "Tabla o gráfica", fuDate: "Fecha del dato", fuNotFound: "Ese informe no está en el repertorio.", fuCopied: "Copia guardada el {d} · huella {h}…", fuDl: "Descargar copia", fuQtr: "trimestre {q} de {y}", fuAllAg: "Ver todas las entidades", fuFilesMore: "Y {n} archivos anteriores, también copiados.", fuCalPastN: "Fechas ya pasadas ({n})", fuWeek: "semana {w} de {y}" });
     Object.assign(UI.en, { fuH: "Data sources", fuIntro: "Reports and data this entity produces, according to the Statistics Institute inventory (which publishes them). Tap one to see where it comes from.", fuLoading: "Loading sources…", fuFilesLoading: "Loading copied files…", orgSrcAll: "Sources for this page", fuEntSub: "Reports from each agency, with an exact copy of every file and the date of the next report.", fuEntBtn: "Data sources", fuFilesFail: "The copied files could not be loaded.", fuFail: "The sources could not be loaded.",
-      fuNone: "The Statistics Institute inventory lists no current reports from this entity.", fuLate: "Behind schedule ({n})", fuBoxBtn: "Sources", fuBoxAll: "Sources", fuSee: "See the sources", fuSee1: "See the source", fuSeeN: "See the {n} sources", fuThisData: "Sources for this item", fuListDot: "Recurring reports: {n}. Status: {s}", fuSrcB: "Source", fuSrcT: "Earlier versions and provenance in the source directory", fuViewT: "View the latest report",
+      fuNone: "The Statistics Institute inventory lists no current reports from this entity.", fuLate: "Behind schedule ({n})", fuBoxBtn: "Sources", fuBoxAll: "Sources", fuSee: "See the sources", fuSee1: "See the source", fuSeeN: "See the {n} sources", fuThisData: "Sources for this item", fuView: "View", fuFilesShow: "Show {n} more", fuListDot: "Recurring reports: {n}. Status: {s}", fuSrcB: "Source", fuSrcT: "Earlier versions and provenance in the source directory", fuViewT: "View the latest report",
       fuNext: "Next report: {d}", fuNextP: "Next report: {d} (covers {p})", fuLast: "Latest data: {p}", fuEvery: "expected {f}", fuNoData: "No data on the Institute's site", fuNoCal: "The 2027 calendar is not published yet",
       fuBy: "Produced by {a}", fuPubInst: "published by the Statistics Institute",
       f_Diario: "daily", f_Semanal: "weekly", f_Quincenal: "every two weeks", f_Mensual: "monthly", f_Trimestre: "quarterly", f_Anual: "yearly", "f_Cada 5 Años": "every five years", f_Decenal: "every ten years",
@@ -5410,13 +5420,21 @@ function openHx(kind, from, opts) {
     function filesHtml(p) {
       if (!p.filesOk) return '<p class="note">' + esc(tt(p.filesErr ? "fuFilesFail" : "fuFilesLoading")) + '</p>';
       if (!p.files.length) return '';
-      return '<ul class="fu-files">' + p.files.slice(0, 50).map(function (f) {
-        var u = f.storage_path ? BateySupabase.config.docs + "/" + f.storage_path.split("/").map(encodeURIComponent).join("/") : null;
+      var lim = p.fshow || 50;
+      return '<ul class="fu-files">' + p.files.slice(0, lim).map(function (f, i) {
+        var u = fileUrl(f), pdf = u && /\.pdf$/i.test(f.storage_path);
         return '<li><b>' + esc(f.file_name || f.original_url.split("/").pop()) + '</b>' + (f.period_end ? ' <small>' + esc(tt("fuHist")) + ': ' + esc(fmtDate(f.period_start || f.period_end)) + (f.period_start && f.period_end && f.period_start !== f.period_end ? tt("rangeTo") + esc(fmtDate(f.period_end)) : '') + '</small>' : '') +
           (f.note && /^Inconsistencia/.test(f.note) ? '<small class="fu-warn">' + esc(f.note) + '</small>' : '') +
           (f.copied_at ? '<small>' + esc(tt("fuCopied", { d: fmtDate(f.copied_at.slice(0, 10)), h: f.sha256.slice(0, 12) })) + '</small>' : '') +
-          '<span class="docb">' + (u ? '<a class="btn sm" href="' + esc(u) + '" download>' + esc(tt("fuDl")) + '</a>' : '') + '<a class="btn sm" href="' + esc(f.original_url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></span></li>';
-      }).join("") + '</ul>' + (p.files.length > 50 ? '<p class="note">' + esc(tt("fuFilesMore", { n: N(p.files.length - 50) })) + '</p>' : '');
+          '<span class="docb">' + (pdf ? '<button type="button" class="btn sm pri" data-fudv="' + i + '">' + esc(tt("fuView")) + '</button>' : '') + (u ? '<a class="btn sm" href="' + esc(u) + '" download="' + esc(f.file_name || f.storage_path.split("/").pop()) + '" target="_blank" rel="noopener">' + esc(tt("fuDl")) + '</a>' : '') + '<a class="btn sm" href="' + esc(f.original_url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></span></li>';
+      }).join("") + '</ul>' + (p.files.length > lim ? '<p class="note">' + esc(tt("fuFilesMore", { n: N(p.files.length - lim) })) + ' <button type="button" class="btn sm" data-fufm>' + esc(tt("fuFilesShow", { n: N(Math.min(50, p.files.length - lim)) })) + '</button></p>' : '');
+    }
+    function fileUrl(f) { return f.storage_path ? BateySupabase.config.docs + "/" + f.storage_path.split("/").map(encodeURIComponent).join("/") : null; }
+    // Ver la copia guardada (PDF) en el visor de la app
+    function viewFile(p, f) {
+      if (typeof docOpen !== "function") { window.open(fileUrl(f), "_blank", "noopener"); return; }
+      docOpen({ url: fileUrl(f), original: f.original_url, title_es: p.title, title_en: p.title, date: f.period_end || (f.copied_at || "").slice(0, 10),
+        file: f.file_name || f.storage_path.split("/").pop(), bytes: f.bytes, sha256: f.sha256 });
     }
     function citadaHtml(p) {
       var a = p.ag, node = a && a.org_node && orgNodes()[a.org_node], s = '<h2 id="fuT">' + esc(p.title) + '</h2>';
@@ -5491,6 +5509,9 @@ function openHx(kind, from, opts) {
       el.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null; if (!t) return;
         if (t.closest("[data-fux]")) { close(true); return; }
+        var dv = t.closest("[data-fudv]"), fp = S && S.id && R && R.P[S.id];
+        if (dv && fp && fp.files) { viewFile(fp, fp.files[+dv.dataset.fudv]); return; }
+        if (t.closest("[data-fufm]") && fp) { var sb0 = el.querySelector(".sen-b"), y = sb0 ? sb0.scrollTop : 0; fp.fshow = (fp.fshow || 50) + 50; render(); var sb1 = el.querySelector(".sen-b"); if (sb1) sb1.scrollTop = y; return; }
         var o = t.closest("[data-fuo]"); if (o) { open(o.dataset.fuo, null, false); return; }
         var f = t.closest("[data-fuf]"); if (f) { S.f = f.dataset.fuf; S.more = {}; el.querySelectorAll("[data-fuf]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.fuf === S.f)); }); var l = el.querySelector("#fuL"); if (l) l.innerHTML = boxList(); return; }
         if (t.closest("[data-funode]")) { S.node = null; S.cita = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} render(); return; }

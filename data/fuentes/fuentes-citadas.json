@@ -2201,7 +2201,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-03: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-03: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2215,7 +2215,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-03: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-03: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -64133,6 +64133,18 @@
    ]
   },
   {
+   "id": "cita-1a375wl",
+   "url": "https://sutra.oslpr.org/medidas/153990",
+   "url_citada": "https://sutra.oslpr.org/medidas/153990",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0065",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-19t7k7m",
    "url": "https://sutra.oslpr.org/medidas/153991",
    "url_citada": "https://sutra.oslpr.org/medidas/153991",
@@ -64629,6 +64641,18 @@
    "url": "https://sutra.oslpr.org/medidas/154491",
    "url_citada": "https://sutra.oslpr.org/medidas/154491",
    "titulo": "Ficha del nombramiento en SUTRA: NM0107",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-ve9ft",
+   "url": "https://sutra.oslpr.org/medidas/154753",
+   "url_citada": "https://sutra.oslpr.org/medidas/154753",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0108",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -66857,6 +66881,18 @@
    ]
   },
   {
+   "id": "cita-q2gzgq",
+   "url": "https://sutra.oslpr.org/medidas/158301",
+   "url_citada": "https://sutra.oslpr.org/medidas/158301",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0294",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-74pacv",
    "url": "https://sutra.oslpr.org/medidas/158742",
    "url_citada": "https://sutra.oslpr.org/medidas/158742",
@@ -68093,6 +68129,18 @@
    ]
   },
   {
+   "id": "cita-rgf0x0",
+   "url": "https://sutra.oslpr.org/medidas/161057",
+   "url_citada": "https://sutra.oslpr.org/medidas/161057",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0398",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-oyilo9",
    "url": "https://sutra.oslpr.org/medidas/161058",
    "url_citada": "https://sutra.oslpr.org/medidas/161058",
@@ -68205,6 +68253,18 @@
    "url": "https://sutra.oslpr.org/medidas/161261",
    "url_citada": "https://sutra.oslpr.org/medidas/161261",
    "titulo": "Ficha del nombramiento en SUTRA: NM0408",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-7e3arc",
+   "url": "https://sutra.oslpr.org/medidas/161358",
+   "url_citada": "https://sutra.oslpr.org/medidas/161358",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0409",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -68465,6 +68525,30 @@
    ]
   },
   {
+   "id": "cita-16pyxdw",
+   "url": "https://sutra.oslpr.org/medidas/161505",
+   "url_citada": "https://sutra.oslpr.org/medidas/161505",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0431",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-147zcn6",
+   "url": "https://sutra.oslpr.org/medidas/161510",
+   "url_citada": "https://sutra.oslpr.org/medidas/161510",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0432",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-14hyyc5",
    "url": "https://sutra.oslpr.org/medidas/161511",
    "url_citada": "https://sutra.oslpr.org/medidas/161511",
@@ -68553,6 +68637,30 @@
    "url": "https://sutra.oslpr.org/medidas/161539",
    "url_citada": "https://sutra.oslpr.org/medidas/161539",
    "titulo": "Ficha del nombramiento en SUTRA: NM0440",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-31vfak",
+   "url": "https://sutra.oslpr.org/medidas/161556",
+   "url_citada": "https://sutra.oslpr.org/medidas/161556",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0441",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-3bv0zj",
+   "url": "https://sutra.oslpr.org/medidas/161557",
+   "url_citada": "https://sutra.oslpr.org/medidas/161557",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0442",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -68957,6 +69065,18 @@
    ]
   },
   {
+   "id": "cita-bf70j3",
+   "url": "https://sutra.oslpr.org/medidas/161900",
+   "url_citada": "https://sutra.oslpr.org/medidas/161900",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0476",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-b57eu4",
    "url": "https://sutra.oslpr.org/medidas/161901",
    "url_citada": "https://sutra.oslpr.org/medidas/161901",
@@ -68985,6 +69105,18 @@
    "url": "https://sutra.oslpr.org/medidas/161923",
    "url_citada": "https://sutra.oslpr.org/medidas/161923",
    "titulo": "Ficha del nombramiento en SUTRA: NM0479",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-g5f19w",
+   "url": "https://sutra.oslpr.org/medidas/162188",
+   "url_citada": "https://sutra.oslpr.org/medidas/162188",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0480",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -69065,6 +69197,18 @@
    ]
   },
   {
+   "id": "cita-1yladqv",
+   "url": "https://sutra.oslpr.org/medidas/162413",
+   "url_citada": "https://sutra.oslpr.org/medidas/162413",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0487",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-1xrbkny",
    "url": "https://sutra.oslpr.org/medidas/162414",
    "url_citada": "https://sutra.oslpr.org/medidas/162414",
@@ -69113,6 +69257,30 @@
    ]
   },
   {
+   "id": "cita-1t74g4n",
+   "url": "https://sutra.oslpr.org/medidas/162743",
+   "url_citada": "https://sutra.oslpr.org/medidas/162743",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0492",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1sd5n1q",
+   "url": "https://sutra.oslpr.org/medidas/162744",
+   "url_citada": "https://sutra.oslpr.org/medidas/162744",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0493",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-1th41tm",
    "url": "https://sutra.oslpr.org/medidas/162740",
    "url_citada": "https://sutra.oslpr.org/medidas/162740",
@@ -69129,6 +69297,18 @@
    "url": "https://sutra.oslpr.org/medidas/162745",
    "url_citada": "https://sutra.oslpr.org/medidas/162745",
    "titulo": "Ficha del nombramiento en SUTRA: NM0495",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1iyh49d",
+   "url": "https://sutra.oslpr.org/medidas/162860",
+   "url_citada": "https://sutra.oslpr.org/medidas/162860",
+   "titulo": "Ficha del nombramiento en SUTRA: NM0496",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [

@@ -14,6 +14,8 @@ if (!OUT) throw new Error("Uso: node scripts/generar-nombramientos.mjs <nombrami
 const N = JSON.parse(readFileSync(resolve(root, SRC), "utf8"));
 const D = DOCS === "-" ? { documentos: [] } : JSON.parse(readFileSync(resolve(root, DOCS), "utf8"));
 const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : Array.isArray(v) ? (v.length ? "array[" + v.map(q).join(", ") + "]::text[]" : "null") : "'" + String(v).replace(/'/g, "''") + "'";
+// sources.title admite hasta 300 caracteres
+const corto = (t) => t.length > 300 ? t.slice(0, 299) + "…" : t;
 const rows = (a, f) => a.map((x) => "  (" + f(x).map(q).join(", ") + ")").join(",\n");
 const ESTADO = { en_tramite: "in_process", confirmado: "confirmed", rechazado: "rejected", retirado: "withdrawn", expirado: "expired" };
 // Gobernante de cada cuatrienio (id de D.governors en data/data.js)
@@ -39,7 +41,7 @@ if (noms.length) sql += `
 insert into public.sources (kind, title, publisher, url, published_on, accessed_on)
 select 'official'::public.source_kind, v.title, 'Oficina de Servicios Legislativos — SUTRA', v.url, v.published_on::date, ${q(accedido)}::date
 from (values
-${rows(noms, (n) => [`Nombramiento ${n.codigo_sutra}: ${n.titulo} (SUTRA)`, n.ficha, n.radicada])}
+${rows(noms, (n) => [corto(`Nombramiento ${n.codigo_sutra}: ${n.titulo} (SUTRA)`), n.ficha, n.radicada])}
 ) v (title, url, published_on)
 where not exists (select 1 from public.sources s where s.url = v.url);
 
@@ -79,7 +81,7 @@ if (docs.length) sql += `
 insert into public.sources (kind, title, publisher, url, published_on, accessed_on)
 select 'official'::public.source_kind, v.title, 'Oficina de Servicios Legislativos — SUTRA', v.url, v.published_on::date, ${q((D.consultado || "").slice(0, 10))}::date
 from (values
-${rows(docs, (d) => [`Nombramiento ${d.nombramiento}: ${d.evento} (SUTRA)`, d.url, d.fecha])}
+${rows(docs, (d) => [corto(`Nombramiento ${d.nombramiento}: ${d.evento} (SUTRA)`), d.url, d.fecha])}
 ) v (title, url, published_on)
 where not exists (select 1 from public.sources s where s.url = v.url);
 

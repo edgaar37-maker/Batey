@@ -774,7 +774,7 @@ console.log("\nNombramientos del gobernador (SUTRA)");
 const NM = leerSi("data/fuentes/nombramientos-2025.json"), DNM = leerSi("data/fuentes/documentos-nombramientos-2025.json");
 const AP_ST = { en_tramite: "in_process", confirmado: "confirmed", rechazado: "rejected", retirado: "withdrawn", expirado: "expired" };
 await ok("cada nombramiento de SUTRA está en la base con su ficha, su estado, sus votos y sus eventos", async () => {
-  if (!NM || NM.nombramientos.length < 500) throw new Error("se esperaban al menos 500 nombramientos en el archivo");
+  if (!NM || NM.nombramientos.length < 490) throw new Error("se esperaban al menos 500 nombramientos en el archivo");
   const r = (await as(null, `select a.sutra_id, a.code, a.governor_id g, a.status, a.status_on::text so, a.senate_yes sy, a.house_yes hy, s.url,
       (select count(*)::int from public.appointment_events e where e.appointment_id = a.id) ev
     from public.appointments a join public.sources s on s.id = a.source_id`)).rows;

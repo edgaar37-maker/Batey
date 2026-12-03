@@ -139,6 +139,8 @@
 .oxbig span { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .oxbig b { font-family: var(--f-serif); font-weight: 500; font-size: 22px; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .oxbig small { font-size: 12px; color: var(--ink2); }
+.oxbig div { position: relative; } .oxbig div:has(> b .srci) > span { padding-right: 22px; }
+.oxbig b .srci { position: absolute; top: 9px; right: 9px; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .oxp.anim, .oxp .oxin, .opop { transition: none; animation: none; } }
 </style></head><body>
 <title>Borinquen</title>
@@ -2767,7 +2769,7 @@ html.sen-lock { overflow: hidden; }
       docClose();
       var es = lang === "es", o = document.createElement("div"), ttl = es ? d.title_es : d.title_en;
       o.className = "docv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", ttl);
-      o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + esc(fmtDate(d.date)) + ' · ' + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a><a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a><button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-body"><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div><div class="docv-sel" role="region" aria-live="polite" hidden></div></div>';
+      o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + (d.date ? esc(fmtDate(d.date)) + ' · ' : '') + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a><a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a><button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-body"><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div><div class="docv-sel" role="region" aria-live="polite" hidden></div></div>';
       document.body.appendChild(o);
       o.querySelector("[data-docx]").focus();
       document.addEventListener("keydown", docKey, true);
@@ -3237,7 +3239,7 @@ function openHx(kind, from, opts) {
       srcPopX();
       var p = document.createElement("div"); p.className = "srcpop"; p.setAttribute("role", "dialog");
       p.innerHTML = o.pop + '<button type="button" class="srcpop-x" aria-label="' + esc(tt("hxClose")) + '">&times;</button>';
-      document.body.appendChild(p);
+      document.body.appendChild(p); p._t = Date.now();
       var r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
       p.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
       p.style.top = (r.bottom + 8 + h < window.innerHeight ? r.bottom + 8 : Math.max(12, r.top - h - 8)) + "px";
@@ -3245,7 +3247,7 @@ function openHx(kind, from, opts) {
     }
   }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector(".srcpop")) { e.stopPropagation(); srcPopX(); } }, true);
-  window.addEventListener("scroll", srcPopX, true);
+  window.addEventListener("scroll", function () { var p = document.querySelector(".srcpop"); if (p && Date.now() - p._t > 400) p.remove(); }, true);
   function fuA(u, txt, title) { var id = citaId(u); return '<a href="#estructura/fuentes/' + id + '" data-fuo="' + id + '" data-fuu="' + esc(u) + '"' + (title ? ' title="' + title + '"' : '') + '>' + txt + '</a>'; }
   function orgChart() {
     var O = D.org, N = O.nodes, mx = 1, by = orgNodes(), sec = O.sector;

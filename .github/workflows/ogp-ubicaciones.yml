@@ -12,6 +12,7 @@ on:
     paths:
       - scripts/ogp_ubicaciones.py
       - .github/workflows/ogp-ubicaciones.yml
+      - data/data.js
 
 permissions:
   contents: write

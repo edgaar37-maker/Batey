@@ -158,6 +158,16 @@ def juntar(D):
         if c.get("url"): add_all(c["url"], f"Biografía oficial: {c['name']}", SECCIONES["commissioners"])
         for k, o in ((c.get("contacto") or {}).items()):
             if isinstance(o, dict) and o.get("u"): add_all(o["u"], f"Contacto oficial ({k.upper()}): {c['name']}", SECCIONES["commissioners"])
+        if c.get("comisionesU"): add_all(c["comisionesU"], f"Comisiones en el Congreso: {c['name']}", SECCIONES["commissioners"])
+    # Ficha de cada medida en SUTRA: de ahí salen los autores de cada ley y las medidas de cada senador
+    def leer(f):
+        try:
+            with open(f, encoding="utf-8") as fh: return json.load(fh)
+        except FileNotFoundError: return {}
+    for l in leer("data/fuentes/autores-leyes-2025.json").get("leyes", []):
+        if l.get("ficha_medida"): add_all(l["ficha_medida"], f"Ficha de la medida en SUTRA: {l['medida']} (Ley {l['ley']})", SECCIONES["houseBills"])
+    for m in leer("data/fuentes/medidas-senado-2025.json").get("medidas", []):
+        if m.get("ficha_medida"): add_all(m["ficha_medida"], f"Ficha de la medida en SUTRA: {m['medida']}", SECCIONES["members"])
     for g in D.get("governors") or []:
         c = g.get("contacto") or {}
         if c.get("u"): add_all(c["u"], f"Contacto oficial de La Fortaleza ({g['name']})", SECCIONES["governors"])

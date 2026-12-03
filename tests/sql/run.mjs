@@ -754,7 +754,7 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
       count(*) filter (where a.kind = 'medio' and exists (select 1 from public.source_files f where f.product_id = p.id))::int noticias_copiadas,
       bool_or(p.agency_id = 'ogp' and p.url like '%FY27-Consolidado-por-Agencia%') ogp
     from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  eq(r, { n: 285, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
+  eq(r, { n: 3088, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   eq(c, { n: 23, mal: 0 }, "copias de documentos citados");

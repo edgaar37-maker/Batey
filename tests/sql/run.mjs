@@ -746,17 +746,17 @@ await ok("el público lee entidades, productos y el calendario oficial", async (
   const r = (await as(null, `select (select count(*)::int from public.source_agencies where kind in ('pr', 'federal', 'municipal', 'privado')) a,
     (select count(*)::int from public.source_products where origin = 'instituto') p,
     (select count(*)::int from public.source_releases) c, (select count(*)::int from public.source_products where placement = 'structure') e`)).rows[0];
-  eq(r, { a: 99, p: 814, c: 288, e: 102 }, "conteos");
+  eq(r, { a: 104, p: 814, c: 288, e: 102 }, "conteos");
 });
 await ok("cada fuente que cita Estructura está en el repertorio con su entidad; las noticias no se copian", async () => {
   const r = (await as(null, `select count(*)::int n, count(*) filter (where p.agency_id is null)::int sin_entidad,
       count(*) filter (where 'estructura/organigrama' = any(p.cited_in))::int org,
       count(*) filter (where a.kind = 'medio' and exists (select 1 from public.source_files f where f.product_id = p.id))::int noticias_copiadas,
       bool_or(p.agency_id = 'ogp' and p.url like '%FY27-Consolidado-por-Agencia%') ogp
-    from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada'`)).rows[0];
+    from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   eq(r, { n: 45, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
-    from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada'`)).rows[0];
+    from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   eq(c, { n: 9, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
@@ -785,6 +785,15 @@ await ok("el archivo de Accidentes fatales que el sitio puso en Delitos Tipo I l
     bool_or(product_id = 'delitos-tipo-i' and file_name = 'Policia-AccidentesFatales-2026-10.zip' and note like 'Inconsistencia%«Accidentes fatales»%') af
     from public.source_files`)).rows[0];
   eq(r, { n: 6, af: true }, "notas");
+});
+await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio con la misma copia en R2", async () => {
+  const r = (await as(null, `select count(*)::int n, count(distinct p.id)::int colecciones,
+      count(*) filter (where f.copied_at is null or f.sha256 is null)::int sin_copia,
+      count(*) filter (where p.id = 'ordenes-ejecutivas')::int ordenes,
+      count(*) filter (where p.id like 'votaciones-%')::int votaciones,
+      bool_and(case when p.id like 'votaciones-senado%' then p.agency_id = 'sen' when p.id like 'votaciones-camara%' then p.agency_id = 'cam' else true end) camaras
+    from public.source_files f join public.source_products p on p.id = f.product_id where p.category = 'Documento de la app'`)).rows[0];
+  eq(r, { n: 3893, colecciones: 11, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

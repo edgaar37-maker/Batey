@@ -1,6 +1,6 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: trámites de la ficha de cada nombramiento (/medidas/<id>)",
- "consultado": "2026-12-03T22:50:03Z",
+ "consultado": "2026-12-03T23:06:47Z",
  "nota": "PDF de cada evento del trámite de los nombramientos del cuatrienio 2025-2028 (carta de nominación, informe de comisión, votación, notificación, retiro), tal como los publica SUTRA, con su huella SHA-256.",
  "documentos": [
   {
@@ -364,6 +364,42 @@
    "bytes": 1681966
   },
   {
+   "nombramiento": "NM0496",
+   "sutra_id": 162860,
+   "ficha": "https://sutra.oslpr.org/medidas/162860",
+   "fecha": "2026-11-16",
+   "evento": "Confirmado por Senado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162860/NM0496-VOT.pdf",
+   "archivo": "NM0496-VOT.pdf",
+   "ruta": "nombramientos/162860/20261116-nm0496-vot.pdf",
+   "sha256": "5c746081931fca6e975dde7e514acc4bc6383ffcaf05f5b11cbec81f9fb19201",
+   "bytes": 234060
+  },
+  {
+   "nombramiento": "NM0496",
+   "sutra_id": 162860,
+   "ficha": "https://sutra.oslpr.org/medidas/162860",
+   "fecha": "2026-11-16",
+   "evento": "Notificado a la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162860/NM0496-NOT.pdf",
+   "archivo": "NM0496-NOT.pdf",
+   "ruta": "nombramientos/162860/20261116-nm0496-not.pdf",
+   "sha256": "bdff6ec770b7766932a8bf136754fa6e0dfedc362fd332da23cfbf0253bb4573",
+   "bytes": 380154
+  },
+  {
+   "nombramiento": "NM0496",
+   "sutra_id": 162860,
+   "ficha": "https://sutra.oslpr.org/medidas/162860",
+   "fecha": "2026-11-16",
+   "evento": "1er Informe Comisión proponiendo la confirmación",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162860/0496 - Lcda. Sarell M. Correa informe.pdf",
+   "archivo": "0496 - Lcda. Sarell M. Correa informe.pdf",
+   "ruta": "nombramientos/162860/20261116-0496-lcda-sarell-m-correa-informe.pdf",
+   "sha256": "e4b94b9e62bed66789dca1a375b08091e7e0e78efe8bea779a3603242f8fb62d",
+   "bytes": 1553332
+  },
+  {
    "nombramiento": "NM0495",
    "sutra_id": 162745,
    "ficha": "https://sutra.oslpr.org/medidas/162745",
@@ -412,6 +448,30 @@
    "bytes": 978355
   },
   {
+   "nombramiento": "NM0493",
+   "sutra_id": 162744,
+   "ficha": "https://sutra.oslpr.org/medidas/162744",
+   "fecha": "2026-11-16",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162744/0493- RETIRO- Lcda. Brenda L. Huertas Acevedo.pdf",
+   "archivo": "0493- RETIRO- Lcda. Brenda L. Huertas Acevedo.pdf",
+   "ruta": "nombramientos/162744/20261116-0493-retiro-lcda-brenda-l-huertas-acevedo.pdf",
+   "sha256": "68ef4973dc30d8278390dda18d71c224b291b27357846198d05adbc46eb73276",
+   "bytes": 390437
+  },
+  {
+   "nombramiento": "NM0487",
+   "sutra_id": 162413,
+   "ficha": "https://sutra.oslpr.org/medidas/162413",
+   "fecha": "2026-11-16",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162413/0487-RETIRO- Lcda. Doryanne Ramos Dávila .pdf",
+   "archivo": "0487-RETIRO- Lcda. Doryanne Ramos Dávila .pdf",
+   "ruta": "nombramientos/162413/20261116-0487-retiro-lcda-doryanne-ramos-davila.pdf",
+   "sha256": "be19466f6710526ca00c777efdbb9c7a5275f43770496903e9975e91dfd2a65c",
+   "bytes": 386029
+  },
+  {
    "nombramiento": "NM0481",
    "sutra_id": 162189,
    "ficha": "https://sutra.oslpr.org/medidas/162189",
@@ -424,6 +484,18 @@
    "bytes": 398004
   },
   {
+   "nombramiento": "NM0480",
+   "sutra_id": 162188,
+   "ficha": "https://sutra.oslpr.org/medidas/162188",
+   "fecha": "2026-11-16",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162188/0480- RETIRO- Lcda. Elba Cruz Rodríguez.pdf",
+   "archivo": "0480- RETIRO- Lcda. Elba Cruz Rodríguez.pdf",
+   "ruta": "nombramientos/162188/20261116-0480-retiro-lcda-elba-cruz-rodriguez.pdf",
+   "sha256": "bea2dec004e09c84778976a62cec589ce8c0fae22b8673c4ba0b899cd1e6e8a7",
+   "bytes": 395344
+  },
+  {
    "nombramiento": "NM0479",
    "sutra_id": 161923,
    "ficha": "https://sutra.oslpr.org/medidas/161923",
@@ -434,6 +506,18 @@
    "ruta": "nombramientos/161923/20261116-0479-retiro-lcda-yesenia-quinones-nieves.pdf",
    "sha256": "862bb241e32e56e4667807727e57bbff18d77e9efae4d48ca73a604798379e14",
    "bytes": 384236
+  },
+  {
+   "nombramiento": "NM0476",
+   "sutra_id": 161900,
+   "ficha": "https://sutra.oslpr.org/medidas/161900",
+   "fecha": "2026-11-16",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161900/0476-RETIRO- Lcda. Iriz Lizette Colucci Bisot .pdf",
+   "archivo": "0476-RETIRO- Lcda. Iriz Lizette Colucci Bisot .pdf",
+   "ruta": "nombramientos/161900/20261116-0476-retiro-lcda-iriz-lizette-colucci-bisot.pdf",
+   "sha256": "0091109401747b8f9d871e12337cb88c6953892361f0d36d34e02d26fafe400d",
+   "bytes": 383969
   },
   {
    "nombramiento": "NM0459",
@@ -964,6 +1048,18 @@
    "bytes": 370464
   },
   {
+   "nombramiento": "NM0496",
+   "sutra_id": 162860,
+   "ficha": "https://sutra.oslpr.org/medidas/162860",
+   "fecha": "2026-11-05",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162860/0496– Lcda. Sarell M. Correa Velázquez.pdf",
+   "archivo": "0496– Lcda. Sarell M. Correa Velázquez.pdf",
+   "ruta": "nombramientos/162860/20261105-0496-lcda-sarell-m-correa-velazquez.pdf",
+   "sha256": "00265b59af672145a1d7de7683de247265f6fd172019fe58d116423fc854e80d",
+   "bytes": 369660
+  },
+  {
    "nombramiento": "NM0495",
    "sutra_id": 162745,
    "ficha": "https://sutra.oslpr.org/medidas/162745",
@@ -988,6 +1084,18 @@
    "bytes": 187920
   },
   {
+   "nombramiento": "NM0493",
+   "sutra_id": 162744,
+   "ficha": "https://sutra.oslpr.org/medidas/162744",
+   "fecha": "2026-10-23",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162744/0493-Lcda. Brenda L. Huertas Acevedo.pdf",
+   "archivo": "0493-Lcda. Brenda L. Huertas Acevedo.pdf",
+   "ruta": "nombramientos/162744/20261023-0493-lcda-brenda-l-huertas-acevedo.pdf",
+   "sha256": "5b6d4bbf3b380d4ad80cf064984c635bef0f1bf685fe9f6cc582104db152571b",
+   "bytes": 192534
+  },
+  {
    "nombramiento": "NM0491",
    "sutra_id": 162742,
    "ficha": "https://sutra.oslpr.org/medidas/162742",
@@ -1010,6 +1118,18 @@
    "ruta": "nombramientos/162741/20261023-0490-sr-anthony-ruiz.pdf",
    "sha256": "7c7d19cc80fcade877cb396ae1d763aea4b4a7581330441b76763555d5088da7",
    "bytes": 363175
+  },
+  {
+   "nombramiento": "NM0492",
+   "sutra_id": 162743,
+   "ficha": "https://sutra.oslpr.org/medidas/162743",
+   "fecha": "2026-10-22",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162743/0492- Hon. Yazdel A. Ramos Colón .pdf",
+   "archivo": "0492- Hon. Yazdel A. Ramos Colón .pdf",
+   "ruta": "nombramientos/162743/20261022-0492-hon-yazdel-a-ramos-colon.pdf",
+   "sha256": "e3075bbffb841d5aab21d9ded8098fb50e2cbb6135956926fa5c9d04c2484b5a",
+   "bytes": 187838
   },
   {
    "nombramiento": "NM0467",
@@ -1334,6 +1454,18 @@
    "ruta": "nombramientos/162414/20260928-0488-lcda-annette-del-carmen-esteves-serrano.pdf",
    "sha256": "5f3039766766dbf259469b807e62e0fdcc551fa0ba878e7fe9c5b31f85bf3750",
    "bytes": 378423
+  },
+  {
+   "nombramiento": "NM0487",
+   "sutra_id": 162413,
+   "ficha": "https://sutra.oslpr.org/medidas/162413",
+   "fecha": "2026-09-28",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162413/0487- Lcda. Doryanne Ramos Dávila.pdf",
+   "archivo": "0487- Lcda. Doryanne Ramos Dávila.pdf",
+   "ruta": "nombramientos/162413/20260928-0487-lcda-doryanne-ramos-davila.pdf",
+   "sha256": "322eed7e35914b73f990b6bb8c2b4903d173cfcefe39c3c6c83a7c0ad9a039ab",
+   "bytes": 380011
   },
   {
    "nombramiento": "NM0486",
@@ -1838,6 +1970,18 @@
    "ruta": "nombramientos/162189/20260911-0481-lcda-cynthia-i-candelaria-ramos.pdf",
    "sha256": "7feb3472a86ae00c0cac1c2735bb53b782ea6391069916108657f855dbd5b9db",
    "bytes": 383958
+  },
+  {
+   "nombramiento": "NM0480",
+   "sutra_id": 162188,
+   "ficha": "https://sutra.oslpr.org/medidas/162188",
+   "fecha": "2026-09-11",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/162188/0480-Lcda. Elba Cruz Rodríguez.pdf",
+   "archivo": "0480-Lcda. Elba Cruz Rodríguez.pdf",
+   "ruta": "nombramientos/162188/20260911-0480-lcda-elba-cruz-rodriguez.pdf",
+   "sha256": "73368e4237d01f8afab95fea7a8220754e79db254b724b28625c30936e47b6c2",
+   "bytes": 380012
   },
   {
    "nombramiento": "NM0477",
@@ -2464,6 +2608,18 @@
    "bytes": 375137
   },
   {
+   "nombramiento": "NM0476",
+   "sutra_id": 161900,
+   "ficha": "https://sutra.oslpr.org/medidas/161900",
+   "fecha": "2026-08-17",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161900/NM0476.pdf",
+   "archivo": "NM0476.pdf",
+   "ruta": "nombramientos/161900/20260817-nm0476.pdf",
+   "sha256": "b2d5826fe457ad3614fd2d3d9b1225b0564dd449680899281ffdb05f5f42ffc7",
+   "bytes": 378389
+  },
+  {
    "nombramiento": "NM0475",
    "sutra_id": 161899,
    "ficha": "https://sutra.oslpr.org/medidas/161899",
@@ -2836,6 +2992,30 @@
    "bytes": 391118
   },
   {
+   "nombramiento": "NM0442",
+   "sutra_id": 161557,
+   "ficha": "https://sutra.oslpr.org/medidas/161557",
+   "fecha": "2026-06-25",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161557/RETIRO0442-Hon. Marieli Paradizo Pérez .pdf",
+   "archivo": "RETIRO0442-Hon. Marieli Paradizo Pérez .pdf",
+   "ruta": "nombramientos/161557/20260625-retiro0442-hon-marieli-paradizo-perez.pdf",
+   "sha256": "7ed51267fef4cf9725bf135afa906be476ee1494056ab74d8b1d5c8e8ff01a15",
+   "bytes": 370837
+  },
+  {
+   "nombramiento": "NM0441",
+   "sutra_id": 161556,
+   "ficha": "https://sutra.oslpr.org/medidas/161556",
+   "fecha": "2026-06-25",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161556/RETIRO0441 Lcdo. Francisco A. Quiñones Rivera.pdf",
+   "archivo": "RETIRO0441 Lcdo. Francisco A. Quiñones Rivera.pdf",
+   "ruta": "nombramientos/161556/20260625-retiro0441-lcdo-francisco-a-quinones-rivera.pdf",
+   "sha256": "c7c95ba756e76dd95322724bf33a83e1672bfba04efedc238523cab64e374dd7",
+   "bytes": 373903
+  },
+  {
    "nombramiento": "NM0440",
    "sutra_id": 161539,
    "ficha": "https://sutra.oslpr.org/medidas/161539",
@@ -3146,6 +3326,54 @@
    "ruta": "nombramientos/161558/20260623-nm443.pdf",
    "sha256": "80523811fc167f8afe03a4767e5974603d1d6823ddef7bcb2e5e1073ecca5df2",
    "bytes": 379515
+  },
+  {
+   "nombramiento": "NM0442",
+   "sutra_id": 161557,
+   "ficha": "https://sutra.oslpr.org/medidas/161557",
+   "fecha": "2026-06-23",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161557/nm442.pdf",
+   "archivo": "nm442.pdf",
+   "ruta": "nombramientos/161557/20260623-nm442.pdf",
+   "sha256": "6a70c0febdad4665e5b8b2122455ca950773ac0fa3cefad2762b855601e43dcc",
+   "bytes": 374460
+  },
+  {
+   "nombramiento": "NM0441",
+   "sutra_id": 161556,
+   "ficha": "https://sutra.oslpr.org/medidas/161556",
+   "fecha": "2026-06-23",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161556/nm441.pdf",
+   "archivo": "nm441.pdf",
+   "ruta": "nombramientos/161556/20260623-nm441.pdf",
+   "sha256": "a518d72fd849cf32387843049d32beaedb0a8d4dab2c3d59fe4e79849d9f7aaf",
+   "bytes": 378785
+  },
+  {
+   "nombramiento": "NM0432",
+   "sutra_id": 161510,
+   "ficha": "https://sutra.oslpr.org/medidas/161510",
+   "fecha": "2026-06-23",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161510/0432- RETIRO- Sr. Jorge A. Colón Rivera.pdf",
+   "archivo": "0432- RETIRO- Sr. Jorge A. Colón Rivera.pdf",
+   "ruta": "nombramientos/161510/20260623-0432-retiro-sr-jorge-a-colon-rivera.pdf",
+   "sha256": "9b90110389d0ef6d30ae0b33fd9530f9504896571dee691670f1fb22c8b0bccd",
+   "bytes": 364339
+  },
+  {
+   "nombramiento": "NM0431",
+   "sutra_id": 161505,
+   "ficha": "https://sutra.oslpr.org/medidas/161505",
+   "fecha": "2026-06-23",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161505/0431- RETIRO- Sr. Jorge L. Alicea Santos.pdf",
+   "archivo": "0431- RETIRO- Sr. Jorge L. Alicea Santos.pdf",
+   "ruta": "nombramientos/161505/20260623-0431-retiro-sr-jorge-l-alicea-santos.pdf",
+   "sha256": "844479b8f56f1ef290e4197c8cd7b432fa05b415827bff47821cb6ce1dd84bf2",
+   "bytes": 372763
   },
   {
    "nombramiento": "NM0438",
@@ -3580,6 +3808,30 @@
    "bytes": 380757
   },
   {
+   "nombramiento": "NM0432",
+   "sutra_id": 161510,
+   "ficha": "https://sutra.oslpr.org/medidas/161510",
+   "fecha": "2026-06-15",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161510/NM432.pdf",
+   "archivo": "NM432.pdf",
+   "ruta": "nombramientos/161510/20260615-nm432.pdf",
+   "sha256": "7796dae87025646703d88d13b09071b62b4a4ec2f31d73f2b60a4a537d69451c",
+   "bytes": 381173
+  },
+  {
+   "nombramiento": "NM0431",
+   "sutra_id": 161505,
+   "ficha": "https://sutra.oslpr.org/medidas/161505",
+   "fecha": "2026-06-15",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161505/NM431.pdf",
+   "archivo": "NM431.pdf",
+   "ruta": "nombramientos/161505/20260615-nm431.pdf",
+   "sha256": "dd3014e58d99794f6cd4d25e2be719bd481804992e27a200d89d44f954a19455",
+   "bytes": 375566
+  },
+  {
    "nombramiento": "NM0430",
    "sutra_id": 161504,
    "ficha": "https://sutra.oslpr.org/medidas/161504",
@@ -3892,6 +4144,18 @@
    "bytes": 378930
   },
   {
+   "nombramiento": "NM0409",
+   "sutra_id": 161358,
+   "ficha": "https://sutra.oslpr.org/medidas/161358",
+   "fecha": "2026-06-12",
+   "evento": "Nombramiento retirado por la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161358/0409 RETIRO– Dra. Carmen M. Pereles Centeno.pdf",
+   "archivo": "0409 RETIRO– Dra. Carmen M. Pereles Centeno.pdf",
+   "ruta": "nombramientos/161358/20260612-0409-retiro-dra-carmen-m-pereles-centeno.pdf",
+   "sha256": "d3d13d217301e900f6137a4f61c12aada86f94b0a57f2d6c161d7d82c9d1ee00",
+   "bytes": 373319
+  },
+  {
    "nombramiento": "NM0422",
    "sutra_id": 161432,
    "ficha": "https://sutra.oslpr.org/medidas/161432",
@@ -4154,6 +4418,18 @@
    "ruta": "nombramientos/161359/20260529-nm410.pdf",
    "sha256": "72e5926b7b1e13793beec50916f7a3f17abfd0ae23e9c55d31cb09bc27d2861c",
    "bytes": 379990
+  },
+  {
+   "nombramiento": "NM0409",
+   "sutra_id": 161358,
+   "ficha": "https://sutra.oslpr.org/medidas/161358",
+   "fecha": "2026-05-29",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161358/nm409.pdf",
+   "archivo": "nm409.pdf",
+   "ruta": "nombramientos/161358/20260529-nm409.pdf",
+   "sha256": "c9d93eceecd0c1a195c190c64d1c14a805f649bff3089d7ff8b2bc5ab474ea60",
+   "bytes": 376586
   },
   {
    "nombramiento": "NM0408",
@@ -4480,6 +4756,18 @@
    "bytes": 372299
   },
   {
+   "nombramiento": "NM0398",
+   "sutra_id": 161057,
+   "ficha": "https://sutra.oslpr.org/medidas/161057",
+   "fecha": "2026-05-05",
+   "evento": "Nominado solicita se retire el Nombramiento",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161057/0398-RETIRO-0398-Lcdo. Jowen Santos Hilerio.pdf",
+   "archivo": "0398-RETIRO-0398-Lcdo. Jowen Santos Hilerio.pdf",
+   "ruta": "nombramientos/161057/20260505-0398-retiro-0398-lcdo-jowen-santos-hilerio.pdf",
+   "sha256": "a07b3af6854fd90be64815f5db403844fbe2853ac93d502e8a292c1eaa5e7802",
+   "bytes": 381368
+  },
+  {
    "nombramiento": "NM0376",
    "sutra_id": 160555,
    "ficha": "https://sutra.oslpr.org/medidas/160555",
@@ -4538,6 +4826,18 @@
    "ruta": "nombramientos/161058/20260423-0399-lcda-gloryvee-berenguer-garcia.pdf",
    "sha256": "7a88d66723f251d5a85544a4493e4650158d8896f9c317e78b5b842169110eca",
    "bytes": 377302
+  },
+  {
+   "nombramiento": "NM0398",
+   "sutra_id": 161057,
+   "ficha": "https://sutra.oslpr.org/medidas/161057",
+   "fecha": "2026-04-23",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161057/0398– Lcdo. Jowen Santos Hilerio.pdf",
+   "archivo": "0398– Lcdo. Jowen Santos Hilerio.pdf",
+   "ruta": "nombramientos/161057/20260423-0398-lcdo-jowen-santos-hilerio.pdf",
+   "sha256": "23c33f6c115f751b78981250aefb846edddedb62eee7d026797b9e9de239fa57",
+   "bytes": 370452
   },
   {
    "nombramiento": "NM0397",
@@ -8788,6 +9088,42 @@
    "bytes": 419424
   },
   {
+   "nombramiento": "NM0294",
+   "sutra_id": 158301,
+   "ficha": "https://sutra.oslpr.org/medidas/158301",
+   "fecha": "2025-10-27",
+   "evento": "Confirmado por Senado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/158301/0294vot.pdf",
+   "archivo": "0294vot.pdf",
+   "ruta": "nombramientos/158301/20251027-0294vot.pdf",
+   "sha256": "ac35da20a4882ee17af333c5817a987f447916ef744007c36b04a3af08b20f0d",
+   "bytes": 408501
+  },
+  {
+   "nombramiento": "NM0294",
+   "sutra_id": 158301,
+   "ficha": "https://sutra.oslpr.org/medidas/158301",
+   "fecha": "2025-10-27",
+   "evento": "1er Informe Comisión proponiendo la confirmación",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/158301/0294 informe.pdf",
+   "archivo": "0294 informe.pdf",
+   "ruta": "nombramientos/158301/20251027-0294-informe.pdf",
+   "sha256": "7b7d896effcd9352a90a6b56c5e4dea98288814964eb3a27bbbb5c1e4c529301",
+   "bytes": 923484
+  },
+  {
+   "nombramiento": "NM0294",
+   "sutra_id": 158301,
+   "ficha": "https://sutra.oslpr.org/medidas/158301",
+   "fecha": "2025-10-27",
+   "evento": "Notificado a la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/158301/0294 - notificación a la gobernadora.pdf",
+   "archivo": "0294 - notificación a la gobernadora.pdf",
+   "ruta": "nombramientos/158301/20251027-0294-notificacion-a-la-gobernadora.pdf",
+   "sha256": "d5835c3c1340a125227ce623c2b3fcdf97604143c880d29d7ed4d20f2cc6205c",
+   "bytes": 398575
+  },
+  {
    "nombramiento": "NM0218",
    "sutra_id": 156965,
    "ficha": "https://sutra.oslpr.org/medidas/156965",
@@ -11294,6 +11630,18 @@
    "ruta": "nombramientos/156590/20250908-0214-notificacion-a-la-gobernadora.pdf",
    "sha256": "64c5cf510d2cefde691a7e93d01fd487b5161f87dc4742768980fb5b736b7743",
    "bytes": 399702
+  },
+  {
+   "nombramiento": "NM0294",
+   "sutra_id": 158301,
+   "ficha": "https://sutra.oslpr.org/medidas/158301",
+   "fecha": "2025-09-05",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/158301/0294- Lcda.  Taileen Y. Negrón Rivera.pdf",
+   "archivo": "0294- Lcda.  Taileen Y. Negrón Rivera.pdf",
+   "ruta": "nombramientos/158301/20250905-0294-lcda-taileen-y-negron-rivera.pdf",
+   "sha256": "169f22b976012fe338869e321f3705cb68a0731fe6dd2d4429e9c499c33bd889",
+   "bytes": 388243
   },
   {
    "nombramiento": "NM0293",
@@ -17740,6 +18088,54 @@
    "bytes": 535194
   },
   {
+   "nombramiento": "NM0108",
+   "sutra_id": 154753,
+   "ficha": "https://sutra.oslpr.org/medidas/154753",
+   "fecha": "2025-04-07",
+   "evento": "Confirmado por Cámara",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/154753/Nombramiento Jorge R. Rivera Rueda.pdf",
+   "archivo": "Nombramiento Jorge R. Rivera Rueda.pdf",
+   "ruta": "nombramientos/154753/20250407-nombramiento-jorge-r-rivera-rueda.pdf",
+   "sha256": "3726ea3cb2bb15e1287a1a1f5a3ccf1fe496c62dafc8099e773b52939f125d09",
+   "bytes": 581313
+  },
+  {
+   "nombramiento": "NM0108",
+   "sutra_id": 154753,
+   "ficha": "https://sutra.oslpr.org/medidas/154753",
+   "fecha": "2025-04-07",
+   "evento": "Confirmado por Senado",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/154753/0108-vot.pdf",
+   "archivo": "0108-vot.pdf",
+   "ruta": "nombramientos/154753/20250407-0108-vot.pdf",
+   "sha256": "79620b7a48651effc23ded0859f9759188749c7c1567711eb52c35c11176495e",
+   "bytes": 103330
+  },
+  {
+   "nombramiento": "NM0108",
+   "sutra_id": 154753,
+   "ficha": "https://sutra.oslpr.org/medidas/154753",
+   "fecha": "2025-04-07",
+   "evento": "1er Informe Comisión proponiendo la confirmación",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/154753/0108-informe.pdf",
+   "archivo": "0108-informe.pdf",
+   "ruta": "nombramientos/154753/20250407-0108-informe.pdf",
+   "sha256": "b16af82d533645320e4ea4c65b85690dceff8be88596bb6a338e8e07ff7dfbf4",
+   "bytes": 1171185
+  },
+  {
+   "nombramiento": "NM0108",
+   "sutra_id": 154753,
+   "ficha": "https://sutra.oslpr.org/medidas/154753",
+   "fecha": "2025-04-07",
+   "evento": "Notificado a la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/154753/0108- notificacion gob.pdf",
+   "archivo": "0108- notificacion gob.pdf",
+   "ruta": "nombramientos/154753/20250407-0108-notificacion-gob.pdf",
+   "sha256": "944e416ec41c93c2a5d124985e31b3fe81a52a075b7d739a283390ee56d73527",
+   "bytes": 251546
+  },
+  {
    "nombramiento": "NM0078",
    "sutra_id": 154083,
    "ficha": "https://sutra.oslpr.org/medidas/154083",
@@ -18052,6 +18448,30 @@
    "bytes": 412796
   },
   {
+   "nombramiento": "NM0065",
+   "sutra_id": 153990,
+   "ficha": "https://sutra.oslpr.org/medidas/153990",
+   "fecha": "2025-04-03",
+   "evento": "Confirmado por Camara",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/153990/Nombrabiento Loisse Herger Anadón (DMO).pdf",
+   "archivo": "Nombrabiento Loisse Herger Anadón (DMO).pdf",
+   "ruta": "nombramientos/153990/20250403-nombrabiento-loisse-herger-anadon-dmo.pdf",
+   "sha256": "0d3ca5f3e779bf50f2c2b4840cbb95cea584b0a2bcd93f94270c33d42362cdb0",
+   "bytes": 563589
+  },
+  {
+   "nombramiento": "NM0065",
+   "sutra_id": 153990,
+   "ficha": "https://sutra.oslpr.org/medidas/153990",
+   "fecha": "2025-04-03",
+   "evento": "Notificado a la Gobernadora",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/153990/0065-not.pdf",
+   "archivo": "0065-not.pdf",
+   "ruta": "nombramientos/153990/20250403-0065-not.pdf",
+   "sha256": "0f408dc22197ff0d23a577323bbcc25c7d46fc5a0102eae48e198e7b26cb572b",
+   "bytes": 370416
+  },
+  {
    "nombramiento": "NM0055",
    "sutra_id": 153721,
    "ficha": "https://sutra.oslpr.org/medidas/153721",
@@ -18146,6 +18566,18 @@
    "ruta": "nombramientos/154756/20250402-0109.pdf",
    "sha256": "fa6c13291e0c37c69d7436d683fc27255a9b845cb20b266289bb7cdec0f98b3c",
    "bytes": 351725
+  },
+  {
+   "nombramiento": "NM0108",
+   "sutra_id": 154753,
+   "ficha": "https://sutra.oslpr.org/medidas/154753",
+   "fecha": "2025-04-02",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/154753/0108-.pdf",
+   "archivo": "0108-.pdf",
+   "ruta": "nombramientos/154753/20250402-0108.pdf",
+   "sha256": "80d90c7b2be95dba7bd7435d0d73b87ad2345d39dbe77d6b027203830a032edd",
+   "bytes": 350089
   },
   {
    "nombramiento": "NM0099",
@@ -18614,6 +19046,30 @@
    "ruta": "nombramientos/153992/20250331-0067-informe.pdf",
    "sha256": "5108d37a96db91a3ebba5cd84489dc08f40f963850678c06026cbc3c249ffee5",
    "bytes": 877169
+  },
+  {
+   "nombramiento": "NM0065",
+   "sutra_id": 153990,
+   "ficha": "https://sutra.oslpr.org/medidas/153990",
+   "fecha": "2025-03-31",
+   "evento": "Confirmado por Senado",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/153990/Votacion-0065.pdf",
+   "archivo": "Votacion-0065.pdf",
+   "ruta": "nombramientos/153990/20250331-votacion-0065.pdf",
+   "sha256": "bf34dc2965664ac35b54beeb7e6a3e9b27a3320bcb51e209ddef3803e028381e",
+   "bytes": 278051
+  },
+  {
+   "nombramiento": "NM0065",
+   "sutra_id": 153990,
+   "ficha": "https://sutra.oslpr.org/medidas/153990",
+   "fecha": "2025-03-31",
+   "evento": "1er Informe Comisión proponiendo la confirmación",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/153990/0065-informe.pdf",
+   "archivo": "0065-informe.pdf",
+   "ruta": "nombramientos/153990/20250331-0065-informe.pdf",
+   "sha256": "1811164f810ccb9d46779d8647a64a06c9fad5815dd5ed99b8a3851938ad2ad5",
+   "bytes": 899675
   },
   {
    "nombramiento": "NM0054",
@@ -20150,6 +20606,18 @@
    "ruta": "nombramientos/153994/20250226-0069.pdf",
    "sha256": "6d05d779a138d1b429d144f341bff1f7b800319a25dde860bfdb235f55824175",
    "bytes": 29982
+  },
+  {
+   "nombramiento": "NM0065",
+   "sutra_id": 153990,
+   "ficha": "https://sutra.oslpr.org/medidas/153990",
+   "fecha": "2025-02-26",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFiles/anejos/153990/0065.pdf",
+   "archivo": "0065.pdf",
+   "ruta": "nombramientos/153990/20250226-0065.pdf",
+   "sha256": "bb3d9333f684feadd90bb9ac3505bc121aba0629c5fc4eef4e72a2eb78d0c5b5",
+   "bytes": 28137
   },
   {
    "nombramiento": "NM0060",

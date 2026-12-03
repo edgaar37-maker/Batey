@@ -90,6 +90,10 @@ jobs:
           if [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; ordenes="--completo"; completo=1; fi
           echo "leyes=$leyes" >> "$GITHUB_OUTPUT"; echo "ordenes=$ordenes" >> "$GITHUB_OUTPUT"; echo "completo=$completo" >> "$GITHUB_OUTPUT"
           echo "estadisticas=--turno $((dia % 7))/7" >> "$GITHUB_OUTPUT"
+          # PDF con Claude solo de lunes a viernes (hora de PR) en la corrida programada; el lunes lee lo que salió el fin de semana.
+          # A mano (Run workflow) siempre se leen.
+          dsem=$(TZ=America/Puerto_Rico date +%u)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$dsem" -ge 6 ]; then echo "sinpdf=--sin-pdf" >> "$GITHUB_OUTPUT"; echo "PDF con Claude: hoy no (fin de semana)"; fi
           echo "Leyes: lo nuevo y $leyes · Órdenes: lo nuevo y $ordenes"
           mkdir -p data/fuentes/.actualizacion
 
@@ -172,8 +176,8 @@ jobs:
         run: |
           if [ -n "$APROBAR" ]; then python3 scripts/extraer_datos.py --aprobar "$APROBAR"; fi
           command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
-          if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
-          python3 scripts/extraer_datos.py 2>&1 | tee data/fuentes/.actualizacion/recetas.txt; exit ${PIPESTATUS[0]}
+          if [ -n "$ANTHROPIC_API_KEY" ] && [ -z "${{ steps.modo.outputs.sinpdf }}" ]; then pip install -q anthropic; fi
+          python3 scripts/extraer_datos.py ${{ steps.modo.outputs.sinpdf }} 2>&1 | tee data/fuentes/.actualizacion/recetas.txt; exit ${PIPESTATUS[0]}
 
       - name: "Senado: calendario de vistas y sesiones, y PDF de cada sesión"
         id: senado

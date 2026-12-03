@@ -250,6 +250,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--receta"); ap.add_argument("--aprobar"); ap.add_argument("--local", action="append", default=[])
     ap.add_argument("--rehacer", action="store_true", help="volver a leer el archivo más reciente aunque ya se haya leído")
+    ap.add_argument("--sin-pdf", action="store_true", help="no leer PDF con Claude hoy (fin de semana): quedan para la próxima revisión")
     a = ap.parse_args()
     R = json.load(open(RECETAS, encoding="utf-8"))
     try: S = json.load(open(SAL, encoding="utf-8"))
@@ -276,6 +277,8 @@ def main():
         f = arch[-1]  # solo el más reciente: los anteriores quedan como historial en el repertorio
         if (rec["id"], f["url"]) in hay and not a.rehacer:
             print(f"{rec['id']}: {f['archivo']} ya leído"); continue
+        if rec["metodo"] == "claude" and a.sin_pdf and f["ruta"] not in locales:
+            print(f"{rec['id']}: {f['archivo']} sin leer hoy (PDF solo de lunes a viernes); queda para la próxima revisión"); continue
         if rec["metodo"] == "claude" and not os.environ.get("ANTHROPIC_API_KEY") and f["ruta"] not in locales:
             avisos.append(f"{rec['id']}: falta la llave de Claude (secreto ANTHROPIC_API_KEY); {f['archivo']} queda para la próxima revisión"); continue
         try:

@@ -14,6 +14,7 @@ Uso:
   python3 scripts/estadisticas_archivos.py --fase2         # solo los actuales y los Excel/CSV
   python3 scripts/estadisticas_archivos.py --solo delitos-tipo-i --sin-bajar
   python3 scripts/estadisticas_archivos.py --sondeo        # solo dice si el sitio responde
+  python3 scripts/estadisticas_archivos.py --turno 3/7     # revisión diaria: los actuales y 1/7 del resto
 """
 import argparse, hashlib, html, json, re, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timezone
@@ -86,14 +87,17 @@ def ruta(pid, f, usadas):
     usadas.add(r)
     return r
 
-def seleccion(R, fase2=False):
-    """Fase 2: los actuales y los que traen Excel o CSV (primero). Fase 3: todos los demás con ficha."""
+def seleccion(R, fase2=False, turno=None):
+    """Fase 2: los actuales y los que traen Excel o CSV (primero). Fase 3: todos los demás con ficha.
+    Con turno (d, m) —revisión diaria, fase 4—: los de la fase 2 todos los días y, del resto, la parte d de m."""
     f2 = [p["id"] for p in R["productos"] if p.get("url") and (p["lugar"] == "estructura" or re.search(r"\b(xlsx?|csv)\b", p.get("formatos") or ""))]
-    return f2 if fase2 else f2 + [p["id"] for p in R["productos"] if p.get("url") and p["id"] not in set(f2)]
+    resto = [p["id"] for p in R["productos"] if p.get("url") and p["id"] not in set(f2)]
+    if turno: return f2 + [pid for i, pid in enumerate(resto) if i % turno[1] == turno[0]]
+    return f2 if fase2 else f2 + resto
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--solo", nargs="*"); ap.add_argument("--sin-bajar", action="store_true"); ap.add_argument("--sondeo", action="store_true"); ap.add_argument("--solo-limpiar", action="store_true"); ap.add_argument("--fase2", action="store_true")
+    ap.add_argument("--solo", nargs="*"); ap.add_argument("--sin-bajar", action="store_true"); ap.add_argument("--sondeo", action="store_true"); ap.add_argument("--solo-limpiar", action="store_true"); ap.add_argument("--fase2", action="store_true"); ap.add_argument("--turno", help="D/M: revisión diaria (fase 4): los actuales y la parte D de M del resto")
     a = ap.parse_args()
     if a.sondeo:
         for u in [SITIO + "/", SITIO + "/productos/delitos-tipo-i", "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69839e5a89f02c749a17abf5_CaPE-2026.zip"]:
@@ -101,7 +105,8 @@ def main():
             except Exception as e: print("FALLA", u, e)
         return
     R = json.load(open(REP, encoding="utf-8"))
-    ids = [] if a.solo_limpiar else (a.solo or seleccion(R, a.fase2))
+    turno = tuple(int(x) for x in a.turno.split("/")) if a.turno else None
+    ids = [] if a.solo_limpiar else (a.solo or seleccion(R, a.fase2, turno))
     try: prev = json.load(open(SAL, encoding="utf-8"))["productos"]
     except FileNotFoundError: prev = {}
     hoy = date.today().isoformat() if not a.solo_limpiar else json.load(open(SAL, encoding="utf-8"))["consultado"]

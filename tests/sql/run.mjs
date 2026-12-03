@@ -154,11 +154,13 @@ await fails("el historial no se puede editar", () => owner("update public.audit_
 await fails("el público no escribe en el historial", () => as(U, "insert into public.audit_log (table_name, op) values ('x', 'y')"));
 
 console.log("\nLeyes 2025-2028 (SUTRA)");
-await ok("se cargan las 415 leyes, cada una con su fuente oficial", async () => {
+await ok("se cargan las leyes (al menos las 415 iniciales), cada una con su fuente oficial", async () => {
   const r = (await as(null, `select count(*)::int n, count(distinct m.source_id)::int f,
       count(*) filter (where s.kind = 'official' and s.url like 'https://sutra.oslpr.org/%')::int o
     from public.measures m join public.sources s on s.id = m.source_id where m.law_number is not null`)).rows[0];
-  eq(r, { n: 415, f: 415, o: 415 }, "leyes");
+  // La revisión diaria añade leyes nuevas: el total crece; cada una debe tener su propia fuente oficial
+  if (r.n < 415) throw new Error("se esperaban al menos 415 leyes, hay " + r.n);
+  eq(r, { n: r.n, f: r.n, o: r.n }, "leyes");
 });
 await ok("la Ley 1-2025 conserva medida, fecha y título", async () => {
   const r = (await as(null, "select code, origin, signed_on::text d, left(title_es, 13) t from public.measures where law_number = '1-2025'")).rows[0];
@@ -363,9 +365,9 @@ await ok("cada PDF de sesión del inventario queda en la base, con su fuente y h
   for (const d of inv?.documentos || []) { const x = by.get(d.ruta); if (!x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url) throw new Error("no coincide: " + d.ruta); }
 });
 const evSrc = (await owner("insert into public.sources (kind, title, publisher, url) values ('official', 'Evento de prueba', 'Senado de Puerto Rico', 'https://senado.pr.gov/calendariolegislativo?id=999999') returning id")).rows[0].id;
-const ev = (await owner("insert into public.legislative_events (chamber, source_event_id, starts_on, starts_at, title, measure_codes, source_id) values ('senate', '999999', '2026-12-01', '10:00', 'Vista Pública, Proyecto del Senado 1', array['P. del S. 1'], $1) returning id", [evSrc])).rows[0].id;
+const ev = (await owner("insert into public.legislative_events (chamber, source_event_id, starts_on, starts_at, title, measure_codes, source_id) values ('senate', '999999', '2026-12-01', '10:00', 'Vista Pública, Proyecto del Senado 1', array['P. del S. 999999'], $1) returning id", [evSrc])).rows[0].id;
 await ok("el calendario se lee sin sesión y se busca por medida", async () => {
-  eq((await as(null, "select id from public.legislative_events where measure_codes @> array['P. del S. 1']")).rows.map((x) => x.id), [ev], "por medida");
+  eq((await as(null, "select id from public.legislative_events where measure_codes @> array['P. del S. 999999']")).rows.map((x) => x.id), [ev], "por medida");
 });
 await fails("nadie escribe directamente en el calendario", () =>
   as(E, "update public.legislative_events set title = 'otra' where id = $1", [ev]));
@@ -720,12 +722,14 @@ await ok("cada medida radicada tiene su ficha de SUTRA, su etapa y al menos un a
       count(*) filter (where not exists (select 1 from public.measure_sponsors s where s.measure_id = m.id))::int sin_autor,
       count(*) filter (where not exists (select 1 from public.sources f where f.id = m.source_id))::int sin_fuente
     from public.measures m where m.filed_on is not null`)).rows[0];
-  eq(r, { n: 2609, faltan: 0, sin_autor: 0, sin_fuente: 0 }, "medidas radicadas");
+  // La revisión diaria añade medidas nuevas: al menos las 2,609 iniciales, todas completas
+  if (r.n < 2609) throw new Error("se esperaban al menos 2,609 medidas, hay " + r.n);
+  eq(r, { n: r.n, faltan: 0, sin_autor: 0, sin_fuente: 0 }, "medidas radicadas");
 });
-await ok("Thomas Rivera Schatz figura en 505 medidas, como en su página de SUTRA", async () => {
+await ok("Thomas Rivera Schatz figura en al menos 505 medidas, como en su página de SUTRA", async () => {
   const r = (await as(null, `select count(distinct m.id)::int n from public.measure_sponsors s join public.people p on p.id = s.person_id
     join public.measures m on m.id = s.measure_id where p.full_name = 'Thomas Rivera Schatz' and m.filed_on is not null`)).rows[0].n;
-  eq(r, 505, "medidas");
+  if (r < 505) throw new Error("medidas: se esperaban al menos 505, hay " + r);
 });
 await ok("P. del S. 31: radicado el 2 ene. 2025, ley el 9 abr. 2025", async () => {
   const r = (await as(null, "select kind_es, filed_on::text, stage, stage_on::text, law_number, sutra_id from public.measures where code = 'P. del S. 31'")).rows[0];

@@ -119,24 +119,36 @@ if (au) {
   }
 }
 
-// --- 3c. Medidas de cada senador nuevas o con trámite cambiado (página del legislador y ficha en SUTRA) ---
-const MS = "data/fuentes/medidas-senado-2025.json";
-const ms = actual(MS), msAntes = base(MS);
-if (ms) {
+// --- 3c. Medidas de cada senador y cada representante nuevas o con trámite cambiado (SUTRA) ---
+for (const [MS, quien, tmp] of [["data/fuentes/medidas-senado-2025.json", "los senadores", "medidas.sql"],
+                                 ["data/fuentes/medidas-camara-2025.json", "los representantes", "medidas-camara.sql"]]) {
+  const ms = actual(MS), msAntes = base(MS);
+  if (!ms) continue;
   const prev = new Map((msAntes?.medidas || []).map((m) => [m.sutra, m]));
   const filas = ms.medidas.filter((m) => JSON.stringify(prev.get(m.sutra)) !== JSON.stringify(m));
   if (filas.length) {
-    const out = join(TMP, "medidas.sql");
-    console.error(node("scripts/generar-medidas.mjs", recortado("medidas.json", { ...ms, medidas: filas }), out));
+    const out = join(TMP, tmp);
+    console.error(node("scripts/generar-medidas.mjs", recortado(tmp.replace(".sql", ".json"), { ...ms, medidas: filas }), out));
     const nuevasM = filas.filter((m) => !prev.has(m.sutra));
     const etapa = filas.filter((m) => prev.has(m.sutra) && prev.get(m.sutra).etapa !== m.etapa);
-    partes.push(`-- Medidas de los senadores (SUTRA): ${nuevasM.length} nuevas y ${filas.length - nuevasM.length} con cambios\n` + sqlDe(out));
+    const vetos = filas.filter((m) => m.veto && !prev.get(m.sutra)?.veto);
+    partes.push(`-- Medidas de ${quien} (SUTRA): ${nuevasM.length} nuevas y ${filas.length - nuevasM.length} con cambios\n` + sqlDe(out));
     const lista = (L) => L.slice(0, 30).map((m) => `[${m.medida}](${m.ficha_medida})`).join(", ") + (L.length > 30 ? ` y ${L.length - 30} más` : "");
     const sin = [...new Set(filas.flatMap((m) => m.autores.filter((a) => !a.grupo && !a.persona).map((a) => `${a.nombre_sutra} (${a.cargo_sutra})`)))];
-    resumen.push(`- **Medidas de los senadores** según SUTRA: ${n(nuevasM.length, "nueva", "nuevas")}${nuevasM.length ? ` (${lista(nuevasM)})` : ""}; ` +
+    resumen.push(`- **Medidas de ${quien}** según SUTRA: ${n(nuevasM.length, "nueva", "nuevas")}${nuevasM.length ? ` (${lista(nuevasM)})` : ""}; ` +
       `${n(etapa.length, "cambió de etapa", "cambiaron de etapa")}${etapa.length ? ` (${lista(etapa)})` : ""}; ${filas.length - nuevasM.length - etapa.length} con otro cambio (último evento, título o autores)` +
       (sin.length ? `. ⚠️ Sin atar a un legislador de la base (se muestran sin enlace): ${sin.join(", ")}` : ""));
+    if (vetos.length) resumen.push(`- **${n(vetos.length, "veto nuevo", "vetos nuevos")}** según SUTRA: ${vetos.map((m) => `[${m.medida}](${m.ficha_medida}) (${m.veto.evento}, ${m.veto.fecha})`).join(", ")}`);
   }
+}
+
+// --- 3d. PDF de cada veto expreso nuevo (trámites de la ficha en SUTRA; scripts/sutra_vetos.py) ---
+const dvt = nuevosDocs("data/fuentes/documentos-vetos-2025.json");
+if (dvt?.documentos.length) {
+  const out = join(TMP, "vetos-pdf.sql");
+  node("scripts/generar-documentos.mjs", recortado("documentos-vetos.json", dvt), out);
+  partes.push(`-- PDF oficial de ${dvt.documentos.length} vetos (copia exacta en R2 al fusionar; documentos.yml la verifica)\n` + sqlDe(out));
+  resumen.push(`- **PDF oficial de ${n(dvt.documentos.length, "veto", "vetos")}**, verificado con su huella SHA-256: ${dvt.documentos.map((d) => `[${d.medida}](${d.url})`).join(", ")}`);
 }
 
 // --- 4. Órdenes ejecutivas nuevas o con estatus cambiado (Departamento de Estado) ---------

@@ -6,14 +6,17 @@
 //   source_products  una colección por tipo de documento y entidad (origin 'citada', cited_in)
 //   source_files     cada documento, con la misma ruta en R2 y la misma huella
 // No baja nada ni cambia las tablas propias de cada documento (measure_documents, executive_orders…).
-// Uso: node scripts/generar-repertorio-documentos.mjs [migración.sql]
+// Uso: node scripts/generar-repertorio-documentos.mjs [migración.sql] [--solo documentos-x.json]
+//   --solo: solo las colecciones de ese inventario (para una migración nueva con lo que falta)
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = process.argv[2] || "supabase/migrations/20261203080000_repertorio_documentos_app.sql";
+const OUT = (process.argv[2] && !process.argv[2].startsWith("--") && process.argv[2]) || "supabase/migrations/20261203080000_repertorio_documentos_app.sql";
+const SOLO = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1] : null;
+const usa = (f) => !SOLO || SOLO === f;
 const leer = (f) => JSON.parse(readFileSync(resolve(root, "data/fuentes", f), "utf8"));
 // Fecha de copia: el día en que la huella de cada documento entró al inventario (git blame de su línea
 // "sha256"); documentos.yml copia a R2 al fusionar ese inventario en main y verifica la huella.
@@ -47,25 +50,31 @@ function file(p, d, fecha, nota) {
   F.push([p.id, d.url, d.ruta, d.archivo, d.sha256, d.bytes, (d.ruta.split(".").pop() || "").toLowerCase(), fecha || null, desde[d.sha256], nota]);
 }
 
-["documentos-leyes-2025.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
-  "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json"].forEach(fechas);
-for (const d of leer("documentos-leyes-2025.json").documentos)
+const INV = ["documentos-leyes-2025.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
+  "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json",
+  "documentos-vetos-2025.json"].filter(usa);
+INV.forEach(fechas);
+const docs = (f) => usa(f) ? leer(f).documentos : [];
+for (const d of docs("documentos-leyes-2025.json"))
   file(prod("leyes-2025-texto", "Leyes firmadas del cuatrienio 2025–2029: texto oficial (PDF)", "Documento", "osl", ["gobierno/leyes"],
     "Texto de cada ley firmada, tal como lo publica SUTRA."), d, d.fecha, `Ley ${d.ley} · ${d.medida}`);
-for (const d of leer("documentos-votos-2025.json").documentos) {
+for (const d of docs("documentos-votos-2025.json")) {
   const c = d.camara === "senate" ? "sen" : "cam";
   file(prod(`votaciones-${c === "sen" ? "senado" : "camara"}-2025`, `Votaciones finales ${c === "sen" ? "del Senado" : "de la Cámara"} 2025–2029 (PDF)`, "Documento", c,
     ["gobierno/votaciones"], "Registro oficial de cada votación final, publicado en SUTRA."), d, d.fecha, `${d.medida} · ${d.evento}`);
 }
-for (const d of leer("documentos-medidas-2025.json").documentos) {
+for (const d of docs("documentos-medidas-2025.json")) {
   const c = cuerpoMedida(d.medida);
   file(prod(`medidas-${c === "sen" ? "senado" : "camara"}-2025-texto`, `Medidas radicadas ${c === "sen" ? "en el Senado" : "en la Cámara"} 2025–2029: texto (PDF)`, "Documento", c,
     ["gobierno/legisladores"], "Texto de cada medida según se radicó, publicado en SUTRA."), d, d.fecha, `${d.medida} · ${d.evento}`);
 }
-for (const d of leer("documentos-ordenes-ejecutivas.json").documentos)
+for (const d of docs("documentos-vetos-2025.json"))
+  file(prod("vetos-2025", "Vetos expresos del cuatrienio 2025–2029 (PDF)", "Documento", "fortaleza", ["gobierno/gobernantes"],
+    "Mensaje de veto expreso de cada medida, tal como lo publica SUTRA en los trámites de la medida."), d, d.fecha, `${d.medida} · ${d.evento}`);
+for (const d of docs("documentos-ordenes-ejecutivas.json"))
   file(prod("ordenes-ejecutivas", "Órdenes ejecutivas de los gobernantes (PDF)", "Documento", "fortaleza", ["gobierno/ordenes", "gobierno/gobernantes"],
     "Las firma quien gobierna; las publica el Departamento de Estado."), d, d.fecha, d.numero);
-const fotos = (f, id, title, ag, cited) => { for (const d of leer(f).documentos) file(prod(typeof id === "function" ? id(d) : id, typeof title === "function" ? title(d) : title, "Foto oficial", typeof ag === "function" ? ag(d) : ag, cited, "Foto del perfil oficial."), d, null, d.persona); };
+const fotos = (f, id, title, ag, cited) => { for (const d of docs(f)) file(prod(typeof id === "function" ? id(d) : id, typeof title === "function" ? title(d) : title, "Foto oficial", typeof ag === "function" ? ag(d) : ag, cited, "Foto del perfil oficial."), d, null, d.persona); };
 fotos("documentos-fotos-senado.json", "fotos-senado", "Fotos oficiales de los senadores", "sen", ["gobierno/legisladores"]);
 fotos("documentos-fotos-camara.json", "fotos-camara", "Fotos oficiales de los representantes", "cam", ["gobierno/legisladores"]);
 const nga = (d) => /nga\.org/.test(d.url);

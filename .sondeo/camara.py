@@ -1,21 +1,17 @@
 import re, html, urllib.request, json
 UA = {"User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)"}
-def get(u):
-    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r: return r.read().decode("utf-8", "replace")
+def req(u):
+    r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60); return r, r.read().decode("utf-8", "replace")
 B = "https://www.camara.pr.gov"
-x = json.loads(get(B + "/wp-json/weekly-class/v1"))
-print("== weekly-class rutas:", list(x.get("routes", {}).keys()))
-for r, v in x.get("routes", {}).items():
-    print(r, [(e.get("methods"), list((e.get("args") or {}).keys())) for e in v.get("endpoints", [])])
-h = get(B + "/calendario/")
-f = h[h.find("<form"):h.find("</form>")]
-print("== form:", re.findall(r'<form[^>]*>', h)[:3], sorted(set(re.findall(r'name="([^"]+)"', f))))
-ev = re.findall(r'evento-detalle/\?event_id=(\d+)', h); print("== eventos en /calendario/:", len(set(ev)), sorted(set(ev))[:5], sorted(set(ev))[-5:])
-print("fechas:", re.findall(r"Fecha: ([^<]+)<", h)[:3], re.findall(r"Fecha: ([^<]+)<", h)[-3:])
-print("paginación:", sorted(set(re.findall(r'href="([^"]*(?:page|paged|pg)[^"]*)"', h)))[:10])
-for u in ("/wp-json/wp/v2/class?per_page=3&_fields=id,date,modified,link,title,meta", "/wp-json/wp/v2/types/class"):
-    try: print("==", u, get(B + u)[:2500])
-    except Exception as e: print("==", u, "ERROR", e)
-o = get(B + "/calendario-de-ordenes-especiales/")
-print("== ordenes especiales ajax/scripts:", sorted(set(re.findall(r'(?:action|nonce|ajaxurl|data-[a-z-]+)["\']?\s*[:=]\s*["\']([^"\']{3,80})', o)))[:60])
-i = o.find("Filtros"); print(o[i:i+4000])
+r, t = req(B + "/wp-json/wp/v2/class?per_page=100&page=1&orderby=id&order=asc&_fields=id,date,modified,link,title,wcs-type,wcs-room,wcs-instructor")
+print("== total", r.headers.get("X-WP-Total"), "paginas", r.headers.get("X-WP-TotalPages"))
+j = json.loads(t); print(json.dumps(j[:2], ensure_ascii=False)[:1500])
+for tax in ("wcs-type", "wcs-room", "wcs-instructor"):
+    r, t = req(f"{B}/wp-json/wp/v2/{tax}?per_page=100&_fields=id,name,slug,count")
+    print("==", tax, r.headers.get("X-WP-Total"), t[:800])
+r, e = req(B + "/evento-detalle/?event_id=100688")
+i = e.find("Volver"); print("== detalle HTML"); print(re.sub(r"\n\s*\n+", "\n", e[i-500:i+5000]))
+r, e = req(B + "/evento-detalle/?event_id=" + str(j[0]["id"])); i = e.find("Volver"); print("== detalle viejo", j[0]["id"]); print(re.sub(r"<[^>]+>", " ", e[i:i+3000]).split())
+o = req(B + "/calendario-de-ordenes-especiales/")[1]
+i = o.find('class="recursos-files'); print("== ordenes archivos"); print(re.sub(r"\n\s*\n+", "\n", o[i:i+5000]))
+print(len(re.findall(r'\.pdf', o)), sorted(set(re.findall(r'(?:href|data-url|data-src|data-file)="([^"]+)"', o[i:])))[:20])

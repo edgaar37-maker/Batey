@@ -765,13 +765,13 @@ await ok("una agencia propuesta no se aplica sola: el producto queda sin agencia
 await ok("cada archivo del Instituto tiene copia en R2, huella y fecha de copia", async () => {
   const r = (await as(null, `select count(*)::int n, count(*) filter (where storage_path is null or sha256 is null or copied_at is null)::int faltan,
     count(distinct product_id)::int productos from public.source_files`)).rows[0];
-  eq(r, { n: 5199, faltan: 0, productos: 126 }, "archivos");
+  eq(r, { n: 6239, faltan: 0, productos: 599 }, "archivos");
 });
 await ok("el archivo de Accidentes fatales que el sitio puso en Delitos Tipo I lleva nota visible", async () => {
   const r = (await as(null, `select count(*) filter (where note like 'Inconsistencia%')::int n,
     bool_or(product_id = 'delitos-tipo-i' and file_name = 'Policia-AccidentesFatales-2026-10.zip' and note like 'Inconsistencia%«Accidentes fatales»%') af
     from public.source_files`)).rows[0];
-  eq(r, { n: 5, af: true }, "notas");
+  eq(r, { n: 6, af: true }, "notas");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

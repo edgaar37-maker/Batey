@@ -1,0 +1,506 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsqueda de Reglamentos</title>
+    <link rel="icon" type="image/x-icon" href='/ReglamentosOnLine/images/icon.ico' />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    
+    <style>
+        /* Variables de color */
+        :root {
+            --main-bg-color: #f8f9fa;
+            --dark-bg-color: #042a1d;
+            --light-gray-color: #dee2e6;
+            --medium-gray-color: #adb5bd;
+            --dark-gray-color: #343a40;
+            --hover-bg-color: #5a6268;
+        }
+
+        /* Estilos generales */
+        body {
+            background-color: var(--main-bg-color); 
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Header */
+        .header-bar {
+            background-color: var(--dark-bg-color); 
+            padding: 15px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-bar .logo img {
+            max-width: 80px;
+            margin-right: 20px;
+        }
+
+        .header-bar .text-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bar h1, .header-bar h2 {
+            margin: 0;
+        }
+
+        .header-bar h1 {
+            font-size: 18px;
+        }
+
+        .header-bar h2 {
+            font-size: 22px;
+        }
+
+        .title-right {
+            font-size: 30px;
+            font-weight: bold;
+            margin-left: auto; /* Mueve el título a la derecha */
+        }
+
+        /* Contenido principal */
+        .container-content {
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Card */
+        .card-header {
+            background-color: var(--medium-gray-color);
+            color: #ffffff;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .card-body {
+            display: flex;
+            align-items: center;
+            padding: 30px;
+            background-color: var(--light-gray-color);
+        }
+
+        .card-body img {
+            max-width: 150px;
+            margin-right: 30px;
+            border-radius: 10px;
+        }
+
+        /* Formulario */
+        .form-group label {
+            font-weight: 500;
+            color: #495057; 
+        }
+
+        .form-control {
+            background-color: var(--main-bg-color);
+            border: 1px solid #ced4da;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .btn-search {
+            padding: 12px 0;
+            font-size: 16px;
+            font-weight: 600;
+            background-color: var(--dark-gray-color); 
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-search:hover {
+            background-color: var(--hover-bg-color);
+        }
+
+        /* Caja de información */
+        .info-box {
+            background-color: #e9ecef; 
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid var(--dark-gray-color); 
+            font-size: 14px;
+            color: #333;
+            border-radius: 5px;
+            text-align: justify;
+        }
+
+        /* Mensajes y resultados */
+        .message-box {
+            margin-top: 20px;
+            color: red;
+        }
+
+        .record-count {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .result-container {
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .gridview-container .table {
+            border-radius: 5px;
+        }
+
+        .gridview-container .table th {
+            background-color: var(--dark-gray-color); 
+            color: white;
+            text-align: center;
+        }
+
+        .gridview-container .table td {
+            text-align: center;
+            vertical-align: middle;
+            font-size: 14px;
+            color: #495057; 
+        }
+
+        .gridview-container .table-hover tbody tr:hover {
+            background-color: #f1f3f5;
+        }
+    </style>
+</head>
+<body>
+    <form method="post" action="./ReglOnLine.aspx" id="ctl00">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="3969F5A8" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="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" />
+</div>
+        <!-- Barra superior -->
+        <div class="header-bar">
+            <div class="logo">
+                <img src='/ReglamentosOnLine/images/EvolutionEstado.png' alt="Logo">
+            </div>
+            <div class="text-container">
+                <h1>Gobierno de Puerto Rico</h1>
+                <h2>Departamento de Estado</h2>
+            </div>
+            <div class="title-right">
+                Búsqueda de Reglamentos Registrados
+            </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="container-content">
+                        <div class="card-header">
+                            BÚSQUEDA DE REGLAMENTOS
+                        </div>
+                        <div class="card-body">
+                            <img src='/ReglamentosOnLine/images/Regulation.png' alt="Imagen de Regulación">
+                            <div class="form-container">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="fldNumero">Número Reglamento</label>
+                                            <input name="fldNumero" type="text" id="fldNumero" class="form-control" placeholder="Número de reglamento" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="fldTitulo">Título Reglamento</label>
+                                            <input name="fldTitulo" type="text" id="fldTitulo" class="form-control" placeholder="Título del reglamento" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="fldAgencia">Agencia</label>
+                                            <select name="fldAgencia" id="fldAgencia" class="form-control">
+	<option selected="selected" value="">Seleccione la Agencia</option>
+	<option value=""></option>
+	<option value=""></option>
+	<option value=""></option>
+	<option value=""></option>
+	<option value=""></option>
+	<option value="Adm. de Servicios y Desarrollo Agropecuario">Adm. de Servicios y Desarrollo Agropecuario</option>
+	<option value="Adm. Para la Rehabilitación de las Comunidades">Adm. Para la Rehabilitaci&#243;n de las Comunidades</option>
+	<option value="Administración de Asuntos de Energía">Administraci&#243;n de Asuntos de Energ&#237;a</option>
+	<option value="Administración de Asuntos Federales">Administraci&#243;n de Asuntos Federales</option>
+	<option value="Administración de Compensaciones por Accidentes">Administraci&#243;n de Compensaciones por Accidentes</option>
+	<option value="Administración de Corrección">Administraci&#243;n de Correcci&#243;n</option>
+	<option value="Administración de Derechos al Trabajo">Administraci&#243;n de Derechos al Trabajo</option>
+	<option value="Administración de Desarrollo y Mejoras de Vivienda">Administraci&#243;n de Desarrollo y Mejoras de Vivienda</option>
+	<option value="Administración de Facilidades de Salud">Administraci&#243;n de Facilidades de Salud</option>
+	<option value="Administración de Familias y Niños">Administraci&#243;n de Familias y Ni&#241;os</option>
+	<option value="Administración de Fomento Cooperativo">Administraci&#243;n de Fomento Cooperativo</option>
+	<option value="Administración de Fomento Económico">Administraci&#243;n de Fomento Econ&#243;mico</option>
+	<option value="Administración de Instituciones Juveniles">Administraci&#243;n de Instituciones Juveniles</option>
+	<option value="Administración de la Industria del Deporte Hípico">Administraci&#243;n de la Industria del Deporte H&#237;pico</option>
+	<option value="Administración de los Sistemas de Retiro">Administraci&#243;n de los Sistemas de Retiro</option>
+	<option value="Administración de Recursos Naturales">Administraci&#243;n de Recursos Naturales</option>
+	<option value="Administración de Reglamentos y Permisos">Administraci&#243;n de Reglamentos y Permisos</option>
+	<option value="Administración de Rehabilitación Vocacional">Administraci&#243;n de Rehabilitaci&#243;n Vocacional</option>
+	<option value="Administración de Seguros de Salud">Administraci&#243;n de Seguros de Salud</option>
+	<option value="Administración de Servicios Generales">Administraci&#243;n de Servicios Generales</option>
+	<option value="Administración de Servicios Médicos">Administraci&#243;n de Servicios M&#233;dicos</option>
+	<option value="Administración de Servicios Salud Mental y Contra la Adicción">Administraci&#243;n de Servicios Salud Mental y Contra la Adicci&#243;n</option>
+	<option value="Administración de Terrenos">Administraci&#243;n de Terrenos</option>
+	<option value="Administración de Vivienda Pública">Administraci&#243;n de Vivienda P&#250;blica</option>
+	<option value="Administración para el Adiestramientos de Futuros">Administraci&#243;n para el Adiestramientos de Futuros</option>
+	<option value="Administración para el Cuidado y Desarrollo">Administraci&#243;n para el Cuidado y Desarrollo</option>
+	<option value="Administración para el Sustento de Menores">Administraci&#243;n para el Sustento de Menores</option>
+	<option value="Administración y Trans. de los Recursos Humanos (OATRH)">Administraci&#243;n y Trans. de los Recursos Humanos (OATRH)</option>
+	<option value="Agencia Estatal para el Manejo de Emergencias">Agencia Estatal para el Manejo de Emergencias</option>
+	<option value="Agencias de Financiamiento Municipal">Agencias de Financiamiento Municipal</option>
+	<option value="Agricultura Comercial">Agricultura Comercial</option>
+	<option value="Aut. Para el Financiamiento de la Infraestructura">Aut. Para el Financiamiento de la Infraestructura</option>
+	<option value="Autoridad">Autoridad</option>
+	<option value="Autoridad de Acueductos y Alcantarillados">Autoridad de Acueductos y Alcantarillados</option>
+	<option value="Autoridad de Asesoria Financiera y Agencia Fiscal de PR">Autoridad de Asesoria Financiera y Agencia Fiscal de PR</option>
+	<option value="Autoridad de Carreteras y Transportación">Autoridad de Carreteras y Transportaci&#243;n</option>
+	<option value="Autoridad de Conservación y Desarrollo de Culebra">Autoridad de Conservaci&#243;n y Desarrollo de Culebra</option>
+	<option value="Autoridad de Desperdicios Sólidos">Autoridad de Desperdicios S&#243;lidos</option>
+	<option value="Autoridad de Edificios Públicos">Autoridad de Edificios P&#250;blicos</option>
+	<option value="Autoridad de Energía Eléctrica">Autoridad de Energ&#237;a El&#233;ctrica</option>
+	<option value="Autoridad de las Navieras de PR">Autoridad de las Navieras de PR</option>
+	<option value="Autoridad de los Puertos">Autoridad de los Puertos</option>
+	<option value="Autoridad de Telefonos de Puerto Rico">Autoridad de Telefonos de Puerto Rico</option>
+	<option value="Autoridad de Tierras de PR">Autoridad de Tierras de PR</option>
+	<option value="Autoridad de Transporte Integrado de PR">Autoridad de Transporte Integrado de PR</option>
+	<option value="Autoridad de Transporte Marítimo">Autoridad de Transporte Mar&#237;timo</option>
+	<option value="Autoridad del Distrito del Centro de Convenciones">Autoridad del Distrito del Centro de Convenciones</option>
+	<option value="Autoridad del Puerto de Ponce">Autoridad del Puerto de Ponce</option>
+	<option value="Autoridad Metropolitana de Autobus y Departamento de Transportación y Obras">Autoridad Metropolitana de Autobus y Departamento de Transportaci&#243;n y Obras</option>
+	<option value="Autoridad Metropolitana de Autobuses">Autoridad Metropolitana de Autobuses</option>
+	<option value="Autoridad para el Financiamiento de la Vivienda">Autoridad para el Financiamiento de la Vivienda</option>
+	<option value="Autoridad para el Financiamiento de Proyectos en">Autoridad para el Financiamiento de Proyectos en</option>
+	<option value="Autoridad para el Redesarrollo Local de Roosevelt Roads">Autoridad para el Redesarrollo Local de Roosevelt Roads</option>
+	<option value="Autoridad para las Alianzas Públicas y Privadas">Autoridad para las Alianzas P&#250;blicas y Privadas</option>
+	<option value="Banco de Cooperativas de Puerto Rico">Banco de Cooperativas de Puerto Rico</option>
+	<option value="Banco de Desarrollo Económico para PR">Banco de Desarrollo Econ&#243;mico para PR</option>
+	<option value="Banco Gubernamental de Fometo para PR">Banco Gubernamental de Fometo para PR</option>
+	<option value="Centrio Comprensivo de Cáncer / Universidad de Puerto Rico">Centrio Comprensivo de C&#225;ncer / Universidad de Puerto Rico</option>
+	<option value="Centro de Diabetes para Puerto Rico">Centro de Diabetes para Puerto Rico</option>
+	<option value="Centro de Recaudación de Ingresos Municipales">Centro de Recaudaci&#243;n de Ingresos Municipales</option>
+	<option value="Colegio Universitario de Justicia Criminal">Colegio Universitario de Justicia Criminal</option>
+	<option value="Com. de Protección y Fortalecimiento de la Familia">Com. de Protecci&#243;n y Fortalecimiento de la Familia</option>
+	<option value="Comisión Apelativa del Servicio Público">Comisi&#243;n Apelativa del Servicio P&#250;blico</option>
+	<option value="Comisión Apelativa del Sistema de Administración">Comisi&#243;n Apelativa del Sistema de Administraci&#243;n</option>
+	<option value="Comisión de Derechos Civiles">Comisi&#243;n de Derechos Civiles</option>
+	<option value="Comisión de Desarrollo Cooperativo de Puerto Rico">Comisi&#243;n de Desarrollo Cooperativo de Puerto Rico</option>
+	<option value="Comisión de Investigación, Procesamiento">Comisi&#243;n de Investigaci&#243;n, Procesamiento</option>
+	<option value="Comisión de Juegos del Gobierno de Puerto Rico">Comisi&#243;n de Juegos del Gobierno de Puerto Rico</option>
+	<option value="Comisión de la Policía">Comisi&#243;n de la Polic&#237;a</option>
+	<option value="Comisión de Prácticaje de PR">Comisi&#243;n de Pr&#225;cticaje de PR</option>
+	<option value="Comisión de Relaciones del Trabajo del Servicio">Comisi&#243;n de Relaciones del Trabajo del Servicio</option>
+	<option value="Comisión de Seguridad en el Tránsito">Comisi&#243;n de Seguridad en el Tr&#225;nsito</option>
+	<option value="Comisión de Seguridad y Protección Pública">Comisi&#243;n de Seguridad y Protecci&#243;n P&#250;blica</option>
+	<option value="Comisión del Puerto de Mayagüez">Comisi&#243;n del Puerto de Mayag&#252;ez</option>
+	<option value="Comisión Esp. Permanente de los Sistemas de Retiro">Comisi&#243;n Esp. Permanente de los Sistemas de Retiro</option>
+	<option value="Comisión Estatal de Elecciones">Comisi&#243;n Estatal de Elecciones</option>
+	<option value="Comisión Industrial de Puerto Rico">Comisi&#243;n Industrial de Puerto Rico</option>
+	<option value="Comisión para Combatir el Crimen">Comisi&#243;n para Combatir el Crimen</option>
+	<option value="Comisión para Ventilar Querellas Municipales">Comisi&#243;n para Ventilar Querellas Municipales</option>
+	<option value="Comité de Evaluación Disposición de Bienes Inmueble">Comit&#233; de Evaluaci&#243;n Disposici&#243;n de Bienes Inmueble</option>
+	<option value="Comp. para el Des. Integrar Península de Cantera">Comp. para el Des. Integrar Pen&#237;nsula de Cantera</option>
+	<option value="Compañía de Comercio y Exportación de PR">Compa&#241;&#237;a de Comercio y Exportaci&#243;n de PR</option>
+	<option value="Compañía de Desarrollo Comercial">Compa&#241;&#237;a de Desarrollo Comercial</option>
+	<option value="Compañía de Desarrollo Cooperativo">Compa&#241;&#237;a de Desarrollo Cooperativo</option>
+	<option value="Compañía de Fomento Industrial">Compa&#241;&#237;a de Fomento Industrial</option>
+	<option value="Compañía de Parques Nacionales de PR">Compa&#241;&#237;a de Parques Nacionales de PR</option>
+	<option value="Compañía de Turismo">Compa&#241;&#237;a de Turismo</option>
+	<option value="Consejo de Desarrollo Ocupacional y Rec. Humanos">Consejo de Desarrollo Ocupacional y Rec. Humanos</option>
+	<option value="Consejo de Educación Superior de Puerto Rico">Consejo de Educaci&#243;n Superior de Puerto Rico</option>
+	<option value="Consejo de Educación Técnico Ocupacional">Consejo de Educaci&#243;n T&#233;cnico Ocupacional</option>
+	<option value="Consejo General de Educación">Consejo General de Educaci&#243;n</option>
+	<option value="Consejo para la Protección del Patrimonio">Consejo para la Protecci&#243;n del Patrimonio</option>
+	<option value="Corp. de Crédito y Desarrollo Comercial y Agrícola">Corp. de Cr&#233;dito y Desarrollo Comercial y Agr&#237;cola</option>
+	<option value="Corp. de Empresas de Adiestramiento y Trabajo">Corp. de Empresas de Adiestramiento y Trabajo</option>
+	<option value="Corp. de Puerto Rico para la Difusión Pública">Corp. de Puerto Rico para la Difusi&#243;n P&#250;blica</option>
+	<option value="Corp. del Centro Cardiovascular de PR y el Caribe">Corp. del Centro Cardiovascular de PR y el Caribe</option>
+	<option value="Corp. para la Supervisión y Seguros de Cooperativa">Corp. para la Supervisi&#243;n y Seguros de Cooperativa</option>
+	<option value="Corporación Azucarera de Puerto Rico">Corporaci&#243;n Azucarera de Puerto Rico</option>
+	<option value="Corporación de la Orquesta Sinfónica">Corporaci&#243;n de la Orquesta Sinf&#243;nica</option>
+	<option value="Corporación de las Artes Musicales">Corporaci&#243;n de las Artes Musicales</option>
+	<option value="Corporación de Recursos Minerales">Corporaci&#243;n de Recursos Minerales</option>
+	<option value="Corporación de Seguros Agrícolas">Corporaci&#243;n de Seguros Agr&#237;colas</option>
+	<option value="Corporación del Centro de Bellas Artes">Corporaci&#243;n del Centro de Bellas Artes</option>
+	<option value="Corporación del Conservatorio de Música">Corporaci&#243;n del Conservatorio de M&#250;sica</option>
+	<option value="Corporación del Fondo del Seguro del Estado">Corporaci&#243;n del Fondo del Seguro del Estado</option>
+	<option value="Corporación del Proyecto del Caño Martín Peña">Corporaci&#243;n del Proyecto del Ca&#241;o Mart&#237;n Pe&#241;a</option>
+	<option value="Corporación para el Desarrollo del Cine">Corporaci&#243;n para el Desarrollo del Cine</option>
+	<option value="Corporación para el Desarrollo Rural">Corporaci&#243;n para el Desarrollo Rural</option>
+	<option value="Corporación para el Financiamiento Público">Corporaci&#243;n para el Financiamiento P&#250;blico</option>
+	<option value="Corporación Pública para la Supervisión y Seguro">Corporaci&#243;n P&#250;blica para la Supervisi&#243;n y Seguro</option>
+	<option value="Cuerpo de Bomberos de Puerto Rico">Cuerpo de Bomberos de Puerto Rico</option>
+	<option value="Cuerpo de Emergencias Médicas">Cuerpo de Emergencias M&#233;dicas</option>
+	<option value="Defensoría de las Personas con Impedimentos">Defensor&#237;a de las Personas con Impedimentos</option>
+	<option value="Departamento de Agricultura">Departamento de Agricultura</option>
+	<option value="Departamento de Asuntos Comunidad Puertoriqueña">Departamento de Asuntos Comunidad Puertorique&#241;a</option>
+	<option value="Departamento de Asuntos del Consumidor">Departamento de Asuntos del Consumidor</option>
+	<option value="Departamento de Corrección y Rehabilitación">Departamento de Correcci&#243;n y Rehabilitaci&#243;n</option>
+	<option value="Departamento de Desarrollo Económico y Comercio">Departamento de Desarrollo Econ&#243;mico y Comercio</option>
+	<option value="Departamento de Educación">Departamento de Educaci&#243;n</option>
+	<option value="Departamento de Educación, Departamento de Salud, Departamento de la Fimil">Departamento de Educaci&#243;n, Departamento de Salud, Departamento de la Fimil</option>
+	<option value="Departamento de Estado">Departamento de Estado</option>
+	<option value="Departamento de Hacienda">Departamento de Hacienda</option>
+	<option value="Departamento de Hacienda y Departamento de Transoportación y Obras Públicas">Departamento de Hacienda y Departamento de Transoportaci&#243;n y Obras P&#250;blicas</option>
+	<option value="Departamento de Justicia">Departamento de Justicia</option>
+	<option value="Departamento de la Familia">Departamento de la Familia</option>
+	<option value="Departamento de la Vivienda">Departamento de la Vivienda</option>
+	<option value="Departamento de Recreación y Deportes">Departamento de Recreaci&#243;n y Deportes</option>
+	<option value="Departamento de Recursos Naturales y Ambientales">Departamento de Recursos Naturales y Ambientales</option>
+	<option value="Departamento de Salud">Departamento de Salud</option>
+	<option value="Departamento de Salud, Educaión">Departamento de Salud, Educai&#243;n</option>
+	<option value="Departamento de Seguridad Pública">Departamento de Seguridad P&#250;blica</option>
+	<option value="Departamento de Transportación y Obras Públicas">Departamento de Transportaci&#243;n y Obras P&#250;blicas</option>
+	<option value="Departamento del Trabajo y Recursos Humanos">Departamento del Trabajo y Recursos Humanos</option>
+	<option value="Depto Asuntos del Consumidor / Depto Recursos Naturales y Ambientales">Depto Asuntos del Consumidor / Depto Recursos Naturales y Ambientales</option>
+	<option value="Escuela de Artes Plasticas">Escuela de Artes Plasticas</option>
+	<option value="Fideicomiso Institucional de la Guardia Nacional">Fideicomiso Institucional de la Guardia Nacional</option>
+	<option value="Fideicomiso Perpetuo Comunidades Especiales">Fideicomiso Perpetuo Comunidades Especiales</option>
+	<option value="Fondo de Innovación para el Desarrollo Agrícola">Fondo de Innovaci&#243;n para el Desarrollo Agr&#237;cola</option>
+	<option value="Fondo Puertorriqueño para el Financiamiento">Fondo Puertorrique&#241;o para el Financiamiento</option>
+	<option value="Guardia Nacional de Puerto Rico">Guardia Nacional de Puerto Rico</option>
+	<option value="Instituto de Ciencias Forenses de Puerto Rico">Instituto de Ciencias Forenses de Puerto Rico</option>
+	<option value="Instituto de Cultura Puertorriqueña">Instituto de Cultura Puertorrique&#241;a</option>
+	<option value="Instituto de Estadísticas de Puerto Rico">Instituto de Estad&#237;sticas de Puerto Rico</option>
+	<option value="Instituto de Literatura Puertorriqueña (UPR)">Instituto de Literatura Puertorrique&#241;a (UPR)</option>
+	<option value="JUNTA">JUNTA</option>
+	<option value="Junta Apelaciones Construcciones y Lotificaciones">Junta Apelaciones Construcciones y Lotificaciones</option>
+	<option value="Junta Azucarera">Junta Azucarera</option>
+	<option value="Junta Central de Reconsideración de Subastas">Junta Central de Reconsideraci&#243;n de Subastas</option>
+	<option value="Junta de Apelación de Sistema de Educación Pública">Junta de Apelaci&#243;n de Sistema de Educaci&#243;n P&#250;blica</option>
+	<option value="Junta de Calidad Ambiental">Junta de Calidad Ambiental</option>
+	<option value="Junta de Gobierno - Universidad de Puerto Rico">Junta de Gobierno - Universidad de Puerto Rico</option>
+	<option value="Junta de Gobierno del  Servicio 9-1-1">Junta de Gobierno del  Servicio 9-1-1</option>
+	<option value="Junta de Libertad Bajo Palabra">Junta de Libertad Bajo Palabra</option>
+	<option value="Junta de Planificación de PR">Junta de Planificaci&#243;n de PR</option>
+	<option value="Junta de Preferencia para Compras del Gobierno">Junta de Preferencia para Compras del Gobierno</option>
+	<option value="Junta de Relaciones del Trabajo">Junta de Relaciones del Trabajo</option>
+	<option value="Junta de Retiro del Gobierno de Puerto Rico">Junta de Retiro del Gobierno de Puerto Rico</option>
+	<option value="Junta de Síndicos (UPR)">Junta de S&#237;ndicos (UPR)</option>
+	<option value="Junta del Centro Bancario Internacional">Junta del Centro Bancario Internacional</option>
+	<option value="Junta Financiera">Junta Financiera</option>
+	<option value="Junta Hipica">Junta Hipica</option>
+	<option value="Junta Interangencial para Combatir la Apropiación">Junta Interangencial para Combatir la Apropiaci&#243;n</option>
+	<option value="Junta Reglamentadora de Servicio Público">Junta Reglamentadora de Servicio P&#250;blico</option>
+	<option value="Junta Reguladora de Tasas de Interés">Junta Reguladora de Tasas de Inter&#233;s</option>
+	<option value="Junta Reguladora de Ventas a Plazos">Junta Reguladora de Ventas a Plazos</option>
+	<option value="Junta Revisora de Permisos y Uso de Terrenos">Junta Revisora de Permisos y Uso de Terrenos</option>
+	<option value="Negociado de Energía de Puerto Rico">Negociado de Energ&#237;a de Puerto Rico</option>
+	<option value="Negociado de Investigaciones Especiales">Negociado de Investigaciones Especiales</option>
+	<option value="Negociado de la Policía de Puerto Rico">Negociado de la Polic&#237;a de Puerto Rico</option>
+	<option value="Negociado de Telecomunicaciones">Negociado de Telecomunicaciones</option>
+	<option value="Negociado de Transporte y Otros Servicios Públicos de Puerto Rico">Negociado de Transporte y Otros Servicios P&#250;blicos de Puerto Rico</option>
+	<option value="Ofic. Coord. Gen. para el Fin. Socioe. y la Autogestión">Ofic. Coord. Gen. para el Fin. Socioe. y la Autogesti&#243;n</option>
+	<option value="Ofic. de Adm. y Transformación de los Recursos Humanos del Gobierno de Puerto Rico">Ofic. de Adm. y Transformaci&#243;n de los Recursos Humanos del Gobierno de Puerto Rico</option>
+	<option value="Ofic. del Comisionado de Instituciones Financieras">Ofic. del Comisionado de Instituciones Financieras</option>
+	<option value="Ofic. del Procurador de Personas con Impedimentos">Ofic. del Procurador de Personas con Impedimentos</option>
+	<option value="Ofic. Para Adm. De los Activos de la Extinta CRUV">Ofic. Para Adm. De los Activos de la Extinta CRUV</option>
+	<option value="Ofic. Para el Mejoramiento de las Escuelas Pública">Ofic. Para el Mejoramiento de las Escuelas P&#250;blica</option>
+	<option value="Ofic. Procuradora de las Personas de Edad Avanzada">Ofic. Procuradora de las Personas de Edad Avanzada</option>
+	<option value="Oficina de Administración de las Procuradurías">Oficina de Administraci&#243;n de las Procuradur&#237;as</option>
+	<option value="Oficina de Asuntos de la Juventud">Oficina de Asuntos de la Juventud</option>
+	<option value="Oficina de Asuntos Laborales">Oficina de Asuntos Laborales</option>
+	<option value="Oficina de Comunidades Especiales de P.R.">Oficina de Comunidades Especiales de P.R.</option>
+	<option value="Oficina de Control de Drogas de Puerto Rico">Oficina de Control de Drogas de Puerto Rico</option>
+	<option value="Oficina de Ética Gubernamental">Oficina de &#201;tica Gubernamental</option>
+	<option value="Oficina de Gerencia de Permisos">Oficina de Gerencia de Permisos</option>
+	<option value="Oficina de Gerencia y Presupuesto">Oficina de Gerencia y Presupuesto</option>
+	<option value="Oficina de la Industria Lechera">Oficina de la Industria Lechera</option>
+	<option value="Oficina de la Procuradora de las Mujeres">Oficina de la Procuradora de las Mujeres</option>
+	<option value="Oficina de la Procuradora del Paciente">Oficina de la Procuradora del Paciente</option>
+	<option value="Oficina de las Comunidades Especiales">Oficina de las Comunidades Especiales</option>
+	<option value="Oficina de Reglamentación y Certificación de Profeionales de la Salud">Oficina de Reglamentaci&#243;n y Certificaci&#243;n de Profeionales de la Salud</option>
+	<option value="Oficina de Servicios con Antelación al Juicio">Oficina de Servicios con Antelaci&#243;n al Juicio</option>
+	<option value="Oficina del Comisionado de Asuntos Municipales">Oficina del Comisionado de Asuntos Municipales</option>
+	<option value="Oficina del Comisionado de Seguros">Oficina del Comisionado de Seguros</option>
+	<option value="Oficina del Contralor">Oficina del Contralor</option>
+	<option value="Oficina del Contralor Electoral">Oficina del Contralor Electoral</option>
+	<option value="Oficina del Gobernador">Oficina del Gobernador</option>
+	<option value="Oficina del Inspector de Cooperativas de PR">Oficina del Inspector de Cooperativas de PR</option>
+	<option value="Oficina del Inspector General de Permisos">Oficina del Inspector General de Permisos</option>
+	<option value="Oficina del Inspector General de Puerto Rico">Oficina del Inspector General de Puerto Rico</option>
+	<option value="Oficina del Procurador del Veterano Puertorriqueño">Oficina del Procurador del Veterano Puertorrique&#241;o</option>
+	<option value="Oficina el Procurador del Ciudadano">Oficina el Procurador del Ciudadano</option>
+	<option value="Oficina Estatal de Conservación Histórica">Oficina Estatal de Conservaci&#243;n Hist&#243;rica</option>
+	<option value="Oficina Estatal de Política Pública Energética">Oficina Estatal de Pol&#237;tica P&#250;blica Energ&#233;tica</option>
+	<option value="Oficina para Coordinación de Ayuda y Servicio">Oficina para Coordinaci&#243;n de Ayuda y Servicio</option>
+	<option value="Oficina para el Desarrollo Comunal">Oficina para el Desarrollo Comunal</option>
+	<option value="Oficina para el Desarrollo Socioeconómico y Comunitario de Puerto Rico (ODSEC)">Oficina para el Desarrollo Socioecon&#243;mico y Comunitario de Puerto Rico (ODSEC)</option>
+	<option value="Oficina para el Financiamiento Socioeconomico">Oficina para el Financiamiento Socioeconomico</option>
+	<option value="Oficina para los Asuntos de la Vejez">Oficina para los Asuntos de la Vejez</option>
+	<option value="Panel sobre el Fiscal Especial Independiente">Panel sobre el Fiscal Especial Independiente</option>
+	<option value="Puerto Rico Statehood Commission">Puerto Rico Statehood Commission</option>
+	<option value="Registro Central de Cáncer">Registro Central de C&#225;ncer</option>
+	<option value="Sistema de Retiro para Maestros">Sistema de Retiro para Maestros</option>
+	<option value="Tribunal Examinador de Médicos">Tribunal Examinador de M&#233;dicos</option>
+
+</select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="txtStatus">Status</label>
+                                            <select name="txtStatus" id="txtStatus" class="form-control">
+	<option selected="selected" value="Activo">Activo</option>
+	<option value="Derogado">Derogado</option>
+	<option value="Todos">Todos</option>
+
+</select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <input type="submit" name="btnSearch" value="Buscar Reglamento" id="btnSearch" class="btn-search" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mensajes -->
+                    
+                    
+                    <span id="RecordCount" class="record-count"></span>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <h5>DETALLES</h5>
+                        <p>La Ley de Procedimiento Administrativo Uniforme (LPAU) de Puerto Rico establece el marco legal para la promulgación, adopción, enmienda y derogación de reglamentos en el Gobierno de Puerto Rico. Los reglamentos son normativas establecidas por las agencias gubernamentales para implementar y hacer cumplir las leyes.</p>
+                        <p>Para facilitar el acceso a estos reglamentos, se ha creado una herramienta de búsqueda en línea que permite a los usuarios consultar los reglamentos registrados en el Departamento de Estado. La búsqueda puede realizarse mediante diferentes criterios, como el número del reglamento, título del reglamento, agencia y estatus.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados de la búsqueda -->
+        
+
+        <!-- Footer -->
+        <footer class="text-center mt-5 py-4 bg-light">
+            <p>&copy; 2024 Búsqueda de Reglamentos. Todos los derechos reservados.</p>
+        </footer>
+    </form>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

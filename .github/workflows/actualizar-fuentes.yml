@@ -188,6 +188,11 @@ jobs:
           grep -v ": [0-9]* archivos$" data/fuentes/.actualizacion/estadisticas.txt | tail -30
           exit $st
 
+      - name: "Instituto de Estadísticas: índice de lo que hay dentro de cada ZIP nuevo"
+        id: zips
+        continue-on-error: true
+        run: python3 scripts/zip_miembros.py 2>&1 | tee data/fuentes/.actualizacion/zips.txt; exit ${PIPESTATUS[0]}
+
       - name: "Recetas de extracción: datos de los informes (Excel sin IA; PDF con Claude)"
         id: recetas
         continue-on-error: true
@@ -343,6 +348,7 @@ jobs:
           OCR: ${{ steps.ocr.outcome }}
           ORDENES: ${{ steps.ordenes.outcome }}
           ESTADISTICAS: ${{ steps.estadisticas.outcome }}
+          ZIPS: ${{ steps.zips.outcome }}
           RECETAS: ${{ steps.recetas.outcome }}
           PUBLICAR: ${{ steps.publicar.outcome }}
           SENADO: ${{ steps.senado.outcome }}
@@ -365,6 +371,7 @@ jobs:
           [ "$SENADO" = "failure" ] && fallas="$fallas\n- El Senado (senado.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario), o no se pudo bajar algún PDF de sesión (se vuelve a intentar en la próxima revisión)."
           [ "$CAMARA_CAL" = "failure" ] && fallas="$fallas\n- La Cámara (camara.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario)."
           [ "$ESTADISTICAS" = "failure" ] && fallas="$fallas\n- El sitio del Instituto de Estadísticas (estadisticas.pr.gov) no respondió o cambió su formato (se conservan los archivos que ya estaban)."
+          [ "$ZIPS" = "failure" ] && fallas="$fallas\n- No se pudo abrir algún ZIP nuevo del Instituto de Estadísticas (scripts/zip_miembros.py); se conserva el índice que ya estaba."
           [ "$RECETAS" = "failure" ] && fallas="$fallas\n- No se pudieron leer los datos de los informes con las recetas de extracción (no se publicó ningún dato nuevo de los informes)."
           [ "$PUBLICAR" = "failure" ] && fallas="$fallas\n- No se pudo publicar sola la actualización (¿protección de la rama main?). La PR quedó abierta: se puede fusionar a mano."
           [ "$GENERAR" = "failure" ] && fallas="$fallas\n- No se pudo generar la migración."

@@ -1,20 +1,14 @@
-import re, urllib.request, html
+import re, urllib.request, os
 UA = {"User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)"}
-def get(u, data=None, h=None):
-    try:
-        r = urllib.request.urlopen(urllib.request.Request(u, data=data, headers={**UA, **(h or {})}), timeout=40)
-        return r.status, r.geturl(), r.read().decode("utf-8", "replace")
-    except Exception as e:
-        return getattr(e, "code", str(e)), u, ""
-s, f, t = get("https://senado.pr.gov/nombramientos")
-i = t.find("function loadTabla"); print("JSINLINE", t[i-200:i+2500] if i >= 0 else "no")
-for src in re.findall(r'<script[^>]*src="([^"]+)"', t):
-    print("SRC", src)
-    if src.startswith("http") and "senado" not in src: continue
-    u = src if src.startswith("http") else "https://senado.pr.gov" + ("" if src.startswith("/") else "/") + src
-    s, f, js = get(u); i = js.find("loadTabla")
-    if i >= 0: print("JS", u); print(js[max(0,i-300):i+3000])
-for u in ["https://sutra.oslpr.org/medidas?num_medida=NM&per_page=50", "https://sutra.oslpr.org/medidas?num_medida=NM0001&per_page=50", "https://sutra.oslpr.org/medidas?frase_titulo=como&num_medida=NM&per_page=50&page=2"]:
-    s, f, t = get(u); x = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S))))
-    print("==", u, s, re.findall(r"\d+ al \d+ de \d+ records", x), re.findall(r"Medida: (\w+)", x)[:60])
-    print("   LINKS", sorted(set(re.findall(r'href="([^"]*page=[^"]*)"', t)))[:8])
+os.makedirs("sondeo-html", exist_ok=True)
+def get(u):
+    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read().decode("utf-8", "replace")
+t = get("https://sutra.oslpr.org/medidas?num_medida=NM&per_page=50&page=11"); open("sondeo-html/lista11.html", "w").write(t)
+t = get("https://sutra.oslpr.org/medidas?num_medida=NM&per_page=50"); open("sondeo-html/lista1.html", "w").write(t)
+ids = re.findall(r'href="/medidas/(\d+)"', t)
+t11 = open("sondeo-html/lista11.html").read(); ids += re.findall(r'href="/medidas/(\d+)"', t11)
+for i in ids[:12] + ids[-6:]:
+    open(f"sondeo-html/{i}.html", "w").write(get(f"https://sutra.oslpr.org/medidas/{i}"))
+open("sondeo-html/senado-api0.html", "w").write(get("https://senado.pr.gov/api/loadTabla/nominaciones_gob/0?"))
+open("sondeo-html/senado-api41.html", "w").write(get("https://senado.pr.gov/api/loadTabla/nominaciones_gob/41?"))
+print("ok", len(ids))

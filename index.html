@@ -1025,12 +1025,15 @@ body.eco-open { overflow: hidden; }
 .zv-t table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .zv-t th, .zv-t td { border: 1px solid var(--rule2); padding: 4px 8px; white-space: nowrap; text-align: right; }
 .zv-t th { position: sticky; top: 0; background: var(--paper); font-weight: 600; z-index: 1; } .zv-t th small { display: block; color: var(--muted); font-weight: 400; }
-.zv-t .zvn { position: sticky; left: 0; background: var(--paper); color: var(--muted); font-weight: 400; z-index: 2; }
-.zv-t .zvcol, .zv-t .zvrow td { background: rgba(255, 205, 0, .12); } .zv-t th.zvhit { background: rgba(255, 205, 0, .35); }
-.zv-t td.zvhit { background: rgba(255, 205, 0, .45); box-shadow: inset 0 0 0 2px rgba(224, 168, 0, .95); font-weight: 700; }
+.zv-t .zvn { position: sticky; left: 0; width: 44px; min-width: 44px; box-sizing: border-box; background: var(--paper); color: var(--muted); font-weight: 400; z-index: 2; }
+.zv-t .zvk { position: sticky; left: 44px; background: var(--paper); z-index: 2; text-align: left; } .zv-t .zvhd th { z-index: 3; } .zv-t .zvhd th.zvn, .zv-t .zvhd th.zvk { z-index: 4; }
+.zv-t .zvcol, .zv-t .zvrow td, .zv-t .zvrow th { background: linear-gradient(rgba(255, 205, 0, .14), rgba(255, 205, 0, .14)) var(--card); }
+.zv-t .zvrow .zvk, .zv-t .zvrow .zvn { background: linear-gradient(rgba(255, 205, 0, .14), rgba(255, 205, 0, .14)) var(--paper); }
+.zv-t th.zvhit { background: linear-gradient(rgba(255, 205, 0, .4), rgba(255, 205, 0, .4)) var(--paper); }
+.zv-t td.zvhit { background: linear-gradient(rgba(255, 205, 0, .45), rgba(255, 205, 0, .45)) var(--card); box-shadow: inset 0 0 0 2px rgba(224, 168, 0, .95); font-weight: 700; }
 .zv-l { margin: 6px 0 2px; font-size: 13px; } .zv-l summary { cursor: pointer; color: var(--ink2); }
 .zv-l ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.zv-l li { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .zv-l li span { min-width: 0; overflow-wrap: anywhere; } .zv-l small { color: var(--muted); }
+.zv-l li, .fu-files .zv-l li { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; text-align: left; padding: 4px 0 4px 10px; border-top: 0; border-left: 2px solid var(--rule2); } .zv-l li span { min-width: 0; overflow-wrap: anywhere; } .zv-l small { color: var(--muted); }
 .zvbusy { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 320; background: var(--ink); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
 /* ⓘ junto a cada número: abre el documento de donde sale, en la página y el lugar exactos */
 .srci { position: relative; display: inline-grid; place-items: center; width: 17px; height: 17px; padding: 0; margin: 0 0 0 6px; border: 1.5px solid currentColor; border-radius: 50%; background: none; color: var(--muted); font: italic 700 11px/1 Georgia, serif; cursor: pointer; vertical-align: 2px; flex: none; }
@@ -2907,13 +2910,13 @@ html.sen-lock { overflow: hidden; }
         if (ci >= 0) { cols.push(0); for (var c = Math.max(1, ci - 6); c <= Math.min(maxC - 1, ci + 6); c++) cols.push(c); }
         else for (var c2 = 0; c2 < Math.min(maxC, 40); c2++) cols.push(c2);
         part = r0 > 1 || r1 < R.length - 1 || cols.length < maxC;
-        var th = '<tr><th class="zvn"></th>' + cols.map(function (c) { return '<th' + (c === ci ? ' class="zvhit"' : '') + '><small>' + colName(c) + '</small>' + esc(String(R[0] && R[0][c] != null ? R[0][c] : "")) + '</th>'; }).join("") + '</tr>';
+        var th = '<tr class="zvhd"><th class="zvn"></th>' + cols.map(function (c) { return '<th' + (c === ci ? ' class="zvhit"' : c === 0 ? ' class="zvk"' : '') + '><small>' + colName(c) + '</small>' + esc(String(R[0] && R[0][c] != null ? R[0][c] : "")) + '</th>'; }).join("") + '</tr>';
         var tb = "";
         for (var r = r0; r <= r1; r++) {
           var row = R[r] || [];
           tb += '<tr' + (r === ri ? ' class="zvrow"' : '') + '><th class="zvn">' + (r + 1) + '</th>' + cols.map(function (c) {
             var v = row[c]; v = c === 0 ? per(v) : v; var s = typeof v === "number" ? v.toLocaleString(NL(), { maximumFractionDigits: 4 }) : String(v == null ? "" : v);
-            return '<td' + (r === ri && c === ci ? ' class="zvhit" id="zvhit"' : c === ci ? ' class="zvcol"' : '') + '>' + esc(s) + '</td>'; }).join("") + '</tr>';
+            return '<td' + (r === ri && c === ci ? ' class="zvhit" id="zvhit"' : c === ci ? ' class="zvcol"' : c === 0 ? ' class="zvk"' : '') + '>' + esc(s) + '</td>'; }).join("") + '</tr>';
         }
         o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(m.title) + '</h3><small>' + esc(tt("zvFrom", { z: m.zipFile || "" })) + ' · ' + esc(file) + (m.h ? ' · SHA-256 ' + esc(m.h.slice(0, 12)) : '') + '</small></div><div class="docb"><button type="button" class="btn sm pri" data-zvdl>' + esc(tt("zvDl")) + '</button>' + (m.original ? '<a class="btn sm" href="' + esc(m.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a>' : '') + '<button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div>' +
           '<div class="zv-b">' + (names.length > 1 ? '<p class="zv-tabs">' + esc(tt("zvSheet")) + ': ' + names.map(function (n) { return '<button type="button" class="btn sm' + (n === cur ? ' pri' : '') + '" data-zvs="' + esc(n) + '">' + esc(n) + '</button>'; }).join(" ") + '</p>' : '') +
@@ -5749,8 +5752,8 @@ function openHx(kind, from, opts) {
         return '<li><b>' + esc(f.file_name || f.original_url.split("/").pop()) + '</b>' + (f.period_end ? ' <small>' + esc(tt("fuHist")) + ': ' + esc(fmtDate(f.period_start || f.period_end)) + (f.period_start && f.period_end && f.period_start !== f.period_end ? tt("rangeTo") + esc(fmtDate(f.period_end)) : '') + '</small>' : '') +
           (f.note && /^Inconsistencia/.test(f.note) ? '<small class="fu-warn">' + esc(f.note) + '</small>' : '') +
           (f.copied_at ? '<small>' + esc(tt("fuCopied", { d: fmtDate(f.copied_at.slice(0, 10)), h: f.sha256.slice(0, 12) })) + '</small>' : '') +
-          (p.zidx && p.zidx.zips && p.zidx.zips[f.storage_path] ? ZIPV.listHtml(p.zidx.zips[f.storage_path].miembros, i) : '') +
-          '<span class="docb">' + (pdf ? '<button type="button" class="btn sm pri" data-fudv="' + i + '">' + esc(tt("fuView")) + '</button>' : '') + (u ? '<a class="btn sm" href="' + esc(u) + '" download="' + esc(f.file_name || f.storage_path.split("/").pop()) + '" target="_blank" rel="noopener">' + esc(tt("fuDl")) + '</a>' : '') + '<a class="btn sm" href="' + esc(f.original_url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></span></li>';
+          '<span class="docb">' + (pdf ? '<button type="button" class="btn sm pri" data-fudv="' + i + '">' + esc(tt("fuView")) + '</button>' : '') + (u ? '<a class="btn sm" href="' + esc(u) + '" download="' + esc(f.file_name || f.storage_path.split("/").pop()) + '" target="_blank" rel="noopener">' + esc(tt("fuDl")) + '</a>' : '') + '<a class="btn sm" href="' + esc(f.original_url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></span>' +
+          (p.zidx && p.zidx.zips && p.zidx.zips[f.storage_path] ? ZIPV.listHtml(p.zidx.zips[f.storage_path].miembros, i) : '') + '</li>';
       }).join("") + '</ul>' + (p.files.length > lim ? '<p class="note">' + esc(tt("fuFilesMore", { n: N(p.files.length - lim) })) + ' <button type="button" class="btn sm" data-fufm>' + esc(tt("fuFilesShow", { n: N(Math.min(50, p.files.length - lim)) })) + '</button></p>' : '');
     }
     function fileUrl(f) { return f.storage_path ? BateySupabase.config.docs + "/" + f.storage_path.split("/").map(encodeURIComponent).join("/") : null; }

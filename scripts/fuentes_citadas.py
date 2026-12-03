@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Fuentes que cita la app (fuera del inventario del Instituto), para el repertorio conjunto.
 
-Recorre data/data.js en las secciones indicadas (paso 1: Estructura = organigrama, gabinete,
-jueces del Supremo y cronología económica), junta cada fuente citada (URL + título) con la
+Recorre data/data.js en las secciones indicadas (Estructura: organigrama, gabinete, jueces del
+Supremo y cronología económica; Gobierno: gobernantes, eventos, ayudas, legisladores, alcaldías,
+votaciones, leyes y comisionados), junta cada fuente citada (URL + título) con la
 entidad que la PRODUCE y, para los documentos oficiales o de dominio público (PDF, Excel,
 CSV, ZIP o informes del gobierno federal), baja una copia y calcula su huella SHA-256.
 Las noticias y las páginas web quedan solo como enlace (no se copian: derechos de autor).
@@ -25,7 +26,10 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; Borinquen-investigacion-civica)"}
 MAX_BYTES = 200 * 1024 * 1024
 
 # Dónde se cita cada sección de data/data.js (clave de PR_DATA → lugar en la app)
-SECCIONES = {"org": "estructura/organigrama", "cabinet": "estructura/gabinete", "indicators": "estructura/cronologia"}
+SECCIONES = {"org": ["estructura/organigrama"], "cabinet": ["estructura/gabinete"], "indicators": ["estructura/cronologia"],
+             "governors": ["gobierno/gobernantes", "estructura/cronologia"], "events": ["estructura/cronologia"], "aid": ["estructura/cronologia"],
+             "members": ["gobierno/legisladores"], "legislature": ["gobierno/legisladores"], "mayors": ["gobierno/alcaldias"],
+             "senVotes": ["gobierno/votaciones"], "houseBills": ["gobierno/leyes"], "commissioners": ["gobierno/comisionados"]}
 
 # Entidades que no están en el repertorio del Instituto: (id, nombre, tipo, nodo del organigrama, relación)
 ENTIDADES = [
@@ -45,6 +49,25 @@ ENTIDADES = [
     ("endi", "El Nuevo Día", "medio", None, None),
     ("primerahora", "Primera Hora", "medio", None, None),
     ("radioisla", "Radio Isla", "medio", None, None),
+    ("sen", "Senado de Puerto Rico", "pr", "sen", "propia"),
+    ("cam", "Cámara de Representantes de Puerto Rico", "pr", "cam", "propia"),
+    ("osl", "Oficina de Servicios Legislativos (SUTRA)", "pr", "osl", "propia"),
+    ("fortaleza", "Oficina del Gobernador (La Fortaleza)", "pr", "gob", "propia"),
+    ("nga", "National Governors Association", "otro", None, None),
+    ("uscongreso", "Cámara de Representantes de EE. UU. (Oficina del Historiador y Bioguide)", "federal", None, None),
+    ("gao", "U.S. Government Accountability Office (GAO)", "federal", None, None),
+    ("fema", "Federal Emergency Management Agency (FEMA)", "federal", None, None),
+    ("jsf", "Junta de Supervisión y Administración Financiera (Ley PROMESA)", "federal", None, None),
+    ("casablanca", "Casa Blanca (archivo de la administración)", "federal", None, None),
+    ("doe", "U.S. Department of Energy", "federal", None, None),
+    ("brookings", "Brookings Institution", "academico", None, None),
+    ("aclu", "American Civil Liberties Union (ACLU)", "otro", None, None),
+    ("electionspr", "Elections in Puerto Rico (electionspuertorico.org)", "otro", None, None),
+    ("ballotpedia", "Ballotpedia", "otro", None, None),
+    ("github-gist", "GitHub Gist (datos publicados por terceros)", "otro", None, None),
+    ("pbs", "PBS", "medio", None, None),
+    ("cnn", "CNN", "medio", None, None),
+    ("nbc", "NBC News", "medio", None, None),
 ]
 
 # URL → entidad que produce el documento (primera regla que cuadra)
@@ -55,9 +78,15 @@ REGLAS = [
     (r"centropr\.hunter\.cuny\.edu", "centropr"), (r"wikipedia\.org", "wikipedia"), (r"topuertorico\.org", "topuertorico"),
     (r"censusdepth\.com", "censusdepth"), (r"github\.com/datasets", "github-datasets"), (r"noticel\.com", "noticel"),
     (r"metro\.pr", "metro"), (r"elnuevodia\.com", "endi"), (r"primerahora\.com", "primerahora"), (r"radioisla\.tv", "radioisla"),
+    (r"senado\.pr\.gov", "sen"), (r"camara\.pr\.gov", "cam"), (r"sutra\.oslpr\.org", "osl"), (r"fortaleza\.pr\.gov", "fortaleza"),
+    (r"bvirtualogp\.pr\.gov", "ogp"), (r"puertoricobonds\.pr\.gov", "aafaf"), (r"ceepur\.org", "cee"), (r"oversightboard\.pr\.gov", "jsf"),
+    (r"nga\.org", "nga"), (r"(bioguide\.congress\.gov|congress\.gov|house\.gov)", "uscongreso"), (r"gao\.gov", "gao"), (r"fema\.gov", "fema"),
+    (r"whitehouse\.archives\.gov", "casablanca"), (r"energy\.gov", "doe"), (r"brookings\.edu", "brookings"), (r"aclu\.org", "aclu"),
+    (r"electionspuertorico\.org", "electionspr"), (r"ballotpedia\.org", "ballotpedia"), (r"gist\.github\.com", "github-gist"),
+    (r"pbs\.org", "pbs"), (r"cnn\.com", "cnn"), (r"nbcnews\.com", "nbc"),
 ]
 MEDIOS = {e[0] for e in ENTIDADES if e[2] == "medio"}
-OFICIAL = {"ogp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census"}
+OFICIAL = {"ogp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "gao", "fema", "doe", "uscongreso"}
 DOC = re.compile(r"\.(pdf|xlsx?|csv|zip)$", re.I)
 
 def cita_id(url):
@@ -72,6 +101,8 @@ def cita_id(url):
     return "cita-" + s
 
 def entidad(url):
+    m = re.match(r"https?://web\.archive\.org/web/\d+[a-z_]*/(.+)$", url)  # copia archivada: cuenta quien publicó el original
+    if m: url = m.group(1)
     for pat, a in REGLAS:
         if re.search(pat, url): return a
     return None
@@ -96,9 +127,30 @@ def juntar(D):
             t = o.get("title") or o.get("t")
             if isinstance(u, str) and isinstance(t, str): add(u, t, lugar)
             for k, v in o.items():
+                if k in ("foto", "contacto"): continue  # fotos: ya en el repertorio (documentos de la app); contactos: abajo
                 if k == "pdf" and isinstance(v, str): add(v, "OGP – Estructura del Gobierno de Puerto Rico (organigrama oficial, PDF)", lugar)
                 elif isinstance(v, (dict, list)): walk(v, lugar)
-    for k, lugar in SECCIONES.items(): walk(D.get(k), lugar)
+    def add_all(url, titulo, lugares):
+        for l in lugares: add(url, titulo, l)
+    def walk_all(o, lugares):
+        for l in lugares: walk(o, l)
+    for k, lugares in SECCIONES.items(): walk_all(D.get(k), lugares)
+    # Enlaces sin título propio: perfiles y contactos oficiales, actas de votación, biografías
+    for key, M in (D.get("members") or {}).items():
+        cuerpo = "senador" if key.startswith("senate") else "representante"
+        for m in M.get("members", []):
+            if m.get("url"): add_all(m["url"], f"Perfil oficial de {cuerpo}: {m['name']} ({key.split('-')[1]})", SECCIONES["members"])
+            c = m.get("contacto") or {}
+            if c.get("u") and c["u"] != m.get("url"): add_all(c["u"], f"Contacto oficial: {m['name']}", SECCIONES["members"])
+    for v in (D.get("senVotes") or {}).get("list", []):
+        if v.get("u"): add_all(v["u"], f"Acta de votación del Senado: {v.get('m')}", SECCIONES["senVotes"])
+    for c in D.get("commissioners") or []:
+        if c.get("url"): add_all(c["url"], f"Biografía oficial: {c['name']}", SECCIONES["commissioners"])
+        for k, o in ((c.get("contacto") or {}).items()):
+            if isinstance(o, dict) and o.get("u"): add_all(o["u"], f"Contacto oficial ({k.upper()}): {c['name']}", SECCIONES["commissioners"])
+    for g in D.get("governors") or []:
+        c = g.get("contacto") or {}
+        if c.get("u"): add_all(c["u"], f"Contacto oficial de La Fortaleza ({g['name']})", SECCIONES["governors"])
     return list(out.values())
 
 def pedir(url):
@@ -140,7 +192,7 @@ def main():
                     x["nota"] = f"No se pudo bajar el {hoy}: {e}"; fallos += 1
         fuentes.append(x)
     fuentes.sort(key=lambda x: (x["entidad"], x["titulo"]))
-    json.dump({"generado": hoy, "secciones": SECCIONES,
+    json.dump({"generado": hoy, "secciones": {k: v[0] for k, v in SECCIONES.items()},
                "entidades": [dict(zip(("id", "nombre", "tipo", "nodo", "relacion"), e)) for e in ENTIDADES],
                "sin_entidad": sin, "fuentes": fuentes}, open(SAL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     docs = [{"producto": x["id"], "tipo": "citado", "url": x["url"], "archivo": x["ruta"].rsplit("/", 1)[-1], "ruta": x["ruta"],

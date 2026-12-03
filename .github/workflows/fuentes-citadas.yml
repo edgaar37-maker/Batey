@@ -1,0 +1,39 @@
+name: Fuentes citadas en la app
+
+# Repertorio conjunto: junta las fuentes que cita la app (data/data.js) con la entidad que las
+# produce y baja la copia de los documentos oficiales o de dominio público para calcular su huella
+# (scripts/fuentes_citadas.py). El resultado se sube como commit a la misma rama para revisarlo
+# en la PR. No usa secretos ni escribe en la base: la copia en R2 la hace documentos.yml al
+# fusionar en main. Corre a mano, o cuando una rama que no es main cambia el lector, este flujo
+# o data/data.js.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - scripts/fuentes_citadas.py
+      - .github/workflows/fuentes-citadas.yml
+      - data/data.js
+
+permissions:
+  contents: write
+
+concurrency:
+  group: citadas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  citadas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fuentes citadas y copia de los documentos oficiales
+        run: python3 scripts/fuentes_citadas.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Subir el resultado a la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/fuentes-citadas.json data/fuentes/documentos-citados.json
+          git commit -m "Fuentes citadas: entidades y huellas de los documentos oficiales" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

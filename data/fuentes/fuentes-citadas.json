@@ -1,0 +1,639 @@
+{
+ "generado": "2026-12-03",
+ "secciones": {
+  "org": "estructura/organigrama",
+  "cabinet": "estructura/gabinete",
+  "indicators": "estructura/cronologia"
+ },
+ "entidades": [
+  {
+   "id": "ogp",
+   "nombre": "Oficina de Gerencia y Presupuesto",
+   "tipo": "pr",
+   "nodo": "ogp",
+   "relacion": "propia"
+  },
+  {
+   "id": "aafaf",
+   "nombre": "Autoridad de Asesoría Financiera y Agencia Fiscal",
+   "tipo": "pr",
+   "nodo": "aafaf",
+   "relacion": "propia"
+  },
+  {
+   "id": "tsupremo",
+   "nombre": "Poder Judicial de Puerto Rico (Tribunal Supremo)",
+   "tipo": "pr",
+   "nodo": "sup",
+   "relacion": "propia"
+  },
+  {
+   "id": "crs",
+   "nombre": "Congressional Research Service (Biblioteca del Congreso)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "fred",
+   "nombre": "Banco de la Reserva Federal de St. Louis (FRED)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "bancomundial",
+   "nombre": "Banco Mundial",
+   "tipo": "internacional",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "centropr",
+   "nombre": "Centro de Estudios Puertorriqueños (Hunter College, CUNY)",
+   "tipo": "academico",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "wikipedia",
+   "nombre": "Wikipedia",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "topuertorico",
+   "nombre": "Welcome to Puerto Rico (topuertorico.org)",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "censusdepth",
+   "nombre": "CensusDepth",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "github-datasets",
+   "nombre": "Open Knowledge Foundation – datasets (GitHub)",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "noticel",
+   "nombre": "NotiCel",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "metro",
+   "nombre": "Metro Puerto Rico",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "endi",
+   "nombre": "El Nuevo Día",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "primerahora",
+   "nombre": "Primera Hora",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "radioisla",
+   "nombre": "Radio Isla",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  }
+ ],
+ "sin_entidad": [],
+ "fuentes": [
+  {
+   "id": "cita-zwrz5i",
+   "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Debt Management Policy and Reports/GPR-FY25-Debt-Affordability-Report.pdf",
+   "url_citada": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Debt%20Management%20Policy%20and%20Reports/GPR-FY25-Debt-Affordability-Report.pdf",
+   "titulo": "AAFAF – Debt Affordability Report FY2025 (GO and COFINA bonds, June 30, 2025)",
+   "entidad": "aafaf",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/aafaf/cita-zwrz5i-gpr-fy25-debt-affordability-report.pdf",
+   "formato": "pdf"
+  },
+  {
+   "id": "cita-8ahpxq",
+   "url": "https://docs.pr.gov/files/AAFAF/Press_Room/PRESENTATIONS AND EVENT PARTICIPATION/2025/Gov-of-PR-Fiscal-and-Econ-Update-Dic-2025.pdf",
+   "url_citada": "https://docs.pr.gov/files/AAFAF/Press_Room/PRESENTATIONS%20AND%20EVENT%20PARTICIPATION/2025/Gov-of-PR-Fiscal-and-Econ-Update-Dic-2025.pdf",
+   "titulo": "AAFAF – Fiscal and economic update, Dec. 2025 (debt after restructuring, slide 12)",
+   "entidad": "aafaf",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/aafaf/cita-8ahpxq-gov-of-pr-fiscal-and-econ-update-dic-2025.pdf",
+   "formato": "pdf"
+  },
+  {
+   "id": "cita-fdya8i",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PR",
+   "url_citada": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PR",
+   "titulo": "World Bank – Population, total",
+   "entidad": "bancomundial",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-f4zknl",
+   "url": "https://census.gov/library/stories/2025/05/puerto-rico-community-survey.html",
+   "url_citada": "https://census.gov/library/stories/2025/05/puerto-rico-community-survey.html",
+   "titulo": "U.S. Census Bureau – Puerto Rico Community Survey (2019-2023 5-year: $25,096)",
+   "entidad": "census",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-18rfqz5",
+   "url": "https://censusdepth.com/trends/states/puerto-rico/income",
+   "url_citada": "https://censusdepth.com/trends/states/puerto-rico/income",
+   "titulo": "Census Depth – ACS 5-year series for Puerto Rico",
+   "entidad": "censusdepth",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-l5bmnv",
+   "url": "https://centropr.hunter.cuny.edu/reports/pervasive-poverty-in-puerto-rico/",
+   "url_citada": "https://centropr.hunter.cuny.edu/reports/pervasive-poverty-in-puerto-rico/",
+   "titulo": "Hunter College Centro – Pervasive Poverty in Puerto Rico (2017-2021 5-year: $21,967)",
+   "entidad": "centropr",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-16zktau",
+   "url": "https://www.everycrsreport.com/files/2026-10-20_R49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
+   "url_citada": "https://www.everycrsreport.com/files/2026-10-20_R49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
+   "titulo": "Congressional Research Service – PREPA: History and Finances (R49489, Oct. 2026)",
+   "entidad": "crs",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/crs/cita-16zktau-2026-10-20_r49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
+   "formato": "html"
+  },
+  {
+   "id": "cita-18grfq7",
+   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-el-secretario-de-correccion-y-rehabilitacion/",
+   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-el-secretario-de-correccion-y-rehabilitacion/",
+   "titulo": "El Nuevo Día – Corrections Secretary resigns",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1c989ix",
+   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-la-secretaria-de-la-familia-suzanne-roig/",
+   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-la-secretaria-de-la-familia-suzanne-roig/",
+   "titulo": "El Nuevo Día – Family Secretary Suzanne Roig resigns",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-10lrr4e",
+   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/hiram-torres-montalvo-presenta-su-renuncia-como-secretario-del-daco/",
+   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/hiram-torres-montalvo-presenta-su-renuncia-como-secretario-del-daco/",
+   "titulo": "El Nuevo Día – Hiram Torres Montalvo presenta su renuncia como secretario del DACO (Oct. 2026)",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1e3khft",
+   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-nombra-nuevo-subsecretario-de-la-gobernacion/",
+   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-nombra-nuevo-subsecretario-de-la-gobernacion/",
+   "titulo": "El Nuevo Día – Jenniffer González nombra nuevo subsecretario de la Gobernación (Aug. 17, 2026)",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-pf5at5",
+   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-designa-a-norma-burgos-como-nueva-secretaria-de-la-gobernacion/",
+   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-designa-a-norma-burgos-como-nueva-secretaria-de-la-gobernacion/",
+   "titulo": "El Nuevo Día – Norma Burgos named Secretary of the Governorship",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-yhbciv",
+   "url": "https://fred.stlouisfed.org/series/LAUST720000000000006A",
+   "url_citada": "https://fred.stlouisfed.org/series/LAUST720000000000006A",
+   "titulo": "FRED / BLS – Civilian labor force in Puerto Rico (LAUST720000000000006A)",
+   "entidad": "fred",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-11sx4cm",
+   "url": "https://fred.stlouisfed.org/series/LAUST720000000000003A",
+   "url_citada": "https://fred.stlouisfed.org/series/LAUST720000000000003A",
+   "titulo": "FRED / BLS – Unemployment rate in Puerto Rico (LAUST720000000000003A)",
+   "entidad": "fred",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-ebqev4",
+   "url": "https://fred.stlouisfed.org/series/SPDYNTFRTINPRI",
+   "url_citada": "https://fred.stlouisfed.org/series/SPDYNTFRTINPRI",
+   "titulo": "FRED / World Bank – Fertility rate, total (births per woman)",
+   "entidad": "fred",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-y8i5rk",
+   "url": "https://fred.stlouisfed.org/series/NYGDPPCAPCDPRI",
+   "url_citada": "https://fred.stlouisfed.org/series/NYGDPPCAPCDPRI",
+   "titulo": "FRED / World Bank – GDP per capita, current U.S. dollars",
+   "entidad": "fred",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-ycx7gx",
+   "url": "https://fred.stlouisfed.org/series/SPDYNLE00INPRI",
+   "url_citada": "https://fred.stlouisfed.org/series/SPDYNLE00INPRI",
+   "titulo": "FRED / World Bank – Life expectancy at birth, total",
+   "entidad": "fred",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-17trbk7",
+   "url": "https://fred.stlouisfed.org/series/SPPOP65UPTOZSPRI",
+   "url_citada": "https://fred.stlouisfed.org/series/SPPOP65UPTOZSPRI",
+   "titulo": "FRED / World Bank – Population ages 65 and above (% of total)",
+   "entidad": "fred",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1hktdls",
+   "url": "https://github.com/datasets/population",
+   "url_citada": "https://github.com/datasets/population",
+   "titulo": "World Bank – Population, total (SP.POP.TOTL), via the open datasets/population copy",
+   "entidad": "github-datasets",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1wlbwph",
+   "url": "https://www.estadisticas.pr.gov/en-us/blogposts/acelerado-el-ritmo-del-envejecimiento-poblacional-en-puerto-rico",
+   "url_citada": "https://www.estadisticas.pr.gov/en-us/blogposts/acelerado-el-ritmo-del-envejecimiento-poblacional-en-puerto-rico",
+   "titulo": "Puerto Rico Statistics Institute – 2010 and 2020 decennial censuses",
+   "entidad": "inst",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1xmxooc",
+   "url": "https://www.estadisticas.pr.gov/en-us/productos/estadisticas-de-puestos-ocupados-en-el-gobierno",
+   "url_citada": "https://www.estadisticas.pr.gov/en-us/productos/estadisticas-de-puestos-ocupados-en-el-gobierno",
+   "titulo": "Statistics Institute – Occupied positions in government (monthly files by agency)",
+   "entidad": "inst",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-9j792i",
+   "url": "https://docs.pr.gov/files/JR/DOCUMENTACIÓN/Estados_Financieros/PRGERS_GASB73_FY 2024-2025.pdf",
+   "url_citada": "https://docs.pr.gov/files/JR/DOCUMENTACI%C3%93N/Estados_Financieros/PRGERS_GASB73_FY%202024-2025.pdf",
+   "titulo": "Retirement Board – ERS GASB 73 report, FY2024-25",
+   "entidad": "jretiro",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/jretiro/cita-9j792i-prgers_gasb73_fy-2024-2025.pdf",
+   "formato": "pdf"
+  },
+  {
+   "id": "cita-1xnpip7",
+   "url": "https://www.metro.pr/noticias/2025/08/10/vilmarie-pena-davila-se-convierte-en-la-nueva-alcaldesa-de-gurabo/",
+   "url_citada": "https://www.metro.pr/noticias/2025/08/10/vilmarie-pena-davila-se-convierte-en-la-nueva-alcaldesa-de-gurabo/",
+   "titulo": "Metro PR – Vilmarie Peña Dávila se convierte en la nueva alcaldesa de Gurabo (Aug. 10, 2025)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-s7w84s",
+   "url": "https://www.metro.pr/noticias/2026/06/15/gobernadora-nombra-a-carlos-rios-pierluisi-para-dirigir-el-ddec-tras-la-salida-de-sebastian-negron/",
+   "url_citada": "https://www.metro.pr/noticias/2026/06/15/gobernadora-nombra-a-carlos-rios-pierluisi-para-dirigir-el-ddec-tras-la-salida-de-sebastian-negron/",
+   "titulo": "Metro Puerto Rico – Carlos Ríos Pierluisi named to lead DDEC",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-dljj0d",
+   "url": "https://www.metro.pr/noticias/2026/03/19/maite-oronoz-no-tengo-ningun-plan-de-retirarme-de-mi-posicion/",
+   "url_citada": "https://www.metro.pr/noticias/2026/03/19/maite-oronoz-no-tengo-ningun-plan-de-retirarme-de-mi-posicion/",
+   "titulo": "Metro Puerto Rico – Maite Oronoz: \"I have no plans to retire\" (Mar. 19, 2026)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1qlq5dj",
+   "url": "https://www.metro.pr/noticias/2026/05/11/senado-confirma-a-luis-augusto-martinez-roman-como-secretario-de-la-vivienda/",
+   "url_citada": "https://www.metro.pr/noticias/2026/05/11/senado-confirma-a-luis-augusto-martinez-roman-como-secretario-de-la-vivienda/",
+   "titulo": "Metro Puerto Rico – Senate confirms Luis Augusto Martínez Román (Housing)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1apz54a",
+   "url": "https://www.metro.pr/noticias/2026/08/17/ya-nombro-la-gobernadora-jenniffer-gonzalez-al-nuevo-subsecretario-de-la-gobernacion/",
+   "url_citada": "https://www.metro.pr/noticias/2026/08/17/ya-nombro-la-gobernadora-jenniffer-gonzalez-al-nuevo-subsecretario-de-la-gobernacion/",
+   "titulo": "Metro Puerto Rico – Subsecretary of the Governorship (Aug. 17, 2026)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1ugxine",
+   "url": "https://www.metro.pr/noticias/2025/01/02/quienes-forman-parte-del-gabinete-gubernamental-de-jenniffer-gonzalez-colon/",
+   "url_citada": "https://www.metro.pr/noticias/2025/01/02/quienes-forman-parte-del-gabinete-gubernamental-de-jenniffer-gonzalez-colon/",
+   "titulo": "Metro Puerto Rico – Who is in Jenniffer González's cabinet (Jan. 2, 2025)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-11g64ip",
+   "url": "https://www.metro.pr/noticias/2016/02/12/maite-oronoz-presidira-tribunal-supremo-p-r",
+   "url_citada": "https://www.metro.pr/noticias/2016/02/12/maite-oronoz-presidira-tribunal-supremo-p-r",
+   "titulo": "Metro: Oronoz presidirá el Tribunal Supremo (12 feb. 2016)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1xhwggg",
+   "url": "https://noticel.com/en/?p=965972",
+   "url_citada": "https://noticel.com/en/?p=965972",
+   "titulo": "NotiCel – Gobernadora remueve a Rodríguez Erazo como secretaria de DACO (Dec. 2025)",
+   "entidad": "noticel",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-wtw0a2",
+   "url": "https://noticel.com/en/noticias/gobierno/20260121/sigue-achicandose-la-nomina-gubernamental/",
+   "url_citada": "https://noticel.com/en/noticias/gobierno/20260121/sigue-achicandose-la-nomina-gubernamental/",
+   "titulo": "NotiCel – Government payroll keeps shrinking (Jan. 21, 2026)",
+   "entidad": "noticel",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1ufv7jo",
+   "url": "https://www.noticel.com/tribunales/ahora/20250206/juramentan-a-sus-puestos-los-jueces-asociados-camille-rivera-y-raul-candelario",
+   "url_citada": "https://www.noticel.com/tribunales/ahora/20250206/juramentan-a-sus-puestos-los-jueces-asociados-camille-rivera-y-raul-candelario",
+   "titulo": "NotiCel: juramentan Camille Rivera y Raúl Candelario (6 feb. 2025)",
+   "entidad": "noticel",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1ijk8e7",
+   "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Fondo-General-por-Agencia-IPF.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Fondo-General-por-Agencia-IPF.pdf",
+   "titulo": "OGP – Approved budget FY2027, General Fund by agency (PDF)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/ogp/cita-1ijk8e7-fy27-fondo-general-por-agencia-ipf.pdf",
+   "formato": "pdf"
+  },
+  {
+   "id": "cita-l88hlv",
+   "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-por-Agencia-IPF.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-por-Agencia-IPF.pdf",
+   "titulo": "OGP – Approved budget FY2027, consolidated by agency (PDF)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/ogp/cita-l88hlv-fy27-consolidado-por-agencia-ipf.pdf",
+   "formato": "pdf"
+  },
+  {
+   "id": "cita-yx9w9t",
+   "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Fondos-Federales-por-Agencia-IPF.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Fondos-Federales-por-Agencia-IPF.pdf",
+   "titulo": "OGP – Approved budget FY2027, federal funds by agency (PDF)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/ogp/cita-yx9w9t-fy27-fondos-federales-por-agencia-ipf.pdf",
+   "formato": "pdf"
+  },
+  {
+   "id": "cita-1qrgk44",
+   "url": "https://docs.pr.gov/files/OGP/Aprobado-2025-2026/-Estructura-GPR.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Aprobado-2025-2026/-Estructura-GPR.pdf",
+   "titulo": "OGP – Estructura del Gobierno de Puerto Rico (organigrama oficial, PDF)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama",
+    "estructura/gabinete"
+   ],
+   "ruta": "citadas/ogp/cita-1qrgk44-estructura-gpr.pdf",
+   "formato": "pdf"
+  },
+  {
+   "id": "cita-xcdsu3",
+   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/confirman-titulares-de-daco-prits-y-agricultura/",
+   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/confirman-titulares-de-daco-prits-y-agricultura/",
+   "titulo": "Primera Hora – Confirman titulares de DACO, PRITS y Agricultura",
+   "entidad": "primerahora",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1fq0gh1",
+   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/gobernadora-designa-nueva-secretaria-del-trabajo/",
+   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/gobernadora-designa-nueva-secretaria-del-trabajo/",
+   "titulo": "Primera Hora – Governor names new Labor Secretary",
+   "entidad": "primerahora",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1w1ys18",
+   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/renuncia-el-secretario-de-correccion-francisco-a-quinones-rivera/",
+   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/renuncia-el-secretario-de-correccion-francisco-a-quinones-rivera/",
+   "titulo": "Primera Hora – Renuncia el secretario de Corrección Francisco A. Quiñones Rivera",
+   "entidad": "primerahora",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1enlk1q",
+   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/senado-confirma-a-secretarias-de-estado-trabajo-y-justicia/",
+   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/senado-confirma-a-secretarias-de-estado-trabajo-y-justicia/",
+   "titulo": "Primera Hora – Senado confirma a secretarias de Estado, Trabajo y Justicia",
+   "entidad": "primerahora",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-97uq3h",
+   "url": "https://radioisla.tv/gobernadora-completa-sus-nombramientos-al-gabinete/",
+   "url_citada": "https://radioisla.tv/gobernadora-completa-sus-nombramientos-al-gabinete/",
+   "titulo": "Radio Isla – Governor completes her cabinet appointments",
+   "entidad": "radioisla",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-tjyipv",
+   "url": "https://www.topuertorico.org/censo/age.shtml",
+   "url_citada": "https://www.topuertorico.org/censo/age.shtml",
+   "titulo": "1990 Census of Puerto Rico, Summary Population and Housing Characteristics (Table 1, Age: 1990)",
+   "entidad": "topuertorico",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-vhorc5",
+   "url": "https://poderjudicial.pr/tribunal-supremo/decisiones-del-tribunal-supremo/decisiones-del-tribunal-supremo-2026/",
+   "url_citada": "https://poderjudicial.pr/tribunal-supremo/decisiones-del-tribunal-supremo/decisiones-del-tribunal-supremo-2026/",
+   "titulo": "Poder Judicial: decisiones del Tribunal Supremo 2026",
+   "entidad": "tsupremo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-fohxp2",
+   "url": "https://poderjudicial.pr/Documentos/Mensajes/Mensaje-ACP-Juramento-Juez-Asociado-2016.pdf",
+   "url_citada": "https://poderjudicial.pr/Documentos/Mensajes/Mensaje-ACP-Juramento-Juez-Asociado-2016.pdf",
+   "titulo": "Poder Judicial: mensaje de juramento del juez Colón Pérez (31 ago. 2016)",
+   "entidad": "tsupremo",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/tsupremo/cita-fohxp2-mensaje-acp-juramento-juez-asociado-2016.pdf",
+   "formato": "pdf"
+  },
+  {
+   "id": "cita-1rqd7p5",
+   "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/Supreme_Court_of_Puerto_Rico",
+   "titulo": "Wikipedia: Supreme Court of Puerto Rico (fechas y edades de retiro)",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  }
+ ]
+}

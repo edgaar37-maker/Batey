@@ -531,7 +531,7 @@
   // Datos extraídos de los informes con las recetas de extracción (solo los publicados): de la base;
   // si no responde, de data/fuentes/datos-extraidos.json (lo mismo que carga la migración).
   var datosCache = null;
-  var DATO_SEL = "id,recipe_id,field,org_node,value_num,period,product_id,original_url,page,locator,quote,method,model,note,reviewed,extraction_recipes(title,note)";
+  var DATO_SEL = "id,recipe_id,field,org_node,value_num,period,product_id,original_url,page,locator,quote,method,model,note,reviewed,extraction_recipes(title,note),source_files(storage_path,sha256,file_name)";
   function datos(fetchImpl) {
     if (datosCache) return datosCache;
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
@@ -543,7 +543,8 @@
         var R = {}; res[1].recetas.forEach(function (r) { R[r.id] = { title: r.titulo, note: r.nota }; });
         return res[0].valores.filter(function (v) { return v.estado === "publicado"; }).map(function (v) {
           return { id: v.id, recipe_id: v.receta, field: v.campo, org_node: v.entidad, value_num: v.valor, period: v.periodo, product_id: v.producto, original_url: v.url,
-            page: v.pagina, locator: v.ubicacion, quote: v.cita, method: v.metodo, model: v.modelo, note: v.nota, reviewed: v.revisado || null, extraction_recipes: R[v.receta] || null };
+            page: v.pagina, locator: v.ubicacion, quote: v.cita, method: v.metodo, model: v.modelo, note: v.nota, reviewed: v.revisado || null, extraction_recipes: R[v.receta] || null,
+            source_files: v.ruta ? { storage_path: v.ruta, sha256: v.sha256, file_name: v.archivo } : null };
         });
       });
     };

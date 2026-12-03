@@ -13,7 +13,10 @@ cada uno. Es incremental: un ZIP ya indexado con la misma huella no se vuelve a 
 
 Salida: data/fuentes/zip/<producto>.json
   {"producto": id, "zips": {<ruta del ZIP en R2>: {"sha256": huella del ZIP,
-     "miembros": [{"n": nombre dentro del ZIP, "b": bytes, "h": SHA-256}]}}}
+     "bytes": tamaño del ZIP, "miembros": [{"n": nombre dentro del ZIP, "b": bytes, "h": SHA-256,
+     "o": byte donde empiezan sus datos comprimidos, "c": bytes comprimidos, "m": método (0 o 8)}]}}}
+  Con o/c/m la página pide a R2 solo ese tramo (Range) y lo descomprime; si R2 no responde con 206,
+  baja el ZIP entero. En ambos casos comprueba la huella del archivo (h) antes de mostrarlo.
 
 Uso: python3 scripts/zip_miembros.py [--producto <id>] [--max <n ZIP nuevos>]
      (GitHub Actions: zip-miembros.yml y la revisión diaria; la nube de Claude no alcanza R2)
@@ -56,6 +59,18 @@ def bajar(d):
     return None
 
 
+def ubicacion(b, i):
+    """Dónde están los datos comprimidos del archivo dentro del ZIP: la página pide solo ese tramo
+    a R2 (petición Range) en vez del ZIP entero. o: byte donde empiezan, c: bytes comprimidos,
+    m: método (0 sin comprimir, 8 deflate)."""
+    o = i.header_offset
+    if b[o:o + 4] != b"PK\x03\x04":
+        return {}
+    n = int.from_bytes(b[o + 26:o + 28], "little")
+    e = int.from_bytes(b[o + 28:o + 30], "little")
+    return {"o": o + 30 + n + e, "c": i.compress_size, "m": i.compress_type}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--producto")
@@ -74,7 +89,7 @@ def main():
         cambio = False
         for d in lista:
             ya = idx["zips"].get(d["ruta"])
-            if ya and ya.get("sha256") == d["sha256"]:
+            if ya and ya.get("sha256") == d["sha256"] and all("o" in m for m in ya["miembros"]):
                 continue
             if a.max and nuevos >= a.max:
                 break
@@ -84,13 +99,13 @@ def main():
                 continue
             try:
                 z = zipfile.ZipFile(io.BytesIO(b))
-                ms = [{"n": i.filename, "b": i.file_size, "h": hashlib.sha256(z.read(i)).hexdigest()}
+                ms = [dict({"n": i.filename, "b": i.file_size, "h": hashlib.sha256(z.read(i)).hexdigest()}, **ubicacion(b, i))
                       for i in z.infolist() if not i.is_dir()]
             except (zipfile.BadZipFile, NotImplementedError, RuntimeError) as e:
                 print(f"  ⚠️ {d['ruta']}: no se pudo abrir el ZIP ({e})")
                 fallas += 1
                 continue
-            idx["zips"][d["ruta"]] = {"sha256": d["sha256"], "miembros": ms}
+            idx["zips"][d["ruta"]] = {"sha256": d["sha256"], "bytes": len(b), "miembros": ms}
             nuevos += 1
             cambio = True
             print(f"  + {d['ruta']}: {len(ms)} archivos")

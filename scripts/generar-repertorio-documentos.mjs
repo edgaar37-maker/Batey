@@ -1,0 +1,113 @@
+// Repertorio conjunto, paso 2: los documentos que la app ya guarda en R2 (leyes, votaciones,
+// textos de medidas, órdenes ejecutivas y fotos oficiales) también aparecen en el repertorio,
+// agrupados por la entidad que los produce. Lee los inventarios data/fuentes/documentos-*.json
+// (los mismos que documentos.yml copia a R2) y genera una migración con:
+//   source_agencies  entidades nuevas (Senado, Cámara, OSL, La Fortaleza…)
+//   source_products  una colección por tipo de documento y entidad (origin 'citada', cited_in)
+//   source_files     cada documento, con la misma ruta en R2 y la misma huella
+// No baja nada ni cambia las tablas propias de cada documento (measure_documents, executive_orders…).
+// Uso: node scripts/generar-repertorio-documentos.mjs [migración.sql]
+import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = process.argv[2] || "supabase/migrations/20261203080000_repertorio_documentos_app.sql";
+const leer = (f) => JSON.parse(readFileSync(resolve(root, "data/fuentes", f), "utf8"));
+// Fecha de copia: el día en que la huella de cada documento entró al inventario (git blame de su línea
+// "sha256"); documentos.yml copia a R2 al fusionar ese inventario en main y verifica la huella.
+const desde = {};
+function fechas(f) {
+  const out = execFileSync("git", ["blame", "--line-porcelain", "data/fuentes/" + f], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
+  let t = null;
+  for (const l of out.split("\n")) {
+    if (l.startsWith("committer-time ")) t = +l.slice(15);
+    else if (l.startsWith("\t")) { const m = /"sha256": "([0-9a-f]{64})"/.exec(l); if (m && t) desde[m[1]] = new Date(t * 1000).toISOString().slice(0, 10); }
+  }
+}
+const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : Array.isArray(v) ? "array[" + v.map(q).join(", ") + "]::text[]" : "'" + String(v).replace(/'/g, "''") + "'";
+const rows = (a, f) => a.map((x) => "  (" + f(x).map(q).join(", ") + ")").join(",\n");
+
+const ENT = [
+  ["sen", "Senado de Puerto Rico", "pr", "sen", "propia"],
+  ["cam", "Cámara de Representantes de Puerto Rico", "pr", "cam", "propia"],
+  ["osl", "Oficina de Servicios Legislativos (SUTRA)", "pr", "osl", "propia"],
+  ["fortaleza", "Oficina del Gobernador (La Fortaleza)", "pr", "gob", "propia"],
+  ["nga", "National Governors Association", "otro", null, null],
+  ["uscongreso", "Cámara de Representantes de EE. UU. (Oficina del Historiador y Bioguide)", "federal", null, null],
+];
+// Cámara de origen de una medida: «P. del S.», «R. C. del S.»… → Senado; «P. de la C.»… → Cámara
+const cuerpoMedida = (m) => /del S\./.test(m || "") ? "sen" : "cam";
+const P = {}, F = [];
+function prod(id, title, type, agency, cited, note) { P[id] = P[id] || { id, title, type, agency, cited, note, n: 0 }; return P[id]; }
+function file(p, d, fecha, nota) {
+  p.n++;
+  if (!desde[d.sha256]) throw new Error("Sin fecha de inventario para " + d.ruta);
+  F.push([p.id, d.url, d.ruta, d.archivo, d.sha256, d.bytes, (d.ruta.split(".").pop() || "").toLowerCase(), fecha || null, desde[d.sha256], nota]);
+}
+
+["documentos-leyes-2025.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
+  "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json"].forEach(fechas);
+for (const d of leer("documentos-leyes-2025.json").documentos)
+  file(prod("leyes-2025-texto", "Leyes firmadas del cuatrienio 2025–2029: texto oficial (PDF)", "Documento", "osl", ["gobierno/leyes"],
+    "Texto de cada ley firmada, tal como lo publica SUTRA."), d, d.fecha, `Ley ${d.ley} · ${d.medida}`);
+for (const d of leer("documentos-votos-2025.json").documentos) {
+  const c = d.camara === "senate" ? "sen" : "cam";
+  file(prod(`votaciones-${c === "sen" ? "senado" : "camara"}-2025`, `Votaciones finales ${c === "sen" ? "del Senado" : "de la Cámara"} 2025–2029 (PDF)`, "Documento", c,
+    ["gobierno/votaciones"], "Registro oficial de cada votación final, publicado en SUTRA."), d, d.fecha, `${d.medida} · ${d.evento}`);
+}
+for (const d of leer("documentos-medidas-2025.json").documentos) {
+  const c = cuerpoMedida(d.medida);
+  file(prod(`medidas-${c === "sen" ? "senado" : "camara"}-2025-texto`, `Medidas radicadas ${c === "sen" ? "en el Senado" : "en la Cámara"} 2025–2029: texto (PDF)`, "Documento", c,
+    ["gobierno/legisladores"], "Texto de cada medida según se radicó, publicado en SUTRA."), d, d.fecha, `${d.medida} · ${d.evento}`);
+}
+for (const d of leer("documentos-ordenes-ejecutivas.json").documentos)
+  file(prod("ordenes-ejecutivas", "Órdenes ejecutivas de los gobernantes (PDF)", "Documento", "fortaleza", ["gobierno/ordenes", "gobierno/gobernantes"],
+    "Las firma quien gobierna; las publica el Departamento de Estado."), d, d.fecha, d.numero);
+const fotos = (f, id, title, ag, cited) => { for (const d of leer(f).documentos) file(prod(typeof id === "function" ? id(d) : id, typeof title === "function" ? title(d) : title, "Foto oficial", typeof ag === "function" ? ag(d) : ag, cited, "Foto del perfil oficial."), d, null, d.persona); };
+fotos("documentos-fotos-senado.json", "fotos-senado", "Fotos oficiales de los senadores", "sen", ["gobierno/legisladores"]);
+fotos("documentos-fotos-camara.json", "fotos-camara", "Fotos oficiales de los representantes", "cam", ["gobierno/legisladores"]);
+const nga = (d) => /nga\.org/.test(d.url);
+fotos("documentos-fotos-gobernantes.json", (d) => nga(d) ? "fotos-gobernantes-nga" : "fotos-gobernantes-fortaleza",
+  (d) => nga(d) ? "Retratos de exgobernadores (perfil en nga.org)" : "Foto oficial de quien gobierna (fortaleza.pr.gov)", (d) => nga(d) ? "nga" : "fortaleza", ["gobierno/gobernantes"]);
+fotos("documentos-fotos-comisionados.json", "fotos-comisionados", "Retratos de los comisionados residentes", "uscongreso", ["gobierno/comisionados"]);
+
+const prods = Object.values(P);
+const SRC = { title: "Borinquen – documentos oficiales copiados en R2 (inventarios data/fuentes/documentos-*.json)", url: "https://github.com/edgaar37-maker/Batey/tree/main/data/fuentes" };
+const sql = `-- =====================================================================
+-- Borinquen · Repertorio conjunto, paso 2: documentos que la app ya guarda en R2
+--
+-- ARCHIVO GENERADO por scripts/generar-repertorio-documentos.mjs a partir de los inventarios
+-- data/fuentes/documentos-*.json (${prods.length} colecciones, ${F.length} documentos con huella).
+-- Los documentos ya están en R2 y en sus tablas propias; aquí solo se agregan al repertorio.
+-- No editar a mano: se corrige el script y se genera una migración nueva.
+-- =====================================================================
+
+insert into public.sources (kind, title, publisher, url, accessed_on, notes)
+select 'other'::public.source_kind, ${q(SRC.title)}, 'Borinquen', ${q(SRC.url)}, current_date,
+  'Cada documento lleva su URL oficial, su ruta en R2 y su huella SHA-256.'
+where not exists (select 1 from public.sources s where s.url = ${q(SRC.url)} and s.title = ${q(SRC.title)});
+
+insert into public.source_agencies (id, name, kind, org_node, relation) values
+${rows(ENT, (a) => a)}
+on conflict (id) do nothing;
+
+insert into public.source_products (id, title, category, product_type, agency_id, agency_note, files_on_site, placement, origin, cited_in, source_id, source_locator)
+select v.id, v.title, 'Documento de la app', v.product_type, v.agency_id, v.agency_note, v.n, 'archive', 'citada', v.cited_in,
+  (select id from public.sources s where s.url = ${q(SRC.url)} and s.title = ${q(SRC.title)} order by id limit 1), 'data/fuentes/documentos-*.json'
+from (values
+${rows(prods, (p) => [p.id, p.title, p.type, p.agency, p.note, p.n, p.cited])}
+) v (id, title, product_type, agency_id, agency_note, n, cited_in)
+on conflict (id) do update set title = excluded.title, files_on_site = excluded.files_on_site, cited_in = excluded.cited_in;
+
+insert into public.source_files (product_id, original_url, storage_path, file_name, sha256, bytes, format, period_end, copied_at, note)
+select v.product_id, v.original_url, v.storage_path, v.file_name, v.sha256, v.bytes, v.format, v.period_end::date, v.copied_at::timestamptz, v.note
+from (values
+${rows(F, (r) => r)}
+) v (product_id, original_url, storage_path, file_name, sha256, bytes, format, period_end, copied_at, note)
+on conflict (product_id, original_url) do nothing;
+`;
+writeFileSync(resolve(root, OUT), sql);
+console.log(`${OUT}: ${prods.length} colecciones, ${F.length} documentos`);
+for (const p of prods) console.log("  ", p.id, p.agency, p.n);

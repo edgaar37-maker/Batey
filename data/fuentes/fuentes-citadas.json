@@ -3,7 +3,16 @@
  "secciones": {
   "org": "estructura/organigrama",
   "cabinet": "estructura/gabinete",
-  "indicators": "estructura/cronologia"
+  "indicators": "estructura/cronologia",
+  "governors": "gobierno/gobernantes",
+  "events": "estructura/cronologia",
+  "aid": "estructura/cronologia",
+  "members": "gobierno/legisladores",
+  "legislature": "gobierno/legisladores",
+  "mayors": "gobierno/alcaldias",
+  "senVotes": "gobierno/votaciones",
+  "houseBills": "gobierno/leyes",
+  "commissioners": "gobierno/comisionados"
  },
  "entidades": [
   {
@@ -117,6 +126,139 @@
    "tipo": "medio",
    "nodo": null,
    "relacion": null
+  },
+  {
+   "id": "sen",
+   "nombre": "Senado de Puerto Rico",
+   "tipo": "pr",
+   "nodo": "sen",
+   "relacion": "propia"
+  },
+  {
+   "id": "cam",
+   "nombre": "Cámara de Representantes de Puerto Rico",
+   "tipo": "pr",
+   "nodo": "cam",
+   "relacion": "propia"
+  },
+  {
+   "id": "osl",
+   "nombre": "Oficina de Servicios Legislativos (SUTRA)",
+   "tipo": "pr",
+   "nodo": "osl",
+   "relacion": "propia"
+  },
+  {
+   "id": "fortaleza",
+   "nombre": "Oficina del Gobernador (La Fortaleza)",
+   "tipo": "pr",
+   "nodo": "gob",
+   "relacion": "propia"
+  },
+  {
+   "id": "nga",
+   "nombre": "National Governors Association",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "uscongreso",
+   "nombre": "Cámara de Representantes de EE. UU. (Oficina del Historiador y Bioguide)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "gao",
+   "nombre": "U.S. Government Accountability Office (GAO)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "fema",
+   "nombre": "Federal Emergency Management Agency (FEMA)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "jsf",
+   "nombre": "Junta de Supervisión y Administración Financiera (Ley PROMESA)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "casablanca",
+   "nombre": "Casa Blanca (archivo de la administración)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "doe",
+   "nombre": "U.S. Department of Energy",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "brookings",
+   "nombre": "Brookings Institution",
+   "tipo": "academico",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "aclu",
+   "nombre": "American Civil Liberties Union (ACLU)",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "electionspr",
+   "nombre": "Elections in Puerto Rico (electionspuertorico.org)",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "ballotpedia",
+   "nombre": "Ballotpedia",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "github-gist",
+   "nombre": "GitHub Gist (datos publicados por terceros)",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "pbs",
+   "nombre": "PBS",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "cnn",
+   "nombre": "CNN",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "nbc",
+   "nombre": "NBC News",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
   }
  ],
  "sin_entidad": [],
@@ -154,6 +296,40 @@
    "copiado": "2026-12-03"
   },
   {
+   "id": "cita-1e6pstl",
+   "url": "https://puertoricobonds.pr.gov/commonwealth-of-puerto-ricopr/additional-info/i6904?i=1",
+   "url_citada": "https://puertoricobonds.pr.gov/commonwealth-of-puerto-ricopr/additional-info/i6904?i=1",
+   "titulo": "Puerto Rico bonds site – Plan effective date",
+   "entidad": "aafaf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1fq6dbu",
+   "url": "https://www.aclu.org/news/free-speech/after-power-protest-ousts-governor-puerto-rico-has-new-leader-now",
+   "url_citada": "https://www.aclu.org/news/free-speech/after-power-protest-ousts-governor-puerto-rico-has-new-leader-now",
+   "titulo": "ACLU – After the power of protest ousts a governor",
+   "entidad": "aclu",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1loqlvj",
+   "url": "https://ballotpedia.org/Puerto_Rico_mayors",
+   "url_citada": "https://ballotpedia.org/Puerto_Rico_mayors",
+   "titulo": "Ballotpedia – Puerto Rico mayors",
+   "entidad": "ballotpedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
    "id": "cita-fdya8i",
    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PR",
    "url_citada": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PR",
@@ -163,6 +339,946 @@
    "lugares": [
     "estructura/cronologia"
    ]
+  },
+  {
+   "id": "cita-1i89ncz",
+   "url": "https://www.brookings.edu/articles/puerto-ricos-bankruptcy-where-do-things-stand-today",
+   "url_citada": "https://www.brookings.edu/articles/puerto-ricos-bankruptcy-where-do-things-stand-today",
+   "titulo": "Brookings – Where do things stand today (about 80% debt cut)",
+   "entidad": "brookings",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-lh26l6",
+   "url": "https://www.camara.pr.gov/en/representante/",
+   "url_citada": "https://www.camara.pr.gov/en/representante/",
+   "titulo": "Cámara de Representantes – Representantes (official member page)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1g8bnlo",
+   "url": "https://www.camara.pr.gov/team/adriana-gutierrez-colon/",
+   "url_citada": "https://www.camara.pr.gov/team/adriana-gutierrez-colon/",
+   "titulo": "Perfil oficial de representante: Adriana Gutiérrez Colón (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1sie0rt",
+   "url": "https://www.camara.pr.gov/team/axel-chino-roque-gracia/",
+   "url_citada": "https://www.camara.pr.gov/team/axel-chino-roque-gracia/",
+   "titulo": "Perfil oficial de representante: Axel \"Chino\" Roque Gracia (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1wpspg7",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/carlos-johnny-mendez-nunez/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/carlos-johnny-mendez-nunez/",
+   "titulo": "Perfil oficial de representante: Carlos \"Johnny\" Méndez Núñez (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-9u6lv4",
+   "url": "https://www.camara.pr.gov/team/carlos-johnny-mendez-nunez/",
+   "url_citada": "https://www.camara.pr.gov/team/carlos-johnny-mendez-nunez/",
+   "titulo": "Perfil oficial de representante: Carlos \"Johnny\" Méndez Núñez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-orv1xg",
+   "url": "https://www.camara.pr.gov/team/carmen-medina-calderon/",
+   "url_citada": "https://www.camara.pr.gov/team/carmen-medina-calderon/",
+   "titulo": "Perfil oficial de representante: Carmen Medina Calderón (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-se8x6r",
+   "url": "https://www.camara.pr.gov/team/christian-muriel-sanchez/",
+   "url_citada": "https://www.camara.pr.gov/team/christian-muriel-sanchez/",
+   "titulo": "Perfil oficial de representante: Christian Muriel Sánchez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-bbpee9",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/denis-marquez-lebron/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/denis-marquez-lebron/",
+   "titulo": "Perfil oficial de representante: Denis Márquez Lebrón (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-gx2qdq",
+   "url": "https://www.camara.pr.gov/team/denis-marquez-lebron/",
+   "url_citada": "https://www.camara.pr.gov/team/denis-marquez-lebron/",
+   "titulo": "Perfil oficial de representante: Denis Márquez Lebrón (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-afsa3v",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/domingo-j-torres-garcia/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/domingo-j-torres-garcia/",
+   "titulo": "Perfil oficial de representante: Domingo J. Torres García (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-ylbcay",
+   "url": "https://www.camara.pr.gov/team/domingo-j-torres-garcia/",
+   "url_citada": "https://www.camara.pr.gov/team/domingo-j-torres-garcia/",
+   "titulo": "Perfil oficial de representante: Domingo J. Torres García (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-m88c9z",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/eddie-charbonier-chinea/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/eddie-charbonier-chinea/",
+   "titulo": "Perfil oficial de representante: Eddie Charbonier Chinea (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-o636fu",
+   "url": "https://www.camara.pr.gov/team/eddie-charbonier-chinea/",
+   "url_citada": "https://www.camara.pr.gov/team/eddie-charbonier-chinea/",
+   "titulo": "Perfil oficial de representante: Eddie Charbonier Chinea (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1l9ers3",
+   "url": "https://www.camara.pr.gov/team/edgar-robles-rivera/",
+   "url_citada": "https://www.camara.pr.gov/team/edgar-robles-rivera/",
+   "titulo": "Perfil oficial de representante: Edgar Robles Rivera (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-syiy1l",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/edgardo-feliciano-sanchez/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/edgardo-feliciano-sanchez/",
+   "titulo": "Perfil oficial de representante: Edgardo Feliciano Sánchez (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-3c0ez0",
+   "url": "https://www.camara.pr.gov/team/edgardo-feliciano-sanchez/",
+   "url_citada": "https://www.camara.pr.gov/team/edgardo-feliciano-sanchez/",
+   "titulo": "Perfil oficial de representante: Edgardo Feliciano Sánchez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-5m79iy",
+   "url": "https://www.camara.pr.gov/team/elinette-gonzalez-aguayo/",
+   "url_citada": "https://www.camara.pr.gov/team/elinette-gonzalez-aguayo/",
+   "titulo": "Perfil oficial de representante: Elinette González Aguayo (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-akh0z7",
+   "url": "https://www.camara.pr.gov/team/emilio-carlo-acosta/",
+   "url_citada": "https://www.camara.pr.gov/team/emilio-carlo-acosta/",
+   "titulo": "Perfil oficial de representante: Emilio Carlo Acosta (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-125pqfz",
+   "url": "https://www.camara.pr.gov/team/ensol-a-rodriguez-torres/",
+   "url_citada": "https://www.camara.pr.gov/team/ensol-a-rodriguez-torres/",
+   "titulo": "Perfil oficial de representante: Ensol A. Rodríguez Torres (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1iugufq",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/estrella-martinez-soto/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/estrella-martinez-soto/",
+   "titulo": "Perfil oficial de representante: Estrella Martínez Soto (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-8zz3cd",
+   "url": "https://www.camara.pr.gov/team/estrella-martinez-soto/",
+   "url_citada": "https://www.camara.pr.gov/team/estrella-martinez-soto/",
+   "titulo": "Perfil oficial de representante: Estrella Martínez Soto (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-bkiwsx",
+   "url": "https://www.camara.pr.gov/team/fernando-sanabria-colon/",
+   "url_citada": "https://www.camara.pr.gov/team/fernando-sanabria-colon/",
+   "titulo": "Perfil oficial de representante: Fernando Sanabria Colón (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1tow229",
+   "url": "https://www.camara.pr.gov/team/felix-pacheco-burgos/",
+   "url_citada": "https://www.camara.pr.gov/team/felix-pacheco-burgos/",
+   "titulo": "Perfil oficial de representante: Félix Pacheco Burgos (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1urebpl",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/gabriel-rodriguez-aguilo/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/gabriel-rodriguez-aguilo/",
+   "titulo": "Perfil oficial de representante: Gabriel Rodríguez Aguiló (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1lty77y",
+   "url": "https://www.camara.pr.gov/team/gabriel-rodriguez-aguilo/",
+   "url_citada": "https://www.camara.pr.gov/team/gabriel-rodriguez-aguilo/",
+   "titulo": "Perfil oficial de representante: Gabriel Rodríguez Aguiló (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1heibnb",
+   "url": "https://www.camara.pr.gov/team/gretchen-hau/",
+   "url_citada": "https://www.camara.pr.gov/team/gretchen-hau/",
+   "titulo": "Perfil oficial de representante: Gretchen Hau (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1e45492",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/hector-e-ferrer-santiago/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/hector-e-ferrer-santiago/",
+   "titulo": "Perfil oficial de representante: Héctor E. Ferrer Santiago (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-jxejf9",
+   "url": "https://www.camara.pr.gov/team/hector-e-ferrer-santiago/",
+   "url_citada": "https://www.camara.pr.gov/team/hector-e-ferrer-santiago/",
+   "titulo": "Perfil oficial de representante: Héctor E. Ferrer Santiago (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1ak9qz7",
+   "url": "https://www.camara.pr.gov/team/jerry-nieves-rosario/",
+   "url_citada": "https://www.camara.pr.gov/team/jerry-nieves-rosario/",
+   "titulo": "Perfil oficial de representante: Jerry Nieves Rosario (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-ifm8lw",
+   "url": "https://www.camara.pr.gov/team/joe-joito-colon-rodriguez/",
+   "url_citada": "https://www.camara.pr.gov/team/joe-joito-colon-rodriguez/",
+   "titulo": "Perfil oficial de representante: Joe \"Joito\" Colón Rodríguez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1bfvith",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/joel-i-franqui-atiles/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/joel-i-franqui-atiles/",
+   "titulo": "Perfil oficial de representante: Joel I. Franqui Atiles (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-95kv18",
+   "url": "https://www.camara.pr.gov/team/joel-i-franqui-atiles/",
+   "url_citada": "https://www.camara.pr.gov/team/joel-i-franqui-atiles/",
+   "titulo": "Perfil oficial de representante: Joel I. Franqui Atiles (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1lb1rh3",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/jorge-navarro-suarez/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/jorge-navarro-suarez/",
+   "titulo": "Perfil oficial de representante: Jorge \"Georgie\" Navarro Suárez (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1xn3edg",
+   "url": "https://www.camara.pr.gov/team/jorge-navarro-suarez/",
+   "url_citada": "https://www.camara.pr.gov/team/jorge-navarro-suarez/",
+   "titulo": "Perfil oficial de representante: Jorge Navarro Suárez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-wgu5yl",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/jose-j-perez-cordero/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/jose-j-perez-cordero/",
+   "titulo": "Perfil oficial de representante: José \"Che\" Pérez Cordero (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-vjmzgm",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/page-team/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/page-team/",
+   "titulo": "Perfil oficial de representante: José \"Conny\" Varela (2017)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-lvp497",
+   "url": "https://www.camara.pr.gov/team/jose-conny-varela/",
+   "url_citada": "https://www.camara.pr.gov/team/jose-conny-varela/",
+   "titulo": "Perfil oficial de representante: José \"Conny\" Varela (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-d79hmx",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/jose-e-torres-zamora/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/jose-e-torres-zamora/",
+   "titulo": "Perfil oficial de representante: José \"Pichy\" Torres Zamora (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-6ls8e2",
+   "url": "https://www.camara.pr.gov/team/jose-e-torres-zamora/",
+   "url_citada": "https://www.camara.pr.gov/team/jose-e-torres-zamora/",
+   "titulo": "Perfil oficial de representante: José E. Torres Zamora (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-9l42r3",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/jose-f-aponte-hernandez/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/jose-f-aponte-hernandez/",
+   "titulo": "Perfil oficial de representante: José F. Aponte Hernández (2009)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1je8k7q",
+   "url": "https://www.camara.pr.gov/team/jose-f-aponte-hernandez/",
+   "url_citada": "https://www.camara.pr.gov/team/jose-f-aponte-hernandez/",
+   "titulo": "Perfil oficial de representante: José F. Aponte Hernández (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-19da553",
+   "url": "https://www.camara.pr.gov/team/jose-hernandez-concepcion/",
+   "url_citada": "https://www.camara.pr.gov/team/jose-hernandez-concepcion/",
+   "titulo": "Perfil oficial de representante: José Hernández Concepción (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-pixbhr",
+   "url": "https://www.camara.pr.gov/team/jose-j-perez-cordero-2/",
+   "url_citada": "https://www.camara.pr.gov/team/jose-j-perez-cordero-2/",
+   "titulo": "Perfil oficial de representante: José J. Pérez Cordero (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1silalz",
+   "url": "https://www.camara.pr.gov/team/lilibeth-lilly-rosas/",
+   "url_citada": "https://www.camara.pr.gov/team/lilibeth-lilly-rosas/",
+   "titulo": "Perfil oficial de representante: Lilibeth \"Lilly\" Rosas (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1cv1sub",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/lisie-j-burgos-muniz/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/lisie-j-burgos-muniz/",
+   "titulo": "Perfil oficial de representante: Lisie J. Burgos Muñiz (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-97zdko",
+   "url": "https://www.camara.pr.gov/team/lisie-j-burgos-muniz/",
+   "url_citada": "https://www.camara.pr.gov/team/lisie-j-burgos-muniz/",
+   "titulo": "Perfil oficial de representante: Lisie J. Burgos Muñiz (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1g9b5n",
+   "url": "https://www.camara.pr.gov/team/luis-josean-jimenez-torres/",
+   "url_citada": "https://www.camara.pr.gov/team/luis-josean-jimenez-torres/",
+   "titulo": "Perfil oficial de representante: Luis \"Josean\" Jiménez Torres (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-v3rhwc",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/luis-perez-ortiz/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/luis-perez-ortiz/",
+   "titulo": "Perfil oficial de representante: Luis \"Junior\" Pérez Ortiz (2009)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-hixg1b",
+   "url": "https://www.camara.pr.gov/team/luis-perez-ortiz/",
+   "url_citada": "https://www.camara.pr.gov/team/luis-perez-ortiz/",
+   "titulo": "Perfil oficial de representante: Luis Pérez Ortiz (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-ixgo8x",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/maria-de-lourdes-ramos-rivera/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/maria-de-lourdes-ramos-rivera/",
+   "titulo": "Perfil oficial de representante: María de Lourdes Ramos Rivera (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-114395k",
+   "url": "https://www.camara.pr.gov/team/maria-de-lourdes-ramos-rivera/",
+   "url_citada": "https://www.camara.pr.gov/team/maria-de-lourdes-ramos-rivera/",
+   "titulo": "Perfil oficial de representante: María de Lourdes Ramos Rivera (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-2mnlrs",
+   "url": "https://www.camara.pr.gov/team/nelie-lebron-robles/",
+   "url_citada": "https://www.camara.pr.gov/team/nelie-lebron-robles/",
+   "titulo": "Perfil oficial de representante: Nelie Lebrón Robles (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-wekak6",
+   "url": "https://www.camara.pr.gov/team/odalys-gonzalez-gonzalez/",
+   "url_citada": "https://www.camara.pr.gov/team/odalys-gonzalez-gonzalez/",
+   "titulo": "Perfil oficial de representante: Odalys González González (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-16e93lv",
+   "url": "https://www.camara.pr.gov/team/omayra-m-martinez-vazquez/",
+   "url_citada": "https://www.camara.pr.gov/team/omayra-m-martinez-vazquez/",
+   "titulo": "Perfil oficial de representante: Omayra M. Martínez Vázquez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-hu8kk",
+   "url": "https://www.camara.pr.gov/team/pedro-j-pelle-santiago-guzman/",
+   "url_citada": "https://www.camara.pr.gov/team/pedro-j-pelle-santiago-guzman/",
+   "titulo": "Perfil oficial de representante: Pedro J. \"Pelle\" Santiago Guzmán (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-g767j7",
+   "url": "https://web.archive.org/web/2023/https://www.camara.pr.gov/team/pedro-j-pelle-santiago-guzman/",
+   "url_citada": "https://web.archive.org/web/2023/https://www.camara.pr.gov/team/pedro-j-pelle-santiago-guzman/",
+   "titulo": "Perfil oficial de representante: Pedro Julio Santiago Guzmán (2013)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-jf2cdq",
+   "url": "https://www.camara.pr.gov/team/ramon-torres-cruz/",
+   "url_citada": "https://www.camara.pr.gov/team/ramon-torres-cruz/",
+   "titulo": "Perfil oficial de representante: Ramón Torres Cruz (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1i45z55",
+   "url": "https://www.camara.pr.gov/team/reinaldo-reyfigueroa/",
+   "url_citada": "https://www.camara.pr.gov/team/reinaldo-reyfigueroa/",
+   "titulo": "Perfil oficial de representante: Reinaldo \"Rey\" Figueroa (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-cjqpg9",
+   "url": "https://www.camara.pr.gov/team/ricardo-chino-rey-ocasio-ramos/",
+   "url_citada": "https://www.camara.pr.gov/team/ricardo-chino-rey-ocasio-ramos/",
+   "titulo": "Perfil oficial de representante: Ricardo \"Chino\" Rey Ocasio Ramos (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-10j3ilo",
+   "url": "https://www.camara.pr.gov/team/roberto-lopez-roman/",
+   "url_citada": "https://www.camara.pr.gov/team/roberto-lopez-roman/",
+   "titulo": "Perfil oficial de representante: Roberto J. López Román (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-17wj7nj",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/roberto-rivera-ruiz/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/roberto-rivera-ruiz/",
+   "titulo": "Perfil oficial de representante: Roberto Rivera Ruiz de Porras (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-qc5ox8",
+   "url": "https://www.camara.pr.gov/team/roberto-rivera-ruiz-de-porras/",
+   "url_citada": "https://www.camara.pr.gov/team/roberto-rivera-ruiz-de-porras/",
+   "titulo": "Perfil oficial de representante: Roberto Rivera Ruiz de Porras (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-19f7qv7",
+   "url": "https://www.camara.pr.gov/team/sergio-estevez-velez/",
+   "url_citada": "https://www.camara.pr.gov/team/sergio-estevez-velez/",
+   "titulo": "Perfil oficial de representante: Sergio Estévez Vélez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-b5wey7",
+   "url": "https://web.archive.org/web/2023/https://www.camara.pr.gov/team/sol-y-higgins-cuadrado/",
+   "url_citada": "https://web.archive.org/web/2023/https://www.camara.pr.gov/team/sol-y-higgins-cuadrado/",
+   "titulo": "Perfil oficial de representante: Sol Y. Higgins Cuadrado (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-6t9ooy",
+   "url": "https://www.camara.pr.gov/team/sol-y-higgins-cuadrado/",
+   "url_citada": "https://www.camara.pr.gov/team/sol-y-higgins-cuadrado/",
+   "titulo": "Perfil oficial de representante: Sol Y. Higgins Cuadrado (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-c3h8z7",
+   "url": "https://www.camara.pr.gov/team/swanny-e-vargas-laureano/",
+   "url_citada": "https://www.camara.pr.gov/team/swanny-e-vargas-laureano/",
+   "titulo": "Perfil oficial de representante: Swanny E. Vargas Laureano (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-14nz7hu",
+   "url": "https://www.camara.pr.gov/team/tatiana-perez-ramirez/",
+   "url_citada": "https://www.camara.pr.gov/team/tatiana-perez-ramirez/",
+   "titulo": "Perfil oficial de representante: Tatiana Pérez Ramírez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1jn1hfd",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/victor-l-pares-otero/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/victor-l-pares-otero/",
+   "titulo": "Perfil oficial de representante: Víctor L. Parés Otero (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-6l3isu",
+   "url": "https://www.camara.pr.gov/team/victor-l-pares-otero/",
+   "url_citada": "https://www.camara.pr.gov/team/victor-l-pares-otero/",
+   "titulo": "Perfil oficial de representante: Víctor L. Parés Otero (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-16wite8",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/wanda-del-valle-correa/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/wanda-del-valle-correa/",
+   "titulo": "Perfil oficial de representante: Wanda del Valle Correa (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-ih7xyb",
+   "url": "https://www.camara.pr.gov/team/wanda-del-valle-correa/",
+   "url_citada": "https://www.camara.pr.gov/team/wanda-del-valle-correa/",
+   "titulo": "Perfil oficial de representante: Wanda del Valle Correa (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1nwhulo",
+   "url": "https://www.camara.pr.gov/team/wilson-j-roman-lopez/",
+   "url_citada": "https://www.camara.pr.gov/team/wilson-j-roman-lopez/",
+   "titulo": "Perfil oficial de representante: Wilson J. Román López (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1lzdar7",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/wilson-j-roman-lopez/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/wilson-j-roman-lopez/",
+   "titulo": "Perfil oficial de representante: Wilson Román López (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1b3k04t",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/yashira-lebron-rodriguez/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/yashira-lebron-rodriguez/",
+   "titulo": "Perfil oficial de representante: Yashira Lebrón Rodríguez (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1t68s2",
+   "url": "https://www.camara.pr.gov/team/yashira-lebron-rodriguez/",
+   "url_citada": "https://www.camara.pr.gov/team/yashira-lebron-rodriguez/",
+   "titulo": "Perfil oficial de representante: Yashira Lebrón Rodríguez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1ubqitt",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/angel-a-fourquet-cordero/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/angel-a-fourquet-cordero/",
+   "titulo": "Perfil oficial de representante: Ángel A. Fourquet Cordero (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-xldpku",
+   "url": "https://www.camara.pr.gov/team/angel-a-fourquet-cordero/",
+   "url_citada": "https://www.camara.pr.gov/team/angel-a-fourquet-cordero/",
+   "titulo": "Perfil oficial de representante: Ángel A. Fourquet Cordero (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-7w6efn",
+   "url": "https://www.camara.pr.gov/team/angel-morey-noble/",
+   "url_citada": "https://www.camara.pr.gov/team/angel-morey-noble/",
+   "titulo": "Perfil oficial de representante: Ángel Morey Noble (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-bzoqi3",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/angel-r-pena-ramirez/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/angel-r-pena-ramirez/",
+   "titulo": "Perfil oficial de representante: Ángel R. Peña Ramírez (2009)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1tsuknc",
+   "url": "https://www.camara.pr.gov/team/angel-r-pena-ramirez/",
+   "url_citada": "https://www.camara.pr.gov/team/angel-r-pena-ramirez/",
+   "titulo": "Perfil oficial de representante: Ángel R. Peña Ramírez (2025)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-144ckao",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/axel-chino-roque-gracia/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/axel-chino-roque-gracia/",
+   "titulo": "Perfil oficial de senador: Axel Roque Gracia (2017)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1fco340",
+   "url": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/gretchen-hau/",
+   "url_citada": "https://web.archive.org/web/2025/https://www.camara.pr.gov/team/gretchen-hau/",
+   "titulo": "Perfil oficial de senador: Gretchen M. Hau (2021)",
+   "entidad": "cam",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-prlwos",
+   "url": "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-largest-fema-infrastructure-grants-awarded-puerto-rico",
+   "url_citada": "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-largest-fema-infrastructure-grants-awarded-puerto-rico",
+   "titulo": "White House statement on FEMA infrastructure grants",
+   "entidad": "casablanca",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-i76qhx",
+   "url": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
+   "url_citada": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
+   "titulo": "State Elections Commission – Final determination, 2022 redistricting (senatorial districts)",
+   "entidad": "cee",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/cee/cita-i76qhx-determinacion-final.pdf",
+   "formato": "pdf",
+   "sha256": "bbff4755d7e68fe381c1733854605e6caf79d75fcbc7c4df835663837ea349f0",
+   "bytes": 9643743,
+   "copiado": "2026-12-03"
   },
   {
    "id": "cita-f4zknl",
@@ -198,6 +1314,34 @@
    ]
   },
   {
+   "id": "cita-8rmu1g",
+   "url": "https://amp.cnn.com/cnn/2019/07/27/us/puerto-rico-governor-scandal-timeline",
+   "url_citada": "https://amp.cnn.com/cnn/2019/07/27/us/puerto-rico-governor-scandal-timeline",
+   "titulo": "CNN – Puerto Rico governor scandal timeline",
+   "entidad": "cnn",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-b3t5cl",
+   "url": "https://www.everycrsreport.com/reports/IN11858.html",
+   "url_citada": "https://www.everycrsreport.com/reports/IN11858.html",
+   "titulo": "CRS – Adjustment of Puerto Rico's Public Debts",
+   "entidad": "crs",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/crs/cita-b3t5cl-in11858.html",
+   "formato": "html",
+   "sha256": "b4e789864711fcc03599f88c956114919adc36f41f88f12df872f81b92db5b2a",
+   "bytes": 55367,
+   "copiado": "2026-12-03"
+  },
+  {
    "id": "cita-16zktau",
    "url": "https://www.everycrsreport.com/files/2026-10-20_R49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
    "url_citada": "https://www.everycrsreport.com/files/2026-10-20_R49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
@@ -212,6 +1356,33 @@
    "sha256": "512afbfb868a5514eda802bff381c36a2d9bbff42c369fad52519d84c11fbfec",
    "bytes": 309334,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1id1vfl",
+   "url": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE Situation Update_8_CLEAN.pdf",
+   "url_citada": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE%20Situation%20Update_8_CLEAN.pdf",
+   "titulo": "DOE situation update, Sept. 27",
+   "entidad": "doe",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/doe/cita-1id1vfl-tlp-clear_fiona_doe-situation-update_8_clean.pdf",
+   "formato": "pdf",
+   "sha256": "48155be5b4f903128604753339edd39ad4d634be8023cfe116f3e34f0f3bc112",
+   "bytes": 219059,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1wn46h8",
+   "url": "https://electionspuertorico.org/2008/electos.html",
+   "url_citada": "https://electionspuertorico.org/2008/electos.html",
+   "titulo": "Elections Puerto Rico – elected candidates 2008",
+   "entidad": "electionspr",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
   },
   {
    "id": "cita-18grfq7",
@@ -266,6 +1437,164 @@
    "tipo": "Noticia",
    "lugares": [
     "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-wdf39j",
+   "url": "https://www.elnuevodia.com/noticias/legislatura/notas/camara-de-representantes-aprueba-a-viva-voz-la-reforma-de-permisos-y-provoca-comite-de-conferencia/",
+   "url_citada": "https://www.elnuevodia.com/noticias/legislatura/notas/camara-de-representantes-aprueba-a-viva-voz-la-reforma-de-permisos-y-provoca-comite-de-conferencia/",
+   "titulo": "El Nuevo Día, 12 nov. 2026",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-14uq7yf",
+   "url": "https://www.elnuevodia.com/noticias/legislatura/notas/senado-rechaza-eliminar-la-comision-de-salario-minimo-no-queremos-las-peores-condiciones-para-el-trabajador/",
+   "url_citada": "https://www.elnuevodia.com/noticias/legislatura/notas/senado-rechaza-eliminar-la-comision-de-salario-minimo-no-queremos-las-peores-condiciones-para-el-trabajador/",
+   "titulo": "El Nuevo Día, 12 nov. 2026",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-8np1m8",
+   "url": "https://www.elnuevodia.com/noticias/legislatura/notas/reforma-de-permisos-queda-pendiente-que-mas-ocurrio-en-el-ultimo-dia-de-sesion/",
+   "url_citada": "https://www.elnuevodia.com/noticias/legislatura/notas/reforma-de-permisos-queda-pendiente-que-mas-ocurrio-en-el-ultimo-dia-de-sesion/",
+   "titulo": "El Nuevo Día, 17 nov. 2026",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-1rigm46",
+   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/recreacion-y-deportes-respalda-proyecto-de-ley-que-excluiria-a-atletas-trans-de-categorias-femeninas/",
+   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/recreacion-y-deportes-respalda-proyecto-de-ley-que-excluiria-a-atletas-trans-de-categorias-femeninas/",
+   "titulo": "El Nuevo Día, nov. 2026",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-153bcni",
+   "url": "https://fema.gov/disaster/4473",
+   "url_citada": "https://fema.gov/disaster/4473",
+   "titulo": "FEMA DR-4473",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-u5htjc",
+   "url": "https://www.fema.gov/sites/default/files/2020-03/FEMA4473DRPR.pdf",
+   "url_citada": "https://www.fema.gov/sites/default/files/2020-03/FEMA4473DRPR.pdf",
+   "titulo": "FEMA preliminary damage assessment",
+   "entidad": "fema",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-03: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "cita-1awr0i3",
+   "url": "https://fema.gov/print/pdf/node/330137",
+   "url_citada": "https://fema.gov/print/pdf/node/330137",
+   "titulo": "FEMA release, Apr. 13, 2018",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-gcgz4b",
+   "url": "https://www.fema.gov/print/pdf/node/342304",
+   "url_citada": "https://www.fema.gov/print/pdf/node/342304",
+   "titulo": "FEMA release, Jan. 11, 2019",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-4l1loy",
+   "url": "https://www.fema.gov/print/pdf/node/621303",
+   "url_citada": "https://www.fema.gov/print/pdf/node/621303",
+   "titulo": "FEMA release, June 29, 2021",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-7xw3da",
+   "url": "https://www.fema.gov/de/print/txt/node/338878",
+   "url_citada": "https://www.fema.gov/de/print/txt/node/338878",
+   "titulo": "FEMA release, Nov. 1, 2018",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-n3pffo",
+   "url": "https://www.fema.gov/ht/print/pdf/node/503981",
+   "url_citada": "https://www.fema.gov/ht/print/pdf/node/503981",
+   "titulo": "FEMA – Federal assistance tops $104 million",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-bebtgd",
+   "url": "https://www.fema.gov/fact-sheet/hurricane-maria-numbers",
+   "url_citada": "https://www.fema.gov/fact-sheet/hurricane-maria-numbers",
+   "titulo": "FEMA – Hurricane María by the numbers",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-14boyfr",
+   "url": "https://fema.gov/print/pdf/node/642694",
+   "url_citada": "https://fema.gov/print/pdf/node/642694",
+   "titulo": "FEMA – Major disaster declaration",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-9fxwny",
+   "url": "https://www.fortaleza.pr.gov/",
+   "url_citada": "https://www.fortaleza.pr.gov/",
+   "titulo": "Contacto oficial de La Fortaleza (Jenniffer González Colón)",
+   "entidad": "fortaleza",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
    ]
   },
   {
@@ -335,6 +1664,69 @@
    ]
   },
   {
+   "id": "cita-12irgqi",
+   "url": "https://www.gao.gov/products/GAO-18-387",
+   "url_citada": "https://www.gao.gov/products/GAO-18-387",
+   "titulo": "GAO-18-387",
+   "entidad": "gao",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-eifut9",
+   "url": "https://www.gao.gov/assets/gao-18-387.pdf",
+   "url_citada": "https://www.gao.gov/assets/gao-18-387.pdf",
+   "titulo": "GAO-18-387",
+   "entidad": "gao",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-03: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "cita-19x7nev",
+   "url": "https://www.gao.gov/assets/gao-19-331.pdf",
+   "url_citada": "https://www.gao.gov/assets/gao-19-331.pdf",
+   "titulo": "GAO-19-331",
+   "entidad": "gao",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-03: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "cita-14gd759",
+   "url": "https://www.gao.gov/products/GAO-21-508",
+   "url_citada": "https://www.gao.gov/products/GAO-21-508",
+   "titulo": "GAO-21-508, p. 10 and footnote 13",
+   "entidad": "gao",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-12innhk",
+   "url": "https://www.gao.gov/products/gao-25-108629",
+   "url_citada": "https://www.gao.gov/products/gao-25-108629",
+   "titulo": "GAO-25-108629 (summarizing GAO-18-387)",
+   "entidad": "gao",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-1hktdls",
    "url": "https://github.com/datasets/population",
    "url_citada": "https://github.com/datasets/population",
@@ -343,6 +1735,17 @@
    "tipo": "Página web",
    "lugares": [
     "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-13orzzp",
+   "url": "https://gist.github.com/sacundim/c6a016b37a295c804dbeca424e7582ad",
+   "url_citada": "https://gist.github.com/sacundim/c6a016b37a295c804dbeca424e7582ad",
+   "titulo": "U.S. Census Bureau, Censo 2020 (tabla municipal recopilada en GitHub Gist)",
+   "entidad": "github-gist",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
    ]
   },
   {
@@ -384,6 +1787,40 @@
    "copiado": "2026-12-03"
   },
   {
+   "id": "cita-1k3cb4q",
+   "url": "https://oversightboard.pr.gov/debt/",
+   "url_citada": "https://oversightboard.pr.gov/debt/",
+   "titulo": "Oversight Board – Debt",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-13xz37t",
+   "url": "https://www.metro.pr/noticias/2025/10/29/anibal-jose-torres-se-convierte-oficialmente-en-el-alcalde-de-dorado/",
+   "url_citada": "https://www.metro.pr/noticias/2025/10/29/anibal-jose-torres-se-convierte-oficialmente-en-el-alcalde-de-dorado/",
+   "titulo": "Metro PR – Aníbal José Torres, alcalde de Dorado (Oct. 2025)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1lpp75j",
+   "url": "https://www.metro.pr/noticias/2026/09/27/catano-tiene-nuevo-alcalde/",
+   "url_citada": "https://www.metro.pr/noticias/2026/09/27/catano-tiene-nuevo-alcalde/",
+   "titulo": "Metro PR – Cataño tiene nuevo alcalde (Sep. 2026)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
    "id": "cita-1xnpip7",
    "url": "https://www.metro.pr/noticias/2025/08/10/vilmarie-pena-davila-se-convierte-en-la-nueva-alcaldesa-de-gurabo/",
    "url_citada": "https://www.metro.pr/noticias/2025/08/10/vilmarie-pena-davila-se-convierte-en-la-nueva-alcaldesa-de-gurabo/",
@@ -391,7 +1828,19 @@
    "entidad": "metro",
    "tipo": "Noticia",
    "lugares": [
-    "estructura/gabinete"
+    "estructura/gabinete",
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-5ygbzz",
+   "url": "https://www.metro.pr/noticias/2025/08/20/vimarie-pena-davila-comienza-oficialmente-sus-funciones-como-alcaldesa-de-gurabo/",
+   "url_citada": "https://www.metro.pr/noticias/2025/08/20/vimarie-pena-davila-comienza-oficialmente-sus-funciones-como-alcaldesa-de-gurabo/",
+   "titulo": "Metro PR – Vimarie Peña Dávila, alcaldesa de Gurabo (Aug. 2025)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/alcaldias"
    ]
   },
   {
@@ -414,6 +1863,17 @@
    "tipo": "Noticia",
    "lugares": [
     "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-25q1a6",
+   "url": "https://www.metro.pr/noticias/2025/01/14/quienes-son-los-miembros-del-senado-y-la-camara-de-representantes-para-el-cuatrienio-del-2025-al-2029/",
+   "url_citada": "https://www.metro.pr/noticias/2025/01/14/quienes-son-los-miembros-del-senado-y-la-camara-de-representantes-para-el-cuatrienio-del-2025-al-2029/",
+   "titulo": "Metro Puerto Rico – Miembros del Senado y la Cámara, 2025–2029",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/legisladores"
    ]
   },
   {
@@ -450,6 +1910,50 @@
    ]
   },
   {
+   "id": "cita-13426rz",
+   "url": "https://www.metro.pr/noticias/2026/06/11/camara-aprueba-medida-que-permite-emancipacion-de-menores-que-sean-padres-o-madres/",
+   "url_citada": "https://www.metro.pr/noticias/2026/06/11/camara-aprueba-medida-que-permite-emancipacion-de-menores-que-sean-padres-o-madres/",
+   "titulo": "Metro, 11 jun. 2026",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-tqjz7n",
+   "url": "https://www.metro.pr/noticias/2026/03/13/camara-aprueba-proyecto-que-busca-crear-la-ley-de-proteccion-de-los-deportes-femeninos/",
+   "url_citada": "https://www.metro.pr/noticias/2026/03/13/camara-aprueba-proyecto-que-busca-crear-la-ley-de-proteccion-de-los-deportes-femeninos/",
+   "titulo": "Metro, 13 mar. 2026",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-zfv8wb",
+   "url": "https://www.metro.pr/noticias/2026/06/23/camara-aprueba-eliminar-la-comision-de-salario-minimo/",
+   "url_citada": "https://www.metro.pr/noticias/2026/06/23/camara-aprueba-eliminar-la-comision-de-salario-minimo/",
+   "titulo": "Metro, 23 jun. 2026",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-bx8aij",
+   "url": "https://www.metro.pr/noticias/2025/10/30/gonzalez-colon-veta-medida-que-congelaba-el-impuesto-al-inventario/",
+   "url_citada": "https://www.metro.pr/noticias/2025/10/30/gonzalez-colon-veta-medida-que-congelaba-el-impuesto-al-inventario/",
+   "titulo": "Metro, 30 oct. 2025",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
    "id": "cita-11g64ip",
    "url": "https://www.metro.pr/noticias/2016/02/12/maite-oronoz-presidira-tribunal-supremo-p-r",
    "url_citada": "https://www.metro.pr/noticias/2016/02/12/maite-oronoz-presidira-tribunal-supremo-p-r",
@@ -458,6 +1962,41 @@
    "tipo": "Noticia",
    "lugares": [
     "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-x6s4vz",
+   "url": "https://www.nbcnews.com/news/latino/biden-approves-disaster-declaration-hurricane-ravaged-puerto-rico-rcna48752",
+   "url_citada": "https://www.nbcnews.com/news/latino/biden-approves-disaster-declaration-hurricane-ravaged-puerto-rico-rcna48752",
+   "titulo": "NBC News",
+   "entidad": "nbc",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-9gpj1l",
+   "url": "https://www.nga.org/former-governors/puerto-rico",
+   "url_citada": "https://www.nga.org/former-governors/puerto-rico",
+   "titulo": "NGA – Former governors of Puerto Rico",
+   "entidad": "nga",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1bgpuxt",
+   "url": "https://www.nga.org/governor/luis-munoz-marin/",
+   "url_citada": "https://www.nga.org/governor/luis-munoz-marin/",
+   "titulo": "National Governors Association – Luis Muñoz Marín",
+   "entidad": "nga",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
    ]
   },
   {
@@ -483,6 +2022,17 @@
    ]
   },
   {
+   "id": "cita-csa7cl",
+   "url": "https://noticel.com/ultima-hora/20250408/camara-de-representantes-dio-luz-verde-para-la-congelacion-del-impuesto-al-inventario/",
+   "url_citada": "https://noticel.com/ultima-hora/20250408/camara-de-representantes-dio-luz-verde-para-la-congelacion-del-impuesto-al-inventario/",
+   "titulo": "NotiCel, 8 abr. 2025",
+   "entidad": "noticel",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
    "id": "cita-1ufv7jo",
    "url": "https://www.noticel.com/tribunales/ahora/20250206/juramentan-a-sus-puestos-los-jueces-asociados-camille-rivera-y-raul-candelario",
    "url_citada": "https://www.noticel.com/tribunales/ahora/20250206/juramentan-a-sus-puestos-los-jueces-asociados-camille-rivera-y-raul-candelario",
@@ -492,6 +2042,34 @@
    "lugares": [
     "estructura/organigrama"
    ]
+  },
+  {
+   "id": "cita-1ord07p",
+   "url": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2020/0001-2025.pdf",
+   "url_citada": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2020/0001-2025.pdf",
+   "titulo": "Ley 1-2025 (OGP)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/leyes"
+   ],
+   "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-03: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "id": "cita-1ivxrfc",
+   "url": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2020/0038-2026.pdf",
+   "url_citada": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2020/0038-2026.pdf",
+   "titulo": "Ley 38-2026 (OGP)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/leyes"
+   ],
+   "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-03: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -559,6 +2137,53 @@
    "copiado": "2026-12-03"
   },
   {
+   "id": "cita-f1or3u",
+   "url": "https://sutra.oslpr.org/",
+   "url_citada": "https://sutra.oslpr.org/",
+   "titulo": "SUTRA (Sistema Único de Trámite Legislativo)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/votaciones"
+   ]
+  },
+  {
+   "id": "cita-1o48yo5",
+   "url": "https://www.pbs.org/newshour/nation/puerto-ricos-new-governor-takes-office-amid-anger-following-major-blackout",
+   "url_citada": "https://www.pbs.org/newshour/nation/puerto-ricos-new-governor-takes-office-amid-anger-following-major-blackout",
+   "titulo": "PBS/AP – New governor takes office amid anger following major blackout",
+   "entidad": "pbs",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-f6dt4b",
+   "url": "https://www.pbs.org/newshour/nation/puerto-rico-gov-rossello-to-resign-aug-2-amid-online-chat-scandal",
+   "url_citada": "https://www.pbs.org/newshour/nation/puerto-rico-gov-rossello-to-resign-aug-2-amid-online-chat-scandal",
+   "titulo": "PBS/AP – Rosselló to resign Aug. 2",
+   "entidad": "pbs",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-uxf7i1",
+   "url": "https://www.pbs.org/newshour/politics/wanda-vazquez-sworn-in-as-puerto-ricos-governor-after-court-ruling",
+   "url_citada": "https://www.pbs.org/newshour/politics/wanda-vazquez-sworn-in-as-puerto-ricos-governor-after-court-ruling",
+   "titulo": "PBS/AP – Vázquez sworn in after court ruling",
+   "entidad": "pbs",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-xcdsu3",
    "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/confirman-titulares-de-daco-prits-y-agricultura/",
    "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/confirman-titulares-de-daco-prits-y-agricultura/",
@@ -603,6 +2228,28 @@
    ]
   },
   {
+   "id": "cita-x69r1o",
+   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/camara-aprueba-extension-de-la-ley-60-y-la-imposicion-de-una-tasa-tributaria-de-4/",
+   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/camara-aprueba-extension-de-la-ley-60-y-la-imposicion-de-una-tasa-tributaria-de-4/",
+   "titulo": "Primera Hora, 28 abr. 2025",
+   "entidad": "primerahora",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-ugjcmu",
+   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/camara-aprueba-proyecto-que-extiende-hasta-2032-la-quema-de-carbon-en-puerto-rico/",
+   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/camara-aprueba-proyecto-que-extiende-hasta-2032-la-quema-de-carbon-en-puerto-rico/",
+   "titulo": "Primera Hora, 28 feb. 2025",
+   "entidad": "primerahora",
+   "tipo": "Noticia",
+   "lugares": [
+    "gobierno/leyes"
+   ]
+  },
+  {
    "id": "cita-97uq3h",
    "url": "https://radioisla.tv/gobernadora-completa-sus-nombramientos-al-gabinete/",
    "url_citada": "https://radioisla.tv/gobernadora-completa-sus-nombramientos-al-gabinete/",
@@ -612,6 +2259,522 @@
    "lugares": [
     "estructura/gabinete"
    ]
+  },
+  {
+   "id": "cita-6o66z0",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0403.25f.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0403.25f.pdf",
+   "titulo": "Acta de votación del Senado: P. del S. 1",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-6o66z0-act0403.25f.pdf",
+   "formato": "pdf",
+   "sha256": "7afb2fb2eb96007b7dd8a7e1b52cbfe60aa1b1c24b8f394a8089744c8ba63e80",
+   "bytes": 346229,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1ko60u1",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0625.26.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0625.26.pdf",
+   "titulo": "Acta de votación del Senado: P. del S. 1096",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-1ko60u1-act0625.26.pdf",
+   "formato": "pdf",
+   "sha256": "aa21635c5f71e608786d8caa1f8e6ddf3ca1a8939e43e6221ee8aad49233e126",
+   "bytes": 695166,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-10ufa96",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0203.25f.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0203.25f.pdf",
+   "titulo": "Acta de votación del Senado: P. del S. 297",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-10ufa96-act0203.25f.pdf",
+   "formato": "pdf",
+   "sha256": "33383f577db59cd83b70fe50632d551b28a84a15667a30e5294d481c795a6719",
+   "bytes": 342886,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-emt0h9",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0619.25f.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0619.25f.pdf",
+   "titulo": "Acta de votación del Senado: P. del S. 504",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-emt0h9-act0619.25f.pdf",
+   "formato": "pdf",
+   "sha256": "4d0fccd239a96ef25fc985173fa1301a30c4775e7000b7146167513280c0a80f",
+   "bytes": 361303,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1a0lz12",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0410.25.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0410.25.pdf",
+   "titulo": "Acta de votación del Senado: P. del S. 81",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-1a0lz12-act0410.25.pdf",
+   "formato": "pdf",
+   "sha256": "0e241cd7fa742675565f750d7de408cb0f67168bd0d0af298965903c52f95723",
+   "bytes": 867034,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-l5bwco",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0623.25f.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0623.25f.pdf",
+   "titulo": "Acta de votación del Senado: R. C. de la C. 136",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-l5bwco-act0623.25f.pdf",
+   "formato": "pdf",
+   "sha256": "f4c411debfb762122b335f86f46484160bf1a348bced001f300705fd6c2714b3",
+   "bytes": 423411,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-11aeex0",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0624.26.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0624.26.pdf",
+   "titulo": "Acta de votación del Senado: R. C. de la C. 356",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-11aeex0-act0624.26.pdf",
+   "formato": "pdf",
+   "sha256": "c5b2b47f33d038167aa0ef13253b5e34b6f1cfbe2f74b9d1b7a51d56afea2de6",
+   "bytes": 646220,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-jm4a6m",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0820.26.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0820.26.pdf",
+   "titulo": "Acta de votación del Senado: R. C. del S. 204",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-jm4a6m-act0820.26.pdf",
+   "formato": "pdf",
+   "sha256": "df0feed5464c88b5a66e88a998aa99f5a3a20e703df0787c9f3ba29809ddc488",
+   "bytes": 389175,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-xehzgf",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act1013.26.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act1013.26.pdf",
+   "titulo": "Acta de votación del Senado: Sustitutivo P. del S. 1173 y 1183",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/votaciones"
+   ],
+   "ruta": "citadas/sen/cita-xehzgf-act1013.26.pdf",
+   "formato": "pdf",
+   "sha256": "553174a94bc5c89d2472f68e9a68b635dc597f221e235c9bfa27e275f5bca572",
+   "bytes": 337668,
+   "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-jrqus0",
+   "url": "https://senado.pr.gov/hon-juan-oscar-morales",
+   "url_citada": "https://senado.pr.gov/hon-juan-oscar-morales",
+   "titulo": "Perfil oficial de representante: Juan O. Morales Rodríguez (2021)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1nzvfwr",
+   "url": "https://senado.pr.gov/hon-ada-m-álvarez-conde",
+   "url_citada": "https://senado.pr.gov/hon-ada-m-álvarez-conde",
+   "titulo": "Perfil oficial de senador: Ada M. Álvarez Conde (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1cm90xk",
+   "url": "https://senado.pr.gov/adrian-gonzalez-costa",
+   "url_citada": "https://senado.pr.gov/adrian-gonzalez-costa",
+   "titulo": "Perfil oficial de senador: Adrián González Costa (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-rg6m9w",
+   "url": "https://senado.pr.gov/brenda-pérez-soto",
+   "url_citada": "https://senado.pr.gov/brenda-pérez-soto",
+   "titulo": "Perfil oficial de senador: Brenda Pérez Soto (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1cj12vw",
+   "url": "https://senado.pr.gov/hon-carmelo-j-r-os-santiago",
+   "url_citada": "https://senado.pr.gov/hon-carmelo-j-r-os-santiago",
+   "titulo": "Perfil oficial de senador: Carmelo J. Ríos Santiago (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1obgurx",
+   "url": "https://senado.pr.gov/hon-eliezer-molina-pérez",
+   "url_citada": "https://senado.pr.gov/hon-eliezer-molina-pérez",
+   "titulo": "Perfil oficial de senador: Eliezer Molina Pérez (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-13uw2nb",
+   "url": "https://senado.pr.gov/hon-gregorio-matias-rosario",
+   "url_citada": "https://senado.pr.gov/hon-gregorio-matias-rosario",
+   "titulo": "Perfil oficial de senador: Gregorio B. Matías Rosario (2021)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-9k4qsz",
+   "url": "https://senado.pr.gov/héctor-gabriel-gonzález-lópez",
+   "url_citada": "https://senado.pr.gov/héctor-gabriel-gonzález-lópez",
+   "titulo": "Perfil oficial de senador: Héctor Gabriel González López (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1ra4mr9",
+   "url": "https://senado.pr.gov/héctor-joaquín-sánchez-álvarez",
+   "url_citada": "https://senado.pr.gov/héctor-joaquín-sánchez-álvarez",
+   "titulo": "Perfil oficial de senador: Héctor Joaquín Sánchez Álvarez (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-11cingn",
+   "url": "https://senado.pr.gov/jamie-barlucea-rodríguez",
+   "url_citada": "https://senado.pr.gov/jamie-barlucea-rodríguez",
+   "titulo": "Perfil oficial de senador: Jamie Barlucea Rodríguez (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-dw1yhs",
+   "url": "https://senado.pr.gov/jeison-rosa-ramos",
+   "url_citada": "https://senado.pr.gov/jeison-rosa-ramos",
+   "titulo": "Perfil oficial de senador: Jeison Rosa Ramos (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-u4y0xn",
+   "url": "https://senado.pr.gov/hon-joanne-m-rodriguez-veve",
+   "url_citada": "https://senado.pr.gov/hon-joanne-m-rodriguez-veve",
+   "titulo": "Perfil oficial de senador: Joanne M. Rodríguez Veve (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-hlzlut",
+   "url": "https://senado.pr.gov/josé-a-santiago-rivera",
+   "url_citada": "https://senado.pr.gov/josé-a-santiago-rivera",
+   "titulo": "Perfil oficial de senador: José A. Santiago Rivera (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1ajt5d9",
+   "url": "https://senado.pr.gov/hon-josé-l-dalmau-santiago",
+   "url_citada": "https://senado.pr.gov/hon-josé-l-dalmau-santiago",
+   "titulo": "Perfil oficial de senador: José Luis Dalmau Santiago (2009)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1lcx9lc",
+   "url": "https://senado.pr.gov/hon-karen-michelle-román-rodríguez",
+   "url_citada": "https://senado.pr.gov/hon-karen-michelle-román-rodríguez",
+   "titulo": "Perfil oficial de senador: Karen Michelle Román Rodríguez (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-14bpnsw",
+   "url": "https://senado.pr.gov/luis-daniel-colón-la-santa",
+   "url_citada": "https://senado.pr.gov/luis-daniel-colón-la-santa",
+   "titulo": "Perfil oficial de senador: Luis Daniel Colón La Santa (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-qnhcad",
+   "url": "https://senado.pr.gov/luis-javier-hern-ndez-ortiz",
+   "url_citada": "https://senado.pr.gov/luis-javier-hern-ndez-ortiz",
+   "titulo": "Perfil oficial de senador: Luis Javier Hernández Ortiz (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1r5zrli",
+   "url": "https://senado.pr.gov/hon-marially-gonz-lez-huertas",
+   "url_citada": "https://senado.pr.gov/hon-marially-gonz-lez-huertas",
+   "titulo": "Perfil oficial de senador: Marially González Huertas (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1su5rh5",
+   "url": "https://senado.pr.gov/hon-marissa-jim-nez-santoni",
+   "url_citada": "https://senado.pr.gov/hon-marissa-jim-nez-santoni",
+   "titulo": "Perfil oficial de senador: Marissa Jiménez Santoni (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1c75fbv",
+   "url": "https://senado.pr.gov/hon-maria-de-l-santiago-negron",
+   "url_citada": "https://senado.pr.gov/hon-maria-de-l-santiago-negron",
+   "titulo": "Perfil oficial de senador: María de Lourdes Santiago Negrón (2021)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-fm4x9t",
+   "url": "https://senado.pr.gov/hon-migdalia-padilla-alvelo",
+   "url_citada": "https://senado.pr.gov/hon-migdalia-padilla-alvelo",
+   "titulo": "Perfil oficial de senador: Migdalia I. Padilla Alvelo (2021)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1ipzsh",
+   "url": "https://senado.pr.gov/hon-nitza-mor-n-trinidad",
+   "url_citada": "https://senado.pr.gov/hon-nitza-mor-n-trinidad",
+   "titulo": "Perfil oficial de senador: Nitza Moran Trinidad (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1anfm7y",
+   "url": "https://senado.pr.gov/rafael-santos-ortiz",
+   "url_citada": "https://senado.pr.gov/rafael-santos-ortiz",
+   "titulo": "Perfil oficial de senador: Rafael Santos Ortiz (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-10b65w1",
+   "url": "https://senado.pr.gov/roxanna-i-soto-aguilú",
+   "url_citada": "https://senado.pr.gov/roxanna-i-soto-aguilú",
+   "titulo": "Perfil oficial de senador: Roxanna I. Soto Aguilú (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-jvpq4b",
+   "url": "https://senado.pr.gov/hon-thomas-rivera-schatz",
+   "url_citada": "https://senado.pr.gov/hon-thomas-rivera-schatz",
+   "titulo": "Perfil oficial de senador: Thomas Rivera Schatz (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-70hwxd",
+   "url": "https://senado.pr.gov/hon-wanda-m-soto-tolentino",
+   "url_citada": "https://senado.pr.gov/hon-wanda-m-soto-tolentino",
+   "titulo": "Perfil oficial de senador: Wanda M. Soto Tolentino (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-ct39xf",
+   "url": "https://senado.pr.gov/wilmer-reyes-berríos",
+   "url_citada": "https://senado.pr.gov/wilmer-reyes-berríos",
+   "titulo": "Perfil oficial de senador: Wilmer Reyes Berríos (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-fhvemn",
+   "url": "https://senado.pr.gov/ángel-toledo-lópez",
+   "url_citada": "https://senado.pr.gov/ángel-toledo-lópez",
+   "titulo": "Perfil oficial de senador: Ángel Toledo López (2025)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-pn8u5",
+   "url": "https://senado.pr.gov/senadores",
+   "url_citada": "https://senado.pr.gov/senadores",
+   "titulo": "Senado de Puerto Rico – Senadores (official member page)",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1yyt807",
+   "url": "https://senado.pr.gov/actas",
+   "url_citada": "https://senado.pr.gov/actas",
+   "titulo": "Senado de Puerto Rico: Actas de las sesiones",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/votaciones"
+   ]
+  },
+  {
+   "id": "cita-1jcudbm",
+   "url": "https://senado.pr.gov/document_vault/session_diary/980/document/011209.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/session_diary/980/document/011209.pdf",
+   "titulo": "Senate of Puerto Rico – roll call, January 12, 2009 (official)",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-03: HTTP Error 404: Not Found"
+  },
+  {
+   "id": "cita-10b8nt1",
+   "url": "https://senado.pr.gov/document_vault/session_diary/308/document/010818.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/session_diary/308/document/010818.pdf",
+   "titulo": "Senate of Puerto Rico – roll call, January 8, 2018 (official)",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-03: HTTP Error 404: Not Found"
+  },
+  {
+   "id": "cita-1vtbrjj",
+   "url": "https://senado.pr.gov/document_vault/session_diary/20/document/032521.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/session_diary/20/document/032521.pdf",
+   "titulo": "Senate of Puerto Rico – roll call, March 25, 2021 (official)",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-03: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-tjyipv",
@@ -650,6 +2813,592 @@
    "sha256": "f0e650b07a9e869e14c4d17fb2f3ea6a7e066455bf4dd8b468c7a9aa863feb0a",
    "bytes": 307011,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-yml6oe",
+   "url": "https://bioguide.congress.gov/search/bio/F000087",
+   "url_citada": "https://bioguide.congress.gov/search/bio/F000087",
+   "titulo": "Biografía oficial: Antonio Fernós-Isern",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1rdencq",
+   "url": "https://www.congress.gov/member/C000646",
+   "url_citada": "https://www.congress.gov/member/C000646",
+   "titulo": "Biografía oficial: Antonio J. Colorado",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-ysyio7",
+   "url": "https://www.congress.gov/member/A000359",
+   "url_citada": "https://www.congress.gov/member/A000359",
+   "titulo": "Biografía oficial: Aníbal Acevedo Vilá",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1kv75gn",
+   "url": "https://www.congress.gov/member/C000788",
+   "url_citada": "https://www.congress.gov/member/C000788",
+   "titulo": "Biografía oficial: Baltasar Corrada del Río",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1vhk6nl",
+   "url": "https://www.congress.gov/member/R000417",
+   "url_citada": "https://www.congress.gov/member/R000417",
+   "titulo": "Biografía oficial: Carlos Romero Barceló",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-vmciwx",
+   "url": "https://www.congress.gov/member/F000435",
+   "url_citada": "https://www.congress.gov/member/F000435",
+   "titulo": "Biografía oficial: Jaime B. Fuster",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1i6wlk0",
+   "url": "https://www.congress.gov/member/B000362",
+   "url_citada": "https://www.congress.gov/member/B000362",
+   "titulo": "Biografía oficial: Jaime Benítez Rexach",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-hsbsqb",
+   "url": "https://www.congress.gov/member/G000582",
+   "url_citada": "https://www.congress.gov/member/G000582",
+   "titulo": "Biografía oficial: Jenniffer González Colón",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1lp941j",
+   "url": "https://www.congress.gov/member/C000775",
+   "url_citada": "https://www.congress.gov/member/C000775",
+   "titulo": "Biografía oficial: Jorge Luis Córdova Díaz",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1qz9xaq",
+   "url": "https://www.congress.gov/member/F000452",
+   "url_citada": "https://www.congress.gov/member/F000452",
+   "titulo": "Biografía oficial: Luis G. Fortuño",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1fglmc4",
+   "url": "https://www.congress.gov/member/H001103",
+   "url_citada": "https://www.congress.gov/member/H001103",
+   "titulo": "Biografía oficial: Pablo José Hernández Rivera",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-k6tp7",
+   "url": "https://www.congress.gov/member/P000596",
+   "url_citada": "https://www.congress.gov/member/P000596",
+   "titulo": "Biografía oficial: Pedro Pierluisi",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1jccqu",
+   "url": "https://bioguide.congress.gov/search/bio/P000405",
+   "url_citada": "https://bioguide.congress.gov/search/bio/P000405",
+   "titulo": "Biografía oficial: Santiago Polanco-Abreu",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1jjh1sn",
+   "url": "https://clerk.house.gov/members/H001103",
+   "url_citada": "https://clerk.house.gov/members/H001103",
+   "titulo": "Contacto oficial (DC): Pablo José Hernández Rivera",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-8xcyya",
+   "url": "https://hernandez.house.gov/contact/office-locations",
+   "url_citada": "https://hernandez.house.gov/contact/office-locations",
+   "titulo": "Contacto oficial (PR): Pablo José Hernández Rivera",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-eldx7x",
+   "url": "https://en.wikipedia.org/wiki/1948_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1948_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1948 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1xmtx4i",
+   "url": "https://en.wikipedia.org/wiki/1952_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1952_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1952 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1du3m5q",
+   "url": "https://en.wikipedia.org/wiki/1956_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1956_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1956 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-vwwiz7",
+   "url": "https://en.wikipedia.org/wiki/1960_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1960_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1960 Puerto Rican general election (no seat table)",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-244n7r",
+   "url": "https://en.wikipedia.org/wiki/1964_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1964_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1964 Puerto Rican general election (no seat table)",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-181hsnv",
+   "url": "https://en.wikipedia.org/wiki/1968_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1968_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1968 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-16ptx90",
+   "url": "https://en.wikipedia.org/wiki/1972_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1972_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1972 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1smbluo",
+   "url": "https://en.wikipedia.org/wiki/1976_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1976_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1976 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1ncg8lt",
+   "url": "https://en.wikipedia.org/wiki/1980_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1980_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1980 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-ldqpqd",
+   "url": "https://en.wikipedia.org/wiki/1984_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1984_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1984 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-7p7449",
+   "url": "https://en.wikipedia.org/wiki/1988_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1988_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1988 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1mly8ge",
+   "url": "https://en.wikipedia.org/wiki/1992_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1992_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1992 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1qezn4i",
+   "url": "https://en.wikipedia.org/wiki/1996_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/1996_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 1996 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-4xkreh",
+   "url": "https://en.wikipedia.org/wiki/2000_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2000_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 2000 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1xngtm5",
+   "url": "https://en.wikipedia.org/wiki/2004_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2004_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 2004 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1q3wgmp",
+   "url": "https://en.wikipedia.org/wiki/2008_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2008_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 2008 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-f1qak6",
+   "url": "https://en.wikipedia.org/wiki/2012_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2012_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 2012 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1as69ru",
+   "url": "https://en.wikipedia.org/wiki/2016_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2016_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 2016 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-wu6zuf",
+   "url": "https://en.wikipedia.org/wiki/2020_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2020_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 2020 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-84wsjm",
+   "url": "https://en.wikipedia.org/wiki/2020_Puerto_Rico_House_of_Representatives_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2020_Puerto_Rico_House_of_Representatives_election",
+   "titulo": "Wikipedia – 2020 Puerto Rico House of Representatives election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-kqwszv",
+   "url": "https://en.wikipedia.org/wiki/2020_Puerto_Rico_Senate_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2020_Puerto_Rico_Senate_election",
+   "titulo": "Wikipedia – 2020 Puerto Rico Senate election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-qwjuf7",
+   "url": "https://en.wikipedia.org/wiki/2024_Puerto_Rican_general_election",
+   "url_citada": "https://en.wikipedia.org/wiki/2024_Puerto_Rican_general_election",
+   "titulo": "Wikipedia – 2024 Puerto Rican general election",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1jqxf3b",
+   "url": "https://en.wikipedia.org/wiki/24th_Senate_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/24th_Senate_of_Puerto_Rico",
+   "titulo": "Wikipedia – 24th Senate of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1sevo3o",
+   "url": "https://en.wikipedia.org/wiki/25th_Senate_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/25th_Senate_of_Puerto_Rico",
+   "titulo": "Wikipedia – 25th Senate of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-16y43ah",
+   "url": "https://en.wikipedia.org/wiki/26th_Senate_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/26th_Senate_of_Puerto_Rico",
+   "titulo": "Wikipedia – 26th Senate of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-mxhm3y",
+   "url": "https://en.wikipedia.org/wiki/27th_Senate_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/27th_Senate_of_Puerto_Rico",
+   "titulo": "Wikipedia – 27th Senate of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1hmx01y",
+   "url": "https://en.wikipedia.org/wiki/28th_House_of_Representatives_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/28th_House_of_Representatives_of_Puerto_Rico",
+   "titulo": "Wikipedia – 28th House of Representatives of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-4e976h",
+   "url": "https://en.wikipedia.org/wiki/29th_House_of_Representatives_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/29th_House_of_Representatives_of_Puerto_Rico",
+   "titulo": "Wikipedia – 29th House of Representatives of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1p9z6wb",
+   "url": "https://en.wikipedia.org/wiki/30th_House_of_Representatives_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/30th_House_of_Representatives_of_Puerto_Rico",
+   "titulo": "Wikipedia – 30th House of Representatives of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1iixolr",
+   "url": "https://en.wikipedia.org/wiki/31st_House_of_Representatives_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/31st_House_of_Representatives_of_Puerto_Rico",
+   "titulo": "Wikipedia – 31st House of Representatives of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1ppgctm",
+   "url": "https://en.wikipedia.org/wiki/Governor_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/Governor_of_Puerto_Rico",
+   "titulo": "Wikipedia – Governor of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-z597dr",
+   "url": "https://en.wikipedia.org/wiki/House_of_Representatives_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/House_of_Representatives_of_Puerto_Rico",
+   "titulo": "Wikipedia – House of Representatives of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-18srqn4",
+   "url": "https://en.wikipedia.org/wiki/List_of_governors_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/List_of_governors_of_Puerto_Rico",
+   "titulo": "Wikipedia – List of governors of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1p4v6rb",
+   "url": "https://en.wikipedia.org/wiki/Melinda_Romero_Donnelly",
+   "url_citada": "https://en.wikipedia.org/wiki/Melinda_Romero_Donnelly",
+   "titulo": "Wikipedia – Melinda Romero Donnelly",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-4sgo3q",
+   "url": "https://en.wikipedia.org/wiki/Political_party_strength_in_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/Political_party_strength_in_Puerto_Rico",
+   "titulo": "Wikipedia – Political party strength in Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-pdyik5",
+   "url": "https://en.wikipedia.org/wiki/Puerto_Rico_representative_districts",
+   "url_citada": "https://en.wikipedia.org/wiki/Puerto_Rico_representative_districts",
+   "titulo": "Wikipedia – Puerto Rico representative districts (2022 precinct table)",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-iewyw6",
+   "url": "https://en.wikipedia.org/wiki/Senate_of_Puerto_Rico",
+   "url_citada": "https://en.wikipedia.org/wiki/Senate_of_Puerto_Rico",
+   "titulo": "Wikipedia – Senate of Puerto Rico",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-rtx872",
+   "url": "https://en.wikipedia.org/wiki/Telegramgate",
+   "url_citada": "https://en.wikipedia.org/wiki/Telegramgate",
+   "titulo": "Wikipedia – Telegramgate",
+   "entidad": "wikipedia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
   },
   {
    "id": "cita-1rqd7p5",

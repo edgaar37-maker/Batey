@@ -168,6 +168,11 @@ def juntar(D):
         if l.get("ficha_medida"): add_all(l["ficha_medida"], f"Ficha de la medida en SUTRA: {l['medida']} (Ley {l['ley']})", SECCIONES["houseBills"])
     for m in leer("data/fuentes/medidas-senado-2025.json").get("medidas", []):
         if m.get("ficha_medida"): add_all(m["ficha_medida"], f"Ficha de la medida en SUTRA: {m['medida']}", SECCIONES["members"])
+    for m in leer("data/fuentes/medidas-camara-2025.json").get("medidas", []):
+        if m.get("ficha_medida"): add_all(m["ficha_medida"], f"Ficha de la medida en SUTRA: {m['medida']}", SECCIONES["members"])
+    # Ficha de cada nombramiento del gobernante en SUTRA (ficha del gobernante, «Nombramientos»)
+    for n in leer("data/fuentes/nombramientos-2025.json").get("nombramientos", []):
+        if n.get("ficha"): add_all(n["ficha"], f"Ficha del nombramiento en SUTRA: {n['codigo_sutra']}", SECCIONES["governors"])
     for g in D.get("governors") or []:
         c = g.get("contacto") or {}
         if c.get("u"): add_all(c["u"], f"Contacto oficial de La Fortaleza ({g['name']})", SECCIONES["governors"])

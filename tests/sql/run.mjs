@@ -197,7 +197,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -769,6 +769,31 @@ await ok("cada veto de SUTRA está en su medida, con su fecha; el expreso, con s
   eq(mal.map((m) => m.medida).slice(0, 5), [], "vetos que no cuadran con el archivo");
 });
 await fails("un veto exige su evento y su fecha juntos", () => owner("update public.measures set veto_es = 'Veto Expreso', veto_on = null where code = 'R. del S. 1'"), "check");
+
+console.log("\nNombramientos del gobernador (SUTRA)");
+const NM = leerSi("data/fuentes/nombramientos-2025.json"), DNM = leerSi("data/fuentes/documentos-nombramientos-2025.json");
+const AP_ST = { en_tramite: "in_process", confirmado: "confirmed", rechazado: "rejected", retirado: "withdrawn", expirado: "expired" };
+await ok("cada nombramiento de SUTRA está en la base con su ficha, su estado, sus votos y sus eventos", async () => {
+  if (!NM || NM.nombramientos.length < 500) throw new Error("se esperaban al menos 500 nombramientos en el archivo");
+  const r = (await as(null, `select a.sutra_id, a.code, a.governor_id g, a.status, a.status_on::text so, a.senate_yes sy, a.house_yes hy, s.url,
+      (select count(*)::int from public.appointment_events e where e.appointment_id = a.id) ev
+    from public.appointments a join public.sources s on s.id = a.source_id`)).rows;
+  eq(r.length, NM.nombramientos.length, "nombramientos");
+  const by = new Map(r.map((x) => [x.sutra_id, x]));
+  const mal = NM.nombramientos.filter((n) => { const x = by.get(n.sutra); return !x || x.code !== n.codigo_sutra || x.g !== "gonzalez" || x.status !== AP_ST[n.estado] ||
+    x.so !== (n.estado_fecha || null) || x.sy !== (n.votos?.senado?.a_favor ?? null) || x.hy !== (n.votos?.camara?.a_favor ?? null) || x.url !== n.ficha || x.ev !== n.eventos.length; });
+  eq(mal.map((n) => n.codigo_sutra).slice(0, 5), [], "nombramientos que no cuadran con el archivo");
+});
+await ok("cada PDF del trámite de un nombramiento está atado a él, con su fuente y su huella", async () => {
+  const docs = DNM ? DNM.documentos : [];
+  const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, a.sutra_id from public.appointment_documents d
+    join public.sources s on s.id = d.source_id join public.appointments a on a.id = d.appointment_id`)).rows;
+  eq(r.length, docs.length, "documentos");
+  const by = new Map(r.map((x) => [x.storage_path, x]));
+  eq(docs.filter((d) => { const x = by.get(d.ruta); return !x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url || x.sutra_id !== d.sutra_id; }).map((d) => d.ruta).slice(0, 3), [], "PDF que no cuadran");
+});
+await fails("nadie del público escribe nombramientos", () => as(U, "update public.appointments set status = 'confirmed'"));
+await fails("un estado decidido exige el evento de SUTRA y su fecha", () => owner("update public.appointments set status_es = null, status_on = null where status = 'confirmed' and id = (select min(id) from public.appointments where status = 'confirmed')"), "check");
 
 console.log("\nRepertorio de fuentes (Instituto de Estadísticas)");
 await ok("el público lee entidades, productos y el calendario oficial", async () => {

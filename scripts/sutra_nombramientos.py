@@ -25,7 +25,7 @@ Uso: python3 scripts/sutra_nombramientos.py [--completo | --turno D/M] [--html D
 Escribe data/fuentes/nombramientos-2025.json, documentos-nombramientos-2025.json y un resumen en
 data/fuentes/.actualizacion/nombramientos.json. Sale con 1 si SUTRA no respondió.
 """
-import datetime, hashlib, html as H, json, re, sys
+import datetime, hashlib, html as H, json, re, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -86,6 +86,11 @@ def listado():
     return out
 
 
+def llave(nombre):
+    """Nombre de archivo para comparar el texto del enlace con su ruta: sin espacios, guiones ni acentos."""
+    return re.sub(r"[^a-z0-9]", "", A.fold(urllib.parse.unquote(nombre)))
+
+
 def ficha(h):
     """Cabecera y eventos de la ficha de un nombramiento: cada evento con su fecha, sus documentos
     (ruta en SUTRA, en el mismo orden en que aparecen) y, si es una votación, los votos."""
@@ -115,7 +120,7 @@ def ficha(h):
             eventos[-1]["votos"] = eventos[-1]["votos"] or {}
             eventos[-1]["votos"][VOTOS[L[n]]] = int(L[n + 1])
         elif eventos and re.search(r"\.(pdf|docx?)$", L[n], re.I):
-            if r >= len(rutas) or rutas[r].rsplit("/", 1)[-1] != L[n]:
+            if r >= len(rutas) or llave(rutas[r].rsplit("/", 1)[-1]) != llave(L[n]):
                 raise ValueError(f"el documento «{L[n]}» no coincide con su enlace")
             eventos[-1]["documentos"].append(rutas[r]); r += 1
         elif eventos and n + 1 < fin and L[n + 1] != "Fecha:" and not L[n].isdigit() and L[n] not in VOTOS and L[n] != "Hora:" \

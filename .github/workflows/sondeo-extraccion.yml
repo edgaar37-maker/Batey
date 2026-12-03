@@ -1,0 +1,35 @@
+name: Sondeo extracción (temporal)
+on:
+  push:
+    branches: [claude/project-thread-t8ti6w]
+    paths: [.github/workflows/sondeo-extraccion.yml]
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar y mirar
+        run: |
+          B=https://pub-54c6b93b7d4340bf9b06094a3c9b8c01.r2.dev
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          pip install -q openpyxl xlrd
+          mkdir s && cd s
+          curl -sSf -o epog.zip $B/estadisticas/estadisticas-de-puestos-ocupados-en-el-gobierno/iepr_epog_2806.zip
+          curl -sSf -o dcr.pdf $B/estadisticas/empleados-por-ubicacion-segun-el-roster/dcr-empleadosubicacion-2026-01.pdf
+          curl -sSf -o r2022.zip $B/estadisticas/empleados-por-ubicacion-segun-el-roster/2022_0.zip
+          unzip -l epog.zip; unzip -l r2022.zip | head -30
+          unzip -q -o epog.zip -d epog
+          find epog -type f | head -50
+          for f in $(find epog -type f -iname '*.csv' | head -5); do echo "== $f"; head -c 3000 "$f"; echo; grep -i "correcc" "$f" | head -20; done
+          python3 - <<'PY'
+          import glob, openpyxl
+          for f in sorted(glob.glob('epog/**/*.xlsx', recursive=True))[:6]:
+              wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
+              print('==', f, wb.sheetnames)
+              for ws in wb.worksheets[:4]:
+                  print('-- hoja', ws.title, ws.max_row, ws.max_column)
+                  for i, row in enumerate(ws.iter_rows(values_only=True)):
+                      s = ' | '.join('' if v is None else str(v) for v in row)
+                      if i < 15 or 'orrecci' in s: print(i, s[:300])
+                      if i > 400: break
+          PY
+          pdfinfo dcr.pdf; pdftotext -layout dcr.pdf - | head -150; echo ...; pdftotext -layout dcr.pdf - | grep -i -n "total" | head -40

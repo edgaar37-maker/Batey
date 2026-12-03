@@ -1333,6 +1333,7 @@ html.sen-lock { overflow: hidden; }
 .fu-li { display: flex; align-items: center; gap: 6px; } .fu-li .fu-row { flex: 1; min-width: 0; } .fu-li .fu-src { flex: none; } .fu-row[aria-busy] { cursor: progress; opacity: .6; }
 .fu-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--fu-gris); }
 .fu-dot.fu-verde { background: var(--fu-verde); } .fu-dot.fu-amarillo { background: var(--fu-amarillo); } .fu-dot.fu-rojo { background: var(--fu-rojo); }
+.oldot { vertical-align: 1px; margin-left: 4px; }
 .fu-dot.fu-gris { background: transparent; box-shadow: inset 0 0 0 2px var(--fu-gris); } .fu-dot.fu-na { background: transparent; box-shadow: inset 0 0 0 1px var(--rule2); }
 .fu-late > summary, .fu-rule > summary, .fu-g > summary { cursor: pointer; font-size: 13px; color: var(--ink2); padding: 4px 0; }
 .fu-rule .note { font-size: 12px; }
@@ -5192,7 +5193,7 @@ function openHx(kind, from, opts) {
   // Datos: scripts/repertorio_fuentes.py → migración (tablas source_*) y data/fuentes/repertorio-fuentes.json.
   var FUE = (function () {
     Object.assign(UI.es, { fuH: "Fuentes de datos", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFilesLoading: "Cargando los archivos copiados…", orgSrcAll: "Fuentes de esta página", fuEntSub: "Informes de cada agencia, con copia exacta de cada archivo y la fecha del próximo informe.", fuEntBtn: "Fuentes de datos", fuFilesFail: "No se pudieron cargar los archivos copiados.", fuFail: "No se pudieron cargar las fuentes.",
-      fuNone: "No hay informes actuales de esta entidad en el inventario del Instituto de Estadísticas.", fuLate: "Atrasados ({n})", fuBoxBtn: "Fuentes", fuBoxAll: "Fuentes", fuSee: "Ver las fuentes", fuSee1: "Ver la fuente", fuSeeN: "Ver las {n} fuentes", fuThisData: "Fuentes de este dato", fuSrcB: "Fuente", fuSrcT: "Versiones anteriores y procedencia en el repertorio de fuentes", fuViewT: "Ver el informe más reciente",
+      fuNone: "No hay informes actuales de esta entidad en el inventario del Instituto de Estadísticas.", fuLate: "Atrasados ({n})", fuBoxBtn: "Fuentes", fuBoxAll: "Fuentes", fuSee: "Ver las fuentes", fuSee1: "Ver la fuente", fuSeeN: "Ver las {n} fuentes", fuThisData: "Fuentes de este dato", fuListDot: "Informes recurrentes: {n}. Estatus: {s}", fuSrcB: "Fuente", fuSrcT: "Versiones anteriores y procedencia en el repertorio de fuentes", fuViewT: "Ver el informe más reciente",
       fuNext: "Próximo informe: {d}", fuNextP: "Próximo informe: {d} (cubre {p})", fuLast: "Último dato: {p}", fuEvery: "se esperaba {f}", fuNoData: "Sin datos en el sitio del Instituto", fuNoCal: "El calendario de 2027 aún no se publica",
       fuBy: "Producido por {a}", fuPubInst: "publicado por el Instituto de Estadísticas",
       f_Diario: "cada día", f_Semanal: "cada semana", f_Quincenal: "cada quince días", f_Mensual: "cada mes", f_Trimestre: "cada trimestre", f_Anual: "cada año", "f_Cada 5 Años": "cada cinco años", f_Decenal: "cada diez años",
@@ -5210,7 +5211,7 @@ function openHx(kind, from, opts) {
       fuCalPast: "ya pasó", fuCalNone: "Este producto no está en el calendario oficial de 2026.", fuLaw: "Ley que lo exige", fuLawNone: "No hay una ley confirmada que exija este informe.",
       fuSrc: "Fuente de este registro", fuPeriod: "Periodo", fuHist: "Fecha en el historial", fuPage: "Página", fuTable: "Tabla o gráfica", fuDate: "Fecha del dato", fuNotFound: "Ese informe no está en el repertorio.", fuCopied: "Copia guardada el {d} · huella {h}…", fuDl: "Descargar copia", fuQtr: "trimestre {q} de {y}", fuAllAg: "Ver todas las entidades", fuFilesMore: "Y {n} archivos anteriores, también copiados.", fuCalPastN: "Fechas ya pasadas ({n})", fuWeek: "semana {w} de {y}" });
     Object.assign(UI.en, { fuH: "Data sources", fuIntro: "Reports and data this entity produces, according to the Statistics Institute inventory (which publishes them). Tap one to see where it comes from.", fuLoading: "Loading sources…", fuFilesLoading: "Loading copied files…", orgSrcAll: "Sources for this page", fuEntSub: "Reports from each agency, with an exact copy of every file and the date of the next report.", fuEntBtn: "Data sources", fuFilesFail: "The copied files could not be loaded.", fuFail: "The sources could not be loaded.",
-      fuNone: "The Statistics Institute inventory lists no current reports from this entity.", fuLate: "Behind schedule ({n})", fuBoxBtn: "Sources", fuBoxAll: "Sources", fuSee: "See the sources", fuSee1: "See the source", fuSeeN: "See the {n} sources", fuThisData: "Sources for this item", fuSrcB: "Source", fuSrcT: "Earlier versions and provenance in the source directory", fuViewT: "View the latest report",
+      fuNone: "The Statistics Institute inventory lists no current reports from this entity.", fuLate: "Behind schedule ({n})", fuBoxBtn: "Sources", fuBoxAll: "Sources", fuSee: "See the sources", fuSee1: "See the source", fuSeeN: "See the {n} sources", fuThisData: "Sources for this item", fuListDot: "Recurring reports: {n}. Status: {s}", fuSrcB: "Source", fuSrcT: "Earlier versions and provenance in the source directory", fuViewT: "View the latest report",
       fuNext: "Next report: {d}", fuNextP: "Next report: {d} (covers {p})", fuLast: "Latest data: {p}", fuEvery: "expected {f}", fuNoData: "No data on the Institute's site", fuNoCal: "The 2027 calendar is not published yet",
       fuBy: "Produced by {a}", fuPubInst: "published by the Statistics Institute",
       f_Diario: "daily", f_Semanal: "weekly", f_Quincenal: "every two weeks", f_Mensual: "monthly", f_Trimestre: "quarterly", f_Anual: "yearly", "f_Cada 5 Años": "every five years", f_Decenal: "every ten years",
@@ -5341,8 +5342,25 @@ function openHx(kind, from, opts) {
       load().then(function () { Array.prototype.forEach.call(els, function (e) { e.innerHTML = panelHtml(e.dataset.fu); }); },
         function () { Array.prototype.forEach.call(els, function (e) { e.innerHTML = '<h3>' + esc(tt("fuH")) + '</h3><p class="note">' + esc(tt("fuFail")) + '</p>'; }); });
     }
+    // Lista del organigrama: un círculo con el estatus de los informes recurrentes de cada entidad (el peor de ellos)
+    var RANK = { gris: 0, verde: 1, amarillo: 2, rojo: 3 };
+    function worst(node) {
+      var w = null, n = 0;
+      (R && R.byNode[node] || []).forEach(function (p) { var c = p.st.c; if (c == null || RANK[c] == null) return; n++; if (w == null || RANK[c] > RANK[w]) w = c; });
+      return w ? { c: w, n: n } : null;
+    }
+    function listDots() {
+      var bs = document.querySelectorAll(".olb[data-olo]:not([data-fud])"); if (!bs.length) return;
+      load().then(function () {
+        Array.prototype.forEach.call(bs, function (b) {
+          if (b.hasAttribute("data-fud")) return; b.setAttribute("data-fud", "");
+          var w = worst(b.dataset.olo), t = b.querySelector(".olt b"); if (!w || !t) return;
+          t.insertAdjacentHTML("beforeend", ' <i class="fu-dot fu-' + w.c + ' oldot" role="img" aria-label="' + esc(tt("fuListDot", { n: w.n, s: tt("fu_" + w.c) })) + '" title="' + esc(tt("fuListDot", { n: w.n, s: tt("fu_" + w.c) })) + '"></i>');
+        });
+      }, function () {});
+    }
     // Las fichas del organigrama se dibujan en varios lugares (panel, diagrama, hoja en el móvil)
-    new MutationObserver(function () { if (document.querySelector(".ofu[data-fu]:not([data-done])")) fill(); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function () { if (document.querySelector(".ofu[data-fu]:not([data-done])")) fill(); if (document.querySelector(".olb[data-olo]:not([data-fud])")) listDots(); }).observe(document.body, { childList: true, subtree: true });
 
     // ---------- Caja de fuentes y ficha de cada producto (pantalla propia) ----------
     function groupOf(p) {

@@ -437,6 +437,14 @@
   // (p. ej., antes de que la migración llegue a main), del inventario publicado con la página,
   // data/fuentes/repertorio-fuentes.json, que es exactamente lo que carga la migración.
   var repCache = null;
+  // Supabase entrega a lo sumo 1,000 filas por pedido: las tablas grandes se piden por páginas (orden único)
+  function getAll(path, fetchImpl) {
+    var out = [];
+    var page = function (off) {
+      return get(path + "&limit=1000&offset=" + off, fetchImpl).then(function (r) { out = out.concat(r); return r.length === 1000 ? page(off + 1000) : out; });
+    };
+    return page(0);
+  }
   var REP_SEL = "id,title,category,product_type,agency_id,agency_listed,agency_note,proposed_agency_id,proposed_rule,frequency,frequency_from_calendar," +
     "last_period,last_upload,files_on_site,formats,url,external_urls,placement,law_citation,law_locator,law_url,origin,cited_in,sources(title,url,accessed_on,notes)";
   function repFromJson(R) {
@@ -489,8 +497,8 @@
     };
     repCache = Promise.all([
       get("source_agencies?select=id,name,kind,org_node,relation,note&order=id", fetchImpl),
-      get("source_products?select=" + REP_SEL + "&order=title&limit=2000", fetchImpl),
-      get("source_releases?select=product_id,series,scheduled_on,period_label,sources(title,url,accessed_on,notes)&order=scheduled_on&limit=5000", fetchImpl),
+      getAll("source_products?select=" + REP_SEL + "&order=title,id", fetchImpl),
+      getAll("source_releases?select=product_id,series,scheduled_on,period_label,sources(title,url,accessed_on,notes)&order=scheduled_on,product_id,series", fetchImpl),
     ]).then(function (res) {
       if (!res[1].length) throw new Error("repertorio vacío");
       // Los archivos (miles) se piden al abrir la ficha de cada informe: repFiles(id).

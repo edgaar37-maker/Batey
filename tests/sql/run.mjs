@@ -849,8 +849,8 @@ await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio c
       count(*) filter (where p.id like 'votaciones-%')::int votaciones,
       bool_and(case when p.id like 'votaciones-senado%' then p.agency_id = 'sen' when p.id like 'votaciones-camara%' then p.agency_id = 'cam' else true end) camaras
     from public.source_files f join public.source_products p on p.id = f.product_id where p.category = 'Documento de la app'`)).rows[0];
-  // + la colección de vetos expresos (56 PDF al crearla) y los PDF de las sesiones del Senado (60) y la Cámara (12)
-  eq(r, { n: 3893 + 56 + 72, colecciones: 14, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
+  // + la colección de vetos expresos (56 PDF al crearla), los PDF de las sesiones del Senado (60) y la Cámara (12) y los del trámite de los nombramientos (1,856)
+  eq(r, { n: 3893 + 56 + 72 + 1856, colecciones: 15, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

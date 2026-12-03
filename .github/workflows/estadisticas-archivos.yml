@@ -1,7 +1,7 @@
 name: Archivos del Instituto de Estadísticas
 
-# Fase 2 del repertorio de fuentes: lee la ficha de cada informe actual (y de los que traen
-# Excel o CSV) en estadisticas.pr.gov, baja cada archivo y calcula su huella
+# Fases 2 y 3 del repertorio de fuentes: lee la ficha de cada informe (los actuales, los que traen
+# Excel o CSV y el archivo histórico) en estadisticas.pr.gov, baja cada archivo y calcula su huella
 # (scripts/estadisticas_archivos.py). El inventario se sube como commit a la misma rama para
 # revisarlo en la PR. No usa secretos ni escribe en la base: la copia en R2 la hace
 # documentos.yml al fusionar en main. Corre a mano, o cuando una rama que no es main cambia

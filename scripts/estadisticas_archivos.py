@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Archivos de cada informe del repertorio de fuentes (fase 2).
+"""Archivos de cada informe del repertorio de fuentes (fases 2 y 3).
 
-Para cada producto que interesa (los actuales de Estructura y los que traen Excel o
-CSV), lee su ficha en estadisticas.pr.gov con todas sus páginas de «Historial», baja
+Para cada producto del repertorio con ficha en el sitio (fase 2: los actuales de Estructura
+y los que traen Excel o CSV; fase 3: también el archivo histórico de la caja), lee su ficha en estadisticas.pr.gov con todas sus páginas de «Historial», baja
 cada archivo y calcula su huella SHA-256. Escribe:
   data/fuentes/estadisticas-archivos.json    archivos por producto (fecha del historial, huella, tamaño)
   data/fuentes/documentos-estadisticas.json  inventario que documentos.yml copia a R2 al fusionar en main
@@ -10,7 +10,8 @@ No escribe en la base ni sube nada: la copia en R2 la hace documentos.yml, que v
 bajar cada archivo y solo sube el que tenga la huella aprobada en la PR.
 
 Uso:
-  python3 scripts/estadisticas_archivos.py                 # todos los seleccionados
+  python3 scripts/estadisticas_archivos.py                 # todos los productos con ficha
+  python3 scripts/estadisticas_archivos.py --fase2         # solo los actuales y los Excel/CSV
   python3 scripts/estadisticas_archivos.py --solo delitos-tipo-i --sin-bajar
   python3 scripts/estadisticas_archivos.py --sondeo        # solo dice si el sitio responde
 """
@@ -85,12 +86,14 @@ def ruta(pid, f, usadas):
     usadas.add(r)
     return r
 
-def seleccion(R):
-    return [p["id"] for p in R["productos"] if p.get("url") and (p["lugar"] == "estructura" or re.search(r"\b(xlsx?|csv)\b", p.get("formatos") or ""))]
+def seleccion(R, fase2=False):
+    """Fase 2: los actuales y los que traen Excel o CSV (primero). Fase 3: todos los demás con ficha."""
+    f2 = [p["id"] for p in R["productos"] if p.get("url") and (p["lugar"] == "estructura" or re.search(r"\b(xlsx?|csv)\b", p.get("formatos") or ""))]
+    return f2 if fase2 else f2 + [p["id"] for p in R["productos"] if p.get("url") and p["id"] not in set(f2)]
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--solo", nargs="*"); ap.add_argument("--sin-bajar", action="store_true"); ap.add_argument("--sondeo", action="store_true"); ap.add_argument("--solo-limpiar", action="store_true")
+    ap.add_argument("--solo", nargs="*"); ap.add_argument("--sin-bajar", action="store_true"); ap.add_argument("--sondeo", action="store_true"); ap.add_argument("--solo-limpiar", action="store_true"); ap.add_argument("--fase2", action="store_true")
     a = ap.parse_args()
     if a.sondeo:
         for u in [SITIO + "/", SITIO + "/productos/delitos-tipo-i", "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69839e5a89f02c749a17abf5_CaPE-2026.zip"]:
@@ -98,7 +101,7 @@ def main():
             except Exception as e: print("FALLA", u, e)
         return
     R = json.load(open(REP, encoding="utf-8"))
-    ids = [] if a.solo_limpiar else (a.solo or seleccion(R))
+    ids = [] if a.solo_limpiar else (a.solo or seleccion(R, a.fase2))
     try: prev = json.load(open(SAL, encoding="utf-8"))["productos"]
     except FileNotFoundError: prev = {}
     hoy = date.today().isoformat() if not a.solo_limpiar else json.load(open(SAL, encoding="utf-8"))["consultado"]
@@ -134,7 +137,7 @@ def main():
             for pid, v in prods.items() for f in v["archivos"] if f.get("sha256")]
     json.dump({"sitio": SITIO, "consultado": hoy, "productos": prods}, open(SAL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto", "listado": SITIO + "/productos", "consultado": hoy,
-               "nota": "Copia exacta de cada archivo de los informes actuales y de los que traen Excel o CSV (ver estadisticas-archivos.json).",
+               "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
                "documentos": sorted(docs, key=lambda d: d["ruta"])}, open(DOCS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(prods)} productos · {sum(len(v['archivos']) for v in prods.values())} archivos · {len(docs)} con huella · {total / 1e6:,.1f} MB bajados ahora · {fallos} fallos")
 

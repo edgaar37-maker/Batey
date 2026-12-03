@@ -1,0 +1,50 @@
+name: Nombramientos (SUTRA)
+
+# Lee en SUTRA cada nombramiento que la gobernadora envió a la Asamblea Legislativa en el cuatrienio
+# (scripts/sutra_nombramientos.py: trámite, votos y PDF de cada evento) y sube
+# data/fuentes/nombramientos-2025.json y documentos-nombramientos-2025.json como commit a la misma
+# rama, para revisarlo en la PR. La revisión diaria («Actualizar fuentes oficiales») hace lo mismo
+# cada mañana (lo nuevo, lo reciente y 1/7 del resto) y publica.
+# Corre a mano (pestaña Actions → Run workflow; en main no sube nada) o cuando una rama que no es
+# main cambia este programa. GitHub sí alcanza SUTRA; la nube de Claude no.
+on:
+  workflow_dispatch:
+    inputs:
+      completo:
+        description: "Releer todas las fichas (si no: nuevas, recientes y 1/7 del resto)"
+        type: boolean
+        default: true
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths:
+      - scripts/sutra_nombramientos.py
+      - .github/workflows/nombramientos-sutra.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nombramientos-sutra-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nombramientos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qué se lee
+        id: modo
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.completo }}" = "true" ]; then echo "args=--completo" >> "$GITHUB_OUTPUT"
+          else echo "args=--turno $(( ($(date -u +%s) - 4*3600) / 86400 % 7 ))/7" >> "$GITHUB_OUTPUT"; fi
+      - name: Nombramientos y PDF de su trámite
+        run: python3 scripts/sutra_nombramientos.py ${{ steps.modo.outputs.args }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Subir el resultado a la rama
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/nombramientos-2025.json data/fuentes/documentos-nombramientos-2025.json
+          git commit -m "Nombramientos y PDF de su trámite (SUTRA)" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

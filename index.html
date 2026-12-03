@@ -139,6 +139,8 @@
 .oxbig span { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .oxbig b { font-family: var(--f-serif); font-weight: 500; font-size: 22px; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .oxbig small { font-size: 12px; color: var(--ink2); }
+.oxbig div { position: relative; } .oxbig div:has(> b .srci) > span { padding-right: 22px; }
+.oxbig b .srci { position: absolute; top: 9px; right: 9px; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .oxp.anim, .oxp .oxin, .opop { transition: none; animation: none; } }
 </style></head><body>
 <title>Borinquen</title>
@@ -1015,6 +1017,17 @@ body.eco-open { overflow: hidden; }
 .docv-tl span { position: absolute; white-space: pre; color: transparent; transform-origin: 0 0; font-family: sans-serif; cursor: text; }
 .docv-tl span::selection { background: rgba(30, 90, 220, .35); color: transparent; }
 .docv-hl { position: absolute; background: rgba(255, 205, 0, .38); box-shadow: 0 0 0 2px rgba(224, 168, 0, .9); border-radius: 2px; pointer-events: none; }
+.docv-hl.row { background: rgba(255, 205, 0, .14); box-shadow: none; }
+/* ⓘ junto a cada número: abre el documento de donde sale, en la página y el lugar exactos */
+.srci { position: relative; display: inline-grid; place-items: center; width: 17px; height: 17px; padding: 0; margin: 0 0 0 6px; border: 1.5px solid currentColor; border-radius: 50%; background: none; color: var(--muted); font: italic 700 11px/1 Georgia, serif; cursor: pointer; vertical-align: 2px; flex: none; }
+.srci::before { content: "i"; }
+.srci::after { content: ""; position: absolute; inset: -9px; }
+.srci:hover, .srci:focus-visible { color: var(--ink); }
+.srcn { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.srcn:hover, .srcn:focus-visible { text-decoration-style: solid; text-decoration-color: currentColor; }
+.srcpop { position: fixed; z-index: 314; max-width: min(340px, calc(100vw - 24px)); background: var(--card); color: var(--ink); border: 1px solid var(--rule2); border-radius: 10px; padding: 12px 34px 12px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.22); font-size: 13.5px; line-height: 1.5; }
+.srcpop p { margin: 0 0 6px; } .srcpop p:last-child { margin: 0; } .srcpop small { color: var(--ink2); display: block; }
+.srcpop .srcpop-x { position: absolute; top: 6px; right: 6px; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; padding: 4px 6px; cursor: pointer; }
 .docv-sel { position: absolute; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 520px; background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 8px; z-index: 2; }
 .docv-sel[hidden] { display: none; }
 .docv-sel .row { display: flex; gap: 8px; }
@@ -2756,7 +2769,7 @@ html.sen-lock { overflow: hidden; }
       docClose();
       var es = lang === "es", o = document.createElement("div"), ttl = es ? d.title_es : d.title_en;
       o.className = "docv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", ttl);
-      o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + esc(fmtDate(d.date)) + ' · ' + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a><a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a><button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-body"><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div><div class="docv-sel" role="region" aria-live="polite" hidden></div></div>';
+      o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + (d.date ? esc(fmtDate(d.date)) + ' · ' : '') + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a><a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a><button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-body"><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div><div class="docv-sel" role="region" aria-live="polite" hidden></div></div>';
       document.body.appendChild(o);
       o.querySelector("[data-docx]").focus();
       document.addEventListener("keydown", docKey, true);
@@ -2861,7 +2874,7 @@ html.sen-lock { overflow: hidden; }
       // Abrir en un pasaje citado: ir a su página y marcarlo
       if (at && at.page && slots[at.page - 1]) {
         var tw = slots[at.page - 1]; draw(tw);
-        if (at.box) { var hl = document.createElement("div"); hl.className = "docv-hl"; var b = at.box; hl.style.cssText = "left:" + b[0] / 100 + "%;top:" + b[1] / 100 + "%;width:" + b[2] / 100 + "%;height:" + b[3] / 100 + "%"; tw.appendChild(hl); }
+        [[at.row, "docv-hl row"], [at.box, "docv-hl"]].forEach(function (x) { var b = x[0]; if (!b) return; var hl = document.createElement("div"); hl.className = x[1]; hl.style.cssText = "left:" + b[0] / 100 + "%;top:" + b[1] / 100 + "%;width:" + b[2] / 100 + "%;height:" + b[3] / 100 + "%"; tw.appendChild(hl); });
         setTimeout(function () { var y = tw.offsetTop + (at.box ? at.box[1] / 10000 * tw.offsetHeight : 0) - 80; box.scrollTop = Math.max(0, y); }, 60);
       }
       if (ocr) { DOCSEL = { d: d, o: o }; document.addEventListener("selectionchange", selChange); }
@@ -3207,6 +3220,34 @@ function openHx(kind, from, opts) {
       setTimeout(function () { URL.revokeObjectURL(o); }, 4000);
     }).catch(function () { window.open(a.href, "_blank", "noopener"); });
   });
+  // ⓘ (o el número como enlace) que abre el documento de donde sale la cifra, en la página y el lugar exactos.
+  // o: {doc, at} → visor (docOpen); {pop: html} → nota con el cálculo y el enlace de cada parte.
+  // Para abrir la ficha de un informe del repertorio se usan los atributos data-fuo/fup/fut/fuf (srcIa).
+  var SRCX = [];
+  function srcReg(o) { return SRCX.push(o) - 1; }
+  function srcI(o, tip) { return '<button type="button" class="srci" data-srci="' + srcReg(o) + '" aria-label="' + esc(tip) + '" title="' + esc(tip) + '"></button>'; }
+  function srcIa(attrs, tip) { return '<button type="button" class="srci" ' + attrs + ' aria-label="' + esc(tip) + '" title="' + esc(tip) + '"></button>'; }
+  function srcN(h, o, tip) { return '<button type="button" class="srcn" data-srci="' + srcReg(o) + '" title="' + esc(tip) + '">' + h + '</button>'; }
+  function srcPopX() { var p = document.querySelector(".srcpop"); if (p) p.remove(); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-srci]");
+    if (!b) { if (!e.target.closest || !e.target.closest(".srcpop") || e.target.closest(".srcpop-x")) srcPopX(); return; }
+    var o = SRCX[+b.dataset.srci]; if (!o) return;
+    e.preventDefault(); e.stopPropagation();
+    if (o.doc) { srcPopX(); docOpen(o.doc, o.at); return; }
+    if (o.pop) {
+      srcPopX();
+      var p = document.createElement("div"); p.className = "srcpop"; p.setAttribute("role", "dialog");
+      p.innerHTML = o.pop + '<button type="button" class="srcpop-x" aria-label="' + esc(tt("hxClose")) + '">&times;</button>';
+      document.body.appendChild(p); p._t = Date.now();
+      var r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+      p.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
+      p.style.top = (r.bottom + 8 + h < window.innerHeight ? r.bottom + 8 : Math.max(12, r.top - h - 8)) + "px";
+      p.querySelector(".srcpop-x").focus();
+    }
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector(".srcpop")) { e.stopPropagation(); srcPopX(); } }, true);
+  window.addEventListener("scroll", function () { var p = document.querySelector(".srcpop"); if (p && Date.now() - p._t > 400) p.remove(); }, true);
   function fuA(u, txt, title) { var id = citaId(u); return '<a href="#estructura/fuentes/' + id + '" data-fuo="' + id + '" data-fuu="' + esc(u) + '"' + (title ? ' title="' + title + '"' : '') + '>' + txt + '</a>'; }
   function orgChart() {
     var O = D.org, N = O.nodes, mx = 1, by = orgNodes(), sec = O.sector;
@@ -3307,10 +3348,10 @@ function openHx(kind, from, opts) {
   function oxInner(id, where) {
     var n = orgNodes()[id], op = orgPanel(id), L = orgLayout(), es = lang === "es", b = n.bud, O = D.org;
     var big = '<div class="oxbig">';
-    if (b) big += '<div><span>' + esc(tt("ocvBud27")) + '</span><b>' + (b.shared ? esc(tt("orgShared")) : money(b.c[2])) + '</b>' + (b.shared ? '' : '<small>' + pctTxt(b.c[2], b.c[1]) + ' ' + esc(tt("ocvChg")) + '</small>') + '</div>';
-    if (b && !b.shared) big += '<div><span>' + esc(tt("ocvShare")) + '</span><b>' + (b.c[2] / O.total[2] * 100).toLocaleString(NL(), { maximumFractionDigits: 2 }) + '%</b></div>';
+    if (b) big += '<div><span>' + esc(tt("ocvBud27")) + '</span><b>' + (b.shared ? esc(tt("orgShared")) : money(b.c[2]) + budI(n.id, "c", 2)) + '</b>' + (b.shared ? '' : '<small>' + srcN(pctTxt(b.c[2], b.c[1]) + ' ' + esc(tt("ocvChg")), { pop: chgPop(n) }, tt("calcTip")) + '</small>') + '</div>';
+    if (b && !b.shared) big += '<div><span>' + esc(tt("ocvShare")) + '</span><b>' + (b.c[2] / O.total[2] * 100).toLocaleString(NL(), { maximumFractionDigits: 2 }) + '%' + srcI({ pop: sharePop(n) }, tt("calcTip")) + '</b></div>';
     big += EMP.big(n);
-    if (n.debt) n.debt.forEach(function (d) { if (d.m != null) big += '<div><span>' + esc(es ? d.sh_es : d.sh_en) + '</span><b>' + money(d.m * 1000) + '</b></div>'; });
+    if (n.debt) n.debt.forEach(function (d) { if (d.m != null) big += '<div><span>' + esc(es ? d.sh_es : d.sh_en) + '</span><b>' + money(d.m * 1000) + debtI(d) + '</b></div>'; });
     big += '</div>';
     var rel = "", par = n.par ? orgNodes()[n.par] : null, ks = L.kids[id] || [];
     if (par) rel += '<h3>' + esc(tt("ocvParent")) + '</h3><div class="oxrel"><button type="button" class="c-' + par.cat + '" data-oxo="' + par.id + '">' + esc(oname(par)) + '</button></div>';
@@ -3647,26 +3688,64 @@ function openHx(kind, from, opts) {
     var e = ovEls(), r = ovRect(id), vw = e.vp.clientWidth, vh = e.vp.clientHeight;
     if (r.x < 10 || r.y < 10 || r.x + r.w > vw - 10 || r.y + r.h > vh - 10) ovCenterOn(id, OV.k);
   }
+  // Cifras de presupuesto: cada una abre el PDF oficial de la OGP (copia exacta en R2) en su página, con
+  // la fila y el número marcados. Ubicación: scripts/ogp_ubicaciones.py → data/fuentes/ogp-ubicaciones.json.
+  // Si una cifra no está ubicada se abre el documento sin página (nunca se adivina). Los cálculos
+  // (parte del total, cambio, otros fondos) abren una nota con la fórmula y el enlace de cada parte.
+  Object.assign(UI.es, { ogpPg: "Ver en el PDF oficial de la OGP (página {p})", ogpDoc: "Ver el PDF oficial de la OGP", ogpNo: "Esta entidad no tiene fila en este informe de la OGP (cifra cero). Ver el PDF oficial",
+    ogpT_c: "OGP: presupuesto aprobado AF2027, consolidado por agencia", ogpT_g: "OGP: presupuesto aprobado AF2027, Fondo General por agencia", ogpT_f: "OGP: presupuesto aprobado AF2027, fondos federales por agencia",
+    calcTip: "Cómo se calcula", calcShare: "Parte del presupuesto total = presupuesto de la entidad ÷ presupuesto total del gobierno (AF2027).", calcChg: "Cambio = AF2027 ÷ AF2026 − 1.", calcOth: "Otros fondos = presupuesto total − Fondo General − fondos federales ({y}). Es un cálculo: la OGP no lo publica aparte.",
+    calcEnt: "Esta entidad", calcTot: "Todo el gobierno (agencias del plan fiscal)", calcAll: "Total", debtSrcT: "Ver el documento en el repertorio de fuentes" });
+  Object.assign(UI.en, { ogpPg: "View in the official OGP PDF (page {p})", ogpDoc: "View the official OGP PDF", ogpNo: "This entity has no row in this OGP report (zero). View the official PDF",
+    ogpT_c: "OGP: approved budget FY2027, consolidated by agency", ogpT_g: "OGP: approved budget FY2027, General Fund by agency", ogpT_f: "OGP: approved budget FY2027, federal funds by agency",
+    calcTip: "How it is calculated", calcShare: "Share of total budget = the entity's budget ÷ the government's total budget (FY2027).", calcChg: "Change = FY2027 ÷ FY2026 − 1.", calcOth: "Other funds = total budget − General Fund − federal funds ({y}). It is a calculation: OGP does not publish it separately.",
+    calcEnt: "This entity", calcTot: "Whole government (fiscal plan agencies)", calcAll: "Total", debtSrcT: "View the document in the source directory" });
+  var OGP = { d: null, k: { c: 0, g: 1, f: 2 } };
+  fetch("data/fuentes/ogp-ubicaciones.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j) return; OGP.d = j;
+    var bx = OSH && document.querySelector("#osheet .osbox"); if (bx) { var st = bx.scrollTop; bx.innerHTML = oxInner(OSH, "sheet"); bx.scrollTop = st; }
+  }).catch(function () {});
+  function ogpDoc(k) {
+    var src = D.org.sources[OGP.k[k]], m = OGP.d && OGP.d.docs[k], base = window.BateySupabase && BateySupabase.config && BateySupabase.config.docs;
+    return { url: m && m.ruta && base ? base + "/" + m.ruta.split("/").map(encodeURIComponent).join("/") : src.url, original: src.url, title_es: tt("ogpT_" + k), title_en: tt("ogpT_" + k),
+      date: "", file: (m && m.archivo) || src.url.split("/").pop(), bytes: m && m.bytes, sha256: m && m.sha256 };
+  }
+  function ogpAt(l) { return l && l.p ? { page: l.p, box: l.fila ? null : l.box, row: l.fila ? l.box : l.row } : null; }
+  function budLoc(id, k, i) { var x = OGP.d && OGP.d.nodos[id], u = x && x[k]; return u === "no_aparece" ? "no" : (u && u[i]) || null; }
+  function budTip(l) { return l === "no" ? tt("ogpNo") : l && l.p ? tt("ogpPg", { p: l.p }) : tt("ogpDoc"); }
+  function budO(id, k, i) { var l = budLoc(id, k, i); return { doc: ogpDoc(k), at: l === "no" ? null : ogpAt(l) }; }
+  function budN(h, id, k, i) { return srcN(h, budO(id, k, i), budTip(budLoc(id, k, i))); }
+  function budI(id, k, i) { return srcI(budO(id, k, i), budTip(budLoc(id, k, i))); }
+  function totN(i) { var l = OGP.d && OGP.d.total && OGP.d.total[i]; return srcN(money(D.org.total[i]), { doc: ogpDoc("c"), at: ogpAt(l) }, budTip(l)); }
+  function popRow(lbl, h) { return '<p><small>' + esc(lbl) + '</small>' + h + '</p>'; }
+  function sharePop(n) { return '<p>' + esc(tt("calcShare")) + '</p>' + popRow(tt("calcEnt"), budN(money(n.bud.c[2]), n.id, "c", 2)) + popRow(tt("calcTot"), totN(2)); }
+  function chgPop(n) { return '<p>' + esc(tt("calcChg")) + '</p>' + popRow(tt("orgFy27"), budN(money(n.bud.c[2]), n.id, "c", 2)) + popRow(tt("orgFy26"), budN(money(n.bud.c[1]), n.id, "c", 1)); }
+  function othPop(n, i, key) {
+    var b = n.bud;
+    return '<p>' + esc(tt("calcOth", { y: tt(key) })) + '</p>' + popRow(tt("calcAll"), budN(money(b.c[i]), n.id, "c", i)) + popRow(tt("orgBudGF"), budN(money(b.g[i]), n.id, "g", i)) + popRow(tt("orgBudFed"), budN(money(b.f[i]), n.id, "f", i));
+  }
+  function debtI(d) { var sr = D.org.sources[d.src]; return sr ? srcIa('data-fuo="' + citaId(sr.url) + '" data-fuu="' + esc(sr.url) + '"', tt("debtSrcT")) : ''; }
   function budBlock(n) {
-    var b = n.bud, O = D.org, h = "";
+    var b = n.bud, h = "";
     function yr(i, key) {
       var c = b.c[i], g = b.g[i], f = b.f[i], o = Math.max(0, c - g - f), mxc = Math.max(b.c[0], b.c[1], b.c[2], 1), seg = Math.max(1, g + f + o);
-      return '<div class="byr"><div class="byh"><span>' + esc(tt(key)) + '</span><b>' + money(c) + '</b></div>' +
+      return '<div class="byr"><div class="byh"><span>' + esc(tt(key)) + '</span><b>' + budN(money(c), n.id, "c", i) + '</b></div>' +
         (c > 0 ? '<span class="sbw" style="width:' + Math.max(3, Math.round(c / mxc * 100)) + '%"><span class="sb2"><i class="g" style="flex:' + g / seg + '"></i><i class="f" style="flex:' + f / seg + '"></i><i class="o" style="flex:' + o / seg + '"></i></span></span>' : '') +
-        '<div class="bl"><span><i class="g"></i>' + esc(tt("orgBudGF")) + ' ' + money(g) + '</span><span><i class="f"></i>' + esc(tt("orgBudFed")) + ' ' + money(f) + '</span><span><i class="o"></i>' + esc(tt("orgBudOth")) + ' ' + money(o) + '</span></div></div>';
+        '<div class="bl"><span><i class="g"></i>' + esc(tt("orgBudGF")) + ' ' + budN(money(g), n.id, "g", i) + '</span><span><i class="f"></i>' + esc(tt("orgBudFed")) + ' ' + budN(money(f), n.id, "f", i) + '</span><span><i class="o"></i>' + esc(tt("orgBudOth")) + ' ' + srcN(money(o), { pop: othPop(n, i, key) }, tt("calcTip")) + '</span></div></div>';
     }
     h += yr(2, "orgFy27") + yr(1, "orgFy26") + yr(0, "orgFy25");
-    h += '<p class="bchg"><b>' + esc(tt("orgChg")) + ':</b> ' + pctTxt(b.c[2], b.c[1]) + (b.shared ? '' : ' · <b>' + esc(tt("orgShare")) + ':</b> ' + (b.c[2] / O.total[2] * 100).toLocaleString(NL(), { maximumFractionDigits: 2 }) + '%') + '</p>';
     if (b.shared) h += '<p class="note">' + esc(tt(b.shared === "legis" ? "orgSharedLeg" : "orgSharedCrt")) + '</p>';
-    if (b.rel) h += '<h3>' + esc(tt("orgRelH")) + '</h3><ul>' + b.rel.map(function (r) { return '<li>' + esc(lang === "es" ? r.es : r.en) + ': <b>' + money(r.c[2]) + '</b> (' + esc(tt("orgFy27")) + ')</li>'; }).join("") + '</ul>';
-    return h + '<p class="note">' + esc(tt("orgOthNote")) + '</p>';
+    if (b.rel) h += '<h3>' + esc(tt("orgRelH")) + '</h3><ul>' + b.rel.map(function (r, k) {
+      var x = OGP.d && OGP.d.nodos[n.id], l = x && x.rel && x.rel[k];
+      return '<li>' + esc(lang === "es" ? r.es : r.en) + ': <b>' + srcN(money(r.c[2]), { doc: ogpDoc("c"), at: ogpAt(l) }, budTip(l)) + '</b> (' + esc(tt("orgFy27")) + ')</li>'; }).join("") + '</ul>';
+    return h;
   }
   function debtBlock(n) {
     var O = D.org, es = lang === "es", s = "";
     if (!n.debt) return '<p class="note">' + esc(tt("orgDebNone")) + '</p>';
     n.debt.forEach(function (d) {
       var sr = O.sources[d.src], we = es ? d.we_es : d.we_en;
-      s += '<div class="debt"><div class="byh"><span>' + esc(es ? d.es : d.en) + '</span>' + (d.m != null ? '<b>' + money(d.m * 1000) + '</b>' : '') + '</div>' +
+      s += '<div class="debt"><div class="byh"><span>' + esc(es ? d.es : d.en) + '</span>' + (d.m != null ? '<b>' + money(d.m * 1000) + debtI(d) + '</b>' : '') + '</div>' +
         (we ? '<small>' + esc(tt("orgDebAs", { d: we })) + '</small>' : '') + '<p class="note">' + esc(es ? d.n_es : d.n_en) + '</p><small>' + fuA(sr.url, esc(tt("orgDebSrc")) + ': ' + esc(sr.title)) + '</small></div>';
     });
     return s + '<p class="note">' + esc(tt("orgDebNote")) + '</p>';
@@ -3682,7 +3761,6 @@ function openHx(kind, from, opts) {
       var ck = hd.chk === "checked" ? "orgChkOk" : hd.chk === "cab" ? "orgChkCab" : "orgChkJan";
       left += '<div class="ohead"><b>' + esc(hd.name) + '</b><span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + '<small>' + esc(tt(ck)) + '</small></div>';
     } else left += '<p class="note">' + esc(tt("orgNoHead")) + '</p>';
-    left += EMP.block(n);
     if (n.notes.length) left += '<h3>' + esc(tt("orgNotesH")) + '</h3>' + n.notes.map(function (k) { return '<p class="fnote"><b>' + esc(tt("orgNoteLbl", { n: k })) + '.</b> ' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</p>'; }).join("");
     if (FUE) left += FUE.slot(n.id);
     right = '<h3>' + esc(tt("orgBudH")) + '</h3>' + (n.bud ? budBlock(n) : '<p class="note">' + esc(tt("orgNoBudTxt")) + '</p>');
@@ -5210,9 +5288,9 @@ function openHx(kind, from, opts) {
   // que abre el informe en el repertorio en el archivo, la página o la celda exacta.
   var EMP = (function () {
     Object.assign(UI.es, { empPO: "{n} puestos ocupados ({d})", empAct: "{n} empleados activos ({d})", empRecent: "Lo más reciente", empOther: "Otras cifras con fuente",
-      empHowT: "Cómo se obtiene", empHowTabla: "Leído directo de la hoja de cálculo oficial ({l}).", empHowClaude: "Leído del PDF oficial (página {p}) y comprobado: el número está impreso en esa página.", empRev: "Revisado a mano.", empPress: "Según la prensa", empSrc: "Fuente" });
+      empHowT: "Cómo se obtiene", empHowTabla: "Leído directo de la hoja de cálculo oficial ({l}).", empHowClaude: "Leído del PDF oficial (página {p}) y comprobado: el número está impreso en esa página.", empRev: "Revisado a mano.", empPress: "Según la prensa", empSrc: "Fuente", empSrcP: "Ver en el informe oficial (página {p})", empSrcT: "Ver en el informe oficial: {l}" });
     Object.assign(UI.en, { empPO: "{n} occupied positions ({d})", empAct: "{n} active employees ({d})", empRecent: "Most recent", empOther: "Other figures with a source",
-      empHowT: "How it is obtained", empHowTabla: "Read directly from the official spreadsheet ({l}).", empHowClaude: "Read from the official PDF (page {p}) and checked: the number is printed on that page.", empRev: "Reviewed by hand.", empPress: "According to the press", empSrc: "Source" });
+      empHowT: "How it is obtained", empHowTabla: "Read directly from the official spreadsheet ({l}).", empHowClaude: "Read from the official PDF (page {p}) and checked: the number is printed on that page.", empRev: "Reviewed by hand.", empPress: "According to the press", empSrc: "Source", empSrcP: "View in the official report (page {p})", empSrcT: "View in the official report: {l}" });
     var L = null;
     function vals(id) { return (L || []).filter(function (v) { return v.org_node === id && (v.field === "puestos_ocupados" || v.field === "empleados_activos"); })
       .sort(function (a, b) { return a.period < b.period ? 1 : a.period > b.period ? -1 : (a.field === "puestos_ocupados" ? -1 : 1); }); }
@@ -5222,7 +5300,8 @@ function openHx(kind, from, opts) {
       return n.emp ? { n: n.emp.n, d: n.emp.ym, v: null } : null;
     }
     function per(d) { return d ? fmtDate(d.length > 7 ? d.slice(0, 10) : d) : ""; }
-    function srcBtn(v) { return '<button type="button" class="btn sm fu-src" data-fuo="' + esc(v.product_id) + '"' + (v.page ? ' data-fup="' + v.page + '"' : '') + (v.locator ? ' data-fut="' + esc(v.locator) + '"' : '') + ' data-fuf="' + esc(v.period) + '" title="' + esc(tt("fuSrcT")) + '">' + esc(tt("empSrc")) + '</button>'; }
+    // ⓘ: abre el informe en el repertorio en el archivo, la página o la celda exacta de donde sale la cifra
+    function srcBtn(v) { return srcIa('data-fuo="' + esc(v.product_id) + '"' + (v.page ? ' data-fup="' + v.page + '"' : '') + (v.locator ? ' data-fut="' + esc(v.locator) + '"' : '') + ' data-fuf="' + esc(v.period) + '"', v.page ? tt("empSrcP", { p: v.page }) : tt("empSrcT", { l: v.locator || "" })); }
     function line(v) {
       var t = tt(v.field === "empleados_activos" ? "empAct" : "empPO", { n: fmtN(v.value_num), d: per(v.period) });
       var how = v.method === "claude" ? tt("empHowClaude", { p: v.page }) : tt("empHowTabla", { l: v.locator || "" });
@@ -5232,7 +5311,8 @@ function openHx(kind, from, opts) {
     function has(n) { return !!best(n); }
     function big(n) {
       var b = best(n);
-      return '<div data-empb="' + esc(n.id) + '"><span>' + esc(tt("orgEmpH")) + '</span><b>' + (b ? fmtN(b.n) : '—') + '</b><small>' + (b ? esc(per(b.d)) : esc(tt("ocvEmpS"))) + '</small></div>';
+      var grp = !b && n.emp_grp ? tt("orgEmpGrp", { w: lang === "es" ? n.emp_grp.es : n.emp_grp.en, n: fmtN(n.emp_grp.n) }) : tt("ocvEmpS");
+      return '<div data-empb="' + esc(n.id) + '"><span>' + esc(tt("orgEmpH")) + '</span><b>' + (b ? fmtN(b.n) + (b.v ? srcBtn(b.v) : '') : '—') + '</b><small>' + (b ? esc(per(b.d)) + (b.v ? '' : ' · ' + esc(tt("empPress"))) : esc(grp)) + '</small></div>';
     }
     function block(n) {
       var b = best(n), V = vals(n.id), s = '<div data-empp="' + esc(n.id) + '">';
@@ -5254,7 +5334,7 @@ function openHx(kind, from, opts) {
   })();
   // Datos: scripts/repertorio_fuentes.py → migración (tablas source_*) y data/fuentes/repertorio-fuentes.json.
   var FUE = (function () {
-    Object.assign(UI.es, { fuH: "Fuentes de datos", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFilesLoading: "Cargando los archivos copiados…", orgSrcAll: "Fuentes de esta página", fuEntSub: "Informes de cada agencia, con copia exacta de cada archivo y la fecha del próximo informe.", fuEntBtn: "Fuentes de datos", fuFilesFail: "No se pudieron cargar los archivos copiados.", fuFail: "No se pudieron cargar las fuentes.",
+    Object.assign(UI.es, { fuH: "Informes", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFilesLoading: "Cargando los archivos copiados…", orgSrcAll: "Fuentes de esta página", fuEntSub: "Informes de cada agencia, con copia exacta de cada archivo y la fecha del próximo informe.", fuEntBtn: "Fuentes de datos", fuFilesFail: "No se pudieron cargar los archivos copiados.", fuFail: "No se pudieron cargar las fuentes.",
       fuNone: "No hay informes actuales de esta entidad en el inventario del Instituto de Estadísticas.", fuLate: "Atrasados ({n})", fuBoxBtn: "Fuentes", fuBoxAll: "Fuentes", fuSee: "Ver las fuentes", fuSee1: "Ver la fuente", fuSeeN: "Ver las {n} fuentes", fuThisData: "Fuentes de este dato", fuView: "Ver", fuFilesShow: "Mostrar {n} más", fuListDot: "Informes recurrentes: {n}. Estatus: {s}", fuSrcB: "Fuente", fuSrcT: "Versiones anteriores y procedencia en el repertorio de fuentes", fuViewT: "Ver el informe más reciente",
       fuNext: "Próximo informe: {d}", fuNextP: "Próximo informe: {d} (cubre {p})", fuLast: "Último dato: {p}", fuEvery: "se esperaba {f}", fuNoData: "Sin datos en el sitio del Instituto", fuNoCal: "El calendario de 2027 aún no se publica",
       fuBy: "Producido por {a}", fuPubInst: "publicado por el Instituto de Estadísticas",
@@ -5272,7 +5352,7 @@ function openHx(kind, from, opts) {
       fuCopyNone: "Pendiente: la copia exacta de cada archivo (con su huella digital) se guarda en la próxima fase, para no depender del sitio del gobierno.", fuOrig: "Ver original", fuExt: "Enlaces externos del producto",
       fuCalPast: "ya pasó", fuCalNone: "Este producto no está en el calendario oficial de 2026.", fuLaw: "Ley que lo exige", fuLawNone: "No hay una ley confirmada que exija este informe.",
       fuSrc: "Fuente de este registro", fuPeriod: "Periodo", fuHist: "Fecha en el historial", fuPage: "Página", fuTable: "Tabla o gráfica", fuDate: "Fecha del dato", fuNotFound: "Ese informe no está en el repertorio.", fuCopied: "Copia guardada el {d} · huella {h}…", fuDl: "Descargar copia", fuQtr: "trimestre {q} de {y}", fuAllAg: "Ver todas las entidades", fuFilesMore: "Y {n} archivos anteriores, también copiados.", fuCalPastN: "Fechas ya pasadas ({n})", fuWeek: "semana {w} de {y}" });
-    Object.assign(UI.en, { fuH: "Data sources", fuIntro: "Reports and data this entity produces, according to the Statistics Institute inventory (which publishes them). Tap one to see where it comes from.", fuLoading: "Loading sources…", fuFilesLoading: "Loading copied files…", orgSrcAll: "Sources for this page", fuEntSub: "Reports from each agency, with an exact copy of every file and the date of the next report.", fuEntBtn: "Data sources", fuFilesFail: "The copied files could not be loaded.", fuFail: "The sources could not be loaded.",
+    Object.assign(UI.en, { fuH: "Reports", fuIntro: "Reports and data this entity produces, according to the Statistics Institute inventory (which publishes them). Tap one to see where it comes from.", fuLoading: "Loading sources…", fuFilesLoading: "Loading copied files…", orgSrcAll: "Sources for this page", fuEntSub: "Reports from each agency, with an exact copy of every file and the date of the next report.", fuEntBtn: "Data sources", fuFilesFail: "The copied files could not be loaded.", fuFail: "The sources could not be loaded.",
       fuNone: "The Statistics Institute inventory lists no current reports from this entity.", fuLate: "Behind schedule ({n})", fuBoxBtn: "Sources", fuBoxAll: "Sources", fuSee: "See the sources", fuSee1: "See the source", fuSeeN: "See the {n} sources", fuThisData: "Sources for this item", fuView: "View", fuFilesShow: "Show {n} more", fuListDot: "Recurring reports: {n}. Status: {s}", fuSrcB: "Source", fuSrcT: "Earlier versions and provenance in the source directory", fuViewT: "View the latest report",
       fuNext: "Next report: {d}", fuNextP: "Next report: {d} (covers {p})", fuLast: "Latest data: {p}", fuEvery: "expected {f}", fuNoData: "No data on the Institute's site", fuNoCal: "The 2027 calendar is not published yet",
       fuBy: "Produced by {a}", fuPubInst: "published by the Statistics Institute",
@@ -5362,7 +5442,7 @@ function openHx(kind, from, opts) {
     function pubInst(p) { return p.url && /estadisticas\.pr\.gov/.test(p.url) && p.agency_id !== "inst"; }
     function row(p, node) {
       var by = p.ag && node && p.ag.org_node === node && p.ag.relation !== "propia" ? '<small class="fu-by">' + esc(tt("fuBy", { a: p.ag.name })) + '</small>' : "";
-      return '<li class="fu-li"><button type="button" class="fu-row" data-fuv="' + esc(p.id) + '" title="' + esc(tt("fuViewT")) + '">' + dot(p.st.c) + '<span class="fu-t">' + esc(p.title) + '</span><small>' + esc(lineTxt(p)) + '</small>' + by + '</button><button type="button" class="btn sm fu-src" data-fuo="' + esc(p.id) + '" title="' + esc(tt("fuSrcT")) + '">' + esc(tt("fuSrcB")) + '</button></li>';
+      return '<li class="fu-li"><button type="button" class="fu-row" data-fuv="' + esc(p.id) + '" title="' + esc(tt("fuViewT")) + '">' + dot(p.st.c) + '<span class="fu-t">' + esc(p.title) + '</span><small>' + esc(lineTxt(p)) + '</small>' + by + '</button>' + srcIa('data-fuo="' + esc(p.id) + '"', tt("fuSrcT")) + '</li>';
     }
     // Ver el informe: el archivo más reciente copiado en R2 (PDF en el visor); si no hay PDF, su ficha
     function filesOf(p) {

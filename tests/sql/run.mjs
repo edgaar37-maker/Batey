@@ -195,7 +195,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -743,9 +743,21 @@ await fails("la etapa solo admite los valores definidos", () => owner("update pu
 
 console.log("\nRepertorio de fuentes (Instituto de Estadísticas)");
 await ok("el público lee entidades, productos y el calendario oficial", async () => {
-  const r = (await as(null, `select (select count(*)::int from public.source_agencies) a, (select count(*)::int from public.source_products) p,
+  const r = (await as(null, `select (select count(*)::int from public.source_agencies where kind in ('pr', 'federal', 'municipal', 'privado')) a,
+    (select count(*)::int from public.source_products where origin = 'instituto') p,
     (select count(*)::int from public.source_releases) c, (select count(*)::int from public.source_products where placement = 'structure') e`)).rows[0];
-  eq(r, { a: 94, p: 814, c: 288, e: 102 }, "conteos");
+  eq(r, { a: 99, p: 814, c: 288, e: 102 }, "conteos");
+});
+await ok("cada fuente que cita Estructura está en el repertorio con su entidad; las noticias no se copian", async () => {
+  const r = (await as(null, `select count(*)::int n, count(*) filter (where p.agency_id is null)::int sin_entidad,
+      count(*) filter (where 'estructura/organigrama' = any(p.cited_in))::int org,
+      count(*) filter (where a.kind = 'medio' and exists (select 1 from public.source_files f where f.product_id = p.id))::int noticias_copiadas,
+      bool_or(p.agency_id = 'ogp' and p.url like '%FY27-Consolidado-por-Agencia%') ogp
+    from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada'`)).rows[0];
+  eq(r, { n: 45, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
+  const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
+    from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada'`)).rows[0];
+  eq(c, { n: 9, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
   const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,
@@ -764,7 +776,8 @@ await ok("una agencia propuesta no se aplica sola: el producto queda sin agencia
 });
 await ok("cada archivo del Instituto tiene copia en R2, huella y fecha de copia", async () => {
   const r = (await as(null, `select count(*)::int n, count(*) filter (where storage_path is null or sha256 is null or copied_at is null)::int faltan,
-    count(distinct product_id)::int productos from public.source_files`)).rows[0];
+    count(distinct product_id)::int productos from public.source_files f
+    where exists (select 1 from public.source_products p where p.id = f.product_id and p.origin = 'instituto')`)).rows[0];
   eq(r, { n: 6239, faltan: 0, productos: 599 }, "archivos");
 });
 await ok("el archivo de Accidentes fatales que el sitio puso en Delitos Tipo I lleva nota visible", async () => {

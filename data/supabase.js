@@ -438,7 +438,7 @@
   // data/fuentes/repertorio-fuentes.json, que es exactamente lo que carga la migración.
   var repCache = null;
   var REP_SEL = "id,title,category,product_type,agency_id,agency_listed,agency_note,proposed_agency_id,proposed_rule,frequency,frequency_from_calendar," +
-    "last_period,last_upload,files_on_site,formats,url,external_urls,placement,law_citation,law_locator,law_url,sources(title,url,accessed_on,notes)";
+    "last_period,last_upload,files_on_site,formats,url,external_urls,placement,law_citation,law_locator,law_url,origin,cited_in,sources(title,url,accessed_on,notes)";
   function repFromJson(R) {
     var inv = R.fuentes.inventario, cal = R.fuentes.calendario;
     var SI = { title: "Instituto de Estadísticas de Puerto Rico – productos estadísticos (inventario del sitio)", url: inv.sitio, accessed_on: inv.consultado, notes: "Archivo: " + inv.archivo };
@@ -450,9 +450,21 @@
         agency_note: p.agencia_nota || null, proposed_agency_id: p.propuesta ? p.propuesta.agencia : null, proposed_rule: p.propuesta ? p.propuesta.regla : null,
         frequency: p.frecuencia, frequency_from_calendar: !!p.frecuencia_calendario, last_period: p.ultimo_periodo, last_upload: p.ultima_subida,
         files_on_site: p.archivos, formats: p.formatos || null, url: p.url, external_urls: p.externos || [], placement: p.lugar === "estructura" ? "structure" : "archive",
-        law_citation: p.ley ? p.ley.cita : null, law_locator: p.ley ? p.ley.lugar : null, law_url: p.ley ? p.ley.url : null, sources: p.url ? SI : SC };
+        law_citation: p.ley ? p.ley.cita : null, law_locator: p.ley ? p.ley.lugar : null, law_url: p.ley ? p.ley.url : null, origin: "instituto", cited_in: [], sources: p.url ? SI : SC };
     });
     return { agencies: A, products: P, releases: rel, files: [], from: "json" };
+  }
+  // Fuentes que cita la app (data/fuentes/fuentes-citadas.json) sobre el repertorio leído del JSON
+  function citadasFromJson(D0, C) {
+    var have = {}, SB = { title: "Borinquen – fuentes que cita la app (data/data.js)", url: "https://github.com/edgaar37-maker/Batey/blob/main/data/fuentes/fuentes-citadas.json", accessed_on: C.generado };
+    D0.agencies.forEach(function (a) { have[a.id] = 1; });
+    C.entidades.forEach(function (a) { if (!have[a.id]) D0.agencies.push({ id: a.id, name: a.nombre, kind: a.tipo, org_node: a.nodo, relation: a.relacion, note: null }); });
+    C.fuentes.forEach(function (f) {
+      D0.products.push({ id: f.id, title: f.titulo, category: "Fuente citada", product_type: f.tipo, agency_id: f.entidad, url: f.url, external_urls: [], placement: "archive",
+        files_on_site: 0, origin: "citada", cited_in: f.lugares, sources: SB });
+      if (f.sha256) D0.files.push({ product_id: f.id, original_url: f.url, storage_path: f.ruta, file_name: f.url.split("/").pop(), sha256: f.sha256, bytes: f.bytes, format: f.formato, period_start: null, period_end: null, published_on: null, copied_at: f.copiado, note: null });
+    });
+    return D0;
   }
   function repertorio(fetchImpl) {
     if (repCache) return repCache;
@@ -461,7 +473,8 @@
       return Promise.all([
         fetchImpl("data/fuentes/repertorio-fuentes.json").then(function (r) { if (!r.ok) throw new Error("repertorio " + r.status); return r.json(); }),
         fetchImpl("data/fuentes/estadisticas-archivos.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-        fetchImpl("data/fuentes/estadisticas-inconsistencias.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        fetchImpl("data/fuentes/estadisticas-inconsistencias.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetchImpl("data/fuentes/fuentes-citadas.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
       ]).then(function (res) {
         var D0 = repFromJson(res[0]), A = res[1], NT = (res[2] && res[2].archivos) || {};
         if (A) Object.keys(A.productos).forEach(function (pid) {
@@ -469,6 +482,7 @@
             if (f.sha256) D0.files.push({ product_id: pid, original_url: f.url, storage_path: f.ruta, file_name: f.archivo, sha256: f.sha256, bytes: f.bytes, format: f.formato, period_start: null, period_end: f.fecha, published_on: null, copied_at: f.copiado, note: NT[f.url] || null });
           });
         });
+        if (res[3]) citadasFromJson(D0, res[3]);
         D0.files.sort(function (a, b) { return (b.period_end || "") < (a.period_end || "") ? -1 : 1; });
         return D0;
       });

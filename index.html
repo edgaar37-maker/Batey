@@ -1800,7 +1800,7 @@ html.sen-lock { overflow: hidden; }
       '<span class="parties">' + ["PPD", "PNP", "PIP"].map(function (k) { return '<span><i class="sw" style="background:' + PCOL[k] + '"></i>' + k + ' · ' + tt("pd_" + k) + '</span>'; }).join("") + '</span>' +
       '<span class="shapes">' + TRACKS.map(function (t) { return '<span>' + glyphSvg(t.id) + t.label + '</span>'; }).join("") + '</span>';
     document.getElementById("metricNote").textContent = m.note;
-    document.getElementById("metricSrc").innerHTML = m.ind ? esc(tt("srcWord2")) + ": " + D.indicators.series[m.ind].sources.map(function (x) { return '<a href="' + x.url + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>'; }).join(" · ") : esc(tt("srcDebt"));
+    document.getElementById("metricSrc").innerHTML = m.ind ? esc(tt("srcWord2")) + ": " + D.indicators.series[m.ind].sources.map(function (x) { return fuA(x.url, esc(x.title)); }).join(" · ") : esc(tt("srcDebt"));
     document.getElementById("hint").textContent = tt("hint");
   }
   function renderList() {
@@ -3181,6 +3181,10 @@ function openHx(kind, from, opts) {
     }
     return s + '</button>';
   }
+  // Repertorio conjunto: cada fuente citada tiene su ficha en #estructura/fuentes/<id>.
+  // El id es el mismo que calcula scripts/fuentes_citadas.py (FNV-1a de 32 bits de la URL, en base 36).
+  function citaId(u) { var h = 0x811c9dc5; for (var i = 0; i < u.length; i++) { h ^= u.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return "cita-" + h.toString(36); }
+  function fuA(u, txt) { var id = citaId(u); return '<a href="#estructura/fuentes/' + id + '" data-fuo="' + id + '">' + txt + '</a>'; }
   function orgChart() {
     var O = D.org, N = O.nodes, mx = 1, by = orgNodes(), sec = O.sector;
     N.forEach(function (n) { if (n.bud && !n.bud.shared && n.bud.c[2] > mx) mx = n.bud.c[2]; });
@@ -3202,7 +3206,7 @@ function openHx(kind, from, opts) {
     h += ORG.view === "list" ? orgList() : orgCanvas();
     h += '<p class="note">' + esc(tt("orgRepl")) + '</p>';
     h += '<details class="orgnotes"><summary>' + esc(tt("orgNotesH")) + '</summary><ol>' + Object.keys(O.notes).sort(function (a, b) { return a - b; }).map(function (k) { return '<li value="' + k + '">' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</li>'; }).join("") + '</ol></details>';
-    h += '<details class="orgsrc"><summary>' + esc(tt("sources")) + '</summary><ul>' + (O.sources.some(function (x) { return x.url === O.pdf; }) ? "" : '<li><a href="' + O.pdf + '" target="_blank" rel="noopener">' + esc(tt("orgPdf")) + '</a></li>') + O.sources.map(function (x) { return '<li><a href="' + x.url + '" target="_blank" rel="noopener">' + esc(x.title) + '</a></li>'; }).join("") + '</ul></details></div>';
+    h += '<p class="orgsrc"><button type="button" class="btn sm" data-fubox="" data-fucita="estructura">' + esc(tt("orgSrcAll")) + '</button></p></div>';
     return h;
   }
   var JF = { "Maite D. Oronoz Rodríguez": 1, "Mildred G. Pabón Charneco": 1, "Camille L. Rivera Pérez": 1 };
@@ -3640,7 +3644,7 @@ function openHx(kind, from, opts) {
     n.debt.forEach(function (d) {
       var sr = O.sources[d.src], we = es ? d.we_es : d.we_en;
       s += '<div class="debt"><div class="byh"><span>' + esc(es ? d.es : d.en) + '</span>' + (d.m != null ? '<b>' + money(d.m * 1000) + '</b>' : '') + '</div>' +
-        (we ? '<small>' + esc(tt("orgDebAs", { d: we })) + '</small>' : '') + '<p class="note">' + esc(es ? d.n_es : d.n_en) + '</p><small><a href="' + sr.url + '" target="_blank" rel="noopener">' + esc(tt("orgDebSrc")) + ': ' + esc(sr.title) + ' &#8599;</a></small></div>';
+        (we ? '<small>' + esc(tt("orgDebAs", { d: we })) + '</small>' : '') + '<p class="note">' + esc(es ? d.n_es : d.n_en) + '</p><small>' + fuA(sr.url, esc(tt("orgDebSrc")) + ': ' + esc(sr.title)) + '</small></div>';
     });
     return s + '<p class="note">' + esc(tt("orgDebNote")) + '</p>';
   }
@@ -3648,7 +3652,7 @@ function openHx(kind, from, opts) {
     var n = orgNodes()[id], O = D.org, hd = n.head, left, right = "";
     left = '<div class="meta"><span class="tag">' + esc(tt("orgEyebrow")) + '</span><span>' + esc(tt("orgType_" + n.blk)) + '</span></div><h2>' + esc(oname(n)) + '</h2>';
     if (n.desc_es) left += '<p class="odesc">' + esc(lang === "es" ? n.desc_es : n.desc_en) + '</p>';
-    if (n.id === "ts" && O.justices) left += '<h3>' + esc(tt("jusH", { n: O.justices.list.length })) + '</h3><ul class="oljl">' + O.justices.list.map(jusRow).join("") + '</ul><p class="note">' + esc(tt("jusNote")) + ' ' + O.justices.src.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>'; }).join(" · ") + '</p>';
+    if (n.id === "ts" && O.justices) left += '<h3>' + esc(tt("jusH", { n: O.justices.list.length })) + '</h3><ul class="oljl">' + O.justices.list.map(jusRow).join("") + '</ul><p class="note">' + esc(tt("jusNote")) + ' ' + O.justices.src.map(function (x) { return fuA(x.u, esc(x.t)); }).join(" · ") + '</p>';
     left += '<h3>' + esc(tt("orgHead")) + '</h3>';
     if (n.conf) left += '<p class="oxconf">' + confTag(n) + '</p>';
     if (hd) {
@@ -3660,13 +3664,13 @@ function openHx(kind, from, opts) {
     else {
       if (n.emp_grp) left += '<p>' + esc(tt("orgEmpGrp", { w: lang === "es" ? n.emp_grp.es : n.emp_grp.en, n: fmtN(n.emp_grp.n) })) + '</p>';
       else left += '<p class="note">' + esc(tt("orgEmpNone")) + '</p>';
-      left += '<p class="note"><a href="' + O.sources[4].url + '" target="_blank" rel="noopener">' + esc(tt("orgEmpLink")) + ' &#8599;</a></p>';
+      left += '<p class="note">' + fuA(O.sources[4].url, esc(tt("orgEmpLink"))) + '</p>';
     }
     if (n.notes.length) left += '<h3>' + esc(tt("orgNotesH")) + '</h3>' + n.notes.map(function (k) { return '<p class="fnote"><b>' + esc(tt("orgNoteLbl", { n: k })) + '.</b> ' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</p>'; }).join("");
     if (FUE) left += FUE.slot(n.id);
     right = '<h3>' + esc(tt("orgBudH")) + '</h3>' + (n.bud ? budBlock(n) : '<p class="note">' + esc(tt("orgNoBudTxt")) + '</p>');
     right += '<h3>' + esc(tt("orgDebH")) + '</h3>' + debtBlock(n);
-    right += '<h3>' + esc(tt("orgSrcH")) + '</h3><ul>' + O.sources.map(function (x) { return '<li><a href="' + x.url + '" target="_blank" rel="noopener">' + esc(x.title) + '</a></li>'; }).join("") + '</ul>';
+    right += '<h3>' + esc(tt("orgSrcH")) + '</h3><ul>' + O.sources.map(function (x) { return '<li>' + fuA(x.url, esc(x.title)) + '</li>'; }).join("") + '</ul>';
     return { left: left, right: right };
   }
   // ----- Poder Ejecutivo: botones de leyes y órdenes (la ficha de cada gobernante es GOVF, más abajo) -----
@@ -5184,7 +5188,7 @@ function openHx(kind, from, opts) {
   // entidad → producto → archivos → fechas, y el original solo con «Ver original».
   // Datos: scripts/repertorio_fuentes.py → migración (tablas source_*) y data/fuentes/repertorio-fuentes.json.
   var FUE = (function () {
-    Object.assign(UI.es, { fuH: "Fuentes de datos", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFilesLoading: "Cargando los archivos copiados…", fuEntSub: "Informes de cada agencia, con copia exacta de cada archivo y la fecha del próximo informe.", fuEntBtn: "Fuentes de datos", fuFilesFail: "No se pudieron cargar los archivos copiados.", fuFail: "No se pudieron cargar las fuentes.",
+    Object.assign(UI.es, { fuH: "Fuentes de datos", fuIntro: "Informes y datos que produce esta entidad, según el inventario del Instituto de Estadísticas (que los publica). Toque uno para ver de dónde sale.", fuLoading: "Cargando las fuentes…", fuFilesLoading: "Cargando los archivos copiados…", orgSrcAll: "Fuentes de esta página", fuEntSub: "Informes de cada agencia, con copia exacta de cada archivo y la fecha del próximo informe.", fuEntBtn: "Fuentes de datos", fuFilesFail: "No se pudieron cargar los archivos copiados.", fuFail: "No se pudieron cargar las fuentes.",
       fuNone: "No hay informes actuales de esta entidad en el inventario del Instituto de Estadísticas.", fuLate: "Atrasados ({n})", fuBoxBtn: "Caja de fuentes de esta entidad ({n})", fuBoxAll: "Caja de fuentes",
       fuNext: "Próximo informe: {d}", fuNextP: "Próximo informe: {d} (cubre {p})", fuLast: "Último dato: {p}", fuEvery: "se esperaba {f}", fuNoData: "Sin datos en el sitio del Instituto", fuNoCal: "El calendario de 2027 aún no se publica",
       fuBy: "Producido por {a}", fuPubInst: "publicado por el Instituto de Estadísticas",
@@ -5193,7 +5197,7 @@ function openHx(kind, from, opts) {
       fuWhy_calendario: "El calendario oficial prometía {p} para el {d} y el último dato en el sitio es de {u}.", fuWhy_frecuencia: "El último dato es de {u} y se publica {f}.", "fuWhy_al-dia": "El último dato ({u}) llegó dentro de su frecuencia.",
       fuWhy_descontinuado: "El Instituto lo marca como descontinuado.", "fuWhy_sin-dato": "El sitio del Instituto no tiene un periodo de datos para este producto.", "fuWhy_sin-frecuencia": "El sitio no indica una frecuencia fija.",
       fuRule: "Cómo se decide el color", fuRuleTxt: "Verde: el último dato llegó dentro de su frecuencia más un margen (mensual: 4 meses; trimestral: 9½ meses; anual: 3 años), y no falta nada que el calendario oficial prometiera. Amarillo: está atrasado según esa regla o según una fecha ya pasada del calendario oficial. Rojo: atrasado y una ley exige publicarlo (solo con la ley confirmada en su texto). Gris: el Instituto lo marca como descontinuado. Nunca se dice «descontinuado» por cuenta propia.",
-      fuTitle: "Caja de fuentes", fuBoxIntro: "Todo lo que el Instituto de Estadísticas tiene en su inventario, agrupado por la entidad que produce cada dato. Lo actual también aparece en la ficha de su entidad en Estructura.",
+      fuTitle: "Caja de fuentes", fuBoxIntro: "Todas las fuentes de Borinquen en un solo lugar: el inventario del Instituto de Estadísticas y cada documento, página o noticia que cita la app, agrupados por la entidad que los produce. Lo actual también aparece en la ficha de su entidad en Estructura.", fuCited: "Citadas en la app", fuIntl: "Organismos internacionales y academia", fuMedia: "Medios de comunicación", fuOther: "Otras fuentes", fuCitedIn: "Se cita en", fuCitedFilter: "Fuentes de {l}", fuDocType: "Tipo", fuStepDoc: "Fuente", fuLinkNews: "Solo enlace: es una noticia y no se copia, por derechos de autor. Se guarda la dirección y el título.", fuLinkWeb: "Solo enlace: es una página web que puede cambiar. Se guarda la dirección y el título.", fuCopyPend: "La copia de este documento se guardará en la próxima revisión.", "cit_estructura/organigrama": "Organigrama", "cit_estructura/gabinete": "Gabinete", "cit_estructura/cronologia": "Cronología económica", cit_estructura: "Estructura",
       fuQ: "Buscar informe o entidad", fuAll: "Todo", fuNow: "En Estructura", fuArch: "Archivo", fuNoAg: "Sin entidad identificada", fuNoAgNote: "El sitio del Instituto no dice quién produjo estos documentos (casi todos son de su biblioteca virtual). Una propuesta solo se aplica cuando el dueño de Borinquen la revisa.",
       fuProp: "Propuesta por revisar: {a}", fuFed: "Agencias federales", fuMun: "Municipios y entidades municipales", fuPriv: "Entidades privadas", fuPR: "Gobierno de Puerto Rico", fuNoHits: "Nada coincide con la búsqueda.", fuMore: "Ver {n} más",
       fuBack: "Volver", fuEyebrow: "Repertorio de fuentes", fuStepAg: "Entidad", fuStepPr: "Informe", fuStepFi: "Archivos", fuStepCal: "Calendario oficial 2026", fuStepCite: "Lo que usa esta gráfica",
@@ -5202,7 +5206,7 @@ function openHx(kind, from, opts) {
       fuCopyNone: "Pendiente: la copia exacta de cada archivo (con su huella digital) se guarda en la próxima fase, para no depender del sitio del gobierno.", fuOrig: "Ver original", fuExt: "Enlaces externos del producto",
       fuCalPast: "ya pasó", fuCalNone: "Este producto no está en el calendario oficial de 2026.", fuLaw: "Ley que lo exige", fuLawNone: "No hay una ley confirmada que exija este informe.",
       fuSrc: "Fuente de este registro", fuPeriod: "Periodo", fuHist: "Fecha en el historial", fuPage: "Página", fuTable: "Tabla o gráfica", fuDate: "Fecha del dato", fuNotFound: "Ese informe no está en el repertorio.", fuCopied: "Copia guardada el {d} · huella {h}…", fuDl: "Descargar copia", fuQtr: "trimestre {q} de {y}", fuAllAg: "Ver todas las entidades", fuFilesMore: "Y {n} archivos anteriores, también copiados.", fuCalPastN: "Fechas ya pasadas ({n})", fuWeek: "semana {w} de {y}" });
-    Object.assign(UI.en, { fuH: "Data sources", fuIntro: "Reports and data this entity produces, according to the Statistics Institute inventory (which publishes them). Tap one to see where it comes from.", fuLoading: "Loading sources…", fuFilesLoading: "Loading copied files…", fuEntSub: "Reports from each agency, with an exact copy of every file and the date of the next report.", fuEntBtn: "Data sources", fuFilesFail: "The copied files could not be loaded.", fuFail: "The sources could not be loaded.",
+    Object.assign(UI.en, { fuH: "Data sources", fuIntro: "Reports and data this entity produces, according to the Statistics Institute inventory (which publishes them). Tap one to see where it comes from.", fuLoading: "Loading sources…", fuFilesLoading: "Loading copied files…", orgSrcAll: "Sources for this page", fuEntSub: "Reports from each agency, with an exact copy of every file and the date of the next report.", fuEntBtn: "Data sources", fuFilesFail: "The copied files could not be loaded.", fuFail: "The sources could not be loaded.",
       fuNone: "The Statistics Institute inventory lists no current reports from this entity.", fuLate: "Behind schedule ({n})", fuBoxBtn: "This entity's source box ({n})", fuBoxAll: "Source box",
       fuNext: "Next report: {d}", fuNextP: "Next report: {d} (covers {p})", fuLast: "Latest data: {p}", fuEvery: "expected {f}", fuNoData: "No data on the Institute's site", fuNoCal: "The 2027 calendar is not published yet",
       fuBy: "Produced by {a}", fuPubInst: "published by the Statistics Institute",
@@ -5211,7 +5215,7 @@ function openHx(kind, from, opts) {
       fuWhy_calendario: "The official calendar promised {p} for {d}, and the latest data on the site is from {u}.", fuWhy_frecuencia: "The latest data is from {u} and it is published {f}.", "fuWhy_al-dia": "The latest data ({u}) arrived within its frequency.",
       fuWhy_descontinuado: "The Institute marks it as discontinued.", "fuWhy_sin-dato": "The Institute's site has no data period for this product.", "fuWhy_sin-frecuencia": "The site gives no fixed frequency.",
       fuRule: "How the color is decided", fuRuleTxt: "Green: the latest data arrived within its frequency plus a margin (monthly: 4 months; quarterly: 9½ months; yearly: 3 years), and nothing the official calendar promised is missing. Yellow: behind schedule by that rule or by a past date in the official calendar. Red: behind schedule and a law requires it (only with the law confirmed in its text). Gray: the Institute marks it as discontinued. We never call something discontinued on our own.",
-      fuTitle: "Source box", fuBoxIntro: "Everything in the Statistics Institute's inventory, grouped by the entity that produces each dataset. Current items also appear on their entity's page in Structure.",
+      fuTitle: "Source box", fuBoxIntro: "Every Borinquen source in one place: the Statistics Institute inventory and every document, page or news story the app cites, grouped by the entity that produces it. Current items also appear on their entity's page in Structure.", fuCited: "Cited in the app", fuIntl: "International organizations and academia", fuMedia: "News media", fuOther: "Other sources", fuCitedIn: "Cited in", fuCitedFilter: "Sources for {l}", fuDocType: "Type", fuStepDoc: "Source", fuLinkNews: "Link only: it is a news story and is not copied, for copyright reasons. The address and title are kept.", fuLinkWeb: "Link only: it is a web page that may change. The address and title are kept.", fuCopyPend: "A copy of this document will be saved on the next review.", "cit_estructura/organigrama": "Organization chart", "cit_estructura/gabinete": "Cabinet", "cit_estructura/cronologia": "Economic timeline", cit_estructura: "Structure",
       fuQ: "Search report or entity", fuAll: "All", fuNow: "In Structure", fuArch: "Archive", fuNoAg: "No entity identified", fuNoAgNote: "The Institute's site does not say who produced these documents (most are from its virtual library). A proposal only applies after Borinquen's owner reviews it.",
       fuProp: "Proposal to review: {a}", fuFed: "Federal agencies", fuMun: "Municipalities and municipal entities", fuPriv: "Private entities", fuPR: "Government of Puerto Rico", fuNoHits: "Nothing matches the search.", fuMore: "Show {n} more",
       fuBack: "Back", fuEyebrow: "Source directory", fuStepAg: "Entity", fuStepPr: "Report", fuStepFi: "Files", fuStepCal: "Official 2026 calendar", fuStepCite: "What this chart uses",
@@ -5275,7 +5279,9 @@ function openHx(kind, from, opts) {
     function freqTxt(f) { return UI[lang]["f_" + f] ? tt("f_" + f) : ""; }
     function next(p) { var t = today(); for (var i = 0; i < p.rel.length; i++) if (p.rel[i].scheduled_on >= t) return p.rel[i]; return null; }
     function dot(c) { return '<i class="fu-dot fu-' + (c || "na") + '" title="' + esc(tt("fu_" + c)) + '"></i>'; }
+    function citTxt(c) { return UI[lang]["cit_" + c] ? tt("cit_" + c) : c; }
     function lineTxt(p) {
+      if (p.origin === "citada") return (p.product_type || "") + " · " + tt("fuCitedIn") + ": " + (p.cited_in || []).map(citTxt).join(", ");
       var nx = next(p);
       if (nx) return tt(calCovers(nx.period_label) ? "fuNextP" : "fuNext", { d: fmtDate(nx.scheduled_on), p: periodTxt(nx.period_label) });
       if (p.last_period) return tt("fuLast", { p: perTxt(p, p.last_period) }) + (p.st.c === "amarillo" || p.st.c === "rojo" ? " · " + tt("fuEvery", { f: freqTxt(p.frequency) }) : "");
@@ -5317,7 +5323,8 @@ function openHx(kind, from, opts) {
     // ---------- Caja de fuentes y ficha de cada producto (pantalla propia) ----------
     function groupOf(p) {
       if (!p.ag) return { k: "~sin", t: tt("fuNoAg"), z: 9 };
-      var a = p.ag, z = a.kind === "pr" ? (a.org_node ? 0 : 1) : a.kind === "privado" ? 2 : a.kind === "municipal" ? 3 : 4;
+      var a = p.ag, z = a.kind === "pr" ? (a.org_node ? 0 : 1) : a.kind === "privado" ? 2 : a.kind === "municipal" ? 3 : a.kind === "federal" ? 4 :
+        a.kind === "internacional" || a.kind === "academico" ? 5 : a.kind === "medio" ? 6 : 7;
       return { k: a.id, t: a.name, z: z };
     }
     function boxList() {
@@ -5325,13 +5332,15 @@ function openHx(kind, from, opts) {
         if (S.node && !(p.ag && p.ag.org_node === S.node)) return false;
         if (S.f === "now" && p.placement !== "structure") return false;
         if (S.f === "arch" && p.placement !== "archive") return false;
+        if (S.f === "cita" && p.origin !== "citada") return false;
+        if (S.cita && !(p.cited_in || []).some(function (c) { return c === S.cita || c.indexOf(S.cita + "/") === 0; })) return false;
         return !q || fold(p.title + " " + (p.ag ? p.ag.name : "") + " " + (p.agency_listed || "") + " " + (p.category || "")).indexOf(q) >= 0;
       });
       if (!L.length) return '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
       var G = {}, order = [];
       L.forEach(function (p) { var g = groupOf(p); if (!G[g.k]) { G[g.k] = { g: g, l: [] }; order.push(g.k); } G[g.k].l.push(p); });
       order.sort(function (a, b) { var x = G[a].g.z - G[b].g.z; return x || G[a].g.t.localeCompare(G[b].g.t, "es"); });
-      var head = { 0: "fuPR", 1: "fuPR", 2: "fuPriv", 3: "fuMun", 4: "fuFed" }, last = null, open = !!q || !!S.node || order.length <= 3;
+      var head = { 0: "fuPR", 1: "fuPR", 2: "fuPriv", 3: "fuMun", 4: "fuFed", 5: "fuIntl", 6: "fuMedia", 7: "fuOther" }, last = null, open = !!q || !!S.node || order.length <= 3;
       return order.map(function (k) {
         var g = G[k], s = "", z = g.g.z;
         if (z !== 9 && head[z] !== last) { last = head[z]; s += '<h4 class="fu-gh">' + esc(tt(last)) + '</h4>'; }
@@ -5348,15 +5357,39 @@ function openHx(kind, from, opts) {
     function N(n) { return n.toLocaleString("es-PR"); }
     function boxHtml() {
       var nd = S.node && orgNodes()[S.node];
-      return '<section class="sen-sec"><h2 id="fuT">' + esc(tt("fuTitle")) + (nd ? ' · ' + esc(oname(nd)) : '') + '</h2><p class="note">' + esc(tt("fuBoxIntro")) + '</p>' +
+      return '<section class="sen-sec"><h2 id="fuT">' + esc(S.cita ? tt("fuCitedFilter", { l: citTxt(S.cita) }) : tt("fuTitle")) + (nd ? ' · ' + esc(oname(nd)) : '') + '</h2><p class="note">' + esc(tt("fuBoxIntro")) + '</p>' +
         '<div class="sen-f"><input class="search" type="search" id="fuQ" placeholder="' + esc(tt("fuQ")) + '" aria-label="' + esc(tt("fuQ")) + '" value="' + esc(S.q || "") + '"></div>' +
-        '<div class="fu-chips" role="group">' + [["all", "fuAll"], ["now", "fuNow"], ["arch", "fuArch"]].map(function (c) { return '<button type="button" class="chip" data-fuf="' + c[0] + '" aria-pressed="' + (S.f === c[0]) + '">' + esc(tt(c[1])) + '</button>'; }).join("") +
-        (nd ? '<button type="button" class="chip" data-funode="" aria-pressed="false">' + esc(tt("fuAllAg")) + '</button>' : '') + '</div>' +
+        '<div class="fu-chips" role="group">' + [["all", "fuAll"], ["now", "fuNow"], ["arch", "fuArch"], ["cita", "fuCited"]].map(function (c) { return '<button type="button" class="chip" data-fuf="' + c[0] + '" aria-pressed="' + (S.f === c[0]) + '">' + esc(tt(c[1])) + '</button>'; }).join("") +
+        (nd || S.cita ? '<button type="button" class="chip" data-funode="" aria-pressed="false">' + esc(tt("fuAllAg")) + '</button>' : '') + '</div>' +
         '<details class="fu-rule"><summary>' + esc(tt("fuRule")) + '</summary><p class="note">' + esc(tt("fuRuleTxt")) + '</p></details>' +
         '<div id="fuL">' + boxList() + '</div></section>';
     }
     function srcLine(s) { return s ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + ' &#8599;</a>' + (s.accessed_on ? ' <small>(' + esc(fmtDate(s.accessed_on)) + ')</small>' : '') : ''; }
+    function filesHtml(p) {
+      if (!p.filesOk) return '<p class="note">' + esc(tt(p.filesErr ? "fuFilesFail" : "fuFilesLoading")) + '</p>';
+      if (!p.files.length) return '';
+      return '<ul class="fu-files">' + p.files.slice(0, 50).map(function (f) {
+        var u = f.storage_path ? BateySupabase.config.docs + "/" + f.storage_path.split("/").map(encodeURIComponent).join("/") : null;
+        return '<li><b>' + esc(f.file_name || f.original_url.split("/").pop()) + '</b>' + (f.period_end ? ' <small>' + esc(tt("fuHist")) + ': ' + esc(fmtDate(f.period_start || f.period_end)) + (f.period_start && f.period_end && f.period_start !== f.period_end ? tt("rangeTo") + esc(fmtDate(f.period_end)) : '') + '</small>' : '') +
+          (f.note && /^Inconsistencia/.test(f.note) ? '<small class="fu-warn">' + esc(f.note) + '</small>' : '') +
+          (f.copied_at ? '<small>' + esc(tt("fuCopied", { d: fmtDate(f.copied_at.slice(0, 10)), h: f.sha256.slice(0, 12) })) + '</small>' : '') +
+          '<span class="docb">' + (u ? '<a class="btn sm" href="' + esc(u) + '" download>' + esc(tt("fuDl")) + '</a>' : '') + '<a class="btn sm" href="' + esc(f.original_url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></span></li>';
+      }).join("") + '</ul>' + (p.files.length > 50 ? '<p class="note">' + esc(tt("fuFilesMore", { n: N(p.files.length - 50) })) + '</p>' : '');
+    }
+    function citadaHtml(p) {
+      var a = p.ag, node = a && a.org_node && orgNodes()[a.org_node], s = '<h2 id="fuT">' + esc(p.title) + '</h2>';
+      s += '<ol class="fu-chain"><li><span>' + esc(tt("fuStepAg")) + '</span><b>' + esc(a ? a.name : tt("fuNoAg")) + '</b>' + (node ? '<p><button type="button" class="btn sm" data-fuorg="' + esc(node.id) + '">' + esc(tt("fuOpenAg")) + '</button></p>' : '') + '</li>';
+      s += '<li><span>' + esc(tt("fuStepDoc")) + '</span><dl class="hxdl"><dt>' + esc(tt("fuDocType")) + '</dt><dd>' + esc(p.product_type || "") + '</dd><dt>' + esc(tt("fuCitedIn")) + '</dt><dd>' +
+        (p.cited_in || []).map(function (c) { return '<button type="button" class="btn sm" data-fubox="" data-fucita="' + esc(c) + '">' + esc(citTxt(c)) + '</button>'; }).join(" ") + '</dd></dl></li>';
+      s += '<li><span>' + esc(tt("fuCopy")) + '</span>';
+      if (p.product_type === "Documento") s += filesHtml(p) || '<p class="note">' + esc(tt("fuCopyPend")) + '</p>';
+      else s += '<p class="note">' + esc(tt(p.product_type === "Noticia" ? "fuLinkNews" : "fuLinkWeb")) + '</p>';
+      s += '</li></ol>' + (p.url && !(p.filesOk && p.files.length) ? '<p class="docb"><a class="btn sm" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '');
+      if (p.sources) s += '<p class="note">' + esc(tt("fuSrc")) + ': ' + srcLine(p.sources) + '</p>';
+      return '<section class="sen-sec fu-ficha">' + s + '</section>';
+    }
     function fichaHtml(p) {
+      if (p.origin === "citada") return citadaHtml(p);
       var a = p.ag, st = p.st, node = a && a.org_node && orgNodes()[a.org_node], t = today(), s = '';
       s += '<h2 id="fuT">' + esc(p.title) + '</h2><p class="fu-st">' + dot(st.c) + '<b>' + esc(tt("fu_" + st.c)) + '</b></p><p>' + esc(lineTxt(p)) + '</p>';
       var why = st.m === "calendario" ? tt("fuWhy_calendario", { p: periodTxt(st.r.period_label), d: fmtDate(st.r.scheduled_on), u: fmtDate(st.u) }) :
@@ -5385,14 +5418,8 @@ function openHx(kind, from, opts) {
         '<dt>' + esc(tt("fuLaw")) + '</dt><dd>' + (p.law_citation ? (p.law_url ? '<a href="' + esc(p.law_url) + '" target="_blank" rel="noopener">' + esc(p.law_citation) + (p.law_locator ? ', ' + esc(p.law_locator) : '') + ' &#8599;</a>' : esc(p.law_citation)) : '<span class="note">' + esc(tt("fuLawNone")) + '</span>') + '</dd></dl></li>';
       // 3. Archivos
       s += '<li><span>' + esc(tt("fuStepFi")) + '</span><dl class="hxdl"><dt>' + esc(tt("fuFiles")) + '</dt><dd>' + N(p.files_on_site || 0) + (p.formats ? ' <small>(' + esc(p.formats) + ')</small>' : '') + '</dd></dl>';
-      if (!p.filesOk) s += '<p class="note">' + esc(tt(p.filesErr ? "fuFilesFail" : "fuFilesLoading")) + '</p>';
-      else if (p.files.length) s += '<ul class="fu-files">' + p.files.slice(0, 50).map(function (f) {
-        var u = f.storage_path ? BateySupabase.config.docs + "/" + f.storage_path.split("/").map(encodeURIComponent).join("/") : null;
-        return '<li><b>' + esc(f.file_name || f.original_url.split("/").pop()) + '</b>' + (f.period_end ? ' <small>' + esc(tt("fuHist")) + ': ' + esc(fmtDate(f.period_start || f.period_end)) + (f.period_start && f.period_end && f.period_start !== f.period_end ? tt("rangeTo") + esc(fmtDate(f.period_end)) : '') + '</small>' : '') +
-          (f.note && /^Inconsistencia/.test(f.note) ? '<small class="fu-warn">' + esc(f.note) + '</small>' : '') +
-          (f.copied_at ? '<small>' + esc(tt("fuCopied", { d: fmtDate(f.copied_at.slice(0, 10)), h: f.sha256.slice(0, 12) })) + '</small>' : '') +
-          '<span class="docb">' + (u ? '<a class="btn sm" href="' + esc(u) + '" download>' + esc(tt("fuDl")) + '</a>' : '') + '<a class="btn sm" href="' + esc(f.original_url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></span></li>';
-      }).join("") + '</ul>' + (p.files.length > 50 ? '<p class="note">' + esc(tt("fuFilesMore", { n: N(p.files.length - 50) })) + '</p>' : '');
+      var fh = filesHtml(p);
+      if (!p.filesOk || fh) s += fh;
       else s += '<p class="note"><b>' + esc(tt("fuCopy")) + ':</b> ' + esc(tt("fuCopyNone")) + '</p>';
       s += '<p class="docb">' + (p.url ? '<a class="btn sm" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a>' : '') + '</p>';
       if (p.external_urls && p.external_urls.length) s += '<p class="note">' + esc(tt("fuExt")) + ': ' + p.external_urls.filter(function (u, i, a) { return a.indexOf(u) === i; }).map(function (u, i, a) { var h = function (x) { return x.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]; }, k = a.filter(function (x) { return h(x) === h(u); }); return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(h(u) + (k.length > 1 ? " (" + (k.indexOf(u) + 1) + ")" : "")) + ' &#8599;</a>'; }).join(" · ") + '</p>';
@@ -5414,7 +5441,7 @@ function openHx(kind, from, opts) {
       var body = !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>') : boxHtml();
       el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-fux>&larr; ' + esc(tt("fuBack")) + '</button><p class="eyebrow">' + esc(tt("fuEyebrow")) + '</p></header><div class="sen-b"><div class="sen-in">' + body + '</div></div>';
     }
-    function hashOf() { return "#estructura/fuentes" + (S.id ? "/" + encodeURIComponent(S.id) : "") + (!S.id && S.node ? "?entidad=" + encodeURIComponent(S.node) : ""); }
+    function hashOf() { return "#estructura/fuentes" + (S.id ? "/" + encodeURIComponent(S.id) : "") + (!S.id && S.node ? "?entidad=" + encodeURIComponent(S.node) : !S.id && S.cita ? "?cita=" + encodeURIComponent(S.cita) : ""); }
     function ensureEl() {
       if (el) return;
       el = document.createElement("div"); el.className = "sen fu"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "fuT"); el.hidden = true;
@@ -5424,7 +5451,7 @@ function openHx(kind, from, opts) {
         if (t.closest("[data-fux]")) { close(true); return; }
         var o = t.closest("[data-fuo]"); if (o) { open(o.dataset.fuo, null, false); return; }
         var f = t.closest("[data-fuf]"); if (f) { S.f = f.dataset.fuf; S.more = {}; el.querySelectorAll("[data-fuf]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.fuf === S.f)); }); var l = el.querySelector("#fuL"); if (l) l.innerHTML = boxList(); return; }
-        if (t.closest("[data-funode]")) { S.node = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} render(); return; }
+        if (t.closest("[data-funode]")) { S.node = null; S.cita = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} render(); return; }
         var m = t.closest("[data-fumore]"); if (m) { S.more[m.dataset.fumore] = (S.more[m.dataset.fumore] || PAGE) + PAGE; var l2 = el.querySelector("#fuL"); if (l2) l2.innerHTML = boxList(); return; }
         var g = t.closest("[data-fuorg]"); if (g) { var id = g.dataset.fuorg; close(false); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} if (typeof openSheet === "function") openSheet(id); }
       });
@@ -5432,10 +5459,10 @@ function openHx(kind, from, opts) {
       el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
     }
     // id = producto (o null para la caja); node = filtra la caja por entidad; cite = {p, t, f} desde una gráfica
-    function open(id, node, fromHash, cite) {
+    function open(id, node, fromHash, cite, cita) {
       ensureEl();
       var prev = S;
-      S = { id: id || null, node: node || null, f: node ? "arch" : "all", q: "", more: {}, cite: cite || null, err: false };
+      S = { id: id || null, node: node || null, cita: cita || null, f: node ? "arch" : "all", q: "", more: {}, cite: cite || null, err: false };
       if (!fromHash) { try { history.pushState({ fu: 1 }, "", hashOf()); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render();
@@ -5458,7 +5485,7 @@ function openHx(kind, from, opts) {
       if (!mm) { if (S) close(false); return false; }
       var Q = {}; (mm[2] || "").split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) Q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
       var id = mm[1] ? decodeURIComponent(mm[1]) : null, cite = Q.p || Q.t || Q.f ? { p: Q.p, t: Q.t, f: Q.f } : null;
-      if (!S || S.id !== id || S.node !== (Q.entidad || null)) open(id, Q.entidad || null, true, cite);
+      if (!S || S.id !== id || S.node !== (Q.entidad || null) || S.cita !== (Q.cita || null)) open(id, Q.entidad || null, true, cite, Q.cita || null);
       return true;
     }
     window.addEventListener("hashchange", fromHash);
@@ -5468,7 +5495,7 @@ function openHx(kind, from, opts) {
       if (!e.target.closest || (el && el.contains(e.target))) return;
       var o = e.target.closest("[data-fuo]"), b = e.target.closest("[data-fubox]");
       if (o) { e.preventDefault(); e.stopPropagation(); open(o.dataset.fuo, null, false, o.dataset.fup || o.dataset.fut || o.dataset.fuf ? { p: o.dataset.fup, t: o.dataset.fut, f: o.dataset.fuf } : null); }
-      else if (b) { e.preventDefault(); e.stopPropagation(); open(null, b.dataset.fubox || null, false); }
+      else if (b) { e.preventDefault(); e.stopPropagation(); open(null, b.dataset.fubox || null, false, null, b.dataset.fucita || null); }
     }, true);
     return { slot: slot, fill: fill, open: open, close: close, fromHash: fromHash, estado: estado };
   })();

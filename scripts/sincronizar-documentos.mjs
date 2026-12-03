@@ -58,7 +58,9 @@ async function bajar(url) {
 const TIPOS = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
   // archivos de datos del Instituto de Estadísticas (documentos-estadisticas.json)
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", xls: "application/vnd.ms-excel", csv: "text/csv", zip: "application/zip",
-  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword", json: "application/json", txt: "text/plain" };
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword", json: "application/json", txt: "text/plain",
+  // informes federales en HTML (fuentes citadas: documentos-citados.json)
+  html: "text/html; charset=utf-8" };
 const tipoDe = (ruta) => TIPOS[ruta.split(".").pop().toLowerCase()] || "application/octet-stream";
 const rutaUrl = (ruta) => ruta.split("/").map(encodeURIComponent).join("/");
 const publicaR2 = (d) => `${R2_PUBLICA}/${rutaUrl(d.ruta)}`;

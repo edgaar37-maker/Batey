@@ -22,6 +22,15 @@
    "bytes": 480559
   },
   {
+   "producto": "cita-i76qhx",
+   "tipo": "citado",
+   "url": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
+   "archivo": "cita-i76qhx-determinacion-final.pdf",
+   "ruta": "citadas/cee/cita-i76qhx-determinacion-final.pdf",
+   "sha256": "bbff4755d7e68fe381c1733854605e6caf79d75fcbc7c4df835663837ea349f0",
+   "bytes": 9643743
+  },
+  {
    "producto": "cita-16zktau",
    "tipo": "citado",
    "url": "https://www.everycrsreport.com/files/2026-10-20_R49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
@@ -29,6 +38,24 @@
    "ruta": "citadas/crs/cita-16zktau-2026-10-20_r49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
    "sha256": "512afbfb868a5514eda802bff381c36a2d9bbff42c369fad52519d84c11fbfec",
    "bytes": 309334
+  },
+  {
+   "producto": "cita-b3t5cl",
+   "tipo": "citado",
+   "url": "https://www.everycrsreport.com/reports/IN11858.html",
+   "archivo": "cita-b3t5cl-in11858.html",
+   "ruta": "citadas/crs/cita-b3t5cl-in11858.html",
+   "sha256": "b4e789864711fcc03599f88c956114919adc36f41f88f12df872f81b92db5b2a",
+   "bytes": 55367
+  },
+  {
+   "producto": "cita-1id1vfl",
+   "tipo": "citado",
+   "url": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE Situation Update_8_CLEAN.pdf",
+   "archivo": "cita-1id1vfl-tlp-clear_fiona_doe-situation-update_8_clean.pdf",
+   "ruta": "citadas/doe/cita-1id1vfl-tlp-clear_fiona_doe-situation-update_8_clean.pdf",
+   "sha256": "48155be5b4f903128604753339edd39ad4d634be8023cfe116f3e34f0f3bc112",
+   "bytes": 219059
   },
   {
    "producto": "cita-9j792i",
@@ -74,6 +101,87 @@
    "ruta": "citadas/ogp/cita-yx9w9t-fy27-fondos-federales-por-agencia-ipf.pdf",
    "sha256": "b24089bfbbb71b1bef24dea89214c88520fef671c33d8d072090a36d63d5d3c5",
    "bytes": 114073
+  },
+  {
+   "producto": "cita-10ufa96",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0203.25f.pdf",
+   "archivo": "cita-10ufa96-act0203.25f.pdf",
+   "ruta": "citadas/sen/cita-10ufa96-act0203.25f.pdf",
+   "sha256": "33383f577db59cd83b70fe50632d551b28a84a15667a30e5294d481c795a6719",
+   "bytes": 342886
+  },
+  {
+   "producto": "cita-11aeex0",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0624.26.pdf",
+   "archivo": "cita-11aeex0-act0624.26.pdf",
+   "ruta": "citadas/sen/cita-11aeex0-act0624.26.pdf",
+   "sha256": "c5b2b47f33d038167aa0ef13253b5e34b6f1cfbe2f74b9d1b7a51d56afea2de6",
+   "bytes": 646220
+  },
+  {
+   "producto": "cita-1a0lz12",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0410.25.pdf",
+   "archivo": "cita-1a0lz12-act0410.25.pdf",
+   "ruta": "citadas/sen/cita-1a0lz12-act0410.25.pdf",
+   "sha256": "0e241cd7fa742675565f750d7de408cb0f67168bd0d0af298965903c52f95723",
+   "bytes": 867034
+  },
+  {
+   "producto": "cita-1ko60u1",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0625.26.pdf",
+   "archivo": "cita-1ko60u1-act0625.26.pdf",
+   "ruta": "citadas/sen/cita-1ko60u1-act0625.26.pdf",
+   "sha256": "aa21635c5f71e608786d8caa1f8e6ddf3ca1a8939e43e6221ee8aad49233e126",
+   "bytes": 695166
+  },
+  {
+   "producto": "cita-6o66z0",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0403.25f.pdf",
+   "archivo": "cita-6o66z0-act0403.25f.pdf",
+   "ruta": "citadas/sen/cita-6o66z0-act0403.25f.pdf",
+   "sha256": "7afb2fb2eb96007b7dd8a7e1b52cbfe60aa1b1c24b8f394a8089744c8ba63e80",
+   "bytes": 346229
+  },
+  {
+   "producto": "cita-emt0h9",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0619.25f.pdf",
+   "archivo": "cita-emt0h9-act0619.25f.pdf",
+   "ruta": "citadas/sen/cita-emt0h9-act0619.25f.pdf",
+   "sha256": "4d0fccd239a96ef25fc985173fa1301a30c4775e7000b7146167513280c0a80f",
+   "bytes": 361303
+  },
+  {
+   "producto": "cita-jm4a6m",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0820.26.pdf",
+   "archivo": "cita-jm4a6m-act0820.26.pdf",
+   "ruta": "citadas/sen/cita-jm4a6m-act0820.26.pdf",
+   "sha256": "df0feed5464c88b5a66e88a998aa99f5a3a20e703df0787c9f3ba29809ddc488",
+   "bytes": 389175
+  },
+  {
+   "producto": "cita-l5bwco",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0623.25f.pdf",
+   "archivo": "cita-l5bwco-act0623.25f.pdf",
+   "ruta": "citadas/sen/cita-l5bwco-act0623.25f.pdf",
+   "sha256": "f4c411debfb762122b335f86f46484160bf1a348bced001f300705fd6c2714b3",
+   "bytes": 423411
+  },
+  {
+   "producto": "cita-xehzgf",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act1013.26.pdf",
+   "archivo": "cita-xehzgf-act1013.26.pdf",
+   "ruta": "citadas/sen/cita-xehzgf-act1013.26.pdf",
+   "sha256": "553174a94bc5c89d2472f68e9a68b635dc597f221e235c9bfa27e275f5bca572",
+   "bytes": 337668
   },
   {
    "producto": "cita-fohxp2",

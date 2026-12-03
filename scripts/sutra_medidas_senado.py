@@ -280,6 +280,18 @@ def main():
             elif ya[sid] != r:
                 resumen["cambiadas"].append(sid)
             ya[sid] = r
+    # Un autor que SUTRA lista sin cargo (no se puede saber su cuerpo por el texto) se ata por su número
+    # de legislador en SUTRA (M-<n>), si ese mismo número está atado en otra ficha: es el mismo legislador.
+    por_id = {}
+    for m in ya.values():
+        for a_ in m["autores"]:
+            if a_.get("persona") and a_.get("sutra_id"):
+                por_id.setdefault(a_["sutra_id"], a_)
+    for m in ya.values():
+        for a_ in m["autores"]:
+            o = por_id.get(a_.get("sutra_id"))
+            if not a_.get("persona") and not a_.get("grupo") and not a_.get("cargo_sutra") and o:
+                a_.update({"persona": o["persona"], "camara": o["camara"], "partido": o["partido"], "atado_por": "sutra_id"})
     vigentes = {s for l in listas.values() for s in l["medidas"]}
     medidas = sorted((m for s, m in ya.items() if s in vigentes),
                      key=lambda m: (m["radicada"] or "", m["codigo_sutra"]), reverse=True)
@@ -303,7 +315,7 @@ def main():
     resumen["eventos"] = dict(sorted(nombres.items(), key=lambda x: -x[1]))
     (FUENTES / ".actualizacion").mkdir(exist_ok=True)
     (FUENTES / ".actualizacion" / RESUMEN).write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Medidas de {'el Senado' if CAMARA == 'senate' else 'la Cámara'}: {len(resumen[LEG])} de {len(P[CAMARA])} {LEG}; {len(medidas)} medidas; "
+    print(f"Medidas {'del Senado' if CAMARA == 'senate' else 'de la Cámara'}: {len(resumen[LEG])} de {len(P[CAMARA])} {LEG}; {len(medidas)} medidas; "
           f"{len(resumen['leidas'])} fichas leídas, {len(resumen['nuevas'])} nuevas, {len(resumen['cambiadas'])} con cambios")
     for f in resumen["fallas"][:50]:
         print(f"  · no se pudo leer {f}")

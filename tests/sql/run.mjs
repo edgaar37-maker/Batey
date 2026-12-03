@@ -745,6 +745,29 @@ await ok("una medida nueva entra con el título y la etapa de SUTRA (R. del S. 1
 });
 await fails("la etapa solo admite los valores definidos", () => owner("update public.measures set stage = 'inventada' where code = 'R. del S. 1'"), "check");
 
+console.log("\nMedidas presentadas por los representantes y vetos (SUTRA)");
+const MC = JSON.parse(readFileSync(join(root, "data/fuentes/medidas-camara-2025.json"), "utf8")).medidas.filter((m) => m.camara_origen);
+const MS2 = JSON.parse(readFileSync(join(root, "data/fuentes/medidas-senado-2025.json"), "utf8")).medidas.filter((m) => m.camara_origen);
+await ok("cada medida de un representante está en la base con su ficha, su etapa y sus autores", async () => {
+  const r = (await as(null, `select m.code, m.sutra_id, m.stage, (select count(*)::int from public.measure_sponsors s where s.measure_id = m.id) a
+    from public.measures m where m.sutra_id = any($1::int[])`, [MC.map((m) => m.sutra)])).rows;
+  const by = new Map(r.map((x) => [x.sutra_id, x]));
+  const mal = MC.filter((m) => { const x = by.get(m.sutra); return !x || x.code !== m.medida || x.stage !== m.etapa || x.a !== m.autores.length; });
+  eq(mal.map((m) => m.medida).slice(0, 5), [], "medidas que no cuadran con el archivo");
+});
+await ok("cada veto de SUTRA está en su medida, con su fecha; el expreso, con su PDF si SUTRA lo publica", async () => {
+  const vet = [...MC, ...MS2].filter((m) => m.veto);
+  if (vet.length < 168) throw new Error("se esperaban al menos 168 vetos, hay " + vet.length);
+  const r = (await as(null, `select m.code, m.veto_es, m.veto_on::text f,
+      exists (select 1 from public.measure_documents d where d.measure_id = m.id and d.doc_type = 'veto') pdf
+    from public.measures m where m.veto_on is not null`)).rows;
+  eq(r.length, vet.length, "medidas con veto");
+  const by = new Map(r.map((x) => [x.code, x]));
+  const mal = vet.filter((m) => { const x = by.get(m.medida); return !x || x.veto_es !== m.veto.evento || x.f !== m.veto.fecha || x.pdf !== !!m.veto.documento; });
+  eq(mal.map((m) => m.medida).slice(0, 5), [], "vetos que no cuadran con el archivo");
+});
+await fails("un veto exige su evento y su fecha juntos", () => owner("update public.measures set veto_es = 'Veto Expreso', veto_on = null where code = 'R. del S. 1'"), "check");
+
 console.log("\nRepertorio de fuentes (Instituto de Estadísticas)");
 await ok("el público lee entidades, productos y el calendario oficial", async () => {
   const r = (await as(null, `select (select count(*)::int from public.source_agencies where kind in ('pr', 'federal', 'municipal', 'privado')) a,
@@ -799,7 +822,8 @@ await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio c
       count(*) filter (where p.id like 'votaciones-%')::int votaciones,
       bool_and(case when p.id like 'votaciones-senado%' then p.agency_id = 'sen' when p.id like 'votaciones-camara%' then p.agency_id = 'cam' else true end) camaras
     from public.source_files f join public.source_products p on p.id = f.product_id where p.category = 'Documento de la app'`)).rows[0];
-  eq(r, { n: 3893, colecciones: 11, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
+  // + la colección de vetos expresos (56 PDF al crearla)
+  eq(r, { n: 3893 + 56, colecciones: 12, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

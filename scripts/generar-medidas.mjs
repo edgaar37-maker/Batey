@@ -1,10 +1,10 @@
-// Genera la migración con todas las medidas que presentó cada senador del cuatrienio, según SUTRA:
+// Genera la migración con todas las medidas que presentó cada senador o representante del cuatrienio, según SUTRA:
 //   · una fuente por ficha de medida (https://sutra.oslpr.org/medidas/<id>),
-//   · la medida en measures con su tipo, radicación, etapa y último evento (si ya existía, p. ej. una
+//   · la medida en measures con su tipo, radicación, etapa, último evento y veto (si lo hubo) (si ya existía, p. ej. una
 //     ley o una medida destacada, solo se completan esos campos: su título y estado no se tocan),
 //   · una fila en measure_sponsors por autor o coautor, en el orden de SUTRA (igual que
 //     scripts/generar-autores.mjs): un autor que la ficha ya no lista se quita de esa medida.
-// Entrada: data/fuentes/medidas-senado-2025.json (scripts/sutra_medidas_senado.py)
+// Entrada: data/fuentes/medidas-senado-2025.json o medidas-camara-2025.json (scripts/sutra_medidas_senado.py)
 // Uso: node scripts/generar-medidas.mjs [inventario.json migración.sql]
 //   (la actualización diaria le pasa solo las medidas nuevas o cambiadas: scripts/generar-actualizacion.mjs)
 import { readFileSync, writeFileSync } from "node:fs";
@@ -40,7 +40,7 @@ const codigos = medidas.map((m) => q(m.medida));
 const lotes = []; for (let i = 0; i < codigos.length; i += 40) lotes.push(codigos.slice(i, i + 40).join(", "));
 
 const sql = `-- =====================================================================
--- Borinquen · Medidas presentadas por los senadores del cuatrienio 2025–2028
+-- Borinquen · Medidas presentadas por los legisladores del cuatrienio 2025–2028
 --
 -- ARCHIVO GENERADO por scripts/generar-medidas.mjs a partir de
 -- ${INV} (${medidas.length} medidas, ${autores.length} autores y coautores;
@@ -61,19 +61,21 @@ where not exists (select 1 from public.sources s where s.url = v.url and s.publi
 -- El número de ley lo pone solo el listado de leyes de SUTRA (scripts/leyes_sutra.py y la revisión diaria).
 insert into public.measures (code, origin, title_es, title_en, status_es, status_en, admin_bill, admin_code,
                              source_id, source_locator, sutra_id, kind_es, filed_on, stage, stage_on,
-                             last_event_es, last_event_on, event_count)
+                             last_event_es, last_event_on, event_count, veto_es, veto_on)
 select v.code, v.origin, v.title_es, null, v.status_es, v.status_en, v.admin_code is not null, v.admin_code,
        (select s.id from public.sources s where s.url = v.url and s.publisher = '${SUTRA}' order by s.id limit 1), '${LOC}',
-       v.sutra_id::integer, v.kind_es, v.filed_on::date, v.stage, v.stage_on::date, v.last_event_es, v.last_event_on::date, v.event_count::smallint
+       v.sutra_id::integer, v.kind_es, v.filed_on::date, v.stage, v.stage_on::date, v.last_event_es, v.last_event_on::date, v.event_count::smallint,
+       v.veto_es, v.veto_on::date
 from (values
 ${filas(medidas.map((m) => [m.medida, m.camara_origen, m.titulo, ...estado(m), m.administracion, m.ficha_medida,
-  m.sutra, m.tipo, m.radicada, m.etapa, m.etapa_fecha, m.ultimo_evento?.evento ?? null, m.ultimo_evento?.fecha ?? null, m.eventos]))}
+  m.sutra, m.tipo, m.radicada, m.etapa, m.etapa_fecha, m.ultimo_evento?.evento ?? null, m.ultimo_evento?.fecha ?? null, m.eventos,
+  m.veto?.evento ?? null, m.veto?.fecha ?? null]))}
 ) v (code, origin, title_es, status_es, status_en, admin_code, url, sutra_id, kind_es, filed_on, stage, stage_on,
-     last_event_es, last_event_on, event_count)
+     last_event_es, last_event_on, event_count, veto_es, veto_on)
 on conflict (code) do update set
   sutra_id = excluded.sutra_id, kind_es = excluded.kind_es, filed_on = excluded.filed_on, stage = excluded.stage,
   stage_on = excluded.stage_on, last_event_es = excluded.last_event_es, last_event_on = excluded.last_event_on,
-  event_count = excluded.event_count, admin_code = excluded.admin_code, admin_bill = excluded.admin_bill,
+  event_count = excluded.event_count, veto_es = excluded.veto_es, veto_on = excluded.veto_on, admin_code = excluded.admin_code, admin_bill = excluded.admin_bill,
   title_es  = case when measures.source_locator = '${LOC}' then excluded.title_es  else measures.title_es  end,
   status_es = case when measures.source_locator = '${LOC}' then excluded.status_es else measures.status_es end,
   status_en = case when measures.source_locator = '${LOC}' then excluded.status_en else measures.status_en end;

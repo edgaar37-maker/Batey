@@ -11,5 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 .sondeo/senado.py
-      - uses: actions/upload-artifact@v4
-        with: { name: sondeo, path: sondeo-html }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p .sondeo/html && mv sondeo-html/* .sondeo/html/ && git add .sondeo/html && git commit -qm "Sondeo: HTML (temporal)" && git push
+permissions:
+  contents: write

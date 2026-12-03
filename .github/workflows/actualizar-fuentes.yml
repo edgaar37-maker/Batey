@@ -14,8 +14,8 @@ name: Actualizar fuentes oficiales
 #     exgobernador desde 1993 (nga.org). Una foto guardada nunca se reemplaza.
 #   · Comisionado residente: medidas que presentó o copatrocinó en la Cámara federal (Congress.gov),
 #     oficina en Washington y comisiones (Clerk), oficina en Puerto Rico (sitio oficial) y foto.
-#   · Cámara: por ahora solo un sondeo de camara.pr.gov (qué responde y en qué formato), que queda
-#     en el resumen de la corrida; no cambia datos ni abre avisos.
+#   · Cámara: calendario de vistas, reuniones y sesiones (API pública de camara.pr.gov y página de
+#     cada evento) y el PDF de cada Calendario de Órdenes Especiales del Día.
 #   · Instituto de Estadísticas (fase 4 del repertorio de fuentes): archivos nuevos de cada informe
 #     actual (todos los días) y de 1/7 del archivo histórico; se bajan y se verifican con su huella.
 #   · Recetas de extracción (data/fuentes/recetas-extraccion.json): datos concretos de los informes
@@ -217,12 +217,10 @@ jobs:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
         run: python3 scripts/comisionados_perfiles.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/comisionados.txt; exit ${PIPESTATUS[0]}
 
-      - name: "Cámara: sondeo de camara.pr.gov (solo informe)"
+      - name: "Cámara: calendario de eventos y PDF de cada Calendario de Órdenes Especiales"
+        id: camara_calendario
         continue-on-error: true
-        run: |
-          st=0; python3 scripts/camara_sondeo.py > /dev/null || st=$?
-          cat data/fuentes/.actualizacion/camara.md >> "$GITHUB_STEP_SUMMARY"
-          exit $st
+        run: python3 scripts/camara_calendario.py 2>&1 | tee data/fuentes/.actualizacion/camara-calendario.txt; exit ${PIPESTATUS[0]}
 
       - name: Migración con solo lo nuevo
         id: generar
@@ -341,6 +339,7 @@ jobs:
           RECETAS: ${{ steps.recetas.outcome }}
           PUBLICAR: ${{ steps.publicar.outcome }}
           SENADO: ${{ steps.senado.outcome }}
+          CAMARA_CAL: ${{ steps.camara_calendario.outcome }}
           GENERAR: ${{ steps.generar.outcome }}
           PRUEBAS: ${{ steps.pruebas.outcome }}
           PR: ${{ steps.pr.outcome }}
@@ -356,6 +355,7 @@ jobs:
           [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
           [ "$SENADO" = "failure" ] && fallas="$fallas\n- El Senado (senado.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario), o no se pudo bajar algún PDF de sesión (se vuelve a intentar en la próxima revisión)."
+          [ "$CAMARA_CAL" = "failure" ] && fallas="$fallas\n- La Cámara (camara.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario)."
           [ "$ESTADISTICAS" = "failure" ] && fallas="$fallas\n- El sitio del Instituto de Estadísticas (estadisticas.pr.gov) no respondió o cambió su formato (se conservan los archivos que ya estaban)."
           [ "$RECETAS" = "failure" ] && fallas="$fallas\n- No se pudieron leer los datos de los informes con las recetas de extracción (no se publicó ningún dato nuevo de los informes)."
           [ "$PUBLICAR" = "failure" ] && fallas="$fallas\n- No se pudo publicar sola la actualización (¿protección de la rama main?). La PR quedó abierta: se puede fusionar a mano."

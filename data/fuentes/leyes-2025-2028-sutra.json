@@ -2,8 +2,8 @@
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico",
  "listado": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas",
  "cuatrienio": "2025-2028",
- "consultado": "2026-11-25T23:08:25.916Z",
- "total": 415,
+ "consultado": "2026-12-03T21:28:09.836Z",
+ "total": 423,
  "nota": "Fechas en formato ISO (AAAA-MM-DD) convertidas del formato MM/DD/AAAA de SUTRA. Se restituyó la palabra inicial «Para» de cada título.",
  "leyes": [
   {
@@ -4985,6 +4985,102 @@
    "tema": "Instituto de Ciencias Forenses, Ley",
    "subtema": null,
    "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161974"
+  },
+  {
+   "ley": "231-2026",
+   "medida": "P. de la C. 1110",
+   "medida_sutra": "PC1110",
+   "camara_origen": "house",
+   "firma": "2026-11-16",
+   "efectividad": "2026-11-16",
+   "titulo": "Para declarar el primer domingo del mes de noviembre de cada año como el \"Día de la Movilidad Asistida\", con el propósito de crear conciencia y propiciar la autonomía y el bienestar de las personas con impedimentos y personas con lesiones que requieran el uso de equipos de asistencia para su movilidad; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/160341"
+  },
+  {
+   "ley": "232-2026",
+   "medida": "P. del S. 899",
+   "medida_sutra": "PS0899",
+   "camara_origen": "senate",
+   "firma": "2026-11-16",
+   "efectividad": "2026-11-16",
+   "titulo": "Para añadir un subinciso (39) al inciso (a) de la Sección 1031.02 de la Ley 1-2011, según enmendada, conocida como \"Código de Rentas Internas de Puerto Rico de 2011\", a fin de armonizar dicha Ley a lo dispuesto en el inciso (e) del Artículo 2.05A de la Ley 20- 2017, según enmendada, conocida como \"Ley del Departamento de Seguridad Pública de Puerto Rico\" , que exime del pago de contribuciones los ingresos devengados por concepto de las horas extras trabajadas por los bomberos, incluyendo el personal de rango, del Negociado del Cuerpo de Bomberos de Puerto Rico.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/159597"
+  },
+  {
+   "ley": "233-2026",
+   "medida": "P. de la C. 911",
+   "medida_sutra": "PC0911",
+   "camara_origen": "house",
+   "firma": "2026-11-17",
+   "efectividad": "2026-11-17",
+   "titulo": "Para añadir un nuevo Artículo 1.118 y renumerar los actuales artículos del 1.118 al 1,127, como los artículos del 1.119 al 1.128, respectivamente; y añadir unos nuevos artículos 10.27 y 10.28 a la Ley 22-2000, según enmendada, conocida como “Ley de Vehículos y Tránsito de Puerto Rico”, a los fines de definir y prohibir la práctica conocida como “voceteo” en horario nocturno, y en determinadas zonas escolares o de tranquilidad; reconocer la facultad de las legislaturas municipales para regular dicha práctica; establecer sanciones administrativas; disponer sobre la facultad de reglamentación del Departamento de Transportación y Obras Públicas, la Policía de Puerto Rico y los municipios; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/159023"
+  },
+  {
+   "ley": "234-2026",
+   "medida": "P. del S. 1185",
+   "medida_sutra": "PS1185",
+   "camara_origen": "senate",
+   "firma": "2026-11-17",
+   "efectividad": "2026-11-17",
+   "titulo": "Para añadir una nueva Sección 2086.01 y un nuevo SUBCAPITULO F en el CAPITULO 8 del SUBTITULO B de la Ley 60-2019, según enmendada, conocida como \"Código de Incentivos de Puerto Rico\", con el propósito de permitir la transferencia de una Certificación de Agricultor Bona Fide al cónyuge superstite cuando un agricultor bona fide fallece, de cumplirse con los requisitos que se disponen a esos efectos; ordenar al Secretario de Agricultura a enmendar el Reglamento Número 9630 de 11 de diciembre de 2024, conocido como \"Código de Incentivos Agrícolas del Departamento de Agricultura de Puerto Rico\", a fin de atemperarlo a las disposiciones de esta Ley; y para otros fines relacionados.",
+   "tema": "Incentivos",
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/160909"
+  },
+  {
+   "ley": "235-2026",
+   "medida": "P. de la C. 133",
+   "medida_sutra": "PC0133",
+   "camara_origen": "house",
+   "firma": "2026-11-17",
+   "efectividad": "2027-02-14",
+   "titulo": "Para crear la \"Ley de Planes de Pagos para Garantizar la Continuidad de Servicios Esenciales\"; a los fines de garantizar la continuidad de los servicios esenciales de agua potable y energía eléctrica; disponer que los acuerdos de pagos de deudas de los clientes deben ajustarse a criterios de capacidad de pago; disponer planes de pago, prorrateo de aumentos extraordinarios y facturación nivelada para pequeños comercios; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/152770"
+  },
+  {
+   "ley": "236-2026",
+   "medida": "P. de la C. 144",
+   "medida_sutra": "PC0144",
+   "camara_origen": "house",
+   "firma": "2026-11-17",
+   "efectividad": "2026-11-17",
+   "titulo": "Para enmendar los incisos (b), (c), (d), (e) y añadir un inciso (q) al Artículo 2.001 de la Ley 107-2020, según enmendada, conocida como \"Código Municipal de Puerto Rico\", a los fines de establecer el periodo de transición del Alcalde Entrante cuando la vacante a dicho cargo ocurra en año no eleccionario; de clarificar, impartir certeza y ampliar las facultades y deberes conferidos a los comités de transición entrantes, cuando los procesos de transición se produzcan por razón de un Alcalde Incumbente no ser reelecto o por la muerte, renuncia, destitución o incapacidad total y permanente del Alcalde; disponer que todos los alcaldes, sus representantes o funcionarios designados, así como cualesquiera otros funcionarios o empleados municipales, tienen la obligación y el deber ministerial de participar en el proceso de transición de su municipio; establecer que todo Alcalde Interino tendrá la obligación y el deber ministerial de rendir un informe escrito sobre el estado general de las finanzas y de la administración municipal, a radicarse en o antes de los veinte (20) días naturales siguientes al cese en funciones del Alcalde Saliente; establecer el deber del Alcalde Interino ante la renuncia de directores de unidades o departamentos administrativos municipales al momento del cese de funciones del Alcalde Saliente; y para otros fines relacionados.",
+   "tema": "MUNICIPIOS",
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/152784"
+  },
+  {
+   "ley": "237-2026",
+   "medida": "P. de la C. 1173",
+   "medida_sutra": "PC1173",
+   "camara_origen": "house",
+   "firma": "2026-11-17",
+   "efectividad": "2026-11-17",
+   "titulo": "Para designar con el nombre de \"Sabor de la Atenas\" a la Ruta Gastronómica y Panorámica que transcurre la Carretera PR-685 que atraviesa el Municipio de Manati; establecer un Comité de Trabajo de la Oficina de Turismo del Departamento de Desarrollo Económico y Comercio o cualquier ente jurídico sucesor, para que pueda identificar, tomar acción afirmativa y dar debido cumplimiento a todos los requerimientos dispuestos en esta Ley; incluyendo el establecimiento de acuerdos colaborativos con el Municipio de Manati y/ o cualquier otra entidad pública o privada; desarrollar los planes de mercadeo y promoción que se estimen necesarios; someter un Informe Anual ante la Asamblea Legislativa detallando su cumplimiento con los requerimientos y exigencias de esta Ley; coordinar con otras agendas y para otros fines.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/160685"
+  },
+  {
+   "ley": "238-2026",
+   "medida": "P. del S. 1463",
+   "medida_sutra": "PS1463",
+   "camara_origen": "senate",
+   "firma": "2026-11-17",
+   "efectividad": "2026-11-17",
+   "titulo": "Para establecer el reconocimiento oficial de la Lengua de Señas Puertorriqueña (LSPR) coma la lengua natural de la comunidad sorda en Puerto Rico; establecer coma política pública la garantía a la inclusión, la diversidad y el respeto a los derechos lingüísticos de todas las personas; mandatar un censo dirigido a recopilar información estadística sabre la comunidad sorda en Puerto Rico; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/162187"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: pestaña «Autores» de la ficha de cada medida",
  "cuatrienio": "2025-2028",
- "consultado": "2026-11-30T19:28:53Z",
+ "consultado": "2026-12-03T21:29:33Z",
  "nota": "Autores y coautores en el orden en que los lista SUTRA. «Miembros <partido>» es la delegación del partido (cargo «Senador/Representante de Mayoría»), no una persona. «administracion» es el número de Medida de Administración (propuesta por el Poder Ejecutivo) según la cabecera de la ficha. «persona» es el nombre del legislador en la base (data/data.js); null si no se pudo atar con certeza. «veces_en_sutra» aparece cuando SUTRA lista a la misma persona más de una vez en la medida (se guarda una sola, en su primer lugar).",
  "leyes": [
   {
@@ -18864,6 +18864,454 @@
      "grupo": true,
      "sutra_id": "M-976",
      "persona": null
+    }
+   ]
+  },
+  {
+   "ley": "231-2026",
+   "medida": "P. de la C. 1110",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/160341",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Carmen Medina Calderón",
+     "cargo_sutra": "Representante por Distrito 37, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-970",
+     "persona": "Carmen Medina Calderón"
+    }
+   ]
+  },
+  {
+   "ley": "232-2026",
+   "medida": "P. del S. 899",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/159597",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ángel Toledo López",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-902",
+     "persona": "Ángel Toledo López"
+    },
+    {
+     "orden": 2,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    },
+    {
+     "orden": 3,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Wilmer Reyes Berríos",
+     "cargo_sutra": "Senador Distrito VI (Guayama), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-916",
+     "persona": "Wilmer Reyes Berríos"
+    },
+    {
+     "orden": 4,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Héctor J. Sánchez Álvarez",
+     "cargo_sutra": "Senador Distrito VIII (Carolina), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-920",
+     "persona": "Héctor Joaquín Sánchez Álvarez"
+    },
+    {
+     "orden": 5,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Brenda Pérez Soto",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-909",
+     "persona": "Brenda Pérez Soto"
+    },
+    {
+     "orden": 6,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Héctor G. González López",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-910",
+     "persona": "Héctor Gabriel González López"
+    },
+    {
+     "orden": 7,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Jeison Rosa Ramos",
+     "cargo_sutra": "Senador Distrito IV (Aguadilla), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-911",
+     "persona": "Jeison Rosa Ramos"
+    },
+    {
+     "orden": 8,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Rafael Santos Ortiz",
+     "cargo_sutra": "Senador Distrito VI (Guayama), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-915",
+     "persona": "Rafael Santos Ortiz"
+    }
+   ]
+  },
+  {
+   "ley": "233-2026",
+   "medida": "P. de la C. 911",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/159023",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "José E. Torres Zamora",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-923",
+     "persona": "José E. Torres Zamora"
+    }
+   ]
+  },
+  {
+   "ley": "234-2026",
+   "medida": "P. del S. 1185",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/160909",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Jeison Rosa Ramos",
+     "cargo_sutra": "Senador Distrito IV (Aguadilla), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-911",
+     "persona": "Jeison Rosa Ramos"
+    },
+    {
+     "orden": 2,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Wilmer Reyes Berríos",
+     "cargo_sutra": "Senador Distrito VI (Guayama), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-916",
+     "persona": "Wilmer Reyes Berríos"
+    },
+    {
+     "orden": 3,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Rafael Santos Ortiz",
+     "cargo_sutra": "Senador Distrito VI (Guayama), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-915",
+     "persona": "Rafael Santos Ortiz"
+    },
+    {
+     "orden": 4,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Brenda Pérez Soto",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-909",
+     "persona": "Brenda Pérez Soto"
+    },
+    {
+     "orden": 5,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Luis D. Colón La Santa",
+     "cargo_sutra": "Senador Distrito VII (Humacao), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-918",
+     "persona": "Luis Daniel Colón La Santa"
+    },
+    {
+     "orden": 6,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Jamie Barlucea Rodríguez",
+     "cargo_sutra": "Senador Distrito V (Ponce), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-914",
+     "persona": "Jamie Barlucea Rodríguez"
+    },
+    {
+     "orden": 7,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Héctor G. González López",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-910",
+     "persona": "Héctor Gabriel González López"
+    }
+   ]
+  },
+  {
+   "ley": "235-2026",
+   "medida": "P. de la C. 133",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/152770",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Jorge Navarro Suárez",
+     "cargo_sutra": "Representante por Distrito 5, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-938",
+     "persona": "Jorge Navarro Suárez"
+    },
+    {
+     "orden": 2,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Luis J. Jiménez Torres",
+     "cargo_sutra": "Representante por Distrito 26, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-959",
+     "persona": "Luis \"Josean\" Jiménez Torres"
+    }
+   ]
+  },
+  {
+   "ley": "236-2026",
+   "medida": "P. de la C. 144",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/152784",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ángel Morey Noble",
+     "cargo_sutra": "Representante por Distrito 6, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-939",
+     "persona": "Ángel Morey Noble"
+    }
+   ]
+  },
+  {
+   "ley": "237-2026",
+   "medida": "P. de la C. 1173",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/160685",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Jerry Nieves Rosario",
+     "cargo_sutra": "Representante por Distrito 13, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-946",
+     "persona": "Jerry Nieves Rosario"
+    }
+   ]
+  },
+  {
+   "ley": "238-2026",
+   "medida": "P. del S. 1463",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/162187",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ángel Toledo López",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-902",
+     "persona": "Ángel Toledo López"
+    },
+    {
+     "orden": 2,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Karen M. Román Rodríguez",
+     "cargo_sutra": "Senador Distrito IV (Aguadilla), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-912",
+     "persona": "Karen Michelle Román Rodríguez"
+    },
+    {
+     "orden": 3,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Gregorio Matías Rosario",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-904",
+     "persona": "Gregorio Matías Rosario"
+    },
+    {
+     "orden": 4,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Jamie Barlucea Rodríguez",
+     "cargo_sutra": "Senador Distrito V (Ponce), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-914",
+     "persona": "Jamie Barlucea Rodríguez"
+    },
+    {
+     "orden": 5,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Brenda Pérez Soto",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-909",
+     "persona": "Brenda Pérez Soto"
+    },
+    {
+     "orden": 6,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Jeison Rosa Ramos",
+     "cargo_sutra": "Senador Distrito IV (Aguadilla), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-911",
+     "persona": "Jeison Rosa Ramos"
+    },
+    {
+     "orden": 7,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    },
+    {
+     "orden": 8,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Rafael Santos Ortiz",
+     "cargo_sutra": "Senador Distrito VI (Guayama), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-915",
+     "persona": "Rafael Santos Ortiz"
+    },
+    {
+     "orden": 9,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Luis D. Colón La Santa",
+     "cargo_sutra": "Senador Distrito VII (Humacao), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-918",
+     "persona": "Luis Daniel Colón La Santa"
+    },
+    {
+     "orden": 10,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Héctor G. González López",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-910",
+     "persona": "Héctor Gabriel González López"
+    },
+    {
+     "orden": 11,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Wilmer Reyes Berríos",
+     "cargo_sutra": "Senador Distrito VI (Guayama), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-916",
+     "persona": "Wilmer Reyes Berríos"
     }
    ]
   }

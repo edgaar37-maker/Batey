@@ -385,7 +385,7 @@ writeFileSync(join(root, "supabase/migrations", nombre), `-- ===================
 --
 -- ARCHIVO GENERADO por scripts/generar-actualizacion.mjs (flujo «Actualizar
 -- fuentes oficiales»): solo lo nuevo o cambiado en SUTRA y en el Departamento
--- de Estado y el Senado desde la última versión fusionada. Cada dato cita su fuente
+-- de Estado, el Senado y la Cámara desde la última versión fusionada. Cada dato cita su fuente
 -- oficial; cada PDF lleva su huella SHA-256 y su copia exacta va a R2.
 -- No editar a mano.
 -- =====================================================================

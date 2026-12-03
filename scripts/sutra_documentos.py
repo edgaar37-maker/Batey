@@ -46,6 +46,11 @@ def documentos(mid, intentos=3):
         t = text(get(f"{BASE}/medidas/{mid}"))
         if "Fecha:" in t[t.rfind("Trámites"):]:
             break
+    return t, docs_de(t)
+
+
+def docs_de(t):
+    """Eventos con documento del texto de una ficha (text(html)): [{fecha, evento, ruta, detalle}]."""
     body = t[t.rfind("Trámites"):]
     partes = re.split(r" Fecha: (\d{2}/\d{2}/\d{4})", body)
     docs = []
@@ -61,7 +66,7 @@ def documentos(mid, intentos=3):
             continue
         detalle = re.findall(r"Votos [^:]+: \d+", despues[:400])
         docs.append({"fecha": fecha, "evento": evento, "ruta": m.group(2), "detalle": detalle})
-    return t, docs
+    return docs
 
 
 TIPOS = [  # (patrón del evento en SUTRA, tipo, título en inglés)

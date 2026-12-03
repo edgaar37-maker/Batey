@@ -4,8 +4,9 @@ name: Actualizar fuentes oficiales
 #   · SUTRA (Oficina de Servicios Legislativos): listado de leyes aprobadas del cuatrienio,
 #     el PDF de cada ley nueva, sus votaciones finales (con el voto de cada legislador), sus
 #     autores y coautores (pestaña «Autores» de la ficha de la medida) y el OCR de la ley para
-#     poder citarla; además, todas las medidas que presentó cada senador (página del legislador
-#     y ficha de cada medida: etapa y último evento).
+#     poder citarla; además, todas las medidas que presentó cada senador y cada representante
+#     (página del legislador y ficha de cada medida: etapa, último evento y veto) y el PDF de
+#     cada veto expreso.
 #   · Departamento de Estado: listado de órdenes ejecutivas (nuevas y cambios de estatus) y su PDF.
 #   · Senado: calendario de vistas públicas y sesiones (eventos nuevos, cambiados o retirados) y el
 #     PDF de cada sesión (Orden de los Asuntos y Calendario de Órdenes Especiales del Día).
@@ -54,6 +55,10 @@ on:
         description: "Aprobar datos extraídos pendientes ya revisados (ids separados por coma, del issue «Revisar: datos extraídos»)"
         type: string
         default: ""
+      reintento:
+        description: "Uso interno: corrida relanzada porque main cambió mientras corría la anterior"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -126,6 +131,16 @@ jobs:
         id: medidas
         continue-on-error: true
         run: python3 scripts/sutra_medidas_senado.py ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/medidas.txt; exit ${PIPESTATUS[0]}
+
+      - name: "SUTRA: medidas de cada representante (nuevas, con eventos recientes y las del turno del día)"
+        id: medidas_camara
+        continue-on-error: true
+        run: python3 scripts/sutra_medidas_senado.py --camara house ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/medidas-camara.txt; exit ${PIPESTATUS[0]}
+
+      - name: "SUTRA: PDF de cada veto expreso nuevo"
+        id: vetos
+        continue-on-error: true
+        run: python3 scripts/sutra_vetos.py 2>&1 | tee data/fuentes/.actualizacion/vetos.txt; exit ${PIPESTATUS[0]}
 
       - name: Herramientas de PDF y OCR
         if: steps.nuevas.outputs.votos != '' || steps.nuevas.outputs.pdf == '1' || steps.modo.outputs.completo == '1'
@@ -235,7 +250,7 @@ jobs:
           {
             echo "## Qué cambia"
             echo
-            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, incluidos los autores de cada ley y las medidas de cada senador; Departamento de Estado, Senado y Cámara, incluido el perfil oficial de cada senador y representante; La Fortaleza y nga.org para la ficha de cada gobernante)."
+            echo "Revisión automática del $hoy en las fuentes oficiales (SUTRA, incluidos los autores de cada ley y las medidas y vetos de cada senador y representante; Departamento de Estado, Senado y Cámara, incluido el perfil oficial de cada senador y representante; La Fortaleza y nga.org para la ficha de cada gobernante)."
             echo
             cat data/fuentes/.actualizacion/resumen.md
             echo
@@ -287,6 +302,21 @@ jobs:
             gh pr comment "$n" --body "No se publicó sola: hay algo que conviene revisar (ver «Qué revisar»). Al fusionarla, todo lo demás se publica igual." || true
             exit 0
           fi
+          # Si main cambió mientras corría la revisión (p. ej., se fusionó otra PR), la propuesta ya no
+          # aplica limpia: se relanza la revisión una vez sobre el main nuevo en vez de fallar.
+          estado=""
+          for _ in 1 2 3 4 5; do
+            estado=$(gh api "repos/${{ github.repository }}/pulls/$n" --jq '.mergeable // "null"'); [ "$estado" != "null" ] && break; sleep 5
+          done
+          if [ "$estado" = "false" ]; then
+            if [ "${{ inputs.reintento }}" = "true" ]; then
+              echo "main volvió a cambiar: la PR #$n queda abierta y la próxima revisión la rehace." | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "main cambió mientras corría la revisión: se relanza sobre el main nuevo." | tee -a "$GITHUB_STEP_SUMMARY"
+              gh workflow run actualizar-fuentes.yml --ref main -f reintento=true
+            fi
+            exit 0
+          fi
           # Lo rutinario se publica solo (las pruebas ya pasaron con la migración nueva)
           gh api -X PUT "repos/${{ github.repository }}/pulls/$n/merge" -f merge_method=squash \
             -f commit_title="Datos: actualización de las fuentes oficiales ($(TZ=America/Puerto_Rico date +%Y-%m-%d)) (#$n)"
@@ -301,6 +331,8 @@ jobs:
           VOTOS: ${{ steps.votos.outcome }}
           AUTORES: ${{ steps.autores.outcome }}
           MEDIDAS: ${{ steps.medidas.outcome }}
+          MEDIDAS_CAMARA: ${{ steps.medidas_camara.outcome }}
+          VETOS: ${{ steps.vetos.outcome }}
           OCR: ${{ steps.ocr.outcome }}
           ORDENES: ${{ steps.ordenes.outcome }}
           ESTADISTICAS: ${{ steps.estadisticas.outcome }}
@@ -318,6 +350,8 @@ jobs:
           [ "$VOTOS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al buscar las votaciones de las leyes nuevas."
           [ "$AUTORES" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer los autores de las leyes (se conservan los que ya estaban)."
           [ "$MEDIDAS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer las medidas de los senadores (se conservan las que ya estaban)."
+          [ "$MEDIDAS_CAMARA" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer las medidas de los representantes (se conservan las que ya estaban)."
+          [ "$VETOS" = "failure" ] && fallas="$fallas\n- No se pudo bajar el PDF de algún veto nuevo de SUTRA (se intenta de nuevo mañana)."
           [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
           [ "$SENADO" = "failure" ] && fallas="$fallas\n- El Senado (senado.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario), o no se pudo bajar algún PDF de sesión (se vuelve a intentar en la próxima revisión)."

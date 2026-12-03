@@ -142,14 +142,19 @@
     var docSel = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))";
     govCache = Promise.all([
       get("measures?select=id,code,law_number,title_es,signed_on,sources(url)," + docSel + "&law_number=not.is.null&order=signed_on.desc,id.desc", fetchImpl),
-      get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(code,title_es,status_es,status_en)&doc_type=eq.veto&order=event_on.desc", fetchImpl)
+      // Vetos: cada medida con un evento de veto en SUTRA (expreso o de bolsillo) y, si existe, el PDF del veto
+      get("measures?select=code,title_es,status_es,status_en,veto_es,veto_on,sources(url)," + docSel + "&veto_on=not.is.null&order=veto_on.desc,code", fetchImpl)
     ]).then(function (res) {
       var num = function (l) { var p = l.split("-"); return +p[1] * 10000 + +p[0]; };
       var laws = res[0].map(function (m) {
         var pdf = (m.measure_documents || []).filter(function (d) { return d.doc_type === "law"; }).map(docObj)[0] || null;
         return { id: m.id, code: m.code, law: m.law_number, title: m.title_es, signed: m.signed_on, ficha: m.sources && m.sources.url, pdf: pdf };
       }).sort(function (a, b) { return a.signed < b.signed ? 1 : a.signed > b.signed ? -1 : num(b.law) - num(a.law); });
-      var vetoes = res[1].map(function (r) { var d = docObj(r); d.code = r.measures && r.measures.code; d.measure = r.measures; return d; });
+      var vetoes = res[1].map(function (m) {
+        var doc = (m.measure_documents || []).filter(function (d) { return d.doc_type === "veto"; }).map(docObj)[0] || null;
+        return { code: m.code, kind: m.veto_es, date: m.veto_on, title: m.title_es, ficha: m.sources && m.sources.url, pdf: doc,
+                 measure: { code: m.code, title_es: m.title_es, status_es: m.status_es, status_en: m.status_en } };
+      });
       return { laws: laws, vetoes: vetoes };
     }).catch(function (e) { govCache = null; throw e; });
     return govCache;
@@ -246,16 +251,18 @@
   // Todas las medidas en las que un senador figura como autor o coautor (radicadas en el cuatrienio),
   // con su etapa y su último evento según SUTRA; las más recientes primero. Si la base aún no tiene
   // esas columnas, se leen de data/fuentes/medidas-senado-2025.json.
-  var filedCache = {}, filedFile = null;
-  function filed(name, fetchImpl) {
+  var filedCache = {}, filedFile = {};
+  // chamber: "senate" (por omisión) o "house": qué archivo leer si la base no responde.
+  function filed(name, fetchImpl, chamber) {
     if (filedCache[name]) return filedCache[name];
+    var file = chamber === "house" ? "data/fuentes/medidas-camara-2025.json" : "data/fuentes/medidas-senado-2025.json";
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
     var sort = function (L) { return L.sort(function (a, b) { return a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : a.code < b.code ? 1 : -1; }); };
     function fromFile() {
-      filedFile = filedFile || fetchImpl("data/fuentes/medidas-senado-2025.json").then(function (r) {
+      filedFile[file] = filedFile[file] || fetchImpl(file).then(function (r) {
         if (!r.ok) throw new Error("medidas " + r.status); return r.json();
-      }).catch(function (e) { filedFile = null; throw e; });
-      return filedFile.then(function (F) {
+      }).catch(function (e) { delete filedFile[file]; throw e; });
+      return filedFile[file].then(function (F) {
         var out = [];
         F.medidas.forEach(function (m) {
           var a = m.autores.filter(function (a) { return a.persona === name; })[0];

@@ -54,8 +54,11 @@ async function bajar(url) {
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} al descargar ${url}`), { status: res.status });
   return Buffer.from(await res.arrayBuffer());
 }
-// Tipo según la extensión: PDF oficiales y fotos de los perfiles oficiales.
-const TIPOS = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
+// Tipo según la extensión: PDF oficiales, fotos de los perfiles oficiales y archivos de datos.
+const TIPOS = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
+  // archivos de datos del Instituto de Estadísticas (documentos-estadisticas.json)
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", xls: "application/vnd.ms-excel", csv: "text/csv", zip: "application/zip",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword", json: "application/json", txt: "text/plain" };
 const tipoDe = (ruta) => TIPOS[ruta.split(".").pop().toLowerCase()] || "application/octet-stream";
 const rutaUrl = (ruta) => ruta.split("/").map(encodeURIComponent).join("/");
 const publicaR2 = (d) => `${R2_PUBLICA}/${rutaUrl(d.ruta)}`;

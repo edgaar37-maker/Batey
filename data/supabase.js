@@ -457,7 +457,22 @@
   function repertorio(fetchImpl) {
     if (repCache) return repCache;
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
-    var json = function () { return fetchImpl("data/fuentes/repertorio-fuentes.json").then(function (r) { if (!r.ok) throw new Error("repertorio " + r.status); return r.json(); }).then(repFromJson); };
+    var json = function () {
+      return Promise.all([
+        fetchImpl("data/fuentes/repertorio-fuentes.json").then(function (r) { if (!r.ok) throw new Error("repertorio " + r.status); return r.json(); }),
+        fetchImpl("data/fuentes/estadisticas-archivos.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetchImpl("data/fuentes/estadisticas-inconsistencias.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (res) {
+        var D0 = repFromJson(res[0]), A = res[1], NT = (res[2] && res[2].archivos) || {};
+        if (A) Object.keys(A.productos).forEach(function (pid) {
+          A.productos[pid].archivos.forEach(function (f) {
+            if (f.sha256) D0.files.push({ product_id: pid, original_url: f.url, storage_path: f.ruta, file_name: f.archivo, sha256: f.sha256, bytes: f.bytes, format: f.formato, period_start: null, period_end: f.fecha, published_on: null, copied_at: f.copiado, note: NT[f.url] || null });
+          });
+        });
+        D0.files.sort(function (a, b) { return (b.period_end || "") < (a.period_end || "") ? -1 : 1; });
+        return D0;
+      });
+    };
     repCache = Promise.all([
       get("source_agencies?select=id,name,kind,org_node,relation,note&order=id", fetchImpl),
       get("source_products?select=" + REP_SEL + "&order=title&limit=2000", fetchImpl),

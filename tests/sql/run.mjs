@@ -195,7 +195,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -761,6 +761,17 @@ await ok("el IPC es del DTRH (recuadro trab) y su próxima fecha del calendario 
 await ok("una agencia propuesta no se aplica sola: el producto queda sin agencia y en la caja", async () => {
   const r = (await as(null, "select count(*)::int n from public.source_products where proposed_agency_id is not null and (agency_id is not null or placement <> 'archive')")).rows[0].n;
   eq(r, 0, "propuestas aplicadas");
+});
+await ok("cada archivo del Instituto tiene copia en R2, huella y fecha de copia", async () => {
+  const r = (await as(null, `select count(*)::int n, count(*) filter (where storage_path is null or sha256 is null or copied_at is null)::int faltan,
+    count(distinct product_id)::int productos from public.source_files`)).rows[0];
+  eq(r, { n: 5199, faltan: 0, productos: 126 }, "archivos");
+});
+await ok("el archivo de Accidentes fatales que el sitio puso en Delitos Tipo I lleva nota visible", async () => {
+  const r = (await as(null, `select count(*) filter (where note like 'Inconsistencia%')::int n,
+    bool_or(product_id = 'delitos-tipo-i' and file_name = 'Policia-AccidentesFatales-2026-10.zip' and note like 'Inconsistencia%«Accidentes fatales»%') af
+    from public.source_files`)).rows[0];
+  eq(r, { n: 5, af: true }, "notas");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

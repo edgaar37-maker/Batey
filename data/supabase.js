@@ -433,6 +433,43 @@
     return calCache;
   }
 
-  root.BateySupabase = { load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, config: CONFIG };
+  // Repertorio de fuentes (agencia → producto → archivo): de la base de datos; si aún no responde
+  // (p. ej., antes de que la migración llegue a main), del inventario publicado con la página,
+  // data/fuentes/repertorio-fuentes.json, que es exactamente lo que carga la migración.
+  var repCache = null;
+  var REP_SEL = "id,title,category,product_type,agency_id,agency_listed,agency_note,proposed_agency_id,proposed_rule,frequency,frequency_from_calendar," +
+    "last_period,last_upload,files_on_site,formats,url,external_urls,placement,law_citation,law_locator,law_url,sources(title,url,accessed_on,notes)";
+  function repFromJson(R) {
+    var inv = R.fuentes.inventario, cal = R.fuentes.calendario;
+    var SI = { title: "Instituto de Estadísticas de Puerto Rico – productos estadísticos (inventario del sitio)", url: inv.sitio, accessed_on: inv.consultado, notes: "Archivo: " + inv.archivo };
+    var SC = { title: "Instituto de Estadísticas de Puerto Rico – Calendario de Publicación de Estadísticas 2026", url: cal.url, accessed_on: cal.consultado, notes: "Página: " + cal.pagina + ". sha256 del .zip " + cal.sha256_zip + "; del .ics " + cal.sha256_ics + "." };
+    var A = R.agencias.map(function (a) { return { id: a.id, name: a.nombre, kind: a.tipo, org_node: a.nodo, relation: a.relacion, note: a.nota }; });
+    var rel = [], P = R.productos.map(function (p) {
+      (p.calendario ? p.calendario.fechas : []).forEach(function (f) { rel.push({ product_id: p.id, scheduled_on: f[0], period_label: f[1], series: f[2], sources: SC }); });
+      return { id: p.id, title: p.titulo, category: p.categoria || null, product_type: p.tipo || null, agency_id: p.agencia, agency_listed: p.agencia_listada || null,
+        agency_note: p.agencia_nota || null, proposed_agency_id: p.propuesta ? p.propuesta.agencia : null, proposed_rule: p.propuesta ? p.propuesta.regla : null,
+        frequency: p.frecuencia, frequency_from_calendar: !!p.frecuencia_calendario, last_period: p.ultimo_periodo, last_upload: p.ultima_subida,
+        files_on_site: p.archivos, formats: p.formatos || null, url: p.url, external_urls: p.externos || [], placement: p.lugar === "estructura" ? "structure" : "archive",
+        law_citation: p.ley ? p.ley.cita : null, law_locator: p.ley ? p.ley.lugar : null, law_url: p.ley ? p.ley.url : null, sources: p.url ? SI : SC };
+    });
+    return { agencies: A, products: P, releases: rel, files: [], from: "json" };
+  }
+  function repertorio(fetchImpl) {
+    if (repCache) return repCache;
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var json = function () { return fetchImpl("data/fuentes/repertorio-fuentes.json").then(function (r) { if (!r.ok) throw new Error("repertorio " + r.status); return r.json(); }).then(repFromJson); };
+    repCache = Promise.all([
+      get("source_agencies?select=id,name,kind,org_node,relation,note&order=id", fetchImpl),
+      get("source_products?select=" + REP_SEL + "&order=title&limit=2000", fetchImpl),
+      get("source_releases?select=product_id,series,scheduled_on,period_label,sources(title,url,accessed_on,notes)&order=scheduled_on&limit=5000", fetchImpl),
+      get("source_files?select=product_id,original_url,storage_path,file_name,sha256,bytes,format,period_start,period_end,published_on,copied_at,note&order=period_end.desc.nullslast&limit=10000", fetchImpl),
+    ]).then(function (res) {
+      if (!res[1].length) throw new Error("repertorio vacío");
+      return { agencies: res[0], products: res[1], releases: res[2], files: res[3], from: "db" };
+    }).catch(function () { return json(); }).catch(function (e) { repCache = null; throw e; });
+    return repCache;
+  }
+
+  root.BateySupabase = { load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

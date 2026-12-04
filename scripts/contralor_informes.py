@@ -111,8 +111,8 @@ def main():
                 r = informe(x); vistos.setdefault(r["id"], r)
             if not j["data"]:
                 break
-            inicio += PAGINA; draw += 1
-            time.sleep(0.5)
+            inicio += len(j["data"]); draw += 1  # la OCPR devuelve 10 por página aunque se pidan más
+            time.sleep(0.3)
         if total < 1000 or len(vistos) < total * 0.98:
             raise RuntimeError(f"la búsqueda devolvió {len(vistos)} de {total} informes")
     except Exception as e:

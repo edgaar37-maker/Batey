@@ -14,7 +14,7 @@ Cómo se lee (la página es un formulario ASP.NET):
   · Nada se adivina: si la fecha no se entiende queda vacía; un número que sale en dos agencias
     se guarda como está y se anota en «inconsistencias».
   · Un reglamento que ya no aparece en el registro no se borra: queda «retirado» con la fecha en
-    que se vio por última vez.
+    que se notó su ausencia («retirado»).
 
 PDF: se copian (huella SHA-256, data/fuentes/documentos-reglamentos-estado.json, que documentos.yml
 sube a R2) los de los reglamentos radicados desde DESDE (por defecto 2025-01-01). Los anteriores
@@ -151,7 +151,6 @@ def main():
     lista = []
     for k, r in vistos.items():
         a = antes.get(k)
-        r["visto"] = hoy
         r["primera_vez"] = a.get("primera_vez", hoy) if a else hoy
         if not a:
             res["nuevos"].append(k)

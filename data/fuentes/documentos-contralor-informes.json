@@ -1,6 +1,6 @@
 {
  "fuente": "Oficina de la Contralora de Puerto Rico, Búsqueda de Informes de Auditoría / Investigaciones",
- "consultado": "2026-12-04T04:24:10Z",
+ "consultado": "2026-12-04T04:34:16Z",
  "nota": "PDF de cada informe publicado desde 2025-01-01, tal como lo publica la OCPR, con su huella SHA-256.",
  "documentos": [
   {
@@ -640,6 +640,17 @@
    "ruta": "contralor/oc-26-11.pdf",
    "sha256": "a68fbbc5f356d5a2a739084838736da2655f90febed2040521802ceee933f48b",
    "bytes": 563998
+  },
+  {
+   "informe": "OC 26-12",
+   "id": "df80388a-611f-4af1-85f8-e9c7199fa6e1",
+   "entidad": "DEPARTAMENTO DE LA FAMILIA",
+   "publicado": "2026-04-09",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=df80388a-611f-4af1-85f8-e9c7199fa6e1&nombre=OC%2026-12",
+   "archivo": "OC 26-12.pdf",
+   "ruta": "contralor/oc26-12.pdf",
+   "sha256": "3aeebb71d2324a69d3604fb9ea0a639ee999ab2647f79afcdb386edba56ee714",
+   "bytes": 2043575
   },
   {
    "informe": "OC-26-13",

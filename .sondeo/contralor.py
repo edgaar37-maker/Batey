@@ -1,31 +1,18 @@
-# Temporal: explora qué publica la Oficina del Contralor (auditorías y contratos). Se borra antes de la PR.
-import re, urllib.request, os, html
+# Temporal: explora la Oficina del Contralor (v2: scripts de las búsquedas). Se borra antes de la PR.
+import re, urllib.request, os
 UA = {"User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)"}
 os.makedirs(".sondeo/html", exist_ok=True)
-def get(u):
+def get(u, n=None):
     try:
-        r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60)
-        return r.status, r.geturl(), r.read().decode("utf-8", "replace")
+        r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=90)
+        b = r.read(n) if n else r.read()
+        return r.status, dict(r.headers), b
     except Exception as e:
-        return getattr(e, "code", str(e)), u, ""
-def guardar(u, t):
-    open(".sondeo/html/" + re.sub(r"[^a-z0-9]+", "_", u.lower())[-70:] + ".html", "w").write(t)
-vistos = set()
-def ver(u, n=80):
-    if u in vistos: return ""
-    vistos.add(u)
-    s, f, t = get(u); print("==", u, s, f, len(t))
-    if t:
-        guardar(u, t)
-        hs = sorted(set(re.findall(r'href="([^"#]+)"', t)))
-        print("   ", hs[:n])
-        print("   forms:", re.findall(r"<form[^>]*>", t)[:5], "inputs:", re.findall(r'<input[^>]*name="([^"]+)"', t)[:20])
-    return t
-t = ver("https://www.ocpr.gov.pr/", 200)
-cand = sorted(set(l for l in re.findall(r'href="([^"#]+)"', t) if re.search(r"auditor|informe|contrat|consulta|registro|datos", l, re.I)))
-print("CAND", cand)
-for l in cand[:15]:
-    ver(l if l.startswith("http") else "https://www.ocpr.gov.pr" + l)
-for u in ["https://consultacontratos.ocpr.gov.pr/", "https://consultacontratos.ocpr.gov.pr/contract", "https://www.ocpr.gov.pr/informes-de-auditoria/",
-          "https://www.ocpr.gov.pr/datos-abiertos/", "https://data.ocpr.gov.pr/", "https://www.ocpr.gov.pr/wp-json/wp/v2/types"]:
-    ver(u)
+        return getattr(e, "code", str(e)), {}, b""
+for u in ["https://iapconsulta.ocpr.gov.pr/bootstrap5.2/informes.js", "https://iapconsulta.ocpr.gov.pr/bootstrap5.2/informesFilter.js",
+          "https://consultacontratos.ocpr.gov.pr/content/contract/search?v=lS8RHcd6_dfMuSR-FWHtzvVZ72t1xv2Z7ec7pskOahA1"]:
+    s, h, b = get(u); print("==", u, s, len(b))
+    open(".sondeo/html/" + re.sub(r"[^a-z0-9]+", "_", u.lower())[-60:] + ".js", "wb").write(b)
+for q in ["2023-2024", "2010-2011"]:
+    u = "https://consultacontratos.ocpr.gov.pr/contract/downloadfrequentsearchfiscalyeardocument?q=" + q
+    s, h, b = get(u, 4000); print("==", u, s, {k: v for k, v in h.items() if k.lower() in ("content-type", "content-length", "content-disposition", "last-modified")}, b[:300])

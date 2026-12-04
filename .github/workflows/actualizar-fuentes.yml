@@ -6,7 +6,8 @@ name: Actualizar fuentes oficiales
 #     autores y coautores (pestaña «Autores» de la ficha de la medida) y el OCR de la ley para
 #     poder citarla; además, todas las medidas que presentó cada senador y cada representante
 #     (página del legislador y ficha de cada medida: etapa, último evento y veto) y el PDF de
-#     cada veto expreso.
+#     cada veto expreso; y cada nombramiento del gobernante (trámite, votos de confirmación y
+#     PDF de cada evento).
 #   · Departamento de Estado: listado de órdenes ejecutivas (nuevas y cambios de estatus) y su PDF;
 #     registro de reglamentos de todas las agencias (nuevos, cambios de estatus, PDF de los radicados desde 2025).
 #   · Senado: calendario de vistas públicas y sesiones (eventos nuevos, cambiados o retirados) y el
@@ -142,6 +143,11 @@ jobs:
         id: vetos
         continue-on-error: true
         run: python3 scripts/sutra_vetos.py 2>&1 | tee data/fuentes/.actualizacion/vetos.txt; exit ${PIPESTATUS[0]}
+
+      - name: "SUTRA: nombramientos del gobernador (trámite, votos y PDF)"
+        id: nombramientos
+        continue-on-error: true
+        run: python3 scripts/sutra_nombramientos.py ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/nombramientos.txt; exit ${PIPESTATUS[0]}
 
       - name: Herramientas de PDF y OCR
         if: steps.nuevas.outputs.votos != '' || steps.nuevas.outputs.pdf == '1' || steps.modo.outputs.completo == '1'
@@ -344,6 +350,7 @@ jobs:
           MEDIDAS: ${{ steps.medidas.outcome }}
           MEDIDAS_CAMARA: ${{ steps.medidas_camara.outcome }}
           VETOS: ${{ steps.vetos.outcome }}
+          NOMBRAMIENTOS: ${{ steps.nombramientos.outcome }}
           OCR: ${{ steps.ocr.outcome }}
           ORDENES: ${{ steps.ordenes.outcome }}
           REGLAMENTOS: ${{ steps.reglamentos.outcome }}
@@ -365,6 +372,7 @@ jobs:
           [ "$MEDIDAS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer las medidas de los senadores (se conservan las que ya estaban)."
           [ "$MEDIDAS_CAMARA" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer las medidas de los representantes (se conservan las que ya estaban)."
           [ "$VETOS" = "failure" ] && fallas="$fallas\n- No se pudo bajar el PDF de algún veto nuevo de SUTRA (se intenta de nuevo mañana)."
+          [ "$NOMBRAMIENTOS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió con los nombramientos o cambió el formato de su ficha (se conservan los que ya estaban)."
           [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
           [ "$REGLAMENTOS" = "failure" ] && fallas="$fallas\n- El registro de reglamentos del Departamento de Estado (app.estado.gobierno.pr) no respondió o vino incompleto (no se cambió nada de los reglamentos)."

@@ -52,7 +52,7 @@ function file(p, d, fecha, nota) {
 
 const INV = ["documentos-leyes-2025.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
   "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json",
-  "documentos-vetos-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-reglamentos-estado.json"].filter(usa);
+  "documentos-vetos-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json"].filter(usa);
 INV.forEach(fechas);
 const docs = (f) => usa(f) ? leer(f).documentos : [];
 for (const d of docs("documentos-leyes-2025.json"))
@@ -75,6 +75,9 @@ for (const [f, c] of [["documentos-calendario-senado.json", "sen"], ["documentos
   for (const d of docs(f))
     file(prod(`sesiones-${c === "sen" ? "senado" : "camara"}`, `Documentos de las sesiones ${c === "sen" ? "del Senado" : "de la Cámara"} (PDF)`, "Documento", c,
       ["gobierno/eventos"], "Orden de los Asuntos y Calendario de Órdenes Especiales de cada sesión, del calendario oficial."), d, d.fecha, d.titulo);
+for (const d of docs("documentos-nombramientos-2025.json"))
+  file(prod("nombramientos-2025", "Nombramientos del cuatrienio 2025–2029: documentos del trámite (PDF)", "Documento", "osl", ["gobierno/gobernantes"],
+    "Carta de nominación, informe de comisión, votación, notificación y retiro de cada nombramiento, tal como los publica SUTRA."), d, d.fecha, `${d.nombramiento} · ${d.evento}`);
 for (const d of docs("documentos-ordenes-ejecutivas.json"))
   file(prod("ordenes-ejecutivas", "Órdenes ejecutivas de los gobernantes (PDF)", "Documento", "fortaleza", ["gobierno/ordenes", "gobierno/gobernantes"],
     "Las firma quien gobierna; las publica el Departamento de Estado."), d, d.fecha, d.numero);

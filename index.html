@@ -1337,6 +1337,8 @@ html.sen-lock { overflow: hidden; }
 .sen-card .lnk { text-align: left; }
 .sen-ct a { color: var(--link); overflow-wrap: anywhere; } .sen-card dd small a { color: var(--muted); }
 .sen .note { padding: 0; font-size: 12.5px; }
+.gfap-confirmed { background: #2E7D4F; } .gfap-in_process { background: var(--accent); } .gfap-rejected { background: #A4553F; } .gfap-withdrawn, .gfap-expired { background: #B9B5AA; }
+.gf-apv { margin: 2px 0 0; font-size: .86em; color: var(--muted); }
 .gfst-active { background: #2E7D4F; } .gfst-amended { background: var(--accent); } .gfst-repealed { background: #B9B5AA; }
 .gf { --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
 .gf .sen-l > li.gfo-active { border-left-color: var(--gfo-active); } .gf .sen-l > li.gfo-amended { border-left-color: var(--gfo-amended); } .gf .sen-l > li.gfo-repealed { border-left-color: var(--gfo-repealed); }
@@ -5118,6 +5120,7 @@ function openHx(kind, from, opts) {
       gfProfF: "Biografía oficial", gfProfN: "Perfil en nga.org",
       gfEOH: "Órdenes ejecutivas", gfEOSum: "<b>{n}</b> órdenes ejecutivas firmadas entre el {a} y el {b}, según el registro del Departamento de Estado.", gfEOSum0: "No hay órdenes ejecutivas cargadas de este periodo.", gfStatus: "Estado de cada orden", gfAll: "Todas",
       gfLawH: "Leyes firmadas", gfLawSum: "<b>{n}</b> leyes firmadas del cuatrienio 2025–2029, según SUTRA.", gfVetoH: "Vetos", gfVetoSum: "<b>{n}</b> medidas vetadas del cuatrienio 2025–2029, según SUTRA.", gfVetoSum1: "<b>1</b> medida vetada del cuatrienio 2025–2029, según SUTRA.", gfVetoNote: "Fuente: el evento de veto en la ficha de cada medida en SUTRA (medidas que presentó un senador o un representante). El veto expreso trae su PDF oficial; el veto de bolsillo (la medida no se firmó a tiempo) no tiene documento.", gfVetoNoPdf: "Sin documento", gfVetoFut: "SUTRA publica esta fecha, que aún no llega: se muestra tal cual la fuente.", gfNotLoaded: "Las leyes firmadas y los vetos de este periodo aún no están cargados. Se añadirán con su fuente oficial (SUTRA), nunca sin ella.",
+      gfApH: "Nombramientos", gfApSum: "<b>{n}</b> nombramientos enviados a la Asamblea Legislativa en el cuatrienio 2025–2029, según SUTRA.", gfApQ: "Buscar por nombre, cargo o número", gfApNote: "Fuente: la ficha de cada nombramiento en SUTRA (Oficina de Servicios Legislativos). El estado sale del último evento decisivo del trámite (confirmado, rechazado, retirado o expirado), tal como lo escribe SUTRA; si no hay ninguno, está en trámite. Nombre y cargo salen del título oficial; si el título no los separa, se muestra completo.", gfApFiled: "Nominado el {d}", gfApLast: "Último trámite: {e}, {d}", gfApVote: "{c}: a favor {y}, en contra {n}, abstenidos {a}, ausentes {x}", gfApSen: "Senado", gfApHouse: "Cámara", gfApDocs: "Documentos del trámite ({n})", ap_in_process: "En trámite", ap_confirmed: "Confirmado", ap_rejected: "Rechazado", ap_withdrawn: "Retirado", ap_expired: "Expirado",
       gfLawQ: "Buscar ley, medida o título", gfEOQ: "Buscar orden por número o título", gfAuthors: "Autoría de la medida", gfLoading: "Cargando…", gfJump: "Ir a otra sección",
       gfAmendedTag: "Activa · enmendada", gfAmendedBy: "Enmendada por", gfAmends: "Enmienda a", gfRepealedBy: "Derogada por", gfRepeals: "Deroga a", gfRelSrc: "Según el título oficial de cada orden en el registro del Departamento de Estado" });
     Object.assign(UI.en, { gfEyebrow: "Governorship · {t}", gfRoleM: "Governor of Puerto Rico", gfRoleF: "Governor of Puerto Rico", gfRole: "Office", gfPeriod: "Term", gfNow: "in office", gfOther: "Other term",
@@ -5125,6 +5128,7 @@ function openHx(kind, from, opts) {
       gfProfF: "Official biography", gfProfN: "Profile at nga.org",
       gfEOH: "Executive orders", gfEOSum: "<b>{n}</b> executive orders signed between {a} and {b}, according to the Department of State registry.", gfEOSum0: "No executive orders are loaded for this term.", gfStatus: "Status of each order", gfAll: "All",
       gfLawH: "Signed laws", gfLawSum: "<b>{n}</b> laws signed in the 2025–2029 term, according to SUTRA.", gfVetoH: "Vetoes", gfVetoSum: "<b>{n}</b> measures vetoed in the 2025–2029 term, according to SUTRA.", gfVetoSum1: "<b>1</b> measure vetoed in the 2025–2029 term, according to SUTRA.", gfVetoNote: "Source: the veto event on each measure's page in SUTRA (measures filed by a senator or a representative). An express veto comes with its official PDF; a pocket veto (the measure was not signed in time) has no document.", gfVetoNoPdf: "No document", gfVetoFut: "SUTRA lists this date, which has not arrived yet: shown exactly as in the source.", gfNotLoaded: "Signed laws and vetoes for this term are not loaded yet. They will be added with their official source (SUTRA), never without it.",
+      gfApH: "Appointments", gfApSum: "<b>{n}</b> appointments sent to the Legislative Assembly in the 2025–2029 term, according to SUTRA.", gfApQ: "Search by name, office or number", gfApNote: "Source: each appointment's page in SUTRA (Office of Legislative Services). The status comes from the last decisive event of the process (confirmed, rejected, withdrawn or expired), exactly as SUTRA writes it; if there is none, it is in process. Name and office come from the official title; if the title does not separate them, it is shown in full.", gfApFiled: "Nominated on {d}", gfApLast: "Latest step: {e}, {d}", gfApVote: "{c}: yes {y}, no {n}, abstained {a}, absent {x}", gfApSen: "Senate", gfApHouse: "House", gfApDocs: "Process documents ({n})", ap_in_process: "In process", ap_confirmed: "Confirmed", ap_rejected: "Rejected", ap_withdrawn: "Withdrawn", ap_expired: "Expired",
       gfLawQ: "Search law, bill or title", gfEOQ: "Search order by number or title", gfAuthors: "Bill authorship", gfLoading: "Loading…", gfJump: "Go to another section",
       gfAmendedTag: "In force · amended", gfAmendedBy: "Amended by", gfAmends: "Amends", gfRepealedBy: "Repealed by", gfRepeals: "Repeals", gfRelSrc: "According to each order's official title in the Department of State registry" });
     // Gobernadoras (así las titula su biografía oficial o su perfil); el resto, «Gobernador»
@@ -5225,7 +5229,7 @@ function openHx(kind, from, opts) {
     function jumpHtml() {
       if (!S.laws) return "";
       var b = function (id, k, n) { return '<button type="button" data-gfjump="' + id + '"><span>' + esc(tt(k)) + '</span>' + (n != null ? '<b>' + N(n) + '</b>' : '') + '</button>'; };
-      return '<nav class="sen-jump" aria-label="' + esc(tt("gfJump")) + '">' + b("gfLawSec", "gfLawH", S.lw ? S.lw.laws.length : null) + b("gfVetoSec", "gfVetoH", S.lw ? S.lw.vetoes.length : null) + '</nav>';
+      return '<nav class="sen-jump" aria-label="' + esc(tt("gfJump")) + '">' + b("gfLawSec", "gfLawH", S.lw ? S.lw.laws.length : null) + b("gfVetoSec", "gfVetoH", S.lw ? S.lw.vetoes.length : null) + b("gfApSec", "gfApH", S.ap ? S.ap.length : null) + '</nav>';
     }
     function eoHtml() {
       if (S.eoErr) return '<p class="note">' + esc(tt("govFail")) + '</p>';
@@ -5267,13 +5271,48 @@ function openHx(kind, from, opts) {
           (v.ficha ? fuA(v.ficha, esc(tt("fuSrc")), "").replace("<a ", '<a class="btn sm" ') : '') + '</p></li>';
       }).join("") + '</ul><p class="note">' + esc(tt("gfVetoNote")) + '</p>';
     }
+    // --- Nombramientos ante la Asamblea Legislativa (SUTRA; solo donde están cargados) ---
+    var AP_ST = ["in_process", "confirmed", "rejected", "withdrawn", "expired"];
+    function apFiltered() {
+      var q = fold(S.aq.trim());
+      return S.ap.filter(function (a) { return (S.ast === "all" || a.status === S.ast) && (!q || fold(a.code + " " + a.title).indexOf(q) >= 0); });
+    }
+    function apVote(c, v) { return v ? '<p class="gf-apv">' + esc(tt("gfApVote", { c: tt(c), y: N(v.y), n: N(v.n), a: N(v.a), x: N(v.x) })) + ' · ' + esc(fmtDate(v.date)) + '</p>' : ''; }
+    function apRow(a) {
+      var who = a.nominee ? '<b>' + esc(a.nominee) + '</b> · ' + esc(a.position) : esc(a.title);
+      var docs = a.docs.length ? '<details class="gf-au"><summary>' + esc(tt("gfApDocs", { n: N(a.docs.length) })) + '</summary><ul class="sen-l">' + a.docs.map(function (d) {
+        var k = DOCV.push(d) - 1;
+        return '<li><span class="m">' + esc(fmtDate(d.date)) + '</span><span></span><p class="t">' + esc(d.title_es) + '</p><p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button><a class="btn sm" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a></p></li>';
+      }).join("") + '</ul></details>' : '';
+      return '<li><span class="m">' + esc(a.code) + '</span><span class="v"><span class="gf-tag"><i class="vsw gfap-' + a.status + '"></i>' + esc(tt("ap_" + a.status)) + '</span></span>' +
+        '<p class="t" title="' + esc(a.title) + '">' + who + '</p>' +
+        '<p class="e">' + esc(tt("gfApFiled", { d: fmtDate(a.filed) })) + (a.last ? ' · ' + esc(tt("gfApLast", { e: a.last.ev, d: fmtDate(a.last.date) })) : '') + '</p>' +
+        apVote("gfApSen", a.senate) + apVote("gfApHouse", a.house) +
+        '<p class="docb">' + (a.ficha ? fuA(a.ficha, esc(tt("fuSrc")), "").replace("<a ", '<a class="btn sm" ') : '') + '</p>' + docs + '</li>';
+    }
+    function apList() {
+      var L = apFiltered(), shown = L.slice(0, S.an);
+      var s = '<p class="note" aria-live="polite">' + esc(tt("senShown", { s: N(shown.length), n: N(L.length) })) + (S.ast !== "all" ? ' · ' + esc(tt("ap_" + S.ast)) + ' · <button type="button" class="lnk" data-gfap="all">' + esc(tt("senClear")) + '</button>' : '') + '</p>';
+      s += shown.length ? '<ul class="sen-l sen-au">' + shown.map(apRow).join("") + '</ul>' : '<p class="note">' + esc(tt("govNone")) + '</p>';
+      if (L.length > S.an) s += '<button type="button" class="btn sen-more" data-gfmore="ap">' + esc(tt("senMore", { n: Math.min(PAGE, L.length - S.an) })) + '</button>';
+      return s;
+    }
+    function apHtml() {
+      if (S.apErr) return '<p class="note">' + esc(tt("govFail")) + '</p>';
+      if (!S.ap) return '<p class="note">' + esc(tt("gfLoading")) + '</p>';
+      var c = {}; S.ap.forEach(function (a) { c[a.status] = (c[a.status] || 0) + 1; });
+      var keys = AP_ST.filter(function (k) { return c[k]; });
+      return '<p class="sen-ausum">' + tt("gfApSum", { n: N(S.ap.length) }) + '</p>' +
+        '<ul class="sen-lg gf-st" aria-label="' + esc(tt("gfStatus")) + '">' + keys.map(function (k) { return '<li><button type="button" data-gfap="' + k + '" aria-pressed="' + (S.ast === k) + '"><i class="vsw gfap-' + k + '"></i><span>' + esc(tt("ap_" + k)) + '</span><b>' + N(c[k]) + '</b></button></li>'; }).join("") + '</ul>' +
+        '<div class="sen-f"><input class="search" type="search" id="gfApQ" placeholder="' + esc(tt("gfApQ")) + '" aria-label="' + esc(tt("gfApQ")) + '" value="' + esc(S.aq) + '"></div><div id="gfApL" class="sen-sec">' + apList() + '</div><p class="note">' + esc(tt("gfApNote")) + '</p>';
+    }
     function render() {
       if (!el || !S) return;
       var g = govById[S.id];
       el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-gfx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("gfEyebrow", { t: termLbl(g) })) + '</p></header>' +
         '<div class="sen-b"><div class="sen-in">' + card(g) +
         '<section class="sen-sec" id="gfEOSec"><h3>' + esc(tt("gfEOH")) + '</h3><div id="gfEO">' + eoHtml() + '</div></section>' +
-        (S.laws ? '<section class="sen-sec" id="gfLawSec"><h3>' + esc(tt("gfLawH")) + '</h3><div id="gfLaw">' + lawHtml() + '</div></section><section class="sen-sec" id="gfVetoSec"><h3>' + esc(tt("gfVetoH")) + '</h3><div id="gfVeto">' + vetoHtml() + '</div></section>'
+        (S.laws ? '<section class="sen-sec" id="gfLawSec"><h3>' + esc(tt("gfLawH")) + '</h3><div id="gfLaw">' + lawHtml() + '</div></section><section class="sen-sec" id="gfVetoSec"><h3>' + esc(tt("gfVetoH")) + '</h3><div id="gfVeto">' + vetoHtml() + '</div></section><section class="sen-sec" id="gfApSec"><h3>' + esc(tt("gfApH")) + '</h3><div id="gfAp">' + apHtml() + '</div></section>'
           : '<section class="sen-sec"><h3>' + esc(tt("gfLawH")) + ' · ' + esc(tt("gfVetoH")) + '</h3><p class="note">' + esc(tt("gfNotLoaded")) + '</p></section>') + '</div></div>';
       if (lb) el.appendChild(lb);
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
@@ -5289,6 +5328,8 @@ function openHx(kind, from, opts) {
       if (BateySupabase.orderLinks) BateySupabase.orderLinks().then(function (L) { if (S !== my) return; my.links = L; if (my.eo && el.querySelector("#gfEOL")) part("gfEOL", eoList()); }, function () {});
       if (S.laws) BateySupabase.gov().then(function (G) { if (S !== my) return; my.lw = G; part("gfLaw", lawHtml()); part("gfVeto", vetoHtml()); var j = el.querySelector("#gfEO .sen-jump"); if (j) j.outerHTML = jumpHtml(); },
         function () { if (S !== my) return; my.lwErr = true; part("gfLaw", lawHtml()); part("gfVeto", vetoHtml()); });
+      if (S.laws && BateySupabase.appointments) BateySupabase.appointments(S.id).then(function (A) { if (S !== my) return; my.ap = A; part("gfAp", apHtml()); var j = el.querySelector("#gfEO .sen-jump"); if (j) j.outerHTML = jumpHtml(); },
+        function () { if (S !== my) return; my.apErr = true; part("gfAp", apHtml()); });
     }
     // Visor de la foto (como en la ficha del legislador): «atrás» lo cierra sin salir de la ficha
     function lbOpen(btn) {
@@ -5318,7 +5359,8 @@ function openHx(kind, from, opts) {
         var go = t.closest("[data-gfgo]"); if (go) { open(go.dataset.gfgo); return; }
         var eg = t.closest("[data-gfeo]"); if (eg) { eoGo(eg.dataset.gfeo, eg.dataset.gfeog); return; }
         var st = t.closest("[data-gfst]"); if (st) { S.st = st.dataset.gfst === S.st ? "all" : st.dataset.gfst; S.en = PAGE; el.querySelectorAll("[data-gfst]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.gfst === S.st)); }); part("gfEOL", eoList()); return; }
-        var mo = t.closest("[data-gfmore]"); if (mo) { if (mo.dataset.gfmore === "eo") { S.en += PAGE; part("gfEOL", eoList()); } else { S.ln += PAGE; part("gfLawL", lawList()); } return; }
+        var ap = t.closest("[data-gfap]"); if (ap) { S.ast = ap.dataset.gfap === S.ast ? "all" : ap.dataset.gfap; S.an = PAGE; el.querySelectorAll("[data-gfap]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.gfap === S.ast)); }); part("gfApL", apList()); return; }
+        var mo = t.closest("[data-gfmore]"); if (mo) { if (mo.dataset.gfmore === "eo") { S.en += PAGE; part("gfEOL", eoList()); } else if (mo.dataset.gfmore === "ap") { S.an += PAGE; part("gfApL", apList()); } else { S.ln += PAGE; part("gfLawL", lawList()); } return; }
         var jp = t.closest("[data-gfjump]"); if (jp) { var sec = el.querySelector("#" + jp.dataset.gfjump); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
         // Conversaciones de una orden o una ley en El Batey: se deja la ficha y se va a esa pestaña
         var bo = t.closest("[data-btorder]"), bl = t.closest("[data-btlaw]");
@@ -5331,6 +5373,7 @@ function openHx(kind, from, opts) {
       el.addEventListener("input", function (e) {
         if (e.target.id === "gfEOQ") { S.eq = e.target.value; S.en = PAGE; part("gfEOL", eoList()); }
         if (e.target.id === "gfLawQ") { S.lq = e.target.value; S.ln = PAGE; part("gfLawL", lawList()); }
+        if (e.target.id === "gfApQ") { S.aq = e.target.value; S.an = PAGE; part("gfApL", apList()); }
       });
       el.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
@@ -5344,7 +5387,7 @@ function openHx(kind, from, opts) {
       var g = govById[id]; if (!has(g)) return false;
       ensureEl();
       var wasOpen = !!S;
-      S = { id: g.id, laws: !!LAWS[g.id], eo: null, eoErr: false, eq: "", en: PAGE, st: "all", lw: null, lwErr: false, lq: "", ln: PAGE, q: q || "", links: null };
+      S = { id: g.id, laws: !!LAWS[g.id], eo: null, eoErr: false, eq: "", en: PAGE, st: "all", lw: null, lwErr: false, lq: "", ln: PAGE, q: q || "", links: null, ap: null, apErr: false, aq: "", an: PAGE, ast: "all" };
       if (!fromHash) { var h = hashOf(g); try { if (wasOpen && !q) history.replaceState({ gf: 1 }, "", h); else history.pushState({ gf: 1 }, "", h); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render(); load();

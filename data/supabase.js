@@ -160,6 +160,48 @@
     return govCache;
   }
 
+  // Nombramientos del gobernante ante la Asamblea Legislativa (SUTRA): cada uno con su estado, los votos
+  // de cada confirmación y el PDF de cada evento del trámite. Si la base aún no tiene la tabla o no
+  // responde, se leen de data/fuentes/nombramientos-2025.json y documentos-nombramientos-2025.json
+  // (la misma lectura de SUTRA, guardada como evidencia).
+  var apptCache = {};
+  var APPT_ST = { en_tramite: "in_process", confirmado: "confirmed", rechazado: "rejected", retirado: "withdrawn", expirado: "expired" };
+  function apptVote(y, n, a, x, d) { return y == null ? null : { y: y, n: n, a: a, x: x, date: d }; }
+  function appointments(govId, fetchImpl) {
+    if (apptCache[govId]) return apptCache[govId];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var sel = "sutra_id,code,title,nominee,position,filed_on,status,status_es,status_on,last_event_es,last_event_on," +
+      "senate_yes,senate_no,senate_abstained,senate_absent,senate_vote_on,house_yes,house_no,house_abstained,house_absent,house_vote_on,sources(url)," +
+      "appointment_documents(event_es,event_on,storage_path,file_name,bytes,sources(url))";
+    var fromDb = getAll("appointments?select=" + sel + "&governor_id=eq." + encodeURIComponent(govId) + "&order=sutra_id.desc", fetchImpl).then(function (rows) {
+      if (!rows.length) throw new Error("sin nombramientos en la base");
+      return rows.map(function (r) {
+        return { code: r.code, title: r.title, nominee: r.nominee, position: r.position, filed: r.filed_on, status: r.status, status_es: r.status_es, status_on: r.status_on,
+          last: r.last_event_es && { ev: r.last_event_es, date: r.last_event_on }, ficha: r.sources && r.sources.url,
+          senate: apptVote(r.senate_yes, r.senate_no, r.senate_abstained, r.senate_absent, r.senate_vote_on),
+          house: apptVote(r.house_yes, r.house_no, r.house_abstained, r.house_absent, r.house_vote_on),
+          docs: (r.appointment_documents || []).map(function (d) { return docObj({ doc_type: "appointment", title_es: d.event_es, title_en: d.event_es, event_on: d.event_on, storage_path: d.storage_path, file_name: d.file_name, bytes: d.bytes, sources: d.sources }); })
+            .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }) };
+      });
+    });
+    apptCache[govId] = fromDb.catch(function () {
+      if (govId !== "gonzalez") return [];
+      var js = function (f) { return fetchImpl(f).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); }); };
+      return Promise.all([js("data/fuentes/nombramientos-2025.json"), js("data/fuentes/documentos-nombramientos-2025.json").catch(function () { return { documentos: [] }; })]).then(function (res) {
+        var by = {};
+        res[1].documentos.forEach(function (d) { (by[d.sutra_id] = by[d.sutra_id] || []).push(docObj({ doc_type: "appointment", title_es: d.evento, title_en: d.evento, event_on: d.fecha, storage_path: d.ruta, file_name: d.archivo, bytes: d.bytes, sources: { url: d.url } })); });
+        var v = function (x) { return x ? apptVote(x.a_favor, x.en_contra, x.abstenidos, x.ausentes, x.fecha) : null; };
+        return res[0].nombramientos.map(function (n) {
+          return { code: n.codigo_sutra, title: n.titulo, nominee: n.nominado, position: n.cargo, filed: n.radicada, status: APPT_ST[n.estado] || "in_process",
+            status_es: n.estado_evento, status_on: n.estado_fecha, last: n.ultimo_evento && { ev: n.ultimo_evento.evento, date: n.ultimo_evento.fecha }, ficha: n.ficha,
+            senate: v(n.votos && n.votos.senado), house: v(n.votos && n.votos.camara),
+            docs: (by[n.sutra] || []).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }) };
+        });
+      });
+    }).catch(function (e) { delete apptCache[govId]; throw e; });
+    return apptCache[govId];
+  }
+
   // Votaciones de una medida (al abrir una ley): cada votación con sus totales, el voto de
   // cada legislador que se pudo leer del PDF oficial y ese PDF. note = lo que no se pudo leer.
   var VOTE = { yes: "y", no: "n", abstain: "a", absent: "x" };
@@ -616,6 +658,6 @@
       .catch(function () { return regFromJson(o, fetchImpl); });
   }
 
-  root.BateySupabase = { repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, config: CONFIG };
+  root.BateySupabase = { appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

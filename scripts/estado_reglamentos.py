@@ -218,9 +218,9 @@ def main():
                         res["revisar"].append(f"Reglamento {r['numero']} ({r['agencia']}): el PDF {url} cambió de huella "
                                               f"({ya[url]['sha256'][:12]} → {h[:12]}); se conserva la copia guardada.")
                     continue
-                n = re.sub(r"[^0-9A-Za-z-]", "", r["numero"]) or "sin-numero"
+                n = re.sub(r"[^0-9a-z-]", "", r["numero"].lower()) or "sin-numero"
                 d = {"reglamento": r["numero"], "agencia": r["agencia"], "radicado": r["radicado"], "idioma": idioma,
-                     "url": url, "archivo": urllib.parse.unquote(url.rsplit("/", 1)[-1]), "ruta": f"reglamentos-estado/{n}{'-ingles' if idioma == 'en' else ''}.pdf",
+                     "url": url, "archivo": urllib.parse.unquote(url.rsplit("/", 1)[-1]), "ruta": f"reglamentos/{n}{'-ingles' if idioma == 'en' else ''}.pdf",
                      "sha256": h, "bytes": len(b)}
                 if any(x["ruta"] == d["ruta"] for x in docs):
                     d["ruta"] = d["ruta"][:-4] + "-" + h[:8] + ".pdf"

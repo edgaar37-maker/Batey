@@ -1,7 +1,7 @@
 // Genera UNA migración nueva con solo lo que cambió en las fuentes oficiales desde la
 // última versión fusionada (git BASE, por omisión HEAD): leyes nuevas o con datos
 // cambiados, el PDF de cada ley nueva, las votaciones nuevas con sus votos, los autores de cada ley, las medidas de
-// cada senador y las órdenes
+// cada senador, los nombramientos del gobernante y las órdenes
 // ejecutivas nuevas o con estatus cambiado, y el calendario del Senado (eventos y PDF de cada
 // sesión). Las migraciones ya fusionadas nunca se tocan.
 //
@@ -149,6 +149,28 @@ if (dvt?.documentos.length) {
   node("scripts/generar-documentos.mjs", recortado("documentos-vetos.json", dvt), out);
   partes.push(`-- PDF oficial de ${dvt.documentos.length} vetos (copia exacta en R2 al fusionar; documentos.yml la verifica)\n` + sqlDe(out));
   resumen.push(`- **PDF oficial de ${n(dvt.documentos.length, "veto", "vetos")}**, verificado con su huella SHA-256: ${dvt.documentos.map((d) => `[${d.medida}](${d.url})`).join(", ")}`);
+}
+
+// --- 3e. Nombramientos del gobernante nuevos o con trámite cambiado y PDF nuevos de su trámite (SUTRA) ---
+{
+  const NF = "data/fuentes/nombramientos-2025.json", nm = actual(NF), nmAntes = base(NF);
+  const dnm = nuevosDocs("data/fuentes/documentos-nombramientos-2025.json");
+  if (nm) {
+    const prev = new Map((nmAntes?.nombramientos || []).map((x) => [x.sutra, x]));
+    const filas = nm.nombramientos.filter((x) => JSON.stringify(prev.get(x.sutra)) !== JSON.stringify(x));
+    if (filas.length || dnm?.documentos.length) {
+      const out = join(TMP, "nombramientos.sql");
+      console.error(node("scripts/generar-nombramientos.mjs", recortado("nombramientos.json", { ...nm, nombramientos: filas }),
+        dnm?.documentos.length ? recortado("documentos-nombramientos.json", dnm) : "-", out));
+      const nuevosN = filas.filter((x) => !prev.has(x.sutra));
+      const estado = filas.filter((x) => prev.has(x.sutra) && prev.get(x.sutra).estado !== x.estado);
+      partes.push(`-- Nombramientos (SUTRA): ${nuevosN.length} nuevos, ${filas.length - nuevosN.length} con cambios y ${dnm?.documentos.length || 0} PDF nuevos\n` + sqlDe(out));
+      const lista = (L) => L.slice(0, 30).map((x) => `[${x.codigo_sutra}](${x.ficha}) ${x.nominado || x.titulo}`).join("; ") + (L.length > 30 ? ` y ${L.length - 30} más` : "");
+      resumen.push(`- **Nombramientos** según SUTRA: ${n(nuevosN.length, "nuevo", "nuevos")}${nuevosN.length ? ` (${lista(nuevosN)})` : ""}; ` +
+        `${n(estado.length, "cambió de estado", "cambiaron de estado")}${estado.length ? ` (${estado.slice(0, 30).map((x) => `[${x.codigo_sutra}](${x.ficha}) ${x.estado_evento || x.estado}`).join("; ")})` : ""}; ` +
+        `${filas.length - nuevosN.length - estado.length} con otro cambio; ${n(dnm?.documentos.length || 0, "PDF nuevo", "PDF nuevos")} de su trámite, con su huella SHA-256`);
+    }
+  }
 }
 
 // --- 4. Órdenes ejecutivas nuevas o con estatus cambiado (Departamento de Estado) ---------

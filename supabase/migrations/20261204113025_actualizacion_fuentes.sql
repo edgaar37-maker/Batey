@@ -1,0 +1,31 @@
+-- =====================================================================
+-- Borinquen · Actualización de las fuentes oficiales (2026-12-04)
+--
+-- ARCHIVO GENERADO por scripts/generar-actualizacion.mjs (flujo «Actualizar
+-- fuentes oficiales»): solo lo nuevo o cambiado en SUTRA y en el Departamento
+-- de Estado, el Senado y la Cámara desde la última versión fusionada. Cada dato cita su fuente
+-- oficial; cada PDF lleva su huella SHA-256 y su copia exacta va a R2.
+-- No editar a mano.
+-- =====================================================================
+
+-- 12 archivos nuevos del Instituto de Estadísticas (copia exacta en R2 al publicar; documentos.yml la verifica)
+insert into public.source_files (product_id, original_url, storage_path, file_name, sha256, bytes, format, period_end, copied_at, note)
+select v.product_id, v.original_url, v.storage_path, v.file_name, v.sha256, v.bytes, v.format, v.period_end::date, v.copied_at::timestamptz, v.note
+from (values
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b079cbe2d8d0ad3e54a2_Ingreso-y-Producto-2020.pdf', 'estadisticas/ingreso-y-producto/ingreso-y-producto-2020.pdf', 'Ingreso-y-Producto-2020.pdf', '3c81fab1d65339a4bf27b9cd23fb29f6ccc300fdbce937d2bb8611c634f183db', 1545311, 'pdf', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b164d6b0d384fe91dfff_IPCN-2021.pdf', 'estadisticas/ingreso-y-producto/ipcn-2021.pdf', 'IPCN-2021.pdf', 'acb24e388e560e404da456872c018e8c17db11d3ac0d21dd22c08370a5a97b95', 1632368, 'pdf', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b1db81f1e400d85924d3_Ingreso-y-Producto-2022.pdf', 'estadisticas/ingreso-y-producto/ingreso-y-producto-2022.pdf', 'Ingreso-y-Producto-2022.pdf', 'f632e5b7d82c77796a46c74bcb27def7c7e25442f9683910d13802a15795313a', 1330171, 'pdf', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b238bffdfed6e3a70db5_Ingreso-y-Producto-2023-1.pdf', 'estadisticas/ingreso-y-producto/ingreso-y-producto-2023-1.pdf', 'Ingreso-y-Producto-2023-1.pdf', '8eed5fcbbe5b31726e52d5a49be15a21840ac333e3367a47621535d627310881', 1592333, 'pdf', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b292d60916c347d24083_INGRESO-Y-PRODUCTO-2024-1.pdf', 'estadisticas/ingreso-y-producto/ingreso-y-producto-2024-1.pdf', 'INGRESO-Y-PRODUCTO-2024-1.pdf', '113425a53eb5fc10d5952cb5b5fa2b1910adc7d37dd54d6195a9229699b53b42', 1790786, 'pdf', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b2f39bf922eaf83bafd2_INGRESO-Y-PRODUCTO-2025-rev-11.17.25-9-25am.pdf', 'estadisticas/ingreso-y-producto/ingreso-y-producto-2025-rev-11.17.25-9-25am.pdf', 'INGRESO-Y-PRODUCTO-2025-rev-11.17.25-9-25am.pdf', 'd6bfe7469d4171e0e1e724a53e03e111d0aeb6e5f4268abe97f9ad625646dbd0', 1704387, 'pdf', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b0e038207a7ea8797ada_Tablas-de-Ingreso-y-Producto-2020.xlsx', 'estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2020.xlsx', 'Tablas-de-Ingreso-y-Producto-2020.xlsx', '96647fb5a05e19fcc95450aad38833111312d04084836f0092803f24bbf0ffe6', 800869, 'xlsx', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b18dcbe2d8d0ad3ee435_Tablas-Ingreso-y-Producto-2021.xlsx', 'estadisticas/ingreso-y-producto/tablas-ingreso-y-producto-2021.xlsx', 'Tablas-Ingreso-y-Producto-2021.xlsx', 'da7795c34732da097e920e2bfd96f9c247bf0e1a39dd1fffac6750520bdc649f', 1032667, 'xlsx', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b2054f54eadd8556c36c_Tablas-de-Ingreso-y-Producto-2022-pagina-jp.xlsx', 'estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2022-pagina-jp.xlsx', 'Tablas-de-Ingreso-y-Producto-2022-pagina-jp.xlsx', '5a4bff88e7d7f990de144a0e8624186eb06198dd1bf2284e1bfc40b121af7450', 878738, 'xlsx', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b25e030e715f9e247fcd_Tablas-de-Ingreso-y-Producto-2023.xlsx', 'estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2023.xlsx', 'Tablas-de-Ingreso-y-Producto-2023.xlsx', 'f6d7bbd1a452b7f1d89c012f628e019a09bb88131c3603e4a7d93a079bbb0c62', 685824, 'xlsx', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b2b3670db13ef79e2f22_Tablas-de-Ingreso-y-Producto-2024-pagina-JP.xlsx', 'estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2024-pagina-jp.xlsx', 'Tablas-de-Ingreso-y-Producto-2024-pagina-JP.xlsx', '0ced2aa24394149ee85c719d8ef667432de05f75fc8a6242fbac7758da76450e', 1068661, 'xlsx', null, '2026-12-04', 'Documento de la ficha (fuera del historial)'),
+  ('ingreso-y-producto', 'https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b33daf9ae45a524b61e2_Tablas de Ingreso y Producto 2025 (1).xlsx', 'estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2025-1-.xlsx', 'Tablas de Ingreso y Producto 2025 (1).xlsx', '69e0f9848aeab38ff03da9c50f7e7ae2194b68b00537e3797debf6aa33a56c78', 1144774, 'xlsx', null, '2026-12-04', 'Documento de la ficha (fuera del historial)')
+) v (product_id, original_url, storage_path, file_name, sha256, bytes, format, period_end, copied_at, note)
+on conflict (product_id, original_url) do nothing;
+
+-- Último periodo, última subida y número de archivos de cada informe con archivos nuevos
+update public.source_products set last_upload = '2026-12-03'::date, files_on_site = files_on_site + 12 where id = 'ingreso-y-producto';

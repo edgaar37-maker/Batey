@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-03",
+ "consultado": "2026-12-04",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -1946,7 +1946,7 @@
   },
   {
    "producto": "business-employment-dynamics",
-   "fecha": "2025-06-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69a0a38eae599cbfdec6972a_BLS-BED-2025-Q2.pdf",
    "archivo": "BLS-BED-2025-Q2.pdf",
@@ -1956,7 +1956,7 @@
   },
   {
    "producto": "business-employment-dynamics",
-   "fecha": "2025-09-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69f504975b86f2f65859a393_BLS-BED-2025-Q3.pdf",
    "archivo": "BLS-BED-2025-Q3.pdf",
@@ -1966,7 +1966,7 @@
   },
   {
    "producto": "business-employment-dynamics",
-   "fecha": "2025-12-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a6a48644351f993cf81a485_BLS-BED-2025-Q4.pdf",
    "archivo": "BLS-BED-2025-Q4.pdf",
@@ -1976,7 +1976,7 @@
   },
   {
    "producto": "business-employment-dynamics",
-   "fecha": "2026-03-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6ae23102f39686a9fe919ecc_BLS-BED-2026-Q1.pdf",
    "archivo": "BLS-BED-2026-Q1.pdf",
@@ -16956,7 +16956,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2011-06-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942db5ab5e4f9d3b683370c_201106_PRHFA_HousingStimulus_F.pdf",
    "archivo": "201106_PRHFA_HousingStimulus_F.pdf",
@@ -16966,7 +16966,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2011-07-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942dbc44278cbe03f440bb3_201107_PRHFA_HousingStimulus_F.pdf",
    "archivo": "201107_PRHFA_HousingStimulus_F.pdf",
@@ -16976,7 +16976,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2011-08-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942dc976c88a9e3f9f58dbc_201108_PRHFA_HousingStimulus_F.pdf",
    "archivo": "201108_PRHFA_HousingStimulus_F.pdf",
@@ -16986,7 +16986,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2011-09-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942dcbc8ef19338776e7df0_201109_PRHFA_Housing_Stimulus_P.pdf",
    "archivo": "201109_PRHFA_Housing_Stimulus_P.pdf",
@@ -16996,7 +16996,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2011-10-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942db92ec54c1dbaaf5c404_201110_PRHFA_HousingStimulus_FR.pdf",
    "archivo": "201110_PRHFA_HousingStimulus_FR.pdf",
@@ -17006,7 +17006,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2011-11-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942dc652869911eeef6584c_201111_PRHFA_HousingStimulus_F.pdf",
    "archivo": "201111_PRHFA_HousingStimulus_F.pdf",
@@ -17016,7 +17016,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2012-02-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942db29f2fc479dd5a6dc87_201202_PRHFA_HousingStimulus_F.pdf",
    "archivo": "201202_PRHFA_HousingStimulus_F.pdf",
@@ -17026,7 +17026,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2012-03-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942dafdf82640380fd063de_201203_PRHFA_HousingStimulus_F.pdf",
    "archivo": "201203_PRHFA_HousingStimulus_F.pdf",
@@ -17036,7 +17036,7 @@
   },
   {
    "producto": "home-sales-and-housing-stimulus-programs",
-   "fecha": "2012-04-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6942da8da8de7dad92635819_201204_PRHFA_HousingStimulus_F.pdf",
    "archivo": "201204_PRHFA_HousingStimulus_F.pdf",
@@ -31433,6 +31433,126 @@
    "ruta": "estadisticas/ingreso-neto/da_ina_2009_2010_revisado.pdf",
    "sha256": "ec40b3de242e6c631bb00afcf59837fe42c9e178f80122f8c80e0e66758c0772",
    "bytes": 13039
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b079cbe2d8d0ad3e54a2_Ingreso-y-Producto-2020.pdf",
+   "archivo": "Ingreso-y-Producto-2020.pdf",
+   "ruta": "estadisticas/ingreso-y-producto/ingreso-y-producto-2020.pdf",
+   "sha256": "3c81fab1d65339a4bf27b9cd23fb29f6ccc300fdbce937d2bb8611c634f183db",
+   "bytes": 1545311
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b1db81f1e400d85924d3_Ingreso-y-Producto-2022.pdf",
+   "archivo": "Ingreso-y-Producto-2022.pdf",
+   "ruta": "estadisticas/ingreso-y-producto/ingreso-y-producto-2022.pdf",
+   "sha256": "f632e5b7d82c77796a46c74bcb27def7c7e25442f9683910d13802a15795313a",
+   "bytes": 1330171
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b238bffdfed6e3a70db5_Ingreso-y-Producto-2023-1.pdf",
+   "archivo": "Ingreso-y-Producto-2023-1.pdf",
+   "ruta": "estadisticas/ingreso-y-producto/ingreso-y-producto-2023-1.pdf",
+   "sha256": "8eed5fcbbe5b31726e52d5a49be15a21840ac333e3367a47621535d627310881",
+   "bytes": 1592333
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b292d60916c347d24083_INGRESO-Y-PRODUCTO-2024-1.pdf",
+   "archivo": "INGRESO-Y-PRODUCTO-2024-1.pdf",
+   "ruta": "estadisticas/ingreso-y-producto/ingreso-y-producto-2024-1.pdf",
+   "sha256": "113425a53eb5fc10d5952cb5b5fa2b1910adc7d37dd54d6195a9229699b53b42",
+   "bytes": 1790786
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b2f39bf922eaf83bafd2_INGRESO-Y-PRODUCTO-2025-rev-11.17.25-9-25am.pdf",
+   "archivo": "INGRESO-Y-PRODUCTO-2025-rev-11.17.25-9-25am.pdf",
+   "ruta": "estadisticas/ingreso-y-producto/ingreso-y-producto-2025-rev-11.17.25-9-25am.pdf",
+   "sha256": "d6bfe7469d4171e0e1e724a53e03e111d0aeb6e5f4268abe97f9ad625646dbd0",
+   "bytes": 1704387
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b164d6b0d384fe91dfff_IPCN-2021.pdf",
+   "archivo": "IPCN-2021.pdf",
+   "ruta": "estadisticas/ingreso-y-producto/ipcn-2021.pdf",
+   "sha256": "acb24e388e560e404da456872c018e8c17db11d3ac0d21dd22c08370a5a97b95",
+   "bytes": 1632368
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b0e038207a7ea8797ada_Tablas-de-Ingreso-y-Producto-2020.xlsx",
+   "archivo": "Tablas-de-Ingreso-y-Producto-2020.xlsx",
+   "ruta": "estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2020.xlsx",
+   "sha256": "96647fb5a05e19fcc95450aad38833111312d04084836f0092803f24bbf0ffe6",
+   "bytes": 800869
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b2054f54eadd8556c36c_Tablas-de-Ingreso-y-Producto-2022-pagina-jp.xlsx",
+   "archivo": "Tablas-de-Ingreso-y-Producto-2022-pagina-jp.xlsx",
+   "ruta": "estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2022-pagina-jp.xlsx",
+   "sha256": "5a4bff88e7d7f990de144a0e8624186eb06198dd1bf2284e1bfc40b121af7450",
+   "bytes": 878738
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b25e030e715f9e247fcd_Tablas-de-Ingreso-y-Producto-2023.xlsx",
+   "archivo": "Tablas-de-Ingreso-y-Producto-2023.xlsx",
+   "ruta": "estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2023.xlsx",
+   "sha256": "f6d7bbd1a452b7f1d89c012f628e019a09bb88131c3603e4a7d93a079bbb0c62",
+   "bytes": 685824
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b2b3670db13ef79e2f22_Tablas-de-Ingreso-y-Producto-2024-pagina-JP.xlsx",
+   "archivo": "Tablas-de-Ingreso-y-Producto-2024-pagina-JP.xlsx",
+   "ruta": "estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2024-pagina-jp.xlsx",
+   "sha256": "0ced2aa24394149ee85c719d8ef667432de05f75fc8a6242fbac7758da76450e",
+   "bytes": 1068661
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b33daf9ae45a524b61e2_Tablas de Ingreso y Producto 2025 (1).xlsx",
+   "archivo": "Tablas de Ingreso y Producto 2025 (1).xlsx",
+   "ruta": "estadisticas/ingreso-y-producto/tablas-de-ingreso-y-producto-2025-1-.xlsx",
+   "sha256": "69e0f9848aeab38ff03da9c50f7e7ae2194b68b00537e3797debf6aa33a56c78",
+   "bytes": 1144774
+  },
+  {
+   "producto": "ingreso-y-producto",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11b18dcbe2d8d0ad3ee435_Tablas-Ingreso-y-Producto-2021.xlsx",
+   "archivo": "Tablas-Ingreso-y-Producto-2021.xlsx",
+   "ruta": "estadisticas/ingreso-y-producto/tablas-ingreso-y-producto-2021.xlsx",
+   "sha256": "da7795c34732da097e920e2bfd96f9c247bf0e1a39dd1fffac6750520bdc649f",
+   "bytes": 1032667
   },
   {
    "producto": "ingresos-de-arbitrios-de-petroleo-crudo-y-derivados",

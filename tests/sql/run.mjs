@@ -197,7 +197,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && f !== "documentos-contralor-informes.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -830,6 +830,41 @@ await ok("se busca sin importar acentos ni mayúsculas", async () => {
   if (n < 10) throw new Error("búsqueda sin acentos: " + n);
 });
 await fails("nadie del público escribe reglamentos", () => as(U, "update public.regulations set status = 'repealed'"));
+
+console.log("\nInformes de auditoría de la Oficina del Contralor");
+const CI = leerSi("data/fuentes/contralor-informes.json"), DCI = leerSi("data/fuentes/documentos-contralor-informes.json");
+await ok("cada informe de la búsqueda de la OCPR está en la base con su entidad, su fecha, su tipo y la fuente", async () => {
+  if (!CI || CI.informes.length < 4000) throw new Error("se esperaban al menos 4,000 informes en el archivo");
+  const r = (await as(null, `select a.ocpr_id, a.number, a.entity, a.kind, a.published_on::text p, a.period_from::text d, a.period_to::text h, a.pdf_url, a.removed_on::text rm, s.url
+    from public.audit_reports a join public.sources s on s.id = a.source_id`)).rows;
+  eq(r.length, CI.informes.length, "informes");
+  const by = new Map(r.map((x) => [x.ocpr_id, x]));
+  const mal = CI.informes.filter((g) => { const x = by.get(g.id); return !x || x.number !== g.numero || x.entity !== g.entidad || x.kind !== g.tipo || x.p !== (g.publicado || null) ||
+    x.d !== (g.desde || null) || x.h !== (g.hasta || null) || x.pdf_url !== g.url || x.rm !== (g.retirado || null) || x.url !== CI.url; });
+  eq(mal.map((g) => g.numero).slice(0, 5), [], "informes que no cuadran con el archivo");
+});
+await ok("la entidad auditada se ata al organigrama solo por nombre igual o revisado a mano", async () => {
+  const rev = JSON.parse(readFileSync(join(root, "data/fuentes/contralor-entidades.json"), "utf8")).revisadas;
+  const r = (await as(null, "select entity, org_node from public.audit_reports where org_node is not null group by entity, org_node")).rows;
+  const ctx = {}; new Function("window", readFileSync(join(root, "data/data.js"), "utf8"))(ctx);
+  const nodes = new Map(ctx.PR_DATA.org.nodes.map((n) => [n.id, n]));
+  const f = (s) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  eq(r.filter((x) => rev[x.entity] !== x.org_node && f(nodes.get(x.org_node)?.es || "") !== f(x.entity)).map((x) => x.entity), [], "entidades atadas sin regla");
+  if (r.length < 5) throw new Error("muy pocas entidades atadas: " + r.length);
+});
+await ok("cada PDF copiado de un informe está atado a él, con su fuente y su huella", async () => {
+  const docs = DCI ? DCI.documentos : [];
+  const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, a.ocpr_id from public.audit_report_documents d
+    join public.sources s on s.id = d.source_id join public.audit_reports a on a.id = d.audit_report_id`)).rows;
+  eq(r.length, docs.length, "documentos");
+  const by = new Map(r.map((x) => [x.storage_path, x]));
+  eq(docs.filter((d) => { const x = by.get(d.ruta); return !x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url || x.ocpr_id !== d.id; }).map((d) => d.ruta).slice(0, 3), [], "PDF que no cuadran");
+});
+await ok("se busca sin importar acentos ni mayúsculas", async () => {
+  const n = (await as(null, "select count(*)::int n from public.audit_reports where search like '%educacion%'")).rows[0].n;
+  if (n < 10) throw new Error("búsqueda sin acentos: " + n);
+});
+await fails("nadie del público escribe informes del Contralor", () => as(U, "update public.audit_reports set kind = 'X'"));
 
 console.log("\nRepertorio de fuentes (Instituto de Estadísticas)");
 await ok("el público lee entidades, productos y el calendario oficial", async () => {

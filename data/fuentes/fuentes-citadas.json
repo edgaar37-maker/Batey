@@ -13,7 +13,8 @@
   "senVotes": "gobierno/votaciones",
   "houseBills": "gobierno/leyes",
   "commissioners": "gobierno/comisionados",
-  "regulations": "gobierno/reglamentos"
+  "regulations": "gobierno/reglamentos",
+  "audits": "gobierno/auditorias"
  },
  "entidades": [
   {
@@ -1407,6 +1408,17 @@
    ]
   },
   {
+   "id": "cita-a8lng4",
+   "url": "https://iapconsulta.ocpr.gov.pr/",
+   "url_citada": "https://iapconsulta.ocpr.gov.pr/",
+   "titulo": "Oficina del Contralor: búsqueda de informes de auditoría",
+   "entidad": "contr",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/auditorias"
+   ]
+  },
+  {
    "id": "cita-b3t5cl",
    "url": "https://www.everycrsreport.com/reports/IN11858.html",
    "url_citada": "https://www.everycrsreport.com/reports/IN11858.html",
@@ -1619,8 +1631,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-04: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-1awr0i3",
@@ -1799,8 +1810,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-04: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-19x7nev",
@@ -1813,8 +1823,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-04: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-14gd759",
@@ -2212,8 +2221,7 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-04: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2226,8 +2234,7 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-04: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ijk8e7",
@@ -70129,8 +70136,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-04: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-10b8nt1",
@@ -70143,8 +70149,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-04: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-1vtbrjj",
@@ -70157,8 +70162,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-04: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-tjyipv",

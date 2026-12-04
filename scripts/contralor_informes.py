@@ -91,7 +91,7 @@ def informe(x):
             "tipo": (x.get("TipoInforme") or "").strip() or None, "entidad": re.sub(r"\s+", " ", x.get("Entidad") or "").strip(),
             "rama": (x.get("Rama") or "").strip() or None, "publicado": fecha(pub), "publicado_texto": pub.strip() or None,
             "desde": fecha(x.get("Inicio")), "hasta": fecha(x.get("Fin")),
-            "url": BASE + "/" + m.group(1).replace("&amp;", "&") if m else None}
+            "url": urllib.parse.quote(BASE + "/" + m.group(1).replace("&amp;", "&"), safe=":/?&=%#+;,@") if m else None}  # la OCPR pone un espacio duro al final del nombre
 
 
 def main():
@@ -211,6 +211,8 @@ def main():
           f"cambios {len(res['cambios'])}, retirados {len(res['retirados'])}, PDF nuevos {res['pdf_nuevos']}, fallas {len(res['fallas'])}, inconsistencias {len(incons)}.")
     for x in res["revisar"]:
         print("⚠️ Revisar:", x)
+    for x in res["fallas"]:
+        print("Falla:", x)
     return 0
 
 

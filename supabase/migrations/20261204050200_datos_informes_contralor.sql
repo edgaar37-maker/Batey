@@ -3,7 +3,7 @@
 --
 -- ARCHIVO GENERADO por scripts/generar-contralor-informes.mjs a partir de
 -- data/fuentes/contralor-informes.json (4145 informes, consultado el 2026-12-04)
--- y data/fuentes/documentos-contralor-informes.json (141 PDF con huella).
+-- y data/fuentes/documentos-contralor-informes.json (142 PDF con huella).
 -- No editar a mano.
 -- =====================================================================
 
@@ -4229,6 +4229,7 @@ from (values
   ('Informe OC-26-09: N/A (Oficina del Contralor)', 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=524af4d7-2c2d-4e40-954e-86c026b87e78&nombre=OC-26-09', '2025-10-07'),
   ('Informe OC-26-10: MUNICIPIO DE MOCA (Oficina del Contralor)', 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=ae1f33ef-b2f6-40c7-ba62-59f8d83ee7ac&nombre=OC-26-10', '2025-10-08'),
   ('Informe OC-26-11: DEPARTAMENTO DE EDUCACIÓN DE PUERTO RICO (Oficina del Contralor)', 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=ed15cf1f-a1f4-4056-a0e4-8c8e2733f3b7&nombre=OC-26-11', '2025-10-27'),
+  ('Informe OC 26-12: DEPARTAMENTO DE LA FAMILIA (Oficina del Contralor)', 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=df80388a-611f-4af1-85f8-e9c7199fa6e1&nombre=OC%2026-12', '2026-04-09'),
   ('Informe OC-26-13: CORPORACIÓN DEL FONDO DEL SEGURO DEL ESTADO (Oficina del Contralor)', 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=9c9913dc-f89c-497e-bad5-13f0dedf1e2c&nombre=OC-26-13', '2026-04-10'),
   ('Informe OC-26-14: MUNICIPIO DE LAS PIEDRAS (Oficina del Contralor)', 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=5605ce0f-5277-4670-8dd3-1de70749fc5b&nombre=OC-26-14', '2026-04-10'),
   ('Informe OC-26-15: MUNICIPIO DE LAS MARÍAS (Oficina del Contralor)', 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=e2dce1f4-3115-4f25-add8-b845cab6ac4f&nombre=OC-26-15', '2026-04-10'),
@@ -4376,6 +4377,7 @@ from (values
   ('524af4d7-2c2d-4e40-954e-86c026b87e78', 'contralor/oc-26-09.pdf', '432dd32c93c88c32d3854625d4d085b1b6ad319ca3d2568d097400cf3eebdbd2', 876185, 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=524af4d7-2c2d-4e40-954e-86c026b87e78&nombre=OC-26-09'),
   ('ae1f33ef-b2f6-40c7-ba62-59f8d83ee7ac', 'contralor/oc-26-10.pdf', '1cd35e6c53f8a781200cd291e5e2f202cd90a46fdbc35202f27f37c4cff71920', 848711, 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=ae1f33ef-b2f6-40c7-ba62-59f8d83ee7ac&nombre=OC-26-10'),
   ('ed15cf1f-a1f4-4056-a0e4-8c8e2733f3b7', 'contralor/oc-26-11.pdf', 'a68fbbc5f356d5a2a739084838736da2655f90febed2040521802ceee933f48b', 563998, 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=ed15cf1f-a1f4-4056-a0e4-8c8e2733f3b7&nombre=OC-26-11'),
+  ('df80388a-611f-4af1-85f8-e9c7199fa6e1', 'contralor/oc26-12.pdf', '3aeebb71d2324a69d3604fb9ea0a639ee999ab2647f79afcdb386edba56ee714', 2043575, 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=df80388a-611f-4af1-85f8-e9c7199fa6e1&nombre=OC%2026-12'),
   ('9c9913dc-f89c-497e-bad5-13f0dedf1e2c', 'contralor/oc-26-13.pdf', '0ce09e43e2c26a2058ac49340179f359ef5443044762e344d40e818962cd5bb9', 1858385, 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=9c9913dc-f89c-497e-bad5-13f0dedf1e2c&nombre=OC-26-13'),
   ('5605ce0f-5277-4670-8dd3-1de70749fc5b', 'contralor/oc-26-14.pdf', 'e05c2d8f54745af6c7fbdcdce457970758577f92286a387cc18cfd86c3070a58', 1955102, 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=5605ce0f-5277-4670-8dd3-1de70749fc5b&nombre=OC-26-14'),
   ('e2dce1f4-3115-4f25-add8-b845cab6ac4f', 'contralor/oc-26-15.pdf', '6a63575fb0b81a8f12f6ee6ffdd816d80894ba200270a26e8f013b926e3896fa', 2021355, 'https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=e2dce1f4-3115-4f25-add8-b845cab6ac4f&nombre=OC-26-15'),

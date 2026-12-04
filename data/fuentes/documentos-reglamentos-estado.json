@@ -1,6 +1,6 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
- "consultado": "2026-12-04T03:23:39Z",
+ "consultado": "2026-12-04T03:32:46Z",
  "nota": "PDF de cada reglamento radicado desde 2025-01-01, tal como lo publica el registro oficial, con su huella SHA-256.",
  "documentos": [
   {
@@ -11,7 +11,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9638ING.pdf",
    "ruta": "reglamentos-estado/9638-ingles.pdf",
    "sha256": "f8a7b59a34f7dbe0d00b56783867c138136dec4b8be1fb802a93240d546ef987",
-   "bytes": 14579049
+   "bytes": 14579049,
+   "archivo": "9638ING.pdf"
   },
   {
    "reglamento": "9638",
@@ -21,7 +22,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9638.pdf",
    "ruta": "reglamentos-estado/9638.pdf",
    "sha256": "4abad7a301ef3b726bb7c1d1f6289e1c1a242cd624c6bf4134bd5b4f0b9305b8",
-   "bytes": 15918155
+   "bytes": 15918155,
+   "archivo": "9638.pdf"
   },
   {
    "reglamento": "9639",
@@ -31,7 +33,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9639.pdf",
    "ruta": "reglamentos-estado/9639.pdf",
    "sha256": "97c2795a5e3382500ea4b0a36f792b9e3259affa898b0324ad57bfb177573e9f",
-   "bytes": 4319439
+   "bytes": 4319439,
+   "archivo": "9639.pdf"
   },
   {
    "reglamento": "9640",
@@ -41,7 +44,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9640ING.pdf",
    "ruta": "reglamentos-estado/9640-ingles.pdf",
    "sha256": "149e283e217eac55d181fca3cddca3c9cbb18c48ae15280885eb6d4be5a6a497",
-   "bytes": 4850728
+   "bytes": 4850728,
+   "archivo": "9640ING.pdf"
   },
   {
    "reglamento": "9640",
@@ -51,7 +55,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9640.pdf",
    "ruta": "reglamentos-estado/9640.pdf",
    "sha256": "a0cff8370ecb087d800ddf2d22433fbe84eeb298d3a7b0f756fe29366f66cf23",
-   "bytes": 5287997
+   "bytes": 5287997,
+   "archivo": "9640.pdf"
   },
   {
    "reglamento": "9641",
@@ -61,7 +66,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9641ING.pdf",
    "ruta": "reglamentos-estado/9641-ingles.pdf",
    "sha256": "4532d74b70b54edc6f2a6e5e4c0149ec73b9a3a129b204e4fd1bd70834c68c05",
-   "bytes": 4174208
+   "bytes": 4174208,
+   "archivo": "9641ING.pdf"
   },
   {
    "reglamento": "9641",
@@ -71,7 +77,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9641.pdf",
    "ruta": "reglamentos-estado/9641.pdf",
    "sha256": "b9d20e43397bf21ed4843067480c452b7d3264a3e510f1831fd7918dd558ca26",
-   "bytes": 2775882
+   "bytes": 2775882,
+   "archivo": "9641.pdf"
   },
   {
    "reglamento": "9642",
@@ -81,7 +88,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9642ING.pdf",
    "ruta": "reglamentos-estado/9642-ingles.pdf",
    "sha256": "d3c3b52b215b422355eb9f232e59f9f667a4d5882ed135140b00f696faf7a2e9",
-   "bytes": 2268346
+   "bytes": 2268346,
+   "archivo": "9642ING.pdf"
   },
   {
    "reglamento": "9642",
@@ -91,7 +99,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9642.pdf",
    "ruta": "reglamentos-estado/9642.pdf",
    "sha256": "4d8707c3b63eb97176a9eaa591425921e8395da83c9b05a1a1651bc12b30bb0c",
-   "bytes": 2142491
+   "bytes": 2142491,
+   "archivo": "9642.pdf"
   },
   {
    "reglamento": "9643",
@@ -101,7 +110,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9643ING.pdf",
    "ruta": "reglamentos-estado/9643-ingles.pdf",
    "sha256": "b15b9067aebde07dc60920953a990ae6efaa10588cf5c59bb26f9a6e2d5693e2",
-   "bytes": 4720714
+   "bytes": 4720714,
+   "archivo": "9643ING.pdf"
   },
   {
    "reglamento": "9643",
@@ -111,7 +121,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9643.pdf",
    "ruta": "reglamentos-estado/9643.pdf",
    "sha256": "0fd15b1ff522ac3acb6ef6ad75e2f1b1c95dc810181225d2a0786d1babe1546c",
-   "bytes": 5140552
+   "bytes": 5140552,
+   "archivo": "9643.pdf"
   },
   {
    "reglamento": "9644",
@@ -121,7 +132,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9644.pdf",
    "ruta": "reglamentos-estado/9644.pdf",
    "sha256": "7c3a4ab99d3b7575e9c56982f8aff9e9cf3f65619dc680f89b32d3e414ee1794",
-   "bytes": 3370010
+   "bytes": 3370010,
+   "archivo": "9644.pdf"
   },
   {
    "reglamento": "9645",
@@ -131,7 +143,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9645ING.pdf",
    "ruta": "reglamentos-estado/9645-ingles.pdf",
    "sha256": "47ece44b63abdcfc0b46347f47f5989ce062994061bb7989ab08ac5ead38774e",
-   "bytes": 3264292
+   "bytes": 3264292,
+   "archivo": "9645ING.pdf"
   },
   {
    "reglamento": "9645",
@@ -141,7 +154,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9645.pdf",
    "ruta": "reglamentos-estado/9645.pdf",
    "sha256": "d61fc19d59efb08b18b37bd5c176725bdf4559909fd6a07138427f39170b1b7e",
-   "bytes": 3645516
+   "bytes": 3645516,
+   "archivo": "9645.pdf"
   },
   {
    "reglamento": "9646",
@@ -151,7 +165,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9646ING.pdf",
    "ruta": "reglamentos-estado/9646-ingles.pdf",
    "sha256": "1dcadfba5597479b08c50dcba824c060679452822992833de8e44aa87e8a4849",
-   "bytes": 1357630
+   "bytes": 1357630,
+   "archivo": "9646ING.pdf"
   },
   {
    "reglamento": "9646",
@@ -161,7 +176,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9646.pdf",
    "ruta": "reglamentos-estado/9646.pdf",
    "sha256": "04c248de889741b0c4eae3fb57747f24e8579b5c5c2ba702cbcbf6787b87563e",
-   "bytes": 1111289
+   "bytes": 1111289,
+   "archivo": "9646.pdf"
   },
   {
    "reglamento": "9647",
@@ -171,7 +187,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9647.pdf",
    "ruta": "reglamentos-estado/9647.pdf",
    "sha256": "daf3c9dc998ab94093f22f7a5f75eb06f8b2391e97bcbe8a27cb9e361a5accb8",
-   "bytes": 2755941
+   "bytes": 2755941,
+   "archivo": "9647.pdf"
   },
   {
    "reglamento": "9648",
@@ -181,7 +198,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9648.pdf",
    "ruta": "reglamentos-estado/9648.pdf",
    "sha256": "31c4d0f8c77be504a01b7e9f7a23c5448c60a99f7d035a785708a76a77f4ccab",
-   "bytes": 8999483
+   "bytes": 8999483,
+   "archivo": "9648.pdf"
   },
   {
    "reglamento": "9649",
@@ -191,7 +209,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9649.pdf",
    "ruta": "reglamentos-estado/9649.pdf",
    "sha256": "4d94ecdaa8ce31845ed3ba427351f0bb18eb5c079eeffe5c15484a7a2eac4f91",
-   "bytes": 5886935
+   "bytes": 5886935,
+   "archivo": "9649.pdf"
   },
   {
    "reglamento": "9650",
@@ -201,7 +220,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9650.pdf",
    "ruta": "reglamentos-estado/9650.pdf",
    "sha256": "dcf543ac214c381c12c791a52467e73cdb4a66084c483f43d935aaa6e7467c5a",
-   "bytes": 2373290
+   "bytes": 2373290,
+   "archivo": "9650.pdf"
   },
   {
    "reglamento": "9651",
@@ -211,7 +231,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9651.pdf",
    "ruta": "reglamentos-estado/9651.pdf",
    "sha256": "44d660947ec682a9f74d13a3eaea9cc560580f427295b19e4d85d62c334e803f",
-   "bytes": 1956058
+   "bytes": 1956058,
+   "archivo": "9651.pdf"
   },
   {
    "reglamento": "9652",
@@ -221,7 +242,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9652.pdf",
    "ruta": "reglamentos-estado/9652.pdf",
    "sha256": "310f8a3f772b9d16896e2a333717bf0fd29a0a8153eb204c9f84db33df048a6f",
-   "bytes": 873527
+   "bytes": 873527,
+   "archivo": "9652.pdf"
   },
   {
    "reglamento": "9653",
@@ -231,7 +253,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9653.pdf",
    "ruta": "reglamentos-estado/9653.pdf",
    "sha256": "b0cbadf2eb43c5dc8f261d264d047079deb78cd5dc78627e8ede932317bbd272",
-   "bytes": 2256152
+   "bytes": 2256152,
+   "archivo": "9653.pdf"
   },
   {
    "reglamento": "9654",
@@ -241,7 +264,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9654.pdf",
    "ruta": "reglamentos-estado/9654.pdf",
    "sha256": "a84e06c95d81788fe4dd985c5a034e9772ec08a27a3546a7138837eeda17e4fd",
-   "bytes": 2242214
+   "bytes": 2242214,
+   "archivo": "9654.pdf"
   },
   {
    "reglamento": "9655",
@@ -251,7 +275,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9655.pdf",
    "ruta": "reglamentos-estado/9655.pdf",
    "sha256": "ffa9334aead6b9cb54dae6f2e3e187b1597db8f7e286f366f02f50950649072f",
-   "bytes": 9109037
+   "bytes": 9109037,
+   "archivo": "9655.pdf"
   },
   {
    "reglamento": "9656",
@@ -261,7 +286,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9656.pdf",
    "ruta": "reglamentos-estado/9656.pdf",
    "sha256": "1941dbde5f75cf6b4ffe3fc683685546cd53cb2939d9d31b744c6a6be50e3741",
-   "bytes": 2119789
+   "bytes": 2119789,
+   "archivo": "9656.pdf"
   },
   {
    "reglamento": "9657",
@@ -271,7 +297,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9657.pdf",
    "ruta": "reglamentos-estado/9657.pdf",
    "sha256": "c0cc8611b41dd18a19e4993c3bcba10df277c5dc4b6441a7ca29910eb80ad51d",
-   "bytes": 1493905
+   "bytes": 1493905,
+   "archivo": "9657.pdf"
   },
   {
    "reglamento": "9658",
@@ -281,7 +308,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9658.pdf",
    "ruta": "reglamentos-estado/9658.pdf",
    "sha256": "0315dcf5373bb59458b54b1935811d9dda5da06bfe6a0ffba52d0e50aac91613",
-   "bytes": 27155303
+   "bytes": 27155303,
+   "archivo": "9658.pdf"
   },
   {
    "reglamento": "9659",
@@ -291,7 +319,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9659ING.pdf",
    "ruta": "reglamentos-estado/9659-ingles.pdf",
    "sha256": "b1b2919f2b2a101950219ff1642a5864a0e69559718a1add166a24dd5d115dd0",
-   "bytes": 1524327
+   "bytes": 1524327,
+   "archivo": "9659ING.pdf"
   },
   {
    "reglamento": "9659",
@@ -301,7 +330,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9659.pdf",
    "ruta": "reglamentos-estado/9659.pdf",
    "sha256": "cd66df5c0fc5a9dce8103a0f6d1c4200539873f85046ee9d47eee29ee75e8230",
-   "bytes": 1563208
+   "bytes": 1563208,
+   "archivo": "9659.pdf"
   },
   {
    "reglamento": "9660",
@@ -311,7 +341,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9660ING.pdf",
    "ruta": "reglamentos-estado/9660-ingles.pdf",
    "sha256": "cbce4e553e5e5386f38374fac239fc9ba17f664b5b267c358101958ffc71f5b0",
-   "bytes": 2966384
+   "bytes": 2966384,
+   "archivo": "9660ING.pdf"
   },
   {
    "reglamento": "9660",
@@ -321,7 +352,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9660.pdf",
    "ruta": "reglamentos-estado/9660.pdf",
    "sha256": "020df6622cf552f940f2476e40e4589f62b6a47a83d355f5700c971e06a7f188",
-   "bytes": 2884082
+   "bytes": 2884082,
+   "archivo": "9660.pdf"
   },
   {
    "reglamento": "9661",
@@ -331,7 +363,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9661ING.pdf",
    "ruta": "reglamentos-estado/9661-ingles.pdf",
    "sha256": "e02794fce555fe8873afa10ff19ee9a7dbb6af6dccb3e48dd51938cfc447aabe",
-   "bytes": 4365049
+   "bytes": 4365049,
+   "archivo": "9661ING.pdf"
   },
   {
    "reglamento": "9661",
@@ -341,7 +374,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9661.pdf",
    "ruta": "reglamentos-estado/9661.pdf",
    "sha256": "26d5cadb3745da5649cf4164731fbd05be1b062c4bb564954477c5099cb2205c",
-   "bytes": 5282745
+   "bytes": 5282745,
+   "archivo": "9661.pdf"
   },
   {
    "reglamento": "9662",
@@ -351,7 +385,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9662ING.pdf",
    "ruta": "reglamentos-estado/9662-ingles.pdf",
    "sha256": "19846b81476e0b145a1f0175168c179ee9b41cdddaebd5842a006b36ce1ee367",
-   "bytes": 4607234
+   "bytes": 4607234,
+   "archivo": "9662ING.pdf"
   },
   {
    "reglamento": "9662",
@@ -361,7 +396,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9662.pdf",
    "ruta": "reglamentos-estado/9662.pdf",
    "sha256": "6411c3d04a8a0779dabbf9b9cc39efc51f365a3690a4fe511c3bb8d75dee5f87",
-   "bytes": 5630881
+   "bytes": 5630881,
+   "archivo": "9662.pdf"
   },
   {
    "reglamento": "9663",
@@ -371,7 +407,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9663ING.pdf",
    "ruta": "reglamentos-estado/9663-ingles.pdf",
    "sha256": "509933a211fde7e685afc7f6f649db1b8613e1479c58d2bb9382f9b521b6ddd5",
-   "bytes": 7591309
+   "bytes": 7591309,
+   "archivo": "9663ING.pdf"
   },
   {
    "reglamento": "9663",
@@ -381,7 +418,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9663.pdf",
    "ruta": "reglamentos-estado/9663.pdf",
    "sha256": "2b065c30163a4a96824316c4e855b562e55ae23d618e9b680f4b3b09109a48cf",
-   "bytes": 8252848
+   "bytes": 8252848,
+   "archivo": "9663.pdf"
   },
   {
    "reglamento": "9664",
@@ -391,7 +429,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9664ING.pdf",
    "ruta": "reglamentos-estado/9664-ingles.pdf",
    "sha256": "c20600aef0151f45f2d947e1ff7ab364b8fbf1229495e7efb25e06994985fa4b",
-   "bytes": 1866591
+   "bytes": 1866591,
+   "archivo": "9664ING.pdf"
   },
   {
    "reglamento": "9664",
@@ -401,7 +440,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9664.pdf",
    "ruta": "reglamentos-estado/9664.pdf",
    "sha256": "f5d41303ef29d7f63a02a8df1dea7ccc09d0555f3f9020689d92263f2548657a",
-   "bytes": 12996715
+   "bytes": 12996715,
+   "archivo": "9664.pdf"
   },
   {
    "reglamento": "9665",
@@ -411,7 +451,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9665.pdf",
    "ruta": "reglamentos-estado/9665.pdf",
    "sha256": "7b8b9649640dbe1f3b91043fa08d39249985648abc2d2141d0adf19f5445295f",
-   "bytes": 7880118
+   "bytes": 7880118,
+   "archivo": "9665.pdf"
   },
   {
    "reglamento": "9666",
@@ -421,7 +462,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9666.pdf",
    "ruta": "reglamentos-estado/9666.pdf",
    "sha256": "5ba5d3e933a4d87ec6a77a16ac7a77be255d836b733713a3ddc5b0e1ed689eb2",
-   "bytes": 3968545
+   "bytes": 3968545,
+   "archivo": "9666.pdf"
   },
   {
    "reglamento": "9667",
@@ -431,7 +473,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9667ING.pdf",
    "ruta": "reglamentos-estado/9667-ingles.pdf",
    "sha256": "42e569b40f41d0c7ef87e2798dd729d79a1da3da7f12def6dc5fa5e799f277bc",
-   "bytes": 13803781
+   "bytes": 13803781,
+   "archivo": "9667ING.pdf"
   },
   {
    "reglamento": "9667",
@@ -441,7 +484,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9667.pdf",
    "ruta": "reglamentos-estado/9667.pdf",
    "sha256": "c49e098317d3e92cda8622a5da89ce1673e48fc5afa17b411c0c68fd4ee51df9",
-   "bytes": 16249884
+   "bytes": 16249884,
+   "archivo": "9667.pdf"
   },
   {
    "reglamento": "9668",
@@ -451,7 +495,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9668.pdf",
    "ruta": "reglamentos-estado/9668.pdf",
    "sha256": "d28fbc0e1de1606d013773f5b0d8ebb2e871a57a3120084c68849ef33736c34a",
-   "bytes": 24538801
+   "bytes": 24538801,
+   "archivo": "9668.pdf"
   },
   {
    "reglamento": "9669",
@@ -461,7 +506,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9669.pdf",
    "ruta": "reglamentos-estado/9669.pdf",
    "sha256": "e67d45f74108554554f216f8d64de53e75a3cc2226fe8ca83d906faf0c3d514f",
-   "bytes": 640316
+   "bytes": 640316,
+   "archivo": "9669.pdf"
   },
   {
    "reglamento": "9670",
@@ -471,7 +517,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9670.pdf",
    "ruta": "reglamentos-estado/9670.pdf",
    "sha256": "0c520f40c35e66ad741fdc6431ef19b26b500b341fae950e0009fc93ef98ce1c",
-   "bytes": 5018244
+   "bytes": 5018244,
+   "archivo": "9670.pdf"
   },
   {
    "reglamento": "9671",
@@ -481,7 +528,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9671.pdf",
    "ruta": "reglamentos-estado/9671.pdf",
    "sha256": "edd2da33a1b96bb8411598fdc4dfe3203777a4d6abfca03d14d93d25fc21f696",
-   "bytes": 4203426
+   "bytes": 4203426,
+   "archivo": "9671.pdf"
   },
   {
    "reglamento": "9672",
@@ -491,7 +539,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9672.pdf",
    "ruta": "reglamentos-estado/9672.pdf",
    "sha256": "9fe763221e6d3cfc27726e70d9f25b8215f28ed7e9a730a90ecb9e0b6b018a2c",
-   "bytes": 20147307
+   "bytes": 20147307,
+   "archivo": "9672.pdf"
   },
   {
    "reglamento": "9673",
@@ -501,7 +550,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9673ING.pdf",
    "ruta": "reglamentos-estado/9673-ingles.pdf",
    "sha256": "221531493b808b048cfac3ee752ca513677497840c4b1e26dbd2d42894be8f2d",
-   "bytes": 27225868
+   "bytes": 27225868,
+   "archivo": "9673ING.pdf"
   },
   {
    "reglamento": "9673",
@@ -511,7 +561,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9673.pdf",
    "ruta": "reglamentos-estado/9673.pdf",
    "sha256": "e1b738a357518729667db763ff9e5cd41aa15e532fafb9e46b7c4073c5510d5c",
-   "bytes": 1541045
+   "bytes": 1541045,
+   "archivo": "9673.pdf"
   },
   {
    "reglamento": "9674",
@@ -521,7 +572,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9674.pdf",
    "ruta": "reglamentos-estado/9674.pdf",
    "sha256": "2df605bc5e4ca3d36746250feb7195c4ced60db93ff6c7b114a5711b01ef0097",
-   "bytes": 16804745
+   "bytes": 16804745,
+   "archivo": "9674.pdf"
   },
   {
    "reglamento": "9675",
@@ -531,7 +583,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9675.pdf",
    "ruta": "reglamentos-estado/9675.pdf",
    "sha256": "ad1e1c32f689aa8bf72abd0fa648f4f6c941ca6571e11d5cdef6ea65d96cb6ce",
-   "bytes": 12016801
+   "bytes": 12016801,
+   "archivo": "9675.pdf"
   },
   {
    "reglamento": "9676",
@@ -541,7 +594,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9676ING.pdf",
    "ruta": "reglamentos-estado/9676-ingles.pdf",
    "sha256": "6c4e87badf90043a66f8e81aeea7d78d4408a3860787d79313554eb8f6c48776",
-   "bytes": 2893818
+   "bytes": 2893818,
+   "archivo": "9676ING.pdf"
   },
   {
    "reglamento": "9676",
@@ -551,7 +605,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9676.pdf",
    "ruta": "reglamentos-estado/9676.pdf",
    "sha256": "f6ce63d58ecc12f246f62cb9de5e008e1437d30aeaea79ce6e6e5015fb6ab098",
-   "bytes": 3199590
+   "bytes": 3199590,
+   "archivo": "9676.pdf"
   },
   {
    "reglamento": "9677",
@@ -561,7 +616,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9677ING.pdf",
    "ruta": "reglamentos-estado/9677-ingles.pdf",
    "sha256": "6094958d3dd78008cca480a2f7801d46bb9383b55a7e1000cba0d96a8171f29e",
-   "bytes": 2535042
+   "bytes": 2535042,
+   "archivo": "9677ING.pdf"
   },
   {
    "reglamento": "9677",
@@ -571,7 +627,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9677.pdf",
    "ruta": "reglamentos-estado/9677.pdf",
    "sha256": "ecc508691b7739a710af424c6b3e105b71baec10cca5565081d092c2415625c2",
-   "bytes": 2816980
+   "bytes": 2816980,
+   "archivo": "9677.pdf"
   },
   {
    "reglamento": "9678",
@@ -581,7 +638,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9678.pdf",
    "ruta": "reglamentos-estado/9678.pdf",
    "sha256": "be2b77ac1ae5645a1a14415a55a22c572f16ca9142a7629d9988690e64058f50",
-   "bytes": 1396187
+   "bytes": 1396187,
+   "archivo": "9678.pdf"
   },
   {
    "reglamento": "9679",
@@ -591,7 +649,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9679.pdf",
    "ruta": "reglamentos-estado/9679.pdf",
    "sha256": "de7143106b9f115688ef58b3d611cabb9273cdc8ac65d7abb14d30f60bb296ae",
-   "bytes": 19356129
+   "bytes": 19356129,
+   "archivo": "9679.pdf"
   },
   {
    "reglamento": "9680",
@@ -601,7 +660,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9680.pdf",
    "ruta": "reglamentos-estado/9680.pdf",
    "sha256": "3d0183a9bee21e4b49cfc59094ca66da0590259053e4b697325ba71a30f18021",
-   "bytes": 2357946
+   "bytes": 2357946,
+   "archivo": "9680.pdf"
   },
   {
    "reglamento": "9681",
@@ -611,7 +671,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9681ING.pdf",
    "ruta": "reglamentos-estado/9681-ingles.pdf",
    "sha256": "4f4c4e8d20117a5dd53edfd64611a76203f6534308ee61b4e52878fc14ff1e1c",
-   "bytes": 16439910
+   "bytes": 16439910,
+   "archivo": "9681ING.pdf"
   },
   {
    "reglamento": "9681",
@@ -621,7 +682,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9681.pdf",
    "ruta": "reglamentos-estado/9681.pdf",
    "sha256": "4fcb5871114393ab69b519a3ff1d7f7a4ba32f0c6b0256d2657548e83177954f",
-   "bytes": 12150634
+   "bytes": 12150634,
+   "archivo": "9681.pdf"
   },
   {
    "reglamento": "9682",
@@ -631,7 +693,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9682ING.pdf",
    "ruta": "reglamentos-estado/9682-ingles.pdf",
    "sha256": "c226842f3de7cf5a7b0639eb28c37b71c4e6399af47e9ae29789f7d1b206325b",
-   "bytes": 5990196
+   "bytes": 5990196,
+   "archivo": "9682ING.pdf"
   },
   {
    "reglamento": "9682",
@@ -641,7 +704,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9682.pdf",
    "ruta": "reglamentos-estado/9682.pdf",
    "sha256": "f3d75f0e5b72804b2c00433b76f8ee0e690b49439fc761c297ef58a5749aa9ea",
-   "bytes": 8821484
+   "bytes": 8821484,
+   "archivo": "9682.pdf"
   },
   {
    "reglamento": "9683",
@@ -651,7 +715,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9683.pdf",
    "ruta": "reglamentos-estado/9683.pdf",
    "sha256": "fdb1f4d5bb24d01d7e3a727d794ff2cd8aa7a1da63c1bcf701c26d079ccdac5b",
-   "bytes": 6854611
+   "bytes": 6854611,
+   "archivo": "9683.pdf"
   },
   {
    "reglamento": "9684",
@@ -661,7 +726,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9684.pdf",
    "ruta": "reglamentos-estado/9684.pdf",
    "sha256": "854105dd6bba9971d92da7e3eb0b48ebd69701f29fbc081ea059e4418298a29d",
-   "bytes": 2489842
+   "bytes": 2489842,
+   "archivo": "9684.pdf"
   },
   {
    "reglamento": "9685",
@@ -671,7 +737,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9685.pdf",
    "ruta": "reglamentos-estado/9685.pdf",
    "sha256": "4b2f1e68d40d0e63bbd149b1d1c2c468bd8960d75e8afb1eca4e383cf38b8147",
-   "bytes": 1241287
+   "bytes": 1241287,
+   "archivo": "9685.pdf"
   },
   {
    "reglamento": "9686",
@@ -681,7 +748,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9686.pdf",
    "ruta": "reglamentos-estado/9686.pdf",
    "sha256": "cd714168974f75b8dbd958560004d1f042e00e06a85083e8178dbbf9691ad6a3",
-   "bytes": 6509755
+   "bytes": 6509755,
+   "archivo": "9686.pdf"
   },
   {
    "reglamento": "9687",
@@ -691,7 +759,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9687.pdf",
    "ruta": "reglamentos-estado/9687.pdf",
    "sha256": "b5e8b67645b4d8d444cc574ba0a894668984f0a5cd52c1d34b5b6b213d032cde",
-   "bytes": 4939603
+   "bytes": 4939603,
+   "archivo": "9687.pdf"
   },
   {
    "reglamento": "9688",
@@ -701,7 +770,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9688.pdf",
    "ruta": "reglamentos-estado/9688.pdf",
    "sha256": "5ca1e208f157f167fcbf6c7fa4638b06d63b0645a319d4959680bd266e019a0b",
-   "bytes": 23871227
+   "bytes": 23871227,
+   "archivo": "9688.pdf"
   },
   {
    "reglamento": "9689",
@@ -711,7 +781,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9689.pdf",
    "ruta": "reglamentos-estado/9689.pdf",
    "sha256": "c01e45f713df166718702bbcab40da858da17317b228ba1ca23c1c2e48896593",
-   "bytes": 17733746
+   "bytes": 17733746,
+   "archivo": "9689.pdf"
   },
   {
    "reglamento": "9690",
@@ -721,7 +792,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9690.pdf",
    "ruta": "reglamentos-estado/9690.pdf",
    "sha256": "79ffdb78cb66f23de28dbd89f5bab1569cf8de2d9b9e89e5cc7851531d34e698",
-   "bytes": 2814397
+   "bytes": 2814397,
+   "archivo": "9690.pdf"
   },
   {
    "reglamento": "9691",
@@ -731,7 +803,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9691.pdf",
    "ruta": "reglamentos-estado/9691.pdf",
    "sha256": "b9909d0ff39f54789cd50c35c639c3981a520475ebb5274e9ea7bbea9e3d0287",
-   "bytes": 1405718
+   "bytes": 1405718,
+   "archivo": "9691.pdf"
   },
   {
    "reglamento": "9692",
@@ -741,7 +814,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9692ING.pdf",
    "ruta": "reglamentos-estado/9692-ingles.pdf",
    "sha256": "47d7daf4640dec2de100f345aa2795863ff55d4c0c790b98766e6ccee3984462",
-   "bytes": 8806928
+   "bytes": 8806928,
+   "archivo": "9692ING.pdf"
   },
   {
    "reglamento": "9692",
@@ -751,7 +825,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9692.pdf",
    "ruta": "reglamentos-estado/9692.pdf",
    "sha256": "e51a2d8251fdd5a2b11b478551da340e241fc480e554a245bbe50c41fd097421",
-   "bytes": 8570637
+   "bytes": 8570637,
+   "archivo": "9692.pdf"
   },
   {
    "reglamento": "9693",
@@ -761,7 +836,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9693ING.pdf",
    "ruta": "reglamentos-estado/9693-ingles.pdf",
    "sha256": "84805a04918a5f756e380ec882ccc82fffda07896b310a8e648640d80dfbbf4b",
-   "bytes": 7399934
+   "bytes": 7399934,
+   "archivo": "9693ING.pdf"
   },
   {
    "reglamento": "9693",
@@ -771,7 +847,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9693.pdf",
    "ruta": "reglamentos-estado/9693.pdf",
    "sha256": "6453c87198b85691b768078d7c62671c31f210c96b40ff3501efca77108258fe",
-   "bytes": 7906458
+   "bytes": 7906458,
+   "archivo": "9693.pdf"
   },
   {
    "reglamento": "9694",
@@ -781,7 +858,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9694.pdf",
    "ruta": "reglamentos-estado/9694.pdf",
    "sha256": "4a447a7c75c85ecd44aad5b4bd95ff59a3232f45afda985346c55a129c132423",
-   "bytes": 4638783
+   "bytes": 4638783,
+   "archivo": "9694.pdf"
   },
   {
    "reglamento": "9695",
@@ -791,7 +869,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9695.pdf",
    "ruta": "reglamentos-estado/9695.pdf",
    "sha256": "e40a596b6dedb335934977bdb05171f27c4ef5836bd6f266e41467d9532e698a",
-   "bytes": 6190877
+   "bytes": 6190877,
+   "archivo": "9695.pdf"
   },
   {
    "reglamento": "9696",
@@ -801,7 +880,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9696.pdf",
    "ruta": "reglamentos-estado/9696.pdf",
    "sha256": "8a7062fa6825e7438785e87652582984d97d9a0877e06a1aeca174c33d9edef1",
-   "bytes": 21118575
+   "bytes": 21118575,
+   "archivo": "9696.pdf"
   },
   {
    "reglamento": "9697",
@@ -811,7 +891,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9697.pdf",
    "ruta": "reglamentos-estado/9697.pdf",
    "sha256": "45b6c697ff8246989bc697aa019932b06acd810d959ab308cfdc47e4ef9b9f24",
-   "bytes": 4926861
+   "bytes": 4926861,
+   "archivo": "9697.pdf"
   },
   {
    "reglamento": "9698",
@@ -821,7 +902,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9698.pdf",
    "ruta": "reglamentos-estado/9698.pdf",
    "sha256": "52e0031eca526d1def58c3a8931b07c3d80cf236f532af7df5e0ed63de71b6ea",
-   "bytes": 4951512
+   "bytes": 4951512,
+   "archivo": "9698.pdf"
   },
   {
    "reglamento": "9699",
@@ -831,7 +913,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9699.pdf",
    "ruta": "reglamentos-estado/9699.pdf",
    "sha256": "827434ff0d607346fe8e65c2b12f5f8233623f960c30a0d3863d65c72ad5abc4",
-   "bytes": 1874992
+   "bytes": 1874992,
+   "archivo": "9699.pdf"
   },
   {
    "reglamento": "9700",
@@ -841,7 +924,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9700.pdf",
    "ruta": "reglamentos-estado/9700.pdf",
    "sha256": "ccf6e89a2d00b898ee15d13e1f4017f1d6539617a02780668529b3538bdae3b4",
-   "bytes": 6247950
+   "bytes": 6247950,
+   "archivo": "9700.pdf"
   },
   {
    "reglamento": "9701",
@@ -851,7 +935,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9701.pdf",
    "ruta": "reglamentos-estado/9701.pdf",
    "sha256": "a8c73ab8f6ea1f28260d793613e9052c81442ce8663ec16895aa623d87478ed8",
-   "bytes": 1856255
+   "bytes": 1856255,
+   "archivo": "9701.pdf"
   },
   {
    "reglamento": "9702",
@@ -861,7 +946,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9702.pdf",
    "ruta": "reglamentos-estado/9702.pdf",
    "sha256": "6d05197a59004e960c438f1fcffac148aa5a3c6007a70ca9ffe34ff2856e550b",
-   "bytes": 2900929
+   "bytes": 2900929,
+   "archivo": "9702.pdf"
   },
   {
    "reglamento": "9703",
@@ -871,7 +957,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9703.pdf",
    "ruta": "reglamentos-estado/9703.pdf",
    "sha256": "7d73c9006cb42e7fb4689c308d71414e00f294a867d87a90673d81516157d357",
-   "bytes": 6610032
+   "bytes": 6610032,
+   "archivo": "9703.pdf"
   },
   {
    "reglamento": "9705",
@@ -881,7 +968,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9705.pdf",
    "ruta": "reglamentos-estado/9705.pdf",
    "sha256": "0d3243690aeb343da4e4e7184c277a7f6dac11a81346b107bcc21d1574293c11",
-   "bytes": 3574223
+   "bytes": 3574223,
+   "archivo": "9705.pdf"
   },
   {
    "reglamento": "9704",
@@ -891,7 +979,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9704ING.pdf",
    "ruta": "reglamentos-estado/9704-ingles.pdf",
    "sha256": "d365f10570cd2e43bf809dd4635a9ea680265e64072979aefc34d4dddb9add4a",
-   "bytes": 3444508
+   "bytes": 3444508,
+   "archivo": "9704ING.pdf"
   },
   {
    "reglamento": "9704",
@@ -901,7 +990,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9704.pdf",
    "ruta": "reglamentos-estado/9704.pdf",
    "sha256": "832fa92170604f01dfbc01d9a3b94f3608369766b0e6bc60bc26b29e1a8413f3",
-   "bytes": 3818024
+   "bytes": 3818024,
+   "archivo": "9704.pdf"
   },
   {
    "reglamento": "9706",
@@ -911,7 +1001,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9706.pdf",
    "ruta": "reglamentos-estado/9706.pdf",
    "sha256": "fd13d5865e8e7ad33faf543e2587eca1bec09b9ddce9f5839d6e926ad29c13cb",
-   "bytes": 2181643
+   "bytes": 2181643,
+   "archivo": "9706.pdf"
   },
   {
    "reglamento": "9707",
@@ -921,7 +1012,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9707.pdf",
    "ruta": "reglamentos-estado/9707.pdf",
    "sha256": "7de99373650b986825ef7cb5d079e41c9bca06a0067b3a10a19689d93443d157",
-   "bytes": 2755757
+   "bytes": 2755757,
+   "archivo": "9707.pdf"
   },
   {
    "reglamento": "9708",
@@ -931,7 +1023,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9708.pdf",
    "ruta": "reglamentos-estado/9708.pdf",
    "sha256": "d565fcf199f51417ebdb0184830737cec7ee18643d0dd3124e5a0ca2dae98d4b",
-   "bytes": 7649751
+   "bytes": 7649751,
+   "archivo": "9708.pdf"
   },
   {
    "reglamento": "9709",
@@ -941,7 +1034,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9709.pdf",
    "ruta": "reglamentos-estado/9709.pdf",
    "sha256": "596f1f9e826d071bb38f813d7ad0a6b0901348db34faa1ac85ae50d4055e1ec0",
-   "bytes": 1794520
+   "bytes": 1794520,
+   "archivo": "9709.pdf"
   },
   {
    "reglamento": "9710",
@@ -951,7 +1045,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9710.pdf",
    "ruta": "reglamentos-estado/9710.pdf",
    "sha256": "562b790f27e331e337b22dca8503fa70ad34bb0c73c4dda38444cd961917ed36",
-   "bytes": 15638579
+   "bytes": 15638579,
+   "archivo": "9710.pdf"
   },
   {
    "reglamento": "9711",
@@ -961,7 +1056,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9711.pdf",
    "ruta": "reglamentos-estado/9711.pdf",
    "sha256": "2d819a0c1fb5eb36f95d4a0b6c71bc774ff120263dc92d633ac826636afa7dad",
-   "bytes": 1392595
+   "bytes": 1392595,
+   "archivo": "9711.pdf"
   },
   {
    "reglamento": "9712",
@@ -971,7 +1067,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9712.pdf",
    "ruta": "reglamentos-estado/9712.pdf",
    "sha256": "75f43614e93213de37a013470f38889611b1b64c15c764487d67125de74802e1",
-   "bytes": 20086082
+   "bytes": 20086082,
+   "archivo": "9712.pdf"
   },
   {
    "reglamento": "9713",
@@ -981,7 +1078,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9713.pdf",
    "ruta": "reglamentos-estado/9713.pdf",
    "sha256": "18a38ba6dd76f7b41278ef247ae2aea8dea41af6e89d7b24893f05b1aed5c8b6",
-   "bytes": 3793255
+   "bytes": 3793255,
+   "archivo": "9713.pdf"
   },
   {
    "reglamento": "9714",
@@ -991,7 +1089,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9714.pdf",
    "ruta": "reglamentos-estado/9714.pdf",
    "sha256": "e94f687ae49b921c2e18e9b91a6ab67e877275f28b75a33ac2698173ca48e8e6",
-   "bytes": 2031745
+   "bytes": 2031745,
+   "archivo": "9714.pdf"
   },
   {
    "reglamento": "9715",
@@ -1001,7 +1100,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9715.pdf",
    "ruta": "reglamentos-estado/9715.pdf",
    "sha256": "8bbc787e91c2790ec1316a477a74890b093896dfd0162ef40993e349bb4f02da",
-   "bytes": 2303301
+   "bytes": 2303301,
+   "archivo": "9715.pdf"
   },
   {
    "reglamento": "9716",
@@ -1011,7 +1111,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9716.pdf",
    "ruta": "reglamentos-estado/9716.pdf",
    "sha256": "63ab557519d91ae9fd2535ee190cca451e6d7bc2c309cbd22f26d9bc678a5172",
-   "bytes": 3063716
+   "bytes": 3063716,
+   "archivo": "9716.pdf"
   },
   {
    "reglamento": "9717",
@@ -1021,7 +1122,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9717ING.pdf",
    "ruta": "reglamentos-estado/9717-ingles.pdf",
    "sha256": "8b7c17a6831c9ebea1a42db7265151232a90d64600a1c5f4527c7120c3de1e3d",
-   "bytes": 25857370
+   "bytes": 25857370,
+   "archivo": "9717ING.pdf"
   },
   {
    "reglamento": "9717",
@@ -1031,7 +1133,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9717.pdf",
    "ruta": "reglamentos-estado/9717.pdf",
    "sha256": "d5fe9b06cf851c6567529499fc6eae030f2661e4c396dc6e090155a3ef500aa7",
-   "bytes": 16559686
+   "bytes": 16559686,
+   "archivo": "9717.pdf"
   },
   {
    "reglamento": "9718",
@@ -1041,7 +1144,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9718.pdf",
    "ruta": "reglamentos-estado/9718.pdf",
    "sha256": "291642e07f7d90c83d722b4c10aa00161671661d9ec64471bd9ce0084d18c461",
-   "bytes": 2125628
+   "bytes": 2125628,
+   "archivo": "9718.pdf"
   },
   {
    "reglamento": "9719",
@@ -1051,7 +1155,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9719.pdf",
    "ruta": "reglamentos-estado/9719.pdf",
    "sha256": "40e9ae38ddc00b22eebbfebafe50fc08bc74fc7d532606c8517b13c9038cf2bb",
-   "bytes": 7151163
+   "bytes": 7151163,
+   "archivo": "9719.pdf"
   },
   {
    "reglamento": "9720",
@@ -1061,7 +1166,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9720ING.pdf",
    "ruta": "reglamentos-estado/9720-ingles.pdf",
    "sha256": "85e4dfaaf2e8c4e942890474cc0f5c867056bd0c1d14a340e41095f194a06086",
-   "bytes": 10647236
+   "bytes": 10647236,
+   "archivo": "9720ING.pdf"
   },
   {
    "reglamento": "9720",
@@ -1071,7 +1177,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9720.pdf",
    "ruta": "reglamentos-estado/9720.pdf",
    "sha256": "e894c260628345000b3098337b6a39e4135c029427a86f4b4dbc723f65d51bba",
-   "bytes": 3423459
+   "bytes": 3423459,
+   "archivo": "9720.pdf"
   },
   {
    "reglamento": "9721",
@@ -1081,7 +1188,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9721.pdf",
    "ruta": "reglamentos-estado/9721.pdf",
    "sha256": "3b30b830511984941b690e43eea871538f16634d146414b7f26442702962520d",
-   "bytes": 2059128
+   "bytes": 2059128,
+   "archivo": "9721.pdf"
   },
   {
    "reglamento": "9722",
@@ -1091,7 +1199,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9722.pdf",
    "ruta": "reglamentos-estado/9722.pdf",
    "sha256": "e5622b8b25be38d7d00352b4bd12c6543c436f63649580043e0b61e1507ecb19",
-   "bytes": 7089195
+   "bytes": 7089195,
+   "archivo": "9722.pdf"
   },
   {
    "reglamento": "9723",
@@ -1101,7 +1210,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9723.pdf",
    "ruta": "reglamentos-estado/9723.pdf",
    "sha256": "fba2607815a1190d31949288675806aaa6a494176e4906483a9b6f09b9478f9e",
-   "bytes": 8152455
+   "bytes": 8152455,
+   "archivo": "9723.pdf"
   },
   {
    "reglamento": "9724",
@@ -1111,7 +1221,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9724.pdf",
    "ruta": "reglamentos-estado/9724.pdf",
    "sha256": "757a7533f76021453fb660940baa5580d809a53def59eb2819d130cc2d3d4ff8",
-   "bytes": 3240461
+   "bytes": 3240461,
+   "archivo": "9724.pdf"
   },
   {
    "reglamento": "9725",
@@ -1121,7 +1232,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9725.pdf",
    "ruta": "reglamentos-estado/9725.pdf",
    "sha256": "20049f60d1569103c450e6fd713d63f13a31dc843eb1c202ccb84039ffaf973c",
-   "bytes": 1237876
+   "bytes": 1237876,
+   "archivo": "9725.pdf"
   },
   {
    "reglamento": "9726",
@@ -1131,7 +1243,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9726.pdf",
    "ruta": "reglamentos-estado/9726.pdf",
    "sha256": "23b3f1d0438a9ecd79ea35f585f57a8df3019cd8b2f10be23e4eecd366f939e0",
-   "bytes": 1283848
+   "bytes": 1283848,
+   "archivo": "9726.pdf"
   },
   {
    "reglamento": "9727",
@@ -1141,7 +1254,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9727.pdf",
    "ruta": "reglamentos-estado/9727.pdf",
    "sha256": "99dfc8b6d47add76b08bcf4e42e2c3c59097e6af0c580c6a0a347ad98264e82a",
-   "bytes": 1153277
+   "bytes": 1153277,
+   "archivo": "9727.pdf"
   },
   {
    "reglamento": "9728",
@@ -1151,7 +1265,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9728.pdf",
    "ruta": "reglamentos-estado/9728.pdf",
    "sha256": "f4373865a7e207bf5d9c3f7ce15e3fe8e9a434cc3a31771cc2e7e19ce18c1e63",
-   "bytes": 4500341
+   "bytes": 4500341,
+   "archivo": "9728.pdf"
   },
   {
    "reglamento": "9729",
@@ -1161,7 +1276,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9729.pdf",
    "ruta": "reglamentos-estado/9729.pdf",
    "sha256": "23db97d82bc498711273bffbc20fe4042b996a3a575b37f35ae4e57815272450",
-   "bytes": 1196276
+   "bytes": 1196276,
+   "archivo": "9729.pdf"
   },
   {
    "reglamento": "9730",
@@ -1171,7 +1287,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9730.pdf",
    "ruta": "reglamentos-estado/9730.pdf",
    "sha256": "71d3a3dcd2a069ceb6be4de1607b3ba08674c59abf66ec8015b88580391ba2d9",
-   "bytes": 1219869
+   "bytes": 1219869,
+   "archivo": "9730.pdf"
   },
   {
    "reglamento": "9731",
@@ -1181,7 +1298,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9731.pdf",
    "ruta": "reglamentos-estado/9731.pdf",
    "sha256": "41b924e7b82079e1dc8d5d43e2c01a7e954ee24d3a3b847520a6a2079148a885",
-   "bytes": 1256647
+   "bytes": 1256647,
+   "archivo": "9731.pdf"
   },
   {
    "reglamento": "9732",
@@ -1191,7 +1309,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9732.pdf",
    "ruta": "reglamentos-estado/9732.pdf",
    "sha256": "d01769547b77a9de432a4c93d991e4bbdb7890f571c99fd998bbea1f875b4b74",
-   "bytes": 1364127
+   "bytes": 1364127,
+   "archivo": "9732.pdf"
   },
   {
    "reglamento": "9733",
@@ -1201,7 +1320,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9733ING.pdf",
    "ruta": "reglamentos-estado/9733-ingles.pdf",
    "sha256": "3b62d03688a435bebd4a5e0892e87eea59667637935470183a5afd66db01c499",
-   "bytes": 26003355
+   "bytes": 26003355,
+   "archivo": "9733ING.pdf"
   },
   {
    "reglamento": "9733",
@@ -1211,7 +1331,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9733.pdf",
    "ruta": "reglamentos-estado/9733.pdf",
    "sha256": "6b32f22af40146f9471c931db69771a089edf42f84466dfa99b78ea38b426fe1",
-   "bytes": 25447854
+   "bytes": 25447854,
+   "archivo": "9733.pdf"
   },
   {
    "reglamento": "9734",
@@ -1221,7 +1342,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9734ING.pdf",
    "ruta": "reglamentos-estado/9734-ingles.pdf",
    "sha256": "0c4bea7bfa7acd5b7a6b7a3990888e44961f46e3424a51ec37ac3a700f1a67bd",
-   "bytes": 4002602
+   "bytes": 4002602,
+   "archivo": "9734ING.pdf"
   },
   {
    "reglamento": "9734",
@@ -1231,7 +1353,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9734.pdf",
    "ruta": "reglamentos-estado/9734.pdf",
    "sha256": "02949c7ca910546947066294fa23f3ceb848de7dabba682e6077d7cae2f74a47",
-   "bytes": 4217800
+   "bytes": 4217800,
+   "archivo": "9734.pdf"
   },
   {
    "reglamento": "9735",
@@ -1241,7 +1364,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9735.pdf",
    "ruta": "reglamentos-estado/9735.pdf",
    "sha256": "f5b77ccacc6907a146db868415c6e39fbabcc4aeac759f143fb1cede5ead2d63",
-   "bytes": 1046679
+   "bytes": 1046679,
+   "archivo": "9735.pdf"
   },
   {
    "reglamento": "9736",
@@ -1251,7 +1375,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9736.pdf",
    "ruta": "reglamentos-estado/9736.pdf",
    "sha256": "24d0c16f366e642745486ac5c14924ee7f50c50ec5162e384a9f2ea60073afa8",
-   "bytes": 15991253
+   "bytes": 15991253,
+   "archivo": "9736.pdf"
   },
   {
    "reglamento": "9737",
@@ -1261,7 +1386,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9737.pdf",
    "ruta": "reglamentos-estado/9737.pdf",
    "sha256": "d2118a70efb9ddb45f4fa7907901e06fce4bcd0aae5ec26cc040a516280da1cd",
-   "bytes": 5122572
+   "bytes": 5122572,
+   "archivo": "9737.pdf"
   },
   {
    "reglamento": "9738",
@@ -1271,7 +1397,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9738.pdf",
    "ruta": "reglamentos-estado/9738.pdf",
    "sha256": "069e054bac63b384d64bb5d5fe352c57f1c39cfbe4d08a423a7e45acc7284793",
-   "bytes": 1104630
+   "bytes": 1104630,
+   "archivo": "9738.pdf"
   },
   {
    "reglamento": "9739",
@@ -1281,7 +1408,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9739.pdf",
    "ruta": "reglamentos-estado/9739.pdf",
    "sha256": "b536d0b734f26e88d6a441b326d77036da3857ef90244cb69b132e63795b77a9",
-   "bytes": 1484846
+   "bytes": 1484846,
+   "archivo": "9739.pdf"
   },
   {
    "reglamento": "9740",
@@ -1291,7 +1419,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9740.pdf",
    "ruta": "reglamentos-estado/9740.pdf",
    "sha256": "2a1233c54bea02cc520d40946968ec2543c2b45891b22d2a64dfadf0ab7476f7",
-   "bytes": 1357241
+   "bytes": 1357241,
+   "archivo": "9740.pdf"
   },
   {
    "reglamento": "9741",
@@ -1301,7 +1430,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9741.pdf",
    "ruta": "reglamentos-estado/9741.pdf",
    "sha256": "1fe65334736651b3210b40209fa0e40d42149167d72eb04bf850dcb8bbf7bb6c",
-   "bytes": 11437949
+   "bytes": 11437949,
+   "archivo": "9741.pdf"
   },
   {
    "reglamento": "9742",
@@ -1311,7 +1441,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9742.pdf",
    "ruta": "reglamentos-estado/9742.pdf",
    "sha256": "7c95cff400ef2f8fd4c911e44782417af73f6e9920cd83361c1ec0e496407340",
-   "bytes": 10792147
+   "bytes": 10792147,
+   "archivo": "9742.pdf"
   },
   {
    "reglamento": "9743",
@@ -1321,7 +1452,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9743.pdf",
    "ruta": "reglamentos-estado/9743.pdf",
    "sha256": "198bba667987a7630b5a4896fb9e0970eef3b4e9bccbd4a3816e1cfa14515728",
-   "bytes": 14330071
+   "bytes": 14330071,
+   "archivo": "9743.pdf"
   },
   {
    "reglamento": "9744",
@@ -1331,7 +1463,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9744.pdf",
    "ruta": "reglamentos-estado/9744.pdf",
    "sha256": "725c82aa37adaf1301a5ddda23905e35357f55c33cc4e2da3ae34c19ac5f8697",
-   "bytes": 1754856
+   "bytes": 1754856,
+   "archivo": "9744.pdf"
   },
   {
    "reglamento": "9745",
@@ -1341,7 +1474,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9745.pdf",
    "ruta": "reglamentos-estado/9745.pdf",
    "sha256": "711e1d9ad9cbf243f52d7d8efc1e3dd24026621274ecb68e9588dbe73cdb87fe",
-   "bytes": 2542873
+   "bytes": 2542873,
+   "archivo": "9745.pdf"
   },
   {
    "reglamento": "9746",
@@ -1351,7 +1485,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9746.pdf",
    "ruta": "reglamentos-estado/9746.pdf",
    "sha256": "da81eb9db8837212a2ef2aafb422daf54296a13ea7bf680b0f8f236019a156bc",
-   "bytes": 9647447
+   "bytes": 9647447,
+   "archivo": "9746.pdf"
   },
   {
    "reglamento": "9747",
@@ -1361,7 +1496,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9747.pdf",
    "ruta": "reglamentos-estado/9747.pdf",
    "sha256": "3aa4492b1ecffc6ac2f9bd66741c25bbcf7aaa080ced5a6fe0e5a05b4ef21d4c",
-   "bytes": 21661831
+   "bytes": 21661831,
+   "archivo": "9747.pdf"
   },
   {
    "reglamento": "9748",
@@ -1371,7 +1507,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9748.pdf",
    "ruta": "reglamentos-estado/9748.pdf",
    "sha256": "56422b095a5ead4d6f97de920561e12c3d7ff76987dd156fe556f01ab253bc57",
-   "bytes": 4527322
+   "bytes": 4527322,
+   "archivo": "9748.pdf"
   },
   {
    "reglamento": "9749",
@@ -1381,7 +1518,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9749.pdf",
    "ruta": "reglamentos-estado/9749.pdf",
    "sha256": "1217cfe472cac238b8ed703411cec6c57b0eb5424d6b6548ee749b638f542299",
-   "bytes": 1681574
+   "bytes": 1681574,
+   "archivo": "9749.pdf"
   },
   {
    "reglamento": "9750",
@@ -1391,7 +1529,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9750.pdf",
    "ruta": "reglamentos-estado/9750.pdf",
    "sha256": "78566abecffd4c12e9ba9ec7910b390a69d4664e577786a313787b80fe878a42",
-   "bytes": 2049098
+   "bytes": 2049098,
+   "archivo": "9750.pdf"
   },
   {
    "reglamento": "9751",
@@ -1401,7 +1540,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9751.pdf",
    "ruta": "reglamentos-estado/9751.pdf",
    "sha256": "f827f036185bb26dd3810bc8f88ee867285a57b432802ad47caaafc3cddbf386",
-   "bytes": 18716271
+   "bytes": 18716271,
+   "archivo": "9751.pdf"
   },
   {
    "reglamento": "9752",
@@ -1411,7 +1551,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9752ING.pdf",
    "ruta": "reglamentos-estado/9752-ingles.pdf",
    "sha256": "38810fbaf8dc5193cd9d2ee8d1fb0bb602d1d9e2b86aa8afd9a6b1dab2080031",
-   "bytes": 1333404
+   "bytes": 1333404,
+   "archivo": "9752ING.pdf"
   },
   {
    "reglamento": "9752",
@@ -1421,7 +1562,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9752.pdf",
    "ruta": "reglamentos-estado/9752.pdf",
    "sha256": "a27338fc4ed029c41cc8f8b780acca1d3f7bddd4439f910ae12460bd860627c4",
-   "bytes": 1430301
+   "bytes": 1430301,
+   "archivo": "9752.pdf"
   },
   {
    "reglamento": "9753",
@@ -1431,7 +1573,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9753.pdf",
    "ruta": "reglamentos-estado/9753.pdf",
    "sha256": "7ce2e051da0d8dc38075bde9c1864949044ab532c59d3f932933b4f3b3bb8477",
-   "bytes": 7002122
+   "bytes": 7002122,
+   "archivo": "9753.pdf"
   },
   {
    "reglamento": "9754",
@@ -1441,7 +1584,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9754.pdf",
    "ruta": "reglamentos-estado/9754.pdf",
    "sha256": "4914ccf1adc83fc9248b8adf61ee33dbe113d355f269390586caf19ebc089c20",
-   "bytes": 4575981
+   "bytes": 4575981,
+   "archivo": "9754.pdf"
   },
   {
    "reglamento": "9755",
@@ -1451,7 +1595,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9755.pdf",
    "ruta": "reglamentos-estado/9755.pdf",
    "sha256": "a179a53aa0d190217bf06a90b7ef8e2748c8e66cf6b744a912da04ce621035fa",
-   "bytes": 8263322
+   "bytes": 8263322,
+   "archivo": "9755.pdf"
   },
   {
    "reglamento": "9756",
@@ -1461,7 +1606,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9756.pdf",
    "ruta": "reglamentos-estado/9756.pdf",
    "sha256": "5f7f57dcd34d5ff40f103caafa3bb1fe52130ec0f44c5ba74f127328419d879b",
-   "bytes": 24037702
+   "bytes": 24037702,
+   "archivo": "9756.pdf"
   },
   {
    "reglamento": "9757",
@@ -1471,7 +1617,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9757.pdf",
    "ruta": "reglamentos-estado/9757.pdf",
    "sha256": "8f1782f5ab0a2f8ef96e3511f4bd7b9e6f635d3d356da395c7d3e6aaba892e08",
-   "bytes": 971968
+   "bytes": 971968,
+   "archivo": "9757.pdf"
   },
   {
    "reglamento": "9758",
@@ -1481,7 +1628,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9758.pdf",
    "ruta": "reglamentos-estado/9758.pdf",
    "sha256": "d224ebf5caf6c3f993f4418d3518810d3713cf092ca0d51c13588f0d9ed06aea",
-   "bytes": 10827047
+   "bytes": 10827047,
+   "archivo": "9758.pdf"
   },
   {
    "reglamento": "9759",
@@ -1491,7 +1639,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9759.pdf",
    "ruta": "reglamentos-estado/9759.pdf",
    "sha256": "f5ea712a9eff8dae96df61d660d44896fb0ac6a278c246de5fa1e2db32cd5759",
-   "bytes": 2497996
+   "bytes": 2497996,
+   "archivo": "9759.pdf"
   },
   {
    "reglamento": "9760",
@@ -1501,7 +1650,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9760ING.pdf",
    "ruta": "reglamentos-estado/9760-ingles.pdf",
    "sha256": "1ad4e549789fdc1204cf7e597f8f6fc1e08cf44a60460a164bfd10a917c3061d",
-   "bytes": 2250718
+   "bytes": 2250718,
+   "archivo": "9760ING.pdf"
   },
   {
    "reglamento": "9760",
@@ -1511,7 +1661,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9760.pdf",
    "ruta": "reglamentos-estado/9760.pdf",
    "sha256": "86a27e727f58431b8138e2dacf0baabbe8d3f0c818b411fb574f083a3f24187d",
-   "bytes": 1154389
+   "bytes": 1154389,
+   "archivo": "9760.pdf"
   },
   {
    "reglamento": "9761",
@@ -1521,7 +1672,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9761.pdf",
    "ruta": "reglamentos-estado/9761.pdf",
    "sha256": "c7d3b787a33a7d1e67b57062eb2b087c126c3a09e1b43024fc8855b0c57dcce6",
-   "bytes": 1437127
+   "bytes": 1437127,
+   "archivo": "9761.pdf"
   },
   {
    "reglamento": "9762",
@@ -1531,7 +1683,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9762.pdf",
    "ruta": "reglamentos-estado/9762.pdf",
    "sha256": "08681cdbfe04b4b2ee9e389f509b00581d500541f1fb29905e64e1234ab4ed98",
-   "bytes": 18873266
+   "bytes": 18873266,
+   "archivo": "9762.pdf"
   },
   {
    "reglamento": "9763",
@@ -1541,7 +1694,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9763.pdf",
    "ruta": "reglamentos-estado/9763.pdf",
    "sha256": "ce36cb79b64775769f8fc04e906bfa40e1ce0f0a934d6a66c8ae4c3862e3dc8e",
-   "bytes": 12002977
+   "bytes": 12002977,
+   "archivo": "9763.pdf"
   },
   {
    "reglamento": "9764",
@@ -1551,7 +1705,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9764.pdf",
    "ruta": "reglamentos-estado/9764.pdf",
    "sha256": "e7f7ed06d752cbb26ae84f258bca8da6a0f6804a8c63376e2d806df44a681d9d",
-   "bytes": 2431988
+   "bytes": 2431988,
+   "archivo": "9764.pdf"
   },
   {
    "reglamento": "9765",
@@ -1561,7 +1716,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9765.pdf",
    "ruta": "reglamentos-estado/9765.pdf",
    "sha256": "72fe679b91728d391c15df21f4c148e396fae779263ba7bf82e664296623258e",
-   "bytes": 1461403
+   "bytes": 1461403,
+   "archivo": "9765.pdf"
   },
   {
    "reglamento": "9766",
@@ -1571,7 +1727,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9766.pdf",
    "ruta": "reglamentos-estado/9766.pdf",
    "sha256": "8933cd3f4e4ee1031464fb05136122f65369dd6324426c508639c19b52b14def",
-   "bytes": 22558187
+   "bytes": 22558187,
+   "archivo": "9766.pdf"
   },
   {
    "reglamento": "9767",
@@ -1581,7 +1738,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9767.pdf",
    "ruta": "reglamentos-estado/9767.pdf",
    "sha256": "e8b61a89c77d16c6022301ae4d57e93f64ed985a4811e7bd5d901e5ef10e2252",
-   "bytes": 535859
+   "bytes": 535859,
+   "archivo": "9767.pdf"
   },
   {
    "reglamento": "9768",
@@ -1591,7 +1749,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9768.pdf",
    "ruta": "reglamentos-estado/9768.pdf",
    "sha256": "7dd6cea0d5fa1c1794246827489aee97ae318083a5db7085ea77b241fdbc53b6",
-   "bytes": 1437091
+   "bytes": 1437091,
+   "archivo": "9768.pdf"
   },
   {
    "reglamento": "9769",
@@ -1601,7 +1760,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9769.pdf",
    "ruta": "reglamentos-estado/9769.pdf",
    "sha256": "d6da71c9c6ba07c6e7a41f7a188061410473b8ad19d751e7e4a51b73205290df",
-   "bytes": 7588872
+   "bytes": 7588872,
+   "archivo": "9769.pdf"
   },
   {
    "reglamento": "9770",
@@ -1611,7 +1771,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9770.pdf",
    "ruta": "reglamentos-estado/9770.pdf",
    "sha256": "4de965c07b126817c4d32381db2b7e443bf9be3bfbf4f4d7fd0891363ebe1ee8",
-   "bytes": 9874939
+   "bytes": 9874939,
+   "archivo": "9770.pdf"
   },
   {
    "reglamento": "9771",
@@ -1621,7 +1782,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9771ING.pdf",
    "ruta": "reglamentos-estado/9771-ingles.pdf",
    "sha256": "2b56361f2bb3d7e72a140bca612250ea7b54ad24cc05c2a41b4090ee2b949f62",
-   "bytes": 2010738
+   "bytes": 2010738,
+   "archivo": "9771ING.pdf"
   },
   {
    "reglamento": "9771",
@@ -1631,7 +1793,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9771.pdf",
    "ruta": "reglamentos-estado/9771.pdf",
    "sha256": "0231a314cba738ed82829ed9e4f664f9a2ddadefd2d0fae1b0dbf89edbabf454",
-   "bytes": 2183200
+   "bytes": 2183200,
+   "archivo": "9771.pdf"
   },
   {
    "reglamento": "9772",
@@ -1641,7 +1804,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9772.pdf",
    "ruta": "reglamentos-estado/9772.pdf",
    "sha256": "c3b549f28924478559ecd33d4dbd58112ceb332e6ccf1ede25af14434181a74e",
-   "bytes": 5013003
+   "bytes": 5013003,
+   "archivo": "9772.pdf"
   },
   {
    "reglamento": "9787",
@@ -1651,7 +1815,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9787.pdf",
    "ruta": "reglamentos-estado/9787.pdf",
    "sha256": "10c137862318b490e573135ab7af5b5fa4cf7088d6269f091af9ad17c59ac716",
-   "bytes": 19340785
+   "bytes": 19340785,
+   "archivo": "9787.pdf"
   },
   {
    "reglamento": "9773",
@@ -1661,7 +1826,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9773.pdf",
    "ruta": "reglamentos-estado/9773.pdf",
    "sha256": "697ba8575f5661f5fbc630233256c3e5129ba50393fd3b81afbacf3441d24f11",
-   "bytes": 14893050
+   "bytes": 14893050,
+   "archivo": "9773.pdf"
   },
   {
    "reglamento": "9774",
@@ -1671,7 +1837,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9774ING.pdf",
    "ruta": "reglamentos-estado/9774-ingles.pdf",
    "sha256": "6e32865fdf2393d0bdfe0b7bbf14fcdbc9f1070f9f3e509f3a175b68b247a23c",
-   "bytes": 2825221
+   "bytes": 2825221,
+   "archivo": "9774ING.pdf"
   },
   {
    "reglamento": "9774",
@@ -1681,7 +1848,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9774.pdf",
    "ruta": "reglamentos-estado/9774.pdf",
    "sha256": "1d78ee2b992a906a996bf6fc8aaed08d3a74c3493659cbd5930d2a384ee8f4be",
-   "bytes": 24845292
+   "bytes": 24845292,
+   "archivo": "9774.pdf"
   },
   {
    "reglamento": "9775",
@@ -1691,7 +1859,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9775.pdf",
    "ruta": "reglamentos-estado/9775.pdf",
    "sha256": "05eee6de4215e9cc10c819755b18299860b0270771f6ced5ae96fbc1a57e08c9",
-   "bytes": 1116009
+   "bytes": 1116009,
+   "archivo": "9775.pdf"
   },
   {
    "reglamento": "9776",
@@ -1701,7 +1870,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9776.pdf",
    "ruta": "reglamentos-estado/9776.pdf",
    "sha256": "57b5564514909f116ebf71512c54aa7834a601a327c593dcc5eadf7ada50cc6d",
-   "bytes": 1098631
+   "bytes": 1098631,
+   "archivo": "9776.pdf"
   },
   {
    "reglamento": "9777",
@@ -1711,7 +1881,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9777.pdf",
    "ruta": "reglamentos-estado/9777.pdf",
    "sha256": "b132b73343f9e900aae0604b16f71a5a26d5beb237822a2888dbff8c3073a310",
-   "bytes": 5840300
+   "bytes": 5840300,
+   "archivo": "9777.pdf"
   },
   {
    "reglamento": "9778",
@@ -1721,7 +1892,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9778.pdf",
    "ruta": "reglamentos-estado/9778.pdf",
    "sha256": "624bd751be05fa72547ff088498c3d6ecf73a2f9aeaa9b37b718976b8de4fc8f",
-   "bytes": 1329534
+   "bytes": 1329534,
+   "archivo": "9778.pdf"
   },
   {
    "reglamento": "9779",
@@ -1731,7 +1903,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9779.pdf",
    "ruta": "reglamentos-estado/9779.pdf",
    "sha256": "1e8e442f3af28c4fc3772bb2c97174bf36440674ae770851e75f53a4cbc2a694",
-   "bytes": 1595198
+   "bytes": 1595198,
+   "archivo": "9779.pdf"
   },
   {
    "reglamento": "9780",
@@ -1741,7 +1914,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9780.pdf",
    "ruta": "reglamentos-estado/9780.pdf",
    "sha256": "906e1c930c930bbf5c5b7d16009523dac681eb84e3e3bb68a32a5761c609cf94",
-   "bytes": 1216258
+   "bytes": 1216258,
+   "archivo": "9780.pdf"
   },
   {
    "reglamento": "9783",
@@ -1751,7 +1925,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9783.pdf",
    "ruta": "reglamentos-estado/9783.pdf",
    "sha256": "507006132d5572f92dc29d5d3f35fb8eac85d9ab79e3ac0468a8c90d4b999a11",
-   "bytes": 5915306
+   "bytes": 5915306,
+   "archivo": "9783.pdf"
   },
   {
    "reglamento": "9782",
@@ -1761,7 +1936,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9782.pdf",
    "ruta": "reglamentos-estado/9782.pdf",
    "sha256": "61dcfe37ac7f9a0fb1eb9cc3f018bd88b942904b5575944eadeea4f651783c98",
-   "bytes": 16267801
+   "bytes": 16267801,
+   "archivo": "9782.pdf"
   },
   {
    "reglamento": "9781",
@@ -1771,7 +1947,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9781.pdf",
    "ruta": "reglamentos-estado/9781.pdf",
    "sha256": "ce8ed98b5f93ff4279a2d6997a96c3cd1ffbfeb2fd89e3c8ea5793f05fc376be",
-   "bytes": 634611
+   "bytes": 634611,
+   "archivo": "9781.pdf"
   },
   {
    "reglamento": "9784",
@@ -1781,7 +1958,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9784ING.pdf",
    "ruta": "reglamentos-estado/9784-ingles.pdf",
    "sha256": "e987977e7472362d8655e36b1f53004ccfc6659d50f5a2a5feed730b1a91c6f0",
-   "bytes": 7932347
+   "bytes": 7932347,
+   "archivo": "9784ING.pdf"
   },
   {
    "reglamento": "9784",
@@ -1791,7 +1969,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9784.pdf",
    "ruta": "reglamentos-estado/9784.pdf",
    "sha256": "582716e2a45d937c5e141a9ce466a8983674f64f23fca95d81eba6ab45c61f69",
-   "bytes": 10284211
+   "bytes": 10284211,
+   "archivo": "9784.pdf"
   },
   {
    "reglamento": "9785",
@@ -1801,7 +1980,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9785ING.pdf",
    "ruta": "reglamentos-estado/9785-ingles.pdf",
    "sha256": "240cf3b7ab9931a67c1d95ace2c2a3fadefdb054dfe24ee7a69faeaef9683070",
-   "bytes": 2184737
+   "bytes": 2184737,
+   "archivo": "9785ING.pdf"
   },
   {
    "reglamento": "9785",
@@ -1811,7 +1991,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9785.pdf",
    "ruta": "reglamentos-estado/9785.pdf",
    "sha256": "c4c672a0390526738ff517da21f329d8aba68063d9a91f2ec3457ce50380cf02",
-   "bytes": 2291497
+   "bytes": 2291497,
+   "archivo": "9785.pdf"
   },
   {
    "reglamento": "9786",
@@ -1821,7 +2002,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9786.pdf",
    "ruta": "reglamentos-estado/9786.pdf",
    "sha256": "3b633a572da2cfb7af8db3e163b03a2614a0c3e71f365bcc085a2fb0c4e1c732",
-   "bytes": 3315234
+   "bytes": 3315234,
+   "archivo": "9786.pdf"
   },
   {
    "reglamento": "9788",
@@ -1831,7 +2013,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9788.pdf",
    "ruta": "reglamentos-estado/9788.pdf",
    "sha256": "7b1dd93a0b7af905dcb0ef99db5892ab505ae289405d648981f7bcc7c17c6747",
-   "bytes": 2108150
+   "bytes": 2108150,
+   "archivo": "9788.pdf"
   },
   {
    "reglamento": "9789",
@@ -1841,7 +2024,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9789.pdf",
    "ruta": "reglamentos-estado/9789.pdf",
    "sha256": "a7b7203865fe75aaa8085ef5f49efe70615af5b1147f8070a3a0316e32a397d9",
-   "bytes": 2932501
+   "bytes": 2932501,
+   "archivo": "9789.pdf"
   },
   {
    "reglamento": "9790",
@@ -1851,7 +2035,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9790.pdf",
    "ruta": "reglamentos-estado/9790.pdf",
    "sha256": "17a20c3627811f336b1b9388a7b095381e0726b6bf47272324aad791c7ef1309",
-   "bytes": 4585040
+   "bytes": 4585040,
+   "archivo": "9790.pdf"
   },
   {
    "reglamento": "9791",
@@ -1861,7 +2046,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9791.pdf",
    "ruta": "reglamentos-estado/9791.pdf",
    "sha256": "f7af77e174d1585550a0c0158e6351610c04689d43cdc67b773faff6e24c82eb",
-   "bytes": 17530508
+   "bytes": 17530508,
+   "archivo": "9791.pdf"
   },
   {
    "reglamento": "9792",
@@ -1871,7 +2057,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9792.pdf",
    "ruta": "reglamentos-estado/9792.pdf",
    "sha256": "0a9f6b3ba8e9e4f580a64ad7ade5dd91e2660c410ad1d33c7dbcb3ad3c685ce2",
-   "bytes": 19807783
+   "bytes": 19807783,
+   "archivo": "9792.pdf"
   },
   {
    "reglamento": "9793",
@@ -1881,7 +2068,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9793ING.pdf",
    "ruta": "reglamentos-estado/9793-ingles.pdf",
    "sha256": "07e103c9a7fe93cdceb8a0d3603e291dfad8a91960fd624691ac777c556881d1",
-   "bytes": 1635468
+   "bytes": 1635468,
+   "archivo": "9793ING.pdf"
   },
   {
    "reglamento": "9793",
@@ -1891,7 +2079,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9793.pdf",
    "ruta": "reglamentos-estado/9793.pdf",
    "sha256": "736cc3f3fa2e3e69c4cb6123f703e9885f21b188fa4b1d815a83ec45b8b68497",
-   "bytes": 1762144
+   "bytes": 1762144,
+   "archivo": "9793.pdf"
   },
   {
    "reglamento": "9794",
@@ -1901,7 +2090,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9794.pdf",
    "ruta": "reglamentos-estado/9794.pdf",
    "sha256": "6d1b8dbd7a0d54bf19b3a146434b158904f54b43d13d23ad25e099fb6a9aeea0",
-   "bytes": 2399123
+   "bytes": 2399123,
+   "archivo": "9794.pdf"
   },
   {
    "reglamento": "9795",
@@ -1911,7 +2101,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9795.pdf",
    "ruta": "reglamentos-estado/9795.pdf",
    "sha256": "8e62d6b167ce0f365853d1e81cec0e7253141784c2e6f89e3fdb3c9394b29b46",
-   "bytes": 1072814
+   "bytes": 1072814,
+   "archivo": "9795.pdf"
   },
   {
    "reglamento": "9796",
@@ -1921,7 +2112,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9796.pdf",
    "ruta": "reglamentos-estado/9796.pdf",
    "sha256": "c6cb90e75f617bcd13483c834963526423c02de8cded8952d265c611faea5f0d",
-   "bytes": 1032574
+   "bytes": 1032574,
+   "archivo": "9796.pdf"
   },
   {
    "reglamento": "9797",
@@ -1931,7 +2123,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9797.pdf",
    "ruta": "reglamentos-estado/9797.pdf",
    "sha256": "34c2e9eeebbb1ce20d6b3a6cccaff640c784216e55876baa22697ed98b8459b5",
-   "bytes": 5064280
+   "bytes": 5064280,
+   "archivo": "9797.pdf"
   },
   {
    "reglamento": "9798",
@@ -1941,7 +2134,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9798.pdf",
    "ruta": "reglamentos-estado/9798.pdf",
    "sha256": "4f3203600be162b8e9285d596b843af864462cee0e7fa3c1e1718db0f55aa1b9",
-   "bytes": 759003
+   "bytes": 759003,
+   "archivo": "9798.pdf"
   },
   {
    "reglamento": "9799",
@@ -1951,7 +2145,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9799.pdf",
    "ruta": "reglamentos-estado/9799.pdf",
    "sha256": "8d2dd90794393e619d1a776c15a10df7e326f312e604f2a3dabbfeea8d2133f8",
-   "bytes": 936988
+   "bytes": 936988,
+   "archivo": "9799.pdf"
   },
   {
    "reglamento": "9800",
@@ -1961,7 +2156,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9800.pdf",
    "ruta": "reglamentos-estado/9800.pdf",
    "sha256": "924684fb7bb25f16c36b8aa2d7f3d76534f10749e80d7ff530857b646e82346a",
-   "bytes": 2287275
+   "bytes": 2287275,
+   "archivo": "9800.pdf"
   },
   {
    "reglamento": "9801",
@@ -1971,7 +2167,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9801.pdf",
    "ruta": "reglamentos-estado/9801.pdf",
    "sha256": "8af05492740e35c18b0f1a9e86e285ea921051932a75d26095b5170b3c042f3b",
-   "bytes": 1571623
+   "bytes": 1571623,
+   "archivo": "9801.pdf"
   },
   {
    "reglamento": "9802",
@@ -1981,7 +2178,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9802ING.pdf",
    "ruta": "reglamentos-estado/9802-ingles.pdf",
    "sha256": "0e43e54ae0f4c1aafe4190adb7dda8ff09646c38356f036daf25341ab62eecbb",
-   "bytes": 1896280
+   "bytes": 1896280,
+   "archivo": "9802ING.pdf"
   },
   {
    "reglamento": "9802",
@@ -1991,7 +2189,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9802.pdf",
    "ruta": "reglamentos-estado/9802.pdf",
    "sha256": "2181498006d0f3c7e08216a22b7b9843441b6bb95d92fe2f8450fdbc809bb4ef",
-   "bytes": 1824980
+   "bytes": 1824980,
+   "archivo": "9802.pdf"
   },
   {
    "reglamento": "9803",
@@ -2001,7 +2200,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9803ING.pdf",
    "ruta": "reglamentos-estado/9803-ingles.pdf",
    "sha256": "aa3a33cb3754aab8bdeeb61ed2c69a6f4a01c428bb1ddadfd91971a491d3c581",
-   "bytes": 1224685
+   "bytes": 1224685,
+   "archivo": "9803ING.pdf"
   },
   {
    "reglamento": "9803",
@@ -2011,7 +2211,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9803.pdf",
    "ruta": "reglamentos-estado/9803.pdf",
    "sha256": "a53b992a6efd917b3f1c57361ee59d924108b354b2412fb6d7da45601986d926",
-   "bytes": 1392439
+   "bytes": 1392439,
+   "archivo": "9803.pdf"
   },
   {
    "reglamento": "9804",
@@ -2021,7 +2222,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9804.pdf",
    "ruta": "reglamentos-estado/9804.pdf",
    "sha256": "68ec6df905ada5af03173c4f7a437a2ec56e3acfbc691258a4220a6eef434167",
-   "bytes": 8697200
+   "bytes": 8697200,
+   "archivo": "9804.pdf"
   },
   {
    "reglamento": "9805",
@@ -2031,7 +2233,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9805.pdf",
    "ruta": "reglamentos-estado/9805.pdf",
    "sha256": "3290f0b279aaf79087de792c739bd4d7f71b80e3311d638dca0bde6ae6e06ff5",
-   "bytes": 2307159
+   "bytes": 2307159,
+   "archivo": "9805.pdf"
   },
   {
    "reglamento": "9806",
@@ -2041,7 +2244,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9806.pdf",
    "ruta": "reglamentos-estado/9806.pdf",
    "sha256": "a8420a6fe36048f28f693d511f4681b3af2e1e590b5b6cd19b3f6f5f46b13ce9",
-   "bytes": 3867053
+   "bytes": 3867053,
+   "archivo": "9806.pdf"
   },
   {
    "reglamento": "9807",
@@ -2051,7 +2255,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9807.pdf",
    "ruta": "reglamentos-estado/9807.pdf",
    "sha256": "f1feb55c1a461fe345f5b94cb09632f199b15969b39d9b95baedddbd2af9f347",
-   "bytes": 1972459
+   "bytes": 1972459,
+   "archivo": "9807.pdf"
   },
   {
    "reglamento": "9808",
@@ -2061,7 +2266,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9808.pdf",
    "ruta": "reglamentos-estado/9808.pdf",
    "sha256": "451a2976c6b037d1d447a72290d2dcc36d7833301bc0d4688ea571bfc021a04d",
-   "bytes": 962168
+   "bytes": 962168,
+   "archivo": "9808.pdf"
   },
   {
    "reglamento": "9809",
@@ -2071,7 +2277,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9809.pdf",
    "ruta": "reglamentos-estado/9809.pdf",
    "sha256": "f7f9668ab0910a9d442c61d1352a40224fd5f608bf085909b003243acae1975d",
-   "bytes": 6932120
+   "bytes": 6932120,
+   "archivo": "9809.pdf"
   },
   {
    "reglamento": "9810",
@@ -2081,7 +2288,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9810.pdf",
    "ruta": "reglamentos-estado/9810.pdf",
    "sha256": "803e3df71e9a78d7e90464bc67481f73e0fe01210a3837447c9c8e87f81dd913",
-   "bytes": 13070479
+   "bytes": 13070479,
+   "archivo": "9810.pdf"
   },
   {
    "reglamento": "9811",
@@ -2091,7 +2299,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9811.pdf",
    "ruta": "reglamentos-estado/9811.pdf",
    "sha256": "6427df8b750c0186ee7d5ba51e90218181b59ef66b828614557c99ca1f5ae6a7",
-   "bytes": 4793754
+   "bytes": 4793754,
+   "archivo": "9811.pdf"
   },
   {
    "reglamento": "9812",
@@ -2101,7 +2310,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9812.pdf",
    "ruta": "reglamentos-estado/9812.pdf",
    "sha256": "430816ee667786321b3be14f513945469856e92f120de3b915a5de4ca6767c86",
-   "bytes": 7391404
+   "bytes": 7391404,
+   "archivo": "9812.pdf"
   },
   {
    "reglamento": "9813",
@@ -2111,7 +2321,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9813.pdf",
    "ruta": "reglamentos-estado/9813.pdf",
    "sha256": "c947a42bc3d05a1b187720a0f653af997ac215381605029b3cf5a7a34883481e",
-   "bytes": 1856835
+   "bytes": 1856835,
+   "archivo": "9813.pdf"
   },
   {
    "reglamento": "9814",
@@ -2121,7 +2332,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9814.pdf",
    "ruta": "reglamentos-estado/9814.pdf",
    "sha256": "18a78b94c761c106052a345518fc6660789d6ca3c971723c3d14880ee3e79621",
-   "bytes": 17583748
+   "bytes": 17583748,
+   "archivo": "9814.pdf"
   },
   {
    "reglamento": "9815",
@@ -2131,7 +2343,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9815.pdf",
    "ruta": "reglamentos-estado/9815.pdf",
    "sha256": "48b72daa8422942020fe01c79d2e5c2710c573992e72fd69785ca6b2a8983c06",
-   "bytes": 15679282
+   "bytes": 15679282,
+   "archivo": "9815.pdf"
   },
   {
    "reglamento": "9816",
@@ -2141,7 +2354,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9816.pdf",
    "ruta": "reglamentos-estado/9816.pdf",
    "sha256": "4dda488fa42ea5881fbfb557084bbd010b74b6b9bdca88dab7210450f3ed0671",
-   "bytes": 25755616
+   "bytes": 25755616,
+   "archivo": "9816.pdf"
   },
   {
    "reglamento": "9817",
@@ -2151,7 +2365,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9817.pdf",
    "ruta": "reglamentos-estado/9817.pdf",
    "sha256": "92222ba90bfe628c6db7c83fe6c2cd6d42f7fdef19c7386d9890b6a57d5dd88e",
-   "bytes": 878591
+   "bytes": 878591,
+   "archivo": "9817.pdf"
   },
   {
    "reglamento": "9818",
@@ -2161,7 +2376,8 @@
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9818.pdf",
    "ruta": "reglamentos-estado/9818.pdf",
    "sha256": "c38b213b872b60d3d2d258cd5924e4d4369e6bce9edc48cd8cd4b5d62359f75b",
-   "bytes": 6646565
+   "bytes": 6646565,
+   "archivo": "9818.pdf"
   }
  ]
 }

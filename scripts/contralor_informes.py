@@ -103,15 +103,20 @@ def main():
     vistos, total = {}, None
     try:
         intentar(lambda: leer(BASE + "/", timeout=90))
-        inicio, draw = 0, 1
+        inicio, vacias = 0, 0
         while total is None or inicio < total:
-            j = intentar(lambda: pagina(inicio, draw))
+            j = intentar(lambda: pagina(inicio, 1))
             total = int(j["recordsTotal"])
+            if not j["data"]:  # página vacía antes del final: la OCPR a veces corta; se espera y se reintenta
+                vacias += 1
+                if vacias > 4:
+                    print(f"La búsqueda se detuvo en {inicio} de {total}.")
+                    break
+                time.sleep(15 * vacias); continue
+            vacias = 0
             for x in j["data"]:
                 r = informe(x); vistos.setdefault(r["id"], r)
-            if not j["data"]:
-                break
-            inicio += len(j["data"]); draw += 1  # la OCPR devuelve 10 por página aunque se pidan más
+            inicio += len(j["data"])  # la OCPR devuelve 10 por página aunque se pidan más
             time.sleep(0.3)
         if total < 1000 or len(vistos) < total * 0.98:
             raise RuntimeError(f"la búsqueda devolvió {len(vistos)} de {total} informes")
@@ -172,7 +177,7 @@ def main():
                 if ya[url]["sha256"] != h:
                     res["revisar"].append(f"Informe {r['numero']} de la OCPR: el PDF cambió de huella ({ya[url]['sha256'][:12]} → {h[:12]}); se conserva la copia guardada.")
                 continue
-            n = re.sub(r"[^a-z0-9-]", "", r["numero"].lower()) or r["id"][:8]
+            n = re.sub(r"[^a-z0-9-]", "", r["numero"].lower()) or r["id"][:8].lower()
             d = {"informe": r["numero"], "id": r["id"], "entidad": r["entidad"], "publicado": r["publicado"], "url": url,
                  "archivo": f"{r['numero']}.pdf", "ruta": f"contralor/{n}.pdf", "sha256": h, "bytes": len(b)}
             if any(x["ruta"] == d["ruta"] for x in docs):

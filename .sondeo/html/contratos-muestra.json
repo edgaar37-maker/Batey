@@ -1,0 +1,277 @@
+{
+ "draw": 1,
+ "recordsTotal": 10,
+ "recordsFiltered": 1383880,
+ "data": [
+  {
+   "EntityId": 4950,
+   "EntityName": "Área Local de Desarrollo Laboral de Mayagüez/Las Marías (ALDL Mayagüez)",
+   "ContractId": 5809141,
+   "ContractNumber": "2027-000044",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796619600000)/",
+   "EffectiveDateTo": "/Date(1805860800000)/",
+   "Service": "SERVICIOS DE ADIESTRAMIENTO",
+   "ServiceGroup": "EDUCATION, TRAINING, AND ORIENTATION SERVICES",
+   "CancellationDate": null,
+   "AmountToPay": 60000.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "7a0c1eb8-3bbb-494d-a70a-dcd856c53f48",
+   "Contractors": [
+    {
+     "Name": "MPA CONSULTANTS GROUP, INC.",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4950,
+   "EntityName": "Área Local de Desarrollo Laboral de Mayagüez/Las Marías (ALDL Mayagüez)",
+   "ContractId": 5809006,
+   "ContractNumber": "2027-000041",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796619600000)/",
+   "EffectiveDateTo": "/Date(1801803600000)/",
+   "Service": "SERVICIOS DE ADIESTRAMIENTO",
+   "ServiceGroup": "EDUCATION, TRAINING, AND ORIENTATION SERVICES",
+   "CancellationDate": null,
+   "AmountToPay": 14000.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "9119577f-854d-4f6f-8840-6d26e78aa209",
+   "Contractors": [
+    {
+     "Name": "WORKFORCE TRAINING &amp; EMPLOYMENT CENTER (WOTEC)",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4065,
+   "EntityName": "Municipio de San Juan",
+   "ContractId": 5808932,
+   "ContractNumber": "2027-V01239",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796274000000)/",
+   "EffectiveDateTo": "/Date(1827723600000)/",
+   "Service": "VIVIENDAS",
+   "ServiceGroup": "COMPRA, VENTA, ALQUILER Y/O DESARROLLO DE INMUEBLES",
+   "CancellationDate": null,
+   "AmountToPay": 8232.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 13,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": null,
+   "Contractors": [
+    {
+     "Name": "CASILDA M CASADO RAMOS",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4058,
+   "EntityName": "Municipio de Ponce",
+   "ContractId": 5808999,
+   "ContractNumber": "2027-000429",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796274000000)/",
+   "EffectiveDateTo": "/Date(1802149200000)/",
+   "Service": "ÁREAS RECREATIVAS",
+   "ServiceGroup": "COMPRA, VENTA, ALQUILER Y/O DESARROLLO DE INMUEBLES",
+   "CancellationDate": null,
+   "AmountToPay": 21000.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "1707b937-ca1d-46a9-9aa2-9a77aec4d1cf",
+   "Contractors": [
+    {
+     "Name": "WOODS ENTERTAINMENT LLC",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4039,
+   "EntityName": "Municipio de Juana Díaz",
+   "ContractId": 5808930,
+   "ContractNumber": "2027-000481",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796274000000)/",
+   "EffectiveDateTo": "/Date(1796878800000)/",
+   "Service": "FACILIDADES",
+   "ServiceGroup": "COMPRA, VENTA, ALQUILER Y/O DESARROLLO DE INMUEBLES",
+   "CancellationDate": null,
+   "AmountToPay": 750.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "8f91cc25-ac19-4040-91c2-62abfa4ef6a2",
+   "Contractors": [
+    {
+     "Name": "ELYRADICAL PRODUCTIONS, INC.",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4037,
+   "EntityName": "Municipio de Isabela",
+   "ContractId": 5808954,
+   "ContractNumber": "2027-000277",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796274000000)/",
+   "EffectiveDateTo": "/Date(1801803600000)/",
+   "Service": "SERVICIOS DE PRODUCTOR",
+   "ServiceGroup": "ADVERTISING, REPRESENTATION, OR ARTISTIC SERVICES",
+   "CancellationDate": null,
+   "AmountToPay": 184000.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "0307377c-5daa-40c5-ab5c-9d2cdf1f378c",
+   "Contractors": [
+    {
+     "Name": "LIVANY MEDIA GROUP &amp; EVENTS, INC.",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4037,
+   "EntityName": "Municipio de Isabela",
+   "ContractId": 5808935,
+   "ContractNumber": "2027-000276",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796274000000)/",
+   "EffectiveDateTo": "/Date(1798347600000)/",
+   "Service": "SERVICIOS DE PROMOTOR DE ESPECTÁCULOS PÚBLICOS",
+   "ServiceGroup": "ADVERTISING, REPRESENTATION, OR ARTISTIC SERVICES",
+   "CancellationDate": null,
+   "AmountToPay": 43500.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "9ce3b8ac-0343-43c4-b621-630368722184",
+   "Contractors": [
+    {
+     "Name": "LIVANY MEDIA GROUP &amp; EVENTS, INC.",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4032,
+   "EntityName": "Municipio de Guaynabo",
+   "ContractId": 5808715,
+   "ContractNumber": "2027-000590",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796274000000)/",
+   "EffectiveDateTo": "/Date(1803790800000)/",
+   "Service": "CONSULTORÍA ADMINISTRATIVA",
+   "ServiceGroup": "SERVICIOS DE CONSULTORÍA",
+   "CancellationDate": null,
+   "AmountToPay": 18750.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "1555a554-fc0c-4d90-b0f2-db0192303568",
+   "Contractors": [
+    {
+     "Name": "ZULMA I. MEDINA RIVERA",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4028,
+   "EntityName": "Municipio de Florida",
+   "ContractId": 5809125,
+   "ContractNumber": "2027-000023",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796274000000)/",
+   "EffectiveDateTo": "/Date(1822276800000)/",
+   "Service": "LOCALES",
+   "ServiceGroup": "CONSTRUCCIÓN Y REPARACIÓN DE ESTRUCTURAS",
+   "CancellationDate": null,
+   "AmountToPay": 551030.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "5a2727b9-91a8-42c9-b22d-886c57695dae",
+   "Contractors": [
+    {
+     "Name": "FIGUEROA CONTRACTOR LLC",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  },
+  {
+   "EntityId": 4013,
+   "EntityName": "Municipio de Caguas",
+   "ContractId": 5808984,
+   "ContractNumber": "2027-001845",
+   "Amendment": null,
+   "DateOfGrant": "/Date(1796274000000)/",
+   "EffectiveDateFrom": "/Date(1796619600000)/",
+   "EffectiveDateTo": "/Date(1814328000000)/",
+   "Service": "OTROS FONDOS",
+   "ServiceGroup": "TRANSFERENCIA DE FONDOS",
+   "CancellationDate": null,
+   "AmountToPay": 36468.0,
+   "AmountToReceive": null,
+   "HasAmendments": false,
+   "DocumentWithoutSocialSecurityId": null,
+   "ExemptId": 0,
+   "CancellationDocumentId": null,
+   "DocumentWithSocialSecurityId": "923de478-381d-4226-9b2d-14e65ad3fdb0",
+   "Contractors": [
+    {
+     "Name": "INICIATIVA TECNOLOGICA CENTRO ORIENTAL , INC.",
+     "SocialSecurity": null
+    }
+   ],
+   "ContractCommentSsnId": null
+  }
+ ]
+}

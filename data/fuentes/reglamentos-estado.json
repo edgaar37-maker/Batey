@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
  "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/ReglOnLine.aspx",
- "consultado": "2026-12-04T03:32:46Z",
+ "consultado": "2026-12-04T03:55:32Z",
  "nota": "Cada reglamento radicado en el Departamento de Estado según la Ley 38-2017 (LPAU), tal como lo muestra el registro oficial: número, título, agencia, fecha de radicación, estatus y PDF. Se lee agencia por agencia con «Status: Todos».",
  "agencias": 214,
  "agencias_fallidas": [],

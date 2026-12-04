@@ -221,6 +221,35 @@ if (ord && ordAntes) {
     resumen.push(`- ⚠️ Revisar a mano: ${repetidasCambiadas.join(", ")} aparecen repetidas en el listado oficial y alguna cambió; no se actualizaron solas.`);
 }
 
+// --- 4b. Reglamentos nuevos o con datos cambiados y PDF nuevos (Registro de Reglamentos del Departamento de Estado) ---
+{
+  const RF = "data/fuentes/reglamentos-estado.json", rg = actual(RF), rgAntes = base(RF);
+  const drg = nuevosDocs("data/fuentes/documentos-reglamentos-estado.json");
+  const rres = actual("data/fuentes/.actualizacion/reglamentos.json");
+  if (rg) {
+    const k = (x) => `${x.numero}|${x.agencia}`;
+    const prev = new Map((rgAntes?.reglamentos || []).map((x) => [k(x), x]));
+    const filas = rg.reglamentos.filter((x) => JSON.stringify(prev.get(k(x))) !== JSON.stringify(x));
+    if (filas.length || drg?.documentos.length) {
+      const out = join(TMP, "reglamentos.sql");
+      console.error(node("scripts/generar-reglamentos.mjs", recortado("reglamentos.json", { ...rg, reglamentos: filas }),
+        drg?.documentos.length ? recortado("documentos-reglamentos.json", drg) : "-", out));
+      const nuevosR = filas.filter((x) => !prev.has(k(x)));
+      const retirados = filas.filter((x) => x.retirado && !prev.get(k(x))?.retirado);
+      const estado = filas.filter((x) => prev.has(k(x)) && prev.get(k(x)).estatus !== x.estatus);
+      partes.push(`-- Reglamentos (Departamento de Estado): ${nuevosR.length} nuevos, ${filas.length - nuevosR.length} con cambios y ${drg?.documentos.length || 0} PDF nuevos\n` + sqlDe(out));
+      const lista = (L) => L.slice(0, 30).map((x) => `Reglamento ${x.numero} (${x.agencia})`).join("; ") + (L.length > 30 ? ` y ${L.length - 30} más` : "");
+      resumen.push(`- **Reglamentos** del registro del Departamento de Estado: ${n(nuevosR.length, "nuevo", "nuevos")}${nuevosR.length ? ` (${lista(nuevosR)})` : ""}; ` +
+        `${n(estado.length, "cambió de estatus", "cambiaron de estatus")}${estado.length ? ` (${estado.slice(0, 30).map((x) => `${x.numero}: ${prev.get(k(x)).estatus || "—"} → ${x.estatus || "—"}`).join("; ")})` : ""}; ` +
+        `${n(drg?.documentos.length || 0, "PDF nuevo", "PDF nuevos")}, con su huella SHA-256`);
+      // Muchos reglamentos que desaparecen de golpe suele ser una falla del registro, no una decisión: lo revisa el dueño
+      if (retirados.length > 20) resumen.push(`- ⚠️ ${retirados.length} reglamentos ya no aparecen en el registro del Departamento de Estado (${lista(retirados)}). Se marcan «retirados», nunca se borran; conviene confirmar en el registro que no es una falla.`);
+      else if (retirados.length) resumen.push(`- ${n(retirados.length, "reglamento ya no aparece", "reglamentos ya no aparecen")} en el registro (${lista(retirados)}): ${retirados.length === 1 ? "queda" : "quedan"} «retirado», sin borrar.`);
+    }
+  }
+  for (const x of rres?.revisar || []) resumen.push(`- ⚠️ Revisar: ${x}`);
+}
+
 // --- 5. Calendario del Senado y de la Cámara: eventos nuevos, cambiados o retirados y PDF de cada sesión ----
 for (const [CH, C, DC, SEN, CUERPO, DEL] of [
   ["senate", "data/fuentes/calendario-senado.json", "data/fuentes/documentos-calendario-senado.json", "Senado de Puerto Rico", "Senado", "del Senado"],

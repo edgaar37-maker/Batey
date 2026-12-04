@@ -29,7 +29,8 @@ MAX_BYTES = 200 * 1024 * 1024
 SECCIONES = {"org": ["estructura/organigrama"], "cabinet": ["estructura/gabinete"], "indicators": ["estructura/cronologia"],
              "governors": ["gobierno/gobernantes", "estructura/cronologia"], "events": ["estructura/cronologia"], "aid": ["estructura/cronologia"],
              "members": ["gobierno/legisladores"], "legislature": ["gobierno/legisladores"], "mayors": ["gobierno/alcaldias"],
-             "senVotes": ["gobierno/votaciones"], "houseBills": ["gobierno/leyes"], "commissioners": ["gobierno/comisionados"]}
+             "senVotes": ["gobierno/votaciones"], "houseBills": ["gobierno/leyes"], "commissioners": ["gobierno/comisionados"],
+             "regulations": ["gobierno/reglamentos"]}
 
 # Entidades que no están en el repertorio del Instituto: (id, nombre, tipo, nodo del organigrama, relación)
 ENTIDADES = [
@@ -84,7 +85,7 @@ REGLAS = [
     (r"centropr\.hunter\.cuny\.edu", "centropr"), (r"wikipedia\.org", "wikipedia"), (r"topuertorico\.org", "topuertorico"),
     (r"censusdepth\.com", "censusdepth"), (r"github\.com/datasets", "github-datasets"), (r"noticel\.com", "noticel"),
     (r"metro\.pr", "metro"), (r"elnuevodia\.com", "endi"), (r"primerahora\.com", "primerahora"), (r"radioisla\.tv", "radioisla"),
-    (r"senado\.pr\.gov", "sen"), (r"camara\.pr\.gov", "cam"), (r"sutra\.oslpr\.org", "osl"), (r"fortaleza\.pr\.gov", "fortaleza"),
+    (r"senado\.pr\.gov", "sen"), (r"(estado\.pr\.gov|app\.estado\.gobierno\.pr)", "estado"), (r"camara\.pr\.gov", "cam"), (r"sutra\.oslpr\.org", "osl"), (r"fortaleza\.pr\.gov", "fortaleza"),
     (r"bvirtualogp\.pr\.gov", "ogp"), (r"puertoricobonds\.pr\.gov", "aafaf"), (r"ceepur\.org", "cee"), (r"oversightboard\.pr\.gov", "jsf"),
     (r"nga\.org", "nga"), (r"(bioguide\.congress\.gov|congress\.gov|house\.gov)", "uscongreso"), (r"gao\.gov", "gao"), (r"fema\.gov", "fema"),
     (r"whitehouse\.archives\.gov", "casablanca"), (r"energy\.gov", "doe"), (r"brookings\.edu", "brookings"), (r"aclu\.org", "aclu"),
@@ -144,7 +145,7 @@ def juntar(D):
         for l in lugares: walk(o, l)
     for k, lugares in SECCIONES.items(): walk_all(D.get(k), lugares)
     # Fuentes de las reglas electorales (alcaldías y escaños), en data.js bajo rulesSources
-    for sub, lugares in (("munis", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
+    for sub, lugares in (("munis", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"]), ("regs", SECCIONES["regulations"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
     # Enlaces sin título propio: perfiles y contactos oficiales, actas de votación, biografías
     for key, M in (D.get("members") or {}).items():
         cuerpo = "senador" if key.startswith("senate") else "representante"

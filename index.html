@@ -955,6 +955,22 @@ html.hx-lock { overflow: hidden; }
 .lawlist .lbody .docb { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .lawlist .lbody h4 { margin: 14px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .lawlist .lbody .note { margin: 6px 0 0; font-size: 12.5px; }
+.regf { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+.regf .search { flex: 1 1 220px; min-width: 0; font-size: 15px; padding: 9px 12px; }
+.regf select { flex: 0 1 auto; font-size: 14px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); color: var(--ink); max-width: 100%; }
+.regl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.regl > li { padding: 11px 2px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.regl .rh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.regl .rh b { font-weight: 600; font-size: 13.5px; }
+.regl .rst { font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--rule2); color: var(--ink2); }
+.regl .rst.active { color: var(--accent); border-color: currentColor; }
+.regl .rt { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.regl .rt.open { display: block; overflow: visible; }
+.regl .re { margin: 0; font-size: 12.5px; color: var(--muted); }
+.regl .re button { all: unset; cursor: pointer; color: var(--link); text-decoration: underline; text-decoration-color: var(--rule2); text-underline-offset: 3px; }
+.regl .docb { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.regsum { margin: 0; font-size: 13px; color: var(--ink2); }
+.oreg .regl > li:first-child { border-top: 0; }
 .lawtog { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); font-size: 14px; color: var(--ink2); }
 .lawtog b { flex: none; font-weight: 600; color: var(--link); font-size: 13.5px; }
 .lawtog b::after { content: " \25BE"; }
@@ -1416,6 +1432,9 @@ html.sen-lock { overflow: hidden; }
     <div class="lawlist" id="lawList" aria-live="polite"></div>
     <p class="orgsrc"><button type="button" class="btn sm" data-fubox="" data-fucita="gobierno" data-i18n="orgSrcAll">Sources for this page</button></p>
   </section>
+
+  <!-- Reglamentos de las agencias (Registro de Reglamentos del Departamento de Estado): la llena el módulo REGL -->
+  <section class="ecoentry lawentry tab-gov" id="regentry" aria-labelledby="regT"></section>
 
   <section class="ecoentry tab-eco" id="ecoentry">
     <div><p class="eyebrow" data-i18n="ecoEyebrow">History and economy</p><h3 data-i18n="ecoTitle">Puerto Rico's economic and political timeline</h3><p class="note" data-i18n="ecoSub">Population, income, debt, governors, disasters, laws and federal aid since 1947, on one interactive chart.</p></div>
@@ -3947,6 +3966,7 @@ function openHx(kind, from, opts) {
     } else left += '<p class="note">' + esc(tt("orgNoHead")) + '</p>';
     if (n.notes.length) left += '<h3>' + esc(tt("orgNotesH")) + '</h3>' + n.notes.map(function (k) { return '<p class="fnote"><b>' + esc(tt("orgNoteLbl", { n: k })) + '.</b> ' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</p>'; }).join("");
     if (FUE) left += FUE.slot(n.id);
+    if (REGL) left += REGL.slot(n.id);
     right = '<h3>' + esc(tt("orgBudH")) + '</h3>' + (n.bud ? budBlock(n) : '<p class="note">' + esc(tt("orgNoBudTxt")) + '</p>');
     right += '<h3>' + esc(tt("orgDebH")) + '</h3>' + debtBlock(n);
     right += fuSrcBlock(fuIds(O.sources), O.sources.length);
@@ -4598,6 +4618,129 @@ function openHx(kind, from, opts) {
     });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     load();
+  })();
+  // Reglamentos de las agencias: cada reglamento radicado en el Departamento de Estado (Registro de Reglamentos,
+  // Ley 38-2017), con el estatus y el título tal como los escribe el registro y su documento (copia exacta en R2
+  // para los radicados desde 2025; los anteriores, enlace al PDF oficial). Datos: scripts/estado_reglamentos.py →
+  // tabla regulations (o data/fuentes/reglamentos-estado.json si la base no responde; BateySupabase.regulations).
+  // En Gobierno, un buscador (#regentry); en la ficha de cada entidad del organigrama, sus reglamentos (solo si la
+  // agencia del registro está atada a la entidad: el mismo nombre o revisado a mano en reglamentos-agencias.json).
+  var REGL = (function () {
+    Object.assign(UI.es, { regEyebrow: "Reglamentos", regTitle: "Reglamentos de las agencias", regSub: "Cada reglamento radicado en el Departamento de Estado, con su estatus y su documento oficial. Busque por número, agencia o tema.",
+      regQ: "Número, agencia o tema", regStL: "Estatus", regSt_active: "Activo", regSt_amended: "Enmendado", regSt_repealed: "Derogado", regStNone: "Sin estatus en el registro", regStActive: "Activos", regStAmended: "Enmendados", regStRepealed: "Derogados", regStAll: "Todos",
+      regCount: "{n} reglamentos", regCountQ: "{m} de {n} reglamentos", regN: "Reglamento {n}", regFiled: "radicado el {d}", regFiledT: "radicado: «{d}» (así en el registro)",
+      regView: "Ver el reglamento", regViewEn: "Versión en inglés", regOrig: "Ver en el registro oficial", regOrigEn: "Versión en inglés (registro oficial)", regMore: "Ver {n} más", regNone: "Ningún reglamento coincide con la búsqueda.",
+      regLoading: "Cargando los reglamentos…", regFail: "No se pudieron cargar los reglamentos. Intente de nuevo más tarde.", regSrc: "Fuente: {a}. El título y el estatus van tal como los escribe el registro. Los radicados desde 2025 tienen copia exacta en Borinquen; los anteriores abren el PDF del registro.", regSrcA: "Registro de Reglamentos del Departamento de Estado",
+      regH: "Reglamentos", regSum: "{n} reglamentos de esta entidad en el registro del Departamento de Estado; {a} activos.", regSum1: "1 reglamento de esta entidad en el registro del Departamento de Estado ({s})." });
+    Object.assign(UI.en, { regEyebrow: "Regulations", regTitle: "Agency regulations", regSub: "Every regulation filed with the Department of State, with its status and official document. Search by number, agency or topic.",
+      regQ: "Number, agency or topic", regStL: "Status", regSt_active: "Active", regSt_amended: "Amended", regSt_repealed: "Repealed", regStNone: "No status in the registry", regStActive: "Active", regStAmended: "Amended", regStRepealed: "Repealed", regStAll: "All",
+      regCount: "{n} regulations", regCountQ: "{m} of {n} regulations", regN: "Regulation {n}", regFiled: "filed {d}", regFiledT: "filed: “{d}” (as written in the registry)",
+      regView: "View the regulation", regViewEn: "English version", regOrig: "View in the official registry", regOrigEn: "English version (official registry)", regMore: "Show {n} more", regNone: "No regulations match the search.",
+      regLoading: "Loading the regulations…", regFail: "The regulations could not be loaded. Try again later.", regSrc: "Source: {a}. Titles (in Spanish) and status are as written in the registry. Those filed since 2025 have an exact copy in Borinquen; older ones open the registry's PDF.", regSrcA: "Department of State Registry of Regulations",
+      regH: "Regulations", regSum: "{n} regulations from this entity in the Department of State registry; {a} active.", regSum1: "1 regulation from this entity in the Department of State registry ({s})." });
+    var PAGE = 20, SRC = ((D.rulesSources || {}).regs || [])[0] || null, ST = ["active", "amended", "repealed", "all"];
+    var box = document.getElementById("regentry");
+    var G = { q: "", st: "active", shown: false, rows: [], total: null, all: null, err: false, seq: 0, busy: false };
+    function api(o) { return window.BateySupabase && BateySupabase.regulations ? BateySupabase.regulations(o) : Promise.reject(new Error("sin datos")); }
+    function stLbl(r) { return r.status ? tt("regSt_" + r.status) : (r.statusEs || tt("regStNone")); }
+    function src() { return SRC ? '<p class="note">' + tt("regSrc", { a: fuA(SRC.u, esc(tt("regSrcA")), esc(SRC.t)) }) + '</p>' : ''; }
+    function row(r, inSheet) {
+      var k = r.doc ? DOCV.push(r.doc) - 1 : -1, ke = r.docEn ? DOCV.push(r.docEn) - 1 : -1;
+      var ag = r.org && !inSheet ? '<button type="button" data-regorg="' + esc(r.org) + '">' + esc(r.agency) + '</button>' : esc(r.agency);
+      var date = r.filed ? tt("regFiled", { d: fmtDate(r.filed) }) : r.filedText ? tt("regFiledT", { d: r.filedText }) : "";
+      var s = '<li><div class="rh"><b>' + esc(tt("regN", { n: r.number })) + '</b><span class="rst' + (r.status === "active" ? " active" : "") + '">' + esc(stLbl(r)) + '</span></div>' +
+        '<p class="rt" data-regt title="' + esc(r.title) + '">' + esc(r.title) + '</p><p class="re">' + ag + (date ? ' · ' + esc(date) : '') + '</p><p class="docb">';
+      if (k >= 0) s += '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("regView")) + '</button>';
+      else if (r.pdf) s += '<a class="btn sm" href="' + esc(r.pdf) + '" target="_blank" rel="noopener">' + esc(tt("regOrig")) + ' &#8599;</a>';
+      if (ke >= 0) s += '<button type="button" class="btn sm" data-docv="' + ke + '">' + esc(tt("regViewEn")) + '</button>';
+      else if (r.pdfEn) s += '<a class="btn sm" href="' + esc(r.pdfEn) + '" target="_blank" rel="noopener">' + esc(tt("regOrigEn")) + ' &#8599;</a>';
+      return s + '</p></li>';
+    }
+    // ----- Gobierno: buscador de todos los reglamentos -----
+    function head() {
+      if (!box) return;
+      box.innerHTML = '<div><p class="eyebrow">' + esc(tt("regEyebrow")) + '</p><h3 id="regT">' + esc(tt("regTitle")) + '</h3><p class="note">' + esc(tt("regSub")) + '</p></div>' +
+        '<form class="regf" id="regFind" role="search"><label class="sr" for="regQ">' + esc(tt("regQ")) + '</label><input id="regQ" class="search" type="search" autocomplete="off" placeholder="' + esc(tt("regQ")) + '" value="' + esc(G.q) + '">' +
+        '<label class="sr" for="regSt">' + esc(tt("regStL")) + '</label><select id="regSt">' + ST.map(function (k) { return '<option value="' + k + '"' + (G.st === k ? ' selected' : '') + '>' + esc(tt({ active: "regStActive", amended: "regStAmended", repealed: "regStRepealed", all: "regStAll" }[k])) + '</option>'; }).join("") + '</select>' +
+        '<button class="btn primary" type="submit">' + esc(tt("lawsGo")) + '</button></form><div class="lawlist" id="regList" aria-live="polite"></div>' + src();
+      list();
+    }
+    function list() {
+      var el = box && document.getElementById("regList"); if (!el) return;
+      if (G.err) { el.innerHTML = '<p class="note">' + esc(tt("regFail")) + '</p>'; return; }
+      if (G.total == null) { el.innerHTML = '<p class="note">' + esc(tt("regLoading")) + '</p>'; return; }
+      var filt = G.q.trim() || G.st !== "all";
+      var lbl = filt && G.all != null ? tt("regCountQ", { m: fmtN(G.total), n: fmtN(G.all) }) : tt("regCount", { n: fmtN(G.total) });
+      var h = '<button type="button" class="lawtog" data-regtog aria-expanded="' + G.shown + '" aria-controls="regUl"><span>' + esc(lbl) + '</span><b>' + esc(tt(G.shown ? "lawsHide" : "lawsShow")) + '</b></button>';
+      if (G.shown) {
+        h += '<ul class="regl" id="regUl">' + G.rows.map(function (r) { return row(r, false); }).join("") + '</ul>';
+        if (!G.total) h += '<p class="note">' + esc(tt("regNone")) + '</p>';
+        else if (G.rows.length < G.total) h += '<button type="button" class="btn sm" data-regmore>' + esc(tt("regMore", { n: fmtN(Math.min(PAGE, G.total - G.rows.length)) })) + '</button>';
+      }
+      el.innerHTML = h;
+    }
+    function fetchG(more) {
+      var my = ++G.seq;
+      if (!more) { G.rows = []; }
+      api({ q: G.q, status: G.st, limit: PAGE, offset: G.rows.length }).then(function (r) {
+        if (my !== G.seq) return;
+        G.err = false; G.total = r.total; G.rows = G.rows.concat(r.rows); list();
+      }, function () { if (my !== G.seq) return; G.err = true; list(); });
+    }
+    if (box) {
+      head();
+      api({ status: "all", limit: 1 }).then(function (r) { G.all = r.total; list(); }, function () {});
+      fetchG(false);
+      var tq = null;
+      box.addEventListener("input", function (e) {
+        if (e.target.id !== "regQ") return;
+        G.q = e.target.value; if (G.q.trim()) G.shown = true;
+        clearTimeout(tq); tq = setTimeout(function () { fetchG(false); }, 300);
+      });
+      box.addEventListener("change", function (e) { if (e.target.id === "regSt") { G.st = e.target.value; G.shown = true; fetchG(false); } });
+      box.addEventListener("submit", function (e) { if (e.target.id !== "regFind") return; e.preventDefault(); var q = document.getElementById("regQ"); q.blur(); G.q = q.value; G.shown = true; clearTimeout(tq); fetchG(false); });
+      box.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target : null; if (!t) return;
+        if (t.closest("[data-regtog]")) { G.shown = !G.shown; list(); return; }
+        if (t.closest("[data-regmore]")) { fetchG(true); return; }
+      });
+    }
+    // Título completo al tocarlo; la agencia abre su ficha en Estructura
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-regt]"); if (t) { t.classList.toggle("open"); return; }
+      var o = e.target.closest && e.target.closest("[data-regorg]"); if (o) { e.preventDefault(); openSheet(o.dataset.regorg); }
+    });
+    // ----- Ficha de cada entidad del organigrama -----
+    var S = {};
+    function slot(id) { return '<div class="oreg" data-reg="' + esc(id) + '"></div>'; }
+    function sheetHtml(id) {
+      var x = S[id];
+      if (!x || !x.total) return '';
+      var s = '<h3>' + esc(tt("regH")) + '</h3><p class="regsum">' + esc(x.total === 1 ? tt("regSum1", { s: stLbl(x.rows[0]) }) : tt("regSum", { n: fmtN(x.total), a: fmtN(x.active) })) + '</p>' +
+        '<ul class="regl">' + x.rows.map(function (r) { return row(r, true); }).join("") + '</ul>';
+      if (x.rows.length < x.total) s += '<button type="button" class="btn sm" data-regsmore="' + esc(id) + '">' + esc(tt("regMore", { n: fmtN(Math.min(10, x.total - x.rows.length)) })) + '</button>';
+      return s + src();
+    }
+    function paint(id) { Array.prototype.forEach.call(document.querySelectorAll('.oreg[data-reg="' + id + '"]'), function (e) { e.innerHTML = sheetHtml(id); }); }
+    function fill() {
+      var els = document.querySelectorAll(".oreg[data-reg]:not([data-done])"); if (!els.length) return;
+      Array.prototype.forEach.call(els, function (e) {
+        e.setAttribute("data-done", ""); var id = e.dataset.reg;
+        if (S[id]) { e.innerHTML = sheetHtml(id); return; }
+        Promise.all([api({ org: id, status: "all", limit: 5 }), api({ org: id, status: "active", limit: 1 })]).then(function (r) {
+          S[id] = { rows: r[0].rows, total: r[0].total, active: r[1].total }; paint(id);
+        }, function () {});
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var m = e.target.closest && e.target.closest("[data-regsmore]"); if (!m) return;
+      var id = m.dataset.regsmore, x = S[id]; if (!x) return;
+      m.disabled = true;
+      api({ org: id, status: "all", limit: 10, offset: x.rows.length }).then(function (r) { x.rows = x.rows.concat(r.rows); paint(id); }, function () { m.disabled = false; });
+    });
+    new MutationObserver(function () { if (document.querySelector(".oreg[data-reg]:not([data-done])")) fill(); }).observe(document.body, { childList: true, subtree: true });
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { head(); Object.keys(S).forEach(paint); }, 0); });
+    return { slot: slot };
   })();
   // Pantalla propia de cada senador (#gobierno/senado/<cuatrienio>/<nombre>) y de cada representante
   // (#gobierno/camara/<cuatrienio>/<nombre>): ficha con la foto del perfil oficial y todas sus
@@ -5575,7 +5718,7 @@ function openHx(kind, from, opts) {
       fuWhy_calendario: "El calendario oficial prometía {p} para el {d} y el último dato en el sitio es de {u}.", fuWhy_frecuencia: "El último dato es de {u} y se publica {f}.", "fuWhy_al-dia": "El último dato ({u}) llegó dentro de su frecuencia.",
       fuWhy_descontinuado: "El Instituto lo marca como descontinuado.", "fuWhy_sin-dato": "El sitio del Instituto no tiene un periodo de datos para este producto.", "fuWhy_sin-frecuencia": "El sitio no indica una frecuencia fija.",
       fuRule: "Cómo se decide el color", fuRuleTxt: "Verde: el último dato llegó dentro de su frecuencia más un margen (mensual: 4 meses; trimestral: 9½ meses; anual: 3 años), y no falta nada que el calendario oficial prometiera. Amarillo: está atrasado según esa regla o según una fecha ya pasada del calendario oficial. Rojo: atrasado y una ley exige publicarlo (solo con la ley confirmada en su texto). Gris: el Instituto lo marca como descontinuado. Nunca se dice «descontinuado» por cuenta propia.",
-      fuTitle: "Caja de fuentes", fuBoxIntro: "Todas las fuentes de Borinquen en un solo lugar: el inventario del Instituto de Estadísticas y cada documento, página o noticia que cita la app, agrupados por la entidad que los produce. Lo actual también aparece en la ficha de su entidad en Estructura.", fuCited: "Citadas en la app", fuIntl: "Organismos internacionales y academia", fuMedia: "Medios de comunicación", fuOther: "Otras fuentes", fuCitedIn: "Se cita en", fuCitedFilter: "Fuentes de {l}", fuDocType: "Tipo", fuStepDoc: "Fuente", fuLinkNews: "Solo enlace: es una noticia y no se copia, por derechos de autor. Se guarda la dirección y el título.", fuLinkWeb: "Solo enlace: es una página web que puede cambiar. Se guarda la dirección y el título.", fuCopyPend: "La copia de este documento se guardará en la próxima revisión.", "cit_estructura/organigrama": "Organigrama", "cit_estructura/gabinete": "Gabinete", "cit_estructura/cronologia": "Cronología económica", cit_estructura: "Estructura", "cit_gobierno/leyes": "Leyes", "cit_gobierno/votaciones": "Votaciones", "cit_gobierno/ordenes": "Órdenes ejecutivas", "cit_gobierno/legisladores": "Legisladores", "cit_gobierno/gobernantes": "Gobernantes", "cit_gobierno/comisionados": "Comisionados residentes", "cit_gobierno/alcaldias": "Alcaldías", cit_gobierno: "Gobierno",
+      fuTitle: "Caja de fuentes", fuBoxIntro: "Todas las fuentes de Borinquen en un solo lugar: el inventario del Instituto de Estadísticas y cada documento, página o noticia que cita la app, agrupados por la entidad que los produce. Lo actual también aparece en la ficha de su entidad en Estructura.", fuCited: "Citadas en la app", fuIntl: "Organismos internacionales y academia", fuMedia: "Medios de comunicación", fuOther: "Otras fuentes", fuCitedIn: "Se cita en", fuCitedFilter: "Fuentes de {l}", fuDocType: "Tipo", fuStepDoc: "Fuente", fuLinkNews: "Solo enlace: es una noticia y no se copia, por derechos de autor. Se guarda la dirección y el título.", fuLinkWeb: "Solo enlace: es una página web que puede cambiar. Se guarda la dirección y el título.", fuCopyPend: "La copia de este documento se guardará en la próxima revisión.", "cit_estructura/organigrama": "Organigrama", "cit_estructura/gabinete": "Gabinete", "cit_estructura/cronologia": "Cronología económica", cit_estructura: "Estructura", "cit_gobierno/leyes": "Leyes", "cit_gobierno/votaciones": "Votaciones", "cit_gobierno/ordenes": "Órdenes ejecutivas", "cit_gobierno/legisladores": "Legisladores", "cit_gobierno/gobernantes": "Gobernantes", "cit_gobierno/comisionados": "Comisionados residentes", "cit_gobierno/alcaldias": "Alcaldías", "cit_gobierno/reglamentos": "Reglamentos", cit_gobierno: "Gobierno",
       fuQ: "Buscar informe o entidad", fuAll: "Todo", fuNow: "En Estructura", fuArch: "Archivo", fuNoAg: "Sin entidad identificada", fuNoAgNote: "El sitio del Instituto no dice quién produjo estos documentos (casi todos son de su biblioteca virtual). Una propuesta solo se aplica cuando el dueño de Borinquen la revisa.",
       fuProp: "Propuesta por revisar: {a}", fuFed: "Agencias federales", fuMun: "Municipios y entidades municipales", fuPriv: "Entidades privadas", fuPR: "Gobierno de Puerto Rico", fuNoHits: "Nada coincide con la búsqueda.", fuMore: "Ver {n} más",
       fuBack: "Volver", fuEyebrow: "Repertorio de fuentes", fuStepAg: "Entidad", fuStepPr: "Informe", fuStepFi: "Archivos", fuStepCal: "Calendario oficial 2026", fuStepCite: "Lo que usa esta gráfica",
@@ -5593,7 +5736,7 @@ function openHx(kind, from, opts) {
       fuWhy_calendario: "The official calendar promised {p} for {d}, and the latest data on the site is from {u}.", fuWhy_frecuencia: "The latest data is from {u} and it is published {f}.", "fuWhy_al-dia": "The latest data ({u}) arrived within its frequency.",
       fuWhy_descontinuado: "The Institute marks it as discontinued.", "fuWhy_sin-dato": "The Institute's site has no data period for this product.", "fuWhy_sin-frecuencia": "The site gives no fixed frequency.",
       fuRule: "How the color is decided", fuRuleTxt: "Green: the latest data arrived within its frequency plus a margin (monthly: 4 months; quarterly: 9½ months; yearly: 3 years), and nothing the official calendar promised is missing. Yellow: behind schedule by that rule or by a past date in the official calendar. Red: behind schedule and a law requires it (only with the law confirmed in its text). Gray: the Institute marks it as discontinued. We never call something discontinued on our own.",
-      fuTitle: "Source box", fuBoxIntro: "Every Borinquen source in one place: the Statistics Institute inventory and every document, page or news story the app cites, grouped by the entity that produces it. Current items also appear on their entity's page in Structure.", fuCited: "Cited in the app", fuIntl: "International organizations and academia", fuMedia: "News media", fuOther: "Other sources", fuCitedIn: "Cited in", fuCitedFilter: "Sources for {l}", fuDocType: "Type", fuStepDoc: "Source", fuLinkNews: "Link only: it is a news story and is not copied, for copyright reasons. The address and title are kept.", fuLinkWeb: "Link only: it is a web page that may change. The address and title are kept.", fuCopyPend: "A copy of this document will be saved on the next review.", "cit_estructura/organigrama": "Organization chart", "cit_estructura/gabinete": "Cabinet", "cit_estructura/cronologia": "Economic timeline", cit_estructura: "Structure", "cit_gobierno/leyes": "Laws", "cit_gobierno/votaciones": "Votes", "cit_gobierno/ordenes": "Executive orders", "cit_gobierno/legisladores": "Legislators", "cit_gobierno/gobernantes": "Governors", "cit_gobierno/comisionados": "Resident commissioners", "cit_gobierno/alcaldias": "Mayors", cit_gobierno: "Government",
+      fuTitle: "Source box", fuBoxIntro: "Every Borinquen source in one place: the Statistics Institute inventory and every document, page or news story the app cites, grouped by the entity that produces it. Current items also appear on their entity's page in Structure.", fuCited: "Cited in the app", fuIntl: "International organizations and academia", fuMedia: "News media", fuOther: "Other sources", fuCitedIn: "Cited in", fuCitedFilter: "Sources for {l}", fuDocType: "Type", fuStepDoc: "Source", fuLinkNews: "Link only: it is a news story and is not copied, for copyright reasons. The address and title are kept.", fuLinkWeb: "Link only: it is a web page that may change. The address and title are kept.", fuCopyPend: "A copy of this document will be saved on the next review.", "cit_estructura/organigrama": "Organization chart", "cit_estructura/gabinete": "Cabinet", "cit_estructura/cronologia": "Economic timeline", cit_estructura: "Structure", "cit_gobierno/leyes": "Laws", "cit_gobierno/votaciones": "Votes", "cit_gobierno/ordenes": "Executive orders", "cit_gobierno/legisladores": "Legislators", "cit_gobierno/gobernantes": "Governors", "cit_gobierno/comisionados": "Resident commissioners", "cit_gobierno/alcaldias": "Mayors", "cit_gobierno/reglamentos": "Regulations", cit_gobierno: "Government",
       fuQ: "Search report or entity", fuAll: "All", fuNow: "In Structure", fuArch: "Archive", fuNoAg: "No entity identified", fuNoAgNote: "The Institute's site does not say who produced these documents (most are from its virtual library). A proposal only applies after Borinquen's owner reviews it.",
       fuProp: "Proposal to review: {a}", fuFed: "Federal agencies", fuMun: "Municipalities and municipal entities", fuPriv: "Private entities", fuPR: "Government of Puerto Rico", fuNoHits: "Nothing matches the search.", fuMore: "Show {n} more",
       fuBack: "Back", fuEyebrow: "Source directory", fuStepAg: "Entity", fuStepPr: "Report", fuStepFi: "Files", fuStepCal: "Official 2026 calendar", fuStepCite: "What this chart uses",

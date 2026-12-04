@@ -52,7 +52,7 @@ function file(p, d, fecha, nota) {
 
 const INV = ["documentos-leyes-2025.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
   "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json",
-  "documentos-vetos-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json"].filter(usa);
+  "documentos-vetos-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json"].filter(usa);
 INV.forEach(fechas);
 const docs = (f) => usa(f) ? leer(f).documentos : [];
 for (const d of docs("documentos-leyes-2025.json"))
@@ -81,6 +81,10 @@ for (const d of docs("documentos-nombramientos-2025.json"))
 for (const d of docs("documentos-ordenes-ejecutivas.json"))
   file(prod("ordenes-ejecutivas", "Órdenes ejecutivas de los gobernantes (PDF)", "Documento", "fortaleza", ["gobierno/ordenes", "gobierno/gobernantes"],
     "Las firma quien gobierna; las publica el Departamento de Estado."), d, d.fecha, d.numero);
+for (const d of docs("documentos-reglamentos-estado.json"))
+  file(prod("reglamentos-estado", "Reglamentos de las agencias radicados desde 2025 (PDF)", "Documento", "estado", ["gobierno/reglamentos"],
+    "Los redacta cada agencia; los registra y publica el Departamento de Estado (Registro de Reglamentos, Ley 38-2017)."), d, d.radicado,
+    `Reglamento ${d.reglamento}${d.idioma === "en" ? " (inglés)" : ""} · ${d.agencia}`);
 const fotos = (f, id, title, ag, cited) => { for (const d of docs(f)) file(prod(typeof id === "function" ? id(d) : id, typeof title === "function" ? title(d) : title, "Foto oficial", typeof ag === "function" ? ag(d) : ag, cited, "Foto del perfil oficial."), d, null, d.persona); };
 fotos("documentos-fotos-senado.json", "fotos-senado", "Fotos oficiales de los senadores", "sen", ["gobierno/legisladores"]);
 fotos("documentos-fotos-camara.json", "fotos-camara", "Fotos oficiales de los representantes", "cam", ["gobierno/legisladores"]);

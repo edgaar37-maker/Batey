@@ -197,7 +197,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -795,6 +795,42 @@ await ok("cada PDF del trámite de un nombramiento está atado a él, con su fue
 await fails("nadie del público escribe nombramientos", () => as(U, "update public.appointments set status = 'confirmed'"));
 await fails("un estado decidido exige el evento de SUTRA y su fecha", () => owner("update public.appointments set status_es = null, status_on = null where status = 'confirmed' and id = (select min(id) from public.appointments where status = 'confirmed')"), "check");
 
+console.log("\nReglamentos de las agencias (Departamento de Estado)");
+const RG = leerSi("data/fuentes/reglamentos-estado.json"), DRG = leerSi("data/fuentes/documentos-reglamentos-estado.json");
+const RG_ST = { activo: "active", enmendado: "amended", derogado: "repealed" };
+await ok("cada reglamento del registro está en la base con su agencia, su fecha, su estatus literal y la fuente", async () => {
+  if (!RG || RG.reglamentos.length < 9000) throw new Error("se esperaban al menos 9,000 reglamentos en el archivo");
+  const r = (await as(null, `select g.number, g.agency, g.filed_on::text f, g.status, g.status_es, g.pdf_url, g.removed_on::text rm, s.url
+    from public.regulations g join public.sources s on s.id = g.source_id`)).rows;
+  eq(r.length, RG.reglamentos.length, "reglamentos");
+  const by = new Map(r.map((x) => [x.number + "|" + x.agency, x]));
+  const mal = RG.reglamentos.filter((g) => { const x = by.get(g.numero + "|" + g.agencia); return !x || x.f !== (g.radicado || null) || x.status !== (RG_ST[(g.estatus || "").toLowerCase()] || null) ||
+    x.status_es !== (g.estatus || null) || x.pdf_url !== g.pdf || x.rm !== (g.retirado || null) || x.url !== RG.url; });
+  eq(mal.map((g) => g.numero).slice(0, 5), [], "reglamentos que no cuadran con el archivo");
+});
+await ok("la agencia se ata al organigrama solo por nombre igual o revisado a mano", async () => {
+  const rev = JSON.parse(readFileSync(join(root, "data/fuentes/reglamentos-agencias.json"), "utf8")).revisadas;
+  const r = (await as(null, "select agency, org_node from public.regulations where org_node is not null group by agency, org_node")).rows;
+  const ctx = {}; new Function("window", readFileSync(join(root, "data/data.js"), "utf8"))(ctx);
+  const nodes = new Map(ctx.PR_DATA.org.nodes.map((n) => [n.id, n]));
+  const f = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  eq(r.filter((x) => rev[x.agency] !== x.org_node && f(nodes.get(x.org_node)?.es || "") !== f(x.agency)).map((x) => x.agency), [], "agencias atadas sin regla");
+  eq((await as(null, "select org_node from public.regulations where agency = 'Departamento del Trabajo y Recursos Humanos' limit 1")).rows[0].org_node, "trab", "DTRH");
+});
+await ok("cada PDF copiado de un reglamento está atado a él, con su fuente y su huella", async () => {
+  const docs = DRG ? DRG.documentos : [];
+  const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, d.language, s.url, g.number, g.agency from public.regulation_documents d
+    join public.sources s on s.id = d.source_id join public.regulations g on g.id = d.regulation_id`)).rows;
+  eq(r.length, docs.length, "documentos");
+  const by = new Map(r.map((x) => [x.storage_path, x]));
+  eq(docs.filter((d) => { const x = by.get(d.ruta); return !x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.url !== d.url || x.number !== d.reglamento || x.agency !== d.agencia || x.language !== d.idioma; }).map((d) => d.ruta).slice(0, 3), [], "PDF que no cuadran");
+});
+await ok("se busca sin importar acentos ni mayúsculas", async () => {
+  const n = (await as(null, "select count(*)::int n from public.regulations where search like '%educacion%' and agency = 'Departamento de Educación'")).rows[0].n;
+  if (n < 10) throw new Error("búsqueda sin acentos: " + n);
+});
+await fails("nadie del público escribe reglamentos", () => as(U, "update public.regulations set status = 'repealed'"));
+
 console.log("\nRepertorio de fuentes (Instituto de Estadísticas)");
 await ok("el público lee entidades, productos y el calendario oficial", async () => {
   const r = (await as(null, `select (select count(*)::int from public.source_agencies where kind in ('pr', 'federal', 'municipal', 'privado')) a,
@@ -808,8 +844,8 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
       count(*) filter (where a.kind = 'medio' and exists (select 1 from public.source_files f where f.product_id = p.id))::int noticias_copiadas,
       bool_or(p.agency_id = 'ogp' and p.url like '%FY27-Consolidado-por-Agencia%') ogp
     from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  // + la ficha de cada medida de la Cámara y de cada nombramiento en SUTRA (3 dic. 2026)
-  eq(r, { n: 6310, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
+  // + la ficha de cada medida de la Cámara y de cada nombramiento en SUTRA (3 dic. 2026), y el Registro de Reglamentos del Departamento de Estado (4 dic. 2026)
+  eq(r, { n: 6311, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   eq(c, { n: 23, mal: 0 }, "copias de documentos citados");
@@ -850,8 +886,9 @@ await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio c
       count(*) filter (where p.id like 'votaciones-%')::int votaciones,
       bool_and(case when p.id like 'votaciones-senado%' then p.agency_id = 'sen' when p.id like 'votaciones-camara%' then p.agency_id = 'cam' else true end) camaras
     from public.source_files f join public.source_products p on p.id = f.product_id where p.category = 'Documento de la app'`)).rows[0];
-  // + la colección de vetos expresos (56 PDF al crearla), los PDF de las sesiones del Senado (60) y la Cámara (12) y los del trámite de los nombramientos (1,856)
-  eq(r, { n: 3893 + 56 + 72 + 1856, colecciones: 15, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
+  // + la colección de vetos expresos (56 PDF al crearla), los PDF de las sesiones del Senado (60) y la Cámara (12), los del trámite de los nombramientos (1,856)
+  // y los de los reglamentos radicados desde 2025 (216 al crear la colección, 4 dic. 2026)
+  eq(r, { n: 3893 + 56 + 72 + 1856 + 216, colecciones: 16, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

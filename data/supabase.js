@@ -598,6 +598,66 @@
     return datosCache;
   }
 
-  root.BateySupabase = { appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, config: CONFIG };
+  // Reglamentos de las agencias (Registro de Reglamentos del Departamento de Estado; tabla regulations).
+  // o = { q: texto (número, agencia o título; sin importar acentos), status: "active" | "amended" | "repealed" | "all",
+  //       org: id de la entidad del organigrama, limit, offset }. Devuelve { rows, total, from }.
+  // Si la base no responde, lee data/fuentes/reglamentos-estado.json (y su inventario de PDF) y filtra aquí.
+  var REG_SEL = "number,agency,org_node,title,filed_on,filed_text,status,status_es,pdf_url,pdf_en_url,regulation_documents(language,storage_path,bytes,sources(url))";
+  var REG_ST = { activo: "active", enmendado: "amended", derogado: "repealed" };
+  var REG_URL = "http://app.estado.gobierno.pr/ReglamentosOnLine/ReglOnLine.aspx";
+  function regFold(s) { return String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  function regDoc(r, d) {
+    var file = d.storage_path.split("/").pop();
+    return { type: "regulation", title_es: "Reglamento " + r.number + (d.language === "en" ? " (en inglés)" : ""), title_en: "Regulation " + r.number + (d.language === "en" ? " (English)" : " (Spanish)"),
+      date: r.filed_on, file: file, bytes: d.bytes, path: d.storage_path, lang: d.language,
+      url: CONFIG.docs + "/" + d.storage_path.split("/").map(encodeURIComponent).join("/"), original: d.sources && d.sources.url };
+  }
+  function regObj(r) {
+    var docs = (r.regulation_documents || []).map(function (d) { return regDoc(r, d); });
+    return { number: r.number, agency: r.agency, org: r.org_node, title: r.title, filed: r.filed_on, filedText: r.filed_text, status: r.status, statusEs: r.status_es,
+      pdf: r.pdf_url, pdfEn: r.pdf_en_url, doc: docs.filter(function (d) { return d.lang === "es"; })[0] || null, docEn: docs.filter(function (d) { return d.lang === "en"; })[0] || null, source: REG_URL };
+  }
+  var regJson = null;
+  function regFromJson(o, fetchImpl) {
+    if (!regJson) regJson = Promise.all([
+      fetchImpl("data/fuentes/reglamentos-estado.json").then(function (r) { if (!r.ok) throw new Error("reglamentos " + r.status); return r.json(); }),
+      fetchImpl("data/fuentes/documentos-reglamentos-estado.json").then(function (r) { return r.ok ? r.json() : { documentos: [] }; }, function () { return { documentos: [] }; }),
+      fetchImpl("data/fuentes/reglamentos-agencias.json").then(function (r) { return r.ok ? r.json() : { revisadas: {} }; }, function () { return { revisadas: {} }; })
+    ]).then(function (res) {
+      var docs = {}, igual = {}, rev = res[2].revisadas || {};
+      ((root.PR_DATA && root.PR_DATA.org && root.PR_DATA.org.nodes) || []).forEach(function (n) { igual[regFold(n.es)] = n.id; });
+      res[1].documentos.forEach(function (d) { (docs[d.reglamento + "|" + d.agencia] = docs[d.reglamento + "|" + d.agencia] || []).push({ language: d.idioma, storage_path: d.ruta, bytes: d.bytes, sources: { url: d.url } }); });
+      return res[0].reglamentos.filter(function (r) { return !r.retirado; }).map(function (r) {
+        var x = regObj({ number: r.numero, agency: r.agencia, org_node: rev[r.agencia] || igual[regFold(r.agencia)] || null, title: r.titulo, filed_on: r.radicado, filed_text: r.radicado_texto,
+          status: REG_ST[(r.estatus || "").toLowerCase()] || null, status_es: r.estatus || null, pdf_url: r.pdf, pdf_en_url: r.pdf_ingles, regulation_documents: docs[r.numero + "|" + r.agencia] || [] });
+        x.search = regFold(r.numero + " " + r.agencia + " " + r.titulo); return x;
+      }).sort(function (a, b) { return (b.filed || "") < (a.filed || "") ? -1 : (b.filed || "") > (a.filed || "") ? 1 : 0; });
+    }).catch(function (e) { regJson = null; throw e; });
+    return regJson.then(function (all) {
+      var w = regFold(o.q).split(" ").filter(Boolean);
+      var list = all.filter(function (r) {
+        return (!o.status || o.status === "all" || r.status === o.status) && (!o.org || r.org === o.org) && w.every(function (x) { return r.search.indexOf(x) >= 0; });
+      });
+      var off = o.offset || 0;
+      return { rows: list.slice(off, off + (o.limit || 20)), total: list.length, from: "json" };
+    });
+  }
+  function regulations(o, fetchImpl) {
+    o = o || {}; fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var p = ["select=" + REG_SEL, "removed_on=is.null", "order=filed_on.desc.nullslast,id.desc", "limit=" + (o.limit || 20), "offset=" + (o.offset || 0)];
+    if (o.status && o.status !== "all") p.push("status=eq." + encodeURIComponent(o.status));
+    if (o.org) p.push("org_node=eq." + encodeURIComponent(o.org));
+    var w = regFold(o.q).split(" ").filter(Boolean);
+    if (w.length) p.push("and=(" + w.map(function (x) { return "search.ilike.*" + encodeURIComponent(x) + "*"; }).join(",") + ")");
+    return fetchImpl(CONFIG.url + "/rest/v1/regulations?" + p.join("&"), { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("Supabase " + r.status + " en regulations");
+        var cr = /\/(\d+)$/.exec(r.headers.get("Content-Range") || "");
+        return r.json().then(function (rows) { return { rows: rows.map(regObj), total: cr ? +cr[1] : rows.length, from: "db" }; });
+      })
+      .catch(function () { return regFromJson(o, fetchImpl); });
+  }
+
+  root.BateySupabase = { appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

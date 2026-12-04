@@ -1,0 +1,1957 @@
+{
+ "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
+ "consultado": "2026-12-04T03:08:18Z",
+ "nota": "PDF de cada reglamento radicado desde 2025-01-01, tal como lo publica el registro oficial, con su huella SHA-256.",
+ "documentos": [
+  {
+   "reglamento": "9638",
+   "agencia": "Autoridad Metropolitana de Autobuses",
+   "radicado": "2025-01-07",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9638ING.pdf",
+   "ruta": "reglamentos-estado/9638-ingles.pdf",
+   "sha256": "f8a7b59a34f7dbe0d00b56783867c138136dec4b8be1fb802a93240d546ef987",
+   "bytes": 14579049
+  },
+  {
+   "reglamento": "9638",
+   "agencia": "Autoridad Metropolitana de Autobuses",
+   "radicado": "2025-01-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9638.pdf",
+   "ruta": "reglamentos-estado/9638.pdf",
+   "sha256": "4abad7a301ef3b726bb7c1d1f6289e1c1a242cd624c6bf4134bd5b4f0b9305b8",
+   "bytes": 15918155
+  },
+  {
+   "reglamento": "9639",
+   "agencia": "Junta de Retiro del Gobierno de Puerto Rico",
+   "radicado": "2025-01-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9639.pdf",
+   "ruta": "reglamentos-estado/9639.pdf",
+   "sha256": "97c2795a5e3382500ea4b0a36f792b9e3259affa898b0324ad57bfb177573e9f",
+   "bytes": 4319439
+  },
+  {
+   "reglamento": "9640",
+   "agencia": "Departamento de Agricultura",
+   "radicado": "2025-01-07",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9640ING.pdf",
+   "ruta": "reglamentos-estado/9640-ingles.pdf",
+   "sha256": "149e283e217eac55d181fca3cddca3c9cbb18c48ae15280885eb6d4be5a6a497",
+   "bytes": 4850728
+  },
+  {
+   "reglamento": "9640",
+   "agencia": "Departamento de Agricultura",
+   "radicado": "2025-01-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9640.pdf",
+   "ruta": "reglamentos-estado/9640.pdf",
+   "sha256": "a0cff8370ecb087d800ddf2d22433fbe84eeb298d3a7b0f756fe29366f66cf23",
+   "bytes": 5287997
+  },
+  {
+   "reglamento": "9641",
+   "agencia": "Oficina de Ética Gubernamental",
+   "radicado": "2025-01-07",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9641ING.pdf",
+   "ruta": "reglamentos-estado/9641-ingles.pdf",
+   "sha256": "4532d74b70b54edc6f2a6e5e4c0149ec73b9a3a129b204e4fd1bd70834c68c05",
+   "bytes": 4174208
+  },
+  {
+   "reglamento": "9641",
+   "agencia": "Oficina de Ética Gubernamental",
+   "radicado": "2025-01-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9641.pdf",
+   "ruta": "reglamentos-estado/9641.pdf",
+   "sha256": "b9d20e43397bf21ed4843067480c452b7d3264a3e510f1831fd7918dd558ca26",
+   "bytes": 2775882
+  },
+  {
+   "reglamento": "9642",
+   "agencia": "Oficina de Ética Gubernamental",
+   "radicado": "2025-01-07",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9642ING.pdf",
+   "ruta": "reglamentos-estado/9642-ingles.pdf",
+   "sha256": "d3c3b52b215b422355eb9f232e59f9f667a4d5882ed135140b00f696faf7a2e9",
+   "bytes": 2268346
+  },
+  {
+   "reglamento": "9642",
+   "agencia": "Oficina de Ética Gubernamental",
+   "radicado": "2025-01-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9642.pdf",
+   "ruta": "reglamentos-estado/9642.pdf",
+   "sha256": "4d8707c3b63eb97176a9eaa591425921e8395da83c9b05a1a1651bc12b30bb0c",
+   "bytes": 2142491
+  },
+  {
+   "reglamento": "9643",
+   "agencia": "Autoridad de Asesoria Financiera y Agencia Fiscal de PR",
+   "radicado": "2025-01-07",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9643ING.pdf",
+   "ruta": "reglamentos-estado/9643-ingles.pdf",
+   "sha256": "b15b9067aebde07dc60920953a990ae6efaa10588cf5c59bb26f9a6e2d5693e2",
+   "bytes": 4720714
+  },
+  {
+   "reglamento": "9643",
+   "agencia": "Autoridad de Asesoria Financiera y Agencia Fiscal de PR",
+   "radicado": "2025-01-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9643.pdf",
+   "ruta": "reglamentos-estado/9643.pdf",
+   "sha256": "0fd15b1ff522ac3acb6ef6ad75e2f1b1c95dc810181225d2a0786d1babe1546c",
+   "bytes": 5140552
+  },
+  {
+   "reglamento": "9644",
+   "agencia": "Departamento de Desarrollo Económico y Comercio",
+   "radicado": "2025-01-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9644.pdf",
+   "ruta": "reglamentos-estado/9644.pdf",
+   "sha256": "7c3a4ab99d3b7575e9c56982f8aff9e9cf3f65619dc680f89b32d3e414ee1794",
+   "bytes": 3370010
+  },
+  {
+   "reglamento": "9645",
+   "agencia": "Corporación del Proyecto del Caño Martín Peña",
+   "radicado": "2025-01-07",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9645ING.pdf",
+   "ruta": "reglamentos-estado/9645-ingles.pdf",
+   "sha256": "47ece44b63abdcfc0b46347f47f5989ce062994061bb7989ab08ac5ead38774e",
+   "bytes": 3264292
+  },
+  {
+   "reglamento": "9645",
+   "agencia": "Corporación del Proyecto del Caño Martín Peña",
+   "radicado": "2025-01-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9645.pdf",
+   "ruta": "reglamentos-estado/9645.pdf",
+   "sha256": "d61fc19d59efb08b18b37bd5c176725bdf4559909fd6a07138427f39170b1b7e",
+   "bytes": 3645516
+  },
+  {
+   "reglamento": "9646",
+   "agencia": "Corp. de Puerto Rico para la Difusión Pública",
+   "radicado": "2025-01-14",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9646ING.pdf",
+   "ruta": "reglamentos-estado/9646-ingles.pdf",
+   "sha256": "1dcadfba5597479b08c50dcba824c060679452822992833de8e44aa87e8a4849",
+   "bytes": 1357630
+  },
+  {
+   "reglamento": "9646",
+   "agencia": "Corp. de Puerto Rico para la Difusión Pública",
+   "radicado": "2025-01-14",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9646.pdf",
+   "ruta": "reglamentos-estado/9646.pdf",
+   "sha256": "04c248de889741b0c4eae3fb57747f24e8579b5c5c2ba702cbcbf6787b87563e",
+   "bytes": 1111289
+  },
+  {
+   "reglamento": "9647",
+   "agencia": "Comisión de Juegos del Gobierno de Puerto Rico",
+   "radicado": "2025-01-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9647.pdf",
+   "ruta": "reglamentos-estado/9647.pdf",
+   "sha256": "daf3c9dc998ab94093f22f7a5f75eb06f8b2391e97bcbe8a27cb9e361a5accb8",
+   "bytes": 2755941
+  },
+  {
+   "reglamento": "9648",
+   "agencia": "Oficina del Contralor",
+   "radicado": "2025-01-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9648.pdf",
+   "ruta": "reglamentos-estado/9648.pdf",
+   "sha256": "31c4d0f8c77be504a01b7e9f7a23c5448c60a99f7d035a785708a76a77f4ccab",
+   "bytes": 8999483
+  },
+  {
+   "reglamento": "9649",
+   "agencia": "Junta de Planificación de PR",
+   "radicado": "2025-01-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9649.pdf",
+   "ruta": "reglamentos-estado/9649.pdf",
+   "sha256": "4d94ecdaa8ce31845ed3ba427351f0bb18eb5c079eeffe5c15484a7a2eac4f91",
+   "bytes": 5886935
+  },
+  {
+   "reglamento": "9650",
+   "agencia": "Departamento de Salud",
+   "radicado": "2025-01-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9650.pdf",
+   "ruta": "reglamentos-estado/9650.pdf",
+   "sha256": "dcf543ac214c381c12c791a52467e73cdb4a66084c483f43d935aaa6e7467c5a",
+   "bytes": 2373290
+  },
+  {
+   "reglamento": "9651",
+   "agencia": "Departamento de Salud",
+   "radicado": "2025-01-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9651.pdf",
+   "ruta": "reglamentos-estado/9651.pdf",
+   "sha256": "44d660947ec682a9f74d13a3eaea9cc560580f427295b19e4d85d62c334e803f",
+   "bytes": 1956058
+  },
+  {
+   "reglamento": "9652",
+   "agencia": "Autoridad de Transporte Integrado de PR",
+   "radicado": "2025-01-29",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9652.pdf",
+   "ruta": "reglamentos-estado/9652.pdf",
+   "sha256": "310f8a3f772b9d16896e2a333717bf0fd29a0a8153eb204c9f84db33df048a6f",
+   "bytes": 873527
+  },
+  {
+   "reglamento": "9653",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2025-02-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9653.pdf",
+   "ruta": "reglamentos-estado/9653.pdf",
+   "sha256": "b0cbadf2eb43c5dc8f261d264d047079deb78cd5dc78627e8ede932317bbd272",
+   "bytes": 2256152
+  },
+  {
+   "reglamento": "9654",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2025-02-12",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9654.pdf",
+   "ruta": "reglamentos-estado/9654.pdf",
+   "sha256": "a84e06c95d81788fe4dd985c5a034e9772ec08a27a3546a7138837eeda17e4fd",
+   "bytes": 2242214
+  },
+  {
+   "reglamento": "9655",
+   "agencia": "Oficina del Contralor",
+   "radicado": "2025-02-24",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9655.pdf",
+   "ruta": "reglamentos-estado/9655.pdf",
+   "sha256": "ffa9334aead6b9cb54dae6f2e3e187b1597db8f7e286f366f02f50950649072f",
+   "bytes": 9109037
+  },
+  {
+   "reglamento": "9656",
+   "agencia": "Oficina del Contralor",
+   "radicado": "2025-02-24",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9656.pdf",
+   "ruta": "reglamentos-estado/9656.pdf",
+   "sha256": "1941dbde5f75cf6b4ffe3fc683685546cd53cb2939d9d31b744c6a6be50e3741",
+   "bytes": 2119789
+  },
+  {
+   "reglamento": "9657",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2025-02-27",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9657.pdf",
+   "ruta": "reglamentos-estado/9657.pdf",
+   "sha256": "c0cc8611b41dd18a19e4993c3bcba10df277c5dc4b6441a7ca29910eb80ad51d",
+   "bytes": 1493905
+  },
+  {
+   "reglamento": "9658",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2025-02-27",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9658.pdf",
+   "ruta": "reglamentos-estado/9658.pdf",
+   "sha256": "0315dcf5373bb59458b54b1935811d9dda5da06bfe6a0ffba52d0e50aac91613",
+   "bytes": 27155303
+  },
+  {
+   "reglamento": "9659",
+   "agencia": "Administración de Servicios Generales",
+   "radicado": "2025-03-06",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9659ING.pdf",
+   "ruta": "reglamentos-estado/9659-ingles.pdf",
+   "sha256": "b1b2919f2b2a101950219ff1642a5864a0e69559718a1add166a24dd5d115dd0",
+   "bytes": 1524327
+  },
+  {
+   "reglamento": "9659",
+   "agencia": "Administración de Servicios Generales",
+   "radicado": "2025-03-06",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9659.pdf",
+   "ruta": "reglamentos-estado/9659.pdf",
+   "sha256": "cd66df5c0fc5a9dce8103a0f6d1c4200539873f85046ee9d47eee29ee75e8230",
+   "bytes": 1563208
+  },
+  {
+   "reglamento": "9660",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-03-17",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9660ING.pdf",
+   "ruta": "reglamentos-estado/9660-ingles.pdf",
+   "sha256": "cbce4e553e5e5386f38374fac239fc9ba17f664b5b267c358101958ffc71f5b0",
+   "bytes": 2966384
+  },
+  {
+   "reglamento": "9660",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-03-17",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9660.pdf",
+   "ruta": "reglamentos-estado/9660.pdf",
+   "sha256": "020df6622cf552f940f2476e40e4589f62b6a47a83d355f5700c971e06a7f188",
+   "bytes": 2884082
+  },
+  {
+   "reglamento": "9661",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-03-17",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9661ING.pdf",
+   "ruta": "reglamentos-estado/9661-ingles.pdf",
+   "sha256": "e02794fce555fe8873afa10ff19ee9a7dbb6af6dccb3e48dd51938cfc447aabe",
+   "bytes": 4365049
+  },
+  {
+   "reglamento": "9661",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-03-17",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9661.pdf",
+   "ruta": "reglamentos-estado/9661.pdf",
+   "sha256": "26d5cadb3745da5649cf4164731fbd05be1b062c4bb564954477c5099cb2205c",
+   "bytes": 5282745
+  },
+  {
+   "reglamento": "9662",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-03-17",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9662ING.pdf",
+   "ruta": "reglamentos-estado/9662-ingles.pdf",
+   "sha256": "19846b81476e0b145a1f0175168c179ee9b41cdddaebd5842a006b36ce1ee367",
+   "bytes": 4607234
+  },
+  {
+   "reglamento": "9662",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-03-17",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9662.pdf",
+   "ruta": "reglamentos-estado/9662.pdf",
+   "sha256": "6411c3d04a8a0779dabbf9b9cc39efc51f365a3690a4fe511c3bb8d75dee5f87",
+   "bytes": 5630881
+  },
+  {
+   "reglamento": "9663",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-03-17",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9663ING.pdf",
+   "ruta": "reglamentos-estado/9663-ingles.pdf",
+   "sha256": "509933a211fde7e685afc7f6f649db1b8613e1479c58d2bb9382f9b521b6ddd5",
+   "bytes": 7591309
+  },
+  {
+   "reglamento": "9663",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-03-17",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9663.pdf",
+   "ruta": "reglamentos-estado/9663.pdf",
+   "sha256": "2b065c30163a4a96824316c4e855b562e55ae23d618e9b680f4b3b09109a48cf",
+   "bytes": 8252848
+  },
+  {
+   "reglamento": "9664",
+   "agencia": "Centro de Recaudación de Ingresos Municipales",
+   "radicado": "2025-03-19",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9664ING.pdf",
+   "ruta": "reglamentos-estado/9664-ingles.pdf",
+   "sha256": "c20600aef0151f45f2d947e1ff7ab364b8fbf1229495e7efb25e06994985fa4b",
+   "bytes": 1866591
+  },
+  {
+   "reglamento": "9664",
+   "agencia": "Centro de Recaudación de Ingresos Municipales",
+   "radicado": "2025-03-19",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9664.pdf",
+   "ruta": "reglamentos-estado/9664.pdf",
+   "sha256": "f5d41303ef29d7f63a02a8df1dea7ccc09d0555f3f9020689d92263f2548657a",
+   "bytes": 12996715
+  },
+  {
+   "reglamento": "9665",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2025-03-27",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9665.pdf",
+   "ruta": "reglamentos-estado/9665.pdf",
+   "sha256": "7b8b9649640dbe1f3b91043fa08d39249985648abc2d2141d0adf19f5445295f",
+   "bytes": 7880118
+  },
+  {
+   "reglamento": "9666",
+   "agencia": "Departamento de Transportación y Obras Públicas",
+   "radicado": "2025-04-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9666.pdf",
+   "ruta": "reglamentos-estado/9666.pdf",
+   "sha256": "5ba5d3e933a4d87ec6a77a16ac7a77be255d836b733713a3ddc5b0e1ed689eb2",
+   "bytes": 3968545
+  },
+  {
+   "reglamento": "9667",
+   "agencia": "Administración de Vivienda Pública",
+   "radicado": "2025-04-10",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9667ING.pdf",
+   "ruta": "reglamentos-estado/9667-ingles.pdf",
+   "sha256": "42e569b40f41d0c7ef87e2798dd729d79a1da3da7f12def6dc5fa5e799f277bc",
+   "bytes": 13803781
+  },
+  {
+   "reglamento": "9667",
+   "agencia": "Administración de Vivienda Pública",
+   "radicado": "2025-04-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9667.pdf",
+   "ruta": "reglamentos-estado/9667.pdf",
+   "sha256": "c49e098317d3e92cda8622a5da89ce1673e48fc5afa17b411c0c68fd4ee51df9",
+   "bytes": 16249884
+  },
+  {
+   "reglamento": "9668",
+   "agencia": "Autoridad de Carreteras y Transportación",
+   "radicado": "2025-04-14",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9668.pdf",
+   "ruta": "reglamentos-estado/9668.pdf",
+   "sha256": "d28fbc0e1de1606d013773f5b0d8ebb2e871a57a3120084c68849ef33736c34a",
+   "bytes": 24538801
+  },
+  {
+   "reglamento": "9669",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2025-04-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9669.pdf",
+   "ruta": "reglamentos-estado/9669.pdf",
+   "sha256": "e67d45f74108554554f216f8d64de53e75a3cc2226fe8ca83d906faf0c3d514f",
+   "bytes": 640316
+  },
+  {
+   "reglamento": "9670",
+   "agencia": "Autoridad de Carreteras y Transportación",
+   "radicado": "2025-05-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9670.pdf",
+   "ruta": "reglamentos-estado/9670.pdf",
+   "sha256": "0c520f40c35e66ad741fdc6431ef19b26b500b341fae950e0009fc93ef98ce1c",
+   "bytes": 5018244
+  },
+  {
+   "reglamento": "9671",
+   "agencia": "Centro de Diabetes para Puerto Rico",
+   "radicado": "2025-06-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9671.pdf",
+   "ruta": "reglamentos-estado/9671.pdf",
+   "sha256": "edd2da33a1b96bb8411598fdc4dfe3203777a4d6abfca03d14d93d25fc21f696",
+   "bytes": 4203426
+  },
+  {
+   "reglamento": "9672",
+   "agencia": "Autoridad de Edificios Públicos",
+   "radicado": "2025-06-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9672.pdf",
+   "ruta": "reglamentos-estado/9672.pdf",
+   "sha256": "9fe763221e6d3cfc27726e70d9f25b8215f28ed7e9a730a90ecb9e0b6b018a2c",
+   "bytes": 20147307
+  },
+  {
+   "reglamento": "9673",
+   "agencia": "Junta Reglamentadora de Servicio Público",
+   "radicado": "2025-06-12",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9673ING.pdf",
+   "ruta": "reglamentos-estado/9673-ingles.pdf",
+   "sha256": "221531493b808b048cfac3ee752ca513677497840c4b1e26dbd2d42894be8f2d",
+   "bytes": 27225868
+  },
+  {
+   "reglamento": "9673",
+   "agencia": "Junta Reglamentadora de Servicio Público",
+   "radicado": "2025-06-12",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9673.pdf",
+   "ruta": "reglamentos-estado/9673.pdf",
+   "sha256": "e1b738a357518729667db763ff9e5cd41aa15e532fafb9e46b7c4073c5510d5c",
+   "bytes": 1541045
+  },
+  {
+   "reglamento": "9674",
+   "agencia": "Corporación Pública para la Supervisión y Seguro",
+   "radicado": "2025-06-18",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9674.pdf",
+   "ruta": "reglamentos-estado/9674.pdf",
+   "sha256": "2df605bc5e4ca3d36746250feb7195c4ced60db93ff6c7b114a5711b01ef0097",
+   "bytes": 16804745
+  },
+  {
+   "reglamento": "9675",
+   "agencia": "Departamento de Educación",
+   "radicado": "2025-06-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9675.pdf",
+   "ruta": "reglamentos-estado/9675.pdf",
+   "sha256": "ad1e1c32f689aa8bf72abd0fa648f4f6c941ca6571e11d5cdef6ea65d96cb6ce",
+   "bytes": 12016801
+  },
+  {
+   "reglamento": "9676",
+   "agencia": "Oficina del Inspector General de Puerto Rico",
+   "radicado": "2025-06-26",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9676ING.pdf",
+   "ruta": "reglamentos-estado/9676-ingles.pdf",
+   "sha256": "6c4e87badf90043a66f8e81aeea7d78d4408a3860787d79313554eb8f6c48776",
+   "bytes": 2893818
+  },
+  {
+   "reglamento": "9676",
+   "agencia": "Oficina del Inspector General de Puerto Rico",
+   "radicado": "2025-06-26",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9676.pdf",
+   "ruta": "reglamentos-estado/9676.pdf",
+   "sha256": "f6ce63d58ecc12f246f62cb9de5e008e1437d30aeaea79ce6e6e5015fb6ab098",
+   "bytes": 3199590
+  },
+  {
+   "reglamento": "9677",
+   "agencia": "Departamento de Recursos Naturales y Ambientales",
+   "radicado": "2025-06-27",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9677ING.pdf",
+   "ruta": "reglamentos-estado/9677-ingles.pdf",
+   "sha256": "6094958d3dd78008cca480a2f7801d46bb9383b55a7e1000cba0d96a8171f29e",
+   "bytes": 2535042
+  },
+  {
+   "reglamento": "9677",
+   "agencia": "Departamento de Recursos Naturales y Ambientales",
+   "radicado": "2025-06-27",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9677.pdf",
+   "ruta": "reglamentos-estado/9677.pdf",
+   "sha256": "ecc508691b7739a710af424c6b3e105b71baec10cca5565081d092c2415625c2",
+   "bytes": 2816980
+  },
+  {
+   "reglamento": "9678",
+   "agencia": "Departamento de Estado",
+   "radicado": "2025-07-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9678.pdf",
+   "ruta": "reglamentos-estado/9678.pdf",
+   "sha256": "be2b77ac1ae5645a1a14415a55a22c572f16ca9142a7629d9988690e64058f50",
+   "bytes": 1396187
+  },
+  {
+   "reglamento": "9679",
+   "agencia": "Corp. para la Supervisión y Seguros de Cooperativa",
+   "radicado": "2025-07-21",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9679.pdf",
+   "ruta": "reglamentos-estado/9679.pdf",
+   "sha256": "de7143106b9f115688ef58b3d611cabb9273cdc8ac65d7abb14d30f60bb296ae",
+   "bytes": 19356129
+  },
+  {
+   "reglamento": "9680",
+   "agencia": "Ofic. del Comisionado de Instituciones Financieras",
+   "radicado": "2025-07-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9680.pdf",
+   "ruta": "reglamentos-estado/9680.pdf",
+   "sha256": "3d0183a9bee21e4b49cfc59094ca66da0590259053e4b697325ba71a30f18021",
+   "bytes": 2357946
+  },
+  {
+   "reglamento": "9681",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-08-06",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9681ING.pdf",
+   "ruta": "reglamentos-estado/9681-ingles.pdf",
+   "sha256": "4f4c4e8d20117a5dd53edfd64611a76203f6534308ee61b4e52878fc14ff1e1c",
+   "bytes": 16439910
+  },
+  {
+   "reglamento": "9681",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-08-06",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9681.pdf",
+   "ruta": "reglamentos-estado/9681.pdf",
+   "sha256": "4fcb5871114393ab69b519a3ff1d7f7a4ba32f0c6b0256d2657548e83177954f",
+   "bytes": 12150634
+  },
+  {
+   "reglamento": "9682",
+   "agencia": "Autoridad de Transporte Integrado de PR",
+   "radicado": "2025-08-06",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9682ING.pdf",
+   "ruta": "reglamentos-estado/9682-ingles.pdf",
+   "sha256": "c226842f3de7cf5a7b0639eb28c37b71c4e6399af47e9ae29789f7d1b206325b",
+   "bytes": 5990196
+  },
+  {
+   "reglamento": "9682",
+   "agencia": "Autoridad de Transporte Integrado de PR",
+   "radicado": "2025-08-06",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9682.pdf",
+   "ruta": "reglamentos-estado/9682.pdf",
+   "sha256": "f3d75f0e5b72804b2c00433b76f8ee0e690b49439fc761c297ef58a5749aa9ea",
+   "bytes": 8821484
+  },
+  {
+   "reglamento": "9683",
+   "agencia": "Ofic. del Comisionado de Instituciones Financieras",
+   "radicado": "2025-08-08",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9683.pdf",
+   "ruta": "reglamentos-estado/9683.pdf",
+   "sha256": "fdb1f4d5bb24d01d7e3a727d794ff2cd8aa7a1da63c1bcf701c26d079ccdac5b",
+   "bytes": 6854611
+  },
+  {
+   "reglamento": "9684",
+   "agencia": "Junta de Libertad Bajo Palabra",
+   "radicado": "2025-08-08",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9684.pdf",
+   "ruta": "reglamentos-estado/9684.pdf",
+   "sha256": "854105dd6bba9971d92da7e3eb0b48ebd69701f29fbc081ea059e4418298a29d",
+   "bytes": 2489842
+  },
+  {
+   "reglamento": "9685",
+   "agencia": "Departamento de Salud",
+   "radicado": "2025-08-15",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9685.pdf",
+   "ruta": "reglamentos-estado/9685.pdf",
+   "sha256": "4b2f1e68d40d0e63bbd149b1d1c2c468bd8960d75e8afb1eca4e383cf38b8147",
+   "bytes": 1241287
+  },
+  {
+   "reglamento": "9686",
+   "agencia": "Administración de Servicios Generales",
+   "radicado": "2025-08-18",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9686.pdf",
+   "ruta": "reglamentos-estado/9686.pdf",
+   "sha256": "cd714168974f75b8dbd958560004d1f042e00e06a85083e8178dbbf9691ad6a3",
+   "bytes": 6509755
+  },
+  {
+   "reglamento": "9687",
+   "agencia": "Administración de Servicios Generales",
+   "radicado": "2025-08-18",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9687.pdf",
+   "ruta": "reglamentos-estado/9687.pdf",
+   "sha256": "b5e8b67645b4d8d444cc574ba0a894668984f0a5cd52c1d34b5b6b213d032cde",
+   "bytes": 4939603
+  },
+  {
+   "reglamento": "9688",
+   "agencia": "Autoridad de los Puertos",
+   "radicado": "2025-09-03",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9688.pdf",
+   "ruta": "reglamentos-estado/9688.pdf",
+   "sha256": "5ca1e208f157f167fcbf6c7fa4638b06d63b0645a319d4959680bd266e019a0b",
+   "bytes": 23871227
+  },
+  {
+   "reglamento": "9689",
+   "agencia": "Junta de Relaciones del Trabajo",
+   "radicado": "2025-09-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9689.pdf",
+   "ruta": "reglamentos-estado/9689.pdf",
+   "sha256": "c01e45f713df166718702bbcab40da858da17317b228ba1ca23c1c2e48896593",
+   "bytes": 17733746
+  },
+  {
+   "reglamento": "9690",
+   "agencia": "Departamento de Salud",
+   "radicado": "2025-09-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9690.pdf",
+   "ruta": "reglamentos-estado/9690.pdf",
+   "sha256": "79ffdb78cb66f23de28dbd89f5bab1569cf8de2d9b9e89e5cc7851531d34e698",
+   "bytes": 2814397
+  },
+  {
+   "reglamento": "9691",
+   "agencia": "Departamento de Salud",
+   "radicado": "2025-09-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9691.pdf",
+   "ruta": "reglamentos-estado/9691.pdf",
+   "sha256": "b9909d0ff39f54789cd50c35c639c3981a520475ebb5274e9ea7bbea9e3d0287",
+   "bytes": 1405718
+  },
+  {
+   "reglamento": "9692",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-09-10",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9692ING.pdf",
+   "ruta": "reglamentos-estado/9692-ingles.pdf",
+   "sha256": "47d7daf4640dec2de100f345aa2795863ff55d4c0c790b98766e6ccee3984462",
+   "bytes": 8806928
+  },
+  {
+   "reglamento": "9692",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-09-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9692.pdf",
+   "ruta": "reglamentos-estado/9692.pdf",
+   "sha256": "e51a2d8251fdd5a2b11b478551da340e241fc480e554a245bbe50c41fd097421",
+   "bytes": 8570637
+  },
+  {
+   "reglamento": "9693",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-09-10",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9693ING.pdf",
+   "ruta": "reglamentos-estado/9693-ingles.pdf",
+   "sha256": "84805a04918a5f756e380ec882ccc82fffda07896b310a8e648640d80dfbbf4b",
+   "bytes": 7399934
+  },
+  {
+   "reglamento": "9693",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2025-09-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9693.pdf",
+   "ruta": "reglamentos-estado/9693.pdf",
+   "sha256": "6453c87198b85691b768078d7c62671c31f210c96b40ff3501efca77108258fe",
+   "bytes": 7906458
+  },
+  {
+   "reglamento": "9694",
+   "agencia": "Compañía de Fomento Industrial",
+   "radicado": "2025-09-16",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9694.pdf",
+   "ruta": "reglamentos-estado/9694.pdf",
+   "sha256": "4a447a7c75c85ecd44aad5b4bd95ff59a3232f45afda985346c55a129c132423",
+   "bytes": 4638783
+  },
+  {
+   "reglamento": "9695",
+   "agencia": "Departamento de Desarrollo Económico y Comercio",
+   "radicado": "2025-09-16",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9695.pdf",
+   "ruta": "reglamentos-estado/9695.pdf",
+   "sha256": "e40a596b6dedb335934977bdb05171f27c4ef5836bd6f266e41467d9532e698a",
+   "bytes": 6190877
+  },
+  {
+   "reglamento": "9696",
+   "agencia": "Departamento de Hacienda",
+   "radicado": "2025-09-19",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9696.pdf",
+   "ruta": "reglamentos-estado/9696.pdf",
+   "sha256": "8a7062fa6825e7438785e87652582984d97d9a0877e06a1aeca174c33d9edef1",
+   "bytes": 21118575
+  },
+  {
+   "reglamento": "9697",
+   "agencia": "Comisión Apelativa del Servicio Público",
+   "radicado": "2025-09-19",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9697.pdf",
+   "ruta": "reglamentos-estado/9697.pdf",
+   "sha256": "45b6c697ff8246989bc697aa019932b06acd810d959ab308cfdc47e4ef9b9f24",
+   "bytes": 4926861
+  },
+  {
+   "reglamento": "9698",
+   "agencia": "Ofic. del Comisionado de Instituciones Financieras",
+   "radicado": "2025-09-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9698.pdf",
+   "ruta": "reglamentos-estado/9698.pdf",
+   "sha256": "52e0031eca526d1def58c3a8931b07c3d80cf236f532af7df5e0ed63de71b6ea",
+   "bytes": 4951512
+  },
+  {
+   "reglamento": "9699",
+   "agencia": "Autoridad para el Financiamiento de la Vivienda",
+   "radicado": "2025-09-24",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9699.pdf",
+   "ruta": "reglamentos-estado/9699.pdf",
+   "sha256": "827434ff0d607346fe8e65c2b12f5f8233623f960c30a0d3863d65c72ad5abc4",
+   "bytes": 1874992
+  },
+  {
+   "reglamento": "9700",
+   "agencia": "Oficina del Contralor",
+   "radicado": "2025-09-24",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9700.pdf",
+   "ruta": "reglamentos-estado/9700.pdf",
+   "sha256": "ccf6e89a2d00b898ee15d13e1f4017f1d6539617a02780668529b3538bdae3b4",
+   "bytes": 6247950
+  },
+  {
+   "reglamento": "9701",
+   "agencia": "Oficina de Gerencia y Presupuesto",
+   "radicado": "2025-09-26",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9701.pdf",
+   "ruta": "reglamentos-estado/9701.pdf",
+   "sha256": "a8c73ab8f6ea1f28260d793613e9052c81442ce8663ec16895aa623d87478ed8",
+   "bytes": 1856255
+  },
+  {
+   "reglamento": "9702",
+   "agencia": "Departamento de Salud",
+   "radicado": "2025-10-01",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9702.pdf",
+   "ruta": "reglamentos-estado/9702.pdf",
+   "sha256": "6d05197a59004e960c438f1fcffac148aa5a3c6007a70ca9ffe34ff2856e550b",
+   "bytes": 2900929
+  },
+  {
+   "reglamento": "9703",
+   "agencia": "Departamento de Salud",
+   "radicado": "2025-10-06",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9703.pdf",
+   "ruta": "reglamentos-estado/9703.pdf",
+   "sha256": "7d73c9006cb42e7fb4689c308d71414e00f294a867d87a90673d81516157d357",
+   "bytes": 6610032
+  },
+  {
+   "reglamento": "9705",
+   "agencia": "Departamento de Educación",
+   "radicado": "2025-10-06",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9705.pdf",
+   "ruta": "reglamentos-estado/9705.pdf",
+   "sha256": "0d3243690aeb343da4e4e7184c277a7f6dac11a81346b107bcc21d1574293c11",
+   "bytes": 3574223
+  },
+  {
+   "reglamento": "9704",
+   "agencia": "Autoridad de Asesoria Financiera y Agencia Fiscal de PR",
+   "radicado": "2025-10-08",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9704ING.pdf",
+   "ruta": "reglamentos-estado/9704-ingles.pdf",
+   "sha256": "d365f10570cd2e43bf809dd4635a9ea680265e64072979aefc34d4dddb9add4a",
+   "bytes": 3444508
+  },
+  {
+   "reglamento": "9704",
+   "agencia": "Autoridad de Asesoria Financiera y Agencia Fiscal de PR",
+   "radicado": "2025-10-08",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9704.pdf",
+   "ruta": "reglamentos-estado/9704.pdf",
+   "sha256": "832fa92170604f01dfbc01d9a3b94f3608369766b0e6bc60bc26b29e1a8413f3",
+   "bytes": 3818024
+  },
+  {
+   "reglamento": "9706",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2025-10-16",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9706.pdf",
+   "ruta": "reglamentos-estado/9706.pdf",
+   "sha256": "fd13d5865e8e7ad33faf543e2587eca1bec09b9ddce9f5839d6e926ad29c13cb",
+   "bytes": 2181643
+  },
+  {
+   "reglamento": "9707",
+   "agencia": "Corporación Pública para la Supervisión y Seguro",
+   "radicado": "2025-10-17",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9707.pdf",
+   "ruta": "reglamentos-estado/9707.pdf",
+   "sha256": "7de99373650b986825ef7cb5d079e41c9bca06a0067b3a10a19689d93443d157",
+   "bytes": 2755757
+  },
+  {
+   "reglamento": "9708",
+   "agencia": "Corp. para la Supervisión y Seguros de Cooperativa",
+   "radicado": "2025-10-17",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9708.pdf",
+   "ruta": "reglamentos-estado/9708.pdf",
+   "sha256": "d565fcf199f51417ebdb0184830737cec7ee18643d0dd3124e5a0ca2dae98d4b",
+   "bytes": 7649751
+  },
+  {
+   "reglamento": "9709",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2025-10-17",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9709.pdf",
+   "ruta": "reglamentos-estado/9709.pdf",
+   "sha256": "596f1f9e826d071bb38f813d7ad0a6b0901348db34faa1ac85ae50d4055e1ec0",
+   "bytes": 1794520
+  },
+  {
+   "reglamento": "9710",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2025-10-17",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9710.pdf",
+   "ruta": "reglamentos-estado/9710.pdf",
+   "sha256": "562b790f27e331e337b22dca8503fa70ad34bb0c73c4dda38444cd961917ed36",
+   "bytes": 15638579
+  },
+  {
+   "reglamento": "9711",
+   "agencia": "Corp. del Centro Cardiovascular de PR y el Caribe",
+   "radicado": "2025-10-20",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9711.pdf",
+   "ruta": "reglamentos-estado/9711.pdf",
+   "sha256": "2d819a0c1fb5eb36f95d4a0b6c71bc774ff120263dc92d633ac826636afa7dad",
+   "bytes": 1392595
+  },
+  {
+   "reglamento": "9712",
+   "agencia": "Autoridad para el Financiamiento de la Vivienda",
+   "radicado": "2025-10-24",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9712.pdf",
+   "ruta": "reglamentos-estado/9712.pdf",
+   "sha256": "75f43614e93213de37a013470f38889611b1b64c15c764487d67125de74802e1",
+   "bytes": 20086082
+  },
+  {
+   "reglamento": "9713",
+   "agencia": "Departamento de Desarrollo Económico y Comercio",
+   "radicado": "2025-11-18",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9713.pdf",
+   "ruta": "reglamentos-estado/9713.pdf",
+   "sha256": "18a38ba6dd76f7b41278ef247ae2aea8dea41af6e89d7b24893f05b1aed5c8b6",
+   "bytes": 3793255
+  },
+  {
+   "reglamento": "9714",
+   "agencia": "Administración de Asuntos Federales",
+   "radicado": "2025-12-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9714.pdf",
+   "ruta": "reglamentos-estado/9714.pdf",
+   "sha256": "e94f687ae49b921c2e18e9b91a6ab67e877275f28b75a33ac2698173ca48e8e6",
+   "bytes": 2031745
+  },
+  {
+   "reglamento": "9715",
+   "agencia": "Corporación Pública para la Supervisión y Seguro",
+   "radicado": "2025-12-12",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9715.pdf",
+   "ruta": "reglamentos-estado/9715.pdf",
+   "sha256": "8bbc787e91c2790ec1316a477a74890b093896dfd0162ef40993e349bb4f02da",
+   "bytes": 2303301
+  },
+  {
+   "reglamento": "9716",
+   "agencia": "Departamento de Salud",
+   "radicado": "2025-12-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9716.pdf",
+   "ruta": "reglamentos-estado/9716.pdf",
+   "sha256": "63ab557519d91ae9fd2535ee190cca451e6d7bc2c309cbd22f26d9bc678a5172",
+   "bytes": 3063716
+  },
+  {
+   "reglamento": "9717",
+   "agencia": "Oficina del Inspector General de Puerto Rico",
+   "radicado": "2025-12-22",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9717ING.pdf",
+   "ruta": "reglamentos-estado/9717-ingles.pdf",
+   "sha256": "8b7c17a6831c9ebea1a42db7265151232a90d64600a1c5f4527c7120c3de1e3d",
+   "bytes": 25857370
+  },
+  {
+   "reglamento": "9717",
+   "agencia": "Oficina del Inspector General de Puerto Rico",
+   "radicado": "2025-12-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9717.pdf",
+   "ruta": "reglamentos-estado/9717.pdf",
+   "sha256": "d5fe9b06cf851c6567529499fc6eae030f2661e4c396dc6e090155a3ef500aa7",
+   "bytes": 16559686
+  },
+  {
+   "reglamento": "9718",
+   "agencia": "Comisión de Juegos del Gobierno de Puerto Rico",
+   "radicado": "2025-12-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9718.pdf",
+   "ruta": "reglamentos-estado/9718.pdf",
+   "sha256": "291642e07f7d90c83d722b4c10aa00161671661d9ec64471bd9ce0084d18c461",
+   "bytes": 2125628
+  },
+  {
+   "reglamento": "9719",
+   "agencia": "Departamento de Salud",
+   "radicado": "2026-01-20",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9719.pdf",
+   "ruta": "reglamentos-estado/9719.pdf",
+   "sha256": "40e9ae38ddc00b22eebbfebafe50fc08bc74fc7d532606c8517b13c9038cf2bb",
+   "bytes": 7151163
+  },
+  {
+   "reglamento": "9720",
+   "agencia": "Departamento de la Familia",
+   "radicado": "2026-01-21",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9720ING.pdf",
+   "ruta": "reglamentos-estado/9720-ingles.pdf",
+   "sha256": "85e4dfaaf2e8c4e942890474cc0f5c867056bd0c1d14a340e41095f194a06086",
+   "bytes": 10647236
+  },
+  {
+   "reglamento": "9720",
+   "agencia": "Departamento de la Familia",
+   "radicado": "2026-01-21",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9720.pdf",
+   "ruta": "reglamentos-estado/9720.pdf",
+   "sha256": "e894c260628345000b3098337b6a39e4135c029427a86f4b4dbc723f65d51bba",
+   "bytes": 3423459
+  },
+  {
+   "reglamento": "9721",
+   "agencia": "Corporación Pública para la Supervisión y Seguro",
+   "radicado": "2026-01-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9721.pdf",
+   "ruta": "reglamentos-estado/9721.pdf",
+   "sha256": "3b30b830511984941b690e43eea871538f16634d146414b7f26442702962520d",
+   "bytes": 2059128
+  },
+  {
+   "reglamento": "9722",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2026-01-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9722.pdf",
+   "ruta": "reglamentos-estado/9722.pdf",
+   "sha256": "e5622b8b25be38d7d00352b4bd12c6543c436f63649580043e0b61e1507ecb19",
+   "bytes": 7089195
+  },
+  {
+   "reglamento": "9725",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-02",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9725.pdf",
+   "ruta": "reglamentos-estado/9725.pdf",
+   "sha256": "20049f60d1569103c450e6fd713d63f13a31dc843eb1c202ccb84039ffaf973c",
+   "bytes": 1237876
+  },
+  {
+   "reglamento": "9726",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-02",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9726.pdf",
+   "ruta": "reglamentos-estado/9726.pdf",
+   "sha256": "23b3f1d0438a9ecd79ea35f585f57a8df3019cd8b2f10be23e4eecd366f939e0",
+   "bytes": 1283848
+  },
+  {
+   "reglamento": "9727",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-02",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9727.pdf",
+   "ruta": "reglamentos-estado/9727.pdf",
+   "sha256": "99dfc8b6d47add76b08bcf4e42e2c3c59097e6af0c580c6a0a347ad98264e82a",
+   "bytes": 1153277
+  },
+  {
+   "reglamento": "9728",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-02",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9728.pdf",
+   "ruta": "reglamentos-estado/9728.pdf",
+   "sha256": "f4373865a7e207bf5d9c3f7ce15e3fe8e9a434cc3a31771cc2e7e19ce18c1e63",
+   "bytes": 4500341
+  },
+  {
+   "reglamento": "9729",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-02",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9729.pdf",
+   "ruta": "reglamentos-estado/9729.pdf",
+   "sha256": "23db97d82bc498711273bffbc20fe4042b996a3a575b37f35ae4e57815272450",
+   "bytes": 1196276
+  },
+  {
+   "reglamento": "9730",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-02",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9730.pdf",
+   "ruta": "reglamentos-estado/9730.pdf",
+   "sha256": "71d3a3dcd2a069ceb6be4de1607b3ba08674c59abf66ec8015b88580391ba2d9",
+   "bytes": 1219869
+  },
+  {
+   "reglamento": "9731",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-02",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9731.pdf",
+   "ruta": "reglamentos-estado/9731.pdf",
+   "sha256": "41b924e7b82079e1dc8d5d43e2c01a7e954ee24d3a3b847520a6a2079148a885",
+   "bytes": 1256647
+  },
+  {
+   "reglamento": "9732",
+   "agencia": "Departamento de Asuntos del Consumidor",
+   "radicado": "2026-02-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9732.pdf",
+   "ruta": "reglamentos-estado/9732.pdf",
+   "sha256": "d01769547b77a9de432a4c93d991e4bbdb7890f571c99fd998bbea1f875b4b74",
+   "bytes": 1364127
+  },
+  {
+   "reglamento": "9733",
+   "agencia": "Administración de Vivienda Pública",
+   "radicado": "2026-02-05",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9733ING.pdf",
+   "ruta": "reglamentos-estado/9733-ingles.pdf",
+   "sha256": "3b62d03688a435bebd4a5e0892e87eea59667637935470183a5afd66db01c499",
+   "bytes": 26003355
+  },
+  {
+   "reglamento": "9733",
+   "agencia": "Administración de Vivienda Pública",
+   "radicado": "2026-02-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9733.pdf",
+   "ruta": "reglamentos-estado/9733.pdf",
+   "sha256": "6b32f22af40146f9471c931db69771a089edf42f84466dfa99b78ea38b426fe1",
+   "bytes": 25447854
+  },
+  {
+   "reglamento": "9734",
+   "agencia": "Administración de Servicios Generales",
+   "radicado": "2026-02-09",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9734ING.pdf",
+   "ruta": "reglamentos-estado/9734-ingles.pdf",
+   "sha256": "0c4bea7bfa7acd5b7a6b7a3990888e44961f46e3424a51ec37ac3a700f1a67bd",
+   "bytes": 4002602
+  },
+  {
+   "reglamento": "9734",
+   "agencia": "Administración de Servicios Generales",
+   "radicado": "2026-02-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9734.pdf",
+   "ruta": "reglamentos-estado/9734.pdf",
+   "sha256": "02949c7ca910546947066294fa23f3ceb848de7dabba682e6077d7cae2f74a47",
+   "bytes": 4217800
+  },
+  {
+   "reglamento": "9735",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9735.pdf",
+   "ruta": "reglamentos-estado/9735.pdf",
+   "sha256": "f5b77ccacc6907a146db868415c6e39fbabcc4aeac759f143fb1cede5ead2d63",
+   "bytes": 1046679
+  },
+  {
+   "reglamento": "9736",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9736.pdf",
+   "ruta": "reglamentos-estado/9736.pdf",
+   "sha256": "24d0c16f366e642745486ac5c14924ee7f50c50ec5162e384a9f2ea60073afa8",
+   "bytes": 15991253
+  },
+  {
+   "reglamento": "9737",
+   "agencia": "Departamento de Salud",
+   "radicado": "2026-02-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9737.pdf",
+   "ruta": "reglamentos-estado/9737.pdf",
+   "sha256": "d2118a70efb9ddb45f4fa7907901e06fce4bcd0aae5ec26cc040a516280da1cd",
+   "bytes": 5122572
+  },
+  {
+   "reglamento": "9738",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9738.pdf",
+   "ruta": "reglamentos-estado/9738.pdf",
+   "sha256": "069e054bac63b384d64bb5d5fe352c57f1c39cfbe4d08a423a7e45acc7284793",
+   "bytes": 1104630
+  },
+  {
+   "reglamento": "9739",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9739.pdf",
+   "ruta": "reglamentos-estado/9739.pdf",
+   "sha256": "b536d0b734f26e88d6a441b326d77036da3857ef90244cb69b132e63795b77a9",
+   "bytes": 1484846
+  },
+  {
+   "reglamento": "9740",
+   "agencia": "Corp. para la Supervisión y Seguros de Cooperativa",
+   "radicado": "2026-02-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9740.pdf",
+   "ruta": "reglamentos-estado/9740.pdf",
+   "sha256": "2a1233c54bea02cc520d40946968ec2543c2b45891b22d2a64dfadf0ab7476f7",
+   "bytes": 1357241
+  },
+  {
+   "reglamento": "9741",
+   "agencia": "Corp. para la Supervisión y Seguros de Cooperativa",
+   "radicado": "2026-02-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9741.pdf",
+   "ruta": "reglamentos-estado/9741.pdf",
+   "sha256": "1fe65334736651b3210b40209fa0e40d42149167d72eb04bf850dcb8bbf7bb6c",
+   "bytes": 11437949
+  },
+  {
+   "reglamento": "9742",
+   "agencia": "Corp. para la Supervisión y Seguros de Cooperativa",
+   "radicado": "2026-02-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9742.pdf",
+   "ruta": "reglamentos-estado/9742.pdf",
+   "sha256": "7c95cff400ef2f8fd4c911e44782417af73f6e9920cd83361c1ec0e496407340",
+   "bytes": 10792147
+  },
+  {
+   "reglamento": "9743",
+   "agencia": "Corp. para la Supervisión y Seguros de Cooperativa",
+   "radicado": "2026-02-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9743.pdf",
+   "ruta": "reglamentos-estado/9743.pdf",
+   "sha256": "198bba667987a7630b5a4896fb9e0970eef3b4e9bccbd4a3816e1cfa14515728",
+   "bytes": 14330071
+  },
+  {
+   "reglamento": "9744",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-02-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9744.pdf",
+   "ruta": "reglamentos-estado/9744.pdf",
+   "sha256": "725c82aa37adaf1301a5ddda23905e35357f55c33cc4e2da3ae34c19ac5f8697",
+   "bytes": 1754856
+  },
+  {
+   "reglamento": "9745",
+   "agencia": "Banco Gubernamental de Fometo para PR",
+   "radicado": "2026-02-25",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9745.pdf",
+   "ruta": "reglamentos-estado/9745.pdf",
+   "sha256": "711e1d9ad9cbf243f52d7d8efc1e3dd24026621274ecb68e9588dbe73cdb87fe",
+   "bytes": 2542873
+  },
+  {
+   "reglamento": "9746",
+   "agencia": "Departamento de Salud",
+   "radicado": "2026-02-25",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9746.pdf",
+   "ruta": "reglamentos-estado/9746.pdf",
+   "sha256": "da81eb9db8837212a2ef2aafb422daf54296a13ea7bf680b0f8f236019a156bc",
+   "bytes": 9647447
+  },
+  {
+   "reglamento": "9747",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2026-03-12",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9747.pdf",
+   "ruta": "reglamentos-estado/9747.pdf",
+   "sha256": "3aa4492b1ecffc6ac2f9bd66741c25bbcf7aaa080ced5a6fe0e5a05b4ef21d4c",
+   "bytes": 21661831
+  },
+  {
+   "reglamento": "9748",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-03-12",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9748.pdf",
+   "ruta": "reglamentos-estado/9748.pdf",
+   "sha256": "56422b095a5ead4d6f97de920561e12c3d7ff76987dd156fe556f01ab253bc57",
+   "bytes": 4527322
+  },
+  {
+   "reglamento": "9749",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-03-12",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9749.pdf",
+   "ruta": "reglamentos-estado/9749.pdf",
+   "sha256": "1217cfe472cac238b8ed703411cec6c57b0eb5424d6b6548ee749b638f542299",
+   "bytes": 1681574
+  },
+  {
+   "reglamento": "9750",
+   "agencia": "Junta Reglamentadora de Servicio Público",
+   "radicado": "2026-03-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9750.pdf",
+   "ruta": "reglamentos-estado/9750.pdf",
+   "sha256": "78566abecffd4c12e9ba9ec7910b390a69d4664e577786a313787b80fe878a42",
+   "bytes": 2049098
+  },
+  {
+   "reglamento": "9751",
+   "agencia": "Ofic. de Adm. y Transformación de los Recursos Humanos del Gobierno de Puerto Rico",
+   "radicado": "2026-03-18",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9751.pdf",
+   "ruta": "reglamentos-estado/9751.pdf",
+   "sha256": "f827f036185bb26dd3810bc8f88ee867285a57b432802ad47caaafc3cddbf386",
+   "bytes": 18716271
+  },
+  {
+   "reglamento": "9752",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2026-03-24",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9752ING.pdf",
+   "ruta": "reglamentos-estado/9752-ingles.pdf",
+   "sha256": "38810fbaf8dc5193cd9d2ee8d1fb0bb602d1d9e2b86aa8afd9a6b1dab2080031",
+   "bytes": 1333404
+  },
+  {
+   "reglamento": "9752",
+   "agencia": "Corporación del Fondo del Seguro del Estado",
+   "radicado": "2026-03-24",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9752.pdf",
+   "ruta": "reglamentos-estado/9752.pdf",
+   "sha256": "a27338fc4ed029c41cc8f8b780acca1d3f7bddd4439f910ae12460bd860627c4",
+   "bytes": 1430301
+  },
+  {
+   "reglamento": "9753",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2026-03-27",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9753.pdf",
+   "ruta": "reglamentos-estado/9753.pdf",
+   "sha256": "7ce2e051da0d8dc38075bde9c1864949044ab532c59d3f932933b4f3b3bb8477",
+   "bytes": 7002122
+  },
+  {
+   "reglamento": "9762",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2026-05-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9762.pdf",
+   "ruta": "reglamentos-estado/9762.pdf",
+   "sha256": "08681cdbfe04b4b2ee9e389f509b00581d500541f1fb29905e64e1234ab4ed98",
+   "bytes": 18873266
+  },
+  {
+   "reglamento": "9763",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-05-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9763.pdf",
+   "ruta": "reglamentos-estado/9763.pdf",
+   "sha256": "ce36cb79b64775769f8fc04e906bfa40e1ce0f0a934d6a66c8ae4c3862e3dc8e",
+   "bytes": 12002977
+  },
+  {
+   "reglamento": "9764",
+   "agencia": "Oficina de Gerencia y Presupuesto",
+   "radicado": "2026-05-15",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9764.pdf",
+   "ruta": "reglamentos-estado/9764.pdf",
+   "sha256": "e7f7ed06d752cbb26ae84f258bca8da6a0f6804a8c63376e2d806df44a681d9d",
+   "bytes": 2431988
+  },
+  {
+   "reglamento": "9765",
+   "agencia": "Departamento de Seguridad Pública",
+   "radicado": "2026-05-18",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9765.pdf",
+   "ruta": "reglamentos-estado/9765.pdf",
+   "sha256": "72fe679b91728d391c15df21f4c148e396fae779263ba7bf82e664296623258e",
+   "bytes": 1461403
+  },
+  {
+   "reglamento": "9766",
+   "agencia": "Autoridad del Puerto de Ponce",
+   "radicado": "2026-05-19",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9766.pdf",
+   "ruta": "reglamentos-estado/9766.pdf",
+   "sha256": "8933cd3f4e4ee1031464fb05136122f65369dd6324426c508639c19b52b14def",
+   "bytes": 22558187
+  },
+  {
+   "reglamento": "9767",
+   "agencia": "Departamento de Recreación y Deportes",
+   "radicado": "2026-06-03",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9767.pdf",
+   "ruta": "reglamentos-estado/9767.pdf",
+   "sha256": "e8b61a89c77d16c6022301ae4d57e93f64ed985a4811e7bd5d901e5ef10e2252",
+   "bytes": 535859
+  },
+  {
+   "reglamento": "9768",
+   "agencia": "Departamento de Transportación y Obras Públicas",
+   "radicado": "2026-06-04",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9768.pdf",
+   "ruta": "reglamentos-estado/9768.pdf",
+   "sha256": "7dd6cea0d5fa1c1794246827489aee97ae318083a5db7085ea77b241fdbc53b6",
+   "bytes": 1437091
+  },
+  {
+   "reglamento": "9769",
+   "agencia": "Centrio Comprensivo de Cáncer / Universidad de Puerto Rico",
+   "radicado": "2026-06-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9769.pdf",
+   "ruta": "reglamentos-estado/9769.pdf",
+   "sha256": "d6da71c9c6ba07c6e7a41f7a188061410473b8ad19d751e7e4a51b73205290df",
+   "bytes": 7588872
+  },
+  {
+   "reglamento": "9770",
+   "agencia": "Junta de Gobierno - Universidad de Puerto Rico",
+   "radicado": "2026-06-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9770.pdf",
+   "ruta": "reglamentos-estado/9770.pdf",
+   "sha256": "4de965c07b126817c4d32381db2b7e443bf9be3bfbf4f4d7fd0891363ebe1ee8",
+   "bytes": 9874939
+  },
+  {
+   "reglamento": "9771",
+   "agencia": "Autoridad de Asesoria Financiera y Agencia Fiscal de PR",
+   "radicado": "2026-06-09",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9771ING.pdf",
+   "ruta": "reglamentos-estado/9771-ingles.pdf",
+   "sha256": "2b56361f2bb3d7e72a140bca612250ea7b54ad24cc05c2a41b4090ee2b949f62",
+   "bytes": 2010738
+  },
+  {
+   "reglamento": "9771",
+   "agencia": "Autoridad de Asesoria Financiera y Agencia Fiscal de PR",
+   "radicado": "2026-06-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9771.pdf",
+   "ruta": "reglamentos-estado/9771.pdf",
+   "sha256": "0231a314cba738ed82829ed9e4f664f9a2ddadefd2d0fae1b0dbf89edbabf454",
+   "bytes": 2183200
+  },
+  {
+   "reglamento": "9772",
+   "agencia": "Oficina de Gerencia y Presupuesto",
+   "radicado": "2026-06-09",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9772.pdf",
+   "ruta": "reglamentos-estado/9772.pdf",
+   "sha256": "c3b549f28924478559ecd33d4dbd58112ceb332e6ccf1ede25af14434181a74e",
+   "bytes": 5013003
+  },
+  {
+   "reglamento": "9787",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2026-06-14",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9787.pdf",
+   "ruta": "reglamentos-estado/9787.pdf",
+   "sha256": "10c137862318b490e573135ab7af5b5fa4cf7088d6269f091af9ad17c59ac716",
+   "bytes": 19340785
+  },
+  {
+   "reglamento": "9773",
+   "agencia": "Departamento de Seguridad Pública",
+   "radicado": "2026-06-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9773.pdf",
+   "ruta": "reglamentos-estado/9773.pdf",
+   "sha256": "697ba8575f5661f5fbc630233256c3e5129ba50393fd3b81afbacf3441d24f11",
+   "bytes": 14893050
+  },
+  {
+   "reglamento": "9774",
+   "agencia": "Junta Reglamentadora de Servicio Público",
+   "radicado": "2026-06-22",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9774ING.pdf",
+   "ruta": "reglamentos-estado/9774-ingles.pdf",
+   "sha256": "6e32865fdf2393d0bdfe0b7bbf14fcdbc9f1070f9f3e509f3a175b68b247a23c",
+   "bytes": 2825221
+  },
+  {
+   "reglamento": "9774",
+   "agencia": "Junta Reglamentadora de Servicio Público",
+   "radicado": "2026-06-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9774.pdf",
+   "ruta": "reglamentos-estado/9774.pdf",
+   "sha256": "1d78ee2b992a906a996bf6fc8aaed08d3a74c3493659cbd5930d2a384ee8f4be",
+   "bytes": 24845292
+  },
+  {
+   "reglamento": "9775",
+   "agencia": "Oficina de la Procuradora de las Mujeres",
+   "radicado": "2026-06-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9775.pdf",
+   "ruta": "reglamentos-estado/9775.pdf",
+   "sha256": "05eee6de4215e9cc10c819755b18299860b0270771f6ced5ae96fbc1a57e08c9",
+   "bytes": 1116009
+  },
+  {
+   "reglamento": "9776",
+   "agencia": "Oficina de la Procuradora de las Mujeres",
+   "radicado": "2026-06-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9776.pdf",
+   "ruta": "reglamentos-estado/9776.pdf",
+   "sha256": "57b5564514909f116ebf71512c54aa7834a601a327c593dcc5eadf7ada50cc6d",
+   "bytes": 1098631
+  },
+  {
+   "reglamento": "9777",
+   "agencia": "Oficina de la Procuradora de las Mujeres",
+   "radicado": "2026-06-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9777.pdf",
+   "ruta": "reglamentos-estado/9777.pdf",
+   "sha256": "b132b73343f9e900aae0604b16f71a5a26d5beb237822a2888dbff8c3073a310",
+   "bytes": 5840300
+  },
+  {
+   "reglamento": "9778",
+   "agencia": "Oficina de la Procuradora de las Mujeres",
+   "radicado": "2026-06-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9778.pdf",
+   "ruta": "reglamentos-estado/9778.pdf",
+   "sha256": "624bd751be05fa72547ff088498c3d6ecf73a2f9aeaa9b37b718976b8de4fc8f",
+   "bytes": 1329534
+  },
+  {
+   "reglamento": "9779",
+   "agencia": "Oficina de la Procuradora de las Mujeres",
+   "radicado": "2026-06-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9779.pdf",
+   "ruta": "reglamentos-estado/9779.pdf",
+   "sha256": "1e8e442f3af28c4fc3772bb2c97174bf36440674ae770851e75f53a4cbc2a694",
+   "bytes": 1595198
+  },
+  {
+   "reglamento": "9780",
+   "agencia": "Oficina de la Procuradora de las Mujeres",
+   "radicado": "2026-06-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9780.pdf",
+   "ruta": "reglamentos-estado/9780.pdf",
+   "sha256": "906e1c930c930bbf5c5b7d16009523dac681eb84e3e3bb68a32a5761c609cf94",
+   "bytes": 1216258
+  },
+  {
+   "reglamento": "9783",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-06-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9783.pdf",
+   "ruta": "reglamentos-estado/9783.pdf",
+   "sha256": "507006132d5572f92dc29d5d3f35fb8eac85d9ab79e3ac0468a8c90d4b999a11",
+   "bytes": 5915306
+  },
+  {
+   "reglamento": "9782",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-06-25",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9782.pdf",
+   "ruta": "reglamentos-estado/9782.pdf",
+   "sha256": "61dcfe37ac7f9a0fb1eb9cc3f018bd88b942904b5575944eadeea4f651783c98",
+   "bytes": 16267801
+  },
+  {
+   "reglamento": "9781",
+   "agencia": "Departamento de Seguridad Pública",
+   "radicado": "2026-06-26",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9781.pdf",
+   "ruta": "reglamentos-estado/9781.pdf",
+   "sha256": "ce8ed98b5f93ff4279a2d6997a96c3cd1ffbfeb2fd89e3c8ea5793f05fc376be",
+   "bytes": 634611
+  },
+  {
+   "reglamento": "9784",
+   "agencia": "Junta Reglamentadora de Servicio Público",
+   "radicado": "2026-07-02",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9784ING.pdf",
+   "ruta": "reglamentos-estado/9784-ingles.pdf",
+   "sha256": "e987977e7472362d8655e36b1f53004ccfc6659d50f5a2a5feed730b1a91c6f0",
+   "bytes": 7932347
+  },
+  {
+   "reglamento": "9784",
+   "agencia": "Junta Reglamentadora de Servicio Público",
+   "radicado": "2026-07-02",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9784.pdf",
+   "ruta": "reglamentos-estado/9784.pdf",
+   "sha256": "582716e2a45d937c5e141a9ce466a8983674f64f23fca95d81eba6ab45c61f69",
+   "bytes": 10284211
+  },
+  {
+   "reglamento": "9785",
+   "agencia": "Comisión Industrial de Puerto Rico",
+   "radicado": "2026-07-13",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9785ING.pdf",
+   "ruta": "reglamentos-estado/9785-ingles.pdf",
+   "sha256": "240cf3b7ab9931a67c1d95ace2c2a3fadefdb054dfe24ee7a69faeaef9683070",
+   "bytes": 2184737
+  },
+  {
+   "reglamento": "9785",
+   "agencia": "Comisión Industrial de Puerto Rico",
+   "radicado": "2026-07-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9785.pdf",
+   "ruta": "reglamentos-estado/9785.pdf",
+   "sha256": "c4c672a0390526738ff517da21f329d8aba68063d9a91f2ec3457ce50380cf02",
+   "bytes": 2291497
+  },
+  {
+   "reglamento": "9786",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-07-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9786.pdf",
+   "ruta": "reglamentos-estado/9786.pdf",
+   "sha256": "3b633a572da2cfb7af8db3e163b03a2614a0c3e71f365bcc085a2fb0c4e1c732",
+   "bytes": 3315234
+  },
+  {
+   "reglamento": "9788",
+   "agencia": "Ofic. del Comisionado de Instituciones Financieras",
+   "radicado": "2026-07-16",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9788.pdf",
+   "ruta": "reglamentos-estado/9788.pdf",
+   "sha256": "7b1dd93a0b7af905dcb0ef99db5892ab505ae289405d648981f7bcc7c17c6747",
+   "bytes": 2108150
+  },
+  {
+   "reglamento": "9789",
+   "agencia": "Departamento de Desarrollo Económico y Comercio",
+   "radicado": "2026-07-20",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9789.pdf",
+   "ruta": "reglamentos-estado/9789.pdf",
+   "sha256": "a7b7203865fe75aaa8085ef5f49efe70615af5b1147f8070a3a0316e32a397d9",
+   "bytes": 2932501
+  },
+  {
+   "reglamento": "9790",
+   "agencia": "Departamento de Justicia",
+   "radicado": "2026-07-21",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9790.pdf",
+   "ruta": "reglamentos-estado/9790.pdf",
+   "sha256": "17a20c3627811f336b1b9388a7b095381e0726b6bf47272324aad791c7ef1309",
+   "bytes": 4585040
+  },
+  {
+   "reglamento": "9800",
+   "agencia": "Departamento de Salud",
+   "radicado": "2026-09-03",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9800.pdf",
+   "ruta": "reglamentos-estado/9800.pdf",
+   "sha256": "924684fb7bb25f16c36b8aa2d7f3d76534f10749e80d7ff530857b646e82346a",
+   "bytes": 2287275
+  },
+  {
+   "reglamento": "9801",
+   "agencia": "Oficina para el Desarrollo Socioeconómico y Comunitario de Puerto Rico (ODSEC)",
+   "radicado": "2026-09-11",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9801.pdf",
+   "ruta": "reglamentos-estado/9801.pdf",
+   "sha256": "8af05492740e35c18b0f1a9e86e285ea921051932a75d26095b5170b3c042f3b",
+   "bytes": 1571623
+  },
+  {
+   "reglamento": "9802",
+   "agencia": "Instituto de Estadísticas de Puerto Rico",
+   "radicado": "2026-09-14",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9802ING.pdf",
+   "ruta": "reglamentos-estado/9802-ingles.pdf",
+   "sha256": "0e43e54ae0f4c1aafe4190adb7dda8ff09646c38356f036daf25341ab62eecbb",
+   "bytes": 1896280
+  },
+  {
+   "reglamento": "9802",
+   "agencia": "Instituto de Estadísticas de Puerto Rico",
+   "radicado": "2026-09-14",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9802.pdf",
+   "ruta": "reglamentos-estado/9802.pdf",
+   "sha256": "2181498006d0f3c7e08216a22b7b9843441b6bb95d92fe2f8450fdbc809bb4ef",
+   "bytes": 1824980
+  },
+  {
+   "reglamento": "9803",
+   "agencia": "Instituto de Estadísticas de Puerto Rico",
+   "radicado": "2026-09-14",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9803ING.pdf",
+   "ruta": "reglamentos-estado/9803-ingles.pdf",
+   "sha256": "aa3a33cb3754aab8bdeeb61ed2c69a6f4a01c428bb1ddadfd91971a491d3c581",
+   "bytes": 1224685
+  },
+  {
+   "reglamento": "9803",
+   "agencia": "Instituto de Estadísticas de Puerto Rico",
+   "radicado": "2026-09-14",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9803.pdf",
+   "ruta": "reglamentos-estado/9803.pdf",
+   "sha256": "a53b992a6efd917b3f1c57361ee59d924108b354b2412fb6d7da45601986d926",
+   "bytes": 1392439
+  },
+  {
+   "reglamento": "9804",
+   "agencia": "Corporación Pública para la Supervisión y Seguro",
+   "radicado": "2026-09-22",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9804.pdf",
+   "ruta": "reglamentos-estado/9804.pdf",
+   "sha256": "68ec6df905ada5af03173c4f7a437a2ec56e3acfbc691258a4220a6eef434167",
+   "bytes": 8697200
+  },
+  {
+   "reglamento": "9805",
+   "agencia": "Corporación Pública para la Supervisión y Seguro",
+   "radicado": "2026-10-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9805.pdf",
+   "ruta": "reglamentos-estado/9805.pdf",
+   "sha256": "3290f0b279aaf79087de792c739bd4d7f71b80e3311d638dca0bde6ae6e06ff5",
+   "bytes": 2307159
+  },
+  {
+   "reglamento": "9806",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-10-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9806.pdf",
+   "ruta": "reglamentos-estado/9806.pdf",
+   "sha256": "a8420a6fe36048f28f693d511f4681b3af2e1e590b5b6cd19b3f6f5f46b13ce9",
+   "bytes": 3867053
+  },
+  {
+   "reglamento": "9807",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-10-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9807.pdf",
+   "ruta": "reglamentos-estado/9807.pdf",
+   "sha256": "f1feb55c1a461fe345f5b94cb09632f199b15969b39d9b95baedddbd2af9f347",
+   "bytes": 1972459
+  },
+  {
+   "reglamento": "9808",
+   "agencia": "Junta Reglamentadora de Servicio Público",
+   "radicado": "2026-10-15",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9808.pdf",
+   "ruta": "reglamentos-estado/9808.pdf",
+   "sha256": "451a2976c6b037d1d447a72290d2dcc36d7833301bc0d4688ea571bfc021a04d",
+   "bytes": 962168
+  },
+  {
+   "reglamento": "9809",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2026-10-21",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9809.pdf",
+   "ruta": "reglamentos-estado/9809.pdf",
+   "sha256": "f7f9668ab0910a9d442c61d1352a40224fd5f608bf085909b003243acae1975d",
+   "bytes": 6932120
+  },
+  {
+   "reglamento": "9810",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2026-10-21",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9810.pdf",
+   "ruta": "reglamentos-estado/9810.pdf",
+   "sha256": "803e3df71e9a78d7e90464bc67481f73e0fe01210a3837447c9c8e87f81dd913",
+   "bytes": 13070479
+  },
+  {
+   "reglamento": "9811",
+   "agencia": "Departamento del Trabajo y Recursos Humanos",
+   "radicado": "2026-10-21",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9811.pdf",
+   "ruta": "reglamentos-estado/9811.pdf",
+   "sha256": "6427df8b750c0186ee7d5ba51e90218181b59ef66b828614557c99ca1f5ae6a7",
+   "bytes": 4793754
+  },
+  {
+   "reglamento": "9812",
+   "agencia": "Ofic. de Adm. y Transformación de los Recursos Humanos del Gobierno de Puerto Rico",
+   "radicado": "2026-10-27",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9812.pdf",
+   "ruta": "reglamentos-estado/9812.pdf",
+   "sha256": "430816ee667786321b3be14f513945469856e92f120de3b915a5de4ca6767c86",
+   "bytes": 7391404
+  },
+  {
+   "reglamento": "9813",
+   "agencia": "Departamento de Agricultura",
+   "radicado": "2026-10-28",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9813.pdf",
+   "ruta": "reglamentos-estado/9813.pdf",
+   "sha256": "c947a42bc3d05a1b187720a0f653af997ac215381605029b3cf5a7a34883481e",
+   "bytes": 1856835
+  },
+  {
+   "reglamento": "9814",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2026-10-29",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9814.pdf",
+   "ruta": "reglamentos-estado/9814.pdf",
+   "sha256": "18a78b94c761c106052a345518fc6660789d6ca3c971723c3d14880ee3e79621",
+   "bytes": 17583748
+  },
+  {
+   "reglamento": "9815",
+   "agencia": "Departamento de Seguridad Pública",
+   "radicado": "2026-10-29",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9815.pdf",
+   "ruta": "reglamentos-estado/9815.pdf",
+   "sha256": "48b72daa8422942020fe01c79d2e5c2710c573992e72fd69785ca6b2a8983c06",
+   "bytes": 15679282
+  },
+  {
+   "reglamento": "9816",
+   "agencia": "Corporación del Proyecto del Caño Martín Peña",
+   "radicado": "2026-10-29",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9816.pdf",
+   "ruta": "reglamentos-estado/9816.pdf",
+   "sha256": "4dda488fa42ea5881fbfb557084bbd010b74b6b9bdca88dab7210450f3ed0671",
+   "bytes": 25755616
+  },
+  {
+   "reglamento": "9817",
+   "agencia": "Departamento de Corrección y Rehabilitación",
+   "radicado": "2026-11-05",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9817.pdf",
+   "ruta": "reglamentos-estado/9817.pdf",
+   "sha256": "92222ba90bfe628c6db7c83fe6c2cd6d42f7fdef19c7386d9890b6a57d5dd88e",
+   "bytes": 878591
+  },
+  {
+   "reglamento": "9818",
+   "agencia": "Departamento de Salud",
+   "radicado": "2026-11-24",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9818.pdf",
+   "ruta": "reglamentos-estado/9818.pdf",
+   "sha256": "c38b213b872b60d3d2d258cd5924e4d4369e6bce9edc48cd8cd4b5d62359f75b",
+   "bytes": 6646565
+  }
+ ]
+}

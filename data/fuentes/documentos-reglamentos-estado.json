@@ -1,6 +1,6 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
- "consultado": "2026-12-04T03:08:18Z",
+ "consultado": "2026-12-04T03:23:39Z",
  "nota": "PDF de cada reglamento radicado desde 2025-01-01, tal como lo publica el registro oficial, con su huella SHA-256.",
  "documentos": [
   {
@@ -1094,6 +1094,26 @@
    "bytes": 7089195
   },
   {
+   "reglamento": "9723",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2026-01-28",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9723.pdf",
+   "ruta": "reglamentos-estado/9723.pdf",
+   "sha256": "fba2607815a1190d31949288675806aaa6a494176e4906483a9b6f09b9478f9e",
+   "bytes": 8152455
+  },
+  {
+   "reglamento": "9724",
+   "agencia": "Departamento de Desarrollo Económico y Comercio",
+   "radicado": "2026-01-28",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9724.pdf",
+   "ruta": "reglamentos-estado/9724.pdf",
+   "sha256": "757a7533f76021453fb660940baa5580d809a53def59eb2819d130cc2d3d4ff8",
+   "bytes": 3240461
+  },
+  {
    "reglamento": "9725",
    "agencia": "Oficina del Comisionado de Seguros",
    "radicado": "2026-02-02",
@@ -1412,6 +1432,96 @@
    "ruta": "reglamentos-estado/9753.pdf",
    "sha256": "7ce2e051da0d8dc38075bde9c1864949044ab532c59d3f932933b4f3b3bb8477",
    "bytes": 7002122
+  },
+  {
+   "reglamento": "9754",
+   "agencia": "Corp. del Centro Cardiovascular de PR y el Caribe",
+   "radicado": "2026-04-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9754.pdf",
+   "ruta": "reglamentos-estado/9754.pdf",
+   "sha256": "4914ccf1adc83fc9248b8adf61ee33dbe113d355f269390586caf19ebc089c20",
+   "bytes": 4575981
+  },
+  {
+   "reglamento": "9755",
+   "agencia": "Junta de Retiro del Gobierno de Puerto Rico",
+   "radicado": "2026-04-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9755.pdf",
+   "ruta": "reglamentos-estado/9755.pdf",
+   "sha256": "a179a53aa0d190217bf06a90b7ef8e2748c8e66cf6b744a912da04ce621035fa",
+   "bytes": 8263322
+  },
+  {
+   "reglamento": "9756",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-04-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9756.pdf",
+   "ruta": "reglamentos-estado/9756.pdf",
+   "sha256": "5f7f57dcd34d5ff40f103caafa3bb1fe52130ec0f44c5ba74f127328419d879b",
+   "bytes": 24037702
+  },
+  {
+   "reglamento": "9757",
+   "agencia": "Autoridad del Distrito del Centro de Convenciones",
+   "radicado": "2026-04-15",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9757.pdf",
+   "ruta": "reglamentos-estado/9757.pdf",
+   "sha256": "8f1782f5ab0a2f8ef96e3511f4bd7b9e6f635d3d356da395c7d3e6aaba892e08",
+   "bytes": 971968
+  },
+  {
+   "reglamento": "9758",
+   "agencia": "Autoridad de los Puertos",
+   "radicado": "2026-04-20",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9758.pdf",
+   "ruta": "reglamentos-estado/9758.pdf",
+   "sha256": "d224ebf5caf6c3f993f4418d3518810d3713cf092ca0d51c13588f0d9ed06aea",
+   "bytes": 10827047
+  },
+  {
+   "reglamento": "9759",
+   "agencia": "Autoridad de Edificios Públicos",
+   "radicado": "2026-04-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9759.pdf",
+   "ruta": "reglamentos-estado/9759.pdf",
+   "sha256": "f5ea712a9eff8dae96df61d660d44896fb0ac6a278c246de5fa1e2db32cd5759",
+   "bytes": 2497996
+  },
+  {
+   "reglamento": "9760",
+   "agencia": "Administración de Compensaciones por Accidentes",
+   "radicado": "2026-04-24",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9760ING.pdf",
+   "ruta": "reglamentos-estado/9760-ingles.pdf",
+   "sha256": "1ad4e549789fdc1204cf7e597f8f6fc1e08cf44a60460a164bfd10a917c3061d",
+   "bytes": 2250718
+  },
+  {
+   "reglamento": "9760",
+   "agencia": "Administración de Compensaciones por Accidentes",
+   "radicado": "2026-04-24",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9760.pdf",
+   "ruta": "reglamentos-estado/9760.pdf",
+   "sha256": "86a27e727f58431b8138e2dacf0baabbe8d3f0c818b411fb574f083a3f24187d",
+   "bytes": 1154389
+  },
+  {
+   "reglamento": "9761",
+   "agencia": "Departamento de Seguridad Pública",
+   "radicado": "2026-04-27",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9761.pdf",
+   "ruta": "reglamentos-estado/9761.pdf",
+   "sha256": "c7d3b787a33a7d1e67b57062eb2b087c126c3a09e1b43024fc8855b0c57dcce6",
+   "bytes": 1437127
   },
   {
    "reglamento": "9762",
@@ -1742,6 +1852,106 @@
    "ruta": "reglamentos-estado/9790.pdf",
    "sha256": "17a20c3627811f336b1b9388a7b095381e0726b6bf47272324aad791c7ef1309",
    "bytes": 4585040
+  },
+  {
+   "reglamento": "9791",
+   "agencia": "Autoridad de Carreteras y Transportación",
+   "radicado": "2026-08-10",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9791.pdf",
+   "ruta": "reglamentos-estado/9791.pdf",
+   "sha256": "f7af77e174d1585550a0c0158e6351610c04689d43cdc67b773faff6e24c82eb",
+   "bytes": 17530508
+  },
+  {
+   "reglamento": "9792",
+   "agencia": "Departamento de Educación",
+   "radicado": "2026-08-13",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9792.pdf",
+   "ruta": "reglamentos-estado/9792.pdf",
+   "sha256": "0a9f6b3ba8e9e4f580a64ad7ade5dd91e2660c410ad1d33c7dbcb3ad3c685ce2",
+   "bytes": 19807783
+  },
+  {
+   "reglamento": "9793",
+   "agencia": "Departamento de Desarrollo Económico y Comercio",
+   "radicado": "2026-08-20",
+   "idioma": "en",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9793ING.pdf",
+   "ruta": "reglamentos-estado/9793-ingles.pdf",
+   "sha256": "07e103c9a7fe93cdceb8a0d3603e291dfad8a91960fd624691ac777c556881d1",
+   "bytes": 1635468
+  },
+  {
+   "reglamento": "9793",
+   "agencia": "Departamento de Desarrollo Económico y Comercio",
+   "radicado": "2026-08-20",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9793.pdf",
+   "ruta": "reglamentos-estado/9793.pdf",
+   "sha256": "736cc3f3fa2e3e69c4cb6123f703e9885f21b188fa4b1d815a83ec45b8b68497",
+   "bytes": 1762144
+  },
+  {
+   "reglamento": "9794",
+   "agencia": "Oficina del Comisionado de Seguros",
+   "radicado": "2026-08-21",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9794.pdf",
+   "ruta": "reglamentos-estado/9794.pdf",
+   "sha256": "6d1b8dbd7a0d54bf19b3a146434b158904f54b43d13d23ad25e099fb6a9aeea0",
+   "bytes": 2399123
+  },
+  {
+   "reglamento": "9795",
+   "agencia": "Oficina de la Procuradora de las Mujeres",
+   "radicado": "2026-08-25",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9795.pdf",
+   "ruta": "reglamentos-estado/9795.pdf",
+   "sha256": "8e62d6b167ce0f365853d1e81cec0e7253141784c2e6f89e3fdb3c9394b29b46",
+   "bytes": 1072814
+  },
+  {
+   "reglamento": "9796",
+   "agencia": "Oficina de la Procuradora de las Mujeres",
+   "radicado": "2026-08-25",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9796.pdf",
+   "ruta": "reglamentos-estado/9796.pdf",
+   "sha256": "c6cb90e75f617bcd13483c834963526423c02de8cded8952d265c611faea5f0d",
+   "bytes": 1032574
+  },
+  {
+   "reglamento": "9797",
+   "agencia": "Oficina del Contralor",
+   "radicado": "2026-08-26",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9797.pdf",
+   "ruta": "reglamentos-estado/9797.pdf",
+   "sha256": "34c2e9eeebbb1ce20d6b3a6cccaff640c784216e55876baa22697ed98b8459b5",
+   "bytes": 5064280
+  },
+  {
+   "reglamento": "9798",
+   "agencia": "Oficina del Contralor",
+   "radicado": "2026-08-26",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9798.pdf",
+   "ruta": "reglamentos-estado/9798.pdf",
+   "sha256": "4f3203600be162b8e9285d596b843af864462cee0e7fa3c1e1718db0f55aa1b9",
+   "bytes": 759003
+  },
+  {
+   "reglamento": "9799",
+   "agencia": "Autoridad de los Puertos",
+   "radicado": "2026-08-26",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9799.pdf",
+   "ruta": "reglamentos-estado/9799.pdf",
+   "sha256": "8d2dd90794393e619d1a776c15a10df7e326f312e604f2a3dabbfeea8d2133f8",
+   "bytes": 936988
   },
   {
    "reglamento": "9800",

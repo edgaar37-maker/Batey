@@ -39,7 +39,7 @@ TURNO = tuple(map(int, args[args.index("--turno") + 1].split("/"))) if "--turno"
 VERIFICAR = "--verificar" in args
 TAMANOS = int(args[args.index("--tamanos") + 1]) if "--tamanos" in args else 0
 COLS = ["NumInforme", "NombreInforme", "TipoInforme", "Entidad", "Rama", "Publicacion", "Inicio", "Fin", "Open", "BookAvailable"]
-PAGINA = 500
+PAGINA = 10  # la OCPR sirve 10 por página; con otro «length» la paginación se desordena
 
 cj = http.cookiejar.CookieJar()
 op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))

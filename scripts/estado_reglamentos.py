@@ -22,7 +22,8 @@ se enlazan al PDF oficial. Un PDF guardado nunca se vuelve a bajar ni se reempla
 publica otro archivo con el mismo número, sale como «Revisar:».
 
 Corre en GitHub Actions (el registro no responde desde la nube de Claude).
-Uso: python3 scripts/estado_reglamentos.py [--sin-pdf] [--desde AAAA-MM-DD] [--tamanos N]
+Uso: python3 scripts/estado_reglamentos.py [--sin-pdf] [--desde AAAA-MM-DD] [--turno D/M | --verificar] [--tamanos N]
+     (un PDF ya guardado se vuelve a bajar solo para comprobar su huella: los de su turno, o todos con --verificar)
      (--tamanos N: pide el tamaño de N PDF anteriores al azar, para estimar cuánto ocuparía copiarlos)
 Escribe data/fuentes/reglamentos-estado.json, documentos-reglamentos-estado.json y el resumen
 data/fuentes/.actualizacion/reglamentos.json. Sale con 1 si el registro no respondió.
@@ -40,6 +41,8 @@ URL = BASE + "/ReglamentosOnLine/ReglOnLine.aspx"
 args = sys.argv[1:]
 SIN_PDF = "--sin-pdf" in args
 DESDE = args[args.index("--desde") + 1] if "--desde" in args else "2025-01-01"
+TURNO = tuple(map(int, args[args.index("--turno") + 1].split("/"))) if "--turno" in args else None
+VERIFICAR = "--verificar" in args
 TAMANOS = int(args[args.index("--tamanos") + 1]) if "--tamanos" in args else 0
 # El registro escribe la fecha «26-Mar-1964» (mes en inglés o, a veces, en español: «26-Ago-2026») o, en
 # registros viejos, «10/14/1969» (mes/día/año: hay días mayores que 12 en la segunda posición, nunca en la primera)
@@ -60,6 +63,11 @@ def intentar(fn, veces=4):
             if i == veces:
                 raise
             time.sleep(5 * i)
+
+
+def en_turno(clave):
+    """El mismo PDF cae siempre en el mismo turno (--turno D/M: cada día se comprueba 1/M de los guardados)."""
+    return TURNO is not None and int(hashlib.sha256(clave.encode()).hexdigest(), 16) % TURNO[1] == TURNO[0] % TURNO[1]
 
 
 def leer(url, datos=None, timeout=180):
@@ -187,13 +195,16 @@ def main():
 
     # PDF de los reglamentos recientes
     docs = json.loads(DOCS.read_text(encoding="utf-8"))["documentos"] if DOCS.exists() else []
+    for d in docs:
+        d.setdefault("archivo", urllib.parse.unquote(d["url"].rsplit("/", 1)[-1]))
     ya = {d["url"]: d for d in docs}
     if not SIN_PDF:
         for r in lista:
             if r.get("retirado") or not r["radicado"] or r["radicado"] < DESDE:
                 continue
             for url, idioma in ((r["pdf"], "es"), (r["pdf_ingles"], "en")):
-                if not url:
+                # Un PDF ya guardado se vuelve a bajar solo para comprobar su huella: en su turno o con --verificar
+                if not url or (url in ya and not VERIFICAR and not en_turno(url)):
                     continue
                 try:
                     b = intentar(lambda: leer(url))
@@ -209,7 +220,7 @@ def main():
                     continue
                 n = re.sub(r"[^0-9A-Za-z-]", "", r["numero"]) or "sin-numero"
                 d = {"reglamento": r["numero"], "agencia": r["agencia"], "radicado": r["radicado"], "idioma": idioma,
-                     "url": url, "ruta": f"reglamentos-estado/{n}{'-ingles' if idioma == 'en' else ''}.pdf",
+                     "url": url, "archivo": urllib.parse.unquote(url.rsplit("/", 1)[-1]), "ruta": f"reglamentos-estado/{n}{'-ingles' if idioma == 'en' else ''}.pdf",
                      "sha256": h, "bytes": len(b)}
                 if any(x["ruta"] == d["ruta"] for x in docs):
                     d["ruta"] = d["ruta"][:-4] + "-" + h[:8] + ".pdf"

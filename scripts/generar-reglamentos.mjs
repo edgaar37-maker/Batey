@@ -49,16 +49,16 @@ select 'official'::public.source_kind, 'Registro de Reglamentos («Reglamentos R
 where not exists (select 1 from public.sources s where s.url = ${q(R.url)});
 update public.sources set accessed_on = ${q(accedido)}::date where url = ${q(R.url)} and accessed_on < ${q(accedido)}::date;
 
-insert into public.regulations (number, agency, org_node, title, filed_on, filed_text, status, status_es, pdf_url, pdf_en_url, first_seen, removed_on, source_id)
-select v.number, v.agency, v.org_node, v.title, v.filed_on::date, v.filed_text, v.status, v.status_es, v.pdf_url, v.pdf_en_url, v.first_seen::date, v.removed_on::date,
+insert into public.regulations (number, agency, org_node, title, filed_on, filed_text, status, status_es, pdf_url, pdf_en_url, search, first_seen, removed_on, source_id)
+select v.number, v.agency, v.org_node, v.title, v.filed_on::date, v.filed_text, v.status, v.status_es, v.pdf_url, v.pdf_en_url, v.search, v.first_seen::date, v.removed_on::date,
   (select s.id from public.sources s where s.url = ${q(R.url)} order by s.id limit 1)
 from (values
 ${rows(regs, (r) => [r.numero, r.agencia, org(r.agencia), r.titulo, r.radicado, r.radicado_texto || null, ESTATUS[(r.estatus || "").toLowerCase()] || null,
-  r.estatus || null, r.pdf, r.pdf_ingles, r.primera_vez, r.retirado || null])}
-) v (number, agency, org_node, title, filed_on, filed_text, status, status_es, pdf_url, pdf_en_url, first_seen, removed_on)
+  r.estatus || null, r.pdf, r.pdf_ingles, fold(`${r.numero} ${r.agencia} ${r.titulo}`), r.primera_vez, r.retirado || null])}
+) v (number, agency, org_node, title, filed_on, filed_text, status, status_es, pdf_url, pdf_en_url, search, first_seen, removed_on)
 on conflict (number, agency) do update set org_node = excluded.org_node, title = excluded.title, filed_on = excluded.filed_on,
   filed_text = excluded.filed_text, status = excluded.status, status_es = excluded.status_es, pdf_url = excluded.pdf_url,
-  pdf_en_url = excluded.pdf_en_url, removed_on = excluded.removed_on;
+  pdf_en_url = excluded.pdf_en_url, search = excluded.search, removed_on = excluded.removed_on;
 `;
 if (docs.length) sql += `
 -- PDF de los reglamentos recientes: la URL oficial como fuente; la copia exacta va a R2 al fusionar (documentos.yml la verifica)

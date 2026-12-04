@@ -31,6 +31,7 @@ create table public.regulations (
   status_es     text,   -- el estatus del registro, literal (a veces vacío)
   pdf_url       text check (pdf_url ~ '^https?://'),
   pdf_en_url    text check (pdf_en_url ~ '^https?://'),
+  search        text not null,   -- número, agencia y título en minúsculas, sin acentos ni signos (para buscar)
   first_seen    date not null,   -- primera vez que Borinquen lo vio en el registro
   removed_on    date,
   source_id     bigint not null references public.sources (id),
@@ -39,6 +40,7 @@ create table public.regulations (
 create index on public.regulations (agency, filed_on desc);
 create index on public.regulations (org_node, filed_on desc) where org_node is not null;
 create index on public.regulations (filed_on desc);
+create index on public.regulations (status, filed_on desc);
 comment on table public.regulations is
   'Reglamentos radicados en el Departamento de Estado (Registro de Reglamentos), tal como los muestra el registro oficial.';
 

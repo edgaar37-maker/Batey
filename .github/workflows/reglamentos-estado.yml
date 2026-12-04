@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Reglamentos y PDF recientes
-        run: python3 scripts/estado_reglamentos.py --tamanos "${{ inputs.tamanos || '200' }}" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/estado_reglamentos.py --tamanos "${{ inputs.tamanos || '0' }}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Subir el resultado a la rama
         if: github.ref_name != 'main'
         run: |

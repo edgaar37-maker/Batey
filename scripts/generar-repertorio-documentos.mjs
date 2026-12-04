@@ -52,7 +52,7 @@ function file(p, d, fecha, nota) {
 
 const INV = ["documentos-leyes-2025.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
   "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json",
-  "documentos-vetos-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json"].filter(usa);
+  "documentos-vetos-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json", "documentos-contralor-informes.json"].filter(usa);
 INV.forEach(fechas);
 const docs = (f) => usa(f) ? leer(f).documentos : [];
 for (const d of docs("documentos-leyes-2025.json"))

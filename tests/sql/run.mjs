@@ -880,7 +880,7 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
       bool_or(p.agency_id = 'ogp' and p.url like '%FY27-Consolidado-por-Agencia%') ogp
     from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   // + la ficha de cada medida de la Cámara y de cada nombramiento en SUTRA (3 dic. 2026), y el Registro de Reglamentos del Departamento de Estado (4 dic. 2026)
-  eq(r, { n: 6311, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
+  eq(r, { n: 6312, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   eq(c, { n: 23, mal: 0 }, "copias de documentos citados");
@@ -922,8 +922,8 @@ await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio c
       bool_and(case when p.id like 'votaciones-senado%' then p.agency_id = 'sen' when p.id like 'votaciones-camara%' then p.agency_id = 'cam' else true end) camaras
     from public.source_files f join public.source_products p on p.id = f.product_id where p.category = 'Documento de la app'`)).rows[0];
   // + la colección de vetos expresos (56 PDF al crearla), los PDF de las sesiones del Senado (60) y la Cámara (12), los del trámite de los nombramientos (1,856)
-  // y los de los reglamentos radicados desde 2025 (216 al crear la colección, 4 dic. 2026)
-  eq(r, { n: 3893 + 56 + 72 + 1856 + 216, colecciones: 16, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
+  // y los de los reglamentos radicados desde 2025 (216 al crear la colección, 4 dic. 2026) y los informes del Contralor publicados desde 2025 (141)
+  eq(r, { n: 3893 + 56 + 72 + 1856 + 216 + 141, colecciones: 17, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

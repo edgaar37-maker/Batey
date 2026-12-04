@@ -41,7 +41,10 @@ args = sys.argv[1:]
 SIN_PDF = "--sin-pdf" in args
 DESDE = args[args.index("--desde") + 1] if "--desde" in args else "2025-01-01"
 TAMANOS = int(args[args.index("--tamanos") + 1]) if "--tamanos" in args else 0
+# El registro escribe la fecha «26-Mar-1964» (mes en inglés o, a veces, en español: «26-Ago-2026») o, en
+# registros viejos, «10/14/1969» (mes/día/año: hay días mayores que 12 en la segunda posición, nunca en la primera)
 MESES = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
+MESES.update({m: i for i, m in enumerate("Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split(), 1)})
 ESTATUS = {"activo": "active", "enmendado": "amended", "derogado": "repealed"}
 
 cj = http.cookiejar.CookieJar()
@@ -79,13 +82,17 @@ def agencias(t):
 
 
 def fecha(s):
-    m = re.fullmatch(r"(\d{1,2})-([A-Za-z]{3})-(\d{4})", s.strip())
-    if not m or m.group(2).title() not in MESES:
-        return None
+    s = s.strip()
+    m = re.fullmatch(r"(\d{1,2})-([A-Za-z]{3})-(\d{4})", s)
+    u = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
     try:
-        return datetime.date(int(m.group(3)), MESES[m.group(2).title()], int(m.group(1))).isoformat()
+        if m and m.group(2).title() in MESES:
+            return datetime.date(int(m.group(3)), MESES[m.group(2).title()], int(m.group(1))).isoformat()
+        if u:
+            return datetime.date(int(u.group(3)), int(u.group(1)), int(u.group(2))).isoformat()
     except ValueError:
-        return None
+        pass
+    return None
 
 
 def filas(t, agencia):

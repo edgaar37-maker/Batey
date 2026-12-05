@@ -1,0 +1,71 @@
+// Pantallas que solo viven de la base de datos: lista de leyes, una ley con su PDF y sus
+// votaciones, las votaciones de un senador y el calendario. Supabase responde con una copia
+// fija (datos-fijos/supabase.json) y el reloj queda en la fecha de esa copia.
+import { test, expect, abrir, ficha } from "./ayuda.mjs";
+
+test.use({ datosFijos: true });
+
+test.describe("Leyes", () => {
+  test("Lista, búsqueda y una ley con sus votaciones", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    const lista = page.locator("#lawList");
+    await expect(lista.locator("[data-lawtog]")).toContainText("3");
+    await page.fill("#lawQ", "2-2025");
+    await expect(lista.locator("details[data-li]")).toHaveCount(1);
+    await lista.locator("details[data-li] summary").click();
+    const ley = lista.locator("details[data-li]");
+    await expect(ley).toContainText("P. de la C. 268");
+    // Tres votaciones finales (Cámara, Senado, Cámara), con los nombres de cada voto
+    await expect(ley.locator(".lvote")).toHaveCount(3);
+    await expect(ley.locator(".lvote").nth(1)).toContainText("Senado");
+    await expect(ley.locator(".lvote .vgrp").first()).toBeVisible();
+  });
+
+  test("Votación sin votos individuales legibles", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    await page.fill("#lawQ", "3-2025");
+    await page.locator("#lawList details[data-li] summary").click();
+    const votos = page.locator("#lawList details[data-li] .lvote");
+    await expect(votos).toHaveCount(2);
+    await expect(votos.nth(1)).toContainText("52 legisladores");
+  });
+
+  test("Visor de la ley (PDF.js)", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    await page.fill("#lawQ", "2-2025");
+    await page.locator("#lawList details[data-li] summary").click();
+    await page.locator("#lawList details[data-li] .docb [data-docv]").first().click();
+    const visor = page.locator(".docv");
+    await expect(visor).toBeVisible();
+    await expect(visor.locator("h3")).toContainText("Ley 2-2025");
+    await expect(visor.locator("canvas").first()).toBeVisible();
+    await expect(visor.locator(".docv-msg")).toHaveCount(0);
+    await visor.locator("[data-docx]").click();
+    await expect(visor).toHaveCount(0);
+  });
+});
+
+test.describe("Votaciones de un senador", () => {
+  test("Ficha con sus votaciones finales", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/senado/2025/thomas-rivera-schatz");
+    await expect(ficha(page)).toContainText("Thomas Rivera Schatz");
+    // Las tres leyes de la copia fija pasaron por el Senado
+    await expect(ficha(page).locator("#senList")).toContainText("2-2025");
+    await expect(ficha(page).locator("#senList")).toContainText("4-2025");
+    await expect(ficha(page)).not.toContainText("No se pudieron cargar las votaciones");
+  });
+});
+
+test.describe("Calendario", () => {
+  test("Calendario del Senado y de la Cámara", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    for (const cuerpo of ["senate", "house"]) {
+      await page.locator(`.hxbtn[data-hx="${cuerpo}"]`).click();
+      await page.locator('[data-hxview="cal"]').click();
+      await expect(page.locator('[data-hxview="cal"]')).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(".calev").first()).toBeVisible();
+      await expect(page.getByText("No se pudo cargar el calendario")).toHaveCount(0);
+      await page.keyboard.press("Escape");
+    }
+  });
+});

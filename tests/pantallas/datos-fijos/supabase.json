@@ -1,0 +1,4601 @@
+{
+ "generado": "tests/pantallas/datos-fijos/generar.mjs",
+ "hoy": "2026-12-01",
+ "leyes": [
+  {
+   "id": 1,
+   "code": "P. de la C. 268",
+   "law_number": "2-2025",
+   "title_es": "Para enmendar el Artículo 6.36 de la Ley 57-2014, según enmendada, conocida como “Ley de Transformación y ALIVIO Energético” para aumentar las multas que puede imponer y facilitar el cobro de las mismas; y para otros fines relacionados.",
+   "signed_on": "2025-03-19",
+   "sources": {
+    "url": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/153233"
+   },
+   "measure_documents": [
+    {
+     "doc_type": "law",
+     "title_es": "Ley 2-2025",
+     "title_en": "Signed law",
+     "event_on": "2025-03-19",
+     "storage_path": "medidas/153233/20250319-ley-2-2025.pdf",
+     "file_name": "Ley 2-2025.pdf",
+     "bytes": 1609260,
+     "sources": {
+      "url": "https://sutra.oslpr.org/SutraFilesGen/153233/Ley 2-2025.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "code": "P. del S. 31",
+   "law_number": "3-2025",
+   "title_es": "Para enmendar el Articulo 19, de la Ley Núm. 81 de 14 de marzo de 1912, según enmendada, conocida como \"Ley Orgánica del Departamento de Salud enmendar el Articulo 7, de la Ley Núm. 41 de 5 de agosto de 1991, según enmendada conocida como \"Ley para Regular la Relación entre el Departamento de Estado y las Juntas Examinadoras Adscritas\" y enmendar el Articulo 8 de la Ley Núm. 254 del 27 de julio de 1974, según enmendada, conocida como \"Ley para Autorizar a la Policía de Puerto Rico la Expedición de Certificados de Antecedentes Penales\", a los fines de establecer disposiciones específicas sobre el uso y solicitud del certificado de antecedentes penales para ejercer ciertas profesiones en Puerto Rico, de manera tal que se continue fomentando la rehabilitación de personas convictas por haber cometido delito en nuestra jurisdicción, asf como insertar procesos de manera electrónica, de conformidad con los procedimientos que establezca la Puerto Rico Innovation and Technology Service (PRITS), en virtud de la Ley 75-2019; y para otros fines relacionados.",
+   "signed_on": "2025-04-09",
+   "sources": {
+    "url": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/152420"
+   },
+   "measure_documents": [
+    {
+     "doc_type": "law",
+     "title_es": "Ley 3-2025",
+     "title_en": "Signed law",
+     "event_on": "2025-04-09",
+     "storage_path": "medidas/152420/20250409-ley-3-2025.pdf",
+     "file_name": "Ley_3-2025.pdf",
+     "bytes": 1390027,
+     "sources": {
+      "url": "https://sutra.oslpr.org/SutraFilesGen/152420/Ley_3-2025.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "code": "P. del S. 215",
+   "law_number": "4-2025",
+   "title_es": "Para declarar el día 22 de enero de cada afio como el \"Dia de la Mujer en la Aviación”, en honor a Olga Esther Nevárez Nieves de Custodio, quien fuera una destacada capitán para la aerolínea American Airlines y teniente coronel de la Reserva de la Fuerza Aérea de los Estados Unidos de América; y para otros fines relacionados.",
+   "signed_on": "2025-04-09",
+   "sources": {
+    "url": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/152908"
+   },
+   "measure_documents": [
+    {
+     "doc_type": "law",
+     "title_es": "Ley 4-2025",
+     "title_en": "Signed law",
+     "event_on": "2025-04-09",
+     "storage_path": "medidas/152908/20250409-ley-4-2025.pdf",
+     "file_name": "Ley_4-2025.pdf",
+     "bytes": 1977639,
+     "sources": {
+      "url": "https://sutra.oslpr.org/SutraFilesGen/152908/Ley_4-2025.pdf"
+     }
+    }
+   ]
+  }
+ ],
+ "votaciones": {
+  "P. de la C. 268": [
+   {
+    "id": 2,
+    "chamber": "house",
+    "voted_on": "2025-02-25",
+    "outcome": "passed",
+    "yes_count": 48,
+    "no_count": 1,
+    "abstain_count": 0,
+    "absent_count": 4,
+    "note_es": null,
+    "note_en": null,
+    "sources": {
+     "url": "https://sutra.oslpr.org/medidas/153233"
+    },
+    "measures": {
+     "code": "P. de la C. 268"
+    },
+    "roll_call_votes": [
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Carlos \"Johnny\" Méndez Núñez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Yashira Lebrón Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel R. Peña Ramírez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José E. Torres Zamora"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "Wilson J. Román López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor E. Ferrer Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Domingo J. Torres García"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Denis Márquez Lebrón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Adriana Gutiérrez Colón"
+      }
+     },
+     {
+      "value": "no",
+      "people": {
+       "full_name": "Lisie J. Burgos Muñiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Eddie Charbonier Chinea"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ricardo \"Chino\" Rey Ocasio Ramos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José Hernández Concepción"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Víctor L. Parés Otero"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jorge Navarro Suárez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel Morey Noble"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Pérez Ortiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Félix Pacheco Burgos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Pedro J. \"Pelle\" Santiago Guzmán"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Elinette González Aguayo"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Edgardo Feliciano Sánchez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jerry Nieves Rosario"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Edgar Robles Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Joel I. Franqui Atiles"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Reinaldo \"Rey\" Figueroa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Odalys González González"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Lilibeth \"Lilly\" Rosas"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Emilio Carlo Acosta"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Omayra M. Martínez Vázquez"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "Joe \"Joito\" Colón Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ensol A. Rodríguez Torres"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel A. Fourquet Cordero"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis \"Josean\" Jiménez Torres"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Estrella Martínez Soto"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Axel \"Chino\" Roque Gracia"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "Gretchen Hau"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Fernando Sanabria Colón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José \"Conny\" Varela"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Christian Muriel Sánchez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Sol Y. Higgins Cuadrado"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Carmen Medina Calderón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wanda del Valle Correa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Roberto Rivera Ruiz de Porras"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Sergio Estévez Vélez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Tatiana Pérez Ramírez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José J. Pérez Cordero"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "Gabriel Rodríguez Aguiló"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "María de Lourdes Ramos Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José F. Aponte Hernández"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Swanny E. Vargas Laureano"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ramón Torres Cruz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Nelie Lebrón Robles"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Vimarie Peña Dávila"
+      }
+     }
+    ],
+    "measure_documents": [
+     {
+      "doc_type": "vote",
+      "title_es": "Aprobado por Cámara en Votación Final",
+      "title_en": "Final vote record",
+      "event_on": "2025-02-25",
+      "storage_path": "medidas/153233/20250225-pc0268-vot.pdf",
+      "file_name": "PC0268 vot.pdf",
+      "bytes": 572558,
+      "sources": {
+       "url": "https://sutra.oslpr.org/SutraFilesGen/153233/PC0268 vot.pdf"
+      }
+     }
+    ],
+    "_ley": {
+     "code": "P. de la C. 268",
+     "law_number": "2-2025",
+     "title_es": "Para enmendar el Artículo 6.36 de la Ley 57-2014, según enmendada, conocida como “Ley de Transformación y ALIVIO Energético” para aumentar las multas que puede imponer y facilitar el cobro de las mismas; y para otros fines relacionados.",
+     "title_en": null,
+     "status_es": "Ley 2-2025",
+     "status_en": "Law 2-2025"
+    }
+   },
+   {
+    "id": 3,
+    "chamber": "senate",
+    "voted_on": "2025-03-06",
+    "outcome": "passed",
+    "yes_count": 25,
+    "no_count": 1,
+    "abstain_count": 0,
+    "absent_count": 2,
+    "note_es": null,
+    "note_en": null,
+    "sources": {
+     "url": "https://sutra.oslpr.org/medidas/153233"
+    },
+    "measures": {
+     "code": "P. de la C. 268"
+    },
+    "roll_call_votes": [
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Thomas Rivera Schatz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Carmelo J. Ríos Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Marissa Jiménez Santoni"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Gregorio Matías Rosario"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Juan Oscar Morales Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Javier Hernández Ortiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Marially González Huertas"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "María de L. Santiago Negrón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Adrián González Costa"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "José L. Dalmau Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Nitza Moran Trinidad"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Migdalia Padilla Alvelo"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Brenda Pérez Soto"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor Gabriel González López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Karen Michelle Román Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jeison Rosa Ramos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jamie Barlucea Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wilmer Reyes Berríos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Rafael Santos Ortiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wanda M. Soto Tolentino"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Daniel Colón La Santa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor Joaquín Sánchez Álvarez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel Toledo López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Roxanna I. Soto Aguilú"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "José A. Santiago Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ada M. Álvarez Conde"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Joanne M. Rodríguez Veve"
+      }
+     },
+     {
+      "value": "no",
+      "people": {
+       "full_name": "Eliezer Molina Pérez"
+      }
+     }
+    ],
+    "measure_documents": [
+     {
+      "doc_type": "vote",
+      "title_es": "Aprobado por el Senado en Votación Final",
+      "title_en": "Final vote record",
+      "event_on": "2025-03-06",
+      "storage_path": "medidas/153233/20250306-measuresandvotes-2.pdf",
+      "file_name": "MeasuresAndVotes-2.pdf",
+      "bytes": 103876,
+      "sources": {
+       "url": "https://sutra.oslpr.org/SutraFilesGen/153233/MeasuresAndVotes-2.pdf"
+      }
+     }
+    ],
+    "_ley": {
+     "code": "P. de la C. 268",
+     "law_number": "2-2025",
+     "title_es": "Para enmendar el Artículo 6.36 de la Ley 57-2014, según enmendada, conocida como “Ley de Transformación y ALIVIO Energético” para aumentar las multas que puede imponer y facilitar el cobro de las mismas; y para otros fines relacionados.",
+     "title_en": null,
+     "status_es": "Ley 2-2025",
+     "status_en": "Law 2-2025"
+    }
+   },
+   {
+    "id": 4,
+    "chamber": "house",
+    "voted_on": "2025-03-13",
+    "outcome": "passed",
+    "yes_count": 49,
+    "no_count": 1,
+    "abstain_count": 0,
+    "absent_count": 3,
+    "note_es": "El voto de Elinette González Aguayo no se lee con claridad en el PDF escaneado; el total oficial obliga a que sea «a favor».",
+    "note_en": null,
+    "sources": {
+     "url": "https://sutra.oslpr.org/medidas/153233"
+    },
+    "measures": {
+     "code": "P. de la C. 268"
+    },
+    "roll_call_votes": [
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "Carlos \"Johnny\" Méndez Núñez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Yashira Lebrón Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel R. Peña Ramírez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José E. Torres Zamora"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wilson J. Román López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor E. Ferrer Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Domingo J. Torres García"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Denis Márquez Lebrón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Adriana Gutiérrez Colón"
+      }
+     },
+     {
+      "value": "no",
+      "people": {
+       "full_name": "Lisie J. Burgos Muñiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Eddie Charbonier Chinea"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ricardo \"Chino\" Rey Ocasio Ramos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José Hernández Concepción"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Víctor L. Parés Otero"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jorge Navarro Suárez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel Morey Noble"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Pérez Ortiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Félix Pacheco Burgos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Pedro J. \"Pelle\" Santiago Guzmán"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Edgardo Feliciano Sánchez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jerry Nieves Rosario"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Edgar Robles Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Joel I. Franqui Atiles"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Reinaldo \"Rey\" Figueroa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Odalys González González"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Lilibeth \"Lilly\" Rosas"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Emilio Carlo Acosta"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Omayra M. Martínez Vázquez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Joe \"Joito\" Colón Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ensol A. Rodríguez Torres"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel A. Fourquet Cordero"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis \"Josean\" Jiménez Torres"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Estrella Martínez Soto"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Axel \"Chino\" Roque Gracia"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Gretchen Hau"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Fernando Sanabria Colón"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "José \"Conny\" Varela"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Christian Muriel Sánchez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Carmen Medina Calderón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wanda del Valle Correa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Roberto Rivera Ruiz de Porras"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Sergio Estévez Vélez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Tatiana Pérez Ramírez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José J. Pérez Cordero"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Gabriel Rodríguez Aguiló"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "María de Lourdes Ramos Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José F. Aponte Hernández"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Swanny E. Vargas Laureano"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "Ramón Torres Cruz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Nelie Lebrón Robles"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Vimarie Peña Dávila"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Sol Y. Higgins Cuadrado"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Elinette González Aguayo"
+      }
+     }
+    ],
+    "measure_documents": [
+     {
+      "doc_type": "vote",
+      "title_es": "Cuerpo de Origen concurre con enmiendas",
+      "title_en": "Final vote record",
+      "event_on": "2025-03-13",
+      "storage_path": "medidas/153233/20250313-pc0268-conc.pdf",
+      "file_name": "PC0268 Conc..pdf",
+      "bytes": 574983,
+      "sources": {
+       "url": "https://sutra.oslpr.org/SutraFilesGen/153233/PC0268 Conc..pdf"
+      }
+     }
+    ],
+    "_ley": {
+     "code": "P. de la C. 268",
+     "law_number": "2-2025",
+     "title_es": "Para enmendar el Artículo 6.36 de la Ley 57-2014, según enmendada, conocida como “Ley de Transformación y ALIVIO Energético” para aumentar las multas que puede imponer y facilitar el cobro de las mismas; y para otros fines relacionados.",
+     "title_en": null,
+     "status_es": "Ley 2-2025",
+     "status_en": "Law 2-2025"
+    }
+   }
+  ],
+  "P. del S. 31": [
+   {
+    "id": 6,
+    "chamber": "senate",
+    "voted_on": "2025-02-24",
+    "outcome": "passed",
+    "yes_count": 26,
+    "no_count": 0,
+    "abstain_count": 0,
+    "absent_count": 2,
+    "note_es": null,
+    "note_en": null,
+    "sources": {
+     "url": "https://sutra.oslpr.org/medidas/152420"
+    },
+    "measures": {
+     "code": "P. del S. 31"
+    },
+    "roll_call_votes": [
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Thomas Rivera Schatz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Carmelo J. Ríos Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Marissa Jiménez Santoni"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Gregorio Matías Rosario"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Juan Oscar Morales Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Javier Hernández Ortiz"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "Marially González Huertas"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "María de L. Santiago Negrón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Adrián González Costa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José L. Dalmau Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Nitza Moran Trinidad"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Migdalia Padilla Alvelo"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Brenda Pérez Soto"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor Gabriel González López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Karen Michelle Román Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jeison Rosa Ramos"
+      }
+     },
+     {
+      "value": "absent",
+      "people": {
+       "full_name": "Jamie Barlucea Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wilmer Reyes Berríos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Rafael Santos Ortiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wanda M. Soto Tolentino"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Daniel Colón La Santa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor Joaquín Sánchez Álvarez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel Toledo López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Roxanna I. Soto Aguilú"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José A. Santiago Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ada M. Álvarez Conde"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Joanne M. Rodríguez Veve"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Eliezer Molina Pérez"
+      }
+     }
+    ],
+    "measure_documents": [
+     {
+      "doc_type": "vote",
+      "title_es": "Aprobado por el Senado en Votación Final",
+      "title_en": "Final vote record",
+      "event_on": "2025-02-24",
+      "storage_path": "medidas/152420/20250224-measuresandvotes-2-2.pdf",
+      "file_name": "MeasuresAndVotes (2)-2.pdf",
+      "bytes": 96585,
+      "sources": {
+       "url": "https://sutra.oslpr.org/SutraFilesGen/152420/MeasuresAndVotes (2)-2.pdf"
+      }
+     }
+    ],
+    "_ley": {
+     "code": "P. del S. 31",
+     "law_number": "3-2025",
+     "title_es": "Para enmendar el Articulo 19, de la Ley Núm. 81 de 14 de marzo de 1912, según enmendada, conocida como \"Ley Orgánica del Departamento de Salud enmendar el Articulo 7, de la Ley Núm. 41 de 5 de agosto de 1991, según enmendada conocida como \"Ley para Regular la Relación entre el Departamento de Estado y las Juntas Examinadoras Adscritas\" y enmendar el Articulo 8 de la Ley Núm. 254 del 27 de julio de 1974, según enmendada, conocida como \"Ley para Autorizar a la Policía de Puerto Rico la Expedición de Certificados de Antecedentes Penales\", a los fines de establecer disposiciones específicas sobre el uso y solicitud del certificado de antecedentes penales para ejercer ciertas profesiones en Puerto Rico, de manera tal que se continue fomentando la rehabilitación de personas convictas por haber cometido delito en nuestra jurisdicción, asf como insertar procesos de manera electrónica, de conformidad con los procedimientos que establezca la Puerto Rico Innovation and Technology Service (PRITS), en virtud de la Ley 75-2019; y para otros fines relacionados.",
+     "title_en": null,
+     "status_es": "Ley 3-2025",
+     "status_en": "Law 3-2025"
+    }
+   },
+   {
+    "id": 7,
+    "chamber": "house",
+    "voted_on": "2025-03-25",
+    "outcome": "passed",
+    "yes_count": 52,
+    "no_count": 0,
+    "abstain_count": 1,
+    "absent_count": 0,
+    "note_es": "El PDF lista 53 votos y se identificaron 52 legisladores del padrón; nombres sin identificar: Acevedo,, Banfiepa Guzman, Pedro julio |, Paura dada, Ángel A. |.",
+    "note_en": null,
+    "sources": {
+     "url": "https://sutra.oslpr.org/medidas/152420"
+    },
+    "measures": {
+     "code": "P. del S. 31"
+    },
+    "roll_call_votes": [],
+    "measure_documents": [
+     {
+      "doc_type": "vote",
+      "title_es": "Aprobado por Cámara en Votación Final",
+      "title_en": "Final vote record",
+      "event_on": "2025-03-25",
+      "storage_path": "medidas/152420/20250325-ps0031-votacion.pdf",
+      "file_name": "PS0031 votacion.pdf",
+      "bytes": 538778,
+      "sources": {
+       "url": "https://sutra.oslpr.org/SutraFilesGen/152420/PS0031 votacion.pdf"
+      }
+     }
+    ],
+    "_ley": {
+     "code": "P. del S. 31",
+     "law_number": "3-2025",
+     "title_es": "Para enmendar el Articulo 19, de la Ley Núm. 81 de 14 de marzo de 1912, según enmendada, conocida como \"Ley Orgánica del Departamento de Salud enmendar el Articulo 7, de la Ley Núm. 41 de 5 de agosto de 1991, según enmendada conocida como \"Ley para Regular la Relación entre el Departamento de Estado y las Juntas Examinadoras Adscritas\" y enmendar el Articulo 8 de la Ley Núm. 254 del 27 de julio de 1974, según enmendada, conocida como \"Ley para Autorizar a la Policía de Puerto Rico la Expedición de Certificados de Antecedentes Penales\", a los fines de establecer disposiciones específicas sobre el uso y solicitud del certificado de antecedentes penales para ejercer ciertas profesiones en Puerto Rico, de manera tal que se continue fomentando la rehabilitación de personas convictas por haber cometido delito en nuestra jurisdicción, asf como insertar procesos de manera electrónica, de conformidad con los procedimientos que establezca la Puerto Rico Innovation and Technology Service (PRITS), en virtud de la Ley 75-2019; y para otros fines relacionados.",
+     "title_en": null,
+     "status_es": "Ley 3-2025",
+     "status_en": "Law 3-2025"
+    }
+   }
+  ],
+  "P. del S. 215": [
+   {
+    "id": 9,
+    "chamber": "senate",
+    "voted_on": "2025-02-27",
+    "outcome": "passed",
+    "yes_count": 28,
+    "no_count": 0,
+    "abstain_count": 0,
+    "absent_count": 0,
+    "note_es": null,
+    "note_en": null,
+    "sources": {
+     "url": "https://sutra.oslpr.org/medidas/152908"
+    },
+    "measures": {
+     "code": "P. del S. 215"
+    },
+    "roll_call_votes": [
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Thomas Rivera Schatz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Carmelo J. Ríos Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Marissa Jiménez Santoni"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Gregorio Matías Rosario"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Juan Oscar Morales Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Javier Hernández Ortiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Marially González Huertas"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "María de L. Santiago Negrón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Adrián González Costa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José L. Dalmau Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Nitza Moran Trinidad"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Migdalia Padilla Alvelo"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Brenda Pérez Soto"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor Gabriel González López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Karen Michelle Román Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jeison Rosa Ramos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jamie Barlucea Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wilmer Reyes Berríos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Rafael Santos Ortiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wanda M. Soto Tolentino"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Daniel Colón La Santa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor Joaquín Sánchez Álvarez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel Toledo López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Roxanna I. Soto Aguilú"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José A. Santiago Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ada M. Álvarez Conde"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Joanne M. Rodríguez Veve"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Eliezer Molina Pérez"
+      }
+     }
+    ],
+    "measure_documents": [
+     {
+      "doc_type": "vote",
+      "title_es": "Aprobado por el Senado en Votación Final",
+      "title_en": "Final vote record",
+      "event_on": "2025-02-27",
+      "storage_path": "medidas/152908/20250227-measuresandvotes-1-2.pdf",
+      "file_name": "MeasuresAndVotes (1)-2.pdf",
+      "bytes": 104001,
+      "sources": {
+       "url": "https://sutra.oslpr.org/SutraFilesGen/152908/MeasuresAndVotes (1)-2.pdf"
+      }
+     }
+    ],
+    "_ley": {
+     "code": "P. del S. 215",
+     "law_number": "4-2025",
+     "title_es": "Para declarar el día 22 de enero de cada afio como el \"Dia de la Mujer en la Aviación”, en honor a Olga Esther Nevárez Nieves de Custodio, quien fuera una destacada capitán para la aerolínea American Airlines y teniente coronel de la Reserva de la Fuerza Aérea de los Estados Unidos de América; y para otros fines relacionados.",
+     "title_en": null,
+     "status_es": "Ley 4-2025",
+     "status_en": "Law 4-2025"
+    }
+   },
+   {
+    "id": 10,
+    "chamber": "house",
+    "voted_on": "2025-03-25",
+    "outcome": "passed",
+    "yes_count": 53,
+    "no_count": 0,
+    "abstain_count": 0,
+    "absent_count": 0,
+    "note_es": null,
+    "note_en": null,
+    "sources": {
+     "url": "https://sutra.oslpr.org/medidas/152908"
+    },
+    "measures": {
+     "code": "P. del S. 215"
+    },
+    "roll_call_votes": [
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Carlos \"Johnny\" Méndez Núñez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Yashira Lebrón Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel R. Peña Ramírez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José E. Torres Zamora"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wilson J. Román López"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Héctor E. Ferrer Santiago"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Domingo J. Torres García"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Denis Márquez Lebrón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Adriana Gutiérrez Colón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Lisie J. Burgos Muñiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Eddie Charbonier Chinea"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ricardo \"Chino\" Rey Ocasio Ramos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José Hernández Concepción"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Víctor L. Parés Otero"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jorge Navarro Suárez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel Morey Noble"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis Pérez Ortiz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Félix Pacheco Burgos"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Elinette González Aguayo"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Edgardo Feliciano Sánchez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Jerry Nieves Rosario"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Edgar Robles Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Joel I. Franqui Atiles"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Reinaldo \"Rey\" Figueroa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Odalys González González"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Lilibeth \"Lilly\" Rosas"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Emilio Carlo Acosta"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Omayra M. Martínez Vázquez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Joe \"Joito\" Colón Rodríguez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ensol A. Rodríguez Torres"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ángel A. Fourquet Cordero"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Luis \"Josean\" Jiménez Torres"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Estrella Martínez Soto"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Axel \"Chino\" Roque Gracia"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Gretchen Hau"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Fernando Sanabria Colón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José \"Conny\" Varela"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Christian Muriel Sánchez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Sol Y. Higgins Cuadrado"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Carmen Medina Calderón"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Wanda del Valle Correa"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Roberto Rivera Ruiz de Porras"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Sergio Estévez Vélez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Tatiana Pérez Ramírez"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José J. Pérez Cordero"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Gabriel Rodríguez Aguiló"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "María de Lourdes Ramos Rivera"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "José F. Aponte Hernández"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Swanny E. Vargas Laureano"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Ramón Torres Cruz"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Nelie Lebrón Robles"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Vimarie Peña Dávila"
+      }
+     },
+     {
+      "value": "yes",
+      "people": {
+       "full_name": "Pedro J. \"Pelle\" Santiago Guzmán"
+      }
+     }
+    ],
+    "measure_documents": [
+     {
+      "doc_type": "vote",
+      "title_es": "Aprobado por Cámara en Votación Final",
+      "title_en": "Final vote record",
+      "event_on": "2025-03-25",
+      "storage_path": "medidas/152908/20250325-ps0215-votacion.pdf",
+      "file_name": "PS0215 votacion.pdf",
+      "bytes": 538751,
+      "sources": {
+       "url": "https://sutra.oslpr.org/SutraFilesGen/152908/PS0215 votacion.pdf"
+      }
+     }
+    ],
+    "_ley": {
+     "code": "P. del S. 215",
+     "law_number": "4-2025",
+     "title_es": "Para declarar el día 22 de enero de cada afio como el \"Dia de la Mujer en la Aviación”, en honor a Olga Esther Nevárez Nieves de Custodio, quien fuera una destacada capitán para la aerolínea American Airlines y teniente coronel de la Reserva de la Fuerza Aérea de los Estados Unidos de América; y para otros fines relacionados.",
+     "title_en": null,
+     "status_es": "Ley 4-2025",
+     "status_en": "Law 4-2025"
+    }
+   }
+  ]
+ },
+ "votosDe": {
+  "Carlos \"Johnny\" Méndez Núñez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Carlos \"Johnny\" Méndez Núñez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "absent",
+    "people": {
+     "full_name": "Carlos \"Johnny\" Méndez Núñez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Carlos \"Johnny\" Méndez Núñez"
+    }
+   }
+  ],
+  "Yashira Lebrón Rodríguez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Yashira Lebrón Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Yashira Lebrón Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Yashira Lebrón Rodríguez"
+    }
+   }
+  ],
+  "Ángel R. Peña Ramírez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel R. Peña Ramírez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel R. Peña Ramírez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel R. Peña Ramírez"
+    }
+   }
+  ],
+  "José E. Torres Zamora": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "José E. Torres Zamora"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "José E. Torres Zamora"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "José E. Torres Zamora"
+    }
+   }
+  ],
+  "Wilson J. Román López": [
+   {
+    "roll_call_id": 2,
+    "value": "absent",
+    "people": {
+     "full_name": "Wilson J. Román López"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Wilson J. Román López"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Wilson J. Román López"
+    }
+   }
+  ],
+  "Héctor E. Ferrer Santiago": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor E. Ferrer Santiago"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor E. Ferrer Santiago"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor E. Ferrer Santiago"
+    }
+   }
+  ],
+  "Domingo J. Torres García": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Domingo J. Torres García"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Domingo J. Torres García"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Domingo J. Torres García"
+    }
+   }
+  ],
+  "Denis Márquez Lebrón": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Denis Márquez Lebrón"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Denis Márquez Lebrón"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Denis Márquez Lebrón"
+    }
+   }
+  ],
+  "Adriana Gutiérrez Colón": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Adriana Gutiérrez Colón"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Adriana Gutiérrez Colón"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Adriana Gutiérrez Colón"
+    }
+   }
+  ],
+  "Lisie J. Burgos Muñiz": [
+   {
+    "roll_call_id": 2,
+    "value": "no",
+    "people": {
+     "full_name": "Lisie J. Burgos Muñiz"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "no",
+    "people": {
+     "full_name": "Lisie J. Burgos Muñiz"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Lisie J. Burgos Muñiz"
+    }
+   }
+  ],
+  "Eddie Charbonier Chinea": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Eddie Charbonier Chinea"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Eddie Charbonier Chinea"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Eddie Charbonier Chinea"
+    }
+   }
+  ],
+  "Ricardo \"Chino\" Rey Ocasio Ramos": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Ricardo \"Chino\" Rey Ocasio Ramos"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Ricardo \"Chino\" Rey Ocasio Ramos"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Ricardo \"Chino\" Rey Ocasio Ramos"
+    }
+   }
+  ],
+  "José Hernández Concepción": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "José Hernández Concepción"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "José Hernández Concepción"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "José Hernández Concepción"
+    }
+   }
+  ],
+  "Víctor L. Parés Otero": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Víctor L. Parés Otero"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Víctor L. Parés Otero"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Víctor L. Parés Otero"
+    }
+   }
+  ],
+  "Jorge Navarro Suárez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Jorge Navarro Suárez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Jorge Navarro Suárez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Jorge Navarro Suárez"
+    }
+   }
+  ],
+  "Ángel Morey Noble": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel Morey Noble"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel Morey Noble"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel Morey Noble"
+    }
+   }
+  ],
+  "Luis Pérez Ortiz": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Pérez Ortiz"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Pérez Ortiz"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Pérez Ortiz"
+    }
+   }
+  ],
+  "Félix Pacheco Burgos": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Félix Pacheco Burgos"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Félix Pacheco Burgos"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Félix Pacheco Burgos"
+    }
+   }
+  ],
+  "Pedro J. \"Pelle\" Santiago Guzmán": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Pedro J. \"Pelle\" Santiago Guzmán"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Pedro J. \"Pelle\" Santiago Guzmán"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Pedro J. \"Pelle\" Santiago Guzmán"
+    }
+   }
+  ],
+  "Elinette González Aguayo": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Elinette González Aguayo"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Elinette González Aguayo"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Elinette González Aguayo"
+    }
+   }
+  ],
+  "Edgardo Feliciano Sánchez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Edgardo Feliciano Sánchez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Edgardo Feliciano Sánchez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Edgardo Feliciano Sánchez"
+    }
+   }
+  ],
+  "Jerry Nieves Rosario": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Jerry Nieves Rosario"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Jerry Nieves Rosario"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Jerry Nieves Rosario"
+    }
+   }
+  ],
+  "Edgar Robles Rivera": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Edgar Robles Rivera"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Edgar Robles Rivera"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Edgar Robles Rivera"
+    }
+   }
+  ],
+  "Joel I. Franqui Atiles": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Joel I. Franqui Atiles"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Joel I. Franqui Atiles"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Joel I. Franqui Atiles"
+    }
+   }
+  ],
+  "Reinaldo \"Rey\" Figueroa": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Reinaldo \"Rey\" Figueroa"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Reinaldo \"Rey\" Figueroa"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Reinaldo \"Rey\" Figueroa"
+    }
+   }
+  ],
+  "Odalys González González": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Odalys González González"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Odalys González González"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Odalys González González"
+    }
+   }
+  ],
+  "Lilibeth \"Lilly\" Rosas": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Lilibeth \"Lilly\" Rosas"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Lilibeth \"Lilly\" Rosas"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Lilibeth \"Lilly\" Rosas"
+    }
+   }
+  ],
+  "Emilio Carlo Acosta": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Emilio Carlo Acosta"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Emilio Carlo Acosta"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Emilio Carlo Acosta"
+    }
+   }
+  ],
+  "Omayra M. Martínez Vázquez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Omayra M. Martínez Vázquez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Omayra M. Martínez Vázquez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Omayra M. Martínez Vázquez"
+    }
+   }
+  ],
+  "Joe \"Joito\" Colón Rodríguez": [
+   {
+    "roll_call_id": 2,
+    "value": "absent",
+    "people": {
+     "full_name": "Joe \"Joito\" Colón Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Joe \"Joito\" Colón Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Joe \"Joito\" Colón Rodríguez"
+    }
+   }
+  ],
+  "Ensol A. Rodríguez Torres": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Ensol A. Rodríguez Torres"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Ensol A. Rodríguez Torres"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Ensol A. Rodríguez Torres"
+    }
+   }
+  ],
+  "Ángel A. Fourquet Cordero": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel A. Fourquet Cordero"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel A. Fourquet Cordero"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel A. Fourquet Cordero"
+    }
+   }
+  ],
+  "Luis \"Josean\" Jiménez Torres": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis \"Josean\" Jiménez Torres"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis \"Josean\" Jiménez Torres"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis \"Josean\" Jiménez Torres"
+    }
+   }
+  ],
+  "Estrella Martínez Soto": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Estrella Martínez Soto"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Estrella Martínez Soto"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Estrella Martínez Soto"
+    }
+   }
+  ],
+  "Axel \"Chino\" Roque Gracia": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Axel \"Chino\" Roque Gracia"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Axel \"Chino\" Roque Gracia"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Axel \"Chino\" Roque Gracia"
+    }
+   }
+  ],
+  "Gretchen Hau": [
+   {
+    "roll_call_id": 2,
+    "value": "absent",
+    "people": {
+     "full_name": "Gretchen Hau"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Gretchen Hau"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Gretchen Hau"
+    }
+   }
+  ],
+  "Fernando Sanabria Colón": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Fernando Sanabria Colón"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Fernando Sanabria Colón"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Fernando Sanabria Colón"
+    }
+   }
+  ],
+  "José \"Conny\" Varela": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "José \"Conny\" Varela"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "absent",
+    "people": {
+     "full_name": "José \"Conny\" Varela"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "José \"Conny\" Varela"
+    }
+   }
+  ],
+  "Christian Muriel Sánchez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Christian Muriel Sánchez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Christian Muriel Sánchez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Christian Muriel Sánchez"
+    }
+   }
+  ],
+  "Sol Y. Higgins Cuadrado": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Sol Y. Higgins Cuadrado"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Sol Y. Higgins Cuadrado"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Sol Y. Higgins Cuadrado"
+    }
+   }
+  ],
+  "Carmen Medina Calderón": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Carmen Medina Calderón"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Carmen Medina Calderón"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Carmen Medina Calderón"
+    }
+   }
+  ],
+  "Wanda del Valle Correa": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Wanda del Valle Correa"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Wanda del Valle Correa"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Wanda del Valle Correa"
+    }
+   }
+  ],
+  "Roberto Rivera Ruiz de Porras": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Roberto Rivera Ruiz de Porras"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Roberto Rivera Ruiz de Porras"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Roberto Rivera Ruiz de Porras"
+    }
+   }
+  ],
+  "Sergio Estévez Vélez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Sergio Estévez Vélez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Sergio Estévez Vélez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Sergio Estévez Vélez"
+    }
+   }
+  ],
+  "Tatiana Pérez Ramírez": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Tatiana Pérez Ramírez"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Tatiana Pérez Ramírez"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Tatiana Pérez Ramírez"
+    }
+   }
+  ],
+  "José J. Pérez Cordero": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "José J. Pérez Cordero"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "José J. Pérez Cordero"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "José J. Pérez Cordero"
+    }
+   }
+  ],
+  "Gabriel Rodríguez Aguiló": [
+   {
+    "roll_call_id": 2,
+    "value": "absent",
+    "people": {
+     "full_name": "Gabriel Rodríguez Aguiló"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Gabriel Rodríguez Aguiló"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Gabriel Rodríguez Aguiló"
+    }
+   }
+  ],
+  "María de Lourdes Ramos Rivera": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "María de Lourdes Ramos Rivera"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "María de Lourdes Ramos Rivera"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "María de Lourdes Ramos Rivera"
+    }
+   }
+  ],
+  "José F. Aponte Hernández": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "José F. Aponte Hernández"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "José F. Aponte Hernández"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "José F. Aponte Hernández"
+    }
+   }
+  ],
+  "Swanny E. Vargas Laureano": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Swanny E. Vargas Laureano"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Swanny E. Vargas Laureano"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Swanny E. Vargas Laureano"
+    }
+   }
+  ],
+  "Ramón Torres Cruz": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Ramón Torres Cruz"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "absent",
+    "people": {
+     "full_name": "Ramón Torres Cruz"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Ramón Torres Cruz"
+    }
+   }
+  ],
+  "Nelie Lebrón Robles": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Nelie Lebrón Robles"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Nelie Lebrón Robles"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Nelie Lebrón Robles"
+    }
+   }
+  ],
+  "Vimarie Peña Dávila": [
+   {
+    "roll_call_id": 2,
+    "value": "yes",
+    "people": {
+     "full_name": "Vimarie Peña Dávila"
+    }
+   },
+   {
+    "roll_call_id": 4,
+    "value": "yes",
+    "people": {
+     "full_name": "Vimarie Peña Dávila"
+    }
+   },
+   {
+    "roll_call_id": 10,
+    "value": "yes",
+    "people": {
+     "full_name": "Vimarie Peña Dávila"
+    }
+   }
+  ],
+  "Thomas Rivera Schatz": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Thomas Rivera Schatz"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Thomas Rivera Schatz"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Thomas Rivera Schatz"
+    }
+   }
+  ],
+  "Carmelo J. Ríos Santiago": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Carmelo J. Ríos Santiago"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Carmelo J. Ríos Santiago"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Carmelo J. Ríos Santiago"
+    }
+   }
+  ],
+  "Marissa Jiménez Santoni": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Marissa Jiménez Santoni"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Marissa Jiménez Santoni"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Marissa Jiménez Santoni"
+    }
+   }
+  ],
+  "Gregorio Matías Rosario": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Gregorio Matías Rosario"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Gregorio Matías Rosario"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Gregorio Matías Rosario"
+    }
+   }
+  ],
+  "Juan Oscar Morales Rodríguez": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Juan Oscar Morales Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Juan Oscar Morales Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Juan Oscar Morales Rodríguez"
+    }
+   }
+  ],
+  "Luis Javier Hernández Ortiz": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Javier Hernández Ortiz"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Javier Hernández Ortiz"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Javier Hernández Ortiz"
+    }
+   }
+  ],
+  "Marially González Huertas": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Marially González Huertas"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "absent",
+    "people": {
+     "full_name": "Marially González Huertas"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Marially González Huertas"
+    }
+   }
+  ],
+  "María de L. Santiago Negrón": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "María de L. Santiago Negrón"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "María de L. Santiago Negrón"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "María de L. Santiago Negrón"
+    }
+   }
+  ],
+  "Adrián González Costa": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Adrián González Costa"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Adrián González Costa"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Adrián González Costa"
+    }
+   }
+  ],
+  "José L. Dalmau Santiago": [
+   {
+    "roll_call_id": 3,
+    "value": "absent",
+    "people": {
+     "full_name": "José L. Dalmau Santiago"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "José L. Dalmau Santiago"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "José L. Dalmau Santiago"
+    }
+   }
+  ],
+  "Nitza Moran Trinidad": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Nitza Moran Trinidad"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Nitza Moran Trinidad"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Nitza Moran Trinidad"
+    }
+   }
+  ],
+  "Migdalia Padilla Alvelo": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Migdalia Padilla Alvelo"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Migdalia Padilla Alvelo"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Migdalia Padilla Alvelo"
+    }
+   }
+  ],
+  "Brenda Pérez Soto": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Brenda Pérez Soto"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Brenda Pérez Soto"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Brenda Pérez Soto"
+    }
+   }
+  ],
+  "Héctor Gabriel González López": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor Gabriel González López"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor Gabriel González López"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor Gabriel González López"
+    }
+   }
+  ],
+  "Karen Michelle Román Rodríguez": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Karen Michelle Román Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Karen Michelle Román Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Karen Michelle Román Rodríguez"
+    }
+   }
+  ],
+  "Jeison Rosa Ramos": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Jeison Rosa Ramos"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Jeison Rosa Ramos"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Jeison Rosa Ramos"
+    }
+   }
+  ],
+  "Jamie Barlucea Rodríguez": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Jamie Barlucea Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "absent",
+    "people": {
+     "full_name": "Jamie Barlucea Rodríguez"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Jamie Barlucea Rodríguez"
+    }
+   }
+  ],
+  "Wilmer Reyes Berríos": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Wilmer Reyes Berríos"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Wilmer Reyes Berríos"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Wilmer Reyes Berríos"
+    }
+   }
+  ],
+  "Rafael Santos Ortiz": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Rafael Santos Ortiz"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Rafael Santos Ortiz"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Rafael Santos Ortiz"
+    }
+   }
+  ],
+  "Wanda M. Soto Tolentino": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Wanda M. Soto Tolentino"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Wanda M. Soto Tolentino"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Wanda M. Soto Tolentino"
+    }
+   }
+  ],
+  "Luis Daniel Colón La Santa": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Daniel Colón La Santa"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Daniel Colón La Santa"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Luis Daniel Colón La Santa"
+    }
+   }
+  ],
+  "Héctor Joaquín Sánchez Álvarez": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor Joaquín Sánchez Álvarez"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor Joaquín Sánchez Álvarez"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Héctor Joaquín Sánchez Álvarez"
+    }
+   }
+  ],
+  "Ángel Toledo López": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel Toledo López"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel Toledo López"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Ángel Toledo López"
+    }
+   }
+  ],
+  "Roxanna I. Soto Aguilú": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Roxanna I. Soto Aguilú"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Roxanna I. Soto Aguilú"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Roxanna I. Soto Aguilú"
+    }
+   }
+  ],
+  "José A. Santiago Rivera": [
+   {
+    "roll_call_id": 3,
+    "value": "absent",
+    "people": {
+     "full_name": "José A. Santiago Rivera"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "José A. Santiago Rivera"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "José A. Santiago Rivera"
+    }
+   }
+  ],
+  "Ada M. Álvarez Conde": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Ada M. Álvarez Conde"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Ada M. Álvarez Conde"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Ada M. Álvarez Conde"
+    }
+   }
+  ],
+  "Joanne M. Rodríguez Veve": [
+   {
+    "roll_call_id": 3,
+    "value": "yes",
+    "people": {
+     "full_name": "Joanne M. Rodríguez Veve"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Joanne M. Rodríguez Veve"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Joanne M. Rodríguez Veve"
+    }
+   }
+  ],
+  "Eliezer Molina Pérez": [
+   {
+    "roll_call_id": 3,
+    "value": "no",
+    "people": {
+     "full_name": "Eliezer Molina Pérez"
+    }
+   },
+   {
+    "roll_call_id": 6,
+    "value": "yes",
+    "people": {
+     "full_name": "Eliezer Molina Pérez"
+    }
+   },
+   {
+    "roll_call_id": 9,
+    "value": "yes",
+    "people": {
+     "full_name": "Eliezer Molina Pérez"
+    }
+   }
+  ]
+ },
+ "calendario": {
+  "eventos": [
+   {
+    "chamber": "house",
+    "source_event_id": 100077,
+    "starts_on": "2026-11-10",
+    "starts_at": "09:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, P. de la C. 289 y P. de la C. 647 y P. de la C. 765 y P. de la C. 874 y P. de la C. 1072 y P. de la C. 735",
+    "category": "Reunión Ejecutiva",
+    "committee": "Salud",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Gabriel Rodríguez Aguiló, Pedro J. 'Pelle' Santiago Guzmán, Odalys González González, María de Lourdes Ramos Rivera, Wanda del Valle Correa, Fernando Sanabria Colón, José Hernández Concepción, Omayra M. Martínez Vázquez, Sol Y. Higgins Cuadrado, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "P. de la C. 289",
+     "P. de la C. 647",
+     "P. de la C. 765",
+     "P. de la C. 874",
+     "P. de la C. 1072",
+     "P. de la C. 735"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100077"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100076,
+    "starts_on": "2026-11-10",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, P. de la C. 1000",
+    "category": "Reunión Ejecutiva",
+    "committee": "Asuntos Municipales",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Luis Pérez Ortiz, Jorge Navarro Suárez, Félix Pacheco Burgos, Jerry Nieves Rosario, Axel «Chino» Roque Gracia, Sergio Estévez Vélez, Emilio Carlo Acosta, Edgar Robles Rivera, Domingo J. Torres García, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "P. de la C. 1000"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100076"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100125,
+    "starts_on": "2026-11-11",
+    "starts_at": "09:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, P. de la C. 1496",
+    "category": "Reunión Ejecutiva",
+    "committee": "Gobierno",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Víctor L. Parés Otero, Luis Pérez Ortiz, Wilson J. Román López, José Hernández Concepción, Roberto López Román, José J. Pérez Cordero, María de Lourdes Ramos Rivera, Ricardo 'Chino' Rey Ocasio Ramos, Ángel A. Fourquet Cordero, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "P. de la C. 1496"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100125"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100122,
+    "starts_on": "2026-11-11",
+    "starts_at": "09:30:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, R.C. de la C. 355 2. P. de la C. 1067 3. P. de la C. 1280 4. P. del S. 1010",
+    "category": "Reunión Ejecutiva",
+    "committee": "Seguridad Pública",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Félix Pacheco Burgos, Ensol A. Rodríguez Torres, Jerry Nieves Rosario, José J. Pérez Cordero, Luis Pérez Ortiz, Emilio Carlo Acosta, Christian Muriel Sánchez, María de Lourdes Ramos Rivera, Ramón Torres Cruz, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100122"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 725,
+    "starts_on": "2026-11-11",
+    "starts_at": "11:00:00",
+    "session_name": "4ta Sesión Ordinaria",
+    "title": "Sesión",
+    "category": "Sesión Ordinaria",
+    "committee": null,
+    "place": "Hemiciclo del Senado",
+    "chair": "Hon. Thomas Rivera Schatz",
+    "description": "Trabajos Legislativos",
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=725"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100078,
+    "starts_on": "2026-11-11",
+    "starts_at": "13:00:00",
+    "session_name": null,
+    "title": "Sesión Ordinaria, Sesión",
+    "category": "Sesión Ordinaria",
+    "committee": null,
+    "place": "Hemiciclo",
+    "chair": null,
+    "description": null,
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100078"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100072,
+    "starts_on": "2026-11-12",
+    "starts_at": "09:00:00",
+    "session_name": null,
+    "title": "Vista Pública, R. de la C. 97",
+    "category": "Vista Pública",
+    "committee": "Transportación e Infraestructura",
+    "place": "Audiencias 6",
+    "chair": null,
+    "description": "Representantes: José Hernández Concepción, Christian Muriel Sánchez, Víctor L. Parés Otero, Joe 'Joito' Colón Rodríguez, Edgar Robles Rivera, Fernando Sanabria Colón, Wilson J. Román López, Ensol A. Rodríguez Torres, Roberto Rivera Ruiz de Porras, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 97"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100072"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100196,
+    "starts_on": "2026-11-12",
+    "starts_at": "09:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, P. del S. 1224 y P. de la C. 1294",
+    "category": "Reunión Ejecutiva",
+    "committee": "Vivienda y Desarrollo Urbano",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz, Ricardo 'Chino' Rey Ocasio Ramos, José Hernández Concepción, Luis Pérez Ortiz, Félix Pacheco Burgos, Omayra M. Martínez Vázquez, Ensol A. Rodríguez Torres, Gretchen Hau, Sergio Estévez Vélez, José J. Pérez Cordero.",
+    "measure_codes": [
+     "P. del S. 1224",
+     "P. de la C. 1294"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100196"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 99874,
+    "starts_on": "2026-11-12",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Vista Pública, R. de la C. 41",
+    "category": "Vista Pública",
+    "committee": "Salud",
+    "place": "Audiencias 1",
+    "chair": null,
+    "description": "Representantes: Gabriel Rodríguez Aguiló, Pedro J. 'Pelle' Santiago Guzmán, Odalys González González, María de Lourdes Ramos Rivera, Wanda del Valle Correa, Fernando Sanabria Colón, José Hernández Concepción, Omayra M. Martínez Vázquez, Sol Y. Higgins Cuadrado, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 41"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=99874"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100217,
+    "starts_on": "2026-11-12",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, P. de la C. 1455",
+    "category": "Reunión Ejecutiva",
+    "committee": "Gobierno",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Víctor L. Parés Otero, Luis Pérez Ortiz, Wilson J. Román López, José Hernández Concepción, Roberto López Román, José J. Pérez Cordero, María de Lourdes Ramos Rivera, Ricardo 'Chino' Rey Ocasio Ramos, Ángel A. Fourquet Cordero, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "P. de la C. 1455"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100217"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100220,
+    "starts_on": "2026-11-12",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, P. del S. 1173 y P. del S. 1183",
+    "category": "Reunión Ejecutiva",
+    "committee": null,
+    "place": null,
+    "chair": null,
+    "description": null,
+    "measure_codes": [
+     "P. del S. 1173",
+     "P. del S. 1183"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100220"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100221,
+    "starts_on": "2026-11-12",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, Varios Asuntos",
+    "category": "Reunión Ejecutiva",
+    "committee": "Ética",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Ángel R. Peña Ramírez, Pedro J. 'Pelle' Santiago Guzmán, Luis Pérez Ortiz, María de Lourdes Ramos Rivera, Edgar Robles Rivera, Ricardo 'Chino' Rey Ocasio Ramos, Héctor E. Ferrer Santiago, Denis Márquez Lebrón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100221"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 728,
+    "starts_on": "2026-11-12",
+    "starts_at": "10:30:00",
+    "session_name": "4ta Sesión Ordinaria",
+    "title": "Vista Pública, Resolución del Senado 429",
+    "category": "Vista Pública",
+    "committee": "Comisión de Relaciones Federales y Viabilización del Mandato del Pueblo para la Solución del Estatus",
+    "place": "Salón Leopoldo Figueroa Carreras",
+    "chair": "Hon. Carmelo J. Ríos Santiago",
+    "description": "Resolución del Senado 429, “ Para ordenar a la Comisión de Relaciones Federales y Viabilización del Mandato del Pueblo para la Solución del Estatus del Senado de Puerto Rico, realizar una investigación sobre la capacidad administrativa, técnica y fiscal del Gobierno de Puerto Rico para manejar y cumplir con los requisitos asociados a los fondos federales que recibe, incluyendo aquellos otorgados mediante procesos de Notice of Funding Opportunity (NOFO), la fiscalización de dichos fondos desde su otorgación hasta su impacto real en los servicios a la ciudadanía, la identificación de deficiencias en su manejo y ejecución, y para otros fines relacionados.”",
+    "measure_codes": [
+     "R. del S. 429"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=728"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100216,
+    "starts_on": "2026-11-12",
+    "starts_at": "11:00:00",
+    "session_name": null,
+    "title": "Evento, SESION",
+    "category": null,
+    "committee": null,
+    "place": null,
+    "chair": null,
+    "description": null,
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100216"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 729,
+    "starts_on": "2026-11-12",
+    "starts_at": "13:00:00",
+    "session_name": "4ta Sesión Ordinaria",
+    "title": "Sesión",
+    "category": "Sesión Ordinaria",
+    "committee": null,
+    "place": "Hemiciclo del Senado",
+    "chair": "Hon. Thomas Rivera Schatz",
+    "description": "Trabajos Legislativos",
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=729"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100400,
+    "starts_on": "2026-11-16",
+    "starts_at": "08:30:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, Programa de internado Córdova y Fernós – Entrevistas",
+    "category": "Reunión Ejecutiva",
+    "committee": null,
+    "place": "Salón Luis Negrón López (Senado)",
+    "chair": null,
+    "description": null,
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100400"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100399,
+    "starts_on": "2026-11-16",
+    "starts_at": "09:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, R. de la C. 7",
+    "category": "Reunión Ejecutiva",
+    "committee": "REGION ESTE",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Carmen Medina Calderón, Ángel R. Peña Ramírez, Christian Muriel Sánchez, Wanda del Valle Correa, María de Lourdes Ramos Rivera, Roberto López Román, Sergio Estévez Vélez, José J. Pérez Cordero, Sol Y. Higgins Cuadrado, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 7"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100399"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 731,
+    "starts_on": "2026-11-16",
+    "starts_at": "10:00:00",
+    "session_name": "4ta Sesión Ordinaria",
+    "title": "Vista Pública, Comisión de Innovación, Reforma y Nombramientos",
+    "category": "Sesión Ordinaria",
+    "committee": "Comisión de Innovación, Reforma y Nombramientos",
+    "place": "Salón Miguel A. García Méndez",
+    "chair": "Hon. Thomas Rivera Schatz",
+    "description": "Vista Pública para atender varios nombramientos",
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=731"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100402,
+    "starts_on": "2026-11-16",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, Varios asuntos",
+    "category": "Reunión Ejecutiva",
+    "committee": "Comisión Conjunta sobre Informes Especiales del Contralor",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Ángel R. Peña Ramírez, Luis Pérez Ortiz, María de Lourdes Ramos Rivera, Emilio Carlo Acosta, Héctor E. Ferrer Santiago, Denis Márquez Lebrón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100402"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100329,
+    "starts_on": "2026-11-16",
+    "starts_at": "11:00:00",
+    "session_name": null,
+    "title": "Sesión Ordinaria, SESION",
+    "category": "Sesión Ordinaria",
+    "committee": null,
+    "place": null,
+    "chair": null,
+    "description": null,
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100329"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 730,
+    "starts_on": "2026-11-16",
+    "starts_at": "13:00:00",
+    "session_name": "4ta Sesión Ordinaria",
+    "title": "Sesión",
+    "category": "Sesión Ordinaria",
+    "committee": null,
+    "place": "Hemiciclo del Senado",
+    "chair": "Hon. Thomas Rivera Schatz",
+    "description": "Trabajos Legislativos",
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=730"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 732,
+    "starts_on": "2026-11-17",
+    "starts_at": "11:00:00",
+    "session_name": "4ta Sesión Ordinaria",
+    "title": "Sesión",
+    "category": "Sesión Ordinaria",
+    "committee": null,
+    "place": "Hemiciclo del Senado",
+    "chair": "Hon. Thomas Rivera Schatz",
+    "description": "Trabajos Legislativos",
+    "measure_codes": [],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=732"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 733,
+    "starts_on": "2026-11-30",
+    "starts_at": "10:30:00",
+    "session_name": "5ta Sesión Ordinaria",
+    "title": "Vista Pública, Resolución del Senado 429",
+    "category": "Vista Pública",
+    "committee": "Comisión de Relaciones Federales y Viabilización del Mandato del Pueblo para la Solución del Estatus",
+    "place": "Salón Leopoldo Figueroa Carreras",
+    "chair": "Hon. Carmelo J. Ríos Santiago",
+    "description": "Resolución del Senado 429, “ Para ordenar a la Comisión de Relaciones Federales y Viabilización del Mandato del Pueblo para la Solución del Estatus del Senado de Puerto Rico, realizar una investigación sobre la capacidad administrativa, técnica y fiscal del Gobierno de Puerto Rico para manejar y cumplir con los requisitos asociados a los fondos federales que recibe, incluyendo aquellos otorgados mediante procesos de Notice of Funding Opportunity (NOFO), la fiscalización de dichos fondos desde su otorgación hasta su impacto real en los servicios a la ciudadanía, la identificación de deficiencias en su manejo y ejecución, y para otros fines relacionados.”",
+    "measure_codes": [
+     "R. del S. 429"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=733"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 718,
+    "starts_on": "2026-12-01",
+    "starts_at": "10:00:00",
+    "session_name": "4ta Sesión Ordinaria",
+    "title": "Vista Pública, Proyecto del Senado 1525",
+    "category": "Vista Pública",
+    "committee": "Comisión de Salud",
+    "place": "Salón María Martínez de Pérez Almiroty",
+    "chair": "Hon. Juan Oscar Morales Rodríguez",
+    "description": "Proyecto del Senado 1525, “Para enmendar la Ley Núm. 45 de 18 de abril de 1935, según enmendada, conocida como la “Ley del Sistema de Compensaciones por Accidentes del Trabajo”, a los fines de aumentar de doce mil dólares ($12,000) a veinte mil dólares ($20,000) el límite máximo agregado de compensación por incapacidad parcial permanente; disponer expresamente que los honorarios de abogado fijados por la Comisión Industrial o por un tribunal, conforme al Artículo 33 de dicha Ley, son una obligación independiente, con cargo al Fondo del Seguro del Estado, y no estarán sujetos, reducidos, denegados ni condicionados por el límite máximo de compensación por incapacidad parcial permanente; requerir la interpretación armoniosa de los reglamentos aplicables; y para otros fines relacionados.”",
+    "measure_codes": [
+     "P. del S. 1525"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=718"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100580,
+    "starts_on": "2026-12-01",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Vista Ocular, R. de la C. 42",
+    "category": "Vista Ocular",
+    "committee": "Gobierno",
+    "place": "Guayanilla PR",
+    "chair": null,
+    "description": "Representantes: Víctor L. Parés Otero, Luis Pérez Ortiz, Wilson J. Román López, José Hernández Concepción, Roberto López Román, José J. Pérez Cordero, María de Lourdes Ramos Rivera, Ricardo 'Chino' Rey Ocasio Ramos, Ángel A. Fourquet Cordero, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 42"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100580"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100579,
+    "starts_on": "2026-12-01",
+    "starts_at": "10:30:00",
+    "session_name": null,
+    "title": "Vista Ocular, R. de la C. 97",
+    "category": "Vista Ocular",
+    "committee": "Transportación e Infraestructura",
+    "place": "Yabucoa",
+    "chair": null,
+    "description": "Representantes: José Hernández Concepción, Christian Muriel Sánchez, Víctor L. Parés Otero, Joe 'Joito' Colón Rodríguez, Edgar Robles Rivera, Fernando Sanabria Colón, Wilson J. Román López, Ensol A. Rodríguez Torres, Roberto Rivera Ruiz de Porras, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 97"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100579"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 734,
+    "starts_on": "2026-12-02",
+    "starts_at": "09:00:00",
+    "session_name": "5ta Sesión Ordinaria",
+    "title": "Vista Pública, Resolución Conjunta de la Cámara 428",
+    "category": "Vista Pública",
+    "committee": "Comisión de Gobierno",
+    "place": "Salón María Martínez de Pérez Almiroty",
+    "chair": "Hon. Ángel Toledo López",
+    "description": "Resolución Conjunta de la Cámara 428 , \"Para ordenar a la Autoridad de Energía Eléctrica de Puerto Rico (AEE), la Autoridad para las Alianzas Público-Privadas de Puerto Rico (AAPP), la Autoridad de los Puertos de Puerto Rico (AP) y cualquier otra entidad o instrumentalidad pública concernida, a iniciar inmediatamente los procedimientos legales y administrativos necesarios para cancelar los contratos que mantienen con NFEnergia LLC correspondiente al suministro de gas natural y la exclusividad de uso en los Muelles A y B en el sector portuario de Puerto Nuevo en la Bahía de San Juan, así como cualquier acuerdo suplementario relacionado a dichos contratos; y para otros fines relacionados.\"",
+    "measure_codes": [
+     "R. C. de la C. 428"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=734"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100666,
+    "starts_on": "2026-12-02",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, R. de la C. 710 y R. de la C. 712",
+    "category": "Reunión Ejecutiva",
+    "committee": "Asuntos Municipales",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Luis Pérez Ortiz, Jorge Navarro Suárez, Félix Pacheco Burgos, Jerry Nieves Rosario, Axel «Chino» Roque Gracia, Sergio Estévez Vélez, Emilio Carlo Acosta, Edgar Robles Rivera, Domingo J. Torres García, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 710",
+     "R. de la C. 712"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100666"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100667,
+    "starts_on": "2026-12-02",
+    "starts_at": "10:30:00",
+    "session_name": null,
+    "title": "Vista Ocular, R. de la C. 97",
+    "category": "Vista Ocular",
+    "committee": "Transportación e Infraestructura",
+    "place": "CARR-146 CIALES",
+    "chair": null,
+    "description": "Representantes: José Hernández Concepción, Christian Muriel Sánchez, Víctor L. Parés Otero, Joe 'Joito' Colón Rodríguez, Edgar Robles Rivera, Fernando Sanabria Colón, Wilson J. Román López, Ensol A. Rodríguez Torres, Roberto Rivera Ruiz de Porras, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 97"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100667"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100684,
+    "starts_on": "2026-12-03",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, P. de la C. 1533 y P. de la C. 1306",
+    "category": "Reunión Ejecutiva",
+    "committee": "Asuntos Municipales",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Luis Pérez Ortiz, Jorge Navarro Suárez, Félix Pacheco Burgos, Jerry Nieves Rosario, Axel «Chino» Roque Gracia, Sergio Estévez Vélez, Emilio Carlo Acosta, Edgar Robles Rivera, Domingo J. Torres García, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "P. de la C. 1533",
+     "P. de la C. 1306"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100684"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100688,
+    "starts_on": "2026-12-04",
+    "starts_at": "09:00:00",
+    "session_name": null,
+    "title": "Vista Pública, R. de la C. 42",
+    "category": "Vista Pública",
+    "committee": "Gobierno",
+    "place": "Audiencias 1",
+    "chair": null,
+    "description": "Representantes: Víctor L. Parés Otero, Luis Pérez Ortiz, Wilson J. Román López, José Hernández Concepción, Roberto López Román, José J. Pérez Cordero, María de Lourdes Ramos Rivera, Ricardo 'Chino' Rey Ocasio Ramos, Ángel A. Fourquet Cordero, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 42"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100688"
+    }
+   },
+   {
+    "chamber": "house",
+    "source_event_id": 100687,
+    "starts_on": "2026-12-04",
+    "starts_at": "10:00:00",
+    "session_name": null,
+    "title": "Reunión Ejecutiva, R. de la C. 876",
+    "category": "Reunión Ejecutiva",
+    "committee": "Asuntos Internos",
+    "place": "OFICINA DE LA COMISIÓN",
+    "chair": null,
+    "description": "Representantes: Pedro J. 'Pelle' Santiago Guzmán, Luis Pérez Ortiz, Emilio Carlo Acosta, María de Lourdes Ramos Rivera, Carmen Medina Calderón, Ricardo 'Chino' Rey Ocasio Ramos, Víctor L. Parés Otero, Elinette González Aguayo, Roberto Rivera Ruiz de Porras, Denis Márquez Lebrón, Lisie J. Burgos Muñiz.",
+    "measure_codes": [
+     "R. de la C. 876"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100687"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 736,
+    "starts_on": "2026-12-04",
+    "starts_at": "10:30:00",
+    "session_name": "5ta Sesión Ordinaria",
+    "title": "Inspección Ocular, Resolución del Senado 67",
+    "category": "Inspección Ocular",
+    "committee": "Comisión de Planificación, Permisos, Infraestructura y Urbanismo",
+    "place": "Instalaciones del Pozo, ubicado en el Sector Bajadero, Calle Acacia Núm. 24 en Arecibo",
+    "chair": "Hon. Héctor Gabriel González López",
+    "description": "Resolución del Senado 67, \"Para ordenar a la Comisión de Planificación, Permisos, Infraestructura y Urbanismo del Senado de Puerto Rico, realizar una investigación exhaustiva sobre el estado actual de la infraestructura, el desarrollo urbano, la restructuración de facilidades, las vías públicas, las facilidades de salud, las instalaciones deportivas y recreativas, así como, cualquier otra infraestructura que reciba fondos del Gobierno de Puerto Rico o del Gobierno de los Estados Unidos de América en el Distrito Senatorial de Arecibo, con el propósito de identificar las necesidades, deficiencias y oportunidades de mejora en estas áreas, y recomendar acciones necesarias y apropiadas, tanto de carácter legislativo como administrativo, para fomentar el desarrollo integral de este distrito; y para otros fines relacionados.\"",
+    "measure_codes": [
+     "R. del S. 67"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=736"
+    }
+   },
+   {
+    "chamber": "senate",
+    "source_event_id": 735,
+    "starts_on": "2026-12-07",
+    "starts_at": "09:30:00",
+    "session_name": "5ta Sesión Ordinaria",
+    "title": "Vista Pública, Proyectos del Senado 1497 y 1539",
+    "category": "Vista Pública",
+    "committee": "Comisión de Asuntos Municipales",
+    "place": "Salón Miguel A. García Méndez",
+    "chair": "Hon. José A. Santiago Rivera",
+    "description": "Proyecto del Senado 1497, \"Para establecer, por un término de noventa (90) días, un Plan Especial de Incentivos para el Pago de Deudas por concepto de contribuciones sobre la propiedad mueble e inmueble impuestas al amparo del Libro VII de la Ley 107-2020, según enmendada, conocida como el “Código Municipal de Puerto Rico”; disponer el relevo del pago de intereses, recargos y penalidades acumulados sobre las contribuciones elegibles; establecer las condiciones, limitaciones y exclusiones aplicables; disponer las obligaciones del Centro de Recaudación de Ingresos Municipales para la implantación del Plan; establecer el tratamiento de deudas sujetas a procedimientos administrativos, judiciales o planes de pago; y para otros fines relacionados.\" Proyecto del Senado 1539, \"Para facultar al Centro de Recaudación de Ingresos Municipales (CRIM) a establecer, mediante reglamentación especial y por un término limitado, un Programa de Beneficio al Contribuyente para el Pago de la Deuda Morosa sobre la propiedad inmueble, al amparo de los Artículos 7.006 y 7.070 de la Ley 107-2020, según enmendada, conocida como el “Código Municipal de Puerto Rico”; fijar los parámetros del Programa; disponer los consentimientos requeridos, la distribución de los recaudos, la depuración de los registros y los informes correspondientes; y para otros fines relacionados.\"",
+    "measure_codes": [
+     "P. del S. 1497"
+    ],
+    "status": "scheduled",
+    "sources": {
+     "url": "https://senado.pr.gov/calendariolegislativo?id=735"
+    }
+   }
+  ],
+  "documentos": [
+   {
+    "chamber": "senate",
+    "kind": "agenda",
+    "session_on": "2026-11-11",
+    "title": "Segundo Orden de los Asuntos",
+    "storage_path": "senado/orden-asuntos/2026/1111.26-segundo.pdf",
+    "file_name": "1111.26---Segundo.pdf",
+    "bytes": 664223,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/orden_asuntos/1111.26---Segundo.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "agenda",
+    "session_on": "2026-11-11",
+    "title": "Orden de los Asuntos",
+    "storage_path": "senado/orden-asuntos/2026/1111.26.pdf",
+    "file_name": "1111.26.pdf",
+    "bytes": 827732,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/orden_asuntos/1111.26.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "special_orders",
+    "session_on": "2026-11-11",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "senado/calendario-ordenes/2026/calendario-de-ordenes-especiales-del-da-mircoles-11-de-noviembre-del-2026.pdf",
+    "file_name": "Calendario-de-Ordenes-Especiales-del-Da-Mircoles-11-de-noviembre-del-2026.pdf",
+    "bytes": 16066000,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/calendario_ordenes_esp/Calendario-de-Ordenes-Especiales-del-Da-Mircoles-11-de-noviembre-del-2026.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "special_orders",
+    "session_on": "2026-11-11",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "senado/calendario-ordenes/2026/ii-calendario-de-ordenes-especiales-del-da-mircoles-11-de-noviembre-del-2026.pdf",
+    "file_name": "II-Calendario-de-Ordenes-Especiales-del-Da-Mircoles-11-de-noviembre-del-2026.pdf",
+    "bytes": 13413464,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/calendario_ordenes_esp/II-Calendario-de-Ordenes-Especiales-del-Da-Mircoles-11-de-noviembre-del-2026.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "special_orders",
+    "session_on": "2026-11-11",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "senado/calendario-ordenes/2026/iii-calendario-de-ordenes-especiales-del-da-mircoles-11-de-noviembre-del-2026.pdf",
+    "file_name": "III-Calendario-de-Ordenes-Especiales-del-Da-Mircoles-11-de-noviembre-del-2026.pdf",
+    "bytes": 91927516,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/calendario_ordenes_esp/III-Calendario-de-Ordenes-Especiales-del-Da-Mircoles-11-de-noviembre-del-2026.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "agenda",
+    "session_on": "2026-11-12",
+    "title": "Orden de los Asuntos",
+    "storage_path": "senado/orden-asuntos/2026/1112.26.pdf",
+    "file_name": "1112.26.pdf",
+    "bytes": 611651,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/orden_asuntos/1112.26.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "special_orders",
+    "session_on": "2026-11-12",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "senado/calendario-ordenes/2026/calendario-de-ordenes-especiales-del-da-jueves-12-de-noviembre-del-2026.pdf",
+    "file_name": "Calendario-de-Ordenes-Especiales-del-Da-Jueves-12-de-noviembre-del-2026.pdf",
+    "bytes": 78702296,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/calendario_ordenes_esp/Calendario-de-Ordenes-Especiales-del-Da-Jueves-12-de-noviembre-del-2026.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "special_orders",
+    "session_on": "2026-11-12",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "senado/calendario-ordenes/2026/ii-calendario-de-ordenes-especiales-del-da-jueves-12-de-noviembre-del-2026-2.pdf",
+    "file_name": "II-Calendario-de-Ordenes-Especiales-del-Da-Jueves-12-de-noviembre-del-2026-2.pdf",
+    "bytes": 43890391,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/calendario_ordenes_esp/II-Calendario-de-Ordenes-Especiales-del-Da-Jueves-12-de-noviembre-del-2026-2.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "agenda",
+    "session_on": "2026-11-16",
+    "title": "Segundo Orden de los Asuntos",
+    "storage_path": "senado/orden-asuntos/2026/1116.26-segundo.pdf",
+    "file_name": "1116.26---Segundo.pdf",
+    "bytes": 593720,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/orden_asuntos/1116.26---Segundo.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "agenda",
+    "session_on": "2026-11-16",
+    "title": "Orden de los Asuntos",
+    "storage_path": "senado/orden-asuntos/2026/1116.26.pdf",
+    "file_name": "1116.26.pdf",
+    "bytes": 708524,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/orden_asuntos/1116.26.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "special_orders",
+    "session_on": "2026-11-16",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "senado/calendario-ordenes/2026/calendario-de-ordenes-especiales-del-da-lunes-16-de-noviembre-del-2026.pdf",
+    "file_name": "Calendario-de-Ordenes-Especiales-del-Da-Lunes-16-de-noviembre-del-2026.pdf",
+    "bytes": 11803211,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/calendario_ordenes_esp/Calendario-de-Ordenes-Especiales-del-Da-Lunes-16-de-noviembre-del-2026.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "agenda",
+    "session_on": "2026-11-17",
+    "title": "Segundo Orden de los Asuntos",
+    "storage_path": "senado/orden-asuntos/2026/1117.26-segundo.pdf",
+    "file_name": "1117.26---Segundo.pdf",
+    "bytes": 662467,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/orden_asuntos/1117.26---Segundo.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "agenda",
+    "session_on": "2026-11-17",
+    "title": "Orden de los Asuntos",
+    "storage_path": "senado/orden-asuntos/2026/1117.26.pdf",
+    "file_name": "1117.26.pdf",
+    "bytes": 798495,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/orden_asuntos/1117.26.pdf"
+    }
+   },
+   {
+    "chamber": "senate",
+    "kind": "special_orders",
+    "session_on": "2026-11-17",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "senado/calendario-ordenes/2026/calendario-de-ordenes-especiales-del-da-martes-17-de-noviembre-del-2026.pdf",
+    "file_name": "Calendario-de-Ordenes-Especiales-del-Da-Martes-17-de-noviembre-del-2026.pdf",
+    "bytes": 29724058,
+    "sources": {
+     "url": "https://senado.pr.gov/document_vault/calendario_ordenes_esp/Calendario-de-Ordenes-Especiales-del-Da-Martes-17-de-noviembre-del-2026.pdf"
+    }
+   },
+   {
+    "chamber": "house",
+    "kind": "special_orders",
+    "session_on": "2026-11-11",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "camara/calendario-ordenes/2026/coed-11-de-noviembre-de-2026.pdf",
+    "file_name": "COED 11 de noviembre de 2026.pdf",
+    "bytes": 11696415,
+    "sources": {
+     "url": "https://www.camara.pr.gov/?recursos_download=100172"
+    }
+   },
+   {
+    "chamber": "house",
+    "kind": "special_orders",
+    "session_on": "2026-11-12",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "camara/calendario-ordenes/2026/coed-12-de-noviembre-de-2026.pdf",
+    "file_name": "COED 12 de noviembre de 2026.pdf",
+    "bytes": 17748096,
+    "sources": {
+     "url": "https://www.camara.pr.gov/?recursos_download=100270"
+    }
+   },
+   {
+    "chamber": "house",
+    "kind": "special_orders",
+    "session_on": "2026-11-12",
+    "title": "Calendario de Órdenes Especiales del Día (II)",
+    "storage_path": "camara/calendario-ordenes/2026/ii-coed-12-de-noviembre-de-2026.pdf",
+    "file_name": "II COED 12 de noviembre de 2026.pdf",
+    "bytes": 17377581,
+    "sources": {
+     "url": "https://www.camara.pr.gov/?recursos_download=100328"
+    }
+   },
+   {
+    "chamber": "house",
+    "kind": "special_orders",
+    "session_on": "2026-11-16",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "camara/calendario-ordenes/2026/coed-16-de-noviembre-de-2026.pdf",
+    "file_name": "COED 16 de noviembre de 2026.pdf",
+    "bytes": 14717784,
+    "sources": {
+     "url": "https://www.camara.pr.gov/?recursos_download=100415"
+    }
+   },
+   {
+    "chamber": "house",
+    "kind": "special_orders",
+    "session_on": "2026-11-17",
+    "title": "Calendario de Órdenes Especiales del Día",
+    "storage_path": "camara/calendario-ordenes/2026/coed-17-de-noviembre-de-2026.pdf",
+    "file_name": "COED 17 de noviembre de 2026.pdf",
+    "bytes": 9655778,
+    "sources": {
+     "url": "https://www.camara.pr.gov/?recursos_download=100466"
+    }
+   }
+  ]
+ }
+}

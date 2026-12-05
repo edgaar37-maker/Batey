@@ -28,15 +28,31 @@ Cloudflare) y se sirve en http://127.0.0.1:4173.
 - Estructura: repertorio de fuentes, organigrama (lista y diagrama), ficha de una
   entidad, gráficas y análisis.
 - Idioma (inglés/español) y modo oscuro del sistema.
+- Con la copia fija: lista y búsqueda de leyes, una ley con sus votaciones, el visor
+  de PDF, las votaciones de un senador y el calendario del Senado y de la Cámara.
 
 ## Sin red externa
 
 Las pruebas bloquean todo lo que no sea la página local: Supabase, R2 y cualquier
 otro sitio. La app usa entonces su respaldo (`data/data.js`), igual que cuando la
 base de datos no responde. Así no dependen de que un servicio esté arriba ni de
-datos que cambian a diario. Lo que solo viene de la base de datos (lista de leyes,
-visor de una ley, votaciones, calendario) todavía no está cubierto: hará falta una
-copia fija de esas respuestas.
+datos que cambian a diario.
+
+## Copia fija de datos (`datos-fijos.spec.mjs`)
+
+Lo que solo viene de la base de datos (lista de leyes, una ley con su PDF y sus
+votaciones, las votaciones de un senador, el calendario) se prueba con una copia
+fija: `test.use({ datosFijos: true })`. Entonces:
+
+- Supabase responde con `datos-fijos/supabase.json` solo esas consultas; las demás
+  responden 503, como una base caída.
+- Los PDF de R2 se sirven con `datos-fijos/documento.pdf` (una página de prueba).
+- El reloj queda en la fecha de la copia (`hoy`, 1 dic 2026), para que el calendario no cambie.
+
+La copia sale de la evidencia guardada en `data/fuentes/` (leyes 2, 3 y 4 de 2025,
+sus votaciones y los calendarios del 10 nov al 10 dic 2026) con
+`node tests/pantallas/datos-fijos/generar.mjs`. No se regenera sola: solo hace falta
+correrla si cambia la forma de las consultas de `data/supabase.js`.
 
 ## Agregar una prueba
 

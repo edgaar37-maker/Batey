@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-03T21:38:47Z",
+ "consultado": "2026-12-05T11:11:45Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -13371,9 +13371,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-01"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-01",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-02",
+   "ley": "244-2026",
    "veto": null,
    "autores": [
     {
@@ -21879,9 +21879,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-01"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-01",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-02",
+   "ley": "243-2026",
    "veto": null,
    "autores": [
     {
@@ -29741,9 +29741,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-01"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-01",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-02",
+   "ley": "242-2026",
    "veto": null,
    "autores": [
     {
@@ -32939,9 +32939,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-02",
+   "ley": "240-2026",
    "veto": null,
    "autores": [
     {
@@ -35134,8 +35134,8 @@
    "administracion": null,
    "eventos": 22,
    "ultimo_evento": {
-    "evento": "Firmado por el Presidente del Senado",
-    "fecha": "2026-12-18"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-01"
    },
    "etapa": "gobernador",
    "etapa_fecha": "2026-12-01",
@@ -59930,9 +59930,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-01"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-01",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-02",
+   "ley": "241-2026",
    "veto": null,
    "autores": [
     {

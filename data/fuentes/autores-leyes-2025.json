@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: pestaña «Autores» de la ficha de cada medida",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-03T20:50:24Z",
+ "consultado": "2026-12-05T11:11:28Z",
  "nota": "Autores y coautores en el orden en que los lista SUTRA. «Miembros <partido>» es la delegación del partido (cargo «Senador/Representante de Mayoría»), no una persona. «administracion» es el número de Medida de Administración (propuesta por el Poder Ejecutivo) según la cabecera de la ficha. «persona» es el nombre del legislador en la base (data/data.js); null si no se pudo atar con certeza. «veces_en_sutra» aparece cuando SUTRA lista a la misma persona más de una vez en la medida (se guarda una sola, en su primer lugar).",
  "leyes": [
   {
@@ -19312,6 +19312,314 @@
      "grupo": false,
      "sutra_id": "M-916",
      "persona": "Wilmer Reyes Berríos"
+    }
+   ]
+  },
+  {
+   "ley": "239-2026",
+   "medida": "P. de la C. 1120",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/160432",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Luis J. Jiménez Torres",
+     "cargo_sutra": "Representante por Distrito 26, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-959",
+     "persona": "Luis \"Josean\" Jiménez Torres"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Jerry Nieves Rosario",
+     "cargo_sutra": "Representante por Distrito 13, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-946",
+     "persona": "Jerry Nieves Rosario"
+    },
+    {
+     "orden": 3,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
+    },
+    {
+     "orden": 4,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Carmen Medina Calderón",
+     "cargo_sutra": "Representante por Distrito 37, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-970",
+     "persona": "Carmen Medina Calderón"
+    },
+    {
+     "orden": 5,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Wilson J. Román López",
+     "cargo_sutra": "Representante por Distrito 17, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-950",
+     "persona": "Wilson J. Román López"
+    }
+   ]
+  },
+  {
+   "ley": "240-2026",
+   "medida": "P. del S. 1259",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/161201",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Luis D. Colón La Santa",
+     "cargo_sutra": "Senador Distrito VII (Humacao), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-918",
+     "persona": "Luis Daniel Colón La Santa"
+    },
+    {
+     "orden": 2,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Rafael Santos Ortiz",
+     "cargo_sutra": "Senador Distrito VI (Guayama), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-915",
+     "persona": "Rafael Santos Ortiz"
+    },
+    {
+     "orden": 3,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Jeison Rosa Ramos",
+     "cargo_sutra": "Senador Distrito IV (Aguadilla), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-911",
+     "persona": "Jeison Rosa Ramos"
+    },
+    {
+     "orden": 4,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Jamie Barlucea Rodríguez",
+     "cargo_sutra": "Senador Distrito V (Ponce), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-914",
+     "persona": "Jamie Barlucea Rodríguez"
+    },
+    {
+     "orden": 5,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Wilmer Reyes Berríos",
+     "cargo_sutra": "Senador Distrito VI (Guayama), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-916",
+     "persona": "Wilmer Reyes Berríos"
+    },
+    {
+     "orden": 6,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Héctor J. Sánchez Álvarez",
+     "cargo_sutra": "Senador Distrito VIII (Carolina), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-920",
+     "persona": "Héctor Joaquín Sánchez Álvarez"
+    },
+    {
+     "orden": 7,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Héctor G. González López",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-910",
+     "persona": "Héctor Gabriel González López"
+    },
+    {
+     "orden": 8,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Karen M. Román Rodríguez",
+     "cargo_sutra": "Senador Distrito IV (Aguadilla), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-912",
+     "persona": "Karen Michelle Román Rodríguez"
+    }
+   ]
+  },
+  {
+   "ley": "241-2026",
+   "medida": "P. del S. 918",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/159657",
+   "administracion": "A-093",
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Thomas Rivera Schatz",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-896",
+     "persona": "Thomas Rivera Schatz"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Miembros PNP -",
+     "cargo_sutra": "Senador de Mayoría, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": true,
+     "sutra_id": "M-977",
+     "persona": null
+    }
+   ]
+  },
+  {
+   "ley": "242-2026",
+   "medida": "P. del S. 1288",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/161336",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Gregorio Matías Rosario",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-904",
+     "persona": "Gregorio Matías Rosario"
+    }
+   ]
+  },
+  {
+   "ley": "243-2026",
+   "medida": "P. del S. 1411",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/161991",
+   "administracion": "A-135",
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Thomas Rivera Schatz",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-896",
+     "persona": "Thomas Rivera Schatz"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Miembros PNP -",
+     "cargo_sutra": "Senador de Mayoría, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": true,
+     "sutra_id": "M-977",
+     "persona": null
+    }
+   ]
+  },
+  {
+   "ley": "244-2026",
+   "medida": "P. del S. 1551",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/162646",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Nitza Moran Trinidad",
+     "cargo_sutra": "Senador Distrito I (San Juan), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-905",
+     "persona": "Nitza Moran Trinidad"
+    },
+    {
+     "orden": 2,
+     "rol": "coautor",
+     "rol_sutra": "Co-Autor",
+     "nombre_sutra": "Marissa Jiménez Santoni",
+     "cargo_sutra": "Senador Distrito VIII (Carolina), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-919",
+     "persona": "Marissa Jiménez Santoni"
+    }
+   ]
+  },
+  {
+   "ley": "245-2026",
+   "medida": "P. de la C. 887",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/158831",
+   "administracion": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Víctor L Parés Otero",
+     "cargo_sutra": "Representante por Distrito 4, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-937",
+     "persona": "Víctor L. Parés Otero"
     }
    ]
   }

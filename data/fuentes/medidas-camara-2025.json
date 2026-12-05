@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-04T11:19:08Z",
+ "consultado": "2026-12-05T11:12:06Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -4448,6 +4448,40 @@
    ]
   },
   {
+   "nombre": "María de Lourdes Ramos Rivera",
+   "sutra_id": "M-931",
+   "pagina": "https://sutra.oslpr.org/legisladores/M-931",
+   "medidas": [
+    162858,
+    162854,
+    162791,
+    162604,
+    162446,
+    162109,
+    162016,
+    161947,
+    161688,
+    161493,
+    160698,
+    160432,
+    160326,
+    159511,
+    159154,
+    158176,
+    158076,
+    155574,
+    155438,
+    154742,
+    154468,
+    154350,
+    154163,
+    154182,
+    153482,
+    152549,
+    152550
+   ]
+  },
+  {
    "nombre": "José F. Aponte Hernández",
    "sutra_id": "M-932",
    "pagina": "https://sutra.oslpr.org/legisladores/M-932",
@@ -6923,6 +6957,40 @@
    ]
   },
   {
+   "sutra": 162858,
+   "codigo_sutra": "RC0863",
+   "medida": "R. de la C. 863",
+   "camara_origen": "house",
+   "tipo": "Resolución de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/162858",
+   "radicada": "2026-11-04",
+   "titulo": "Para ordenar a la Comisión de los Sistemas de Retiro de la Cámara de Representantes de Puerto Rico, realizar una investigación exhaustiva sobre los mecanismos, procedimientos y sistemas utilizados por la Junta de Retiro de Puerto Rico, las agencias, instrumentalidades públicas, corporaciones públicas y administradores de los sistemas de retiro del Gobierno de Puerto Rico para identificar oportunamente a los pensionados fallecidos, verificar la actualización de los registros correspondientes y asegurar la cancelación inmediata de los pagos emitidos en concepto de pensiones, así como evaluar posibles pagos indebidos, identificar deficiencias administrativas y recomendar medidas correctivas que garanticen la protección de los fondos públicos.",
+   "administracion": null,
+   "eventos": 3,
+   "ultimo_evento": {
+    "evento": "Referido a Comisión(es)",
+    "fecha": "2026-11-05"
+   },
+   "etapa": "comision",
+   "etapa_fecha": "2026-11-05",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
+    }
+   ]
+  },
+  {
    "sutra": 162857,
    "codigo_sutra": "RC0862",
    "medida": "R. de la C. 862",
@@ -9318,13 +9386,13 @@
    "radicada": "2026-10-19",
    "titulo": "Para autorizar la transferencia del título de propiedad, los terrenos, edificios, instalaciones, mejoras y demás bienes que componen el Parque Nacional de las Cavernas del Río Camuy al Departamento de Desarrollo Económico y Comercio; establecer que dicha transferencia se efectúe libre de gravámenes y cargas que afecten la titularidad de los bienes, salvo aquellos derechos y restricciones que deban mantenerse conforme a la ley; preservar la designación y el uso del lugar como parque nacional de acceso y disfrute público, sujeto a las leyes de conservación y protección ambiental aplicables; reconocer la anuencia de los municipios de Camuy, Hatillo y Lares, expresada mediante resoluciones de sus respectivas legislaturas municipales; y para otros fines relacionado. Por Petición: del municipio de Camuy y su Alcalde Hon. Gabriel “Gaby” Hernandez Rodríguez; el municipio de Hatillo y su Alcalde Hon. Carlos E. Román Román; y el municipio de Lares y su Alcalde Hon. Fabián Arroyo Rodríguez",
    "administracion": null,
-   "eventos": 17,
+   "eventos": 20,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-12"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -11531,13 +11599,13 @@
    "radicada": "2026-10-13",
    "titulo": "Para reasignar al Municipio de Mayagüez la cantidad de un millón cuatrocientos noventa y seis mil ochocientos ochenta y seis dólares con dos centavos ($1,496,886.02) provenientes de las siguientes Resoluciones Conjuntas: del Inciso a, Apartado 5 del Acápite del Distrito Representativo Núm. 18 de la Sección 1 de la RC 289-1997 por la cantidad de cinco mil dólares (5,000.00), del Inciso 1, Apartado D del Acápite del Distrito Senatorial Núm. 4 de la Sección 1 de la RC 487-1998 por la cantidad de veintisiete mil seiscientos treinta y tres dólares con treinta y tres centavos (27,633.33), de la Sección 1 de la RC 269-2000 por la cantidad de veinte mil dólares (20,000.00), del Inciso 10, Apartado H del Acápite B del Distrito Senatorial Núm. 4 de la Sección 1 de la RC 205-2001 por la cantidad de ochocientos dólares (800.00), de los Incisos 1, 2 y 3 del Apartado G del Acápite del Distrito Representativo Núm. 18 y de los Incisos 2, 6 y 7 del Apartado A del Acápite del Distrito Representativo Núm. 19 de la Sección 1 de la RC 251-2001 por la cantidad de cincuenta y nueve mil cuatrocientos noventa y un dólares (59,491.00), del Inciso 10, Apartado E del Acápite del Distrito Representativo Núm. 18 de la Sección 1 de la RC 255-2001 por la cantidad de quinientos dólares (500.00), de la Sección 1 de la RC 517-2001 por la cantidad de treinta y dos mil ciento cinco dólares con cincuenta y cinco centavos (32,105.55), del Inciso 1, Apartado A del Acápite del Distrito Representativo Núm. 19 de la Sección 1 de la RC 812-2001 por la cantidad de dos mil dólares (2,000.00), de los Incisos 1 y 2 de la Sección 1 de la RC 585-2002 por la cantidad de trescientos once mil quinientos cincuenta y cinco dólares con ochenta y cinco centavos (311,555.85), de la Sección 1 de la RC 555-2004 por la cantidad de cuarenta y cinco mil dólares (45,000.00), de la Sección 1 de la RC 1093-2004 por la cantidad de cincuenta y siete mil quinientos cincuenta y cinco dólares (57,555.00), de la Sección 1 de la RC 1172-2004 por la cantidad de siete mil ochocientos cuarenta dólares con veinticinco centavos (7,840.25), de la Sección 1 de la RC 1198-2004 por la cantidad de veintiún mil ochocientos noventa y cinco dólares (21,895.00), de los Incisos 12 y 19 del Apartado G del Acápite B del Distrito Senatorial Núm. 4 de la Sección 1 de la RC 1397-2004 por la cantidad de quince mil dólares (15,000.00), del Inciso 63, Apartado A del Acápite del Distrito Representativo Núm. 19 de la Sección 1 de la RC 1411-2004 por la cantidad de mil doscientos dólares (1,200.00), de la Sección 1 de la RC 1421-2004 por la cantidad de setenta y ocho mil quinientos dólares (78,500.00), de los Incisos 45 y 57 del Apartado K de la Sección 1 de la RC 1429-2004 por la cantidad de mil cien dólares (1,100.00), del Inciso 117, Apartado H del Acápite B del Distrito Senatorial Núm. 4 de la Sección 1 de la RC 1433-2004 por la cantidad de ochocientos dólares (800.00), de la Sección 1 de la RC 1488-2004 por la cantidad de setenta y dos mil cincuenta y dos dólares con ochenta y seis centavos (72,052.86), del Inciso i, Apartado 40 de la Sección 1 de la RC 17-2013 por la cantidad de cinco mil ciento cincuenta y un dólares con cuarenta y un centavos (5,151.41), del Inciso a, Apartado 25 de la Sección 1 de la RC 95-2013 por la cantidad de diez mil ciento sesenta y cinco dólares con setenta y dos centavos (10,165.72), de los Incisos a y b del Apartado 28 de la Sección 2 de la RC 97-2013 por la cantidad de doscientos once mil ochocientos dólares (211,800.00), del Inciso 1, de la Sección 1 de la RC 109-2013 por la cantidad de mil cuatrocientos ochenta y cuatro dólares (1,484.00), del Inciso 1, Apartado A del Acápite del Distrito Representativo Núm. 19 de la Sección 1 de la RC 39-2014 por la cantidad de seis mil ciento veintinueve dólares con sesenta y cuatro centavos (6,129.64), de la Sección 1 de la RC 63-2014 por la cantidad de cinco mil seiscientos noventa y nueve dólares con catorce centavos (5,699.14), de la Sección 1 de la RC 82-2014 por la cantidad de ciento diez mil quinientos setenta dólares con ochenta y dos centavos (110,570.82), del Inciso a, Apartado 47 de la Sección 1 de la RC 110-2014 por la cantidad de tres mil ciento noventa y nueve dólares con diecisiete centavos (3,199.17), del Inciso a, Apartado 30 del Acápite A de la Sección 1 de la RC 125-2014 por la cantidad de mil quinientos sesenta y nueve dólares (1,569.00), de la Sección 1 de la RC 14-2015 por la cantidad de once mil novecientos siete dólares con treinta centavos (11,907.30), de la Sección 5 de la RC 148-2015 por la cantidad de cincuenta y ocho mil setecientos noventa y ocho dólares con veintinueve centavos (58,798.29), del Inciso yy, Apartado 15 de la Sección 1 de la RC 60-2016 por la cantidad de noventa y tres mil trescientos treinta y nueve dólares con noventa y tres centavos (93,339.93), del Inciso a, Apartado 41 de la Sección 1 de la RC 4-2017 por la cantidad de doce mil quinientos dólares (12,500.00), del Inciso h, Apartado 7 de la Sección 1 de la RC 100-2019 por la cantidad de ciento un mil quinientos dólares (101,500.00), del Inciso 1, Apartado 29 de la Sección 1 de la RC 8-2020 por la cantidad de setenta y cinco mil dólares (75,000.00), del Inciso d, Apartado 2 de la Sección 1 de la RC 42-2020 por la cantidad de veinticinco mil dólares (25,000.00), del Inciso a, Apartado 24 de la Sección 5 de la RC 83-2020 por la cantidad de dos mil quinientos catorce dólares con cincuenta y tres centavos (2,514.53) y del Artículo 4 de la Ley 217-2004, según enmendado por la Ley 164-2015, por la cantidad de quinientos veintiocho dólares con veintitrés centavos (528.23), para ser utilizados en la realización de obras y mejoras permanentes en las instalaciones médico-hospitalarias que sean propiedad del Municipio de Mayagüez, según se describe en la Sección 1 de esta Resolución Conjunta; para autorizar la contratación de tales obras; autorizar el pareo de los fondos reasignados; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 20,
+   "eventos": 23,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-11"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-11",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -13769,13 +13837,13 @@
    "radicada": "2026-09-29",
    "titulo": "Para denominar con el nombre de José Antonio “El Olímpico” Valentín Méndez el complejo recreativo ubicado en el Municipio Autónomo de Manatí; ordenar la instalación, en dichas facilidades, de una tarja conmemorativa que reseñe la trayectoria deportiva del homenajeado; ordenar al Departamento de Recreación y Deportes y al Municipio Autónomo de Manatí realizar las gestiones necesarias para dar fiel cumplimiento a esta Resolución Conjunta; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 23,
+   "eventos": 24,
    "ultimo_evento": {
-    "evento": "Enviado a la Gobernadora",
-    "fecha": "2026-11-17"
+    "evento": "Res. Conj. 92-2026",
+    "fecha": "2026-12-03"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-17",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -15271,13 +15339,13 @@
    "radicada": "2026-09-22",
    "titulo": "Para declarar y reconocer a la Sociedad Pro Hospital del Niño, conocida como “Hospital del Niño”, como Patrimonio del Pueblo puertorriqueño, por su trayectoria centenaria de servicio continuo, su aportación integral a la salud, el neurodesarrollo y el aprendizaje de la niñez, y su función esencial como entidad colaboradora del Estado en Puerto Rico.",
    "administracion": null,
-   "eventos": 17,
+   "eventos": 20,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -15521,13 +15589,13 @@
    "radicada": "2026-09-18",
    "titulo": "Para añadir una nueva Regla 131.4 a las Reglas de Procedimiento Criminal de 1963, según enmendadas, a los fines de prohibir la cobertura electrónica de las vistas celebradas conforme a la Regla 109 de las Reglas de Evidencia de Puerto Rico para resolver determinaciones preliminares sobre la admisibilidad de evidencia; establecer el alcance de dicha prohibición; salvaguardar la integridad de los procesos criminales y evitar la difusión audiovisual de evidencia cuya admisibilidad aún no ha sido determinada por el Tribunal; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 22,
+   "eventos": 25,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-11",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -19094,6 +19162,40 @@
    ]
   },
   {
+   "sutra": 162016,
+   "codigo_sutra": "PC1406",
+   "medida": "P. de la C. 1406",
+   "camara_origen": "house",
+   "tipo": "Proyecto de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/162016",
+   "radicada": "2026-08-21",
+   "titulo": "Para añadir un inciso (ll) al Artículo 8 de la Ley 139-2008, según enmendada, mejor conocida como “Ley de la Junta de Licenciamiento y Disciplina Médica”; para facultar a la Junta de Licenciamiento y Disciplina Médica a establecer una Certificación de Especialidad en Acupuntura Médica dentro de la jurisdicción de Puerto Rico y la potestad de validar cualquier programa de residencia estatal creado para la práctica de la especialidad en Acupuntura Médica para la cual se establece la Certificación establecida en este inciso por cualquier Centro, Hospital o Escuela de Medicina en Puerto Rico; establecer el poder de reglamentar a la Junta para el establecimiento de parámetros y requisitos para la implementación de esta Ley; establecer una Clausula General de reserva de derechos (“grandfather clause”); y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 3,
+   "ultimo_evento": {
+    "evento": "Referido a Comisión(es)",
+    "fecha": "2026-08-24"
+   },
+   "etapa": "comision",
+   "etapa_fecha": "2026-08-24",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
+    }
+   ]
+  },
+  {
    "sutra": 162015,
    "codigo_sutra": "PC1405",
    "medida": "P. de la C. 1405",
@@ -19619,13 +19721,13 @@
    "radicada": "2026-08-19",
    "titulo": "Para enmendar la Regla 37.2 de las Reglas de Procedimiento Civil para eliminar el inciso (q) y renumerar los incisos, (r ) y (s) como incisos (q) y (r), para enmendar la Regla 37.5 de las Reglas de Procedimiento Civil para eliminar el inciso (a) y renumerar los incisos (b) y (c) como incisos (a) y (b), y para enmendar la Regla 37.6 de las Reglas de Procedimiento Civil para disponer que la celebración de una conferencia para considerar la transacción del caso debe ser celebrada por un juez distinto al que habrá de celebrar el juicio en su fondo, y para otros fines relacionados.",
    "administracion": "A-150",
-   "eventos": 20,
+   "eventos": 23,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -19803,13 +19905,13 @@
    "radicada": "2026-08-19",
    "titulo": "Para enmendar la Regla 60 de las Reglas de Procedimiento Civil de Puerto Rico de 2009, según enmendadas, a los fines de establecer que la devolución al remitente de una notificación-citación enviada por correo certificado, aun cuando contenga una marca o anotación postal de “Refused”, “Rechazada”, “No aceptada” o expresión análoga, no constituye diligenciamiento válido, no acredita que la parte demandada conoció la demanda o el señalamiento, no confiere jurisdicción sobre su persona y no podrá servir de fundamento para anotarle la rebeldía ni dictar sentencia en su contra; aclarar que ninguna presunción probatoria sobre el recibo de correspondencia podrá suplir el diligenciamiento requerido; disponer las alternativas procesales disponibles a la parte demandante, incluida la entrega personal, la conversión al procedimiento ordinario y, cuando proceda, el emplazamiento por edicto; salvaguardar el debido proceso de ley; y para otros fines relacionados.",
    "administracion": "A-146",
-   "eventos": 20,
+   "eventos": 23,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -22238,13 +22340,13 @@
    "radicada": "2026-08-13",
    "titulo": "Para ordenar al Departamento de la Vivienda del Gobierno de Puerto Rico desarrollar un proyecto modelo de vivienda para personas con el Trastorno del Espectro Autista, o con discapacidad física e intelectual, en el Municipio de Manatí; y para otros fines relacionados. Por Petición: Hon. José A. Sánchez González, alcalde de Manatí",
    "administracion": null,
-   "eventos": 18,
+   "eventos": 21,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-12"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -24213,6 +24315,40 @@
      "grupo": false,
      "sutra_id": "M-965",
      "persona": "José \"Conny\" Varela"
+    }
+   ]
+  },
+  {
+   "sutra": 161688,
+   "codigo_sutra": "RC0746",
+   "medida": "R. de la C. 746",
+   "camara_origen": "house",
+   "tipo": "Resolución de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/161688",
+   "radicada": "2026-07-02",
+   "titulo": "Para ordenar a la Comisión de Recreación y Deportes de la Cámara de Representantes de Puerto Rico realizar una investigación exhaustiva sobre las alegaciones, testimonios y situaciones denunciadas por padres, atletas y exatletas relativas al ambiente de entrenamiento, prácticas de manejo y trato hacia los atletas dentro del Programa Nacional de Alto Rendimiento de la Federación Puertorriqueña de Canotaje; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 3,
+   "ultimo_evento": {
+    "evento": "Referido a Comisión(es)",
+    "fecha": "2026-08-17"
+   },
+   "etapa": "comision",
+   "etapa_fecha": "2026-08-17",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
     }
    ]
   },
@@ -28030,13 +28166,13 @@
    "radicada": "2026-06-04",
    "titulo": "Para enmendar el sub inciso (5) del inciso (C) de la Sección 5 de la Ley Núm. 221 de 15 de mayo de 1948, según enmendada, mejor conocida como “Ley de Juegos de Azar y Autorización de Máquinas Tragamonedas en los Casinos”, a los fines de aumentar la asignación de fondos recurrentes destinados a la celebración de eventos hípicos en Puerto Rico con el objetivo fomentar el turismo ecuestre e hípico; consolidar a Puerto Rico como sede de eventos hípicos de prestigio internacional; y para otros fines relacionados.",
    "administracion": "A-120",
-   "eventos": 25,
+   "eventos": 28,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-02",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -29398,13 +29534,13 @@
    "radicada": "2026-05-14",
    "titulo": "Para ordenar al Superintendente de la Policía de Puerto Rico a establecer un periodo de amnistía de sesenta (60) días para la entrega voluntaria de armas de fuego ilegales, legales, heredadas, pertenecientes a personas fallecidas, o con licencias vencidas; establecer mecanismos claros de recopilación, análisis y divulgación de datos que permitan medir su impacto real sobre la seguridad pública; disponer para la publicidad; presentación de informes; establecer que no se procesarán criminalmente a las personas que entreguen armas de fuego; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 23,
+   "eventos": 24,
    "ultimo_evento": {
-    "evento": "Enviado a la Gobernadora",
-    "fecha": "2026-11-17"
+    "evento": "Res. Conj. 93-2026",
+    "fecha": "2026-12-03"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-17",
+   "etapa": "firmada",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -31708,13 +31844,13 @@
    "radicada": "2026-05-04",
    "titulo": "Para crear la “Ley de la Capacidad del Padre y la Madre Joven”; añadir un nuevo inciso (e) al Artículo 638, enmendar el Artículo 639 y añadir un nuevo inciso (e) al Artículo 687 de la Ley 55-2020, según enmendada, conocida como “Código Civil de Puerto Rico de 2020”; y añadir un nuevo Artículo 19-B a la Ley Núm. 24 de 22 de abril de 1931, según enmendada, conocida como “Ley del Registro General Demográfico de Puerto Rico”, a los fines de reconocer como una de las clases de emancipación la paternidad o maternidad a menores que ya hayan cumplido los 18 años de edad y establecer la forma en que se reconocerá la capacidad de los menores de edad que hayan cumplido 16 años de poder inscribir a sus hijos o hijas en el Registro Demográfico, y para otros fines relacionados. Por Petición: Proyecto Nacer Inc.",
    "administracion": null,
-   "eventos": 22,
+   "eventos": 25,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-12"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -35414,13 +35550,13 @@
    "radicada": "2026-04-08",
    "titulo": "Para añadir un inciso (d) a la Regla 6 y enmendar el inciso (c) de la Regla 23 de las Reglas de Procedimiento Criminal de 1963, según enmendadas, a los fines de prohibir la transmisión, difusión o retransmisión, por cualquier medio, de las vistas de causa probable para arresto y vistas preliminares; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 23,
+   "eventos": 26,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-11",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -43793,9 +43929,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-17"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-17",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-02",
+   "ley": "239-2026",
    "veto": null,
    "autores": [
     {
@@ -55956,13 +56092,13 @@
    "radicada": "2025-11-12",
    "titulo": "Para enmendar los Artículos 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 21, 22, 23, y 25; añadir un nuevo Artículo 17; derogar los Artículos 5, 13, 14 y 20; renumerar los Artículos 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 21, 22, 23, 24 y 25 a la Ley Núm. 181-2009, conocida como “Ley de Residencias Turísticas de Puerto Rico a los fines de actualizar y conformar el marco legal y regulatorio aplicable al producto de residencias turísticas al mercado actual; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 21,
+   "eventos": 24,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -58147,6 +58283,40 @@
      "grupo": false,
      "sutra_id": "M-972",
      "persona": "Roberto Rivera Ruiz de Porras"
+    }
+   ]
+  },
+  {
+   "sutra": 159154,
+   "codigo_sutra": "PC0944",
+   "medida": "P. de la C. 944",
+   "camara_origen": "house",
+   "tipo": "Proyecto de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/159154",
+   "radicada": "2025-10-21",
+   "titulo": "Para enmendar los artículos 6.5 y 6.6 de la Ley 57-2014, según enmendada, mejor conocida como “Ley de Transformación y ALIVIO Energético de Puerto Rico“, a los fines de incluir nuevos comisionados al Negociado de Energía creado por virtud de dicha Ley, establecer sus criterios de formación; entre otros fines relacionados.",
+   "administracion": null,
+   "eventos": 4,
+   "ultimo_evento": {
+    "evento": "Comisión no recomienda aprobación de la medida",
+    "fecha": "2026-08-17"
+   },
+   "etapa": "comision",
+   "etapa_fecha": "2025-10-23",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
     }
    ]
   },
@@ -62203,9 +62373,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-17"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-17",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-03",
+   "ley": "245-2026",
    "veto": null,
    "autores": [
     {
@@ -63502,13 +63672,13 @@
    "radicada": "2025-09-23",
    "titulo": "Para enmendar los Artículos 1, 4 y 7 de la Ley 266-2004, según enmendada, a los fines de aclarar los días de la semana y el horario en que se pueden realizar excarcelaciones a las personas convictas por delitos de abuso sexual y abuso contra menores, establecer que el plazo de notificación será dentro de las veinticuatro (24) horas laborables de la excarcelación, ordenar agilizar los procesos a través del Sistema de Información de Justicia Criminal, realizar enmiendas técnicas al estatuto; establecer obligaciones adicionales para el Departamento de Justicia; y para otros fines relacionados.",
    "administracion": "A-074",
-   "eventos": 22,
+   "eventos": 25,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-03"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-11",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-03",
    "ley": null,
    "veto": null,
    "autores": [
@@ -83403,6 +83573,40 @@
    ]
   },
   {
+   "sutra": 155574,
+   "codigo_sutra": "PC0605",
+   "medida": "P. de la C. 605",
+   "camara_origen": "house",
+   "tipo": "Proyecto de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/155574",
+   "radicada": "2025-05-06",
+   "titulo": "Para requerirle a los operadores o administradores de propiedades que se destinen para arrendamientos a corto plazo incluir un aviso de seguridad sobre condiciones de peligrosidad existentes en playas cercanas, información de contacto de las agencias de gobierno pertinentes en caso de emergencia y planes de desalojo ante eventos atmosféricos; entre otros fines relacionados.",
+   "administracion": null,
+   "eventos": 16,
+   "ultimo_evento": {
+    "evento": "Comisión no recomienda aprobación de la medida",
+    "fecha": "2026-10-28"
+   },
+   "etapa": "aprobada_camara",
+   "etapa_fecha": "2026-04-07",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
+    }
+   ]
+  },
+  {
    "sutra": 155573,
    "codigo_sutra": "PC0604",
    "medida": "P. de la C. 604",
@@ -86085,6 +86289,40 @@
      "grupo": false,
      "sutra_id": "M-946",
      "persona": "Jerry Nieves Rosario"
+    }
+   ]
+  },
+  {
+   "sutra": 155438,
+   "codigo_sutra": "PC0567",
+   "medida": "P. de la C. 567",
+   "camara_origen": "house",
+   "tipo": "Proyecto de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/155438",
+   "radicada": "2025-04-30",
+   "titulo": "Para enmendar los subincisos (35) y (63) del inciso (b) del Artículo 2.04 de la Ley Núm. 85-2018, según enmendada, conocida como “Ley de Reforma Educativa de Puerto Rico”, a los fines de garantizar la inclusión de la violencia entre parejas del mismo sexo y la violencia de género en los programas de enseñanza dirigidos a promover la prevención de la violencia doméstica; establecer como requisito de graduación para estudiantes de cuarto año del Sistema de Educación Pública de Puerto Rico la aprobación de un curso de prevención de violencia doméstica, incluyendo la modalidad de violencia entre parejas del mismo sexo y la violencia de género; instruir al Secretario de Educación, en conjunto con el Comisionado del Negociado de la Policía de Puerto Rico, a rendir un informe anual sobre lo establecido en esta Ley.",
+   "administracion": null,
+   "eventos": 15,
+   "ultimo_evento": {
+    "evento": "Referido a Comisión(es)",
+    "fecha": "2026-05-14"
+   },
+   "etapa": "aprobada_camara",
+   "etapa_fecha": "2026-05-12",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
     }
    ]
   },
@@ -91985,6 +92223,40 @@
    ]
   },
   {
+   "sutra": 154742,
+   "codigo_sutra": "PC0476",
+   "medida": "P. de la C. 476",
+   "camara_origen": "house",
+   "tipo": "Proyecto de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/154742",
+   "radicada": "2025-04-02",
+   "titulo": "Para enmendar el subinciso (4) del inciso (a) del Artículo 2.02 de la Ley Núm. 247-2004, según enmendada, mejor conocida como “Ley de Farmacia de Puerto Rico” a los fines de establecer como parte de las funciones de los farmacéuticos que todo medicamento, incluyendo medicamentos recetados, deben contener una declaración clara y específica sobre el uso del medicamento y la(s) acción(es) principal(es) de éste en términos comprensibles para el público en general; entre otros fines relacionados.",
+   "administracion": null,
+   "eventos": 13,
+   "ultimo_evento": {
+    "evento": "Referido a Comisión(es)",
+    "fecha": "2026-08-27"
+   },
+   "etapa": "aprobada_camara",
+   "etapa_fecha": "2026-08-24",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
+    }
+   ]
+  },
+  {
    "sutra": 154710,
    "codigo_sutra": "RC0243",
    "medida": "R. de la C. 243",
@@ -94359,6 +94631,40 @@
    ]
   },
   {
+   "sutra": 154468,
+   "codigo_sutra": "PC0456",
+   "medida": "P. de la C. 456",
+   "camara_origen": "house",
+   "tipo": "Proyecto de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/154468",
+   "radicada": "2025-03-25",
+   "titulo": "Para enmendar el Artículo 4 de la Ley Núm. 8-2004, según enmendada, mejor conocida como “Ley Orgánica del Departamento de Recreación y Deportes”; a los fines de establecer que el Departamento de Justicia, a través de su Secretario, es el representante legal del Departamento de Recreación y Deportes en las demandas y procesos civiles, criminales, administrativos y especiales en que sea parte y que sean instados en los tribunales y otros foros en o fuera de la jurisdicción de Puerto Rico; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 24,
+   "ultimo_evento": {
+    "evento": "Comisión no recomienda aprobación de la medida",
+    "fecha": "2025-12-02"
+   },
+   "etapa": "derrotada",
+   "etapa_fecha": "2025-11-12",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
+    }
+   ]
+  },
+  {
    "sutra": 154467,
    "codigo_sutra": "PC0455",
    "medida": "P. de la C. 455",
@@ -95845,6 +96151,40 @@
      "grupo": false,
      "sutra_id": "M-923",
      "persona": "José E. Torres Zamora"
+    }
+   ]
+  },
+  {
+   "sutra": 154350,
+   "codigo_sutra": "PC0429",
+   "medida": "P. de la C. 429",
+   "camara_origen": "house",
+   "tipo": "Proyecto de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/154350",
+   "radicada": "2025-03-20",
+   "titulo": "Para enmendar el Artículo 5 y añadir un inciso (c) al Artículo 6 de la Ley Núm. 182-1996, según enmendada, conocida como “Ley del Promotor de Espectáculos Públicos”, a los fines de disponer la devolución al consumidor de la totalidad de los cargos, incluyendo los cargos por servicios en la venta de boletos, Impuesto Sobre Ventas y Uso (IVU) y demás cargos sufragados por el consumidor como parte de la compra de boletos cuando los espectáculos hayan sido suspendidos o cancelados; imponer la obligación al promotor de reembolsar dichos cargos al consumidor; y establecer una multa administrativa por incumplimiento del promotor con sus obligación de reembolso en casos de suspensión o cancelación de espectáculos públicos y los términos y condiciones establecidos para ello, entre otros fines. Por Petición: Yamil Liceaga",
+   "administracion": null,
+   "eventos": 19,
+   "ultimo_evento": {
+    "evento": "Referido a Comisión(es)",
+    "fecha": "2026-08-27"
+   },
+   "etapa": "aprobada_camara",
+   "etapa_fecha": "2026-08-24",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
     }
    ]
   },
@@ -128119,6 +128459,40 @@
      "grupo": false,
      "sutra_id": "M-973",
      "persona": "Sergio Estévez Vélez"
+    }
+   ]
+  },
+  {
+   "sutra": 152549,
+   "codigo_sutra": "PC0044",
+   "medida": "P. de la C. 44",
+   "camara_origen": "house",
+   "tipo": "Proyecto de la Cámara",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/152549",
+   "radicada": "2025-01-02",
+   "titulo": "Para añadir un inciso (ll) al Artículo 8 de la Ley 139-2008, según enmendada, mejor conocida como “Ley de la Junta de Licenciamiento y Disciplina Médica”; para facultar a la Junta de Licenciamiento y Disciplina Médica a establecer una Certificación de Especialidad en Acupuntura Médica dentro de la jurisdicción de Puerto Rico y la potestad de validar cualquier programa de residencia estatal creado para la práctica de la especialidad en Acupuntura Médica para la cual se establece la Certificación establecida en este inciso por cualquier Centro, Hospital o Escuela de Medicina en Puerto Rico; establecer el poder de reglamentar a la Junta para el establecimiento de parámetros y requisitos para la implementación de esta Ley; establecer una Clausula General de reserva de derechos (“grandfather clause”); y para otros fines relacionados..",
+   "administracion": null,
+   "eventos": 12,
+   "ultimo_evento": {
+    "evento": "Comisión no recomienda aprobación de la medida",
+    "fecha": "2025-08-19"
+   },
+   "etapa": "aprobada_camara",
+   "etapa_fecha": "2025-06-10",
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Ramos Rivera",
+     "cargo_sutra": "Representante por Acumulación , PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-931",
+     "persona": "María de Lourdes Ramos Rivera"
     }
    ]
   },

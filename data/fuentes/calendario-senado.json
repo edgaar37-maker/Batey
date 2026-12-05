@@ -1,7 +1,7 @@
 {
  "fuente": "Senado de Puerto Rico — Calendario Legislativo, Vistas Públicas y Actividades",
  "listado": "https://senado.pr.gov/calendariolegislativo?id=",
- "consultado": "2026-12-03",
+ "consultado": "2026-12-05",
  "nota": "Cada evento es su página oficial (url). El Senado los publica entre unos días y una semana antes y a veces los cambia; uno que desaparece de la página queda con estado «retirado». medidas sale del título y la descripción del evento.",
  "eventos": [
   {
@@ -10734,6 +10734,38 @@
    "descripcion": "Resolución del Senado 67, \"Para ordenar a la Comisión de Planificación, Permisos, Infraestructura y Urbanismo del Senado de Puerto Rico, realizar una investigación exhaustiva sobre el estado actual de la infraestructura, el desarrollo urbano, la restructuración de facilidades, las vías públicas, las facilidades de salud, las instalaciones deportivas y recreativas, así como, cualquier otra infraestructura que reciba fondos del Gobierno de Puerto Rico o del Gobierno de los Estados Unidos de América en el Distrito Senatorial de Arecibo, con el propósito de identificar las necesidades, deficiencias y oportunidades de mejora en estas áreas, y recomendar acciones necesarias y apropiadas, tanto de carácter legislativo como administrativo, para fomentar el desarrollo integral de este distrito; y para otros fines relacionados.\"",
    "medidas": [
     "R. del S. 67"
+   ]
+  },
+  {
+   "id": 737,
+   "url": "https://senado.pr.gov/calendariolegislativo?id=737",
+   "fecha": "2026-12-14",
+   "hora": "10:00",
+   "sesion": "5ta Sesión Ordinaria",
+   "titulo": "Vista Pública, Resolución del Senado 107",
+   "categoria": "Vista Pública",
+   "comision": "Comisión de Salud",
+   "lugar": "Salón María Martínez de Pérez Almiroty",
+   "encargado": "Hon. Juan Oscar Morales Rodríguez",
+   "descripcion": "Resolución del Senado 107, “Para ordenar a la Comisión de Salud del Senado de Puerto Rico, realizar una investigación sobre todo asunto relacionado con la elaboración e implantación de la política pública de todos los servicios públicos y privados que inciden sobre la salud; los servicios médicos-hospitalarios y ambulatorios; los planes médicos (incluyendo privados y el Plan de Salud del Gobierno de Puerto Rico); las agencias y/o instrumentalidades que recopilan estadísticas vitales y aquellas instituciones que realizan investigaciones y desarrollos de nuevas tecnologías en el campo de la salud, medicamentos y artefactos prostéticos, así como su fabricación, distribución y venta; las facilidades físicas, médicas, equipo paramédico, la administración, implantación y gerencia de cualquier modificación de carácter general de los sistemas de salud, la salud mental, la reglamentación, los profesionales de salud, profesionales de diagnóstico y tratamiento, los servicios que combaten el alcoholismo y la drogadicción, la nutrición y la salud en general; así como los funcionarios responsables de ejecutar dichas gestiones, tomar decisiones dentro de la agencia, departamento, instrumentalidad y/o municipios y el alcance de las facultades inherentes a sus puestos.”",
+   "medidas": [
+    "R. del S. 107"
+   ]
+  },
+  {
+   "id": 738,
+   "url": "https://senado.pr.gov/calendariolegislativo?id=738",
+   "fecha": "2026-12-21",
+   "hora": "10:00",
+   "sesion": "5ta Sesión Ordinaria",
+   "titulo": "Vista Pública, Proyecto del Senado 1525",
+   "categoria": "Vista Pública",
+   "comision": "Comisión de Salud",
+   "lugar": "Salón María Martínez de Pérez Almiroty",
+   "encargado": "Hon. Juan Oscar Morales Rodríguez",
+   "descripcion": "Proyecto del Senado 1525, “Para enmendar la Ley Núm. 45 de 18 de abril de 1935, según enmendada, conocida como la “Ley del Sistema de Compensaciones por Accidentes del Trabajo”, a los fines de aumentar de doce mil dólares ($12,000) a veinte mil dólares ($20,000) el límite máximo agregado de compensación por incapacidad parcial permanente; disponer expresamente que los honorarios de abogado fijados por la Comisión Industrial o por un tribunal, conforme al Artículo 33 de dicha Ley, son una obligación independiente, con cargo al Fondo del Seguro del Estado, y no estarán sujetos, reducidos, denegados ni condicionados por el límite máximo de compensación por incapacidad parcial permanente; requerir la interpretación armoniosa de los reglamentos aplicables; y para otros fines relacionados.”",
+   "medidas": [
+    "P. del S. 1525"
    ]
   }
  ]

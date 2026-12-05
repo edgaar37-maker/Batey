@@ -1,7 +1,7 @@
 {
  "fuente": "Cámara de Representantes de Puerto Rico — Calendario (camara.pr.gov)",
  "listado": "https://www.camara.pr.gov/wp-json/wp/v2/class",
- "consultado": "2026-12-03",
+ "consultado": "2026-12-05",
  "nota": "Cada evento es su página oficial (url): fecha, hora y representantes salen de ella; tipo, lugar y comisión, de la API pública del sitio. La Cámara los cambia; uno que desaparece del listado queda con estado «retirado». medidas sale del título del evento (titulo_sitio, p. ej. «PC1533,PC1306»).",
  "eventos": [
   {
@@ -17913,6 +17913,44 @@
    ],
    "titulo_sitio": "RC876",
    "modificado": "2026-12-03T13:40:12",
+   "estado": "programado"
+  },
+  {
+   "id": 100693,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100693",
+   "fecha": "2026-12-07",
+   "hora": "09:00",
+   "sesion": null,
+   "titulo": "Vista Pública, P. del S. 1033",
+   "categoria": "Vista Pública",
+   "comision": "Gobierno",
+   "lugar": "Audiencias 1",
+   "encargado": null,
+   "descripcion": "Representantes: Víctor L. Parés Otero, Luis Pérez Ortiz, Wilson J. Román López, José Hernández Concepción, Roberto López Román, José J. Pérez Cordero, María de Lourdes Ramos Rivera, Ricardo 'Chino' Rey Ocasio Ramos, Ángel A. Fourquet Cordero, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+   "medidas": [
+    "P. del S. 1033"
+   ],
+   "titulo_sitio": "ps1033",
+   "modificado": "2026-12-04T17:10:23",
+   "estado": "programado"
+  },
+  {
+   "id": 100694,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100694",
+   "fecha": "2026-12-07",
+   "hora": "10:30",
+   "sesion": null,
+   "titulo": "Vista Pública, P. de la C. 1258",
+   "categoria": "Vista Pública",
+   "comision": "Recreación y Deportes",
+   "lugar": "Audiencias 2",
+   "encargado": null,
+   "descripcion": "Representantes: Luis 'Josean' Jiménez Torres, Carmen Medina Calderón, Axel «Chino» Roque Gracia, Sergio Estévez Vélez, Joe 'Joito' Colón Rodríguez, Edgar Robles Rivera, Ensol A. Rodríguez Torres, Jerry Nieves Rosario, José 'Conny' Varela, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+   "medidas": [
+    "P. de la C. 1258"
+   ],
+   "titulo_sitio": "PC1258",
+   "modificado": "2026-12-04T17:12:52",
    "estado": "programado"
   }
  ]

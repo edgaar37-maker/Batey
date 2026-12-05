@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-04",
+ "consultado": "2026-12-05",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -12438,6 +12438,16 @@
    "producto": "estadisticas-de-desempleo-por-municipios",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12ce605f906665ce560da2_DTRH-LAUS-2026-10.pdf",
+   "archivo": "DTRH-LAUS-2026-10.pdf",
+   "ruta": "estadisticas/estadisticas-de-desempleo-por-municipios/dtrh-laus-2026-10.pdf",
+   "sha256": "1bf3601691b90b900b5e61870b48b3cd60976db136cacd03fcca1a9232113b77",
+   "bytes": 565801
+  },
+  {
+   "producto": "estadisticas-de-desempleo-por-municipios",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980d2dcc2faf4db7836a223_LAUS_Desempleo por Municipios_Inventario 2009.zip",
    "archivo": "LAUS_Desempleo por Municipios_Inventario 2009.zip",
    "ruta": "estadisticas/estadisticas-de-desempleo-por-municipios/laus_desempleo-por-municipios_inventario-2009.zip",
@@ -13483,6 +13493,16 @@
    "ruta": "estadisticas/estadisticas-de-puestos-ocupados-en-el-gobierno/iepr_epog_2607.zip",
    "sha256": "fc95a2dffba4ac975503ff2ea3d5542eaca4f39595cb756966e461ce26141ccf",
    "bytes": 2402144
+  },
+  {
+   "producto": "estadisticas-de-puestos-ocupados-en-el-gobierno",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12dd6d9cbd54b0086d316e_IEPR_EPOG_2609.zip",
+   "archivo": "IEPR_EPOG_2609.zip",
+   "ruta": "estadisticas/estadisticas-de-puestos-ocupados-en-el-gobierno/iepr_epog_2609.zip",
+   "sha256": "ca9a71be7df2a50cc9bdbfbb968dab17491ba2a14eb54c75d267479bbc521d19",
+   "bytes": 2412309
   },
   {
    "producto": "estadisticas-de-puestos-ocupados-en-el-gobierno",
@@ -31375,6 +31395,86 @@
    "bytes": 12005
   },
   {
+   "producto": "ingreso-bruto-agricola",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12bbf92e5232cd3e37a980_DS-Ingreso_Bruto_Agricola_2000-2001.pdf",
+   "archivo": "DS-Ingreso_Bruto_Agricola_2000-2001.pdf",
+   "ruta": "estadisticas/ingreso-bruto-agricola/ds-ingreso_bruto_agricola_2000-2001.pdf",
+   "sha256": "363b09a7fb1ca898373933890cbbe835b85b7c703a6ef04590358d6cef018017",
+   "bytes": 1688874
+  },
+  {
+   "producto": "ingreso-bruto-agricola",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12bd26c4019ad8d839c084_DS-Ingreso_Bruto_Agricola_2006-2007.pdf",
+   "archivo": "DS-Ingreso_Bruto_Agricola_2006-2007.pdf",
+   "ruta": "estadisticas/ingreso-bruto-agricola/ds-ingreso_bruto_agricola_2006-2007.pdf",
+   "sha256": "8121c5af79a21f102a59f51549576228057d805f038d82796358965433d0dfb4",
+   "bytes": 2025209
+  },
+  {
+   "producto": "ingreso-bruto-agricola",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12bd721756b46e13c94a9c_DS-Ingreso_Bruto_Agricola_2008-2009.pdf",
+   "archivo": "DS-Ingreso_Bruto_Agricola_2008-2009.pdf",
+   "ruta": "estadisticas/ingreso-bruto-agricola/ds-ingreso_bruto_agricola_2008-2009.pdf",
+   "sha256": "222580fff7431fd6ab10c0ab802339a2ff2355f5935f66ce3b3b6ca8b9b65dfc",
+   "bytes": 634555
+  },
+  {
+   "producto": "ingreso-bruto-agricola",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12bf09321197491d404ad8_DS-Ingreso_Bruto_Agricola_2009-2010.pdf",
+   "archivo": "DS-Ingreso_Bruto_Agricola_2009-2010.pdf",
+   "ruta": "estadisticas/ingreso-bruto-agricola/ds-ingreso_bruto_agricola_2009-2010.pdf",
+   "sha256": "aeb443217b972246b2a38f06e1dfcdee800a2b01bc462470299859701be009da",
+   "bytes": 94644
+  },
+  {
+   "producto": "ingreso-bruto-agricola",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12bf9a4a1a9f04516b09da_DS-Ingreso_Bruto_Agricola_2010-2011.pdf",
+   "archivo": "DS-Ingreso_Bruto_Agricola_2010-2011.pdf",
+   "ruta": "estadisticas/ingreso-bruto-agricola/ds-ingreso_bruto_agricola_2010-2011.pdf",
+   "sha256": "066b9251c8d6eb06433dba9a1ffb99bbc4a4792f67020bd9712ef2a751933beb",
+   "bytes": 89880
+  },
+  {
+   "producto": "ingreso-bruto-agricola",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12c06839a1ff38f258f897_DS-Ingreso_Bruto_Agricola_2010-2017.xlsx",
+   "archivo": "DS-Ingreso_Bruto_Agricola_2010-2017.xlsx",
+   "ruta": "estadisticas/ingreso-bruto-agricola/ds-ingreso_bruto_agricola_2010-2017.xlsx",
+   "sha256": "48df45793b1b85b4a261faaaaba6ec2b193c3c0860a2c7459635b5a339088e0c",
+   "bytes": 97151
+  },
+  {
+   "producto": "ingreso-bruto-agricola",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12bff55ac0fb7de6aa6228_DS-Ingreso_Bruto_Agricola_2013-2014.pdf",
+   "archivo": "DS-Ingreso_Bruto_Agricola_2013-2014.pdf",
+   "ruta": "estadisticas/ingreso-bruto-agricola/ds-ingreso_bruto_agricola_2013-2014.pdf",
+   "sha256": "fde5a7d88a0f948e355cef4c34a305987c6e541e39936c17a8b824baeaeb1771",
+   "bytes": 102922
+  },
+  {
+   "producto": "ingreso-bruto-agricola",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12c0485047859f94cddc66_DS-Ingreso_Bruto_Agricola_2014-2015.pdf",
+   "archivo": "DS-Ingreso_Bruto_Agricola_2014-2015.pdf",
+   "ruta": "estadisticas/ingreso-bruto-agricola/ds-ingreso_bruto_agricola_2014-2015.pdf",
+   "sha256": "6f5cf36261934c32fa8823f1787fa88b351b33c92bb5c91f72e755a62ee92523",
+   "bytes": 216025
+  },
+  {
    "producto": "ingreso-de-personas-solteras-de-25-65-anos-en-municipios-seleccionados-prcs",
    "fecha": null,
    "tipo": "estadistica",
@@ -32296,7 +32396,7 @@
   },
   {
    "producto": "medicion-del-desempeno-de-las-funciones-esenciales-de-salud-publica-ejercidas-por-el-departamento-de-salud-del-estado-libre-asociado-de-puerto-rico",
-   "fecha": "2020-12-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6983a4c64b6026c9d6c06475_2020.zip",
    "archivo": "2020.zip",
@@ -32533,6 +32633,196 @@
    "ruta": "estadisticas/neighborhood-socioeconomic-position-living-arrangements-and-cardiometabolic-disease-among-older-puerto-ricans-an-examination-using-prehco-2002-2007/neighborhood-socioeconomic-position-puerto-rico.pdf",
    "sha256": "e5ac49eab187197e5b3db4f499c520ce5524611a1fec089d4aa4652646f25712",
    "bytes": 1195513
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b116e852e248cd9d4860da3_2008.zip",
+   "archivo": "2008.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2008.zip",
+   "sha256": "6a7fcc942b19ce967f07814db8a6eb7f802869e7fc6e15dc2719422c6b4939bc",
+   "bytes": 3578792
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b116f2b50e1817526a03621_2009 - 01.zip",
+   "archivo": "2009 - 01.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2009---01.zip",
+   "sha256": "2cf564e6e009c0d2a622e0cd67ea5e05ff79bb2bd969e00f994300e2e08af95f",
+   "bytes": 5420378
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b116f594581358f71ae39bb_2009 - 02.zip",
+   "archivo": "2009 - 02.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2009---02.zip",
+   "sha256": "d8cebd22001d78445c86b36cf697fd5b9b4174d548807dda6b3d91cc6691659b",
+   "bytes": 5426443
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b116fcaed272505c3672fcd_2010.zip",
+   "archivo": "2010.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2010.zip",
+   "sha256": "f811ea7da0993584579e2b1435f4b46f1328d49fd0d623039120d6237519efad",
+   "bytes": 5856254
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b117009531f720eb469f035_2011.zip",
+   "archivo": "2011.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2011.zip",
+   "sha256": "6a56e4e2946f5177afc4907230c834f947e1c12f94ad5e5fbd60662582ef52e6",
+   "bytes": 3827060
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11703cc409e679f2a39cb7_2012.zip",
+   "archivo": "2012.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2012.zip",
+   "sha256": "9912e66ff31a88715ae9960a93d6e1599f088391a5782e86772a3c990c582f77",
+   "bytes": 2862377
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11708ca71e05168e0791ba_2013.zip",
+   "archivo": "2013.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2013.zip",
+   "sha256": "8c45a1fc355b37997369fff9ce0211a531002ab27a5dd4ee8a84e92a095eacee",
+   "bytes": 4260764
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1170aa2d72effb5b810d59_2014.zip",
+   "archivo": "2014.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2014.zip",
+   "sha256": "80cd837e8bc16db9fdf49b1be70be0da9fedaf70af5216ce419e53d857a3e315",
+   "bytes": 5041996
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11710ee193a1e5ad7f5899_2015.zip",
+   "archivo": "2015.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2015.zip",
+   "sha256": "cc22344dc2f571faf72306a32db7d5e26b4e74a69a2674c18df6301b6c02e9e8",
+   "bytes": 4490911
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11713d920ac566e6c43287_2016.zip",
+   "archivo": "2016.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2016.zip",
+   "sha256": "2a6009f0bc48366e66423a29a3fcba6e854e8aed148f99c80245396cd54574d9",
+   "bytes": 4307889
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11716d5282d497fb9d3894_2017.zip",
+   "archivo": "2017.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2017.zip",
+   "sha256": "fe484b829fe12a5da30ff9a30a21b966a2f2f63605596d9b8cb09f8e83cb15f6",
+   "bytes": 482841
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b117198c409e679f2a44b67_2018.zip",
+   "archivo": "2018.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2018.zip",
+   "sha256": "754d37ab83391e20b14326b0d7b235d188c4538b0e00552608ed3e891473909a",
+   "bytes": 2480178
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1171dd1112cc99c9fbf94c_2019.zip",
+   "archivo": "2019.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2019.zip",
+   "sha256": "c456caaf696996478772ebfb6d4023f5d5143ff7f2a7d67e41c44ee50022abc3",
+   "bytes": 2764925
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11720ca71e05168e087f3e_2020.zip",
+   "archivo": "2020.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2020.zip",
+   "sha256": "ddb201b239bc44d37005c4dda2ea83fd961bd196ae9affe0fe05c14cb21294ac",
+   "bytes": 1813406
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1172467676a845b6a90ade_2021.zip",
+   "archivo": "2021.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2021.zip",
+   "sha256": "f39f6b32de57075e82b52453bd6ff8af0ddd17af98fbb90a2966249eac39e253",
+   "bytes": 8165737
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b11726ebf96987fa8e910d1_2022.zip",
+   "archivo": "2022.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2022.zip",
+   "sha256": "db72c6ad10e43fa712cfa86e64a66dc0f12dfb93acad0cfb3ef0d9f0309e5f09",
+   "bytes": 5529297
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1172aec05c49cadbf8b812_2023.zip",
+   "archivo": "2023.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2023.zip",
+   "sha256": "6df10f88c3afe6a746051a690bc900152ce4d1715cf1ef6108a0f94b5bef3140",
+   "bytes": 1427078
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1172e1ad69fc5d0d3ed1c5_2024.zip",
+   "archivo": "2024.zip",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/2024.zip",
+   "sha256": "c6d7bf3fa73ac8ef202254d9dc915ddde964d4dec86b929aa500401656c80ca3",
+   "bytes": 3468372
+  },
+  {
+   "producto": "ocupacion-de-hoteles-en-vieques-descontinuado-10-2018",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1179285cd2e72703194b67_CT_Serie_Historica_Estadisticas_Hospederias_1950_2014.xlsx",
+   "archivo": "CT_Serie_Historica_Estadisticas_Hospederias_1950_2014.xlsx",
+   "ruta": "estadisticas/ocupacion-de-hoteles-en-vieques-descontinuado-10-2018/ct_serie_historica_estadisticas_hospederias_1950_2014.xlsx",
+   "sha256": "d72a43487145da6abfefd71e47697ecb3c732e849dd006a27e115fb1d5bb7b43",
+   "bytes": 242383
   },
   {
    "producto": "ordenes-de-proteccion-solicitadas-y-expedidas",
@@ -47563,6 +47853,16 @@
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-02.pdf",
    "sha256": "ed7f436ec99ac6bee5271d9e8c18e66307c25c159480937e210e0a6880f078e0",
    "bytes": 170114
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12c38cb8663b70d1171a1b_DACO-PrecioMayoristas-2026-12-04.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-04.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-04.pdf",
+   "sha256": "cb200c3aa9995fac60944445da891eb7cf8804abd39b7a8e36b67c2b5d447bbc",
+   "bytes": 169704
   },
   {
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",

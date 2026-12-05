@@ -658,6 +658,60 @@
       .catch(function () { return regFromJson(o, fetchImpl); });
   }
 
-  root.BateySupabase = { appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, config: CONFIG };
+  // Informes de auditoría de la Oficina del Contralor (búsqueda oficial de informes de la OCPR; tabla audit_reports).
+  // o = { q: texto (número, entidad o título; sin importar acentos), kind: tipo literal de la OCPR o "all",
+  //       org: id de la entidad del organigrama, limit, offset }. Devuelve { rows, total, from }.
+  // Si la base no responde, lee data/fuentes/contralor-informes.json (y su inventario de PDF) y filtra aquí.
+  var AUD_SEL = "ocpr_id,number,title,kind,entity,branch,org_node,published_on,published_text,period_from,period_to,pdf_url,audit_report_documents(storage_path,bytes,sources(url))";
+  var AUD_URL = "https://iapconsulta.ocpr.gov.pr/";
+  function audObj(r) {
+    var d = (r.audit_report_documents || [])[0] || null;
+    return { id: r.ocpr_id, number: r.number, title: r.title, kind: r.kind, entity: r.entity, branch: r.branch, org: r.org_node, published: r.published_on, publishedText: r.published_text,
+      from: r.period_from, to: r.period_to, pdf: r.pdf_url, source: AUD_URL,
+      doc: d ? { type: "audit", title_es: "Informe " + r.number + " del Contralor", title_en: "Comptroller report " + r.number, date: r.published_on, file: d.storage_path.split("/").pop(), bytes: d.bytes, path: d.storage_path,
+        url: CONFIG.docs + "/" + d.storage_path.split("/").map(encodeURIComponent).join("/"), original: d.sources && d.sources.url } : null };
+  }
+  var audJson = null;
+  function audFromJson(o, fetchImpl) {
+    if (!audJson) audJson = Promise.all([
+      fetchImpl("data/fuentes/contralor-informes.json").then(function (r) { if (!r.ok) throw new Error("informes " + r.status); return r.json(); }),
+      fetchImpl("data/fuentes/documentos-contralor-informes.json").then(function (r) { return r.ok ? r.json() : { documentos: [] }; }, function () { return { documentos: [] }; }),
+      fetchImpl("data/fuentes/contralor-entidades.json").then(function (r) { return r.ok ? r.json() : { revisadas: {} }; }, function () { return { revisadas: {} }; })
+    ]).then(function (res) {
+      var docs = {}, igual = {}, rev = res[2].revisadas || {};
+      ((root.PR_DATA && root.PR_DATA.org && root.PR_DATA.org.nodes) || []).forEach(function (n) { igual[regFold(n.es)] = n.id; });
+      res[1].documentos.forEach(function (d) { docs[d.id] = [{ storage_path: d.ruta, bytes: d.bytes, sources: { url: d.url } }]; });
+      return res[0].informes.filter(function (r) { return !r.retirado; }).map(function (r) {
+        var x = audObj({ ocpr_id: r.id, number: r.numero, title: r.titulo, kind: r.tipo, entity: r.entidad, branch: r.rama, org_node: rev[r.entidad] || igual[regFold(r.entidad)] || null,
+          published_on: r.publicado, published_text: r.publicado_texto, period_from: r.desde, period_to: r.hasta, pdf_url: r.url, audit_report_documents: docs[r.id] || [] });
+        x.search = regFold(r.numero + " " + r.entidad + " " + r.titulo); return x;
+      });
+    }).catch(function (e) { audJson = null; throw e; });
+    return audJson.then(function (all) {
+      var w = regFold(o.q).split(" ").filter(Boolean);
+      var list = all.filter(function (r) {
+        return (!o.kind || o.kind === "all" || r.kind === o.kind) && (!o.org || r.org === o.org) && w.every(function (x) { return r.search.indexOf(x) >= 0; });
+      });
+      var off = o.offset || 0;
+      return { rows: list.slice(off, off + (o.limit || 20)), total: list.length, from: "json" };
+    });
+  }
+  function audits(o, fetchImpl) {
+    o = o || {}; fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var p = ["select=" + AUD_SEL, "removed_on=is.null", "order=published_on.desc.nullslast,number.desc", "limit=" + (o.limit || 20), "offset=" + (o.offset || 0)];
+    if (o.kind && o.kind !== "all") p.push("kind=eq." + encodeURIComponent(o.kind));
+    if (o.org) p.push("org_node=eq." + encodeURIComponent(o.org));
+    var w = regFold(o.q).split(" ").filter(Boolean);
+    if (w.length) p.push("and=(" + w.map(function (x) { return "search.ilike.*" + encodeURIComponent(x) + "*"; }).join(",") + ")");
+    return fetchImpl(CONFIG.url + "/rest/v1/audit_reports?" + p.join("&"), { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("Supabase " + r.status + " en audit_reports");
+        var cr = /\/(\d+)$/.exec(r.headers.get("Content-Range") || "");
+        return r.json().then(function (rows) { return { rows: rows.map(audObj), total: cr ? +cr[1] : rows.length, from: "db" }; });
+      })
+      .catch(function () { return audFromJson(o, fetchImpl); });
+  }
+
+  root.BateySupabase = { appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, audits: audits, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

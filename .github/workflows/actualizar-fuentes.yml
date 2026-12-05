@@ -10,6 +10,8 @@ name: Actualizar fuentes oficiales
 #     PDF de cada evento).
 #   · Departamento de Estado: listado de órdenes ejecutivas (nuevas y cambios de estatus) y su PDF;
 #     registro de reglamentos de todas las agencias (nuevos, cambios de estatus, PDF de los radicados desde 2025).
+#   · Oficina del Contralor: búsqueda oficial de informes de auditoría e investigación (nuevos, cambios y
+#     PDF de los publicados desde 2025).
 #   · Senado: calendario de vistas públicas y sesiones (eventos nuevos, cambiados o retirados) y el
 #     PDF de cada sesión (Orden de los Asuntos y Calendario de Órdenes Especiales del Día).
 #   · Gobernación: foto y contacto de quien gobierna (fortaleza.pr.gov) y retrato de cada
@@ -186,6 +188,11 @@ jobs:
         continue-on-error: true
         run: python3 scripts/estado_reglamentos.py --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/reglamentos.txt; exit ${PIPESTATUS[0]}
 
+      - name: "Oficina del Contralor: informes de auditoría (PDF de los publicados desde 2025)"
+        id: contralor
+        continue-on-error: true
+        run: python3 scripts/contralor_informes.py --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/contralor-informes.txt; exit ${PIPESTATUS[0]}
+
       - name: "Instituto de Estadísticas: archivos nuevos de cada informe (actuales y 1/7 del archivo)"
         id: estadisticas
         continue-on-error: true
@@ -354,6 +361,7 @@ jobs:
           OCR: ${{ steps.ocr.outcome }}
           ORDENES: ${{ steps.ordenes.outcome }}
           REGLAMENTOS: ${{ steps.reglamentos.outcome }}
+          CONTRALOR: ${{ steps.contralor.outcome }}
           ESTADISTICAS: ${{ steps.estadisticas.outcome }}
           ZIPS: ${{ steps.zips.outcome }}
           RECETAS: ${{ steps.recetas.outcome }}
@@ -376,6 +384,7 @@ jobs:
           [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
           [ "$REGLAMENTOS" = "failure" ] && fallas="$fallas\n- El registro de reglamentos del Departamento de Estado (app.estado.gobierno.pr) no respondió o vino incompleto (no se cambió nada de los reglamentos)."
+          [ "$CONTRALOR" = "failure" ] && fallas="$fallas\n- La búsqueda de informes de la Oficina del Contralor (iapconsulta.ocpr.gov.pr) no respondió o vino incompleta (no se cambió nada de los informes)."
           [ "$SENADO" = "failure" ] && fallas="$fallas\n- El Senado (senado.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario), o no se pudo bajar algún PDF de sesión (se vuelve a intentar en la próxima revisión)."
           [ "$CAMARA_CAL" = "failure" ] && fallas="$fallas\n- La Cámara (camara.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario)."
           [ "$ESTADISTICAS" = "failure" ] && fallas="$fallas\n- El sitio del Instituto de Estadísticas (estadisticas.pr.gov) no respondió o cambió su formato (se conservan los archivos que ya estaban)."

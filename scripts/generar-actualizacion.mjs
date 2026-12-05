@@ -250,6 +250,32 @@ if (ord && ordAntes) {
   for (const x of rres?.revisar || []) resumen.push(`- ⚠️ Revisar: ${x}`);
 }
 
+// --- 4c. Informes de auditoría nuevos o con datos cambiados y PDF nuevos (búsqueda oficial de la Oficina del Contralor) ---
+{
+  const CF = "data/fuentes/contralor-informes.json", ci = actual(CF), ciAntes = base(CF);
+  const dci = nuevosDocs("data/fuentes/documentos-contralor-informes.json");
+  const cres = actual("data/fuentes/.actualizacion/contralor-informes.json");
+  if (ci) {
+    const prev = new Map((ciAntes?.informes || []).map((x) => [x.id, x]));
+    const filas = ci.informes.filter((x) => JSON.stringify(prev.get(x.id)) !== JSON.stringify(x));
+    if (filas.length || dci?.documentos.length) {
+      const out = join(TMP, "contralor.sql");
+      console.error(node("scripts/generar-contralor-informes.mjs", recortado("contralor-informes.json", { ...ci, informes: filas }),
+        dci?.documentos.length ? recortado("documentos-contralor.json", dci) : "-", out));
+      const nuevosI = filas.filter((x) => !prev.has(x.id));
+      const retirados = filas.filter((x) => x.retirado && !prev.get(x.id)?.retirado);
+      partes.push(`-- Informes del Contralor: ${nuevosI.length} nuevos, ${filas.length - nuevosI.length} con cambios y ${dci?.documentos.length || 0} PDF nuevos\n` + sqlDe(out));
+      const lista = (L) => L.slice(0, 30).map((x) => `${x.numero} (${x.entidad})`).join("; ") + (L.length > 30 ? ` y ${L.length - 30} más` : "");
+      resumen.push(`- **Informes del Contralor**: ${n(nuevosI.length, "nuevo", "nuevos")}${nuevosI.length ? ` (${lista(nuevosI)})` : ""}; ` +
+        `${n(filas.length - nuevosI.length - retirados.length, "con datos cambiados", "con datos cambiados")}; ${n(dci?.documentos.length || 0, "PDF nuevo", "PDF nuevos")}, con su huella SHA-256`);
+      // Muchos informes que desaparecen de golpe suele ser una falla de la búsqueda, no una decisión: lo revisa el dueño
+      if (retirados.length > 20) resumen.push(`- ⚠️ ${retirados.length} informes ya no aparecen en la búsqueda de la Oficina del Contralor (${lista(retirados)}). Se marcan «retirados», nunca se borran; conviene confirmar en la OCPR que no es una falla.`);
+      else if (retirados.length) resumen.push(`- ${n(retirados.length, "informe ya no aparece", "informes ya no aparecen")} en la búsqueda de la OCPR (${lista(retirados)}): ${retirados.length === 1 ? "queda" : "quedan"} «retirado», sin borrar.`);
+    }
+  }
+  for (const x of cres?.revisar || []) resumen.push(`- ⚠️ Revisar: ${x}`);
+}
+
 // --- 5. Calendario del Senado y de la Cámara: eventos nuevos, cambiados o retirados y PDF de cada sesión ----
 for (const [CH, C, DC, SEN, CUERPO, DEL] of [
   ["senate", "data/fuentes/calendario-senado.json", "data/fuentes/documentos-calendario-senado.json", "Senado de Puerto Rico", "Senado", "del Senado"],

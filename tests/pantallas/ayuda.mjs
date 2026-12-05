@@ -1,12 +1,46 @@
 // Ayudas compartidas por las pruebas de pantallas.
 //
-// Las pruebas corren SIN red externa: solo se sirve la página local (dist/).
+// Las pruebas corren SIN red externa (salvo datosFijos, abajo): solo se sirve la página local (dist/).
 // Supabase, R2 y cualquier otro sitio quedan bloqueados, así que la app usa su
 // respaldo (data/data.js) igual que cuando la base de datos no responde. Así las
 // pruebas no dependen de que un servicio externo esté arriba ni de datos que cambian.
 import { test as base, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+const FIJOS = JSON.parse(readFileSync(new URL("./datos-fijos/supabase.json", import.meta.url), "utf8"));
+const PDF = readFileSync(new URL("./datos-fijos/documento.pdf", import.meta.url));
+const json = (cuerpo) => ({ status: 200, contentType: "application/json", body: JSON.stringify(cuerpo) });
+const sinLey = ({ _ley, ...r }) => r;
+
+// Supabase falso: responde con la copia fija (datos-fijos/supabase.json) solo las consultas
+// de las pantallas que viven de la base (leyes, votaciones, calendario). Lo demás responde
+// 503, como una base caída, y la app usa su respaldo igual que en las otras pruebas.
+function supabaseFalso(url) {
+  const tabla = url.pathname.replace("/rest/v1/", "");
+  const q = (k) => url.searchParams.getAll(k);
+  if (tabla === "measures" && q("law_number")[0] === "not.is.null") return json(FIJOS.leyes);
+  if (tabla === "measures" && q("veto_on")[0] === "not.is.null") return json([]);
+  if (tabla === "roll_calls") {
+    const code = (q("measures.code")[0] || "").replace(/^eq\./, "");
+    if (code && !code.startsWith("in.")) return json((FIJOS.votaciones[code] || []).map(sinLey));
+    const camara = (q("chamber")[0] || "").replace(/^eq\./, "");
+    if (camara) {
+      const filas = Object.values(FIJOS.votaciones).flat().filter((r) => r.chamber === camara)
+        .map((r) => ({ ...sinLey(r), measures: r._ley, roll_call_votes: [{ count: r.roll_call_votes.length }] }))
+        .sort((a, b) => b.voted_on.localeCompare(a.voted_on) || b.id - a.id);
+      return json(url.searchParams.get("offset") === "0" ? filas : []);
+    }
+  }
+  if (tabla === "roll_call_votes") return json(FIJOS.votosDe[(q("people.full_name")[0] || "").replace(/^eq\./, "")] || []);
+  if (tabla === "legislative_events") return json(FIJOS.calendario.eventos.filter((e) => e.starts_on >= q("starts_on")[0].replace(/^gte\./, "")));
+  if (tabla === "session_documents") return json(FIJOS.calendario.documentos.filter((d) => d.session_on >= q("session_on")[0].replace(/^gte\./, "")));
+  return { status: 503, contentType: "application/json", body: '{"message":"sin copia fija en las pruebas"}' };
+}
 
 export const test = base.extend({
+  // Con datosFijos, Supabase responde con la copia fija, los PDF de R2 con un PDF de prueba y
+  // el reloj queda en la fecha de esa copia (FIJOS.hoy), para que el calendario no cambie.
+  datosFijos: [false, { option: true }],
   // Errores de JavaScript de la página durante la prueba
   errores: async ({ page }, use) => {
     const errores = [];
@@ -21,10 +55,13 @@ export const test = base.extend({
     await use(errores);
     expect(errores, "La página lanzó errores de JavaScript").toEqual([]);
   },
-  page: async ({ page }, use) => {
+  page: async ({ page, datosFijos }, use) => {
+    if (datosFijos) await page.clock.setFixedTime(new Date(FIJOS.hoy + "T12:00:00-04:00"));
     await page.route("**/*", (ruta) => {
       const u = new URL(ruta.request().url());
       if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return ruta.continue();
+      if (datosFijos && u.hostname.endsWith(".supabase.co") && u.pathname.startsWith("/rest/v1/")) return ruta.fulfill(supabaseFalso(u));
+      if (datosFijos && u.hostname.endsWith(".r2.dev") && u.pathname.endsWith(".pdf")) return ruta.fulfill({ status: 200, contentType: "application/pdf", body: PDF });
       return ruta.abort();
     });
     await use(page);

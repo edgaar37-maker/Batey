@@ -4,9 +4,11 @@
   "type": "module",
   "scripts": {
     "test:db": "node tests/sql/run.mjs",
-    "comparar:supabase": "NODE_USE_ENV_PROXY=1 node scripts/comparar-supabase.mjs"
+    "comparar:supabase": "NODE_USE_ENV_PROXY=1 node scripts/comparar-supabase.mjs",
+    "test:pantallas": "playwright test"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.3.0"
+    "@electric-sql/pglite": "^0.3.0",
+    "@playwright/test": "^1.63.0"
   }
 }

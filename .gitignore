@@ -22,3 +22,7 @@ Thumbs.db
 scripts/__pycache__/
 __pycache__/
 data/fuentes/.actualizacion/
+
+# Pruebas de pantallas (Playwright)
+test-results/
+playwright-report/

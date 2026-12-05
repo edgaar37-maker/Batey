@@ -27,3 +27,29 @@ jobs:
       - name: Revisar que los datos de la página sean JSON válido
         run: |
           node -e "global.window={};require('./data/data.js');require('./data/i18n.js');if(!window.PR_DATA)throw new Error('PR_DATA vacío');console.log('Datos válidos')"
+
+  pantallas:
+    # Abre cada pantalla principal en un navegador (teléfono y escritorio) y falla si
+    # alguna no carga o lanza un error de JavaScript. Ver tests/pantallas/README.md.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Instalar el navegador
+        run: npx playwright install --with-deps chromium
+      - name: Probar las pantallas
+        run: npm run test:pantallas
+      - name: Guardar el informe si algo falló
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-pantallas
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

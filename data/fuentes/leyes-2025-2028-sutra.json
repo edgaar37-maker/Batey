@@ -2,8 +2,8 @@
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico",
  "listado": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-03T20:50:15.899Z",
- "total": 423,
+ "consultado": "2026-12-05T11:11:20.480Z",
+ "total": 430,
  "nota": "Fechas en formato ISO (AAAA-MM-DD) convertidas del formato MM/DD/AAAA de SUTRA. Se restituyó la palabra inicial «Para» de cada título.",
  "leyes": [
   {
@@ -5081,6 +5081,90 @@
    "tema": null,
    "subtema": null,
    "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/162187"
+  },
+  {
+   "ley": "239-2026",
+   "medida": "P. de la C. 1120",
+   "medida_sutra": "PC1120",
+   "camara_origen": "house",
+   "firma": "2026-12-02",
+   "efectividad": "2026-12-02",
+   "titulo": "Para crear la \" Ley para la Regulación de la Elegibilidad Atlética Escolar Basada en la Madurez Biológica.\", a los fines de prohibir la reclasificación de estudiantes atletas con fines deportivos en Puerto Rico; establecer que la competencia se regirá por la edad cronológica y no por el grado escolar; prohibir el descenso de grado académico por motivaciones atléticas hasta el décimo grado; establecer la jurisdicción del Departamento de Recreación y Deportes; y para otros fines relacionados.”",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/160432"
+  },
+  {
+   "ley": "240-2026",
+   "medida": "P. del S. 1259",
+   "medida_sutra": "PS1259",
+   "camara_origen": "senate",
+   "firma": "2026-12-02",
+   "efectividad": "2026-12-02",
+   "titulo": "Para enmendar el inciso (a) del Artículo 1.55 y enmendar el inciso (d) del Artículo 3.11 de la Ley Núm. 22-2000, según enmendada, conocida como la “Ley de Vehículos y Transito de Puerto Rico”, a los fines de eliminar disposición que obliga a toda persona menor de dieciocho (18) años, pero mayor de 1dieciseis (16) años, contar con una licencia de aprendizaje durante seis (6) meses previos a tomar examen práctico para licencia de conducir en Puerto Rico; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161201"
+  },
+  {
+   "ley": "241-2026",
+   "medida": "P. del S. 918",
+   "medida_sutra": "PS0918",
+   "camara_origen": "senate",
+   "firma": "2026-12-02",
+   "efectividad": "2026-12-02",
+   "titulo": "Para derogar el Artículo 9 de la Ley Núm. 166-1995, según enmendada, conocida como “Ley del Programa de Desarrollo Artesanal” a los fines derogar su Junta Asesora; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/159657"
+  },
+  {
+   "ley": "242-2026",
+   "medida": "P. del S. 1288",
+   "medida_sutra": "PS1288",
+   "camara_origen": "senate",
+   "firma": "2026-12-02",
+   "efectividad": "2026-12-02",
+   "titulo": "Para establecer la “Ley para la Aplicación Uniforme del Redondeo en Transacciones en Efectivo de Puerto Rico”; disponer la aplicación compulsoria del redondeo al múltiplo de cinco (5) centavos más cercano en pagos en efectivo; establecer su metodología uniforme; regular su aplicabilidad; garantizar la protección del consumidor; establecer deberes claros para los comerciantes; fijar penalidades; disponer el tratamiento contributivo del redondeo; facultar al Departamento de Asuntos del Consumidor y al Departamento de Hacienda a reglamentar, fiscalizar y auditar; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161336"
+  },
+  {
+   "ley": "243-2026",
+   "medida": "P. del S. 1411",
+   "medida_sutra": "PS1411",
+   "camara_origen": "senate",
+   "firma": "2026-12-02",
+   "efectividad": "2026-12-02",
+   "titulo": "Para “Para enmendar las Secciones 8 y 9 de la Ley Núm. 139 de 26 de junio de 1968, según enmendada, conocida como “Ley de Beneficios por Incapacidad Temporal”; enmendar los Artículos 1 y 12 de la Ley Núm. 428 de 15 de mayo de 1950, según enmendada, conocida como “Ley del Seguro para Chóferes y Otros Empleados”, a los fines de consolidar y uniformar la fecha de radicación de las planillas relacionadas con las contribuciones sobre los salarios pagados a los empleados, en cumplimiento con lo dispuesto en el Artículo 33 de la Ley Núm. 65-2025; armonizar las disposiciones aplicables al pago de dichas contribuciones; y para otros fines relacionados.”",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161991"
+  },
+  {
+   "ley": "244-2026",
+   "medida": "P. del S. 1551",
+   "medida_sutra": "PS1551",
+   "camara_origen": "senate",
+   "firma": "2026-12-02",
+   "efectividad": "2026-12-02",
+   "titulo": "Para enmendar los Artículos 1 y 4, añadir unos nuevos Artículos 5 y 6, reenumerar los actuales Artículos 5, 6, 7, 8 y 9 como los Artículos 7, 8, 9, 10 y 11, y enmendar el reenumerado Artículo 9 de la Ley 51-2022, según enmendada, conocida como “Ley para prohibir el expendio y utilización de plásticos de un solo uso en todo local comercial, de venta y distribución autorizada a realizar negocios conforme a las leyes del Estado Libre Asociado de Puerto Rico”, a los fines de extender hasta el 31 de diciembre de 2031 la moratoria a las prohibiciones y penalidades dispuestas en los Artículos 4 y 6, fijar su aplicación a partir del 1ro de enero de 2032 y establecer un periodo de transición escalonada en tres fases; restituir el periodo de avisos sin penalidad; disponer informes semestrales y un informe de preparación para la vigencia a la Asamblea Legislativa; autorizar diferimientos limitados por categoría de producto; actualizar el mandato de reglamentación; modificar el título de la Ley 51 2022; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/162646"
+  },
+  {
+   "ley": "245-2026",
+   "medida": "P. de la C. 887",
+   "medida_sutra": "PC0887",
+   "camara_origen": "house",
+   "firma": "2026-12-03",
+   "efectividad": "2026-12-03",
+   "titulo": "Para enmendar la Regla 40.2 de las Reglas de Procedimiento Civil de 2009, según enmendadas, con el propósito de establecer que toda citación expedida a los fines de requerir la producción de documentos, información almacenada electrónicamente u objetos tangibles, o la inspección de predios, deberá ser notificada a las demás partes en el pleito, previo a ser diligenciada; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/158831"
   }
  ]
 }

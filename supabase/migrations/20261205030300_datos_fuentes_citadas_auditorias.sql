@@ -7,7 +7,7 @@
 -- =====================================================================
 
 insert into public.sources (kind, title, publisher, url, accessed_on, notes)
-select 'other'::public.source_kind, 'Borinquen – fuentes que cita la app (data/data.js)', 'Borinquen', 'https://github.com/edgaar37-maker/Batey/blob/main/data/fuentes/fuentes-citadas.json', '2026-12-04'::date,
+select 'other'::public.source_kind, 'Borinquen – fuentes que cita la app (data/data.js)', 'Borinquen', 'https://github.com/edgaar37-maker/Batey/blob/main/data/fuentes/fuentes-citadas.json', '2026-12-05'::date,
   'Cada fuente citada en la app, con la entidad que la produce (reglas en scripts/fuentes_citadas.py).'
 where not exists (select 1 from public.sources s where s.url = 'https://github.com/edgaar37-maker/Batey/blob/main/data/fuentes/fuentes-citadas.json' and s.title = 'Borinquen – fuentes que cita la app (data/data.js)');
 

@@ -1,0 +1,16 @@
+.gfap-confirmed { background: #2E7D4F; } .gfap-in_process { background: var(--accent); } .gfap-rejected { background: #A4553F; } .gfap-withdrawn, .gfap-expired { background: #B9B5AA; }
+.gf-apv { margin: 2px 0 0; font-size: .86em; color: var(--muted); }
+.gfst-active { background: #2E7D4F; } .gfst-amended { background: var(--accent); } .gfst-repealed { background: #B9B5AA; }
+.gf { --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
+.gf .sen-l > li.gfo-active { border-left-color: var(--gfo-active); } .gf .sen-l > li.gfo-amended { border-left-color: var(--gfo-amended); } .gf .sen-l > li.gfo-repealed { border-left-color: var(--gfo-repealed); }
+.gf-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink); border: 1px solid var(--gfc); background: color-mix(in srgb, var(--gfc) 16%, transparent); }
+/* Enlaces entre órdenes: «Enmendada por OE-…», «Deroga a OE-…» */
+.gf-rel { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.gf-rel .lnk { font-size: inherit; font-variant-numeric: tabular-nums; }
+.sen-l li.gf-hit { outline: 2px solid var(--link); outline-offset: 2px; transition: outline-color .8s; }
+.gf-tag.gfo-active { --gfc: var(--gfo-active); } .gf-tag.gfo-amended { --gfc: var(--gfo-amended); } .gf-tag.gfo-repealed { --gfc: var(--gfo-repealed); }
+.gf .gf-st { justify-content: flex-start; flex: none; }
+.gf-au { grid-column: 1 / -1; font-size: 13px; }
+.gf-au > summary { cursor: pointer; color: var(--link); font-weight: 600; font-size: 12.5px; }
+.gf-au .lau h4 { display: none; }
+.gf .sen-l .m small { font-weight: 500; }

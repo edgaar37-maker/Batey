@@ -38,7 +38,7 @@ Nada llega a producción sin ese clic de **Merge**.
 | Al aprobar una PR que cambia… | Se actualiza |
 |---|---|
 | `supabase/migrations/` | La base de datos en Supabase (integración con GitHub) |
-| `index.html`, `data/` | La página web (cuando se conecte la publicación) |
+| `src/`, `data/` | La página web (`scripts/armar.mjs` la arma en `dist/`) |
 | Código de la app | La app de iPhone (fase 5) |
 
 ## 5. Reglas de seguridad

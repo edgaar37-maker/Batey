@@ -8,11 +8,12 @@ Herramienta cívica para entender quién gobierna a Puerto Rico y cómo: Senado,
 
 Página web estática (sin backend):
 
-- `index.html` — diseño y lógica: hemiciclos, mapas por distrito, votaciones, organigrama y la ventana de gráficas económicas.
+- `src/index.html` — esqueleto de la página (diseño y lógica: hemiciclos, mapas por distrito, votaciones, organigrama y la ventana de gráficas económicas).
+- `src/pantallas/` — cada pantalla ya separada del esqueleto (por ahora, la ficha del gobernante). `scripts/armar.mjs` las une en `dist/index.html`.
 - `data/data.js` — datos estructurados: legisladores, alcaldes, votaciones del Senado, medidas de la Cámara, organigrama, jueces, series económicas y eventos.
 - `data/i18n.js` — textos de la interfaz en español e inglés.
 
-Para verla, abrir `index.html` en un navegador.
+Para verla: `sh scripts/cloudflare-pages.sh` (arma `dist/`) y servir esa carpeta, p. ej. `node tests/pantallas/servidor.mjs dist 4173` y abrir http://127.0.0.1:4173. Las pruebas de pantallas: `npm run test:pantallas`.
 
 ## Cómo se trabaja
 

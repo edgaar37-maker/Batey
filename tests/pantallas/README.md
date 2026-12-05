@@ -5,7 +5,7 @@ de teléfono y de escritorio, y fallan si alguna no carga, si falta lo esencial 
 la página lanza un error de JavaScript. Corren en cada PR (`.github/workflows/pruebas.yml`,
 trabajo «pantallas»).
 
-Sirven sobre todo para reorganizar `index.html` sin romper nada: si una prueba
+Sirven sobre todo para reorganizar la página (`src/`) sin romper nada: si una prueba
 falla después de mover código, algo cambió para la gente.
 
 ## Cómo correrlas

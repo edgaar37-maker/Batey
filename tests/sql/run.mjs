@@ -1,12 +1,13 @@
 // Pruebas del modelo de datos: ejecuta las migraciones en un Postgres local
 // (PGlite) y verifica las reglas de permisos. Uso: npm run test:db
 import { PGlite } from "@electric-sql/pglite";
+import { unaccent } from "@electric-sql/pglite/contrib/unaccent";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const db = new PGlite();
+const db = new PGlite({ extensions: { unaccent } });
 let passed = 0, failed = 0;
 
 async function ok(name, fn) {
@@ -953,6 +954,44 @@ await fails("un dato de PDF exige página y modelo", () => owner(`insert into pu
   from public.extraction_recipes r join public.source_files f on f.product_id = r.product_id limit 1`), "check");
 await fails("nadie del público escribe datos extraídos", () => as(U, `insert into public.extracted_values (id, recipe_id, field, value_num, period, product_id, original_url, method, status, extracted_at)
   values ('eeeeeeeeee', 'x', 'campo', 1, '2026-01', 'x', 'https://x', 'tabla', 'publicado', now())`));
+
+console.log("\nBúsqueda del encabezado (medidas y órdenes ejecutivas)");
+const busca = (q, n) => as(null, "select * from public.buscar($1, $2)", [q, n || 10]);
+await ok("sin acentos y en español: «comision» encuentra «Comisión»", async () => {
+  const r = (await busca("comision")).rows;
+  if (!r.length || !r.some((x) => /comisi[oó]n/i.test(x.title))) throw new Error("no encontró nada con «Comisión»");
+});
+await ok("hasta n por tipo y el total de cada tipo", async () => {
+  const r = (await busca("salud", 3)).rows;
+  for (const k of ["measure", "order"]) {
+    const t = r.filter((x) => x.kind === k);
+    if (t.length > 3) throw new Error(k + ": más de 3");
+    if (t.length && Number(t[0].total) < t.length) throw new Error(k + ": total menor que lo mostrado");
+  }
+});
+await ok("el número exacto de una medida va primero, sin importar puntos ni espacios", async () => {
+  const m = (await owner("select code from public.measures where law_number is null and code like 'P. del S. %' order by id limit 1")).rows[0];
+  if (!m) throw new Error("no hay medidas en las migraciones");
+  const r = (await busca(m.code.replace(/[. ]/g, "").toLowerCase())).rows.filter((x) => x.kind === "measure");
+  eq(r[0] && r[0].code, m.code, "primera medida"); eq(r[0].exact, true, "exacta");
+});
+await ok("las leyes no salen (ya se buscan en la página)", async () => {
+  const l = (await owner("select code from public.measures where law_number is not null limit 1")).rows[0];
+  eq((await busca(l.code)).rows.filter((x) => x.kind === "measure" && x.code === l.code).length, 0, "ley en los resultados");
+});
+await ok("una orden ejecutiva por su número, con o sin ceros", async () => {
+  const o = (await owner("select number from public.executive_orders where number ~ '^OE-2026-0[0-9][0-9]$' order by number limit 1")).rows[0];
+  if (!o) throw new Error("no hay órdenes de 2026 en las migraciones");
+  const [, y, nn] = /^OE-(\d{4})-0*(\d+)$/.exec(o.number);
+  for (const q of [o.number, `oe ${y}-${nn}`, `OE-${y}-${nn}`]) {
+    const r = (await busca(q)).rows.filter((x) => x.kind === "order");
+    eq(r.length, 1, "órdenes para " + q); eq(r[0].code, o.number, "número"); eq(r[0].exact, true, "exacta");
+  }
+});
+await ok("una búsqueda vacía o solo con signos no devuelve nada", async () => {
+  eq((await busca("")).rows.length, 0, "vacía"); eq((await busca("- ,")).rows.length, 0, "signos");
+});
+await fails("la función no escribe: el público no cambia medidas a través de ella", () => as(null, "update public.measures set title_es = 'x' where id = (select id from public.measures limit 1) returning id").then((r) => { if (!r.rows.length) throw new Error("nada cambiado"); }));
 
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);
 process.exit(failed ? 1 : 0);

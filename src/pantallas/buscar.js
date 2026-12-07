@@ -8,12 +8,12 @@
     Object.assign(UI.es, { bqPh: "Buscar", bqLabel: "Buscar personas, leyes, lugares, agencias e informes", bqHint: "Personas, leyes, lugares, agencias e informes. No importan los acentos.",
       bqPeople: "Personas", bqLaws: "Leyes", bqPlaces: "Lugares", bqAgencies: "Agencias e informes", bqAll: "Ver todos ({n})", bqLess: "Ver menos", bqNone: "Nada coincide con «{q}».",
       bqClear: "Borrar la búsqueda", bqSen: "Senado", bqHouse: "Cámara", bqGov: "Gobernación", bqRc: "Comisionado residente", bqLoadingLaws: "Buscando en las leyes…", bqLawsFail: "No se pudo consultar las leyes. Intente de nuevo más tarde.",
-      bqLawsNote: "Leyes del cuatrienio 2025–2029.", bqLaw: "Ley {l}", bqMuni: "Municipio", bqSd: "Distrito senatorial", bqRd: "Distrito representativo {d}", bqRdMunis: "Distrito representativo",
+      bqLawsNote: "Leyes del cuatrienio 2025–2029.", bqLawsNoteDb: "Leyes, medidas y órdenes ejecutivas.", bqOrder: "Orden ejecutiva", bqDbWait: "Buscando en las medidas y órdenes ejecutivas…", bqDbFail: "No se pudo buscar en las medidas y órdenes ejecutivas.", bqLaw: "Ley {l}", bqMuni: "Municipio", bqSd: "Distrito senatorial", bqRd: "Distrito representativo {d}", bqRdMunis: "Distrito representativo",
       bqTotVotes: "Votaciones", bqTotAu: "Leyes de su autoría", bqTotFl: "Medidas presentadas", bqTot: "En {t}:", bqAgency: "Entidad del gobierno", bqReport: "Informe", bqLoadingRep: "Buscando en los informes…", bqMore: "y {n} más: escriba más palabras para afinar." });
     Object.assign(UI.en, { bqPh: "Search", bqLabel: "Search people, laws, places, agencies and reports", bqHint: "People, laws, places, agencies and reports. Accents don't matter.",
       bqPeople: "People", bqLaws: "Laws", bqPlaces: "Places", bqAgencies: "Agencies and reports", bqAll: "See all ({n})", bqLess: "See less", bqNone: "Nothing matches “{q}”.",
       bqClear: "Clear the search", bqSen: "Senate", bqHouse: "House", bqGov: "Governor", bqRc: "Resident Commissioner", bqLoadingLaws: "Searching the laws…", bqLawsFail: "The laws could not be searched. Please try again later.",
-      bqLawsNote: "Laws of the 2025–2029 term.", bqLaw: "Law {l}", bqMuni: "Municipality", bqSd: "Senate district", bqRd: "House district {d}", bqRdMunis: "House district",
+      bqLawsNote: "Laws of the 2025–2029 term.", bqLawsNoteDb: "Laws, bills and executive orders.", bqOrder: "Executive order", bqDbWait: "Searching bills and executive orders…", bqDbFail: "Bills and executive orders could not be searched.", bqLaw: "Law {l}", bqMuni: "Municipality", bqSd: "Senate district", bqRd: "House district {d}", bqRdMunis: "House district",
       bqTotVotes: "Votes", bqTotAu: "Laws they authored", bqTotFl: "Measures filed", bqTot: "In {t}:", bqAgency: "Government entity", bqReport: "Report", bqLoadingRep: "Searching the reports…", bqMore: "and {n} more: type more words to narrow it down." });
     var MAX = 3, CAP = 30, box, inp, pan, clr, S = { q: "", all: null, res: null }, laws = null, lawsErr = false, reps = null, repsErr = false, timer = null, IDX = null, TOT = {};
     // Texto comparable: minúsculas, sin acentos ni signos
@@ -101,6 +101,19 @@
       lawsErr = null;
       BateySupabase.gov().then(function (G) { laws = G.laws; lawsErr = false; if (S.q) run(); }, function () { lawsErr = true; if (S.q) run(); });
     }
+    // Medidas que no llegaron a ley y órdenes ejecutivas: búsqueda de texto en español de Supabase
+    // (función buscar; ver supabase/migrations/*_busqueda_texto.sql). Una consulta por búsqueda, con caché.
+    var DB = {}, dbTimer = null;
+    function dbKey(q) { return norm(q); }
+    function wantDb(q) { return !lawNum(q) && norm(q).replace(/ /g, "").length >= 3 && window.BateySupabase && BateySupabase.buscar; }
+    function loadDb(q) {
+      var k = dbKey(q); if (DB[k]) return;
+      clearTimeout(dbTimer);
+      dbTimer = setTimeout(function () {
+        if (DB[k]) return; DB[k] = { wait: true };
+        BateySupabase.buscar(q, CAP).then(function (rows) { DB[k] = { rows: rows }; if (dbKey(S.q) === k) run(); }, function () { DB[k] = { err: true }; if (dbKey(S.q) === k) run(); });
+      }, 250);
+    }
     // Número exacto: «Ley 60-2019», «ley núm. 60-2019», «60-2019»
     function lawNum(q) { var m = /^(?:ley\s*(?:num(?:ero)?\.?\s*|no\.?\s*)?)?(\d{1,4})\s*-\s*(\d{4})$/.exec(fold(q).trim()); return m ? (+m[1]) + "-" + m[2] : null; }
     // ---------- buscar ----------
@@ -111,7 +124,7 @@
       return out.sort(function (a, b) { return b.s - a.s || a.n - b.n; });
     }
     function run() {
-      var q = S.q, qn = norm(q), toks = qn.split(" ").filter(Boolean);
+      var ex = [], q = S.q, qn = norm(q), toks = qn.split(" ").filter(Boolean);
       if (!IDX) IDX = { p: people(), l: places(), a: agencies() };
       var R = {};
       // Personas: a igual puntuación, quien tuvo el cargo más reciente primero
@@ -123,11 +136,22 @@
       var rp = reps ? rank(reps, qn, toks, function (x) { return x.title; }, function (x) { return x.text; }).filter(function (o) { return o.s >= 40; }).map(function (o) { o.s -= 25; return o; }) : [];
       R.a = ag.concat(rp).sort(function (a, b) { return b.s - a.s || (a.x.k === "org" ? 0 : 1) - (b.x.k === "org" ? 0 : 1) || a.n - b.n; }).map(function (o) { return o.x; });
       if (laws) {
-        var num = lawNum(q), code = alnum(q), ex = laws.filter(function (l) { return (num && l.law === num) || (code.length > 4 && alnum(l.code) === code); });
+        var num = lawNum(q), code = alnum(q); ex = laws.filter(function (l) { return (num && l.law === num) || (code.length > 4 && alnum(l.code) === code); });
         var rest = rank(laws.filter(function (l) { return ex.indexOf(l) < 0; }), qn, toks, function (l) { return tt("bqLaw", { l: l.law }); }, function (l) { return l.law + " " + l.code + " " + l.title; })
           .filter(function (o) { return o.s >= 40; }).sort(function (a, b) { return b.s - a.s || (a.x.signed < b.x.signed ? 1 : -1); }).map(function (o) { return o.x; });
         // Con un número de ley o de medida exacto, solo esa
         R.law = num || ex.length ? ex : rest;
+      }
+      // Medidas y órdenes de la base: lo exacto antes que las leyes parecidas
+      var db = wantDb(q) ? DB[dbKey(q)] : null;
+      R.db = db; R.lawMore = 0;
+      if (db && db.rows) {
+        var ex2 = db.rows.filter(function (r) { return r.exact; }), rest2 = db.rows.filter(function (r) { return !r.exact; });
+        var tot = {}; db.rows.forEach(function (r) { tot[r.kind] = +r.total; });
+        Object.keys(tot).forEach(function (kd) { R.lawMore += tot[kd] - db.rows.filter(function (r) { return r.kind === kd; }).length; });
+        var lw = R.law || [], lx = lw.filter(function (l) { return ex.indexOf(l) >= 0; });
+        R.law = ex2.length ? lx.concat(ex2) : lw.concat(rest2.filter(function (r) { return r.kind === "measure"; }), rest2.filter(function (r) { return r.kind === "order"; }));
+        if (ex2.length) R.lawMore = 0;
       }
       // «Ley 60-2019» o «60-2019» busca solo en las leyes
       if (lawNum(q)) { R.p = []; R.l = []; R.a = []; }
@@ -159,6 +183,10 @@
       if (BateySupabase.filed) BateySupabase.filed(r.name, null, r.ch).then(function (L) { T.f = L.length; up(); }, function () {});
     }
     function rowHtml(g, x, i) {
+      if (g === "law" && x.kind) {
+        var tag = x.kind === "order" ? tt("bqOrder") : x.stage && UI[lang]["st_" + x.stage] ? tt("st_" + x.stage) : "";
+        return '<li class="bq-r"><button type="button" class="bq-m" data-bq="law" data-bi="' + i + '"><span><b>' + esc(x.code) + (tag ? ' <em>' + esc(tag) + '</em>' : '') + '</b><small class="bq-t">' + esc(x.title) + '</small></span></button></li>';
+      }
       if (g === "law") return '<li class="bq-r"><button type="button" class="bq-m" data-bq="law" data-bi="' + i + '"><span><b>' + esc(tt("bqLaw", { l: x.law })) + ' <em>' + esc(x.code) + '</em></b><small class="bq-t">' + esc(x.title) + '</small></span></button></li>';
       return '<li class="bq-r"><button type="button" class="bq-m" data-bq="' + g + '" data-bi="' + i + '"><span><b>' + esc(x.title) + '</b><small>' + esc(x.sub) + '</small></span></button></li>';
     }
@@ -174,12 +202,15 @@
           else if (lawsErr && lawNum(S.q)) h += '<section class="bq-g"><h3>' + esc(tt(G[1])) + '</h3><p class="bq-n">' + esc(tt("bqLawsFail")) + '</p></section>';
           return;
         }
+        if (k === "law" && (!L || !L.length) && R.db && (R.db.wait || R.db.err)) { h += '<section class="bq-g"><h3>' + esc(tt(G[1])) + '</h3><p class="bq-n">' + esc(tt(R.db.err ? "bqDbFail" : "bqDbWait")) + '</p></section>'; any = any || !!R.db.wait; return; }
         if (!L || !L.length) { if (k === "law" && lawNum(S.q)) { h += '<section class="bq-g"><h3>' + esc(tt(G[1])) + '</h3><p class="bq-n">' + esc(tt("bqNone", { q: S.q.trim() })) + ' ' + esc(tt("bqLawsNote")) + '</p></section>'; any = true; } return; }
         any = true;
-        var shown = L.slice(0, open ? CAP : MAX); S.view[k] = shown;
-        h += '<section class="bq-g"><h3>' + esc(tt(G[1])) + (k === "law" ? ' <small>' + esc(tt("bqLawsNote")) + '</small>' : '') + '</h3><ul>' + shown.map(function (x, i) { return k === "p" ? personHtml(x, i) : rowHtml(k, x, i); }).join("") + '</ul>';
-        if (open && L.length > CAP) h += '<p class="bq-n">' + esc(tt("bqMore", { n: N(L.length - CAP) })) + '</p>';
-        if (L.length > MAX) h += '<button type="button" class="bq-all" data-bqall="' + k + '">' + esc(open ? tt("bqLess") : tt("bqAll", { n: N(L.length) })) + '</button>';
+        var shown = L.slice(0, open ? CAP : MAX), more = k === "law" ? R.lawMore || 0 : 0, all = L.length + more; S.view[k] = shown;
+        var note = k !== "law" ? "" : R.db && R.db.rows ? "bqLawsNoteDb" : "bqLawsNote";
+        h += '<section class="bq-g"><h3>' + esc(tt(G[1])) + (note ? ' <small>' + esc(tt(note)) + '</small>' : '') + '</h3><ul>' + shown.map(function (x, i) { return k === "p" ? personHtml(x, i) : rowHtml(k, x, i); }).join("") + '</ul>';
+        if (k === "law" && R.db && (R.db.wait || R.db.err)) h += '<p class="bq-n">' + esc(tt(R.db.err ? "bqDbFail" : "bqDbWait")) + '</p>';
+        if (open && all > shown.length) h += '<p class="bq-n">' + esc(tt("bqMore", { n: N(all - shown.length) })) + '</p>';
+        if (all > MAX) h += '<button type="button" class="bq-all" data-bqall="' + k + '">' + esc(open ? tt("bqLess") : tt("bqAll", { n: N(all) })) + '</button>';
         h += '</section>';
       });
       if (!reps && !repsErr && S.q) h += '<p class="bq-n">' + esc(tt("bqLoadingRep")) + '</p>';
@@ -211,6 +242,11 @@
       if (g === "p") {
         var r = x.roles[+b.dataset.br || 0];
         if (r.k === "gov") GOVF.open(r.id); else if (r.k === "rc") RCF.open(r.id); else SEN.open(r.term, r.name, false, r.ch, b.dataset.bsec || null);
+      } else if (g === "law" && x.kind === "order") {
+        if (!(x.governor_id && EO_GOVS.indexOf(x.governor_id) >= 0 && GOVF.open(x.governor_id, false, x.code)) && x.source_url) FUE.open(citaId(x.source_url));
+      } else if (g === "law" && x.kind) {
+        // La medida en la ficha de su primer autor («Medidas presentadas», filtrada por su número); si no tiene, su ficha en SUTRA
+        if (!(x.author && SEN.open("2025", x.author, false, x.chamber, "senFlSec", x.code)) && x.source_url) FUE.open(citaId(x.source_url));
       } else if (g === "law") openLaw(x);
       else if (g === "l") openPlace(x);
       else if (x.k === "org") openSheet(x.id);
@@ -220,7 +256,7 @@
     function hide() { if (!pan.hidden) { pan.hidden = true; box.classList.remove("on"); inp.setAttribute("aria-expanded", "false"); } }
     function onInput() {
       S.q = inp.value; S.all = null; clr.hidden = !S.q; show();
-      if (S.q.trim()) { loadLaws(); loadReps(); }
+      if (S.q.trim()) { loadLaws(); loadReps(); if (wantDb(S.q)) loadDb(S.q); }
       clearTimeout(timer); timer = setTimeout(function () { if (S.q.trim()) run(); else { S.res = null; draw(); } }, 120);
     }
     function labels() { if (!inp) return; inp.placeholder = tt("bqPh"); inp.setAttribute("aria-label", tt("bqLabel")); clr.setAttribute("aria-label", tt("bqClear")); IDX = null; if (!pan.hidden && S.q.trim()) run(); else draw(); }
@@ -243,7 +279,7 @@
         if (e.key === "Enter" && e.target === inp) { e.preventDefault(); clearTimeout(timer); if (S.q.trim()) run(); var f = pan.querySelector("[data-bq]"); if (f) pick(f); }
       });
       pan.addEventListener("click", function (e) {
-        var a = e.target.closest("[data-bqall]"); if (a) { var k = a.dataset.bqall; if (k === "law" && S.all !== k && S.res.law && S.res.law.length > CAP) { hide(); allLaws(); return; } S.all = S.all === k ? null : k; draw(); var g = pan.querySelector('[data-bqall="' + k + '"]'); if (g) g.focus({ preventScroll: true }); return; }
+        var a = e.target.closest("[data-bqall]"); if (a) { var k = a.dataset.bqall; if (k === "law" && S.all !== k && !S.res.db && S.res.law && S.res.law.length > CAP) { hide(); allLaws(); return; } S.all = S.all === k ? null : k; draw(); var g = pan.querySelector('[data-bqall="' + k + '"]'); if (g) g.focus({ preventScroll: true }); return; }
         var b = e.target.closest("[data-bq]"); if (b) pick(b);
       });
       document.addEventListener("pointerdown", function (e) { if (box && !box.contains(e.target)) hide(); });

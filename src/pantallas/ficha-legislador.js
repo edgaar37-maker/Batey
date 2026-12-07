@@ -324,8 +324,9 @@
       });
     }
     // Abre la pantalla; fromHash = viene de la dirección (no se vuelve a escribir en el historial);
-    // sec = sección donde abrirla (senV, senAuSec, senFlSec), p. ej. desde un total de la búsqueda
-    function open(term, name, fromHash, ch, sec) {
+    // sec = sección donde abrirla (senV, senAuSec, senFlSec), p. ej. desde un total de la búsqueda;
+    // fq = texto para filtrar «Medidas presentadas» (p. ej. el número de una medida)
+    function open(term, name, fromHash, ch, sec, fq) {
       ch = chOf(ch);
       var m = find(term, name, ch); if (!m) return false;
       ensureEl();
@@ -333,7 +334,7 @@
       S = { ch: ch, term: String(term), name: m.name, rows: null, err: false, q: "", v: "all", div: false, n: PAGE, au: null, auErr: false, an: 10, since: null, fl: null, flErr: false, fn: 10, fq: "", fk: "all", fs: "all" };
       if (!fromHash) { var h = hashOf(S.term, m, ch); try { if (wasOpen) history.replaceState({ sen: 1 }, "", h); else history.pushState({ sen: 1 }, "", h); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
-      S.go = sec || null;
+      S.go = sec || null; if (fq) S.fq = fq;
       render(); load();
       var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
       goSec();

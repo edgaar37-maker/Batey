@@ -712,6 +712,15 @@
       .catch(function () { return audFromJson(o, fetchImpl); });
   }
 
-  root.BateySupabase = { appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, audits: audits, config: CONFIG };
+  // Búsqueda del encabezado: medidas sin número de ley y órdenes ejecutivas (función buscar, en español y sin acentos)
+  var buscarCache = {};
+  function buscar(q, n, fetchImpl) {
+    var k = q + "|" + (n || 10);
+    if (buscarCache[k]) return buscarCache[k];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    return (buscarCache[k] = get("rpc/buscar?q=" + encodeURIComponent(q) + "&n=" + (n || 10), fetchImpl).catch(function (e) { delete buscarCache[k]; throw e; }));
+  }
+
+  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, audits: audits, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

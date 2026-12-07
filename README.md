@@ -9,7 +9,7 @@ Herramienta cívica para entender quién gobierna a Puerto Rico y cómo: Senado,
 Página web estática (sin backend):
 
 - `src/index.html` — esqueleto de la página (diseño y lógica: hemiciclos, mapas por distrito, votaciones, organigrama y la ventana de gráficas económicas).
-- `src/pantallas/` — cada pantalla ya separada del esqueleto (fichas de funcionarios con su CSS común en `fichas.css`, lista de leyes, visor de documentos, reglamentos, auditorías, Cuenta, repertorio de fuentes, organigrama, gráficas económicas, mapa electoral, calendario de las Cámaras y hemiciclos). `src/compartido/` — piezas que usan varias pantallas (texto, formato de números, enlaces de fuentes y ⓘ). `scripts/armar.mjs` las une en `dist/index.html`.
+- `src/pantallas/` — cada pantalla ya separada del esqueleto (fichas de funcionarios con su CSS común en `fichas.css`, lista de leyes, visor de documentos, reglamentos, auditorías, Cuenta, repertorio de fuentes, organigrama, gráficas económicas, mapa electoral, calendario de las Cámaras y hemiciclos). `src/compartido/` — piezas que usan varias pantallas (texto, formato de números, enlaces de fuentes y ⓘ). Cada pantalla lleva su `.css` al lado; el CSS general (colores, tipografía, cabecera, portada de Gobierno y barra de pestañas) sigue en el esqueleto. `scripts/armar.mjs` las une en `dist/index.html`.
 - `data/data.js` — datos estructurados: legisladores, alcaldes, votaciones del Senado, medidas de la Cámara, organigrama, jueces, series económicas y eventos.
 - `data/i18n.js` — textos de la interfaz en español e inglés.
 

@@ -1,0 +1,10 @@
+/* ⓘ junto a cada número: abre el documento de donde sale, en la página y el lugar exactos */
+.srci { position: relative; display: inline-grid; place-items: center; width: 17px; height: 17px; padding: 0; margin: 0 0 0 6px; border: 1.5px solid currentColor; border-radius: 50%; background: none; color: var(--muted); font: italic 700 11px/1 Georgia, serif; cursor: pointer; vertical-align: 2px; flex: none; }
+.srci::before { content: "i"; }
+.srci::after { content: ""; position: absolute; inset: -9px; }
+.srci:hover, .srci:focus-visible { color: var(--ink); }
+.srcn { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.srcn:hover, .srcn:focus-visible { text-decoration-style: solid; text-decoration-color: currentColor; }
+.srcpop { position: fixed; z-index: 314; max-width: min(340px, calc(100vw - 24px)); background: var(--card); color: var(--ink); border: 1px solid var(--rule2); border-radius: 10px; padding: 12px 34px 12px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.22); font-size: 13.5px; line-height: 1.5; }
+.srcpop p { margin: 0 0 6px; } .srcpop p:last-child { margin: 0; } .srcpop small { color: var(--ink2); display: block; }
+.srcpop .srcpop-x { position: absolute; top: 6px; right: 6px; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; padding: 4px 6px; cursor: pointer; }

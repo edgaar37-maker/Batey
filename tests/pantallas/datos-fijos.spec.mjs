@@ -21,6 +21,20 @@ test.describe("Leyes", () => {
     await expect(ley.locator(".lvote .vgrp").first()).toBeVisible();
   });
 
+  test("La búsqueda del encabezado encuentra una ley por su número y la abre", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    await page.fill("#bqQ", "Ley 2-2025");
+    const p = page.locator("#bqP");
+    await expect(p.locator(".bq-g h3").first()).toContainText("Leyes");
+    await expect(p.locator(".bq-m")).toHaveCount(1);
+    await expect(p.locator(".bq-m")).toContainText("P. de la C. 268");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#lawList details[data-li][open]")).toContainText("P. de la C. 268");
+    // Por número de medida también
+    await page.fill("#bqQ", "p de la c 268");
+    await expect(p.locator(".bq-m")).toHaveCount(1);
+  });
+
   test("Votación sin votos individuales legibles", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
     await page.fill("#lawQ", "3-2025");

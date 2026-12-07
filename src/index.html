@@ -345,12 +345,9 @@ details.listcard summary { cursor: pointer; font-family: var(--f-serif); font-we
 .method > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .method p, .method li { font-size: 13.5px; color: var(--ink2); } .method ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .method h3 { color: var(--ink); }
-.lang { position: absolute; top: 16px; right: 2px; display: inline-flex; border: 1px solid var(--rule2); border-radius: 6px; overflow: hidden; background: var(--paper); }
-.lang button { border: 0; background: transparent; padding: 4px 11px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--ink2); cursor: pointer; }
-.lang button + button { border-left: 1px solid var(--rule2); }
-.lang button[aria-pressed="true"] { background: var(--navy); color: #fff; }
-.lang button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
-.masthead { padding-top: 52px; } .masthead::before { top: 3px; } .eyebrow { margin-top: 0; }
+/* El idioma se escoge en Cuenta › Ajustes; .lang queda oculto como el interruptor que escuchan las pantallas */
+.lang { display: none !important; }
+.masthead { padding-top: 26px; } .masthead::before { top: 3px; } .eyebrow { margin-top: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .parties { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
@@ -546,6 +543,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 /*@incluir pantallas/fichas.css*/
 .hxname .lnk { font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--rule2); }
 /*@incluir pantallas/repertorio.css*/
+/*@incluir pantallas/buscar.css*/
 </style>
 
 <nav class="tabbar" aria-label="Sections">
@@ -556,7 +554,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 </nav>
 <div class="wrap">
   <header class="masthead">
-    <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
+    <div class="lang" role="group" aria-label="Language" hidden><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
     <button type="button" class="acctbtn" id="acctBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg><span data-i18n="acctBtn">Sign in</span></button>
     <div>
       <h1 data-i18n="title">Borinquen</h1>
@@ -998,6 +996,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   //@incluir pantallas/ficha-gobernante.js
   //@incluir pantallas/ficha-comisionado.js
   //@incluir pantallas/repertorio.js
+  //@incluir pantallas/buscar.js
   // Pestañas inferiores: Gobierno, Estructura (organigrama y economía) y El Batey
   var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey", user: "#cuenta" };
   function setTab(t, push) {

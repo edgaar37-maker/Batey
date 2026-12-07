@@ -143,9 +143,13 @@ test.describe("Estructura", () => {
 test.describe("Idioma y apariencia", () => {
   test("Cambiar a inglés y volver a español", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
-    await page.locator('[data-lang="en"]').click();
+    // El idioma ya no está en el encabezado: se escoge en Cuenta › Ajustes
+    await expect(page.locator(".masthead .lang")).toBeHidden();
+    await page.locator('.tabbar [data-tab="user"]').click();
+    await page.locator("[data-uset]").click();
+    await page.locator('[data-ulang="en"]').click();
     await expect(page.locator('.tabbar [data-tab="gov"]')).toContainText("Government");
-    await page.locator('[data-lang="es"]').click();
+    await page.locator('[data-ulang="es"]').click();
     await expect(page.locator('.tabbar [data-tab="gov"]')).toContainText("Gobierno");
   });
 
@@ -155,5 +159,55 @@ test.describe("Idioma y apariencia", () => {
     const fondo = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const [r, g, b] = fondo.match(/\d+/g).map(Number);
     expect(r + g + b, `fondo ${fondo} debería ser oscuro`).toBeLessThan(200);
+  });
+});
+
+// Búsqueda del encabezado: una tarjeta por persona, grupos en orden fijo, sin El Batey
+test.describe("Búsqueda del encabezado", () => {
+  test("Una sola tarjeta por persona, con sus cuatrienios como etiquetas", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    await page.fill("#bqQ", "rivera schatz");
+    const p = page.locator("#bqP");
+    await expect(p.locator(".bq-g h3").first()).toHaveText("Personas");
+    await expect(p.locator(".bq-pp")).toHaveCount(1);
+    await expect(p.locator(".bq-pp")).toContainText("Thomas Rivera Schatz");
+    await expect(p.locator(".bq-tags button")).not.toHaveCount(0);
+    await expect(p.locator(".bq-tags")).toContainText("Senado 2025–2029");
+    await p.locator(".bq-pp .bq-m").click();
+    await expect(ficha(page)).toContainText("Thomas Rivera Schatz");
+    await expect(page).toHaveURL(/#gobierno\/senado\/2025\/thomas-rivera-schatz$/);
+  });
+
+  test("Sin acentos y con un error de tecleo", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    await page.fill("#bqQ", "mayaguez");
+    await expect(page.locator("#bqP .bq-m").first()).toContainText("Mayagüez");
+    await page.fill("#bqQ", "departamento de sald");
+    await expect(page.locator("#bqP")).toContainText("Departamento de Salud");
+  });
+
+  test("Un lugar abre el mapa con el municipio escogido", async ({ page, errores }) => {
+    await abrir(page, "#estructura");
+    await page.fill("#bqQ", "bayamon");
+    await page.locator("#bqP .bq-m", { hasText: /^Bayamón/ }).first().click();
+    await expect(page.locator("body")).toHaveAttribute("data-tab", "gov");
+    await expect(page.locator("#einfo")).toContainText("Bayamón");
+  });
+
+  test("Una agencia abre su ficha y Escape cierra los resultados", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    await page.fill("#bqQ", "salud");
+    await expect(page.locator("#bqP .bq-g h3", { hasText: "Agencias e informes" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#bqP")).toBeHidden();
+    await page.locator("#bqQ").click();
+    await page.locator("#bqP .bq-m", { hasText: "Departamento de Salud" }).first().click();
+    await expect(page.locator("#osheet")).toContainText("Departamento de Salud");
+  });
+
+  test("Nada que coincida", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    await page.fill("#bqQ", "zzqxw");
+    await expect(page.locator("#bqP")).toContainText("Nada coincide");
   });
 });

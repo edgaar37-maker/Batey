@@ -1,0 +1,115 @@
+  // ---------- electoral map and rules ----------
+  var ELEC = { mode: "sen", sd: -1, hover: -1, pin: -1, term: "2025" }, SENCOL = ["#B9CBE6", "#F2D79B", "#BFDDB8", "#E9B8B2", "#CDBFE3", "#A9DAD6", "#EFC9A3", "#D6D6A0"], ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+  function sdIdx(n) { return D.map.order.indexOf(n); }
+  function isOld() { return ELEC.term !== "2025"; }
+  function termMem(ch) { return D.members[ch + "-" + ELEC.term]; }
+  function areasOf(mu) { return isOld() ? (mu.so || mu.s) : mu.s; }
+  function senatorsOf(sd) { var M = termMem("senate"); return M ? M.members.filter(function (m) { return m.seat === "d" && m.area === sd; }) : []; }
+  function repOf(d) { var M = termMem("house"); return M ? M.members.filter(function (m) { return m.seat === "d" && m.district === d; })[0] : undefined; }
+  function personLi(m, tag) { return '<li><i class="sw" style="background:' + pcol(m.party) + '"></i>' + nameLink(m) + ' <small>' + esc(m.party + (tag ? " · " + tag : "")) + '</small></li>'; }
+  function sdInfo(i) {
+    var G = D.map, sd = G.order[i], sen = ELEC.mode === "sen", ms = G.munis.filter(function (mu) { return areasOf(mu).indexOf(sd) >= 0; }).map(function (mu) { return mu.n + (areasOf(mu).length > 1 ? "*" : ""); }), h = '<b>' + esc(tt("elecSdTitle", { r: ROM[i], n: sd })) + '</b>';
+    if (!termMem(sen ? "senate" : "house")) h += '<p class="sub"><small>' + esc(tt("igNoRoster")) + '</small></p>';
+    else if (sen) h += '<ul>' + senatorsOf(sd).map(function (m) { return personLi(m); }).join("") + '</ul>';
+    else { var l = []; for (var d = i * 5 + 1; d <= i * 5 + 5; d++) { var r = repOf(d); if (r) l.push(personLi(r, tt("distHouse", { d: d }))); } h += '<ul>' + l.join("") + '</ul>'; }
+    return h + '<p class="sub"><small>' + esc(tt("elecMunis")) + ': ' + esc(ms.join(", ")) + (ms.some(function (x) { return x.slice(-1) === "*"; }) ? ' · ' + esc(tt("elecStar")) : '') + '</small></p>';
+  }
+  function legSize(p) { return p >= 40000 ? 16 : p > 20000 ? 14 : 12; }
+  function mayorLine(name, withName) {
+    var MY = D.mayors, r = MY && MY.rows[name], h = "";
+    if (withName) h += '<p class="mname"><b>' + esc(name) + '</b></p>';
+    if (!r) return h;
+    h += '<p class="mayor"><i class="sw" style="background:' + pcol(r.p) + '"></i><span class="ml">' + esc(tt("mayorLbl")) + '</span> <b>' + esc(r.m) + '</b> <small>' + esc(r.p) + '</small> ' + fuA(MY.src[0].u, "&#8599;", esc(tt("mayorSrc"))) + '' + (r.note ? '<small class="mnote">' + esc(r.note[lang] || r.note.en) + '</small>' : '') + '</p>';
+    var pp = MY.pop && MY.pop[name];
+    if (pp) h += '<p class="mleg"><span class="ml">' + esc(tt("mlLbl")) + '</span> <b>' + esc(tt("mlN", { n: legSize(pp) })) + '</b> <small>' + esc(tt("mlPop", { p: fmtN(pp) })) + '</small> <button type="button" class="lnk" data-munis>' + esc(tt("mlHow")) + ' &rarr;</button></p>';
+    return h;
+  }
+  // Ficha de un municipio: alcalde, senadores y representantes, cada grupo con su rótulo
+  function muniInfo(i) {
+    var mu = D.map.munis[i], MY = D.mayors, r = !isOld() && MY && MY.rows[mu.n], pp = MY && MY.pop && MY.pop[mu.n], h = '<div class="mcard">';
+    h += '<h4 class="mc-name">' + esc(mu.n) + '</h4>';
+    if (pp) h += '<p class="mc-sub">' + esc(tt("mlPop", { p: fmtN(pp) })) + '<br>' + esc(tt("mlLbl")) + ' ' + esc(tt("mlN", { n: legSize(pp) })) + '</p>';
+    function sec(title, items, note) { return items.length ? '<div class="mc-sec"><h5>' + esc(title) + '</h5><ul>' + items.join("") + '</ul>' + (note ? '<p class="mc-note">' + esc(note) + '</p>' : '') + '</div>' : ''; }
+    if (r) h += sec(tt("mcMayor"), ['<li><i class="sw" style="background:' + pcol(r.p) + '"></i><span>' + esc(r.m) + '</span> <small>' + esc(r.p) + '</small> ' + fuA(MY.src[0].u, "&#8599;", esc(tt("mayorSrc"))) + '</li>'], r.note ? (r.note[lang] || r.note.en) : "");
+    var areas = areasOf(mu);
+    if (termMem("senate")) areas.forEach(function (sd) { h += sec(tt("mcSen") + " · " + tt("elecSdTitle", { r: ROM[sdIdx(sd)], n: sd }), senatorsOf(sd).map(function (m) { return personLi(m); })); });
+    if (!isOld() && termMem("house")) {
+      var reps = mu.h.map(function (x) { var rp = repOf(x[0]); return rp ? personLi(rp, tt("distHouse", { d: x[0] })) : ""; }).filter(Boolean);
+      h += sec(tt(reps.length > 1 ? "mcReps" : "mcRep"), reps, mu.h.length > 1 ? tt("elecSharedH", { n: mu.h.length }) : "");
+    }
+    return h + '</div>';
+  }
+  function elecSet() {
+    var G = D.map, svg = document.querySelector("#elec .emap"), box = document.getElementById("einfo"); if (!svg || !box) return;
+    var i = ELEC.pin >= 0 ? ELEC.pin : ELEC.hover >= 0 ? ELEC.hover : -1, sdSel = i >= 0 ? -1 : ELEC.sd, ps = svg.querySelectorAll("path.m"), set = null, html = "", region = ELEC.mode === "sen" || isOld();
+    if (i >= 0) {
+      var mu = G.munis[i], ma = areasOf(mu);
+      set = {}; G.munis.forEach(function (o, k) { if (region) { if (areasOf(o).some(function (a) { return ma.indexOf(a) >= 0; })) set[k] = 1; } else if (o.h.some(function (a) { return mu.h.some(function (b) { return b[0] === a[0]; }); })) set[k] = 1; });
+      html = muniInfo(i);
+    } else if (sdSel >= 0) {
+      var sd = G.order[sdSel]; set = {}; G.munis.forEach(function (o, k) { if (areasOf(o).indexOf(sd) >= 0) set[k] = 1; }); html = sdInfo(sdSel);
+    }
+    svg.classList.toggle("has-hl", !!set);
+    Array.prototype.forEach.call(ps, function (p) { p.classList.toggle("dim", !!set && !set[+p.dataset.i]); p.classList.toggle("pin", +p.dataset.i === ELEC.pin); });
+    var idle = !html; if (idle && box.classList.contains("idle") && box.firstChild) { /* keep idle content as is */ } else { box.className = "einfo" + (idle ? " idle" : ""); var nh = html || elecIdle(); /* no rehacer el recuadro si no cambió: perdería el clic en sus enlaces */ if (box.__h !== nh || box.__f !== box.firstChild) { box.innerHTML = nh; box.__h = nh; box.__f = box.firstChild; } }
+    Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd)); });
+  }
+  function elecIdle() {
+    // Sin selección no hay recuadro: solo una línea de ayuda (las reglas y el reparto están en la ventana de cada cuerpo)
+    return isOld() ? '<p class="note">' + esc(tt("igOldNote")) + '</p>' : '';
+  }
+  function seatBars(yr) {
+    function one(ch, name, base, dist) {
+      var lt = yr && legById[ch + "-" + yr], tot = (lt && lt.seats_total) || base, al = tot - dist;
+      return '<div class="sbar"><b>' + esc(name) + ' · ' + tot + '</b><div><span class="s-d" style="flex:' + dist + '">' + esc(tt("elecBarD", { n: dist })) + '</span><span class="s-al" style="flex:' + al + '">' + esc(tt("elecBarAl", { n: al })) + '</span></div></div>';
+    }
+    return '<div class="seatbars">' + one("senate", tt("elecSenate"), 27, 16) + one("house", tt("elecHouse"), 51, 40) + '</div>';
+  }
+  function munisPanel() {
+    var MY = D.mayors, pop = MY.pop || {}, names = Object.keys(pop), cnt = { 16: [], 14: [], 12: [] }, tot = 0, rules = "";
+    names.forEach(function (n) { var s = legSize(pop[n]); cnt[s].push(n); tot += s; });
+    [1, 2, 3, 4, 5, 6].forEach(function (k) { rules += '<div class="rule"><span class="n">' + k + '</span><div><h4>' + esc(tt("mu" + k + "h")) + '</h4><p>' + esc(tt("mu" + k + "p")) + '</p></div></div>'; });
+    var pc = {}; Object.keys(MY.rows).forEach(function (m) { pc[MY.rows[m].p] = (pc[MY.rows[m].p] || 0) + 1; });
+    var right = '<h3>' + esc(tt("muSizeH")) + '</h3><div class="msize">' + [16, 14, 12].map(function (s) {
+      return '<div><div class="byh"><span>' + esc(tt("muSizeRow", { s: s, r: tt("muRange" + s) })) + '</span><b>' + cnt[s].length + '</b></div><span class="mbar"><i style="width:' + (cnt[s].length / names.length * 100).toFixed(1) + '%"></i></span><small>' + esc(cnt[s].sort(function (a, b) { return a.localeCompare(b, "es"); }).join(", ")) + '</small></div>';
+    }).join("") + '</div><p class="note">' + esc(tt("muSizeNote", { t: fmtN(tot) })) + '</p>';
+    right += '<h3>' + esc(tt("muNowH")) + '</h3><p class="igseats">' + Object.keys(pc).sort(function (a, b) { return pc[b] - pc[a]; }).map(function (p) { return '<span><i class="sw" style="background:' + pcol(p) + '"></i>' + esc(p) + ' <b>' + pc[p] + '</b></span>'; }).join("") + '</p>';
+    var src = D.rulesSources.munis.concat(MY.popsrc ? [MY.popsrc] : []);
+    right += fuSrcBlock(fuIds(src, "u"), src.length) + '<p class="note">' + esc(tt("muNote")) + '</p>';
+    return { left: '<div class="meta"><span class="tag">' + esc(tt("elecEyebrow")) + '</span></div><h2>' + esc(tt("munisTitle")) + '</h2><div class="rules">' + rules + '</div>', right: right };
+  }
+  function rulesPanel(seats) {
+    var k, rules = "", src = D.rulesSources.seats;
+    var nn = 0;
+    (seats ? [4, 5, 6] : [1, 2, 3, 7, 8, "Map"]).forEach(function (k) { nn++; rules += '<div class="rule"><span class="n">' + nn + '</span><div><h4>' + esc(tt("rl" + k + "h")) + '</h4><p>' + esc(tt(k === "Map" ? "elecMapNote" : "rl" + k + "p")) + '</p></div></div>'; });
+    var bars = seatBars();
+    return { left: '<div class="meta"><span class="tag">' + esc(tt("elecEyebrow")) + '</span></div><h2>' + esc(tt(seats ? "seatsTitle" : "rulesTitle")) + '</h2><div class="rules">' + rules + '</div>',
+      right: '<h3>' + esc(tt("rulesSeats")) + '</h3>' + bars + fuSrcBlock(fuIds(src, "u"), src.length) + '<p class="note">' + esc(tt("rulesNote")) + '</p>' };
+  }
+  // ---------- term selector and government infographic ----------
+  function allGovs() { return D.governors.concat((D.cabinet && D.cabinet.extra_govs) || []); }
+  function govOfTerm(yr) { var s = yr + "-01-02"; return allGovs().filter(function (g) { return g.start <= s && (!g.end || g.end > s); })[0]; }
+  function termYears() { return D.legislature.filter(function (t) { return t.chamber === "senate"; }).map(function (t) { return t.start.slice(0, 4); }).sort().reverse(); }
+  function termBar() {
+    var h = '<div class="tbar"><span class="tlbl">' + esc(tt("igTermLbl")) + '</span><div class="tchips" role="group" aria-label="' + esc(tt("igTermAria")) + '">';
+    termYears().forEach(function (y) {
+      var g = govOfTerm(y);
+      h += '<button type="button" class="tchip" data-term="' + y + '" aria-pressed="' + (y === ELEC.term) + '">' + (g ? '<i class="sw" style="background:' + pcol(g.party) + '"></i>' : '') + y + '\u2013' + (+y + 4) + '' + '</button>';
+    });
+    return h + '</div></div>';
+  }
+  function leadersOf(M) {
+    if (!M) return [];
+    var out = [], L = M.members.filter(function (m) { return m.role_en; });
+    function pick(re, n) { L.filter(function (m) { return re.test(m.role_en); }).slice(0, n).forEach(function (m) { if (out.indexOf(m) < 0) out.push(m); }); }
+    pick(/^(President of|Speaker of)/, 1); pick(/^Majority (Leader|spokesperson)/, 1); pick(/^Minority Leader|^[A-Z]+ spokesperson$/, 3);
+    return out;
+  }
+  function seatCounts(ch, yr) {
+    var M = D.members[ch + "-" + yr], lt = legById[ch + "-" + yr], c = {}, arr = [];
+    if (M) M.members.forEach(function (m) { c[m.party] = (c[m.party] || 0) + 1; });
+    else if (lt && lt.seats) lt.seats.forEach(function (q) { c[q.party] = q.n; });
+    else return null;
+    Object.keys(c).forEach(function (k) { arr.push({ party: k, n: c[k] }); });
+    arr.sort(function (a, b) { return b.n - a.n; }); return arr;
+  }

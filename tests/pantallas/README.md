@@ -27,7 +27,9 @@ Cloudflare) y se sirve en http://127.0.0.1:4173.
   comisionado residente, y «Volver».
 - Estructura: repertorio de fuentes, organigrama (lista y diagrama), ficha de una
   entidad, gráficas y análisis.
-- Idioma (inglés/español) y modo oscuro del sistema.
+- Búsqueda del encabezado: una tarjeta por persona, sin acentos y con errores de
+  tecleo, un lugar, una agencia y (con la copia fija) una ley por su número.
+- Idioma (inglés/español, desde Cuenta › Ajustes) y modo oscuro del sistema.
 - Con la copia fija: lista y búsqueda de leyes, una ley con sus votaciones, el visor
   de PDF, las votaciones de un senador y el calendario del Senado y de la Cámara.
 

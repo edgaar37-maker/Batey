@@ -1,0 +1,38 @@
+/* Repertorio de fuentes: color de estado de cada informe (verde al día, amarillo atrasado, rojo exigido por ley, gris descontinuado) */
+:root { --fu-verde: #2E7D4F; --fu-amarillo: #C99A16; --fu-rojo: #B3261E; --fu-gris: #8C8F94; }
+:root[data-theme="dark"] { --fu-verde: #5FBF85; --fu-amarillo: #E3BC4A; --fu-rojo: #EF6B61; --fu-gris: #9CA2AC; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fu-verde: #5FBF85; --fu-amarillo: #E3BC4A; --fu-rojo: #EF6B61; --fu-gris: #9CA2AC; } }
+.ofu { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.fu-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.fu-row { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 8px; width: 100%; padding: 6px 8px; border-radius: 8px; line-height: 1.35; }
+.fu-row:hover, .fu-row:focus-visible { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule2); }
+.fu-row .fu-dot { grid-row: span 3; margin-top: 4px; }
+.fu-row .fu-t { font-size: 13.5px; color: var(--ink); } .fu-row small { grid-column: 2; font-size: 12px; color: var(--muted); }
+.fu-row .fu-by { font-style: italic; }
+.fu-li { display: flex; align-items: center; gap: 6px; } .fu-li .fu-row { flex: 1; min-width: 0; } .fu-li .fu-src { flex: none; } .fu-row[aria-busy] { cursor: progress; opacity: .6; }
+.fu-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--fu-gris); }
+.fu-dot.fu-verde { background: var(--fu-verde); } .fu-dot.fu-amarillo { background: var(--fu-amarillo); } .fu-dot.fu-rojo { background: var(--fu-rojo); }
+.oldot { vertical-align: 1px; margin-left: 4px; }
+.fu-dot.fu-gris { background: transparent; box-shadow: inset 0 0 0 2px var(--fu-gris); } .fu-dot.fu-na { background: transparent; box-shadow: inset 0 0 0 1px var(--rule2); }
+.fu-late > summary, .fu-rule > summary, .fu-g > summary { cursor: pointer; font-size: 13px; color: var(--ink2); padding: 4px 0; }
+.fu-rule .note { font-size: 12px; }
+.fu-boxp { margin-top: 2px; }
+.sen.fu { z-index: 312; }
+.fu .sen-in { max-width: 760px; }
+.fu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fu-gh { margin: 14px 0 2px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.fu-g { border-top: 1px solid var(--rule); padding: 4px 0; } .fu-g > summary span { color: var(--muted); font-size: 12px; } .fu-g > .note { font-size: 12px; margin: 4px 0; }
+.fu-st { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.fu-chain { list-style: none; margin: 6px 0 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 14px; border-left: 2px solid var(--rule); }
+.fu-chain > li { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.fu-chain > li::before { content: ""; position: absolute; left: -25px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.fu-chain > li > span { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.fu-cal, .emp-l { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.emp-l li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.emp-l small { flex-basis: 100%; color: var(--muted); font-size: 12.5px; }
+.emp-l small.fu-warn { color: var(--ink); }
+.fu-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.fu-cal li { display: flex; gap: 10px; flex-wrap: wrap; } .fu-cal li b { min-width: 9.5em; font-weight: 500; } .fu-cal.past li { color: var(--muted); } .fu-cal small { color: var(--muted); }
+.fu-files li { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-top: 1px solid var(--rule); } .fu-files small { color: var(--muted); }
+.fu-files small.fu-warn { color: var(--ink); border-left: 3px solid var(--fu-amarillo); padding-left: 6px; }
+.fu-ficha .docb { display: flex; gap: 6px; flex-wrap: wrap; }

@@ -1,0 +1,44 @@
+/* documentos oficiales */
+.docl { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.docl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.docl li > div { display: flex; flex-direction: column; min-width: 0; flex: 1 1 200px; }
+.docl b { font-weight: 500; font-size: 13.5px; line-height: 1.35; }
+.docl small { color: var(--muted); font-size: 12px; }
+.docb { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.docb .btn { text-decoration: none; white-space: nowrap; }
+.btn.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
+.docv { position: fixed; inset: 0; z-index: 316; display: flex; flex-direction: column; background: var(--paper); }
+.docv-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--rule2); }
+.docv-h > div:first-child { min-width: 0; flex: 1 1 260px; }
+.docv-h h3 { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: 21px; letter-spacing: 0; text-transform: none; color: var(--ink); line-height: 1.2; }
+.docv-h .eyebrow { margin: 0 0 2px; }
+.docv-h small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.docv-p { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #525659; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; -webkit-overflow-scrolling: touch; }
+.docv-p canvas { display: block; background: var(--card); box-shadow: 0 2px 10px rgba(0,0,0,.35); max-width: 100%; }
+.docv-msg { color: #fff; font-size: 14px; margin: 24px 0; text-align: center; }
+/* Capa de texto (OCR) sobre cada página: invisible, solo para seleccionar y citar */
+.docv-pg { position: relative; max-width: 100%; flex: none; }
+.docv-pg canvas { width: 100% !important; }
+.docv-tl { position: absolute; inset: 0; z-index: 0; overflow: hidden; line-height: 1; -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+/* Relleno de los huecos entre palabras y líneas mientras se selecciona: sin él, el navegador
+   ancla la selección al principio de la página y «brinca» a todo el texto de arriba. */
+.docv-tl .docv-end { display: block; position: absolute; left: 0; right: 0; top: 100%; bottom: 0; z-index: -1; cursor: default; -webkit-user-select: none; user-select: none; }
+.docv-tl.selecting .docv-end { top: 0; }
+.docv-tl span { position: absolute; white-space: pre; color: transparent; transform-origin: 0 0; font-family: sans-serif; cursor: text; }
+.docv-tl span::selection { background: rgba(30, 90, 220, .35); color: transparent; }
+.docv-hl { position: absolute; background: rgba(255, 205, 0, .38); box-shadow: 0 0 0 2px rgba(224, 168, 0, .9); border-radius: 2px; pointer-events: none; }
+.docv-hl.row { background: rgba(255, 205, 0, .14); box-shadow: none; }
+/*@incluir pantallas/visor-zip.css*/
+/*@incluir compartido/fuentes-y-cifras.css*/
+.docv-sel { position: absolute; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 520px; background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 8px; z-index: 2; }
+.docv-sel[hidden] { display: none; }
+.docv-sel .row { display: flex; gap: 8px; }
+.docv-sel button { font: 600 14px var(--f-sans); border-radius: 7px; padding: 9px 12px; cursor: pointer; border: 1px solid #6d7686; background: transparent; color: #fff; }
+.docv-sel button.go { flex: 1; background: #fff; color: var(--navy); border-color: #fff; }
+.docv-sel button:disabled { opacity: .45; cursor: default; }
+.docv-sel small { color: #c9cfd9; font-size: 12px; }
+.docv-sel .bar { height: 4px; background: #3a4556; border-radius: 2px; } .docv-sel .bar i { display: block; height: 100%; background: #8fb3ff; border-radius: 2px; }
+.docv-sel .bar i.over { background: #ff8f8f; }
+.docv { position: fixed; }
+.docv-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.docv-msg a { color: #fff; }

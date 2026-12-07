@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-05",
+ "consultado": "2026-12-07",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -62256,7 +62256,7 @@
   },
   {
    "producto": "u-s-recreational-boating-statistics",
-   "fecha": "2022-12-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69bd8375f2826f581aa0973f_Recreational-Boating-Statistics-2022-Ch1.pdf",
    "archivo": "Recreational-Boating-Statistics-2022-Ch1.pdf",
@@ -62266,7 +62266,7 @@
   },
   {
    "producto": "u-s-recreational-boating-statistics",
-   "fecha": "2023-12-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69bd843de9e5e161a3f860a8_Recreational-Boating-Statistics-2023-Ch2.pdf",
    "archivo": "Recreational-Boating-Statistics-2023-Ch2.pdf",
@@ -62276,7 +62276,7 @@
   },
   {
    "producto": "u-s-recreational-boating-statistics",
-   "fecha": "2024-12-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69bd846689513da3322ff6c7_Recreational-Boating-Statistics-2024.pdf",
    "archivo": "Recreational-Boating-Statistics-2024.pdf",

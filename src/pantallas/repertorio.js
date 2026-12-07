@@ -378,5 +378,7 @@
       if (o) { e.preventDefault(); e.stopPropagation(); open(o.dataset.fuo, null, false, o.dataset.fup || o.dataset.fut || o.dataset.fuf ? { p: o.dataset.fup, t: o.dataset.fut, f: o.dataset.fuf } : null); if (S && o.dataset.fuu) { S.url = o.dataset.fuu; render(); } }
       else if (b) { e.preventDefault(); e.stopPropagation(); open(null, b.dataset.fubox || null, false, null, b.dataset.fucita || null); }
     }, true);
-    return { slot: slot, fill: fill, open: open, close: close, fromHash: fromHash, estado: estado };
+    // Todos los informes del repertorio (para la búsqueda del encabezado)
+    function lista() { return load().then(function (r) { return r.list; }); }
+    return { slot: slot, fill: fill, open: open, close: close, fromHash: fromHash, estado: estado, lista: lista };
   })();

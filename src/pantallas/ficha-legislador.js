@@ -229,11 +229,14 @@
         '<section class="sen-sec" id="senAuSec"><h3>' + esc(tt("senAuH")) + '</h3><div id="senAu">' + auHtml() + '</div></section>' +
         // Medidas presentadas por cada senador y representante (scripts/sutra_medidas_senado.py)
         (S.ch === "senate" || S.ch === "house" ? '<section class="sen-sec" id="senFlSec"><h3>' + esc(tt("senFlH")) + '</h3><div id="senFl">' + flHtml() + '</div></section>' : '') + '</div></div>';
+      goSec();
       if (lb) el.appendChild(lb); // el visor sigue abierto si la ficha se vuelve a dibujar (p. ej., al llegar los votos)
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
         img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { var ph = img.closest(".ph"); ph.title = tt("senNoPhoto"); ph.innerHTML = ini(m); } });
       });
     }
+    // Mientras cargan las secciones de arriba, la sección pedida se mantiene a la vista hasta que la persona mueva la pantalla
+    function goSec() { if (!el || !S || !S.go) return; var g = el.querySelector("#" + S.go); if (g) (g.closest(".sen-sec") || g).scrollIntoView({ block: "start" }); }
     function refreshList() { var b = el && el.querySelector("#senList"); if (b) b.innerHTML = listHtml(); }
     function load() {
       if (!VOTES_TERMS[S.term] || !window.BateySupabase || !BateySupabase.memberVotes) { if (VOTES_TERMS[S.term]) S.err = true; return; }
@@ -250,7 +253,7 @@
         my.rows = rows; render();
       }, function () { if (S !== my) return; my.err = true; render(); });
       // Leyes de su autoría: se dibuja solo su sección (no se pierde lo escrito en el buscador de votaciones)
-      var jump = function () { var j = el && el.querySelector(".sen-jump"); if (j && S === my) j.innerHTML = jumpHtml(); };
+      var jump = function () { var j = el && el.querySelector(".sen-jump"); if (j && S === my) { j.innerHTML = jumpHtml(); goSec(); } };
       var au = function () { var b = el && el.querySelector("#senAu"); if (b && S === my) b.innerHTML = auHtml(); jump(); };
       if (BateySupabase.authored) BateySupabase.authored(S.name).then(function (L) { my.au = L; au(); }, function () { my.auErr = true; au(); });
       var fl = function () { var b = el && el.querySelector("#senFl"); if (b && S === my) b.innerHTML = flHtml(); jump(); };
@@ -291,6 +294,7 @@
       if (el) return;
       el = document.createElement("div"); el.className = "sen"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "senT"); el.hidden = true;
       document.body.appendChild(el);
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { el.addEventListener(ev, function () { if (S) S.go = null; }, { passive: true }); });
       el.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null; if (!t) return;
         if (t.closest(".sen-lb")) return;
@@ -319,8 +323,9 @@
         if (!document.querySelector(".docv:not([hidden])")) { e.preventDefault(); close(true); }
       });
     }
-    // Abre la pantalla; fromHash = viene de la dirección (no se vuelve a escribir en el historial)
-    function open(term, name, fromHash, ch) {
+    // Abre la pantalla; fromHash = viene de la dirección (no se vuelve a escribir en el historial);
+    // sec = sección donde abrirla (senV, senAuSec, senFlSec), p. ej. desde un total de la búsqueda
+    function open(term, name, fromHash, ch, sec) {
       ch = chOf(ch);
       var m = find(term, name, ch); if (!m) return false;
       ensureEl();
@@ -328,8 +333,10 @@
       S = { ch: ch, term: String(term), name: m.name, rows: null, err: false, q: "", v: "all", div: false, n: PAGE, au: null, auErr: false, an: 10, since: null, fl: null, flErr: false, fn: 10, fq: "", fk: "all", fs: "all" };
       if (!fromHash) { var h = hashOf(S.term, m, ch); try { if (wasOpen) history.replaceState({ sen: 1 }, "", h); else history.pushState({ sen: 1 }, "", h); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
+      S.go = sec || null;
       render(); load();
       var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
+      goSec();
       var bk = el.querySelector("[data-senx]"); if (bk) bk.focus({ preventScroll: true });
       return true;
     }

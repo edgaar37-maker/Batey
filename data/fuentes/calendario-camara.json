@@ -1,7 +1,7 @@
 {
  "fuente": "Cámara de Representantes de Puerto Rico — Calendario (camara.pr.gov)",
  "listado": "https://www.camara.pr.gov/wp-json/wp/v2/class",
- "consultado": "2026-12-05",
+ "consultado": "2026-12-08",
  "nota": "Cada evento es su página oficial (url): fecha, hora y representantes salen de ella; tipo, lugar y comisión, de la API pública del sitio. La Cámara los cambia; uno que desaparece del listado queda con estado «retirado». medidas sale del título del evento (titulo_sitio, p. ej. «PC1533,PC1306»).",
  "eventos": [
   {
@@ -17951,6 +17951,102 @@
    ],
    "titulo_sitio": "PC1258",
    "modificado": "2026-12-04T17:12:52",
+   "estado": "programado"
+  },
+  {
+   "id": 100704,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100704",
+   "fecha": "2026-12-08",
+   "hora": "09:30",
+   "sesion": null,
+   "titulo": "Vista Pública, R. de la C. 737 y R. de la C. 122",
+   "categoria": "Vista Pública",
+   "comision": "Educacion",
+   "lugar": "Audiencias 1",
+   "encargado": null,
+   "descripcion": "Representantes: Tatiana Pérez Ramírez, Odalys González González, Carmen Medina Calderón, Axel «Chino» Roque Gracia, Ángel Morey Noble, Wilson J. Román López, Luis 'Josean' Jiménez Torres, Reinaldo 'Rey' Figueroa, Nelie Lebrón Robles, Lisie J. Burgos Muñiz, Roberto López Román.",
+   "medidas": [
+    "R. de la C. 737",
+    "R. de la C. 122"
+   ],
+   "titulo_sitio": "RC737, RC122",
+   "modificado": "2026-12-07T18:12:54",
+   "estado": "programado"
+  },
+  {
+   "id": 100700,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100700",
+   "fecha": "2026-12-08",
+   "hora": "10:00",
+   "sesion": null,
+   "titulo": "Vista Pública, R. de la C. 41",
+   "categoria": "Vista Pública",
+   "comision": "Salud",
+   "lugar": "Audiencias 6",
+   "encargado": null,
+   "descripcion": "Representantes: Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz, José Hernández Concepción, Pedro J. 'Pelle' Santiago Guzmán, Odalys González González, Omayra M. Martínez Vázquez, Fernando Sanabria Colón, Sol Y. Higgins Cuadrado, Wanda del Valle Correa, Gabriel Rodríguez Aguiló, María de Lourdes Ramos Rivera.",
+   "medidas": [
+    "R. de la C. 41"
+   ],
+   "titulo_sitio": "RC41",
+   "modificado": "2026-12-07T18:11:57",
+   "estado": "programado"
+  },
+  {
+   "id": 100701,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100701",
+   "fecha": "2026-12-08",
+   "hora": "10:00",
+   "sesion": null,
+   "titulo": "Reunión Ejecutiva, R. de la C. 590",
+   "categoria": "Reunión Ejecutiva",
+   "comision": "Asuntos Municipales",
+   "lugar": "OFICINA DE LA COMISIÓN",
+   "encargado": null,
+   "descripcion": "Representantes: Luis Pérez Ortiz, Jorge Navarro Suárez, Félix Pacheco Burgos, Jerry Nieves Rosario, Axel «Chino» Roque Gracia, Sergio Estévez Vélez, Emilio Carlo Acosta, Edgar Robles Rivera, Domingo J. Torres García, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+   "medidas": [
+    "R. de la C. 590"
+   ],
+   "titulo_sitio": "RC590",
+   "modificado": "2026-12-07T13:44:13",
+   "estado": "programado"
+  },
+  {
+   "id": 100703,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100703",
+   "fecha": "2026-12-09",
+   "hora": "09:00",
+   "sesion": null,
+   "titulo": "Vista Pública, P. de la C. 1467",
+   "categoria": "Vista Pública",
+   "comision": "Gobierno",
+   "lugar": "Audiencias 1",
+   "encargado": null,
+   "descripcion": "Representantes: Víctor L. Parés Otero, Luis Pérez Ortiz, Wilson J. Román López, José Hernández Concepción, Roberto López Román, José J. Pérez Cordero, María de Lourdes Ramos Rivera, Ricardo 'Chino' Rey Ocasio Ramos, Ángel A. Fourquet Cordero, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+   "medidas": [
+    "P. de la C. 1467"
+   ],
+   "titulo_sitio": "PC1467",
+   "modificado": "2026-12-07T13:45:44",
+   "estado": "programado"
+  },
+  {
+   "id": 100702,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100702",
+   "fecha": "2026-12-09",
+   "hora": "10:00",
+   "sesion": null,
+   "titulo": "Reunión Ejecutiva, R. de la C. 398",
+   "categoria": "Reunión Ejecutiva",
+   "comision": "Asuntos Municipales",
+   "lugar": "OFICINA DE LA COMISIÓN",
+   "encargado": null,
+   "descripcion": "Representantes: Luis Pérez Ortiz, Jorge Navarro Suárez, Félix Pacheco Burgos, Jerry Nieves Rosario, Axel «Chino» Roque Gracia, Sergio Estévez Vélez, Emilio Carlo Acosta, Edgar Robles Rivera, Domingo J. Torres García, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+   "medidas": [
+    "R. de la C. 398"
+   ],
+   "titulo_sitio": "RC398",
+   "modificado": "2026-12-07T13:44:47",
    "estado": "programado"
   }
  ]

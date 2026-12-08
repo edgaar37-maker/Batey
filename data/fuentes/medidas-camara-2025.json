@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-07T11:28:51Z",
+ "consultado": "2026-12-08T11:17:25Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -5766,13 +5766,13 @@
    "radicada": "2026-11-12",
    "titulo": "Para asignar a los municipios, la cantidad de cuatro millones ciento trece mil ochocientos ochenta y nueve con cincuenta y un centavos (4,113,889.51) provenientes de los ingresos generados según se dispone en la Sección 29, Inciso b, de la Ley Núm. 11 de 22 de agosto de 1933, según enmendada, conocida como “Ley de Máquinas de Juegos Azar” a ser transferidos para llevar a cabo los propósitos que se describen en la Sección 1 de esta Resolución Conjunta; para autorizar la contratación de tales obras; autorizar el traspaso de fondos; autorizar el pareo de los fondos reasignados; y para otros fines.",
    "administracion": null,
-   "eventos": 24,
+   "eventos": 27,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -5812,13 +5812,13 @@
    "radicada": "2026-11-12",
    "titulo": "Para reasignar a la Comisión Especial Conjunta de Fondos Legislativos para Impacto Comunitario la cantidad de un millón de dólares ($1,000,000.00) provenientes de la Resolución Conjunta 30-2025, para proveer asignaciones a entidades e instituciones semipúblicas, públicas y privadas cuyas actividades o servicios propendan al desarrollo de programas y bienestar social, de la salud, educación, cultura, y a mejorar la calidad de vida de los puertorriqueños; los beneficiarios de los fondos aquí asignados deberán cumplir con los requisitos establecidos en la Ley 20-2015, de la Comisión Especial Conjunta de Fondos Legislativos para Impacto Comunitario; autorizar el pareo de los fondos asignados; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 23,
+   "eventos": 26,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -17783,13 +17783,13 @@
    "radicada": "2026-09-01",
    "titulo": "Para denominar con el nombre de “Héctor Hernán (Don Nando) López Rodríguez” la carretera PR-809, en toda su extensión dentro de la jurisdicción del Municipio de Naranjito, en reconocimiento a su extraordinaria aportación a la gastronomía puertorriqueña, la preservación de las tradiciones de la montaña, la agricultura, el desarrollo económico local y la promoción del Municipio de Naranjito como destino gastronómico y cultural; autorizar la instalación de rótulos; autorizar el pareo de fondos; y para otros fines relacionados. Por Petición: Hon. Orlando Ortiz Chevres",
    "administracion": null,
-   "eventos": 19,
+   "eventos": 22,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -19726,9 +19726,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-03"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-03",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-04",
+   "ley": "249-2026",
    "veto": null,
    "autores": [
     {
@@ -19910,9 +19910,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-03"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-03",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-04",
+   "ley": "248-2026",
    "veto": null,
    "autores": [
     {
@@ -28171,9 +28171,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-03"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-03",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-04",
+   "ley": "247-2026",
    "veto": null,
    "autores": [
     {
@@ -34452,13 +34452,13 @@
    "radicada": "2026-04-16",
    "titulo": "Para designar con el nombre de Rafael E. Santiago Ocasio, el cuartel del Negociado de la Policía del Precinto de Mameyes, ubicado en el Municipio de Utuado.",
    "administracion": null,
-   "eventos": 21,
+   "eventos": 24,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -35698,13 +35698,13 @@
    "radicada": "2026-04-07",
    "titulo": "Para enmendar el Artículo 1.037 de Ley Núm. 107 de 13 de agosto de 2020, según enmendada, conocida como, “Código Municipal de Puerto Rico”, a los fines de establecer que las sesiones y procedimientos legislativos de las Legislaturas Municipales sean transmitidas digitalmente en el internet, y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 30,
+   "eventos": 33,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -36462,13 +36462,13 @@
    "radicada": "2026-03-25",
    "titulo": "Para ordenar a la Departamento de Agricultura y a la Junta de Planificación de Puerto Rico de acuerdo con lo establecido a liberar de las restricciones y condiciones sobre preservación e indivisión previamente impuestas y anotadas según dispuesto en la Ley Núm. 107 de 3 de julio de 1974, según enmendada, del predio de terreno marcado con el número Diez (10) en el Plano de Subdivisión de la finca “Vega Redonda”, según consta en la Escritura Número Treinta y Tres (33), otorgada en San Juan, Puerto Rico, el 24 de junio de 1981 ante el Notario Público Rafael Pérez Fussa, sobre la Finca Número Seis Mil Seiscientos Cincuenta y Nueve (6,659) inscrita al Folio Número Doscientos Ochenta y Cuatro (284) Tomo Noventa y Tres (93) de Comerío, en el Registro de la Propiedad de Barranquitas, Inscripción Primera e inscrita a favor de Don Pedro Reyes Alicea y Jesusa Ríos Ortiz, ambos fallecidos Por Petición:",
    "administracion": null,
-   "eventos": 31,
+   "eventos": 34,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-16"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-10-15",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -36496,13 +36496,13 @@
    "radicada": "2026-03-25",
    "titulo": "Para ordenar a la Departamento de Agricultura y a la Junta de Planificación de Puerto Rico de acuerdo con lo establecido a liberar de las restricciones y condiciones sobre preservación e indivisión previamente impuestas y anotadas según dispuesto en la Ley Núm. 107 de 3 de julio de 1974, según enmendada, del predio de terreno marcado con el número diecinueve (19) en el Plano de Subdivisión de la finca “Vega Redonda”, según consta en la Certificación de Titulo con Restricciones, otorgada en San Juan, Puerto Rico, el 30 de abril de 1993, ante el Director Ejecutivo del Departamento de Agricultura, José Galarza Custodio sobre la Finca Número Ocho Mil Doscientos Catorce (8,214), inscrita al Folio Número Cincuenta y Cuatro (54) del Tomo Ciento Veintisiete (127) de Comerío, en el Registro de la Propiedad de Barranquitas, Inscripción Primera e inscrita a favor de Doña Ramona Bermúdez Cruz, fallecida. Por Petición:",
    "administracion": null,
-   "eventos": 29,
+   "eventos": 32,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-16"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-10-08",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -37622,13 +37622,13 @@
    "radicada": "2026-03-17",
    "titulo": "Para enmendar el Artículo 1 de la Ley Núm. 107 del 28 de agosto de 1997, conocida como la “Ley de las Licencias y Certificados en Ambos Idiomas Oficiales”, a los fines de ordenar al Departamento de Transportación y Obras Públicas a tomar las medidas necesarias para que se emitan los títulos de propiedad y licencias de vehículos de motor en español e inglés simultáneamente en un mismo documento, conforme a la política pública establecida en la Ley Núm. 1 de 28 de enero de 1993, conocida como “Ley de los Idiomas Oficiales del Gobierno de Puerto Rico”; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 21,
+   "eventos": 24,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-11",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -46343,13 +46343,13 @@
    "radicada": "2026-01-29",
    "titulo": "Para ordenar a la Departamento de Agricultura y a la Junta de Planificación de Puerto Rico de acuerdo con lo establecido a liberar de las restricciones y condiciones sobre preservación e indivisión previamente impuestas y anotadas según dispuesto en la Ley Núm. 107 de 3 de julio de 1974, según enmendada, del predio de terreno marcado con el número trece (13) en el Plano de Subdivisión de la finca “Vega Redonda”, según consta en la Escritura de Compraventa con Restricciones Número Setenta y Nueve (79), otorgada en el Municipio de San Juan, Puerto Rico, el 15 de noviembre de 1979, sobre la Finca Número Seis Mil Cuatrocientos Noventa y Seis (6,496), inscrita al Folio Número Ciento Cuarenta y Nueve (149) del Tomo Noventa y Uno (91) de Comerío, en el Registro de la Propiedad de Barranquitas, Inscripción Primera e inscrita a favor de don Ramon Febo Rodríguez, también conocido como Ramon Febus Rodríguez y doña Rosenda Burgos Ortiz, ambos fenecidos",
    "administracion": null,
-   "eventos": 28,
+   "eventos": 31,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-16"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-10-05",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -46377,13 +46377,13 @@
    "radicada": "2026-01-29",
    "titulo": "Para ordenar a la Departamento de Agricultura y a la Junta de Planificación de Puerto Rico de acuerdo con lo establecido a liberar de las restricciones y condiciones sobre preservación e indivisión previamente impuestas y anotadas según dispuesto en la Ley Núm. 107 de 3 de julio de 1974, según enmendada, del predio de terreno marcado con el número dieciocho (18) en el Plano de Subdivisión de la finca “Vega Redonda”, según consta en la Escritura de Compraventa con Restricciones Número 83, otorgada en San Juan, Puerto Rico, el 15 de noviembre de 1979, ante el Notario Público Bolívar Ramos Rivera, sobre la Finca Número Seis Mil Quinientos (6,500), inscrita al Folio Número Ciento Setenta y Ocho (178) del Tomo Ciento Sesenta y Uno (161) de Comerío, en el Registro de la Propiedad de Barranquitas, Inscripción Primera e inscrita a favor de Don Ramón Alvelo Torres y Doña Sofía Rolón Fontánez, ambos fallecidos.",
    "administracion": null,
-   "eventos": 28,
+   "eventos": 31,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-16"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-09-24",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -46445,13 +46445,13 @@
    "radicada": "2026-01-29",
    "titulo": "Para ordenar a la Departamento de Agricultura y a la Junta de Planificación de Puerto Rico de acuerdo con lo establecido a liberar de las restricciones y condiciones sobre preservación e indivisión previamente impuestas y anotadas según dispuesto en la Ley Núm. 107 de 3 de julio de 1974, según enmendada, del predio de terreno marcado con el número diecisiete (17) en el Plano de Subdivisión de la finca “Vega Redonda”, según consta en la Escritura de Compraventa con Restricciones Número Diecinueve (19), otorgada en el Municipio de San Juan, Puerto Rico, el nueve (9) de junio de 1988, sobre la Finca Número Siete Mil Seiscientos Treinta y Seis (7,636), inscrita al Folio Número Noventa y Tres (93) del Tomo Ciento Trece (113) de Comerío, en el Registro de la Propiedad de Barranquitas, Inscripción Primera e inscrita a favor de Don Cruz Sierra Gonzalez, fallecido y su viuda Doña Armanda Méndez Rodríguez, de 100 años de edad.” Por Petición:",
    "administracion": null,
-   "eventos": 28,
+   "eventos": 31,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-16"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-09-14",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -47507,10 +47507,10 @@
    "radicada": "2026-01-29",
    "titulo": "Para enmendar los Artículos 1.2, 1.4 y 2.3 de la “Ley de Política Pública de Diversificación Energética por Medio de la Energía Renovable Sostenible y Alterna en Puerto Rico”, Ley 82-2010, según enmendada,; a los fines de actualizar la Declaración de Política Pública para reforzar la diversificación energética y la reducción de emisiones; añadir definiciones relativas a los Reactores Modulares Pequeños (SMR, por sus siglas en inglés) y promover la investigación sobre su posible implementación en Puerto Rico; ordenar a la Universidad de Puerto Rico a desarrollar currículos académicos y programas de investigación enfocados en alternativas energéticas modernas y de menor impacto ambiental, así como a diseñar y ejecutar programas educativos comunitarios sobre fuentes de energía limpias; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 30,
+   "eventos": 32,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Firmado por el Presidente del Senado",
+    "fecha": "2026-12-04"
    },
    "etapa": "aprobada_ambos",
    "etapa_fecha": "2026-11-12",
@@ -63677,9 +63677,9 @@
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-03"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-03",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-04",
+   "ley": "246-2026",
    "veto": null,
    "autores": [
     {
@@ -66006,13 +66006,13 @@
    "radicada": "2025-09-10",
    "titulo": "Para enmendar el Artículo 1 de la Ley 154-2000, según enmendada, conocida como “Ley para conceder una licencia a los empleados públicos para donar sangre”; enmendar el inciso 7-d del Artículo 2.04 de la Ley 26-2017, según enmendada, conocida como “Ley de Cumplimiento con el Plan Fiscal”; y enmendar la Sección 9.1(6)(b)(6) de la Ley 8-2017, según enmendada, conocida como la “Ley para la Administración y Transformación de los Recursos Humanos en el Gobierno de Puerto Rico”; a los fines de aumentar a ocho (8) horas al año la licencia con paga por el tiempo incurrido en la donación de sangre o en la inscripción como donante de médula ósea; y para otros fines relacionados. Por Petición: del Banco de Sangre de Puerto Rico en Centro Médico",
    "administracion": null,
-   "eventos": 19,
+   "eventos": 22,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-11",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -68192,10 +68192,10 @@
    "radicada": "2025-08-26",
    "titulo": "Para crear la Compañía de Turismo de Puerto Rico como una Corporación Pública del Gobierno de Puerto Rico; establecer las funciones generales de la Corporación y las facultades y funciones del Director Ejecutivo; establecer las divisiones operacionales de la Compañía; disponer para la administración de personal; proveer para la transferencia de programas adscritos a la Compañía; establecer disposiciones generales; proveer para la integración de funciones; transferir fondos para los gastos de organización y funcionamiento; establecer la vigencia y disposiciones de medidas transitorias necesarias para la creación; enmendar el Artículo 5 del Plan de Reorganización 4-1994; enmendar los Artículos 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 46, 48, 49, 50, 51, 52, 53, 54, 55, 60 y 61 de la Ley 272-2003, según enmendada, conocida como “Ley de Impuesto sobre el Canon por Ocupación de Habitación del Estado Libre Asociado de Puerto Rico”; enmendar las Secciones 1020.01, 1020.05, 2051.01, y 2052.02 de la Ley 60-2019, según enmendada, conocida como “Código de Incentivos de Puerto Rico”; enmendar los Artículo 2.01 de la Ley 351-2000, según enmendada, conocida como “Ley del Distrito del Centro de Convenciones de Puerto Rico”; enmendar el Artículo 3 de la Ley Núm. 125-2016, conocida como la “Ley de Regionalización Turística de Puerto Rico”; enmendar el inciso (p) del Artículo 4 de la Ley Núm. 73-2019, según enmendada, conocida como la “Ley de la Administración de Servicios Generales para la Centralización de las Compras del Gobierno de Puerto Rico de 2019”; derogar las leyes Núm. 10 de 18 de junio de 1970, según enmendada, conocida como la “Ley de la Oficina de Turismo del Departamento de Desarrollo Económico y Comercio del Gobierno de Puerto Rico”, Núm. 158-2005, según enmendada, conocida como “Ley del Destino Turístico Porta del Sol-Puerto Rico”, y Núm. 54-2009, según enmendada, conocida como “Ley del Distrito Especial Turístico de la Montaña”; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 49,
+   "eventos": 52,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-12"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
    "etapa": "gobernador",
    "etapa_fecha": "2026-10-05",
@@ -77150,10 +77150,10 @@
    "radicada": "2025-06-06",
    "titulo": "Para enmendar los Artículos 1, 2, y 3 de la Ley Núm. 212-2008, a los fines de añadir la definición de “co-morbilidad”; atemperar las disposiciones de la Ley 212-2008 a la Declaración Conjunta 2022 de la Sociedad Estadounidense de Cirugía Metabólica y Bariátrica (“ASMBS” por sus siglas en inglés) y Federación Internacional para la Cirugía de la Obesidad y los Trastornos Metabólicos (“IFSO” por sus siglas en inglés) relacionadas con las recomendaciones clínicas y cubierta de beneficios para que un individuo pueda cualificar para tratamiento de su condición de obesidad mórbida y el síndrome metabólico a través de un procedimiento de cirugía bariátrica según se establece en dicha legislación, que no sean incompatibles con los parámetros establecidos por el gobierno federal para el Programa Medicaid; disponer que el paciente no necesitará de un referido médico por parte de su médico primario para poder acceder al médico especialista en medicina bariátrica o en cirugía bariátrica; establecer que las póliza de seguros cobijadas al amparo de esta Ley tendrán requisitos uniformes; prohibir que las organizaciones de seguros de salud o demás entidades mencionadas en esta Ley impongan consultas previas con profesionales de la salud que no sean los recomendados por el médico especialista en medicina bariátrica o en cirugía bariátrica al momento de solicitar dicha preautorización, como prerequisito para brindar al paciente asegurado la preautorización establecida al amparo de esta Ley; establecer que el médico especialista en medicina bariátrica o en cirugía bariátrica determinará aquellos Por Petición: Sociedad Americana de Cirugía Metabólica y Bariátrica ASMBS – Capítulo de Puerto Rico y del Grupo de Pacientes Bariátricos un Nuevo Amanecer",
    "administracion": null,
-   "eventos": 42,
+   "eventos": 45,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-12"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
    "etapa": "gobernador",
    "etapa_fecha": "2026-10-19",
@@ -79360,10 +79360,10 @@
    "radicada": "2025-05-12",
    "titulo": "Para ordenar a la Departamento de Agricultura y a la Junta de Planificación de Puerto Rico de acuerdo con lo establecido a liberar de las restricciones y condiciones sobre preservación e indivisión previamente impuestas y anotadas según dispuesto en la Ley Núm. 107 de 3 de julio de 1974, según enmendada, del predio de terreno marcado con el número veinticuatro (24) en el Plano de Subdivisión de la finca “Vega Redonda”, según consta en la Escritura de Compraventa con Restricciones Número Catorce (14), otorgada en el Municipio de San Juan el 2 de febrero de 1979, sobre la Finca Número Siete Mil Sesenta y Nueve (7069), inscrita al Folio Número Ciento Cuarenta y Cuatro (144) del Tomo Ciento Uno (101) de Comerío, Registro de la Propiedad de Barranquitas, Inscripción Primera e inscrita a favor de don Enrique Matos Ortiz y doña Hipólita Reyes González, ambos fenecidos. Por Petición:",
    "administracion": null,
-   "eventos": 33,
+   "eventos": 36,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-12"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
    "etapa": "gobernador",
    "etapa_fecha": "2026-10-05",
@@ -108434,10 +108434,10 @@
    "radicada": "2025-02-03",
    "titulo": "Para ordenar a la Comisión de Educación de la Cámara de Representantes de Puerto Rico realizar una investigación sobre todo asunto relacionado con la orientación, objetivos y métodos del sistema público de enseñanza; la reglamentación, supervisión y acreditación de los servicios educativos de escuelas e instituciones privadas; la educación, orientación y rehabilitación vocacional; la difusión de la educación y la cultura; los servicios, becas y ayudas a estudiantes; la reglamentación, acreditación y creación de condiciones que inspiren y mejoren al maestro y el desarrollo de servicios complementarios a la instrucción para su mayor efectividad; la dirección, administración, investigación y enseñanza universitaria incluyendo facilidades y equipo; y las organizaciones sin fines de lucro, incluyendo las que manejan el conocimiento tales como las universidades, instituciones que viabilizan las contribuciones del sector privado; así como sobre todos los asuntos relacionadas a los programas educativos y servicios para la población de educación especial y con diversidad funcional; y la implantación de la política pública que garantice la prestación de servicios, educación especializada, terapias, rehabilitación vocacional y todo esfuerzo para que esta población pueda encaminarse a una vida independiente.",
    "administracion": null,
-   "eventos": 23,
+   "eventos": 24,
    "ultimo_evento": {
-    "evento": "Vista Pública: Salón Audiencias 1",
-    "fecha": "2026-11-04"
+    "evento": "Vista Pública: Salón de Audiencias #1",
+    "fecha": "2026-12-08"
    },
    "etapa": "aprobada_camara",
    "etapa_fecha": "2025-03-17",
@@ -116202,13 +116202,13 @@
    "radicada": "2025-01-15",
    "titulo": "Para enmendar el Artículo 37 del Código Político de 1902, según enmendado, a fin de disponer que las leyes aprobadas y firmadas por el Gobernador de Puerto Rico se enumeren de forma tal que contengan los dígitos correspondientes al número de la Ley aprobada seguido por un guión y los cuatro (4) dígitos que indiquen el año en que fue aprobada, el número respectivo a la ley será de forma consecutiva para cada año natural y disponer que toda referencia a una ley citada de conformidad con este Artículo se entiende que se refiere a la ley enmendada al momento de citarla, sin necesidad de incluir en la cita la frase “según enmendada”.",
    "administracion": null,
-   "eventos": 24,
+   "eventos": 27,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [
@@ -121724,13 +121724,13 @@
    "radicada": "2025-01-09",
    "titulo": "Para crear la Ley de Protección de los Deportes Femeninos; disponer que todo equipo deportivo que pertenezca a una escuela pública o institución universitaria pública, o que perteneciendo a una escuela privada o institución universitaria privada compita contra estos, deberá ser expresamente designado en alguna de las siguientes categorías basadas en el sexo biológico de sus miembros: equipos compuestos exclusivamente por personas del sexo femenino, equipos compuestos exclusivamente por personas del sexo masculino o equipos mixtos; para definir los término deportista, equipo deportivo, escuela privada, escuela pública, universidad privada, universidad pública y sexo; para disponer la aplicabilidad de la ley a todas las escuelas e instituciones universitarias públicas y a aquellas escuelas e instituciones privadas cuyos equipos deportivos compiten con equipos deportivos pertenecientes a escuelas e instituciones universitarias públicas; para disponer que ninguna escuela o institución académica cubierta por esta Ley admitirá, como miembro de un equipo deportivo compuesto exclusivamente por personas del sexo femenino, a personas del sexo masculino; para disponer que cualquier controversia sobre el sexo de un estudiante deportista, que surja en virtud de lo exigido por esta Ley, será resuelta por la escuela o institución universitaria a la cual pertenece el estudiante; para establecer las causas de acción que podrán ser instadas al amparo de esta Ley; para establecer que ninguna entidad del gobierno, agencia acreditadora o de licenciamiento, o asociación u organización atlética, podrá atender quejas, abrir investigaciones, o tomar cualquier otra acción adversa contra una escuela o institución universitaria por mantener equipos deportivos separados para estudiantes del sexo femenino; para establecer un término prescriptivo de dos (2) años para cualquier causa de acción que surja al amparo de las disposiciones de esta Ley; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 24,
+   "eventos": 27,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-17"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-07"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-11",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-07",
    "ley": null,
    "veto": null,
    "autores": [

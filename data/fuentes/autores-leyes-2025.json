@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: pestaña «Autores» de la ficha de cada medida",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-05T11:11:28Z",
+ "consultado": "2026-12-08T11:16:50Z",
  "nota": "Autores y coautores en el orden en que los lista SUTRA. «Miembros <partido>» es la delegación del partido (cargo «Senador/Representante de Mayoría»), no una persona. «administracion» es el número de Medida de Administración (propuesta por el Poder Ejecutivo) según la cabecera de la ficha. «persona» es el nombre del legislador en la base (data/data.js); null si no se pudo atar con certeza. «veces_en_sutra» aparece cuando SUTRA lista a la misma persona más de una vez en la medida (se guarda una sola, en su primer lugar).",
  "leyes": [
   {
@@ -19620,6 +19620,134 @@
      "grupo": false,
      "sutra_id": "M-937",
      "persona": "Víctor L. Parés Otero"
+    }
+   ]
+  },
+  {
+   "ley": "246-2026",
+   "medida": "P. de la C. 871",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/158715",
+   "administracion": "A-074",
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Carlos J. Méndez Núñez",
+     "cargo_sutra": "Representante por Distrito 36, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-969",
+     "persona": "Carlos \"Johnny\" Méndez Núñez"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Miembros PNP -",
+     "cargo_sutra": "Representante de Mayoría, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": true,
+     "sutra_id": "M-976",
+     "persona": null
+    }
+   ]
+  },
+  {
+   "ley": "247-2026",
+   "medida": "P. de la C. 1298",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/161446",
+   "administracion": "A-120",
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Carlos J. Méndez Núñez",
+     "cargo_sutra": "Representante por Distrito 36, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-969",
+     "persona": "Carlos \"Johnny\" Méndez Núñez"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Miembros PNP -",
+     "cargo_sutra": "Representante de Mayoría, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": true,
+     "sutra_id": "M-976",
+     "persona": null
+    }
+   ]
+  },
+  {
+   "ley": "248-2026",
+   "medida": "P. de la C. 1393",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/161966",
+   "administracion": "A-146",
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Carlos J. Méndez Núñez",
+     "cargo_sutra": "Representante por Distrito 36, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-969",
+     "persona": "Carlos \"Johnny\" Méndez Núñez"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Miembros PNP -",
+     "cargo_sutra": "Representante de Mayoría, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": true,
+     "sutra_id": "M-976",
+     "persona": null
+    }
+   ]
+  },
+  {
+   "ley": "249-2026",
+   "medida": "P. de la C. 1397",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/161970",
+   "administracion": "A-150",
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Carlos J. Méndez Núñez",
+     "cargo_sutra": "Representante por Distrito 36, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-969",
+     "persona": "Carlos \"Johnny\" Méndez Núñez"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Miembros PNP -",
+     "cargo_sutra": "Representante de Mayoría, PNP",
+     "camara": "house",
+     "partido": "PNP",
+     "grupo": true,
+     "sutra_id": "M-976",
+     "persona": null
     }
    ]
   }

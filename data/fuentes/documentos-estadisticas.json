@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-07",
+ "consultado": "2026-12-08",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -568,6 +568,36 @@
    "producto": "anuario-estadistico-informe-anual-rama-judicial",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b170c8cba8583af22c6924a_Anuario-Estadistico-2022-2023.pdf",
+   "archivo": "Anuario-Estadistico-2022-2023.pdf",
+   "ruta": "estadisticas/anuario-estadistico-informe-anual-rama-judicial/anuario-estadistico-2022-2023.pdf",
+   "sha256": "e2fc5c8b50de5de07e434582d19e489f989a7a86c51336f84c294c7fc32835b2",
+   "bytes": 7376476
+  },
+  {
+   "producto": "anuario-estadistico-informe-anual-rama-judicial",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b170d749d147fbe492486b1_Anuario-Estadistico-2023-2024.pdf",
+   "archivo": "Anuario-Estadistico-2023-2024.pdf",
+   "ruta": "estadisticas/anuario-estadistico-informe-anual-rama-judicial/anuario-estadistico-2023-2024.pdf",
+   "sha256": "516012da8597d74b9655c17b06898b4e98b2d833854fef038f5abca9fd15c2db",
+   "bytes": 4208652
+  },
+  {
+   "producto": "anuario-estadistico-informe-anual-rama-judicial",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b170dabc134996f5e6277b4_Anuario-Estadistico-2024-2025.pdf",
+   "archivo": "Anuario-Estadistico-2024-2025.pdf",
+   "ruta": "estadisticas/anuario-estadistico-informe-anual-rama-judicial/anuario-estadistico-2024-2025.pdf",
+   "sha256": "166994bff89bb818792426858a6a633f440ecb28316acc10fdb863b4200ccade",
+   "bytes": 6091741
+  },
+  {
+   "producto": "anuario-estadistico-informe-anual-rama-judicial",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6952d74671ed820c964a9a91_Anuario-Estadistico_2013-2014_0.pdf",
    "archivo": "Anuario-Estadistico_2013-2014_0.pdf",
    "ruta": "estadisticas/anuario-estadistico-informe-anual-rama-judicial/anuario-estadistico_2013-2014_0.pdf",
@@ -713,6 +743,66 @@
    "ruta": "estadisticas/anuario-estadistico/cfse_anuario_estadistico_af_2004_af2014_0.pdf",
    "sha256": "96f729c1ce7d809f6265a4655f4fb31eb54d5d6d0df6e4b517524bc5052391b5",
    "bytes": 4965054
+  },
+  {
+   "producto": "apendice-estadistico-del-informe-economico-al-gobernador",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16c9abfa7d5176fa21d48f_2020.zip",
+   "archivo": "2020.zip",
+   "ruta": "estadisticas/apendice-estadistico-del-informe-economico-al-gobernador/2020.zip",
+   "sha256": "5a0309f47b5633f29e7ec1cc3bce3194e6c9336ec14183e089c10f07af9c42c1",
+   "bytes": 3562807
+  },
+  {
+   "producto": "apendice-estadistico-del-informe-economico-al-gobernador",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16c9c90fb97f43db487232_2021.zip",
+   "archivo": "2021.zip",
+   "ruta": "estadisticas/apendice-estadistico-del-informe-economico-al-gobernador/2021.zip",
+   "sha256": "5b8e64167b0ef0027a2d0411afc94a2e071e772f5c38b2fb94bbed6eb76f5530",
+   "bytes": 3318063
+  },
+  {
+   "producto": "apendice-estadistico-del-informe-economico-al-gobernador",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16c9e4c0c453c84ac47dcd_2022.zip",
+   "archivo": "2022.zip",
+   "ruta": "estadisticas/apendice-estadistico-del-informe-economico-al-gobernador/2022.zip",
+   "sha256": "eef93dc5e359be6281411790dda63a661f87bae4273f0f33f3d1459720589e9e",
+   "bytes": 3004902
+  },
+  {
+   "producto": "apendice-estadistico-del-informe-economico-al-gobernador",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16ca07f9e6aaeefdbf3d41_2023.zip",
+   "archivo": "2023.zip",
+   "ruta": "estadisticas/apendice-estadistico-del-informe-economico-al-gobernador/2023.zip",
+   "sha256": "571d920105b9b561248504ecf5b1ae68ff5f6002701d69fb01c378f4c0f846ef",
+   "bytes": 2404076
+  },
+  {
+   "producto": "apendice-estadistico-del-informe-economico-al-gobernador",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16ca2d847cd5bb3a6f7722_2024.zip",
+   "archivo": "2024.zip",
+   "ruta": "estadisticas/apendice-estadistico-del-informe-economico-al-gobernador/2024.zip",
+   "sha256": "7863f80101421ec1be47c32e94dfb70ce138029cac237374f982fdf855755fb7",
+   "bytes": 4185807
+  },
+  {
+   "producto": "apendice-estadistico-del-informe-economico-al-gobernador",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16ca70d1507a76e955e491_2025.zip",
+   "archivo": "2025.zip",
+   "ruta": "estadisticas/apendice-estadistico-del-informe-economico-al-gobernador/2025.zip",
+   "sha256": "692f5c91407b1b94706f7de33b0ab460a42e6b74ef67009c125938c8cef8e2f2",
+   "bytes": 9538507
   },
   {
    "producto": "apendice-estadistico-del-informe-economico-al-gobernador",
@@ -19785,16 +19875,6 @@
    "bytes": 607300
   },
   {
-   "producto": "indice-de-precios-al-consumidor-ipc",
-   "fecha": null,
-   "tipo": "estadistica",
-   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69304bc17c1e32e6f15584b3_Indice_de_Precios_al_Consumidor__12_2009_pub.pdf",
-   "archivo": "Indice_de_Precios_al_Consumidor__12_2009_pub.pdf",
-   "ruta": "estadisticas/indice-de-precios-al-consumidor-ipc/indice_de_precios_al_consumidor__12_2009_pub.pdf",
-   "sha256": "5ff510b894bff9a3a8d9fdcd89485da467030f11388f44d0b16e291b494615e5",
-   "bytes": 634057
-  },
-  {
    "producto": "indices-competitividad-y-de-actividad-economica-del-turismo-en-puerto-rico",
    "fecha": null,
    "tipo": "estadistica",
@@ -23428,11 +23508,71 @@
    "producto": "informe-economico-al-gobernador-y-a-la-legislatura",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16d211d8c9a34f18b1c2e7_IEG2025_compressed.pdf",
+   "archivo": "IEG2025_compressed.pdf",
+   "ruta": "estadisticas/informe-economico-al-gobernador-y-a-la-legislatura/ieg2025_compressed.pdf",
+   "sha256": "eac0bafd0cf112420b3d98a86234668675abd56bb21de187d8865967bd8b45db",
+   "bytes": 10068460
+  },
+  {
+   "producto": "informe-economico-al-gobernador-y-a-la-legislatura",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16d122d9cefbdc8beb3d69_Informe Económico al Gobernador y a la Asamblea Legislativa 2021_compressed.pdf",
+   "archivo": "Informe Económico al Gobernador y a la Asamblea Legislativa 2021_compressed.pdf",
+   "ruta": "estadisticas/informe-economico-al-gobernador-y-a-la-legislatura/informe-econ-mico-al-gobernador-y-a-la-asamblea-legislativa-2021_compressed.pdf",
+   "sha256": "282152f284f166162b92bc3d92d79ebd301bc6e2878b3454e3feac5214d29d25",
+   "bytes": 6421999
+  },
+  {
+   "producto": "informe-economico-al-gobernador-y-a-la-legislatura",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16d171c0558f3e7981d476_Informe Económico al Gobernador y a la Asamblea Legislativa 2022.pdf",
+   "archivo": "Informe Económico al Gobernador y a la Asamblea Legislativa 2022.pdf",
+   "ruta": "estadisticas/informe-economico-al-gobernador-y-a-la-legislatura/informe-econ-mico-al-gobernador-y-a-la-asamblea-legislativa-2022.pdf",
+   "sha256": "23d83a6d25601c2105ccd000f0bf20d06239d5e9d449ecd8ac81b9d4e38d8684",
+   "bytes": 10193274
+  },
+  {
+   "producto": "informe-economico-al-gobernador-y-a-la-legislatura",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16d1a13a6a70472991adaa_Informe Económico al Gobernador y a la Asamblea Legislativa 2023.pdf",
+   "archivo": "Informe Económico al Gobernador y a la Asamblea Legislativa 2023.pdf",
+   "ruta": "estadisticas/informe-economico-al-gobernador-y-a-la-legislatura/informe-econ-mico-al-gobernador-y-a-la-asamblea-legislativa-2023.pdf",
+   "sha256": "89ed404ff55e5080d3465a85017b80c67adf83c07c804b6dbf1e37c8748b2003",
+   "bytes": 9570078
+  },
+  {
+   "producto": "informe-economico-al-gobernador-y-a-la-legislatura",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f15428f2f00cf6d4bcef46/6b16d2b6fc468bfd32bfb94e_Informe Económico al Gobernador y a la Asamblea Legislativa 2024.zip",
+   "archivo": "Informe Económico al Gobernador y a la Asamblea Legislativa 2024.zip",
+   "ruta": "estadisticas/informe-economico-al-gobernador-y-a-la-legislatura/informe-econ-mico-al-gobernador-y-a-la-asamblea-legislativa-2024.zip",
+   "sha256": "7e7e343e3138869976cc8a6ac7e465e5f04daa421ed93f2adb62896a36220e37",
+   "bytes": 16472565
+  },
+  {
+   "producto": "informe-economico-al-gobernador-y-a-la-legislatura",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f15428f2f00cf6d4bcef46/69fdfb9cf15f0eb749b88213_Informe-Economico-a-la-Gobernadora-2025.zip",
    "archivo": "Informe-Economico-a-la-Gobernadora-2025.zip",
    "ruta": "estadisticas/informe-economico-al-gobernador-y-a-la-legislatura/informe-economico-a-la-gobernadora-2025.zip",
    "sha256": "c2d894987e096ebdf0740291e7371a75c3f4009bea9bff6f46c0b976fa1a12fc",
    "bytes": 11307372
+  },
+  {
+   "producto": "informe-economico-al-gobernador-y-a-la-legislatura",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16d0f8864d9214cb5ea4de_Informe-Economico-al-Gobernador-2020.pdf",
+   "archivo": "Informe-Economico-al-Gobernador-2020.pdf",
+   "ruta": "estadisticas/informe-economico-al-gobernador-y-a-la-legislatura/informe-economico-al-gobernador-2020.pdf",
+   "sha256": "85dd0ab3e30b33389ff90c1cc6fa2edeccb2a3e54d051da3192efb7d8dcb9434",
+   "bytes": 8886082
   },
   {
    "producto": "informe-especial-2027-01",
@@ -47868,6 +48008,26 @@
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1707dbab94699a0e548609_DACO-PrecioMayoristas-2026-12-05.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-05.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-05.pdf",
+   "sha256": "8cae54111038d6b648fd5baac51bf063fad2266ecbaa76d5cdc9141ac24c70ba",
+   "bytes": 169670
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1708462c37b0849b72239c_DACO-PrecioMayoristas-2026-12-07.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-07.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-07.pdf",
+   "sha256": "685d7b7b164694fc5983738d9541caff46b16649b861c60b05e869c8a8433ba2",
+   "bytes": 169615
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/694eb58ae3e0cc0250907c74_DACO_PrecioMayoristas_20160519.pdf",
    "archivo": "DACO_PrecioMayoristas_20160519.pdf",
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco_preciomayoristas_20160519.pdf",
@@ -60355,6 +60515,16 @@
    "bytes": 192454
   },
   {
+   "producto": "registro-de-puestos-e-informacion-relacionada",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b17090e68393ebbab468e3f_ReglamentoNum53.pdf",
+   "archivo": "ReglamentoNum53.pdf",
+   "ruta": "estadisticas/registro-de-puestos-e-informacion-relacionada/reglamentonum53.pdf",
+   "sha256": "cd5d24318ada4f0214fc4297f0d760d40f437fe9e338248aae1ed296e52d93fd",
+   "bytes": 301829
+  },
+  {
    "producto": "registro-de-vehiculos-de-motor-por-municipios-y-por-categorias",
    "fecha": null,
    "tipo": "estadistica",
@@ -61043,6 +61213,76 @@
    "ruta": "estadisticas/revision-to-household-sample-for-the-labor-force-survey-1990/dtrh_rhslfs1990.pdf",
    "sha256": "3bf40b6e83fee4b695d91fdad027696aadbbb910feb315e43c5eee886906f7ab",
    "bytes": 470446
+  },
+  {
+   "producto": "revista-resumen-economico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f7da919c3fe6daa827e1_Resumen Económico de Puerto Rico Mensual abril 2026.pdf",
+   "archivo": "Resumen Económico de Puerto Rico Mensual abril 2026.pdf",
+   "ruta": "estadisticas/revista-resumen-economico/resumen-econ-mico-de-puerto-rico-mensual-abril-2026.pdf",
+   "sha256": "09be45bc97fc944e48942fa59ed1344a2b102cc669f9ed8ff1a6261431a2eacc",
+   "bytes": 7462516
+  },
+  {
+   "producto": "revista-resumen-economico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f8a5c2a1f8a4718a5b27_Resumen Económico de Puerto Rico Mensual agosto 2026 pdf.pdf",
+   "archivo": "Resumen Económico de Puerto Rico Mensual agosto 2026 pdf.pdf",
+   "ruta": "estadisticas/revista-resumen-economico/resumen-econ-mico-de-puerto-rico-mensual-agosto-2026-pdf.pdf",
+   "sha256": "1d3481173d726d3d154f4bcea9a352ced3be8cf24b8b4a9b3de1a4ec0162cdc8",
+   "bytes": 3805893
+  },
+  {
+   "producto": "revista-resumen-economico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f882829ded240aff4960_Resumen Económico de Puerto Rico Mensual julio 2026 pdf.pdf",
+   "archivo": "Resumen Económico de Puerto Rico Mensual julio 2026 pdf.pdf",
+   "ruta": "estadisticas/revista-resumen-economico/resumen-econ-mico-de-puerto-rico-mensual-julio-2026-pdf.pdf",
+   "sha256": "781b1ef68e4e3c43f4aa972146dbca4d26af9d293231545b959950da94621429",
+   "bytes": 3958600
+  },
+  {
+   "producto": "revista-resumen-economico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f858e5da2a1e9e58cc6b_Resumen Económico de Puerto Rico Mensual junio 2026 pdf.pdf",
+   "archivo": "Resumen Económico de Puerto Rico Mensual junio 2026 pdf.pdf",
+   "ruta": "estadisticas/revista-resumen-economico/resumen-econ-mico-de-puerto-rico-mensual-junio-2026-pdf.pdf",
+   "sha256": "5e00525ba78cc930ea0aae983bad790c162f25a63fa2a3ba4c0900634aacea37",
+   "bytes": 4982085
+  },
+  {
+   "producto": "revista-resumen-economico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f82d829ded240aff2a60_Resumen Económico de Puerto Rico Mensual mayo 2026 pdf.pdf",
+   "archivo": "Resumen Económico de Puerto Rico Mensual mayo 2026 pdf.pdf",
+   "ruta": "estadisticas/revista-resumen-economico/resumen-econ-mico-de-puerto-rico-mensual-mayo-2026-pdf.pdf",
+   "sha256": "1735800dccf8df7a6ed04d9bb66497460d11f657f1d7608322bbb6cf9ad21f41",
+   "bytes": 4748511
+  },
+  {
+   "producto": "revista-resumen-economico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f8f1f413b2457b616244_Resumen Económico de Puerto Rico Mensual octubre 2026 pdf.pdf",
+   "archivo": "Resumen Económico de Puerto Rico Mensual octubre 2026 pdf.pdf",
+   "ruta": "estadisticas/revista-resumen-economico/resumen-econ-mico-de-puerto-rico-mensual-octubre-2026-pdf.pdf",
+   "sha256": "4e8e131dd8a2071dc0ab6df9ac2544974421fce965b35193d2486e8d5e63b90f",
+   "bytes": 4156504
+  },
+  {
+   "producto": "revista-resumen-economico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f8cb163875c20c0ee132_Resumen Económico de Puerto Rico Mensual septiembre 2026 pdf.pdf",
+   "archivo": "Resumen Económico de Puerto Rico Mensual septiembre 2026 pdf.pdf",
+   "ruta": "estadisticas/revista-resumen-economico/resumen-econ-mico-de-puerto-rico-mensual-septiembre-2026-pdf.pdf",
+   "sha256": "71e193181d1981b71f7d1aca7184962a967878ed9a1e014516f2067a39928711",
+   "bytes": 4519019
   },
   {
    "producto": "revista-resumen-economico",

@@ -2,8 +2,8 @@
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico",
  "listado": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-05T11:11:20.480Z",
- "total": 430,
+ "consultado": "2026-12-08T11:16:43.720Z",
+ "total": 434,
  "nota": "Fechas en formato ISO (AAAA-MM-DD) convertidas del formato MM/DD/AAAA de SUTRA. Se restituyó la palabra inicial «Para» de cada título.",
  "leyes": [
   {
@@ -5165,6 +5165,54 @@
    "tema": null,
    "subtema": null,
    "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/158831"
+  },
+  {
+   "ley": "246-2026",
+   "medida": "P. de la C. 871",
+   "medida_sutra": "PC0871",
+   "camara_origen": "house",
+   "firma": "2026-12-04",
+   "efectividad": "2026-12-04",
+   "titulo": "Para enmendar los Artículos 1, 4 y 7 de la Ley 266-2004, según enmendada, a los fines de aclarar los días de la semana y el horario en que se pueden realizar excarcelaciones a las personas convictas por delitos de abuso sexual y abuso contra menores, establecer que el plazo de notificación será dentro de las veinticuatro (24) horas laborables de la excarcelación, ordenar agilizar los procesos a través del Sistema de Información de Justicia Criminal, realizar enmiendas técnicas al estatuto; establecer obligaciones adicionales para el Departamento de Justicia; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/158715"
+  },
+  {
+   "ley": "247-2026",
+   "medida": "P. de la C. 1298",
+   "medida_sutra": "PC1298",
+   "camara_origen": "house",
+   "firma": "2026-12-04",
+   "efectividad": "2026-12-04",
+   "titulo": "Para enmendar el sub inciso (5) del inciso (C) de la Sección 5 de la Ley Núm. 221 de 15 de mayo de 1948, según enmendada, mejor conocida como “Ley de Juegos de Azar y Autorización de Máquinas Tragamonedas en los Casinos”, a los fines de aumentar la asignación de fondos recurrentes destinados a la celebración de eventos hípicos en Puerto Rico con el objetivo fomentar el turismo ecuestre e hípico; consolidar a Puerto Rico como sede de eventos hípicos de prestigio internacional; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161446"
+  },
+  {
+   "ley": "248-2026",
+   "medida": "P. de la C. 1393",
+   "medida_sutra": "PC1393",
+   "camara_origen": "house",
+   "firma": "2026-12-04",
+   "efectividad": "2026-12-04",
+   "titulo": "Para enmendar la Regla 60 de las Reglas de Procedimiento Civil de Puerto Rico de 2009, según enmendadas, a los fines de establecer que la devolución al remitente de una notificación-citación enviada por correo certificado, aun cuando contenga una marca o anotación postal de “Refused”, “Rechazada”, “No aceptada” o expresión análoga, no constituye diligenciamiento válido, no acredita que la parte demandada conoció la demanda o el señalamiento, no confiere jurisdicción sobre su persona y no podrá servir de fundamento para anotarle la rebeldía ni dictar sentencia en su contra; aclarar que ninguna presunción probatoria sobre el recibo de correspondencia podrá suplir el diligenciamiento requerido; disponer las alternativas procesales disponibles a la parte demandante, incluida la entrega personal, la conversión al procedimiento ordinario y, cuando proceda, el emplazamiento por edicto; salvaguardar el debido proceso de ley; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161966"
+  },
+  {
+   "ley": "249-2026",
+   "medida": "P. de la C. 1397",
+   "medida_sutra": "PC1397",
+   "camara_origen": "house",
+   "firma": "2026-12-04",
+   "efectividad": "2027-02-02",
+   "titulo": "Para enmendar la Regla 37.2 de las Reglas de Procedimiento Civil para eliminar el inciso (q) y renumerar los incisos, (r ) y (s) como incisos (q) y (r), para enmendar la Regla 37.5 de las Reglas de Procedimiento Civil para eliminar el inciso (a) y renumerar los incisos (b) y (c) como incisos (a) y (b), y para enmendar la Regla 37.6 de las Reglas de Procedimiento Civil para disponer que la celebración de una conferencia para considerar la transacción del caso debe ser celebrada por un juez distinto al que habrá de celebrar el juicio en su fondo, y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161970"
   }
  ]
 }

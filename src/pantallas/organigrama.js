@@ -188,15 +188,13 @@
   // ---------- Diagrama por ramas: tres ramas → grupos → entidades (cada nivel se abre en un recuadro) ----------
   // Ruta en la dirección: #estructura/diagrama[/<rama>[/<grupo>[/<entidad con adscritas>]]]; el botón de atrás vuelve un nivel.
   Object.assign(UI.es, { odRoot: "Gobierno de Puerto Rico", odBr_leg: "Rama Legislativa", odBr_exe: "Rama Ejecutiva", odBr_jud: "Rama Judicial",
-    odBrS_leg: "Senado, Cámara y oficinas de la Asamblea Legislativa", odBrS_exe: "Gobernadora, departamentos, agencias y corporaciones públicas", odBrS_jud: "Tribunales y su administración",
     odG_gofc: "Oficinas de la Gobernación", odG_dep: "Departamentos", odG_ind: "Agencias", odG_corp: "Corporaciones públicas",
     odGS_gofc: "Oficinas adscritas a La Fortaleza", odGS_dep: "{n} departamentos y {k} entidades adscritas", odGS_ind: "Agencias, comisiones y oficinas independientes", odGS_corp: "Corporaciones y autoridades públicas",
-    odN: "{n} entidades", odN1: "1 entidad", odKids: "{n} adscritas", odKids1: "1 adscrita", odBack: "Subir un nivel", odNav: "Ruta en el diagrama", odOpen: "Ver contenido", odHint: "Toque una rama para ver lo que contiene. Toque una entidad para abrir su ficha.", odMore: "y {n} más" });
+    odN: "{n} entidades", odN1: "1 entidad", odKids: "{n} adscritas", odKids1: "1 adscrita", odBack: "Subir un nivel", odNav: "Ruta en el diagrama", odOpen: "Ver contenido", odHint: "Toque una rama para ver lo que contiene. Toque una entidad para abrir su ficha." });
   Object.assign(UI.en, { odRoot: "Government of Puerto Rico", odBr_leg: "Legislative Branch", odBr_exe: "Executive Branch", odBr_jud: "Judicial Branch",
-    odBrS_leg: "Senate, House and the Legislative Assembly's offices", odBrS_exe: "Governor, departments, agencies and public corporations", odBrS_jud: "Courts and their administration",
     odG_gofc: "Governor's offices", odG_dep: "Departments", odG_ind: "Agencies", odG_corp: "Public corporations",
     odGS_gofc: "Offices attached to La Fortaleza", odGS_dep: "{n} departments and {k} attached entities", odGS_ind: "Independent agencies, commissions and offices", odGS_corp: "Public corporations and authorities",
-    odN: "{n} entities", odN1: "1 entity", odKids: "{n} attached", odKids1: "1 attached", odBack: "Up one level", odNav: "Path in the chart", odOpen: "See contents", odHint: "Tap a branch to see what it holds. Tap an entity to open its profile.", odMore: "and {n} more" });
+    odN: "{n} entities", odN1: "1 entity", odKids: "{n} attached", odKids1: "1 attached", odBack: "Up one level", odNav: "Path in the chart", odOpen: "See contents", odHint: "Tap a branch to see what it holds. Tap an entity to open its profile." });
   var OD = { path: [], stack: null }, orgKidsIdx = null;
   var OD_BR = ["leg", "exe", "jud"], OD_G = ["gofc", "dep", "ind", "corp"], OD_CAT = { leg: "leg", exe: "gob", jud: "jud", gofc: "gob", dep: "dep", ind: "agy", corp: "corp" };
   function orgKids() { if (!orgKidsIdx) { orgKidsIdx = {}; D.org.nodes.forEach(function (n) { if (n.par) (orgKidsIdx[n.par] = orgKidsIdx[n.par] || []).push(n); }); } return orgKidsIdx; }
@@ -243,10 +241,7 @@
     if (!p.length) {
       s += '<p class="odhint">' + esc(tt("odHint")) + '</p><div class="odtree"><div class="odrootn">' + esc(tt("odRoot")) + '</div><div class="odbrs">';
       OD_BR.forEach(function (br) {
-        var pre = br === "exe" ? OD_G.map(function (g) { return '<li><span>' + esc(odTitle(g)) + '</span><b>' + fmtN(odCount(odList("exe", g))) + '</b></li>'; }).join("")
-          : (function (l) { return l.slice(0, 4).map(function (n) { return '<li><span>' + esc(oname(n)) + '</span></li>'; }).join("") + (l.length > 4 ? '<li class="more"><span>' + esc(tt("odMore", { n: l.length - 4 })) + '</span></li>' : ''); })(odList(br));
-        s += '<button type="button" class="odbr c-' + OD_CAT[br] + '" data-odgo="' + br + '"><span class="odbh">' + esc(tt("odBr_" + br)) + '</span><span class="odbb"><span class="odbn"><b>' + fmtN(odBrCount(br)) + '</b> ' + esc(tt("odN", { n: "" }).trim()) + '</span>' +
-          '<span class="odgs">' + esc(tt("odBrS_" + br)) + '</span><ul>' + pre + '</ul><span class="odgo">' + esc(tt("odOpen")) + '<i aria-hidden="true"></i></span></span></button>';
+        s += '<button type="button" class="odbr c-' + OD_CAT[br] + '" data-odgo="' + br + '" data-odk="' + br + '"><span class="odbt">' + esc(tt("odBr_" + br)) + '</span></button>';
       });
       return s + '</div></div>';
     }
@@ -271,34 +266,44 @@
     return s + '<section class="odpanel c-' + cat + '" aria-label="' + esc(odTitle(key)) + '"><header class="odph"><h4>' + esc(odTitle(key)) + '</h4><small>' + esc(odN(cnt)) + '</small></header><div class="odpb">' + body + '</div></section>';
   }
   function odReduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
-  // Pinta el nivel nuevo. Al bajar, el recuadro crece desde la caja tocada hasta ocupar el diagrama (FLIP).
-  function odShow(p, from) {
-    var el = document.getElementById("odrill"), down = p.length > OD.path.length; OD.path = p;
+  // Pinta el nivel nuevo. Al bajar, el recuadro tocado se expande hasta ser la vista de su contenido; al subir,
+  // el recuadro se encoge de vuelta a su caja. Con la View Transitions API (Chrome, Safari) y, si no está, con FLIP.
+  function odShow(p) {
+    var el = document.getElementById("odrill"), old = OD.path, down = p.length > old.length; OD.path = p;
     if (!el) return;
-    var r0 = from && down && from.isConnected ? from.getBoundingClientRect() : null;
-    el.innerHTML = odStage(p);
-    var top = el.getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight * .6) el.scrollIntoView({ block: "start", behavior: odReduced() ? "auto" : "smooth" });
-    var pan = el.querySelector(".odpanel") || el.querySelector(".odtree");
-    if (pan && !odReduced()) {
-      if (r0) {
-        var r1 = pan.getBoundingClientRect();
-        pan.style.transformOrigin = "0 0";
-        pan.style.transform = "translate(" + (r0.left - r1.left) + "px," + (r0.top - r1.top) + "px) scale(" + Math.max(.05, r0.width / r1.width) + "," + Math.max(.02, Math.min(1, r0.height / r1.height)) + ")";
-        pan.classList.add("odgrow");
-        pan.getBoundingClientRect();
-        requestAnimationFrame(function () { pan.classList.add("on"); pan.style.transform = ""; });
-        setTimeout(function () { pan.classList.remove("odgrow", "on"); pan.style.transformOrigin = ""; }, 520);
-      } else { pan.classList.add("odfade"); }
+    var key = down ? p[p.length - 1] : old[p.length], sel = key ? '[data-odk="' + key + '"]' : null;
+    function render() {
+      el.innerHTML = odStage(p);
+      var top = el.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * .6) el.scrollIntoView({ block: "start" });
+      var f = el.querySelector(".odph h4, .odrootn"); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); }
     }
-    var f = el.querySelector(".odph h4, .odrootn"); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); }
+    function pick(big) { return big ? el.querySelector(".odpanel") : sel && el.querySelector(sel); }
+    if (odReduced() || !sel) { render(); return; }
+    var a = pick(!down);
+    if (document.startViewTransition && a) {
+      a.style.viewTransitionName = "odx";
+      document.documentElement.classList.add(down ? "odvt-in" : "odvt-out");
+      var t = document.startViewTransition(function () { render(); var b = pick(down); if (b) b.style.viewTransitionName = "odx"; });
+      t.finished.finally(function () { document.documentElement.classList.remove("odvt-in", "odvt-out"); var b = el.querySelector('[style*="view-transition-name"]'); if (b) b.style.viewTransitionName = ""; });
+      return;
+    }
+    var r0 = a ? a.getBoundingClientRect() : null;
+    render();
+    var b = pick(down); if (!r0 || !b) return;
+    var r1 = b.getBoundingClientRect();
+    b.style.transformOrigin = "0 0";
+    b.style.transform = "translate(" + (r0.left - r1.left) + "px," + (r0.top - r1.top) + "px) scale(" + r0.width / r1.width + "," + r0.height / r1.height + ")";
+    b.classList.add("odgrow"); b.getBoundingClientRect();
+    requestAnimationFrame(function () { b.classList.add("on"); b.style.transform = ""; });
+    setTimeout(function () { b.classList.remove("odgrow", "on"); b.style.transformOrigin = ""; }, 480);
   }
-  function odGo(ps, from) {
+  function odGo(ps) {
     var p = odValid(String(ps).split("/").filter(Boolean)), h = odHash(p);
     if (!OD.stack) OD.stack = [location.hash];
-    if (OD.stack.length > 1 && OD.stack[OD.stack.length - 2] === h) { OD.from = from; history.back(); return; }
+    if (OD.stack.length > 1 && OD.stack[OD.stack.length - 2] === h) { history.back(); return; }
     try { history.pushState({ od: 1 }, "", h); } catch (x) {}
-    OD.stack.push(h); odShow(p, from);
+    OD.stack.push(h); odShow(p);
   }
   // Atrás y adelante del navegador (y enlaces directos) mueven el diagrama un nivel
   window.addEventListener("hashchange", function () {
@@ -307,7 +312,7 @@
     if (st.length > 1 && st[st.length - 2] === h) st.pop(); else if (st[st.length - 1] !== h) st.push(h);
     if (!p) { if (ORG.view === "chart" && /^#estructura$/.test(h) && OD.path.length) odShow([]); return; }
     if (ORG.view !== "chart") { ORG.view = "chart"; OD.path = p; renderElec(); return; }
-    var from = OD.from; OD.from = null; odShow(p, from);
+    odShow(p);
   });
   // «Ver en el diagrama» desde la ficha: abre el nivel donde vive la entidad y la marca
   function odReveal(id) {

@@ -389,10 +389,12 @@
       load().then(function () { if (S === my) render(); }, function () { if (S === my) { my.err = true; render(); } });
       var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
       var bk = el.querySelector("[data-fux]"); if (bk && !prev) bk.focus({ preventScroll: true });
+      if (!prev) FX.open(el);
       return true;
     }
     function close(user) {
       if (!el || el.hidden) return;
+      FX.close(el);
       el.hidden = true; el.innerHTML = ""; S = null;
       if (!document.querySelector(".sen:not(.fu):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#estructura\/fuentes/.test(location.hash)) return;

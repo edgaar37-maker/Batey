@@ -101,3 +101,6 @@ html.sen-lock { overflow: hidden; }
   .sen-sum { position: static; border-bottom: 1px solid var(--rule2); padding-bottom: 16px; }
   .sen-vb { min-height: 170px; }
 }
+/* Abrir y cerrar fichas (FX en compartido/transicion.js): capa del color del recuadro tocado */
+.fx-cover { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+.fx-ghost { z-index: 400 !important; }

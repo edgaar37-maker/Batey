@@ -26,18 +26,17 @@
     function kidsOf(id) { return N.filter(function (n) { return n.par === id; }); }
     function col(n) { var k = kidsOf(n.id); return '<div class="dcol">' + bx(n) + (k.length ? '<div class="kids">' + k.map(function (x) { return bx(x); }).join("") + '</div>' : '') + '</div>'; }
     function list(s) { return inSec(s).map(function (n) { return bx(n); }).join(""); }
-    var lg = [["gob", "orgLgGov"], ["leg", "orgL"], ["jud", "orgJ"], ["dep", "orgLgDep"], ["agy", "orgLgAgy"], ["corp", "orgLgCorp"]];
     var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><p class="eyebrow">' + esc(tt("orgEyebrow")) + '</p><h3 class="ig-title">' + esc(tt("orgTitle2")) + '</h3></div><button type="button" class="btn sm" data-fubox="" title="' + esc(tt("fuEntSub")) + '">' + esc(tt("fuEntBtn")) + '</button></div>';
     h += '<div class="ostats"><div class="ost"><span class="l">' + esc(tt("orgStatBud")) + '</span><b>' + money(O.total[2]) + '</b><small>' + esc(tt("orgStatBudSub", { p: money(O.total[1]), c: pctTxt(O.total[2], O.total[1]) })) + '</small></div>' +
       '<div class="ost"><span class="l">' + esc(tt("orgStatEmp")) + '</span><b>' + fmtN(sec.total) + '</b><small>' + esc(tt("orgStatEmpSub", { a: fmtN(sec.depts), b: fmtN(sec.corps), c: fmtN(sec.munis), d: fmtN(sec.judicial), e: fmtN(sec.legislative) })) + '. ' + esc(tt("orgStatEmpNote")) + '</small></div></div>';
-    h += '<div class="olg" aria-hidden="true">' + lg.map(function (x) { return '<span><i class="c-' + x[0] + '"></i>' + esc(tt(x[1])) + '</span>'; }).join("") + '</div>';
     if (ORG.bud || ORG.debt) h += '<p class="ohow">' + (ORG.bud ? esc(tt("orgBarNote")) : '') + (ORG.debt ? ' ' + esc(tt("orgDebOn")) : '') + '</p>';
-    if (!ORG.view) ORG.view = "list";
-    h += '<div class="seg oviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '"><button class="tab" type="button" data-oview="list" aria-pressed="' + (ORG.view === "list") + '">' + esc(tt("orgVList")) + '</button><button class="tab" type="button" data-oview="chart" aria-pressed="' + (ORG.view === "chart") + '">' + esc(tt("orgVChart")) + '</button></div>';
-    h += ORG.view === "list" ? orgList() : orgCanvas();
-    h += '<p class="note">' + esc(tt("orgRepl")) + '</p>';
-    h += '<details class="orgnotes"><summary>' + esc(tt("orgNotesH")) + '</summary><ol>' + Object.keys(O.notes).sort(function (a, b) { return a - b; }).map(function (k) { return '<li value="' + k + '">' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</li>'; }).join("") + '</ol></details>';
-    h += '<p class="orgsrc"><button type="button" class="btn sm" data-fubox="" data-fucita="estructura">' + esc(tt("orgSrcAll")) + '</button></p></div>';
+    if (!ORG.view) { var hp = odFromHash(); ORG.view = hp ? "chart" : "list"; if (hp) OD.path = hp; }
+    var ico = { list: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="5" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="4" cy="15" r="1.6"/><path d="M8 5h9M8 10h9M8 15h9"/></svg>',
+      chart: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="6" height="4.5" rx="1"/><rect x="1.5" y="13.5" width="6" height="4.5" rx="1"/><rect x="12.5" y="13.5" width="6" height="4.5" rx="1"/><path d="M10 6.5v3.5M4.5 13.5V10h11v3.5"/></svg>' };
+    function vb(v, k) { return '<button class="tab oicon" type="button" data-oview="' + v + '" aria-pressed="' + (ORG.view === v) + '" aria-label="' + esc(tt(k)) + '" title="' + esc(tt(k)) + '">' + ico[v] + '</button>'; }
+    h += '<div class="seg oviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '">' + vb("list", "orgVList") + vb("chart", "orgVChart") + '</div>';
+    h += ORG.view === "list" ? orgList() : '<div class="odrill" id="odrill">' + odStage(OD.path) + '</div>';
+    h += '<p class="orgsrc">' + srcIa('data-fubox="" data-fucita="estructura"', tt("orgSrcAll")) + '</p></div>';
     return h;
   }
   var JF = { "Maite D. Oronoz Rodríguez": 1, "Mildred G. Pabón Charneco": 1, "Camille L. Rivera Pérez": 1 };
@@ -112,19 +111,19 @@
     var u = btn.dataset.olgt ? btn.parentNode.querySelector(".oll") : btn.closest(".olr").querySelector(":scope > .olkids");
     if (u) u.hidden = !exp; ORG.open[key] = exp;
   }
-  function oxInner(id, where) {
-    var n = orgNodes()[id], op = orgPanel(id), L = orgLayout(), es = lang === "es", b = n.bud, O = D.org;
+  function oxInner(id) {
+    var n = orgNodes()[id], op = orgPanel(id), es = lang === "es", b = n.bud, O = D.org;
     var big = '<div class="oxbig">';
     if (b) big += '<div><span>' + esc(tt("ocvBud27")) + '</span><b>' + (b.shared ? esc(tt("orgShared")) : money(b.c[2]) + budI(n.id, "c", 2)) + '</b>' + (b.shared ? '' : '<small>' + srcN(pctTxt(b.c[2], b.c[1]) + ' ' + esc(tt("ocvChg")), { pop: chgPop(n) }, tt("calcTip")) + '</small>') + '</div>';
     if (b && !b.shared) big += '<div><span>' + esc(tt("ocvShare")) + '</span><b>' + (b.c[2] / O.total[2] * 100).toLocaleString(NL(), { maximumFractionDigits: 2 }) + '%' + srcI({ pop: sharePop(n) }, tt("calcTip")) + '</b></div>';
     big += EMP.big(n);
     if (n.debt) n.debt.forEach(function (d) { if (d.m != null) big += '<div><span>' + esc(es ? d.sh_es : d.sh_en) + '</span><b>' + money(d.m * 1000) + debtI(d) + '</b></div>'; });
     big += '</div>';
-    var rel = "", par = n.par ? orgNodes()[n.par] : null, ks = L.kids[id] || [];
+    var rel = "", par = n.par ? orgNodes()[n.par] : null, ks = orgKids()[id] || [];
     if (par) rel += '<h3>' + esc(tt("ocvParent")) + '</h3><div class="oxrel"><button type="button" class="c-' + par.cat + '" data-oxo="' + par.id + '">' + esc(oname(par)) + '</button></div>';
     if (ks.length) rel += '<h3>' + esc(tt("ocvKids")) + ' (' + ks.length + ')</h3><div class="oxrel">' + ks.map(function (k) { return '<button type="button" class="c-' + k.cat + '" data-oxo="' + k.id + '">' + esc(oname(k)) + '</button>'; }).join("") + '</div>';
     var crumb = '<div class="crumb"><span>' + esc(tt("ocvRoot")) + '</span>' + (par ? ' › <button type="button" data-oxo="' + par.id + '">' + esc(oname(par)) + '</button>' : '') + ' › <b>' + esc(oname(n)) + '</b></div>';
-    var acts = where === "sheet" ? (L.pos[id] ? '<button class="btn" type="button" data-osh="chart">' + esc(tt("ocvCenter")) + '</button>' : '') + '<button class="btn" type="button" data-osh="close">' + esc(tt("ocvClose")) + ' &times;</button>' : '<button class="btn" type="button" data-ocv="center">' + esc(tt("ocvCenter")) + '</button><button class="btn" type="button" data-ocv="close">' + esc(tt("ocvClose")) + ' &times;</button>';
+    var acts = '<button class="btn" type="button" data-osh="chart">' + esc(tt("ocvCenter")) + '</button><button class="btn" type="button" data-osh="close">' + esc(tt("ocvClose")) + ' &times;</button>';
     return '<div class="oxin"><div class="oxh">' + crumb + '<div class="oxa">' + acts + '</div></div><div class="oxb"><div class="oxc">' + op.left + rel + '</div><div class="oxc">' + big + op.right + '</div></div></div>';
   }
   var OSH = null;
@@ -140,9 +139,7 @@
         var a = ev.target.closest("[data-osh]"); if (!a) return;
         if (a.dataset.osh === "close") closeSheet();
         else if (a.dataset.osh === "chart") {
-          var sid = OSH; closeSheet(true); ORG.view = "chart"; renderElec();
-          var oc = document.getElementById("ocv"); if (oc) oc.scrollIntoView({ block: "center" });
-          setTimeout(function () { var e1 = ovEls(), p1 = orgLayout().pos[sid], kk = Math.min(1.8, e1.vp.clientWidth * .6 / p1.w); if (e1.vp.clientWidth < 620) { OV.sel = sid; ovMark(); } else ovSelect(sid); ovCenterOn(sid, Math.max(ovKmin(), kk)); }, 40);
+          var sid = OSH; closeSheet(true); odReveal(sid);
         }
       });
       el.addEventListener("keydown", function (ev) {
@@ -154,22 +151,21 @@
       document.documentElement.classList.add("hx-lock");
     }
     OSH = id; el.setAttribute("aria-label", oname(n));
-    var box = el.querySelector(".osbox"); box.className = "oxp osbox c-" + n.cat; box.innerHTML = oxInner(id, "sheet");
+    var box = el.querySelector(".osbox"); box.className = "oxp osbox c-" + n.cat; box.innerHTML = oxInner(id);
     var x = box.querySelector('[data-osh="close"]'); if (x) x.focus({ preventScroll: true });
   }
   function closeSheet(now) {
     var el = document.getElementById("osheet"); if (!el) return; var id = OSH; OSH = null;
     document.documentElement.classList.remove("hx-lock");
     if (now) el.remove(); else { el.classList.remove("open"); setTimeout(function () { el.remove(); }, 260); }
-    var r = document.querySelector('#olist [data-olo="' + id + '"]'); if (r) r.focus({ preventScroll: true });
+    var r = document.querySelector('#olist [data-olo="' + id + '"], #odrill [data-olo="' + id + '"]'); if (r) r.focus({ preventScroll: true });
   }
   function applyOrgFilter() {
-    var q = fold(ORG.q.trim()), hits = [];
-    if (ORG.view === "list") { hits = orgListFilter(q); OV.hits = hits; var el0 = document.getElementById("orgmatch"); if (el0) el0.textContent = q ? (hits.length ? tt("ocvHitsL", { n: hits.length }) : tt("orgNoMatch")) : ""; return; }
-    Array.prototype.forEach.call(document.querySelectorAll("#ocv .onode"), function (b) { var m = !q || b.dataset.s.indexOf(q) >= 0; b.classList.toggle("dim", !m); if (m && q) hits.push(b.dataset.on); });
-    OV.hits = hits;
-    var el = document.getElementById("orgmatch"); if (el) el.textContent = q ? (hits.length ? tt("ocvHits", { n: hits.length }) : tt("orgNoMatch")) : "";
+    if (ORG.view !== "list") return;
+    var q = fold(ORG.q.trim()), hits = orgListFilter(q), el0 = document.getElementById("orgmatch");
+    if (el0) el0.textContent = q ? (hits.length ? tt("ocvHitsL", { n: hits.length }) : tt("orgNoMatch")) : "";
   }
+
   // ---------- zoomable org canvas (drag / zoom / click / double-click) ----------
   (function () {
     var add = {
@@ -189,271 +185,139 @@
     Object.keys(add.en).forEach(function (k) { UI.en[k] = add.en[k]; UI.es[k] = add.es[k]; });
     UI.en.orgHow = add.en.ocvHow; UI.es.orgHow = add.es.ocvHow;
   })();
-  var OV = { k: 0, x: 0, y: 0, init: false, sel: null, exp: null, lv: -1, hits: [] };
-  var OCW = 220, OCH = 132, OGX = 18, OGY = 18, OPAD = 26, OHEAD = 50, ORGL = null;
-  var OLV = [0, 0.9, 1.6, 2.6], OKMAX = 8;
-  var OS = 4;
-  function orgLayout() {
-    if (ORGL) return ORGL;
-    var G = D.org.geo, pos = {}, kids = {};
-    D.org.nodes.forEach(function (n) { if (n.par) (kids[n.par] = kids[n.par] || []).push(n); });
-    Object.keys(G.pos).forEach(function (id) { var a = G.pos[id]; pos[id] = { x: a[0] * OS, y: a[1] * OS, w: a[2] * OS, h: a[3] * OS, thick: a[4] >= .9, ro: !!a[5], fs: a[6] * OS, b: !!a[7] }; });
-    ORGL = { pos: pos, W: G.W * OS, H: G.H * OS, x0: 0, kids: kids, links: [] };
-    return ORGL;
+  // ---------- Diagrama por ramas: tres ramas → grupos → entidades (cada nivel se abre en un recuadro) ----------
+  // Ruta en la dirección: #estructura/diagrama[/<rama>[/<grupo>[/<entidad con adscritas>]]]; el botón de atrás vuelve un nivel.
+  Object.assign(UI.es, { odRoot: "Gobierno de Puerto Rico", odBr_leg: "Rama Legislativa", odBr_exe: "Rama Ejecutiva", odBr_jud: "Rama Judicial",
+    odBrS_leg: "Senado, Cámara y oficinas de la Asamblea Legislativa", odBrS_exe: "Gobernadora, departamentos, agencias y corporaciones públicas", odBrS_jud: "Tribunales y su administración",
+    odG_gofc: "Oficinas de la Gobernación", odG_dep: "Departamentos", odG_ind: "Agencias", odG_corp: "Corporaciones públicas",
+    odGS_gofc: "Oficinas adscritas a La Fortaleza", odGS_dep: "{n} departamentos y {k} entidades adscritas", odGS_ind: "Agencias, comisiones y oficinas independientes", odGS_corp: "Corporaciones y autoridades públicas",
+    odN: "{n} entidades", odN1: "1 entidad", odKids: "{n} adscritas", odKids1: "1 adscrita", odBack: "Subir un nivel", odNav: "Ruta en el diagrama", odOpen: "Ver contenido", odHint: "Toque una rama para ver lo que contiene. Toque una entidad para abrir su ficha.", odMore: "y {n} más" });
+  Object.assign(UI.en, { odRoot: "Government of Puerto Rico", odBr_leg: "Legislative Branch", odBr_exe: "Executive Branch", odBr_jud: "Judicial Branch",
+    odBrS_leg: "Senate, House and the Legislative Assembly's offices", odBrS_exe: "Governor, departments, agencies and public corporations", odBrS_jud: "Courts and their administration",
+    odG_gofc: "Governor's offices", odG_dep: "Departments", odG_ind: "Agencies", odG_corp: "Public corporations",
+    odGS_gofc: "Offices attached to La Fortaleza", odGS_dep: "{n} departments and {k} attached entities", odGS_ind: "Independent agencies, commissions and offices", odGS_corp: "Public corporations and authorities",
+    odN: "{n} entities", odN1: "1 entity", odKids: "{n} attached", odKids1: "1 attached", odBack: "Up one level", odNav: "Path in the chart", odOpen: "See contents", odHint: "Tap a branch to see what it holds. Tap an entity to open its profile.", odMore: "and {n} more" });
+  var OD = { path: [], stack: null }, orgKidsIdx = null;
+  var OD_BR = ["leg", "exe", "jud"], OD_G = ["gofc", "dep", "ind", "corp"], OD_CAT = { leg: "leg", exe: "gob", jud: "jud", gofc: "gob", dep: "dep", ind: "agy", corp: "corp" };
+  function orgKids() { if (!orgKidsIdx) { orgKidsIdx = {}; D.org.nodes.forEach(function (n) { if (n.par) (orgKidsIdx[n.par] = orgKidsIdx[n.par] || []).push(n); }); } return orgKidsIdx; }
+  function odGrpOf(n) { var s = n.sec; return s === "gofc" || s === "gof2" ? "gofc" : s; }
+  function odTop(f) { return D.org.nodes.filter(function (n) { return !n.par && f(n); }); }
+  function odList(br, g) {
+    if (br === "leg" || br === "jud") return odTop(function (n) { return n.sec === br; });
+    return odTop(function (n) { return n.sec !== "gob" && n.sec !== "leg" && n.sec !== "jud" && odGrpOf(n) === g; });
   }
-  function olevel(k) { var i = 0; while (i < OLV.length && k >= OLV[i]) i++; return i; }
-  function onodeHTML(n, p, mx) {
-    var h = n.head, b = n.bud, es = lang === "es", s;
-    s = '<div class="onode c-' + n.cat + (p.ro ? ' ro' : '') + (p.thick ? ' thick' : '') + (p.b ? ' b' : '') + '" role="button" tabindex="-1" data-on="' + n.id + '" data-s="' + esc(fold(n.es + " " + n.en + " " + (h ? h.name : ""))) + '" style="left:' + p.x + 'px;top:' + p.y + 'px;width:' + p.w + 'px;height:' + p.h + 'px;--fs:' + p.fs.toFixed(1) + 'px" aria-label="' + esc(oname(n) + (h ? ", " + h.name : "")) + '">';
-    if (n.notes.length) s += '<span class="fn">' + n.notes.join(",") + '</span>';
-    s += '<div class="on">' + esc(oname(n)) + '</div>';
-    if (h) s += '<div class="oh">' + esc(h.name) + (h.chg ? '<i class="onew">' + esc(tt("ocvNew")) + '</i>' : '') + '</div><div class="orl d3">' + esc(es ? h.role_es : h.role_en) + (h.since_en ? ' · ' + esc(es ? h.since_es : h.since_en) : '') + '</div>';
-    if (ORG.bud) {
-      if (b && !b.shared) s += '<div class="tb">' + money(b.c[2]) + '<i><b style="width:' + Math.max(2, Math.round(Math.sqrt(b.c[2] / mx) * 100)) + '%"></b></i></div>';
-      else s += '<div class="tb">' + esc(b ? tt("orgShared") : tt("orgNoBud")) + '</div>';
+  function odCount(list) { var c = 0; (function f(l) { l.forEach(function (n) { c++; f(orgKids()[n.id] || []); }); })(list); return c; }
+  function odBrCount(br) { return br === "exe" ? 1 + OD_G.reduce(function (a, g) { return a + odCount(odList("exe", g)); }, 0) : odCount(odList(br)); }
+  function odN(n) { return n === 1 ? tt("odN1") : tt("odN", { n: fmtN(n) }); }
+  function odValid(p) {
+    if (!p.length) return [];
+    if (OD_BR.indexOf(p[0]) < 0) return [];
+    if (p[0] !== "exe") return [p[0]];
+    if (p.length < 2 || OD_G.indexOf(p[1]) < 0) return ["exe"];
+    var n = p[2] && orgNodes()[p[2]];
+    return n && !n.par && (orgKids()[n.id] || []).length && odGrpOf(n) === p[1] ? p.slice(0, 3) : p.slice(0, 2);
+  }
+  function odFromHash() { var m = /^#estructura\/diagrama(?:\/(.*))?$/.exec(location.hash); return m ? odValid((m[1] || "").split("/").filter(Boolean).map(decodeURIComponent)) : null; }
+  function odHash(p) { return "#estructura/diagrama" + (p.length ? "/" + p.join("/") : ""); }
+  function odTitle(k) { return orgNodes()[k] ? oname(orgNodes()[k]) : tt(OD_BR.indexOf(k) >= 0 ? "odBr_" + k : "odG_" + k); }
+  // Una entidad: tocarla abre su ficha (data-olo, la misma hoja de la lista); si tiene adscritas, un botón aparte las abre
+  function odEnt(n, path, big) {
+    var h = n.head, ks = orgKids()[n.id] || [], go = path.concat(n.id).join("/");
+    return '<div class="odent c-' + n.cat + (n.ro ? ' ro' : '') + (big ? ' big' : '') + '" data-odid="' + n.id + '"><button type="button" class="odmain" data-olo="' + n.id + '"><span class="olt"><b>' + esc(oname(n)) + (h ? '' : confTag(n)) + '</b>' +
+      (h ? '<small>' + esc(h.name) + '</small>' : '') + '</span></button>' +
+      (ks.length && !big ? '<button type="button" class="odkids" data-odgo="' + esc(go) + '">' + esc(tt(ks.length === 1 ? "odKids1" : "odKids", { n: ks.length })) + '<i aria-hidden="true"></i></button>' : '') + '</div>';
+  }
+  function odGroupCard(key, sub, cnt, path, extra) {
+    return '<button type="button" class="odgrp c-' + OD_CAT[key] + '" data-odgo="' + esc(path) + '"><span class="odgt">' + esc(odTitle(key)) + '</span>' +
+      '<span class="odgn">' + esc(odN(cnt)) + '</span><span class="odgs">' + esc(sub) + '</span>' + (extra || '') + '<span class="odgo">' + esc(tt("odOpen")) + '<i aria-hidden="true"></i></span></button>';
+  }
+  function odNav(p) {
+    var s = '<nav class="odnav" aria-label="' + esc(tt("odNav")) + '">';
+    if (p.length) s += '<button type="button" class="odup" data-odgo="' + esc(p.slice(0, -1).join("/")) + '" aria-label="' + esc(tt("odBack")) + '" title="' + esc(tt("odBack")) + '"><i aria-hidden="true"></i></button>';
+    var c = [p.length ? '<button type="button" data-odgo="">' + esc(tt("odRoot")) + '</button>' : '<b>' + esc(tt("odRoot")) + '</b>'];
+    p.forEach(function (k, i) { c.push(i === p.length - 1 ? '<b aria-current="location">' + esc(odTitle(k)) + '</b>' : '<button type="button" data-odgo="' + esc(p.slice(0, i + 1).join("/")) + '">' + esc(odTitle(k)) + '</button>'); });
+    return s + '<span class="odcr">' + c.join('<span class="odsep" aria-hidden="true">›</span>') + '</span></nav>';
+  }
+  function odStage(p) {
+    var s = p.length ? odNav(p) : '';
+    if (!p.length) {
+      s += '<p class="odhint">' + esc(tt("odHint")) + '</p><div class="odtree"><div class="odrootn">' + esc(tt("odRoot")) + '</div><div class="odbrs">';
+      OD_BR.forEach(function (br) {
+        var pre = br === "exe" ? OD_G.map(function (g) { return '<li><span>' + esc(odTitle(g)) + '</span><b>' + fmtN(odCount(odList("exe", g))) + '</b></li>'; }).join("")
+          : (function (l) { return l.slice(0, 4).map(function (n) { return '<li><span>' + esc(oname(n)) + '</span></li>'; }).join("") + (l.length > 4 ? '<li class="more"><span>' + esc(tt("odMore", { n: l.length - 4 })) + '</span></li>' : ''); })(odList(br));
+        s += '<button type="button" class="odbr c-' + OD_CAT[br] + '" data-odgo="' + br + '"><span class="odbh">' + esc(tt("odBr_" + br)) + '</span><span class="odbb"><span class="odbn"><b>' + fmtN(odBrCount(br)) + '</b> ' + esc(tt("odN", { n: "" }).trim()) + '</span>' +
+          '<span class="odgs">' + esc(tt("odBrS_" + br)) + '</span><ul>' + pre + '</ul><span class="odgo">' + esc(tt("odOpen")) + '<i aria-hidden="true"></i></span></span></button>';
+      });
+      return s + '</div></div>';
     }
-    if (ORG.debt && n.debt) n.debt.forEach(function (d) { if (d.m != null) s += '<div class="td">' + esc(es ? d.sh_es : d.sh_en) + ' ' + money(d.m * 1000) + '</div>'; });
-    if (b) s += '<div class="okv d3"><span>' + esc(tt("ocvBud27")) + '</span><b>' + (b.shared ? esc(tt("orgShared")) : money(b.c[2]) + ' <em class="' + (b.c[2] >= b.c[1] ? 'up' : 'dn') + '">' + pctTxt(b.c[2], b.c[1]) + '</em>') + '</b></div>';
-    if (n.emp) s += '<div class="okv d3"><span>' + esc(tt("orgEmpH")) + '</span><b>' + fmtN(n.emp.n) + '</b></div>';
-    if (b && !b.shared && b.c[2] > 0) {
-      var g = b.g[2], f = b.f[2], o = Math.max(0, b.c[2] - g - f), t = Math.max(1, g + f + o);
-      s += '<div class="osb d4"><i class="g" style="flex:' + g / t + '"></i><i class="f" style="flex:' + f / t + '"></i><i class="o" style="flex:' + o / t + '"></i></div>';
-      s += '<div class="osl d4"><span><i class="g"></i>' + esc(tt("orgBudGF")) + ' ' + money(g) + '</span><span><i class="f"></i>' + esc(tt("orgBudFed")) + ' ' + money(f) + '</span></div>';
+    var key = p[p.length - 1], cat = orgNodes()[key] ? orgNodes()[key].cat : OD_CAT[key], cnt, body = "";
+    if (p.length === 1 && p[0] === "exe") {
+      cnt = odBrCount("exe");
+      body += '<div class="odhead">' + odEnt(orgNodes().gob, p, true) + '</div><div class="odgrid odgs4 odlink">';
+      OD_G.forEach(function (g) {
+        var l = odList("exe", g), c = odCount(l);
+        body += odGroupCard(g, g === "dep" ? tt("odGS_dep", { n: l.length, k: c - l.length }) : tt("odGS_" + g), c, "exe/" + g);
+      });
+      body += '</div>';
+    } else if (p.length === 3) {
+      var par = orgNodes()[key], ks = orgKids()[key] || [];
+      cnt = ks.length + 1;
+      body += '<div class="odhead">' + odEnt(par, p.slice(0, 2), true) + '</div><div class="odgrid odlink">' + ks.map(function (n) { return odEnt(n, p); }).join("") + '</div>';
+    } else {
+      var l = p[0] === "exe" ? odList("exe", key) : odList(key);
+      cnt = odCount(l);
+      body += '<div class="odgrid">' + l.map(function (n) { return odEnt(n, p); }).join("") + '</div>';
     }
-    if (!ORG.debt && n.debt) n.debt.forEach(function (d) { if (d.m != null) s += '<div class="okv d4 dt"><span>' + esc(es ? d.sh_es : d.sh_en) + '</span><b>' + money(d.m * 1000) + '</b></div>'; });
-    if (h && h.note_en) s += '<div class="onote d4">' + esc(es ? h.note_es : h.note_en) + '</div>';
-    return s + '<div class="ohint d4">' + esc(tt("ocvDbl")) + '</div></div>';
+    return s + '<section class="odpanel c-' + cat + '" aria-label="' + esc(odTitle(key)) + '"><header class="odph"><h4>' + esc(odTitle(key)) + '</h4><small>' + esc(odN(cnt)) + '</small></header><div class="odpb">' + body + '</div></section>';
   }
-  function orgCanvas() {
-    var L = orgLayout(), G = D.org.geo, N = D.org.nodes, mx = 1, s = "", O = D.org;
-    N.forEach(function (n) { if (n.bud && !n.bud.shared && n.bud.c[2] > mx) mx = n.bud.c[2]; });
-    s += '<div class="ocv" id="ocv" tabindex="0" role="application" aria-label="' + esc(tt("ocvAria")) + '"><div class="ocw" id="ocw" style="width:' + L.W + 'px;height:' + L.H + 'px">';
-    s += '<div class="opage" style="width:' + L.W + 'px;height:' + L.H + 'px"></div>';
-    s += '<svg class="olinks" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + G.W + ' ' + G.H + '" aria-hidden="true">' + G.segs.map(function (g) {
-      var pts = []; for (var i = 2; i < g.length; i += 2) pts.push(g[i] + "," + g[i + 1]);
-      return '<' + (g[1] ? 'polygon' : 'polyline') + ' points="' + pts.join(" ") + '"' + (g[0] >= 1 ? ' class="th"' : '') + '/>';
-    }).join("") + '</svg>';
-    s += '<p class="osrc" style="left:' + 18 * OS + 'px;top:' + 20 * OS + 'px;width:' + 330 * OS + 'px;font-size:' + 5.6 * OS + 'px">' + esc(tt("ocvSrc")) + '</p>';
-    G.heads.forEach(function (hd) { var t = lang === "es" && hd.k !== "ocvRev" ? hd.t : tt(hd.k); if (hd.k !== "ocvRev" && hd.k !== "ocvT") t = t.toUpperCase(); if (hd.k === "ocvT") t = tt("ocvT"); s += '<div class="ohd" style="left:' + hd.cx * OS + 'px;top:' + hd.y * OS + 'px;font-size:' + hd.s * OS + 'px">' + esc(t) + '</div>'; });
-    if (G.banner) { var bn = G.banner; s += '<div class="obanner" style="left:' + bn[0] * OS + 'px;top:' + bn[1] * OS + 'px;width:' + bn[2] * OS + 'px;height:' + bn[3] * OS + 'px;font-size:' + bn[4] * OS + 'px">' + esc(tt("orgCorp").toUpperCase()) + '</div>'; }
-    var nt = G.notes;
-    s += '<div class="onotes" style="left:' + nt[0] * OS + 'px;top:' + nt[1] * OS + 'px;width:' + nt[2] * OS + 'px;font-size:' + 5.3 * OS + 'px"><b>' + esc(tt("ocvNotas")) + '</b><ol>' + Object.keys(O.notes).sort(function (a, b) { return a - b; }).map(function (k) { return '<li value="' + k + '">' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</li>'; }).join("") + '</ol></div>';
-    s += N.filter(function (n) { return L.pos[n.id]; }).map(function (n) { return onodeHTML(n, L.pos[n.id], mx); }).join("");
-    s += '</div>';
-    s += '<div class="octl"><button class="btn" type="button" data-oz="-1" title="' + esc(tt("ocvZout")) + '" aria-label="' + esc(tt("ocvZout")) + '">&minus;</button><div class="olvl" aria-live="polite"><span>' + esc(tt("ocvDetail")) + '</span><div class="dots"><i></i><i></i><i></i><i></i></div><b id="olvlname"></b></div><button class="btn" type="button" data-oz="1" title="' + esc(tt("ocvZin")) + '" aria-label="' + esc(tt("ocvZin")) + '">+</button><button class="btn txt" type="button" data-ofit>' + esc(tt("ocvFit")) + '</button><button class="btn txt ofullb" type="button" data-ofull aria-pressed="' + !!OV.full + '">' + esc(tt(OV.full ? "ocvFullX" : "ocvFull")) + '</button></div>';
-    s += '<p class="ohint2' + (OV.used ? ' gone' : '') + '">' + esc(tt("ocvHow")) + '</p>';
-    var mw = 150, ms = mw / L.W, mh = Math.round(L.H * ms);
-    s += '<div class="omini" id="omini" style="width:' + mw + 'px;height:' + mh + 'px" title="' + esc(tt("ocvMini")) + '">' + N.filter(function (n) { return L.pos[n.id]; }).map(function (n) { var p = L.pos[n.id]; return '<i class="c-' + n.cat + '" style="left:' + (p.x * ms).toFixed(1) + 'px;top:' + (p.y * ms).toFixed(1) + 'px;width:' + Math.max(1.5, p.w * ms).toFixed(1) + 'px;height:' + Math.max(1.5, p.h * ms).toFixed(1) + 'px"></i>'; }).join("") + '<b id="ominiv"></b></div>';
-    return s + '</div>';
-  }
-  function ovEls() { return { vp: document.getElementById("ocv"), w: document.getElementById("ocw") }; }
-  function ovKmin() { var e = ovEls(), L = orgLayout(); if (!e.vp) return .1; return Math.min(e.vp.clientWidth / (L.W + 40), e.vp.clientHeight / (L.H + 40)) * .98; }
-  function ovClamp() {
-    var e = ovEls(), L = orgLayout(), vw = e.vp.clientWidth, vh = e.vp.clientHeight, k = OV.k;
-    OV.x = Math.min(vw * .6 - L.x0 * k, Math.max(vw * .4 - L.W * k, OV.x));
-    OV.y = Math.min(vh * .6, Math.max(vh * .4 - L.H * k, OV.y));
-  }
-  function ovApply() {
-    var e = ovEls(); if (!e.vp) return;
-    ovClamp();
-    e.w.style.transform = "translate(" + OV.x.toFixed(2) + "px," + OV.y.toFixed(2) + "px) scale(" + OV.k.toFixed(4) + ")";
-    e.w.style.setProperty("--hair", Math.max(.96, 1 / OV.k).toFixed(3) + "px"); e.w.style.setProperty("--thick", Math.max(4.8, 2 / OV.k).toFixed(3) + "px"); e.w.style.setProperty("--sw", Math.max(.24, 1 / (OS * OV.k)).toFixed(3)); e.w.style.setProperty("--sw2", Math.max(1.5, 2 / (OS * OV.k)).toFixed(3));
-    var lv = olevel(OV.k);
-    if (lv !== OV.lv || !e.w.classList.contains("lv" + lv)) {
-      OV.lv = lv; e.w.className = "ocw lv" + lv;
-      Array.prototype.forEach.call(e.vp.querySelectorAll(".olvl .dots i"), function (d, i) { d.classList.toggle("on", i < lv); });
-      var nm = document.getElementById("olvlname"); if (nm) nm.textContent = tt("ocvL" + lv);
+  function odReduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  // Pinta el nivel nuevo. Al bajar, el recuadro crece desde la caja tocada hasta ocupar el diagrama (FLIP).
+  function odShow(p, from) {
+    var el = document.getElementById("odrill"), down = p.length > OD.path.length; OD.path = p;
+    if (!el) return;
+    var r0 = from && down && from.isConnected ? from.getBoundingClientRect() : null;
+    el.innerHTML = odStage(p);
+    var top = el.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * .6) el.scrollIntoView({ block: "start", behavior: odReduced() ? "auto" : "smooth" });
+    var pan = el.querySelector(".odpanel") || el.querySelector(".odtree");
+    if (pan && !odReduced()) {
+      if (r0) {
+        var r1 = pan.getBoundingClientRect();
+        pan.style.transformOrigin = "0 0";
+        pan.style.transform = "translate(" + (r0.left - r1.left) + "px," + (r0.top - r1.top) + "px) scale(" + Math.max(.05, r0.width / r1.width) + "," + Math.max(.02, Math.min(1, r0.height / r1.height)) + ")";
+        pan.classList.add("odgrow");
+        pan.getBoundingClientRect();
+        requestAnimationFrame(function () { pan.classList.add("on"); pan.style.transform = ""; });
+        setTimeout(function () { pan.classList.remove("odgrow", "on"); pan.style.transformOrigin = ""; }, 520);
+      } else { pan.classList.add("odfade"); }
     }
-    var L = orgLayout(), mv = document.getElementById("ominiv");
-    if (mv) { var ms = 150 / (L.W - L.x0); mv.style.left = ((-OV.x / OV.k - L.x0) * ms).toFixed(1) + "px"; mv.style.top = (-OV.y / OV.k * ms).toFixed(1) + "px"; mv.style.width = (e.vp.clientWidth / OV.k * ms).toFixed(1) + "px"; mv.style.height = (e.vp.clientHeight / OV.k * ms).toFixed(1) + "px"; }
-    ovPopPos();
+    var f = el.querySelector(".odph h4, .odrootn"); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); }
   }
-  function ovZoomAt(f, cx, cy) { var k2 = Math.max(ovKmin(), Math.min(OKMAX, OV.k * f)), r = k2 / OV.k; OV.x = cx - (cx - OV.x) * r; OV.y = cy - (cy - OV.y) * r; OV.k = k2; ovApply(); }
-  var ovAnim = 0;
-  function ovFly(x, y, k, ms) {
-    var a = { x: OV.x, y: OV.y, k: OV.k }, t0 = performance.now(), d = ms == null ? 420 : ms, id = ++ovAnim;
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) d = 0;
-    (function step(t) {
-      if (id !== ovAnim) return;
-      var u = d ? Math.min(1, (t - t0) / d) : 1, e = 1 - Math.pow(1 - u, 3), lk = Math.log(a.k) + (Math.log(k) - Math.log(a.k)) * e;
-      OV.k = Math.exp(lk); OV.x = a.x + (x - a.x) * e; OV.y = a.y + (y - a.y) * e; ovApply();
-      if (u < 1) requestAnimationFrame(step);
-    })(t0);
+  function odGo(ps, from) {
+    var p = odValid(String(ps).split("/").filter(Boolean)), h = odHash(p);
+    if (!OD.stack) OD.stack = [location.hash];
+    if (OD.stack.length > 1 && OD.stack[OD.stack.length - 2] === h) { OD.from = from; history.back(); return; }
+    try { history.pushState({ od: 1 }, "", h); } catch (x) {}
+    OD.stack.push(h); odShow(p, from);
   }
-  function ovFit(anim) {
-    var e = ovEls(), L = orgLayout(), vw = e.vp.clientWidth, vh = e.vp.clientHeight, k = ovKmin();
-    var x = (vw - (L.W - L.x0) * k) / 2 - L.x0 * k, y = (vh - L.H * k) / 2;
-    if (anim) ovFly(x, y, k); else { OV.k = k; OV.x = x; OV.y = y; ovApply(); }
-  }
-  function ovHome() {
-    var e = ovEls(), L = orgLayout(), k = ovKmin();
-    if (k < .3) { var g = L.pos.gob, vw = e.vp.clientWidth; k = Math.max(k, vw < 620 ? .42 : Math.min(.6, vw / 2600)); OV.k = k; OV.x = vw / 2 - (g.x + g.w / 2) * k; OV.y = 70 - g.y * k; ovApply(); return; }
-    ovFit(false);
-  }
-  function ovCenterOn(id, k) {
-    var e = ovEls(), p = orgLayout().pos[id]; if (!p) return;
-    var kk = k || Math.max(OV.k, 1.5);
-    ovFly(e.vp.clientWidth / 2 - (p.x + p.w / 2) * kk, e.vp.clientHeight / 2 - (p.y + p.h / 2) * kk, kk);
-  }
-  function ovRect(id) { var p = orgLayout().pos[id]; return { x: p.x * OV.k + OV.x, y: p.y * OV.k + OV.y, w: p.w * OV.k, h: p.h * OV.k }; }
-  function ovPopPos() {
-    var pop = document.getElementById("opop"), e = ovEls(); if (!pop || !OV.sel || !e.vp) return;
-    var r = ovRect(OV.sel), vw = e.vp.clientWidth, vh = e.vp.clientHeight, pw = pop.offsetWidth, ph = pop.offsetHeight, x, y;
-    if (r.x + r.w + 14 + pw < vw - 8) x = r.x + r.w + 14; else if (r.x - 14 - pw > 8) x = r.x - 14 - pw; else x = Math.min(vw - pw - 12, Math.max(12, r.x + r.w / 2 - pw / 2));
-    y = Math.min(vh - ph - 12, Math.max(12, r.y + r.h / 2 - ph / 2));
-    if (x > r.x - pw && x < r.x + r.w && y < r.y + r.h && y + ph > r.y) y = r.y + r.h + 12 + ph < vh ? r.y + r.h + 12 : Math.max(12, r.y - ph - 12);
-    pop.style.left = Math.round(x) + "px"; pop.style.top = Math.round(y) + "px";
-  }
-  function ovRelIds(id) { var n = orgNodes()[id], out = []; if (n && n.par) out.push(n.par); (orgLayout().kids[id] || []).forEach(function (k) { out.push(k.id); }); return out; }
-  function ovMark() {
-    var e = ovEls(); if (!e.vp) return;
-    var rel = OV.sel ? ovRelIds(OV.sel) : [];
-    Array.prototype.forEach.call(e.vp.querySelectorAll(".onode"), function (b) { b.classList.toggle("sel", b.dataset.on === OV.sel); b.classList.toggle("rel", rel.indexOf(b.dataset.on) >= 0); });
-    var L = orgLayout();
-    Array.prototype.forEach.call(e.vp.querySelectorAll(".olinks path"), function (p) { var l = L.links[+p.dataset.li]; p.classList.toggle("hl", !!(OV.sel && l.a && (l.a === OV.sel || l.b === OV.sel))); });
-  }
-  function ovSelect(id) {
-    OV.sel = id; ovMark();
-    var e = ovEls(), old = document.getElementById("opop"); if (old) old.remove();
-    if (!id) return;
-    var n = orgNodes()[id], h = n.head, b = n.bud, es = lang === "es", s = '<div class="opop" id="opop" role="dialog" aria-label="' + esc(oname(n)) + '"><button class="opx" type="button" data-ocv="unsel" aria-label="' + esc(tt("ocvClose")) + '">&times;</button>';
-    s += '<p class="eyebrow">' + esc(tt("orgType_" + n.blk)) + '</p><h4>' + esc(oname(n)) + '</h4>';
-    if (h) s += '<div class="ophd"><b>' + esc(h.name) + '</b><small>' + esc(es ? h.role_es : h.role_en) + (h.since_en ? ' · ' + esc(es ? h.since_es : h.since_en) : '') + '</small></div>';
-    var dl = "";
-    if (b) dl += '<dt>' + esc(tt("ocvBud27")) + '</dt><dd>' + (b.shared ? esc(tt("orgShared")) : money(b.c[2])) + '</dd>' + (b.shared ? '' : '<dt>' + esc(tt("ocvChg")) + '</dt><dd>' + pctTxt(b.c[2], b.c[1]) + '</dd>');
-    if (n.emp) dl += '<dt>' + esc(tt("orgEmpH")) + '</dt><dd>' + fmtN(n.emp.n) + '</dd>';
-    if (n.debt) n.debt.forEach(function (d) { if (d.m != null) dl += '<dt>' + esc(es ? d.sh_es : d.sh_en) + '</dt><dd>' + money(d.m * 1000) + '</dd>'; });
-    var ks = orgLayout().kids[id] || []; if (ks.length) dl += '<dt>' + esc(tt("ocvKids")) + '</dt><dd>' + ks.length + '</dd>';
-    if (dl) s += '<dl>' + dl + '</dl>';
-    s += '<div class="opb"><button class="btn pri" type="button" data-ocv="expand">' + esc(tt("ocvSeeAll")) + ' &#10530;</button><button class="btn" type="button" data-ocv="panel">' + esc(tt("ocvPanel")) + '</button></div></div>';
-    e.vp.insertAdjacentHTML("beforeend", s); ovPopPos();
-  }
-  function ovExpand(id, noAnim) {
-    var e = ovEls(); if (!e.vp) return;
-    var old = document.getElementById("oxp"); if (old) old.remove();
-    OV.exp = id; if (!id) { e.vp.focus({ preventScroll: true }); return; }
-    if (OV.sel !== id) ovSelect(id);
-    var pop = document.getElementById("opop"); if (pop) pop.remove();
-    var n = orgNodes()[id];
-    var s = '<div class="oxp c-' + n.cat + ' pre" id="oxp" role="dialog" aria-modal="false" aria-label="' + esc(oname(n)) + '">' + oxInner(id, "chart") + '</div>';
-    e.vp.insertAdjacentHTML("beforeend", s);
-    var ox = document.getElementById("oxp");
-    if (noAnim) { ox.classList.remove("pre"); }
-    else {
-      var r = ovRect(id), fw = ox.offsetWidth, fh = ox.offsetHeight;
-      ox.style.transform = "translate(" + (r.x - 10) + "px," + (r.y - 10) + "px) scale(" + Math.max(.02, r.w / fw) + "," + Math.max(.02, r.h / fh) + ")";
-      ox.getBoundingClientRect();
-      ox.classList.add("anim"); ox.style.transform = "none";
-      requestAnimationFrame(function () { ox.classList.remove("pre"); });
-    }
-    var cl = ox.querySelector('[data-ocv="close"]'); if (cl) cl.focus({ preventScroll: true });
-  }
-  function ovTap(id) {
-    var now = Date.now();
-    if (id && OV.lastTap && OV.lastTap.id === id && now - OV.lastTap.t < 360) { OV.lastTap = null; ovExpand(id); return; }
-    OV.lastTap = { id: id, t: now };
-    var e0 = ovEls(); if (id && e0.vp && e0.vp.clientWidth < 620) { ovExpand(id); return; }
-    ovSelect(id);
-  }
-  function orgMount() {
-    var e = ovEls(); if (!e.vp) return;
-    var vp = e.vp, ptrs = {}, st = null, L = orgLayout();
-    if (!OV.init) { ovHome(); OV.init = true; } else ovApply();
-    if (OV.full) { vp.classList.add("full"); document.documentElement.classList.add("hx-lock"); }
-    OV.lv = -1; ovApply();
-    if (OV.sel && orgNodes()[OV.sel]) ovSelect(OV.sel); else OV.sel = null;
-    if (OV.exp && orgNodes()[OV.exp]) ovExpand(OV.exp, true);
-    function inUI(t) { return t.closest(".octl,.opop,.oxp,.omini"); }
-    vp.addEventListener("pointerdown", function (ev) {
-      if (inUI(ev.target) || (ev.pointerType === "mouse" && ev.button !== 0)) return;
-      ovAnim++; ovUsed();
-      ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
-      try { vp.setPointerCapture(ev.pointerId); } catch (x) {}
-      var ids = Object.keys(ptrs);
-      if (ids.length === 1) { var nd = ev.target.closest(".onode"); st = { x: ev.clientX, y: ev.clientY, ox: OV.x, oy: OV.y, moved: false, node: nd ? nd.dataset.on : null }; }
-      else if (ids.length === 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]]; st = { pinch: true, d: Math.hypot(a.x - b.x, a.y - b.y), k: OV.k, moved: true }; }
-    });
-    vp.addEventListener("pointermove", function (ev) {
-      if (!ptrs[ev.pointerId] || !st) return;
-      ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
-      var ids = Object.keys(ptrs), rc = vp.getBoundingClientRect();
-      if (st.pinch && ids.length >= 2) {
-        var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
-        ovZoomAt((st.k * d / st.d) / OV.k, (a.x + b.x) / 2 - rc.left, (a.y + b.y) / 2 - rc.top); return;
-      }
-      if (st.pinch) return;
-      var dx = ev.clientX - st.x, dy = ev.clientY - st.y;
-      if (!st.moved && Math.abs(dx) + Math.abs(dy) > 5) { st.moved = true; vp.classList.add("drag"); }
-      if (st.moved) { OV.x = st.ox + dx; OV.y = st.oy + dy; ovApply(); }
-    });
-    function up(ev) {
-      if (!ptrs[ev.pointerId]) return;
-      delete ptrs[ev.pointerId];
-      vp.classList.remove("drag");
-      if (st && !st.moved && !st.pinch && ev.type === "pointerup") ovTap(st.node);
-      if (!Object.keys(ptrs).length) st = null;
-      else if (st && st.pinch) { var r = ptrs[Object.keys(ptrs)[0]]; st = { x: r.x, y: r.y, ox: OV.x, oy: OV.y, moved: true }; }
-    }
-    vp.addEventListener("pointerup", up); vp.addEventListener("pointercancel", up);
-    vp.addEventListener("wheel", function (ev) {
-      if (inUI(ev.target) && ev.target.closest(".oxp,.opop")) return;
-      ev.preventDefault(); ovAnim++; ovUsed();
-      var rc = vp.getBoundingClientRect(), dy = ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? 400 : 1);
-      ovZoomAt(Math.exp(-dy * (ev.ctrlKey ? .01 : .0016)), ev.clientX - rc.left, ev.clientY - rc.top);
-    }, { passive: false });
-    vp.addEventListener("click", function (ev) {
-      var z = ev.target.closest("[data-oz]"); if (z) { ovAnim++; var f = +z.dataset.oz > 0 ? 1.6 : 1 / 1.6, kk = Math.max(ovKmin(), Math.min(OKMAX, OV.k * f)), cx = vp.clientWidth / 2, cy = vp.clientHeight / 2, r = kk / OV.k; ovFly(cx - (cx - OV.x) * r, cy - (cy - OV.y) * r, kk, 260); return; }
-      if (ev.target.closest("[data-ofit]")) { ovFit(true); return; }
-      if (ev.target.closest("[data-ofull]")) { ovFull(!OV.full); return; }
-      var o = ev.target.closest("[data-oxo]"); if (o) { ovExpand(o.dataset.oxo, true); return; }
-      var c = ev.target.closest("[data-ocv]"); if (!c) return;
-      var act = c.dataset.ocv;
-      if (act === "unsel") { ovSelect(null); vp.focus({ preventScroll: true }); }
-      else if (act === "expand") ovExpand(OV.sel);
-      else if (act === "panel") select("org", OV.sel);
-      else if (act === "close") ovExpand(null);
-      else if (act === "center") { var id = OV.exp; ovExpand(null); ovSelect(id); ovCenterOn(id, Math.max(OV.k, 2.4)); }
-    });
-    var mini = document.getElementById("omini");
-    if (mini) {
-      var mdrag = false;
-      function jump(ev) { var rc = mini.getBoundingClientRect(), ms = 150 / (L.W - L.x0), wx = (ev.clientX - rc.left) / ms + L.x0, wy = (ev.clientY - rc.top) / ms; OV.x = vp.clientWidth / 2 - wx * OV.k; OV.y = vp.clientHeight / 2 - wy * OV.k; ovApply(); }
-      mini.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); mdrag = true; ovAnim++; try { mini.setPointerCapture(ev.pointerId); } catch (x) {} jump(ev); });
-      mini.addEventListener("pointermove", function (ev) { if (mdrag) jump(ev); });
-      mini.addEventListener("pointerup", function () { mdrag = false; });
-    }
-    vp.addEventListener("keydown", function (ev) {
-      if (ev.target.closest(".oxp,.opop") && ev.key !== "Escape") return;
-      var nd = ev.target.closest && ev.target.closest(".onode"), cx = vp.clientWidth / 2, cy = vp.clientHeight / 2, k = ev.key;
-      if (k === "Escape" && OV.full && !OV.exp && !OV.sel) { ev.preventDefault(); ovFull(false); return; }
-      if (k === "Escape") { if (OV.exp) { var id = OV.exp; ovExpand(null); var b = vp.querySelector('[data-on="' + id + '"]'); if (b) b.focus({ preventScroll: true }); } else if (OV.sel) ovSelect(null); else return; ev.preventDefault(); return; }
-      if (nd && (k === "Enter" || k === " ")) { ev.preventDefault(); if (OV.sel === nd.dataset.on) ovExpand(nd.dataset.on); else ovSelect(nd.dataset.on); return; }
-      if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown") { if (nd) return; ev.preventDefault(); ovAnim++; OV.x += k === "ArrowLeft" ? 70 : k === "ArrowRight" ? -70 : 0; OV.y += k === "ArrowUp" ? 70 : k === "ArrowDown" ? -70 : 0; ovApply(); return; }
-      if (k === "+" || k === "=") { ev.preventDefault(); ovZoomAt(1.4, cx, cy); return; }
-      if (k === "-" || k === "_") { ev.preventDefault(); ovZoomAt(1 / 1.4, cx, cy); return; }
-      if (k === "0") { ev.preventDefault(); ovFit(true); return; }
-      if (k === "Tab" && !nd && !ev.shiftKey && ev.target === vp) { var first = vp.querySelector(".onode:not(.dim)"); if (first) { ev.preventDefault(); first.focus({ preventScroll: true }); ovKeep(first.dataset.on); } }
-    });
-    // keyboard focus moves across boxes in reading order; keep the focused box in view
-    Array.prototype.forEach.call(vp.querySelectorAll(".onode"), function (b) { b.tabIndex = 0; });
-    vp.addEventListener("focusin", function (ev) { var nd = ev.target.closest && ev.target.closest(".onode"); if (nd && !st && nd.matches(":focus-visible")) ovKeep(nd.dataset.on); });
-    var q = document.getElementById("orgq");
-    if (q) q.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && OV.hits.length) { ev.preventDefault(); ovSelect(OV.hits[0]); ovCenterOn(OV.hits[0], Math.max(OV.k, 1.6)); } });
-    if (!vp.dataset.ro && window.ResizeObserver) { vp.dataset.ro = 1; new ResizeObserver(function () { ovApply(); }).observe(vp); }
-  }
-  function ovFull(on) {
-    var e = ovEls(); if (!e.vp) return;
-    var c = { x: (e.vp.clientWidth / 2 - OV.x) / OV.k, y: (e.vp.clientHeight / 2 - OV.y) / OV.k };
-    OV.full = on; e.vp.classList.toggle("full", on); document.documentElement.classList.toggle("hx-lock", on);
-    var b = e.vp.querySelector("[data-ofull]"); if (b) { b.setAttribute("aria-pressed", String(on)); b.textContent = tt(on ? "ocvFullX" : "ocvFull"); }
-    OV.x = e.vp.clientWidth / 2 - c.x * OV.k; OV.y = e.vp.clientHeight / 2 - c.y * OV.k; ovApply();
-    e.vp.focus({ preventScroll: true });
-    if (!on) e.vp.scrollIntoView({ block: "nearest" });
-  }
-  function ovUsed() { if (OV.used) return; OV.used = true; var t = document.querySelector("#ocv .ohint2"); if (t) setTimeout(function () { t.classList.add("gone"); }, 2500); }
-  function ovKeep(id) {
-    var e = ovEls(), r = ovRect(id), vw = e.vp.clientWidth, vh = e.vp.clientHeight;
-    if (r.x < 10 || r.y < 10 || r.x + r.w > vw - 10 || r.y + r.h > vh - 10) ovCenterOn(id, OV.k);
+  // Atrás y adelante del navegador (y enlaces directos) mueven el diagrama un nivel
+  window.addEventListener("hashchange", function () {
+    var p = odFromHash(); if (!OD.stack) OD.stack = [];
+    var h = location.hash, st = OD.stack;
+    if (st.length > 1 && st[st.length - 2] === h) st.pop(); else if (st[st.length - 1] !== h) st.push(h);
+    if (!p) { if (ORG.view === "chart" && /^#estructura$/.test(h) && OD.path.length) odShow([]); return; }
+    if (ORG.view !== "chart") { ORG.view = "chart"; OD.path = p; renderElec(); return; }
+    var from = OD.from; OD.from = null; odShow(p, from);
+  });
+  // «Ver en el diagrama» desde la ficha: abre el nivel donde vive la entidad y la marca
+  function odReveal(id) {
+    var n = orgNodes()[id]; if (!n) return;
+    var top = n.par ? orgNodes()[n.par] : n, br = top.sec === "leg" || top.sec === "jud" ? top.sec : "exe";
+    var p = br !== "exe" ? [br] : n.id === "gob" ? ["exe"] : n.par ? ["exe", odGrpOf(top), top.id] : ["exe", odGrpOf(n)];
+    if (ORG.view !== "chart") { ORG.view = "chart"; OD.path = p; renderElec(); try { history.pushState({ od: 1 }, "", odHash(p)); } catch (x) {} OD.stack = (OD.stack || []).concat(odHash(p)); }
+    else odGo(p.join("/"));
+    var c = document.querySelector('#odrill [data-odid="' + id + '"]');
+    if (c) { c.scrollIntoView({ block: "center" }); c.classList.add("odsel"); var b = c.querySelector(".odmain"); if (b) b.focus({ preventScroll: true }); setTimeout(function () { c.classList.remove("odsel"); }, 2400); }
   }
   // Cifras de presupuesto: cada una abre el PDF oficial de la OGP (copia exacta en R2) en su página, con
   // la fila y el número marcados. Ubicación: scripts/ogp_ubicaciones.py → data/fuentes/ogp-ubicaciones.json.
@@ -470,7 +334,7 @@
   var OGP = { d: null, k: { c: 0, g: 1, f: 2 } };
   fetch("data/fuentes/ogp-ubicaciones.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j) return; OGP.d = j;
-    var bx = OSH && document.querySelector("#osheet .osbox"); if (bx) { var st = bx.scrollTop; bx.innerHTML = oxInner(OSH, "sheet"); bx.scrollTop = st; }
+    var bx = OSH && document.querySelector("#osheet .osbox"); if (bx) { var st = bx.scrollTop; bx.innerHTML = oxInner(OSH); bx.scrollTop = st; }
   }).catch(function () {});
   function ogpDoc(k) {
     var src = D.org.sources[OGP.k[k]], m = OGP.d && OGP.d.docs[k], base = window.BateySupabase && BateySupabase.config && BateySupabase.config.docs;

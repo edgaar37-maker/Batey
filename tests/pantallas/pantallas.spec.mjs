@@ -121,6 +121,40 @@ test.describe("Estructura", () => {
     await expect(page.locator('[data-oview="list"]')).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("Diagrama por ramas: abrir, bajar, ficha y atrás", async ({ page, errores }) => {
+    await abrir(page, "#estructura");
+    await page.locator('[data-oview="chart"]').click();
+    await expect(page).toHaveURL(/#estructura\/diagrama$/);
+    await expect(page.locator(".odbr")).toHaveCount(3);
+    // La vista inicial ya no trae leyenda, controles de zoom ni notas del documento
+    await expect(page.locator(".olg, .octl, .omini, .orgnotes")).toHaveCount(0);
+    await page.locator('.odbr[data-odgo="exe"]').click();
+    await expect(page).toHaveURL(/#estructura\/diagrama\/exe$/);
+    await expect(page.locator(".odgrp")).toHaveCount(4);
+    await page.locator('.odgrp[data-odgo="exe/dep"]').click();
+    await expect(page.locator(".odnav")).toContainText("Departamentos");
+    await page.locator(".odkids").first().click();
+    await expect(page).toHaveURL(/#estructura\/diagrama\/exe\/dep\/[^/]+$/);
+    await expect(page.locator(".odhead .odent")).toHaveCount(1);
+    // Atrás del navegador sube un nivel
+    await page.goBack();
+    await expect(page).toHaveURL(/#estructura\/diagrama\/exe\/dep$/);
+    await expect(page.locator(".odpanel .odph h4")).toHaveText("Departamentos");
+    // La ruta de arriba también sube
+    await page.locator('.odcr [data-odgo="exe"]').click();
+    await expect(page.locator(".odgrp")).toHaveCount(4);
+    // Tocar una entidad abre su ficha
+    const ent = page.locator('.odent[data-odid="gob"] .odmain');
+    await ent.click();
+    await expect(page.locator("#osheet.open")).toBeVisible();
+  });
+
+  test("Diagrama: enlace directo a un grupo", async ({ page, errores }) => {
+    await abrir(page, "#estructura/diagrama/exe/corp");
+    await expect(page.locator('[data-oview="chart"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".odpanel .odph h4")).toHaveText("Corporaciones públicas");
+  });
+
   test("Ficha de una entidad del organigrama", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator('button.olgh[data-olgt="dep"]').click();

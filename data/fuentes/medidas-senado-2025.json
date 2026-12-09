@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-08T11:17:06Z",
+ "consultado": "2026-12-09T11:56:35Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -13846,10 +13846,10 @@
    "radicada": "2026-10-15",
    "titulo": "Para facultar al Centro de Recaudación de Ingresos Municipales (CRIM) a establecer, mediante reglamentación especial y por un término limitado, un Programa de Beneficio al Contribuyente para el Pago de la Deuda Morosa sobre la propiedad inmueble, al amparo de los Artículos 7.006 y 7.070 de la Ley 107-2020, según enmendada, conocida como el “Código Municipal de Puerto Rico”; fijar los parámetros del Programa; disponer los consentimientos requeridos, la distribución de los recaudos, la depuración de los registros y los informes correspondientes; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-10-19"
+    "evento": "Vista Pública: Salón Miguel Angel García Méndez",
+    "fecha": "2026-12-07"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-19",

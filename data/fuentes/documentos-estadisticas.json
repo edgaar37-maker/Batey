@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-08",
+ "consultado": "2026-12-09",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -1813,6 +1813,16 @@
    "ruta": "estadisticas/balance-of-payments-and-international-investment-position-manual-bpm6/imf_bpm6_2009_en.pdf",
    "sha256": "4731d6cf731f3272169170e9fd1a689dcccfdb08db5432b3ccd360bf6ad5973a",
    "bytes": 3153013
+  },
+  {
+   "producto": "balanza-de-pagos-de-puerto-rico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1191c3935abfea0612766a_Balanza-de-Pagos-2025-1.pdf",
+   "archivo": "Balanza-de-Pagos-2025-1.pdf",
+   "ruta": "estadisticas/balanza-de-pagos-de-puerto-rico/balanza-de-pagos-2025-1.pdf",
+   "sha256": "d70638a86d43147e28e149eec07bf439113baba59b4f1fbeb8c52ca229512e03",
+   "bytes": 1421752
   },
   {
    "producto": "barreras-al-consumo-y-participacion-cultural-en-puerto-rico",
@@ -7963,6 +7973,16 @@
    "ruta": "estadisticas/delitos-tipo-i/policia-delitostipoi-2026-09.zip",
    "sha256": "d92cbd63d417f0f645bff2e9198acfc80592021d13faf71789e4f56aa2cea820",
    "bytes": 21111836
+  },
+  {
+   "producto": "delitos-tipo-i",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f15428f2f00cf6d4bcef46/6b18691374248a7d6018dcaf_Policia-DelitosTipoI-2026-11.zip",
+   "archivo": "Policia-DelitosTipoI-2026-11.zip",
+   "ruta": "estadisticas/delitos-tipo-i/policia-delitostipoi-2026-11.zip",
+   "sha256": "99b233d0f954c7f46afd783547b9686e386c2392434f9bbba769251a5cccbf51",
+   "bytes": 16907095
   },
   {
    "producto": "delitos-tipo-i",
@@ -17326,7 +17346,7 @@
   },
   {
    "producto": "house-price-indexes",
-   "fecha": "2025-03-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a3a94f19e1797f1e063590e_fhfa_2025_q1.zip",
    "archivo": "fhfa_2025_q1.zip",
@@ -17336,7 +17356,7 @@
   },
   {
    "producto": "house-price-indexes",
-   "fecha": "2025-06-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a3a9517f47c0448f3815742_fhfa_2025_q2.zip",
    "archivo": "fhfa_2025_q2.zip",
@@ -17346,7 +17366,7 @@
   },
   {
    "producto": "house-price-indexes",
-   "fecha": "2025-09-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a3a9542edd091dd845761ff_fhfa_2025_q3.zip",
    "archivo": "fhfa_2025_q3.zip",
@@ -17356,7 +17376,7 @@
   },
   {
    "producto": "house-price-indexes",
-   "fecha": "2025-12-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a3a97ccbf5caf3ed3028ba6_fhfa_2025_q4.zip",
    "archivo": "fhfa_2025_q4.zip",
@@ -17366,7 +17386,7 @@
   },
   {
    "producto": "house-price-indexes",
-   "fecha": "2026-03-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a3a97eb95fa20a45b2f2bc6_fhfa_2026_q1.zip",
    "archivo": "fhfa_2026_q1.zip",
@@ -17376,7 +17396,7 @@
   },
   {
    "producto": "house-price-indexes",
-   "fecha": "2026-06-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a905e8dbd7bbb4f6513b05d_fhfa_2026_q2.zip",
    "archivo": "fhfa_2026_q2.zip",
@@ -17386,7 +17406,7 @@
   },
   {
    "producto": "house-price-indexes",
-   "fecha": "2024-12-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a3a94c6f47c0448f3811818_fhfh_2024_q4.zip",
    "archivo": "fhfh_2024_q4.zip",
@@ -17803,6 +17823,16 @@
    "ruta": "estadisticas/indice-de-actividad-economica-coincidente/pr-eai-report-2026-09.zip",
    "sha256": "7d6df4f1464f0c7f70188b4e663c6e8cfbc9f23aa832af51c38d8181426185f0",
    "bytes": 6850182
+  },
+  {
+   "producto": "indice-de-actividad-economica-coincidente",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1806011c9592109599662b_PR-EAI-Report-2026-10.zip",
+   "archivo": "PR-EAI-Report-2026-10.zip",
+   "ruta": "estadisticas/indice-de-actividad-economica-coincidente/pr-eai-report-2026-10.zip",
+   "sha256": "496180221788076aca10bd5b4303dc1dfa1efe8c32cb574647dc907f19003a28",
+   "bytes": 5998046
   },
   {
    "producto": "indice-de-bienestar-de-la-ninez-y-juventud-en-puerto-rico-indice-de-bienestar-municipal-2023",
@@ -26448,6 +26478,16 @@
    "producto": "informe-semanal-de-enfermedades-arbovirales",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1849120073d382005237ee_DS-Reporte-ArboV-semana-47-2026.pdf",
+   "archivo": "DS-Reporte-ArboV-semana-47-2026.pdf",
+   "ruta": "estadisticas/informe-semanal-de-enfermedades-arbovirales/ds-reporte-arbov-semana-47-2026.pdf",
+   "sha256": "03c57f2ffc94142fdbee83ec4b70cd45b07d3d12c8406683e0061258496a93e4",
+   "bytes": 744738
+  },
+  {
+   "producto": "informe-semanal-de-enfermedades-arbovirales",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69862d9d41344ee1b2da2ca6_DS-Reporte-ArboV-semana-48-2022.pdf",
    "archivo": "DS-Reporte-ArboV-semana-48-2022.pdf",
    "ruta": "estadisticas/informe-semanal-de-enfermedades-arbovirales/ds-reporte-arbov-semana-48-2022.pdf",
@@ -32623,6 +32663,16 @@
    "ruta": "estadisticas/mercado-y-finanzas-de-cooperativas-de-ahorro-y-credito/cossec_2026_t2.pdf",
    "sha256": "d2bb9d654861cff1748d0a5d916a7e6af594304c7abb201b6d6fe01087a18778",
    "bytes": 1327014
+  },
+  {
+   "producto": "mercado-y-finanzas-de-cooperativas-de-ahorro-y-credito",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b180b67ba5cd48c21049a44_COSSEC_2026_T3.pdf",
+   "archivo": "COSSEC_2026_T3.pdf",
+   "ruta": "estadisticas/mercado-y-finanzas-de-cooperativas-de-ahorro-y-credito/cossec_2026_t3.pdf",
+   "sha256": "b3c6a0343f2d07bad1a25428ff7ab3987c26a3c9c0b3750313994aea3bffae6d",
+   "bytes": 1375483
   },
   {
    "producto": "mercado-y-finanzas-de-instituciones-financieras",
@@ -48023,6 +48073,16 @@
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-07.pdf",
    "sha256": "685d7b7b164694fc5983738d9541caff46b16649b861c60b05e869c8a8433ba2",
    "bytes": 169615
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b17fd60c319d8a03ac8d970_DACO-PrecioMayoristas-2026-12-08.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-08.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-08.pdf",
+   "sha256": "85ae3ad6ee90a6407dd83965f678cbe62f6297b6991f8e563a0151d810a94830",
+   "bytes": 169677
   },
   {
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",

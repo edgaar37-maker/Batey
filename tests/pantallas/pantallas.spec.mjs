@@ -126,6 +126,10 @@ test.describe("Estructura", () => {
     await page.locator('[data-oview="chart"]').click();
     await expect(page).toHaveURL(/#estructura\/diagrama$/);
     await expect(page.locator(".odbr")).toHaveCount(3);
+    // Tres recuadros grandes uno al lado del otro, solo con el nombre de la rama
+    await expect(page.locator(".odbr").nth(1)).toHaveText("Rama Ejecutiva");
+    const [r1, r3] = await Promise.all([page.locator(".odbr").nth(0).boundingBox(), page.locator(".odbr").nth(2).boundingBox()]);
+    expect(Math.abs(r1.y - r3.y)).toBeLessThan(2);
     // La vista inicial ya no trae leyenda, controles de zoom ni notas del documento
     await expect(page.locator(".olg, .octl, .omini, .orgnotes")).toHaveCount(0);
     await page.locator('.odbr[data-odgo="exe"]').click();

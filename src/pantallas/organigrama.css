@@ -57,17 +57,19 @@
 .odent.odhas .odgn::after { content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
 .odent.odhas { box-shadow: 3px 3px 0 -1px var(--card), 3px 3px 0 0 var(--ink); }
 .odent.odhas:hover { box-shadow: 3px 3px 0 -1px var(--card), 3px 3px 0 0 var(--ink), 0 0 0 2px var(--navy); }
-.odgrow { transition: transform .42s cubic-bezier(.2,.8,.2,1); }
+.odgrow { transition: transform .6s cubic-bezier(.45,0,.2,1); }
 .odgrow > * { opacity: 0; }
-.odgrow.on > * { opacity: 1; transition: opacity .22s .2s; }
+.odgrow.on > * { opacity: 1; transition: opacity .3s .3s; }
 /* View Transitions: el recuadro tocado (odx) se convierte en el recuadro abierto; lo demás se funde */
-::view-transition-group(odx) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
-::view-transition-old(odx), ::view-transition-new(odx) { height: 100%; width: 100%; object-fit: cover; object-position: 50% 0; }
-.odvt-in::view-transition-old(odx) { animation: odvtOut .18s ease-in both; }
-.odvt-in::view-transition-new(odx) { animation: odvtIn .3s .12s ease-out both; }
-.odvt-out::view-transition-old(odx) { animation: odvtOut .2s ease-in both; }
-.odvt-out::view-transition-new(odx) { animation: odvtIn .26s .1s ease-out both; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+::view-transition-group(odx) { animation-duration: .6s; animation-timing-function: cubic-bezier(.45,0,.2,1); }
+::view-transition-group(odx) { background: var(--odx-bg, transparent); outline: 1px solid var(--odx-bd, transparent); outline-offset: -1px; border-radius: 10px; overflow: hidden; }
+::view-transition-old(odx), ::view-transition-new(odx) { height: auto; width: auto; object-fit: none; object-position: 0 0; inset: 0 auto auto 0; }
+.odvt-in::view-transition-old(odx) { animation: odvtOut .16s ease-in both; }
+.odvt-in::view-transition-new(odx) { animation: odvtIn .3s .36s ease-out both; }
+.odvt-out::view-transition-old(odx) { animation: odvtOut .16s ease-in both; }
+.odvt-out::view-transition-new(odx) { animation: odvtIn .26s .38s ease-out both; }
+/* El resto de la página cambia sin fundido: un fundido cruzado de toda la página se veía como un destello */
+.odvt-in::view-transition-old(root), .odvt-in::view-transition-new(root), .odvt-out::view-transition-old(root), .odvt-out::view-transition-new(root) { animation: none; }
 @keyframes odvtOut { to { opacity: 0; } }
 @keyframes odvtIn { from { opacity: 0; } }
 @media (max-width: 760px) {

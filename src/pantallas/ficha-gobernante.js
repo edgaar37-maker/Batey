@@ -282,11 +282,13 @@
       render(); load();
       var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
       var bk = el.querySelector("[data-gfx]"); if (bk) bk.focus({ preventScroll: true });
+      if (!wasOpen) FX.open(el);
       return true;
     }
     function close(user) {
       if (!el || el.hidden) return;
       if (lb) { lb.remove(); lb = null; }
+      FX.close(el);
       el.hidden = true; el.innerHTML = ""; S = null;
       if (!document.querySelector(".sen:not(.gf):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#gobierno\/gobernacion\//.test(location.hash)) return;

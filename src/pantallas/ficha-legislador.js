@@ -339,12 +339,14 @@
       var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
       goSec();
       var bk = el.querySelector("[data-senx]"); if (bk) bk.focus({ preventScroll: true });
+      if (!wasOpen) FX.open(el);
       return true;
     }
     function close(user) {
       if (!el || el.hidden) return;
       var back = S && { term: S.term, name: S.name, ch: S.ch };
       if (lb) { lb.remove(); lb = null; }
+      FX.close(el);
       el.hidden = true; el.innerHTML = ""; S = null; document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#gobierno\/(senado|camara)\//.test(location.hash)) return;
       if (history.state && history.state.sen) { history.back(); return; }

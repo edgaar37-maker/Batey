@@ -152,18 +152,19 @@
         if (ev.key === "Escape") { ev.preventDefault(); closeSheet(); return; }
         if (ev.key === "Tab") { var f = Array.prototype.filter.call(el.querySelectorAll("button, a[href]"), function (x) { return x.offsetParent !== null; }); if (!f.length) return; var i = f.indexOf(document.activeElement); if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); } else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); } }
       });
-      el.getBoundingClientRect();
-      requestAnimationFrame(function () { el.classList.add("open"); });
+      el.classList.add("open"); var fresh = true;
       document.documentElement.classList.add("hx-lock");
     }
     OSH = id; el.setAttribute("aria-label", oname(n));
     var box = el.querySelector(".osbox"); box.className = "oxp osbox c-" + n.cat; box.innerHTML = oxInner(id);
     var x = box.querySelector('[data-osh="close"]'); if (x) x.focus({ preventScroll: true });
+    if (fresh) FX.open(el);
   }
   function closeSheet(now) {
     var el = document.getElementById("osheet"); if (!el) return; var id = OSH; OSH = null;
     document.documentElement.classList.remove("hx-lock");
-    if (now) el.remove(); else { el.classList.remove("open"); setTimeout(function () { el.remove(); }, 260); }
+    if (!now) FX.close(el);
+    el.remove();
     var r = document.querySelector('#olist [data-olo="' + id + '"], #odrill [data-olo="' + id + '"]'); if (r) r.focus({ preventScroll: true });
   }
   function applyOrgFilter() {

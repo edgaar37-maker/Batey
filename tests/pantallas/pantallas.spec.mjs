@@ -24,6 +24,10 @@ test.describe("Pestañas", () => {
     await expect(page.locator('[data-oview="list"]')).toBeVisible();
     // Sin botón «Fuentes de datos» ni recuadros de presupuesto y puestos en el encabezado
     await expect(page.locator(".ostats, #orgchart .ig-head [data-fubox]")).toHaveCount(0);
+    // El diagrama es la vista inicial; la lista está a un toque
+    await expect(page.locator('[data-oview="chart"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".odbr")).toHaveCount(3);
+    await page.locator('[data-oview="list"]').click();
     await expect(page.locator("button.olgh").first()).toBeVisible();
     await expect(page.locator("#ecoOpen")).toBeVisible();
   });
@@ -115,6 +119,7 @@ test.describe("Estructura", () => {
 
   test("Organigrama: lista y diagrama", async ({ page, errores }) => {
     await abrir(page, "#estructura");
+    await page.locator('[data-oview="list"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     await page.locator('[data-oview="chart"]').click();
     await expect(page.locator('[data-oview="chart"]')).toHaveAttribute("aria-pressed", "true");
@@ -123,9 +128,7 @@ test.describe("Estructura", () => {
   });
 
   test("Diagrama por ramas: abrir, bajar, ficha y atrás", async ({ page, errores }) => {
-    await abrir(page, "#estructura");
-    await page.locator('[data-oview="chart"]').click();
-    await expect(page).toHaveURL(/#estructura\/diagrama$/);
+    await abrir(page, "#estructura/diagrama");
     await expect(page.locator(".odbr")).toHaveCount(3);
     // Tres recuadros grandes uno al lado del otro, solo con el nombre de la rama
     await expect(page.locator(".odbr").nth(1)).toHaveText("Rama Ejecutiva");
@@ -136,11 +139,15 @@ test.describe("Estructura", () => {
     await page.locator('.odbr[data-odgo="exe"]').click();
     await expect(page).toHaveURL(/#estructura\/diagrama\/exe$/);
     await expect(page.locator(".odgrp")).toHaveCount(4);
+    // Los recuadros de grupo solo llevan nombre y total
+    await expect(page.locator(".odgs, .odgo")).toHaveCount(0);
+    await expect(page.locator(".odgrp").nth(1)).toHaveText(/^Departamentos\s*\d+ entidades$/);
     await page.locator('.odgrp[data-odgo="exe/dep"]').click();
     // La ruta es la barra de título del recuadro, sin conteo ni fila aparte
-    await expect(page.locator(".odpanel .odph .odcr")).toHaveText(/Rama Ejecutiva\s*›\s*Departamentos/);
+    await expect(page.locator(".odpanel .odph .odcr")).toHaveText(/^Gobierno\s*›\s*Rama Ejecutiva\s*›\s*Departamentos$/);
     await expect(page.locator(".odnav, .odup, .odph small")).toHaveCount(0);
-    await page.locator(".odkids").first().click();
+    // Una entidad con adscritas se expande al tocarla (no abre la ficha)
+    await page.locator(".odent.odhas .odmain").first().click();
     await expect(page).toHaveURL(/#estructura\/diagrama\/exe\/dep\/[^/]+$/);
     await expect(page.locator(".odhead .odent")).toHaveCount(1);
     // Atrás del navegador sube un nivel
@@ -150,6 +157,10 @@ test.describe("Estructura", () => {
     // Cada parte de la ruta vuelve a su nivel
     await page.locator('.odph .odcr [data-odgo="exe"]').click();
     await expect(page.locator(".odgrp")).toHaveCount(4);
+    // «Gobierno» vuelve a las tres ramas
+    await page.locator('.odph .odcr [data-odgo=""]').click();
+    await expect(page.locator(".odbr")).toHaveCount(3);
+    await page.locator('.odbr[data-odgo="exe"]').click();
     // Tocar una entidad abre su ficha
     const ent = page.locator('.odent[data-odid="gob"] .odmain');
     await ent.click();
@@ -164,6 +175,7 @@ test.describe("Estructura", () => {
 
   test("Ficha de una entidad del organigrama", async ({ page, errores }) => {
     await abrir(page, "#estructura");
+    await page.locator('[data-oview="list"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     const entidad = page.locator('section[data-olg="dep"] .olb').first();
     const nombre = (await entidad.locator("b").first().innerText()).trim();
@@ -206,6 +218,7 @@ test.describe("Estructura", () => {
 
   test("ⓘ de un informe en la ficha de la entidad: resalta su archivo más reciente", async ({ page, errores }) => {
     await abrir(page, "#estructura");
+    await page.locator('[data-oview="list"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     await page.locator('[data-olo="salud"]').first().click();
     await page.locator("#osheet .fu-li .srci").first().click();

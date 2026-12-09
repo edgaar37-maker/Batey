@@ -7,15 +7,7 @@
 .orgsrc .srci { width: 22px; height: 22px; font-size: 13px; margin: 0; }
 /* Diagrama por ramas: cada nivel se abre en un recuadro centrado; la ruta de arriba vuelve atrás */
 .odrill { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.odnav { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 0; background: var(--paper); font-size: 14px; }
-.odcr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0; }
-.odcr button { all: unset; cursor: pointer; color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; padding: 4px 0; }
-.odcr button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
-.odcr b { font-weight: 600; color: var(--ink); }
 .odsep { color: var(--muted); }
-.odup { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--rule2); background: var(--card); color: var(--ink); cursor: pointer; }
-.odup i { width: 9px; height: 9px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateX(2px) rotate(45deg); }
-.odup:hover { border-color: var(--ink2); } .odup:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .odhint { margin: 0; font-size: 13px; color: var(--muted); }
 .odtree { display: flex; flex-direction: column; align-items: center; }
 .odrootn { background: var(--ink); color: var(--paper); border-radius: 999px; padding: 9px 22px; font: 500 18px/1.2 var(--f-serif); text-align: center; outline: none; }
@@ -33,9 +25,12 @@
 .odgo { margin-top: auto; padding-top: 4px; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--link); }
 .odgo i, .odkids i { width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
 .odpanel { border: 1px solid var(--ink2); border-radius: 14px; background: var(--card); overflow: hidden; box-shadow: 0 10px 32px rgba(0,0,0,.12); }
-.odph { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid rgba(var(--ink-rgb),.35); }
-.odph h4 { margin: 0; font: 500 24px/1.15 var(--f-serif); outline: none; text-wrap: balance; }
-.odph small { font-size: 13px; color: var(--ink2); white-space: nowrap; }
+.odph { padding: 14px 18px; border-bottom: 1px solid rgba(var(--ink-rgb),.35); }
+.odcr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; font: 500 24px/1.2 var(--f-serif); }
+.odcr button { all: unset; cursor: pointer; color: var(--ink2); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.odcr button:hover { color: var(--ink); } .odcr button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.odcr .odsep { color: var(--ink2); }
+.odph h4 { margin: 0; font: inherit; color: var(--ink); outline: none; text-wrap: balance; }
 .odpb { padding: 18px; display: flex; flex-direction: column; align-items: stretch; }
 .odhead { display: flex; justify-content: center; padding-bottom: 20px; position: relative; }
 .odhead::after { content: ""; position: absolute; left: 50%; bottom: 0; height: 20px; border-left: 2px solid var(--ink2); }
@@ -81,8 +76,7 @@
   .odbrs { gap: 8px; margin-top: 28px; } .odbrs::before { top: -14px; } .odtree .odrootn + .odbrs::after { top: -28px; height: 14px; } .odbr::before { top: -15px; height: 14px; }
   .odbr { min-height: 0; aspect-ratio: 3 / 4; padding: 10px 6px; border-radius: 12px; }
   .odbt { font-size: 18px; line-height: 1.2; }
-  .odcr .odsep:nth-last-child(2), .odcr b[aria-current] { display: none; }
-  .odpb { padding: 12px; } .odph { padding: 12px 14px; } .odph h4 { font-size: 21px; }
+  .odpb { padding: 12px; } .odph { padding: 12px 14px; } .odcr { font-size: 20px; }
   .odgrid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
   .odgrid.odgs4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .odgt { font-size: 17px; } .odgrp { padding: 12px; }
@@ -171,11 +165,6 @@
 @media (max-width: 760px) { .osheet { align-items: flex-end; } .osheet .osbox { width: 100%; height: 100vh; height: 100dvh; border-width: 0; border-radius: 0; transform: translateY(100%); } .osheet .oxb { padding-inline: 14px; } .osheet .oxh { padding: 10px 12px; } .osheet .oxb h2 { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { .osheet .osbox, .osbg { transition: none; } }
 
-.ostats { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
-.ost { border: 1px solid var(--rule); background: var(--card); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ost .l { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.ost b { font-family: var(--f-serif); font-size: 26px; font-weight: 500; line-height: 1.15; }
-.ost small { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .otools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .otools .search { width: 250px; }
 .omatch, .ohow { font-size: 12.5px; color: var(--muted); }

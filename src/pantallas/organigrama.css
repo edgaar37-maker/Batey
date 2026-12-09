@@ -47,7 +47,6 @@
 .odmain:hover { background: rgba(255,255,255,.35); }
 .odent .olt b { font-size: 14.5px; line-height: 1.3; font-weight: 600; }
 .odent .olt small { font-size: 12.5px; color: var(--t-3C4350, #3C4350); }
-.odent .olcf { margin-left: 0; display: flex; margin-top: 4px; white-space: normal; }
 .odgrp { all: unset; box-sizing: border-box; color: var(--ink); display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--ink); border-radius: 8px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
 .odgrp.c-gob { background: #B7DDE8; } .odgrp.c-dep { background: #D8D8D8; border-width: 2px; } .odgrp.c-agy { background: #FFFFCC; } .odgrp.c-corp { background: #FBD7BB; }
 .odgrp:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.16); }

@@ -170,7 +170,11 @@
         Array.prototype.forEach.call(bs, function (b) {
           if (b.hasAttribute("data-fud")) return; b.setAttribute("data-fud", "");
           var w = worst(b.dataset.olo), t = b.querySelector(".olt b"); if (!w || !t) return;
-          t.insertAdjacentHTML("beforeend", ' <i class="fu-dot fu-' + w.c + ' oldot" role="img" aria-label="' + esc(tt("fuListDot", { n: w.n, s: tt("fu_" + w.c) })) + '" title="' + esc(tt("fuListDot", { n: w.n, s: tt("fu_" + w.c) })) + '"></i>');
+          var dot = '<i class="fu-dot fu-' + w.c + ' oldot" role="img" aria-label="' + esc(tt("fuListDot", { n: w.n, s: tt("fu_" + w.c) })) + '" title="' + esc(tt("fuListDot", { n: w.n, s: tt("fu_" + w.c) })) + '"></i>';
+          // El punto va pegado a la última palabra del nombre: nunca queda solo en una línea
+          var tn = t.lastChild, m = tn && tn.nodeType === 3 && /^([\s\S]*?)(\S+)\s*$/.exec(tn.nodeValue);
+          if (m) { tn.nodeValue = m[1]; t.insertAdjacentHTML("beforeend", '<span class="oldotw">' + esc(m[2]) + ' ' + dot + '</span>'); }
+          else t.insertAdjacentHTML("beforeend", ' ' + dot);
         });
       }, function () {});
     }

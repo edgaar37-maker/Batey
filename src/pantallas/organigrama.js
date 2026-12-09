@@ -26,9 +26,7 @@
     function kidsOf(id) { return N.filter(function (n) { return n.par === id; }); }
     function col(n) { var k = kidsOf(n.id); return '<div class="dcol">' + bx(n) + (k.length ? '<div class="kids">' + k.map(function (x) { return bx(x); }).join("") + '</div>' : '') + '</div>'; }
     function list(s) { return inSec(s).map(function (n) { return bx(n); }).join(""); }
-    var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><p class="eyebrow">' + esc(tt("orgEyebrow")) + '</p><h3 class="ig-title">' + esc(tt("orgTitle2")) + '</h3></div><button type="button" class="btn sm" data-fubox="" title="' + esc(tt("fuEntSub")) + '">' + esc(tt("fuEntBtn")) + '</button></div>';
-    h += '<div class="ostats"><div class="ost"><span class="l">' + esc(tt("orgStatBud")) + '</span><b>' + money(O.total[2]) + '</b><small>' + esc(tt("orgStatBudSub", { p: money(O.total[1]), c: pctTxt(O.total[2], O.total[1]) })) + '</small></div>' +
-      '<div class="ost"><span class="l">' + esc(tt("orgStatEmp")) + '</span><b>' + fmtN(sec.total) + '</b><small>' + esc(tt("orgStatEmpSub", { a: fmtN(sec.depts), b: fmtN(sec.corps), c: fmtN(sec.munis), d: fmtN(sec.judicial), e: fmtN(sec.legislative) })) + '. ' + esc(tt("orgStatEmpNote")) + '</small></div></div>';
+    var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><p class="eyebrow">' + esc(tt("orgEyebrow")) + '</p><h3 class="ig-title">' + esc(tt("orgTitle2")) + '</h3></div></div>';
     if (ORG.bud || ORG.debt) h += '<p class="ohow">' + (ORG.bud ? esc(tt("orgBarNote")) : '') + (ORG.debt ? ' ' + esc(tt("orgDebOn")) : '') + '</p>';
     if (!ORG.view) { var hp = odFromHash(); ORG.view = hp ? "chart" : "list"; if (hp) OD.path = hp; }
     var ico = { list: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="5" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="4" cy="15" r="1.6"/><path d="M8 5h9M8 10h9M8 15h9"/></svg>',
@@ -229,15 +227,15 @@
     return '<button type="button" class="odgrp c-' + OD_CAT[key] + '" data-odgo="' + esc(path) + '"><span class="odgt">' + esc(odTitle(key)) + '</span>' +
       '<span class="odgn">' + esc(odN(cnt)) + '</span><span class="odgs">' + esc(sub) + '</span>' + (extra || '') + '<span class="odgo">' + esc(tt("odOpen")) + '<i aria-hidden="true"></i></span></button>';
   }
-  function odNav(p) {
-    var s = '<nav class="odnav" aria-label="' + esc(tt("odNav")) + '">';
-    if (p.length) s += '<button type="button" class="odup" data-odgo="' + esc(p.slice(0, -1).join("/")) + '" aria-label="' + esc(tt("odBack")) + '" title="' + esc(tt("odBack")) + '"><i aria-hidden="true"></i></button>';
-    var c = [p.length ? '<button type="button" data-odgo="">' + esc(tt("odRoot")) + '</button>' : '<b>' + esc(tt("odRoot")) + '</b>'];
-    p.forEach(function (k, i) { c.push(i === p.length - 1 ? '<b aria-current="location">' + esc(odTitle(k)) + '</b>' : '<button type="button" data-odgo="' + esc(p.slice(0, i + 1).join("/")) + '">' + esc(odTitle(k)) + '</button>'); });
-    return s + '<span class="odcr">' + c.join('<span class="odsep" aria-hidden="true">›</span>') + '</span></nav>';
+  // Barra de título del recuadro: la ruta desde la rama; cada parte anterior vuelve a su nivel.
+  function odTrail(p) {
+    var c = p.map(function (k, i) {
+      return i === p.length - 1 ? '<h4 aria-current="location">' + esc(odTitle(k)) + '</h4>' : '<button type="button" data-odgo="' + esc(p.slice(0, i + 1).join("/")) + '">' + esc(odTitle(k)) + '</button>';
+    });
+    return '<nav class="odcr" aria-label="' + esc(tt("odNav")) + '">' + c.join('<span class="odsep" aria-hidden="true">›</span>') + '</nav>';
   }
   function odStage(p) {
-    var s = p.length ? odNav(p) : '';
+    var s = '';
     if (!p.length) {
       s += '<p class="odhint">' + esc(tt("odHint")) + '</p><div class="odtree"><div class="odrootn">' + esc(tt("odRoot")) + '</div><div class="odbrs">';
       OD_BR.forEach(function (br) {
@@ -245,9 +243,8 @@
       });
       return s + '</div></div>';
     }
-    var key = p[p.length - 1], cat = orgNodes()[key] ? orgNodes()[key].cat : OD_CAT[key], cnt, body = "";
+    var key = p[p.length - 1], cat = orgNodes()[key] ? orgNodes()[key].cat : OD_CAT[key], body = "";
     if (p.length === 1 && p[0] === "exe") {
-      cnt = odBrCount("exe");
       body += '<div class="odhead">' + odEnt(orgNodes().gob, p, true) + '</div><div class="odgrid odgs4 odlink">';
       OD_G.forEach(function (g) {
         var l = odList("exe", g), c = odCount(l);
@@ -256,14 +253,12 @@
       body += '</div>';
     } else if (p.length === 3) {
       var par = orgNodes()[key], ks = orgKids()[key] || [];
-      cnt = ks.length + 1;
       body += '<div class="odhead">' + odEnt(par, p.slice(0, 2), true) + '</div><div class="odgrid odlink">' + ks.map(function (n) { return odEnt(n, p); }).join("") + '</div>';
     } else {
       var l = p[0] === "exe" ? odList("exe", key) : odList(key);
-      cnt = odCount(l);
       body += '<div class="odgrid">' + l.map(function (n) { return odEnt(n, p); }).join("") + '</div>';
     }
-    return s + '<section class="odpanel c-' + cat + '" aria-label="' + esc(odTitle(key)) + '"><header class="odph"><h4>' + esc(odTitle(key)) + '</h4><small>' + esc(odN(cnt)) + '</small></header><div class="odpb">' + body + '</div></section>';
+    return s + '<section class="odpanel c-' + cat + '" aria-label="' + esc(odTitle(key)) + '"><header class="odph">' + odTrail(p) + '</header><div class="odpb">' + body + '</div></section>';
   }
   function odReduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
   // Pinta el nivel nuevo. Al bajar, el recuadro tocado se expande hasta ser la vista de su contenido; al subir,

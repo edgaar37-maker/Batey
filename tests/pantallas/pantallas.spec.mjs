@@ -21,8 +21,9 @@ test.describe("Pestañas", () => {
   test("Estructura", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "eco");
-    await expect(page.getByText("$33,581 millones").first()).toBeVisible();
     await expect(page.locator('[data-oview="list"]')).toBeVisible();
+    // Sin botón «Fuentes de datos» ni recuadros de presupuesto y puestos en el encabezado
+    await expect(page.locator(".ostats, #orgchart .ig-head [data-fubox]")).toHaveCount(0);
     await expect(page.locator("button.olgh").first()).toBeVisible();
     await expect(page.locator("#ecoOpen")).toBeVisible();
   });
@@ -136,7 +137,9 @@ test.describe("Estructura", () => {
     await expect(page).toHaveURL(/#estructura\/diagrama\/exe$/);
     await expect(page.locator(".odgrp")).toHaveCount(4);
     await page.locator('.odgrp[data-odgo="exe/dep"]').click();
-    await expect(page.locator(".odnav")).toContainText("Departamentos");
+    // La ruta es la barra de título del recuadro, sin conteo ni fila aparte
+    await expect(page.locator(".odpanel .odph .odcr")).toHaveText(/Rama Ejecutiva\s*›\s*Departamentos/);
+    await expect(page.locator(".odnav, .odup, .odph small")).toHaveCount(0);
     await page.locator(".odkids").first().click();
     await expect(page).toHaveURL(/#estructura\/diagrama\/exe\/dep\/[^/]+$/);
     await expect(page.locator(".odhead .odent")).toHaveCount(1);
@@ -144,8 +147,8 @@ test.describe("Estructura", () => {
     await page.goBack();
     await expect(page).toHaveURL(/#estructura\/diagrama\/exe\/dep$/);
     await expect(page.locator(".odpanel .odph h4")).toHaveText("Departamentos");
-    // La ruta de arriba también sube
-    await page.locator('.odcr [data-odgo="exe"]').click();
+    // Cada parte de la ruta vuelve a su nivel
+    await page.locator('.odph .odcr [data-odgo="exe"]').click();
     await expect(page.locator(".odgrp")).toHaveCount(4);
     // Tocar una entidad abre su ficha
     const ent = page.locator('.odent[data-odid="gob"] .odmain');

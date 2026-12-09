@@ -28,7 +28,7 @@
     function list(s) { return inSec(s).map(function (n) { return bx(n); }).join(""); }
     var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><p class="eyebrow">' + esc(tt("orgEyebrow")) + '</p><h3 class="ig-title">' + esc(tt("orgTitle2")) + '</h3></div></div>';
     if (ORG.bud || ORG.debt) h += '<p class="ohow">' + (ORG.bud ? esc(tt("orgBarNote")) : '') + (ORG.debt ? ' ' + esc(tt("orgDebOn")) : '') + '</p>';
-    if (!ORG.view) { var hp = odFromHash(); ORG.view = hp ? "chart" : "list"; if (hp) OD.path = hp; }
+    if (!ORG.view) { var hp = odFromHash(); ORG.view = "chart"; if (hp) OD.path = hp; }
     var ico = { list: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="5" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="4" cy="15" r="1.6"/><path d="M8 5h9M8 10h9M8 15h9"/></svg>',
       chart: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="6" height="4.5" rx="1"/><rect x="1.5" y="13.5" width="6" height="4.5" rx="1"/><rect x="12.5" y="13.5" width="6" height="4.5" rx="1"/><path d="M10 6.5v3.5M4.5 13.5V10h11v3.5"/></svg>' };
     function vb(v, k) { return '<button class="tab oicon" type="button" data-oview="' + v + '" aria-pressed="' + (ORG.view === v) + '" aria-label="' + esc(tt(k)) + '" title="' + esc(tt(k)) + '">' + ico[v] + '</button>'; }
@@ -195,12 +195,10 @@
   // Ruta en la dirección: #estructura/diagrama[/<rama>[/<grupo>[/<entidad con adscritas>]]]; el botón de atrás vuelve un nivel.
   Object.assign(UI.es, { odRoot: "Gobierno de Puerto Rico", odBr_leg: "Rama Legislativa", odBr_exe: "Rama Ejecutiva", odBr_jud: "Rama Judicial",
     odG_gofc: "Oficinas de la Gobernación", odG_dep: "Departamentos", odG_ind: "Agencias", odG_corp: "Corporaciones públicas",
-    odGS_gofc: "Oficinas adscritas a La Fortaleza", odGS_dep: "{n} departamentos y {k} entidades adscritas", odGS_ind: "Agencias, comisiones y oficinas independientes", odGS_corp: "Corporaciones y autoridades públicas",
-    odN: "{n} entidades", odN1: "1 entidad", odKids: "{n} adscritas", odKids1: "1 adscrita", odBack: "Subir un nivel", odNav: "Ruta en el diagrama", odOpen: "Ver contenido", odHint: "Toque una rama para ver lo que contiene. Toque una entidad para abrir su ficha." });
+    odN: "{n} entidades", odN1: "1 entidad", odKids: "{n} adscritas", odKids1: "1 adscrita", odNav: "Ruta en el diagrama", odRootS: "Gobierno", odHint: "Toque un recuadro para ver lo que contiene. Una entidad sin adscritas abre su ficha." });
   Object.assign(UI.en, { odRoot: "Government of Puerto Rico", odBr_leg: "Legislative Branch", odBr_exe: "Executive Branch", odBr_jud: "Judicial Branch",
     odG_gofc: "Governor's offices", odG_dep: "Departments", odG_ind: "Agencies", odG_corp: "Public corporations",
-    odGS_gofc: "Offices attached to La Fortaleza", odGS_dep: "{n} departments and {k} attached entities", odGS_ind: "Independent agencies, commissions and offices", odGS_corp: "Public corporations and authorities",
-    odN: "{n} entities", odN1: "1 entity", odKids: "{n} attached", odKids1: "1 attached", odBack: "Up one level", odNav: "Path in the chart", odOpen: "See contents", odHint: "Tap a branch to see what it holds. Tap an entity to open its profile." });
+    odN: "{n} entities", odN1: "1 entity", odKids: "{n} attached", odKids1: "1 attached", odNav: "Path in the chart", odRootS: "Government", odHint: "Tap a box to see what it holds. An entity with nothing attached opens its profile." });
   var OD = { path: [], stack: null }, orgKidsIdx = null;
   var OD_BR = ["leg", "exe", "jud"], OD_G = ["gofc", "dep", "ind", "corp"], OD_CAT = { leg: "leg", exe: "gob", jud: "jud", gofc: "gob", dep: "dep", ind: "agy", corp: "corp" };
   function orgKids() { if (!orgKidsIdx) { orgKidsIdx = {}; D.org.nodes.forEach(function (n) { if (n.par) (orgKidsIdx[n.par] = orgKidsIdx[n.par] || []).push(n); }); } return orgKidsIdx; }
@@ -224,22 +222,23 @@
   function odFromHash() { var m = /^#estructura\/diagrama(?:\/(.*))?$/.exec(location.hash); return m ? odValid((m[1] || "").split("/").filter(Boolean).map(decodeURIComponent)) : null; }
   function odHash(p) { return "#estructura/diagrama" + (p.length ? "/" + p.join("/") : ""); }
   function odTitle(k) { return orgNodes()[k] ? oname(orgNodes()[k]) : tt(OD_BR.indexOf(k) >= 0 ? "odBr_" + k : "odG_" + k); }
-  // Una entidad: tocarla abre su ficha (data-olo, la misma hoja de la lista); si tiene adscritas, un botón aparte las abre
+  // Una entidad: tocarla abre su ficha (data-olo, la misma hoja de la lista). Si tiene adscritas, tocarla expande
+  // el recuadro hasta mostrarlas (data-odgo, que se atiende antes que data-olo); su ficha se abre desde ese nivel.
   function odEnt(n, path, big) {
-    var h = n.head, ks = orgKids()[n.id] || [], go = path.concat(n.id).join("/");
-    return '<div class="odent c-' + n.cat + (n.ro ? ' ro' : '') + (big ? ' big' : '') + '" data-odid="' + n.id + '"><button type="button" class="odmain" data-olo="' + n.id + '"><span class="olt"><b>' + esc(oname(n)) + (h ? '' : confTag(n)) + '</b>' +
-      (h ? '<small>' + esc(h.name) + '</small>' : '') + '</span></button>' +
-      (ks.length && !big ? '<button type="button" class="odkids" data-odgo="' + esc(go) + '">' + esc(tt(ks.length === 1 ? "odKids1" : "odKids", { n: ks.length })) + '<i aria-hidden="true"></i></button>' : '') + '</div>';
+    var h = n.head, ks = big ? [] : orgKids()[n.id] || [], go = path.concat(n.id).join("/");
+    return '<div class="odent c-' + n.cat + (n.ro ? ' ro' : '') + (big ? ' big' : '') + (ks.length ? ' odhas" data-odk="' + n.id : '') + '" data-odid="' + n.id + '"><button type="button" class="odmain" data-olo="' + n.id + '"' + (ks.length ? ' data-odgo="' + esc(go) + '"' : '') + '><span class="olt"><b>' + esc(oname(n)) + (h ? '' : confTag(n)) + '</b>' +
+      (h ? '<small>' + esc(h.name) + '</small>' : '') + '</span>' +
+      (ks.length ? '<span class="odgn">' + esc(tt(ks.length === 1 ? "odKids1" : "odKids", { n: ks.length })) + '</span>' : '') + '</button></div>';
   }
-  function odGroupCard(key, sub, cnt, path, extra) {
-    return '<button type="button" class="odgrp c-' + OD_CAT[key] + '" data-odgo="' + esc(path) + '"><span class="odgt">' + esc(odTitle(key)) + '</span>' +
-      '<span class="odgn">' + esc(odN(cnt)) + '</span><span class="odgs">' + esc(sub) + '</span>' + (extra || '') + '<span class="odgo">' + esc(tt("odOpen")) + '<i aria-hidden="true"></i></span></button>';
+  function odGroupCard(key, cnt, path) {
+    return '<button type="button" class="odgrp c-' + OD_CAT[key] + '" data-odgo="' + esc(path) + '" data-odk="' + key + '"><span class="odgt">' + esc(odTitle(key)) + '</span>' +
+      '<span class="odgn">' + esc(odN(cnt)) + '</span></button>';
   }
   // Barra de título del recuadro: la ruta desde la rama; cada parte anterior vuelve a su nivel.
   function odTrail(p) {
-    var c = p.map(function (k, i) {
+    var c = ['<button type="button" data-odgo="">' + esc(tt("odRootS")) + '</button>'].concat(p.map(function (k, i) {
       return i === p.length - 1 ? '<h4 aria-current="location">' + esc(odTitle(k)) + '</h4>' : '<button type="button" data-odgo="' + esc(p.slice(0, i + 1).join("/")) + '">' + esc(odTitle(k)) + '</button>';
-    });
+    }));
     return '<nav class="odcr" aria-label="' + esc(tt("odNav")) + '">' + c.join('<span class="odsep" aria-hidden="true">›</span>') + '</nav>';
   }
   function odStage(p) {
@@ -256,7 +255,7 @@
       body += '<div class="odhead">' + odEnt(orgNodes().gob, p, true) + '</div><div class="odgrid odgs4 odlink">';
       OD_G.forEach(function (g) {
         var l = odList("exe", g), c = odCount(l);
-        body += odGroupCard(g, g === "dep" ? tt("odGS_dep", { n: l.length, k: c - l.length }) : tt("odGS_" + g), c, "exe/" + g);
+        body += odGroupCard(g, c, "exe/" + g);
       });
       body += '</div>';
     } else if (p.length === 3) {

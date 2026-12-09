@@ -2236,7 +2236,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-09: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2250,7 +2250,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-09: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",

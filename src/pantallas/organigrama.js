@@ -284,10 +284,14 @@
     if (odReduced() || !sel) { render(); return; }
     var a = pick(!down);
     if (document.startViewTransition && a) {
-      a.style.viewTransitionName = "odx";
-      document.documentElement.classList.add(down ? "odvt-in" : "odvt-out");
-      var t = document.startViewTransition(function () { render(); var b = pick(down); if (b) b.style.viewTransitionName = "odx"; });
-      t.finished.finally(function () { document.documentElement.classList.remove("odvt-in", "odvt-out"); var b = el.querySelector('[style*="view-transition-name"]'); if (b) b.style.viewTransitionName = ""; });
+      // El recuadro que crece es un fondo sólido del color de la caja pequeña; el contenido no se estira:
+      // el de antes se desvanece al empezar y el nuevo aparece cuando ya casi ocupa su lugar
+      var de = document.documentElement;
+      function paint(x) { var cs = getComputedStyle(x); de.style.setProperty("--odx-bg", cs.backgroundColor); de.style.setProperty("--odx-bd", cs.borderTopColor); }
+      a.style.viewTransitionName = "odx"; if (down) paint(a);
+      de.classList.add(down ? "odvt-in" : "odvt-out");
+      var t = document.startViewTransition(function () { render(); var b = pick(down); if (b) { b.style.viewTransitionName = "odx"; if (!down) paint(b); } });
+      t.finished.finally(function () { de.classList.remove("odvt-in", "odvt-out"); de.style.removeProperty("--odx-bg"); de.style.removeProperty("--odx-bd"); var b = el.querySelector('[style*="view-transition-name"]'); if (b) b.style.viewTransitionName = ""; });
       return;
     }
     var r0 = a ? a.getBoundingClientRect() : null;
@@ -298,7 +302,7 @@
     b.style.transform = "translate(" + (r0.left - r1.left) + "px," + (r0.top - r1.top) + "px) scale(" + r0.width / r1.width + "," + r0.height / r1.height + ")";
     b.classList.add("odgrow"); b.getBoundingClientRect();
     requestAnimationFrame(function () { b.classList.add("on"); b.style.transform = ""; });
-    setTimeout(function () { b.classList.remove("odgrow", "on"); b.style.transformOrigin = ""; }, 480);
+    setTimeout(function () { b.classList.remove("odgrow", "on"); b.style.transformOrigin = ""; }, 700);
   }
   function odGo(ps) {
     var p = odValid(String(ps).split("/").filter(Boolean)), h = odHash(p);

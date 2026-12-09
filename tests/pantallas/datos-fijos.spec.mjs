@@ -35,6 +35,25 @@ test.describe("Leyes", () => {
     await expect(p.locator(".bq-m")).toHaveCount(1);
   });
 
+  test("La búsqueda encuentra una medida y una orden ejecutiva en la base", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    const p = page.locator("#bqP");
+    await page.fill("#bqQ", "licencias post-parto");
+    const m = p.locator(".bq-m", { hasText: "P. del S. 1050" });
+    await expect(m).toContainText("En comisión");
+    await m.click();
+    // Abre la ficha de su primer autor en «Medidas presentadas», filtrada por su número
+    await expect(ficha(page)).toContainText("Roxanna I. Soto Aguilú");
+    await expect(ficha(page).locator("#senFlQ")).toHaveValue("P. del S. 1050");
+    await expect(ficha(page).locator("#senFlL li")).toHaveCount(1);
+    await page.locator("[data-senx]").click();
+    await page.fill("#bqQ", "congelacion de precios");
+    const o = p.locator(".bq-m", { hasText: "OE-2026-056" });
+    await expect(o).toContainText("Orden ejecutiva");
+    await o.click();
+    await expect(ficha(page)).toContainText("Jenniffer");
+  });
+
   test("Votación sin votos individuales legibles", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
     await page.fill("#lawQ", "3-2025");

@@ -8,6 +8,9 @@ import { test as base, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const FIJOS = JSON.parse(readFileSync(new URL("./datos-fijos/supabase.json", import.meta.url), "utf8"));
+// Respuestas de la función buscar (medidas y órdenes ejecutivas) para dos búsquedas, tal como
+// las da la migración *_busqueda_texto.sql sobre los datos de las migraciones (PGlite).
+const BUSQ = JSON.parse(readFileSync(new URL("./datos-fijos/busqueda.json", import.meta.url), "utf8"));
 const PDF = readFileSync(new URL("./datos-fijos/documento.pdf", import.meta.url));
 const json = (cuerpo) => ({ status: 200, contentType: "application/json", body: JSON.stringify(cuerpo) });
 const sinLey = ({ _ley, ...r }) => r;
@@ -31,6 +34,7 @@ function supabaseFalso(url) {
       return json(url.searchParams.get("offset") === "0" ? filas : []);
     }
   }
+  if (tabla === "rpc/buscar") return json(BUSQ[url.searchParams.get("q")] || []);
   if (tabla === "roll_call_votes") return json(FIJOS.votosDe[(q("people.full_name")[0] || "").replace(/^eq\./, "")] || []);
   if (tabla === "legislative_events") return json(FIJOS.calendario.eventos.filter((e) => e.starts_on >= q("starts_on")[0].replace(/^gte\./, "")));
   if (tabla === "session_documents") return json(FIJOS.calendario.documentos.filter((d) => d.session_on >= q("session_on")[0].replace(/^gte\./, "")));

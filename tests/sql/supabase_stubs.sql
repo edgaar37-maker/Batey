@@ -9,6 +9,10 @@ grant usage on schema public to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated;
 alter default privileges in schema public grant all on sequences to anon, authenticated;
 
+-- Supabase instala las extensiones en el esquema «extensions»
+create schema if not exists extensions;
+grant usage on schema extensions to anon, authenticated;
+
 create schema auth;
 grant usage on schema auth to anon, authenticated;
 create table auth.users (

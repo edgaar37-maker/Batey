@@ -10,20 +10,22 @@
       audQ: "Número, entidad o tema", audKL: "Tipo de informe", audKAll: "Todos los tipos",
       audCount: "{n} informes", audCountQ: "{m} de {n} informes", audN: "Informe {n}", audPub: "publicado el {d}", audPubT: "publicado: «{d}» (así en la OCPR)", audPer: "periodo auditado: {a} a {b}",
       audView: "Ver el informe", audOrig: "Ver en la OCPR", audMore: "Ver {n} más", audNone: "Ningún informe coincide con la búsqueda.",
-      audLoading: "Cargando los informes…", audFail: "No se pudieron cargar los informes. Intente de nuevo más tarde.", audSrc: "Fuente: {a}. El título, el tipo y la entidad van tal como los escribe la OCPR. Los publicados desde 2025 tienen copia exacta en Borinquen; los anteriores abren el PDF de la OCPR.", audSrcA: "búsqueda de informes de la Oficina del Contralor",
+      audLoading: "Cargando los informes…", audFail: "No se pudieron cargar los informes. Intente de nuevo más tarde.", audSrc: "Fuente: {a}. El título, el tipo y la entidad van tal como los escribe la OCPR. Los publicados desde 2025 tienen copia exacta en Borinquen; los anteriores abren el PDF de la OCPR.", audSrcA: "búsqueda de informes de la Oficina del Contralor", audCon: "Los contratos del gobierno no se copian en Borinquen: se consultan en el registro oficial de la Oficina del Contralor.", audConB: "Registro de contratos (OCPR)",
       audH: "Auditorías del Contralor", audSum: "{n} informes de la Oficina del Contralor sobre esta entidad; el más reciente, publicado el {d}.", audSum1: "1 informe de la Oficina del Contralor sobre esta entidad, publicado el {d}." });
     Object.assign(UI.en, { audEyebrow: "Audits", audTitle: "Comptroller reports", audSub: "Every audit or investigation report published by the Office of the Comptroller, with the audited entity and its official document. Search by number, entity or topic.",
       audQ: "Number, entity or topic", audKL: "Report type", audKAll: "All types",
       audCount: "{n} reports", audCountQ: "{m} of {n} reports", audN: "Report {n}", audPub: "published {d}", audPubT: "published: “{d}” (as written by the OCPR)", audPer: "audited period: {a} to {b}",
       audView: "View the report", audOrig: "View at the OCPR", audMore: "Show {n} more", audNone: "No reports match the search.",
-      audLoading: "Loading the reports…", audFail: "The reports could not be loaded. Try again later.", audSrc: "Source: {a}. Titles, types and entities (in Spanish) are as written by the OCPR. Those published since 2025 have an exact copy in Borinquen; older ones open the OCPR's PDF.", audSrcA: "Office of the Comptroller report search",
+      audLoading: "Loading the reports…", audFail: "The reports could not be loaded. Try again later.", audSrc: "Source: {a}. Titles, types and entities (in Spanish) are as written by the OCPR. Those published since 2025 have an exact copy in Borinquen; older ones open the OCPR's PDF.", audSrcA: "Office of the Comptroller report search", audCon: "Government contracts are not copied into Borinquen: they are looked up in the Office of the Comptroller's official registry.", audConB: "Contract registry (OCPR)",
       audH: "Comptroller audits", audSum: "{n} Office of the Comptroller reports on this entity; the latest published {d}.", audSum1: "1 Office of the Comptroller report on this entity, published {d}." });
-    var PAGE = 20, SRC = ((D.rulesSources || {}).audits || [])[0] || null, KINDS = ["all", "REGULAR", "INVESTIGACIONES", "ESPECIAL"];
+    var PAGE = 20, SRC = ((D.rulesSources || {}).audits || [])[0] || null, CON = ((D.rulesSources || {}).audits || [])[1] || null, KINDS = ["all", "REGULAR", "INVESTIGACIONES", "ESPECIAL"];
     var box = document.getElementById("audentry");
     var G = { q: "", k: "all", shown: false, rows: [], total: null, all: null, err: false, seq: 0 };
     function api(o) { return window.BateySupabase && BateySupabase.audits ? BateySupabase.audits(o) : Promise.reject(new Error("sin datos")); }
     function kLbl(k) { return k === "all" ? tt("audKAll") : k.charAt(0) + k.slice(1).toLowerCase(); }
     function src() { return SRC ? '<p class="note">' + tt("audSrc", { a: fuA(SRC.u, esc(tt("audSrcA")), esc(SRC.t)) }) + '</p>' : ''; }
+    // Registro de contratos: solo enlace al registro oficial (decidido por el dueño el 8 dic. 2026: es mucha data para copiarla)
+    function con() { return CON ? '<p class="note">' + esc(tt("audCon")) + '</p><p class="docb"><a class="btn sm" href="' + esc(CON.u) + '" target="_blank" rel="noopener">' + esc(tt("audConB")) + ' &#8599;</a></p>' : ''; }
     function row(r, inSheet) {
       var k = r.doc ? DOCV.push(r.doc) - 1 : -1;
       var en = r.org && !inSheet ? '<button type="button" data-regorg="' + esc(r.org) + '">' + esc(r.entity) + '</button>' : esc(r.entity);
@@ -41,7 +43,7 @@
       box.innerHTML = '<div><p class="eyebrow">' + esc(tt("audEyebrow")) + '</p><h3 id="audT">' + esc(tt("audTitle")) + '</h3><p class="note">' + esc(tt("audSub")) + '</p></div>' +
         '<form class="regf" id="audFind" role="search"><label class="sr" for="audQ">' + esc(tt("audQ")) + '</label><input id="audQ" class="search" type="search" autocomplete="off" placeholder="' + esc(tt("audQ")) + '" value="' + esc(G.q) + '">' +
         '<label class="sr" for="audK">' + esc(tt("audKL")) + '</label><select id="audK">' + KINDS.map(function (k) { return '<option value="' + k + '"' + (G.k === k ? ' selected' : '') + '>' + esc(kLbl(k)) + '</option>'; }).join("") + '</select>' +
-        '<button class="btn primary" type="submit">' + esc(tt("lawsGo")) + '</button></form><div class="lawlist" id="audList" aria-live="polite"></div>' + src();
+        '<button class="btn primary" type="submit">' + esc(tt("lawsGo")) + '</button></form><div class="lawlist" id="audList" aria-live="polite"></div>' + con() + src();
       list();
     }
     function list() {

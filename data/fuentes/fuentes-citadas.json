@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-05",
+ "generado": "2026-12-09",
  "secciones": {
   "org": "estructura/organigrama",
   "cabinet": "estructura/gabinete",
@@ -1419,6 +1419,17 @@
    ]
   },
   {
+   "id": "cita-19tyltf",
+   "url": "https://consultacontratos.ocpr.gov.pr/",
+   "url_citada": "https://consultacontratos.ocpr.gov.pr/",
+   "titulo": "Oficina del Contralor: registro de contratos del gobierno",
+   "entidad": "contr",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/auditorias"
+   ]
+  },
+  {
    "id": "cita-b3t5cl",
    "url": "https://www.everycrsreport.com/reports/IN11858.html",
    "url_citada": "https://www.everycrsreport.com/reports/IN11858.html",
@@ -1631,7 +1642,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-1awr0i3",
@@ -1810,7 +1822,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-19x7nev",
@@ -1823,7 +1836,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-14gd759",
@@ -2221,7 +2235,8 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-09: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2234,7 +2249,8 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-09: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -3797,10 +3813,11 @@
    "id": "cita-ilzsl0",
    "url": "https://sutra.oslpr.org/medidas/160432",
    "url_citada": "https://sutra.oslpr.org/medidas/160432",
-   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1120",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1120 (Ley 239-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -5929,10 +5946,11 @@
    "id": "cita-1ce7m72",
    "url": "https://sutra.oslpr.org/medidas/161446",
    "url_citada": "https://sutra.oslpr.org/medidas/161446",
-   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1298",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1298 (Ley 247-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -7104,10 +7122,11 @@
    "id": "cita-aumojj",
    "url": "https://sutra.oslpr.org/medidas/161966",
    "url_citada": "https://sutra.oslpr.org/medidas/161966",
-   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1393",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1393 (Ley 248-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -7148,10 +7167,11 @@
    "id": "cita-8mmphs",
    "url": "https://sutra.oslpr.org/medidas/161970",
    "url_citada": "https://sutra.oslpr.org/medidas/161970",
-   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1397",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1397 (Ley 249-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -7260,6 +7280,17 @@
    "url": "https://sutra.oslpr.org/medidas/162015",
    "url_citada": "https://sutra.oslpr.org/medidas/162015",
    "titulo": "Ficha de la medida en SUTRA: P. de la C. 1405",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-7yry4c",
+   "url": "https://sutra.oslpr.org/medidas/162016",
+   "url_citada": "https://sutra.oslpr.org/medidas/162016",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 1406",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -13007,6 +13038,17 @@
    ]
   },
   {
+   "id": "cita-1n2uhkc",
+   "url": "https://sutra.oslpr.org/medidas/154350",
+   "url_citada": "https://sutra.oslpr.org/medidas/154350",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 429",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
    "id": "cita-cwtotd",
    "url": "https://sutra.oslpr.org/medidas/152548",
    "url_citada": "https://sutra.oslpr.org/medidas/152548",
@@ -13124,6 +13166,17 @@
    "url": "https://sutra.oslpr.org/medidas/154434",
    "url_citada": "https://sutra.oslpr.org/medidas/154434",
    "titulo": "Ficha de la medida en SUTRA: P. de la C. 439",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-cmu34e",
+   "url": "https://sutra.oslpr.org/medidas/152549",
+   "url_citada": "https://sutra.oslpr.org/medidas/152549",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 44",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -13317,6 +13370,17 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/leyes",
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-lhsche",
+   "url": "https://sutra.oslpr.org/medidas/154468",
+   "url_citada": "https://sutra.oslpr.org/medidas/154468",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 456",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
     "gobierno/legisladores"
    ]
   },
@@ -13551,6 +13615,17 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/leyes",
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-15h0mr",
+   "url": "https://sutra.oslpr.org/medidas/154742",
+   "url_citada": "https://sutra.oslpr.org/medidas/154742",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 476",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
     "gobierno/legisladores"
    ]
   },
@@ -14671,6 +14746,17 @@
    ]
   },
   {
+   "id": "cita-1r72026",
+   "url": "https://sutra.oslpr.org/medidas/155438",
+   "url_citada": "https://sutra.oslpr.org/medidas/155438",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 567",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
    "id": "cita-1psm0ho",
    "url": "https://sutra.oslpr.org/medidas/155447",
    "url_citada": "https://sutra.oslpr.org/medidas/155447",
@@ -15138,6 +15224,17 @@
    "url": "https://sutra.oslpr.org/medidas/155573",
    "url_citada": "https://sutra.oslpr.org/medidas/155573",
    "titulo": "Ficha de la medida en SUTRA: P. de la C. 604",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-10m0ipd",
+   "url": "https://sutra.oslpr.org/medidas/155574",
+   "url_citada": "https://sutra.oslpr.org/medidas/155574",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 605",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -18321,10 +18418,11 @@
    "id": "cita-9m3qhz",
    "url": "https://sutra.oslpr.org/medidas/158715",
    "url_citada": "https://sutra.oslpr.org/medidas/158715",
-   "titulo": "Ficha de la medida en SUTRA: P. de la C. 871",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 871 (Ley 246-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -18512,10 +18610,11 @@
    "id": "cita-1sw2ja4",
    "url": "https://sutra.oslpr.org/medidas/158831",
    "url_citada": "https://sutra.oslpr.org/medidas/158831",
-   "titulo": "Ficha de la medida en SUTRA: P. de la C. 887",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 887 (Ley 245-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -19201,6 +19300,17 @@
    "url": "https://sutra.oslpr.org/medidas/159153",
    "url_citada": "https://sutra.oslpr.org/medidas/159153",
    "titulo": "Ficha de la medida en SUTRA: P. de la C. 943",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-1d1c2bn",
+   "url": "https://sutra.oslpr.org/medidas/159154",
+   "url_citada": "https://sutra.oslpr.org/medidas/159154",
+   "titulo": "Ficha de la medida en SUTRA: P. de la C. 944",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -23073,10 +23183,11 @@
    "id": "cita-dtzzg5",
    "url": "https://sutra.oslpr.org/medidas/161201",
    "url_citada": "https://sutra.oslpr.org/medidas/161201",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 1259",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1259 (Ley 240-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -23425,10 +23536,11 @@
    "id": "cita-6up7z0",
    "url": "https://sutra.oslpr.org/medidas/161336",
    "url_citada": "https://sutra.oslpr.org/medidas/161336",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 1288",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1288 (Ley 242-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -24948,10 +25060,11 @@
    "id": "cita-ehqx9d",
    "url": "https://sutra.oslpr.org/medidas/161991",
    "url_citada": "https://sutra.oslpr.org/medidas/161991",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 1411",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1411 (Ley 243-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -26658,10 +26771,11 @@
    "id": "cita-1n9cfiz",
    "url": "https://sutra.oslpr.org/medidas/162646",
    "url_citada": "https://sutra.oslpr.org/medidas/162646",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 1551",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1551 (Ley 244-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -37312,10 +37426,11 @@
    "id": "cita-1448s7z",
    "url": "https://sutra.oslpr.org/medidas/159657",
    "url_citada": "https://sutra.oslpr.org/medidas/159657",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 918",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 918 (Ley 241-2026)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -54078,6 +54193,17 @@
    ]
   },
   {
+   "id": "cita-1ydileu",
+   "url": "https://sutra.oslpr.org/medidas/161688",
+   "url_citada": "https://sutra.oslpr.org/medidas/161688",
+   "titulo": "Ficha de la medida en SUTRA: R. de la C. 746",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
    "id": "cita-1yni73t",
    "url": "https://sutra.oslpr.org/medidas/161689",
    "url_citada": "https://sutra.oslpr.org/medidas/161689",
@@ -55457,6 +55583,17 @@
    "url": "https://sutra.oslpr.org/medidas/162857",
    "url_citada": "https://sutra.oslpr.org/medidas/162857",
    "titulo": "Ficha de la medida en SUTRA: R. de la C. 862",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-iw256q",
+   "url": "https://sutra.oslpr.org/medidas/162858",
+   "url_citada": "https://sutra.oslpr.org/medidas/162858",
+   "titulo": "Ficha de la medida en SUTRA: R. de la C. 863",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -70136,7 +70273,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-10b8nt1",
@@ -70149,7 +70287,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-1vtbrjj",
@@ -70162,7 +70301,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-tjyipv",

@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-08T11:17:25Z",
+ "consultado": "2026-12-09T11:57:44Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -9992,10 +9992,10 @@
    "radicada": "2026-10-15",
    "titulo": "Para ordenar a las comisiones de la Región Norte; de Recursos Naturales de la Cámara de Representantes de Puerto Rico, realizar una investigación exhaustiva sobre las gestiones, los programas, las medidas y las estrategias que está llevando a cabo el Gobierno de Puerto Rico, en coordinación con los municipios de Toa Baja y Cataño, para atender el impacto ambiental, ecológico y sobre la seguridad pública ocasionado por la proliferación de especies exóticas invasoras dentro de la jurisdicción del Distrito Representativo Núm. 10; incluyendo, sin limitarse a, caimanes, iguanas verdes, conocidas como gallinas de palo, peces invasores, entre ellos los comúnmente denominados “plecos”, serpientes, monos y cualquier otra especie cuya presencia represente una amenaza para la vida, la salud, la biodiversidad, los recursos naturales y el ambiente; evaluar la efectividad de las iniciativas de prevención, manejo y control implementadas en otros municipios de Puerto Rico; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-10-15"
+    "evento": "Reunión Ejecutiva: Oficina de la comisión",
+    "fecha": "2026-12-06"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-15",
@@ -25190,10 +25190,10 @@
    "radicada": "2026-06-25",
    "titulo": "Para ordenar a la Comisión de Educación de la Cámara de Representantes de Puerto Rico, realizar una investigación exhaustiva sobre el manejo, desperdicio y disposición de alimentos en los comedores escolares del Departamento de Educación de Puerto Rico; evaluar la magnitud de los residuos de comida generados, sus causas, el impacto fiscal y ambiental de dicha problemática, y presentar recomendaciones para maximizar el aprovechamiento de los alimentos adquiridos con fondos públicos.",
    "administracion": null,
-   "eventos": 12,
+   "eventos": 13,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-08-24"
+    "evento": "Vista Pública: Salón de Audiencias #1",
+    "fecha": "2026-12-08"
    },
    "etapa": "aprobada_camara",
    "etapa_fecha": "2026-08-24",

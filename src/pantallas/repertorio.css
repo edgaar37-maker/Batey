@@ -36,3 +36,13 @@
 .fu-files li { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-top: 1px solid var(--rule); } .fu-files small { color: var(--muted); }
 .fu-files small.fu-warn { color: var(--ink); border-left: 3px solid var(--fu-amarillo); padding-left: 6px; }
 .fu-ficha .docb { display: flex; gap: 6px; flex-wrap: wrap; }
+/* Resaltado breve de la fuente a la que lleva un ⓘ o un enlace de fuente (hlRun en repertorio.js).
+   La sombra hace de margen y de borde sin mover nada; con movimiento reducido queda fijo y se quita igual. */
+:root { --fu-hl: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
+.fu-hl { border-radius: 6px; background: var(--fu-hl); box-shadow: 0 0 0 6px var(--fu-hl), 0 0 0 7.5px var(--accent); animation: fuHl 2.6s ease-out both; }
+@keyframes fuHl {
+  0% { background: transparent; box-shadow: 0 0 0 6px transparent, 0 0 0 7.5px transparent; }
+  10%, 70% { background: var(--fu-hl); box-shadow: 0 0 0 6px var(--fu-hl), 0 0 0 7.5px var(--accent); }
+  100% { background: transparent; box-shadow: 0 0 0 6px transparent, 0 0 0 7.5px transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .fu-hl { animation: none; } }

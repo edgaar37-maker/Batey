@@ -176,6 +176,38 @@ test.describe("Estructura", () => {
     await page.locator("#ecoClose").click();
     await expect(page.locator("#ecowin")).toBeHidden();
   });
+
+  // El ⓘ abre el repertorio y resalta unos segundos la fuente exacta (repertorio.js, hlRun)
+  test("ⓘ del organigrama: resalta el organigrama oficial en el repertorio", async ({ page, errores }) => {
+    await abrir(page, "#estructura");
+    await page.locator("#orgchart .orgsrc .srci").click();
+    const fila = ficha(page).locator('.fu-row[data-fuo="cita-1qrgk44"]');
+    await expect(fila).toHaveClass(/fu-hl/);
+    await expect(fila).toBeInViewport();
+    await expect(ficha(page).locator(".fu-hl")).toHaveCount(1);
+    // Es breve: se quita solo
+    await expect(fila).not.toHaveClass(/fu-hl/, { timeout: 5000 });
+  });
+
+  test("Enlace de fuente: resalta el archivo copiado en su ficha", async ({ page, errores }) => {
+    await abrir(page, "#estructura");
+    // Igual que fuA(url): enlace a la ficha #estructura/fuentes/<citaId(url)> con la URL oficial
+    await page.evaluate(() => {
+      const a = document.createElement("a"); a.id = "prueba-fu"; a.textContent = "fuente"; a.href = "#estructura/fuentes/cita-1qrgk44";
+      a.dataset.fuo = "cita-1qrgk44"; a.dataset.fuu = window.PR_DATA.org.pdf; document.body.appendChild(a);
+    });
+    await page.locator("#prueba-fu").click();
+    await expect(ficha(page).locator("#fuT")).toContainText("Estructura del Gobierno");
+    await expect(ficha(page).locator(".fu-files > li").first()).toHaveClass(/fu-hl/);
+  });
+
+  test("ⓘ de un informe en la ficha de la entidad: resalta su archivo más reciente", async ({ page, errores }) => {
+    await abrir(page, "#estructura");
+    await page.locator('button.olgh[data-olgt="dep"]').click();
+    await page.locator('[data-olo="salud"]').first().click();
+    await page.locator("#osheet .fu-li .srci").first().click();
+    await expect(ficha(page).locator('.fu-files > li[data-fui="0"]')).toHaveClass(/fu-hl/);
+  });
 });
 
 test.describe("Idioma y apariencia", () => {

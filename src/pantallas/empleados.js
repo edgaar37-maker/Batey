@@ -24,7 +24,7 @@
       return { url: BateySupabase.config.docs + "/" + sf.storage_path.split("/").map(encodeURIComponent).join("/"), sha: sf.sha256, prod: v.product_id, ruta: sf.storage_path, name: m[1],
         title: (v.extraction_recipes && v.extraction_recipes.title) || m[1], original: v.original_url, zipFile: sf.file_name || sf.storage_path.split("/").pop(), at: { sheet: m[2], col: m[3], row: m[4] } };
     }
-    function srcBtn(v) { var z = zipAt(v); if (z) return srcI({ zip: z }, tt("empSrcZ", { l: v.locator })); return srcIa('data-fuo="' + esc(v.product_id) + '"' + (v.page ? ' data-fup="' + v.page + '"' : '') + (v.locator ? ' data-fut="' + esc(v.locator) + '"' : '') + ' data-fuf="' + esc(v.period) + '"', v.page ? tt("empSrcP", { p: v.page }) : tt("empSrcT", { l: v.locator || "" })); }
+    function srcBtn(v) { var z = zipAt(v); if (z) return srcI({ zip: z }, tt("empSrcZ", { l: v.locator })); return srcIa('data-fuo="' + esc(v.product_id) + '"' + (v.page ? ' data-fup="' + v.page + '"' : '') + (v.locator ? ' data-fut="' + esc(v.locator) + '"' : '') + ' data-fuf="' + esc(v.period) + '"' + (v.original_url ? ' data-fuu="' + esc(v.original_url) + '"' : ''), v.page ? tt("empSrcP", { p: v.page }) : tt("empSrcT", { l: v.locator || "" })); }
     function line(v) {
       var t = tt(v.field === "empleados_activos" ? "empAct" : "empPO", { n: fmtN(v.value_num), d: per(v.period) });
       var how = v.method === "claude" ? tt("empHowClaude", { p: v.page }) : tt("empHowTabla", { l: v.locator || "" });

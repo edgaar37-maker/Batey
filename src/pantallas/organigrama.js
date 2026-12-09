@@ -36,8 +36,16 @@
     function vb(v, k) { return '<button class="tab oicon" type="button" data-oview="' + v + '" aria-pressed="' + (ORG.view === v) + '" aria-label="' + esc(tt(k)) + '" title="' + esc(tt(k)) + '">' + ico[v] + '</button>'; }
     h += '<div class="seg oviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '">' + vb("list", "orgVList") + vb("chart", "orgVChart") + '</div>';
     h += ORG.view === "list" ? orgList() : '<div class="odrill" id="odrill">' + odStage(OD.path) + '</div>';
-    h += '<p class="orgsrc">' + srcIa('data-fubox="" data-fucita="estructura"', tt("orgSrcAll")) + '</p></div>';
+    h += '<p class="orgsrc">' + srcIa('data-fubox="" data-fucita="estructura" data-fuhl="' + orgHl() + '"', tt("orgSrcAll")) + '</p></div>';
     return h;
+  }
+  // Lo que el ⓘ del organigrama resalta en el repertorio: el organigrama oficial de la OGP y, si se ven, los
+  // presupuestos (barras) y las fuentes de la deuda
+  function orgHl() {
+    var O = D.org, u = [O.pdf];
+    if (ORG.bud) O.sources.forEach(function (x) { if (/Reportes-Presupuesto/.test(x.url)) u.push(x.url); });
+    if (ORG.debt) O.nodes.forEach(function (n) { (n.debt || []).forEach(function (d) { var x = O.sources[d.src]; if (x) u.push(x.url); }); });
+    return u.filter(function (x, i) { return u.indexOf(x) === i; }).map(citaId).join(",");
   }
   var JF = { "Maite D. Oronoz Rodríguez": 1, "Mildred G. Pabón Charneco": 1, "Camille L. Rivera Pérez": 1 };
   function tenure(iso) {

@@ -165,7 +165,7 @@
       return w ? { c: w, n: n } : null;
     }
     function listDots() {
-      var bs = document.querySelectorAll(".olb[data-olo]:not([data-fud])"); if (!bs.length) return;
+      var bs = document.querySelectorAll(".olb[data-olo]:not([data-fud]), .odmain[data-olo]:not([data-fud])"); if (!bs.length) return;
       load().then(function () {
         Array.prototype.forEach.call(bs, function (b) {
           if (b.hasAttribute("data-fud")) return; b.setAttribute("data-fud", "");
@@ -174,8 +174,8 @@
         });
       }, function () {});
     }
-    // Las fichas del organigrama se dibujan en varios lugares (panel, diagrama, hoja en el móvil)
-    new MutationObserver(function () { if (document.querySelector(".ofu[data-fu]:not([data-done])")) fill(); if (document.querySelector(".olb[data-olo]:not([data-fud])")) listDots(); }).observe(document.body, { childList: true, subtree: true });
+    // Las fichas del organigrama se dibujan en varios lugares (lista, diagrama por ramas, hoja de cada entidad)
+    new MutationObserver(function () { if (document.querySelector(".ofu[data-fu]:not([data-done])")) fill(); if (document.querySelector(".olb[data-olo]:not([data-fud]), .odmain[data-olo]:not([data-fud])")) listDots(); }).observe(document.body, { childList: true, subtree: true });
 
     // ---------- Caja de fuentes y ficha de cada producto (pantalla propia) ----------
     function groupOf(p) {

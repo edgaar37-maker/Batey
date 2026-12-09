@@ -26,13 +26,13 @@
     function kidsOf(id) { return N.filter(function (n) { return n.par === id; }); }
     function col(n) { var k = kidsOf(n.id); return '<div class="dcol">' + bx(n) + (k.length ? '<div class="kids">' + k.map(function (x) { return bx(x); }).join("") + '</div>' : '') + '</div>'; }
     function list(s) { return inSec(s).map(function (n) { return bx(n); }).join(""); }
-    var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><p class="eyebrow">' + esc(tt("orgEyebrow")) + '</p><h3 class="ig-title">' + esc(tt("orgTitle2")) + '</h3></div></div>';
+    var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><h3 class="ig-title">' + esc(tt("orgEyebrow")) + '</h3></div></div>';
     if (ORG.bud || ORG.debt) h += '<p class="ohow">' + (ORG.bud ? esc(tt("orgBarNote")) : '') + (ORG.debt ? ' ' + esc(tt("orgDebOn")) : '') + '</p>';
     if (!ORG.view) { var hp = odFromHash(); ORG.view = "chart"; if (hp) OD.path = hp; }
     var ico = { list: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="5" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="4" cy="15" r="1.6"/><path d="M8 5h9M8 10h9M8 15h9"/></svg>',
       chart: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="6" height="4.5" rx="1"/><rect x="1.5" y="13.5" width="6" height="4.5" rx="1"/><rect x="12.5" y="13.5" width="6" height="4.5" rx="1"/><path d="M10 6.5v3.5M4.5 13.5V10h11v3.5"/></svg>' };
     function vb(v, k) { return '<button class="tab oicon" type="button" data-oview="' + v + '" aria-pressed="' + (ORG.view === v) + '" aria-label="' + esc(tt(k)) + '" title="' + esc(tt(k)) + '">' + ico[v] + '</button>'; }
-    h += '<div class="seg oviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '">' + vb("list", "orgVList") + vb("chart", "orgVChart") + '</div>';
+    h += '<div class="seg oviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '">' + vb("chart", "orgVChart") + vb("list", "orgVList") + '</div>';
     h += ORG.view === "list" ? orgList() : '<div class="odrill" id="odrill">' + odStage(OD.path) + '</div>';
     h += '<p class="orgsrc">' + srcIa('data-fubox="" data-fucita="estructura" data-fuhl="' + orgHl() + '"', tt("orgSrcAll")) + '</p></div>';
     return h;
@@ -71,7 +71,7 @@
       if (ORG.debt && n.debt) n.debt.forEach(function (d) { if (d.m != null) meta += '<span class="olm dt">' + esc(es ? d.sh_es : d.sh_en) + ' ' + money(d.m * 1000) + '</span>'; });
       var J = n.id === "ts" && D.org.justices ? D.org.justices.list : null;
       if (J) { var r0 = '<li class="olr c-' + n.cat + '" data-ol="' + n.id + '" data-s="' + esc(fold(n.es + " " + n.en + " " + J.map(function (j) { return j.n; }).join(" "))) + '"><div class="olrow"><button type="button" class="olb" data-olo="' + n.id + '"><i class="olsw c-' + n.cat + '"></i><span class="olt"><b>' + esc(oname(n)) + '</b><small>' + esc(tt("jusSub", { n: J.length })) + '</small></span><span class="olgo" aria-hidden="true">&rsaquo;</span></button><button type="button" class="oltg" data-oltg="' + n.id + '" aria-expanded="' + !!ORG.open[n.id] + '" aria-label="' + esc(tt("jusH", { n: J.length })) + '"><span>' + J.length + '</span><i></i></button></div><ul class="olkids"' + (ORG.open[n.id] ? '' : ' hidden') + '>' + J.map(jusRow).join("") + '</ul></li>'; return r0; }
-      var r = '<li class="olr c-' + n.cat + '" data-ol="' + n.id + '" data-s="' + esc(fold(n.es + " " + n.en + " " + (h ? h.name : ""))) + '"><div class="olrow"><button type="button" class="olb" data-olo="' + n.id + '"><i class="olsw c-' + n.cat + (n.ro ? ' ro' : '') + '"></i><span class="olt"><b>' + esc(oname(n)) + (h ? '' : confTag(n)) + '</b>' + (h ? '<small>' + esc(h.name) + ' · ' + esc(es ? h.role_es : h.role_en) + (h.chg ? ' <i class="onew">' + esc(tt("ocvNew")) + '</i>' : '') + confTag(n) + '</small>' : '') + (meta ? '<span class="olms">' + meta + '</span>' : '') + '</span><span class="olgo" aria-hidden="true">&rsaquo;</span></button>' + (ks.length ? '<button type="button" class="oltg" data-oltg="' + n.id + '" aria-expanded="' + !!ORG.open[n.id] + '" aria-label="' + esc(tt("ocvKids") + " (" + ks.length + ")") + '"><span>' + ks.length + '</span><i></i></button>' : '') + '</div>';
+      var r = '<li class="olr c-' + n.cat + '" data-ol="' + n.id + '" data-s="' + esc(fold(n.es + " " + n.en + " " + (h ? h.name : ""))) + '"><div class="olrow"><button type="button" class="olb" data-olo="' + n.id + '"><i class="olsw c-' + n.cat + (n.ro ? ' ro' : '') + '"></i><span class="olt"><b>' + esc(oname(n)) + '</b>' + (h ? '<small>' + esc(h.name) + ' · ' + esc(es ? h.role_es : h.role_en) + (h.chg ? ' <i class="onew">' + esc(tt("ocvNew")) + '</i>' : '') + '</small>' : '') + (meta ? '<span class="olms">' + meta + '</span>' : '') + '</span><span class="olgo" aria-hidden="true">&rsaquo;</span></button>' + (ks.length ? '<button type="button" class="oltg" data-oltg="' + n.id + '" aria-expanded="' + !!ORG.open[n.id] + '" aria-label="' + esc(tt("ocvKids") + " (" + ks.length + ")") + '"><span>' + ks.length + '</span><i></i></button>' : '') + '</div>';
       if (ks.length) r += '<ul class="olkids"' + (ORG.open[n.id] ? '' : ' hidden') + '>' + ks.map(row).join("") + '</ul>';
       return r + '</li>';
     }
@@ -227,7 +227,7 @@
   // el recuadro hasta mostrarlas (data-odgo, que se atiende antes que data-olo); su ficha se abre desde ese nivel.
   function odEnt(n, path, big) {
     var h = n.head, ks = big ? [] : orgKids()[n.id] || [], go = path.concat(n.id).join("/");
-    return '<div class="odent c-' + n.cat + (n.ro ? ' ro' : '') + (big ? ' big' : '') + (ks.length ? ' odhas" data-odk="' + n.id : '') + '" data-odid="' + n.id + '"><button type="button" class="odmain" data-olo="' + n.id + '"' + (ks.length ? ' data-odgo="' + esc(go) + '"' : '') + '><span class="olt"><b>' + esc(oname(n)) + (h ? '' : confTag(n)) + '</b>' +
+    return '<div class="odent c-' + n.cat + (n.ro ? ' ro' : '') + (big ? ' big' : '') + (ks.length ? ' odhas" data-odk="' + n.id : '') + '" data-odid="' + n.id + '"><button type="button" class="odmain" data-olo="' + n.id + '"' + (ks.length ? ' data-odgo="' + esc(go) + '"' : '') + '><span class="olt"><b>' + esc(oname(n)) + '</b>' +
       (h ? '<small>' + esc(h.name) + '</small>' : '') + '</span>' +
       (ks.length ? '<span class="odgn">' + esc(tt(ks.length === 1 ? "odKids1" : "odKids", { n: ks.length })) + '</span>' : '') + '</button></div>';
   }

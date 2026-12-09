@@ -46,3 +46,4 @@
   100% { background: transparent; box-shadow: 0 0 0 6px transparent, 0 0 0 7.5px transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .fu-hl { animation: none; } }
+.oldotw { white-space: nowrap; }

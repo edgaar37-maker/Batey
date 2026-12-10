@@ -399,6 +399,13 @@
     });
     return s + '<p class="note">' + esc(tt("orgDebNote")) + '</p>';
   }
+  // Fuente de quien dirige: un enlace al repertorio por fuente (nombramiento en SUTRA, documento oficial o noticia)
+  function headSrc(src) {
+    if (!src || !src.length) return "";
+    if (src.length > 1) return '<small class="oheadsrc">' + fuBtn(fuIds(src, "u"), src.length) + '</small>';
+    var f = src[0], lbl = tt("orgHeadSrc") + ': ' + (f.k === "prensa" ? tt("orgHeadNews") + ', ' : '') + f.o + (f.f && /^\d{4}-\d{2}-\d{2}$/.test(f.f) ? ', ' + fmtDate(f.f) : '');
+    return '<small class="oheadsrc">' + fuA(f.u, esc(lbl), esc(f.c || "")) + '</small>';
+  }
   // Nombre del titular: enlace a su ficha cuando la app la tiene (gobernante, senador o representante del
   // cuatrienio actual, por nombre exacto sin acentos; o la ficha de jefe de agencia, cuando exista JEFE.has(id)).
   // Si no hay ficha, solo el nombre.
@@ -437,8 +444,9 @@
     left += '<h3>' + esc(tt("orgHead")) + '</h3>';
     if (n.conf) left += '<p class="oxconf">' + confTag(n) + '</p>';
     if (hd) {
-      left += '<div class="ohead">' + headName(n, hd) + '<span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + '</div>';
-    } else left += '<p class="note">' + esc(tt("orgNoHead")) + '</p>';
+      var ck = { pend: "orgChkPend", disc: "orgChkDisc" }[hd.chk];
+      left += '<div class="ohead">' + headName(n, hd) + '<span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + (ck ? '<small>' + esc(tt(ck)) + '</small>' : '') + headSrc(hd.src) + '</div>';
+    } else left += '<p class="note">' + esc(n.head_nf ? tt("orgHeadNF", { d: fmtDate(n.head_nf.f) }) : tt("orgNoHead")) + '</p>';
     if (n.notes.length) left += '<h3>' + esc(tt("orgNotesH")) + '</h3>' + n.notes.map(function (k) { return '<p class="fnote"><b>' + esc(tt("orgNoteLbl", { n: k })) + '.</b> ' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</p>'; }).join("");
     if (FUE) left += FUE.slot(n.id);
     if (REGL) left += REGL.slot(n.id);

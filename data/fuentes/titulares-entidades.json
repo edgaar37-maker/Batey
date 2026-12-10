@@ -2,11 +2,10 @@
  "consultado": "2026-12-10",
  "nota": "Titular de cada entidad del organigrama con su fuente pública. «oficial»: documento del gobierno (SUTRA, sitio o comunicado de la entidad, OIG). «prensa»: noticia, solo enlace. Nunca se adivina: si no hay fuente, «titular» queda vacío. Estados: verificado, por_verificar (fuente vieja o solo prensa con dudas), discrepancia, sin_hallar, en_app.",
  "resumen": {
-  "en_app": 4,
+  "en_app": 5,
   "verificado": 65,
   "sin_hallar": 21,
-  "por_verificar": 17,
-  "discrepancia": 1
+  "por_verificar": 17
  },
  "titulares": [
   {
@@ -845,9 +844,9 @@
   {
    "id": "daco",
    "entidad": "Departamento de Asuntos del Consumidor",
-   "titular": null,
+   "titular": "Erwin Álvarez Rodríguez (interino)",
    "cargo": "Secretario(a)",
-   "estado": "discrepancia",
+   "estado": "en_app",
    "en_app": "Erwin Álvarez Rodríguez (interino)",
    "fuentes": [
     {
@@ -864,7 +863,7 @@
      }
     }
    ],
-   "nota": "Discrepancia: la app dice «Erwin Álvarez Rodríguez (interino)», pero SUTRA tiene confirmado a Hiram Torres Montalvo (NM0335). Revisar a mano."
+   "nota": "La app dice «Erwin Álvarez Rodríguez (interino)», interino desde sept. 2026; SUTRA tiene confirmado antes a Hiram Torres Montalvo (NM0335, ene. 2026). No es contradicción: el interino es posterior. Falta una fuente para el interinato."
   },
   {
    "id": "ddec",

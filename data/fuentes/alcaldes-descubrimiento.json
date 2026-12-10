@@ -1372,6 +1372,16 @@
      "menciona_alcalde": false,
      "enlaces": [],
      "fotos": []
+    },
+    {
+     "url": "https://www.luquillo.pr/",
+     "final": "https://www.luquillo.pr/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
     }
    ]
   },
@@ -1508,16 +1518,6 @@
        "alt": "Gran Sello del Municipio de Moca"
       }
      ]
-    },
-    {
-     "url": "https://www.moca.gobierno.pr/",
-     "final": "https://www.moca.gobierno.pr/",
-     "cert_invalido": true,
-     "titulo": "Coming Soon",
-     "menciona_municipio": false,
-     "menciona_alcalde": false,
-     "enlaces": [],
-     "fotos": []
     }
    ]
   },
@@ -1752,18 +1752,7 @@
   {
    "municipio": "Patillas",
    "alcalde_base": "Maritza Sánchez Neris",
-   "sitios": [
-    {
-     "url": "https://www.patillaspr.com/",
-     "final": "https://www.patillaspr.com/",
-     "cert_invalido": false,
-     "titulo": "壹定发·(edf)最新官方网站",
-     "menciona_municipio": true,
-     "menciona_alcalde": false,
-     "enlaces": [],
-     "fotos": []
-    }
-   ]
+   "sitios": []
   },
   {
    "municipio": "Peñuelas",
@@ -2054,6 +2043,16 @@
      "menciona_alcalde": false,
      "enlaces": [],
      "fotos": []
+    },
+    {
+     "url": "https://www.santaisabelpr.com/",
+     "final": "https://www.santaisabelpr.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
     }
    ]
   },
@@ -2108,7 +2107,7 @@
     },
     {
      "url": "https://trujilloalto.gov.pr/",
-     "final": "https://accounts.google.com/v3/signin/identifier?continue=https://www.blogger.com/blogin?u%3Dhttps://sistematrujillo.blogspot.com/&followup=https://www.blogger.com/blogin?u%3Dhttps://sistematrujillo.blogspot.com/&passive=1209600&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-2144721216:1796944108592032",
+     "final": "https://accounts.google.com/v3/signin/identifier?continue=https://www.blogger.com/blogin?u%3Dhttps://sistematrujillo.blogspot.com/&followup=https://www.blogger.com/blogin?u%3Dhttps://sistematrujillo.blogspot.com/&passive=1209600&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-1810141049:1796944587973585",
      "cert_invalido": true,
      "titulo": "Acceso: Cuentas de Google",
      "menciona_municipio": false,

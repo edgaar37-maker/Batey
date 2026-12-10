@@ -306,6 +306,13 @@
    "relacion": null
   },
   {
+   "id": "prits",
+   "nombre": "Puerto Rico Innovation and Technology Service (PR.gov)",
+   "tipo": "pr",
+   "nodo": null,
+   "relacion": null
+  },
+  {
    "id": "lexjuris",
    "nombre": "LexJuris de Puerto Rico",
    "tipo": "otro",
@@ -334,7 +341,17 @@
    "relacion": null
   }
  ],
- "sin_entidad": [],
+ "sin_entidad": [
+  "https://www.municipiodebayamon.com/administracion/administracion-municipal/",
+  "https://caguas.gov.pr/hon-william-e-miranda-torres-alcalde/",
+  "https://canovanas.pr/biografia-alcaldesa/",
+  "https://www.municipiocarolina.com/",
+  "https://www.guaynabocity.gov.pr/oficina-del-alcalde/",
+  "https://lares.pr.gov/alcalde",
+  "https://www.manati.pr/alcaldemanati",
+  "https://municipiodenaranjito.com/alcalde/",
+  "https://www.municipiosalinas.com/alcaldesa"
+ ],
  "fuentes": [
   {
    "id": "cita-zwrz5i",
@@ -416,6 +433,17 @@
    "lugares": [
     "gobierno/gobernantes",
     "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-xrgq6m",
+   "url": "https://www.arroyopr.gov/alcalde",
+   "url_citada": "https://www.arroyopr.gov/alcalde",
+   "titulo": "Municipio de Arroyo – página oficial del alcalde",
+   "entidad": "arroyo",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
    ]
   },
   {
@@ -1417,6 +1445,17 @@
    "tipo": "Página web",
    "lugares": [
     "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-185a2ep",
+   "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/data/ALCALDES_Municipios.xml",
+   "url_citada": "https://elecciones2024.ceepur.org/Escrutinio_General_123/data/ALCALDES_Municipios.xml",
+   "titulo": "CEE – Escrutinio general de las Elecciones Generales 2024: alcaldes, resultados por municipio (XML oficial)",
+   "entidad": "cee",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
    ]
   },
   {
@@ -2649,7 +2688,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-10: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-10: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -70298,6 +70337,875 @@
    "tipo": "Noticia",
    "lugares": [
     "gobierno/leyes"
+   ]
+  },
+  {
+   "id": "cita-efubkc",
+   "url": "https://www.pr.gov/gobierno-2/directorio-municipios",
+   "url_citada": "https://www.pr.gov/gobierno-2/directorio-municipios",
+   "titulo": "PR.gov – Directorio de Municipios (dirección, teléfono y fax de cada municipio)",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-10oqzy3",
+   "url": "https://www.pr.gov/directorio-municipos/adjuntas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/adjuntas",
+   "titulo": "PR.gov – Directorio de Municipios: Adjuntas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-asanek",
+   "url": "https://www.pr.gov/directorio-municipos/aguada",
+   "url_citada": "https://www.pr.gov/directorio-municipos/aguada",
+   "titulo": "PR.gov – Directorio de Municipios: Aguada",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-ml81cn",
+   "url": "https://www.pr.gov/directorio-municipos/aguadilla",
+   "url_citada": "https://www.pr.gov/directorio-municipos/aguadilla",
+   "titulo": "PR.gov – Directorio de Municipios: Aguadilla",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1x5gxpx",
+   "url": "https://www.pr.gov/directorio-municipos/aguas-buenas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/aguas-buenas",
+   "titulo": "PR.gov – Directorio de Municipios: Aguas Buenas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1qzdgv0",
+   "url": "https://www.pr.gov/directorio-municipos/aibonito",
+   "url_citada": "https://www.pr.gov/directorio-municipos/aibonito",
+   "titulo": "PR.gov – Directorio de Municipios: Aibonito",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-kwvr26",
+   "url": "https://www.pr.gov/directorio-municipos/arecibo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/arecibo",
+   "titulo": "PR.gov – Directorio de Municipios: Arecibo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1ctl1u5",
+   "url": "https://www.pr.gov/directorio-municipos/arroyo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/arroyo",
+   "titulo": "PR.gov – Directorio de Municipios: Arroyo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1ole3og",
+   "url": "https://www.pr.gov/directorio-municipos/anasco",
+   "url_citada": "https://www.pr.gov/directorio-municipos/anasco",
+   "titulo": "PR.gov – Directorio de Municipios: Añasco",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-11c63z9",
+   "url": "https://www.pr.gov/directorio-municipos/barceloneta",
+   "url_citada": "https://www.pr.gov/directorio-municipos/barceloneta",
+   "titulo": "PR.gov – Directorio de Municipios: Barceloneta",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-19n1bfw",
+   "url": "https://www.pr.gov/directorio-municipos/barranquitas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/barranquitas",
+   "titulo": "PR.gov – Directorio de Municipios: Barranquitas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-tez3u4",
+   "url": "https://www.pr.gov/directorio-municipos/bayamon",
+   "url_citada": "https://www.pr.gov/directorio-municipos/bayamon",
+   "titulo": "PR.gov – Directorio de Municipios: Bayamón",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1yvaq31",
+   "url": "https://www.pr.gov/directorio-municipos/cabo-rojo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/cabo-rojo",
+   "titulo": "PR.gov – Directorio de Municipios: Cabo Rojo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-148g1sx",
+   "url": "https://www.pr.gov/directorio-municipos/caguas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/caguas",
+   "titulo": "PR.gov – Directorio de Municipios: Caguas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-14653sq",
+   "url": "https://www.pr.gov/directorio-municipos/camuy",
+   "url_citada": "https://www.pr.gov/directorio-municipos/camuy",
+   "titulo": "PR.gov – Directorio de Municipios: Camuy",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-nxn27z",
+   "url": "https://www.pr.gov/directorio-municipos/canovanas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/canovanas",
+   "titulo": "PR.gov – Directorio de Municipios: Canóvanas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-6a35fs",
+   "url": "https://www.pr.gov/directorio-municipos/carolina",
+   "url_citada": "https://www.pr.gov/directorio-municipos/carolina",
+   "titulo": "PR.gov – Directorio de Municipios: Carolina",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-gq60ed",
+   "url": "https://www.pr.gov/directorio-municipos/catano",
+   "url_citada": "https://www.pr.gov/directorio-municipos/catano",
+   "titulo": "PR.gov – Directorio de Municipios: Cataño",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-uympa6",
+   "url": "https://www.pr.gov/directorio-municipos/cayey",
+   "url_citada": "https://www.pr.gov/directorio-municipos/cayey",
+   "titulo": "PR.gov – Directorio de Municipios: Cayey",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-hcret",
+   "url": "https://www.pr.gov/directorio-municipos/ceiba",
+   "url_citada": "https://www.pr.gov/directorio-municipos/ceiba",
+   "titulo": "PR.gov – Directorio de Municipios: Ceiba",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1mjz0nw",
+   "url": "https://www.pr.gov/directorio-municipos/ciales",
+   "url_citada": "https://www.pr.gov/directorio-municipos/ciales",
+   "titulo": "PR.gov – Directorio de Municipios: Ciales",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-h8dary",
+   "url": "https://www.pr.gov/directorio-municipos/cidra",
+   "url_citada": "https://www.pr.gov/directorio-municipos/cidra",
+   "titulo": "PR.gov – Directorio de Municipios: Cidra",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-9nappe",
+   "url": "https://www.pr.gov/directorio-municipos/coamo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/coamo",
+   "titulo": "PR.gov – Directorio de Municipios: Coamo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1ufesqp",
+   "url": "https://www.pr.gov/directorio-municipos/comerio",
+   "url_citada": "https://www.pr.gov/directorio-municipos/comerio",
+   "titulo": "PR.gov – Directorio de Municipios: Comerío",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-z382y7",
+   "url": "https://www.pr.gov/directorio-municipos/corozal",
+   "url_citada": "https://www.pr.gov/directorio-municipos/corozal",
+   "titulo": "PR.gov – Directorio de Municipios: Corozal",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1bewih5",
+   "url": "https://www.pr.gov/directorio-municipos/culebra",
+   "url_citada": "https://www.pr.gov/directorio-municipos/culebra",
+   "titulo": "PR.gov – Directorio de Municipios: Culebra",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1mbatgk",
+   "url": "https://www.pr.gov/directorio-municipos/dorado",
+   "url_citada": "https://www.pr.gov/directorio-municipos/dorado",
+   "titulo": "PR.gov – Directorio de Municipios: Dorado",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1vv2dds",
+   "url": "https://www.pr.gov/directorio-municipos/fajardo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/fajardo",
+   "titulo": "PR.gov – Directorio de Municipios: Fajardo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1wxwf1u",
+   "url": "https://www.pr.gov/directorio-municipos/florida",
+   "url_citada": "https://www.pr.gov/directorio-municipos/florida",
+   "titulo": "PR.gov – Directorio de Municipios: Florida",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-eq9sd8",
+   "url": "https://www.pr.gov/directorio-municipos/guayama",
+   "url_citada": "https://www.pr.gov/directorio-municipos/guayama",
+   "titulo": "PR.gov – Directorio de Municipios: Guayama",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-166f4x6",
+   "url": "https://www.pr.gov/directorio-municipos/guayanilla",
+   "url_citada": "https://www.pr.gov/directorio-municipos/guayanilla",
+   "titulo": "PR.gov – Directorio de Municipios: Guayanilla",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-magra1",
+   "url": "https://www.pr.gov/directorio-municipos/guaynabo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/guaynabo",
+   "titulo": "PR.gov – Directorio de Municipios: Guaynabo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-4hpudb",
+   "url": "https://www.pr.gov/directorio-municipos/gurabo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/gurabo",
+   "titulo": "PR.gov – Directorio de Municipios: Gurabo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1nb8kkx",
+   "url": "https://www.pr.gov/directorio-municipos/guanica",
+   "url_citada": "https://www.pr.gov/directorio-municipos/guanica",
+   "titulo": "PR.gov – Directorio de Municipios: Guánica",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-giu3ry",
+   "url": "https://www.pr.gov/directorio-municipos/hatillo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/hatillo",
+   "titulo": "PR.gov – Directorio de Municipios: Hatillo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-u1imdh",
+   "url": "https://www.pr.gov/directorio-municipos/hormigueros",
+   "url_citada": "https://www.pr.gov/directorio-municipos/hormigueros",
+   "titulo": "PR.gov – Directorio de Municipios: Hormigueros",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-11ekc75",
+   "url": "https://www.pr.gov/directorio-municipos/humacao",
+   "url_citada": "https://www.pr.gov/directorio-municipos/humacao",
+   "titulo": "PR.gov – Directorio de Municipios: Humacao",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-98h80a",
+   "url": "https://www.pr.gov/directorio-municipos/isabela",
+   "url_citada": "https://www.pr.gov/directorio-municipos/isabela",
+   "titulo": "PR.gov – Directorio de Municipios: Isabela",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1gwjbdk",
+   "url": "https://www.pr.gov/directorio-municipos/jayuya",
+   "url_citada": "https://www.pr.gov/directorio-municipos/jayuya",
+   "titulo": "PR.gov – Directorio de Municipios: Jayuya",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1sdhpmp",
+   "url": "https://www.pr.gov/directorio-municipos/juana-diaz",
+   "url_citada": "https://www.pr.gov/directorio-municipos/juana-diaz",
+   "titulo": "PR.gov – Directorio de Municipios: Juana Díaz",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-9ov9ux",
+   "url": "https://www.pr.gov/directorio-municipos/juncos",
+   "url_citada": "https://www.pr.gov/directorio-municipos/juncos",
+   "titulo": "PR.gov – Directorio de Municipios: Juncos",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-jsx99k",
+   "url": "https://www.pr.gov/directorio-municipos/lajas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/lajas",
+   "titulo": "PR.gov – Directorio de Municipios: Lajas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-6t6a3o",
+   "url": "https://www.pr.gov/directorio-municipos/lares",
+   "url_citada": "https://www.pr.gov/directorio-municipos/lares",
+   "titulo": "PR.gov – Directorio de Municipios: Lares",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-166dvc1",
+   "url": "https://www.pr.gov/directorio-municipos/las-marias",
+   "url_citada": "https://www.pr.gov/directorio-municipos/las-marias",
+   "titulo": "PR.gov – Directorio de Municipios: Las Marías",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-qt8a86",
+   "url": "https://www.pr.gov/directorio-municipos/las-piedras",
+   "url_citada": "https://www.pr.gov/directorio-municipos/las-piedras",
+   "titulo": "PR.gov – Directorio de Municipios: Las Piedras",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-3b0gb2",
+   "url": "https://www.pr.gov/directorio-municipos/loiza",
+   "url_citada": "https://www.pr.gov/directorio-municipos/loiza",
+   "titulo": "PR.gov – Directorio de Municipios: Loíza",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1nl1xq4",
+   "url": "https://www.pr.gov/directorio-municipos/luquillo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/luquillo",
+   "titulo": "PR.gov – Directorio de Municipios: Luquillo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1kt7925",
+   "url": "https://www.pr.gov/directorio-municipos/manati",
+   "url_citada": "https://www.pr.gov/directorio-municipos/manati",
+   "titulo": "PR.gov – Directorio de Municipios: Manatí",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1p7qyn7",
+   "url": "https://www.pr.gov/directorio-municipos/maricao",
+   "url_citada": "https://www.pr.gov/directorio-municipos/maricao",
+   "titulo": "PR.gov – Directorio de Municipios: Maricao",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-10w9ves",
+   "url": "https://www.pr.gov/directorio-municipos/maunabo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/maunabo",
+   "titulo": "PR.gov – Directorio de Municipios: Maunabo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-ae55jq",
+   "url": "https://www.pr.gov/directorio-municipos/mayaguez",
+   "url_citada": "https://www.pr.gov/directorio-municipos/mayaguez",
+   "titulo": "PR.gov – Directorio de Municipios: Mayagüez",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-954kqt",
+   "url": "https://www.pr.gov/directorio-municipos/moca",
+   "url_citada": "https://www.pr.gov/directorio-municipos/moca",
+   "titulo": "PR.gov – Directorio de Municipios: Moca",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-i5lc9w",
+   "url": "https://www.pr.gov/directorio-municipos/morovis",
+   "url_citada": "https://www.pr.gov/directorio-municipos/morovis",
+   "titulo": "PR.gov – Directorio de Municipios: Morovis",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-34c53s",
+   "url": "https://www.pr.gov/directorio-municipos/naguabo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/naguabo",
+   "titulo": "PR.gov – Directorio de Municipios: Naguabo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-13uq4zp",
+   "url": "https://www.pr.gov/directorio-municipos/naranjito",
+   "url_citada": "https://www.pr.gov/directorio-municipos/naranjito",
+   "titulo": "PR.gov – Directorio de Municipios: Naranjito",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-5rxxyf",
+   "url": "https://www.pr.gov/directorio-municipos/orocovis",
+   "url_citada": "https://www.pr.gov/directorio-municipos/orocovis",
+   "titulo": "PR.gov – Directorio de Municipios: Orocovis",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1q7lk79",
+   "url": "https://www.pr.gov/directorio-municipos/patillas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/patillas",
+   "titulo": "PR.gov – Directorio de Municipios: Patillas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-dl3xpy",
+   "url": "https://www.pr.gov/directorio-municipos/penuelas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/penuelas",
+   "titulo": "PR.gov – Directorio de Municipios: Peñuelas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-7jzaqe",
+   "url": "https://www.pr.gov/directorio-municipos/ponce",
+   "url_citada": "https://www.pr.gov/directorio-municipos/ponce",
+   "titulo": "PR.gov – Directorio de Municipios: Ponce",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1mwxgsm",
+   "url": "https://www.pr.gov/directorio-municipos/quebradillas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/quebradillas",
+   "titulo": "PR.gov – Directorio de Municipios: Quebradillas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-hsp4hi",
+   "url": "https://www.pr.gov/directorio-municipos/rincon",
+   "url_citada": "https://www.pr.gov/directorio-municipos/rincon",
+   "titulo": "PR.gov – Directorio de Municipios: Rincón",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1qefd5",
+   "url": "https://www.pr.gov/directorio-municipos/rio-grande",
+   "url_citada": "https://www.pr.gov/directorio-municipos/rio-grande",
+   "titulo": "PR.gov – Directorio de Municipios: Río Grande",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1jsbf1t",
+   "url": "https://www.pr.gov/directorio-municipos/sabana-grande",
+   "url_citada": "https://www.pr.gov/directorio-municipos/sabana-grande",
+   "titulo": "PR.gov – Directorio de Municipios: Sabana Grande",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1eup75k",
+   "url": "https://www.pr.gov/directorio-municipos/salinas",
+   "url_citada": "https://www.pr.gov/directorio-municipos/salinas",
+   "titulo": "PR.gov – Directorio de Municipios: Salinas",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-r1oetq",
+   "url": "https://www.pr.gov/directorio-municipos/san-german",
+   "url_citada": "https://www.pr.gov/directorio-municipos/san-german",
+   "titulo": "PR.gov – Directorio de Municipios: San Germán",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-694olq",
+   "url": "https://www.pr.gov/directorio-municipos/san-juan",
+   "url_citada": "https://www.pr.gov/directorio-municipos/san-juan",
+   "titulo": "PR.gov – Directorio de Municipios: San Juan",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-yh8ae5",
+   "url": "https://www.pr.gov/directorio-municipos/san-lorenzo",
+   "url_citada": "https://www.pr.gov/directorio-municipos/san-lorenzo",
+   "titulo": "PR.gov – Directorio de Municipios: San Lorenzo",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-nhdhcq",
+   "url": "https://www.pr.gov/directorio-municipos/san-sebastian",
+   "url_citada": "https://www.pr.gov/directorio-municipos/san-sebastian",
+   "titulo": "PR.gov – Directorio de Municipios: San Sebastián",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-c5rypv",
+   "url": "https://www.pr.gov/directorio-municipos/santa-isabel",
+   "url_citada": "https://www.pr.gov/directorio-municipos/santa-isabel",
+   "titulo": "PR.gov – Directorio de Municipios: Santa Isabel",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1d5j7o8",
+   "url": "https://www.pr.gov/directorio-municipos/toa-alta",
+   "url_citada": "https://www.pr.gov/directorio-municipos/toa-alta",
+   "titulo": "PR.gov – Directorio de Municipios: Toa Alta",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-nsuesm",
+   "url": "https://www.pr.gov/directorio-municipos/toa-baja",
+   "url_citada": "https://www.pr.gov/directorio-municipos/toa-baja",
+   "titulo": "PR.gov – Directorio de Municipios: Toa Baja",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1mk20l3",
+   "url": "https://www.pr.gov/directorio-municipos/trujillo-alto",
+   "url_citada": "https://www.pr.gov/directorio-municipos/trujillo-alto",
+   "titulo": "PR.gov – Directorio de Municipios: Trujillo Alto",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-aznflj",
+   "url": "https://www.pr.gov/directorio-municipos/utuado",
+   "url_citada": "https://www.pr.gov/directorio-municipos/utuado",
+   "titulo": "PR.gov – Directorio de Municipios: Utuado",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-19b7rbx",
+   "url": "https://www.pr.gov/directorio-municipos/vega-alta",
+   "url_citada": "https://www.pr.gov/directorio-municipos/vega-alta",
+   "titulo": "PR.gov – Directorio de Municipios: Vega Alta",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1eg26fz",
+   "url": "https://www.pr.gov/directorio-municipos/vega-baja",
+   "url_citada": "https://www.pr.gov/directorio-municipos/vega-baja",
+   "titulo": "PR.gov – Directorio de Municipios: Vega Baja",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1hn42lx",
+   "url": "https://www.pr.gov/directorio-municipos/vieques",
+   "url_citada": "https://www.pr.gov/directorio-municipos/vieques",
+   "titulo": "PR.gov – Directorio de Municipios: Vieques",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-wqi7aw",
+   "url": "https://www.pr.gov/directorio-municipos/villalba",
+   "url_citada": "https://www.pr.gov/directorio-municipos/villalba",
+   "titulo": "PR.gov – Directorio de Municipios: Villalba",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-ld52c7",
+   "url": "https://www.pr.gov/directorio-municipos/yabucoa",
+   "url_citada": "https://www.pr.gov/directorio-municipos/yabucoa",
+   "titulo": "PR.gov – Directorio de Municipios: Yabucoa",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1arr6ek",
+   "url": "https://www.pr.gov/directorio-municipos/yauco",
+   "url_citada": "https://www.pr.gov/directorio-municipos/yauco",
+   "titulo": "PR.gov – Directorio de Municipios: Yauco",
+   "entidad": "prits",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
    ]
   },
   {

@@ -134,15 +134,24 @@ if (MODO === "verificar") {
   await enParalelo(docs, 4, async (d) => { await obtener(d); n++; console.log(`  ✓ ${d.ruta}`); });
   console.log(`${n} documentos verificados contra su huella.`);
 } else if (MODO === "subir") {
+  // Un original que cambió en la fuente no detiene la subida de los demás: se apartan y se informan al final.
   let subidos = 0, presentes = 0;
+  const cambiados = [];
   await enParalelo(docs, 3, async (d) => {
     if (await existeR2(d)) { presentes++; return; }
-    const pdf = await obtener(d);
+    let pdf;
+    try { pdf = await obtener(d); }
+    catch (e) { if (!/^El original cambió/.test(e.message)) throw e; cambiados.push(e.message); return; }
     await intentar(() => subirR2(d, pdf));
     if (!(await verificadoR2(d))) throw new Error(`La copia pública de ${d.ruta} en R2 no coincide con su huella.`);
     subidos++; console.log(`  ↑ ${d.ruta}`);
   });
   console.log(`${subidos} subidos a R2 y verificados, ${presentes} ya estaban, ${docs.length} en total.`);
+  if (cambiados.length) {
+    console.log(`\n${cambiados.length} sin subir porque el original cambió en la fuente (la copia aprobada no se reemplaza):`);
+    cambiados.forEach((m) => console.log("  ✗ " + m.replace(/\n/g, "\n    ")));
+    process.exit(1);
+  }
 } else if (MODO === "verificar-r2") {
   const malos = await comprobarR2(docs);
   malos.forEach((r) => console.log(`  ✗ ${r}`));

@@ -1,6 +1,6 @@
 {
  "nota": "Página y lugar de cada cifra de presupuesto en los PDF oficiales de la OGP (scripts/ogp_ubicaciones.py). box = [x, y, ancho, alto] en centésimas de por ciento de la página (row: la fila completa); «fila»: se marca la fila porque el número no está impreso tal cual.",
- "generado": "2026-12-09T16:03:55Z",
+ "generado": "2026-12-10T15:46:32Z",
  "docs": {
   "c": {
    "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-por-Agencia-IPF.pdf",

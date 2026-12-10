@@ -2,12 +2,14 @@ name: Ficha de cada alcalde
 
 # Busca el sitio oficial de cada municipio y, en él, la página y la foto del alcalde (GitHub sí
 # alcanza los sitios municipales; la nube de desarrollo no). Sube el resultado como commit a la
-# misma rama para revisarlo a mano en la PR. No usa secretos ni escribe en la base.
+# misma rama para revisarlo a mano en la PR, y copia la foto de los municipios ya revisados
+# (data/fuentes/alcaldes-sitios.json) con su huella. No usa secretos ni escribe en la base: las fotos
+# van a R2 al fusionar (documentos.yml).
 on:
   workflow_dispatch:
   push:
     branches: ["claude/**", "datos/**", "fase-*/**"]
-    paths: ["scripts/alcaldes_sitios.py", ".github/workflows/alcaldes.yml"]
+    paths: ["scripts/alcaldes_sitios.py", "scripts/alcaldes_perfiles.py", "data/fuentes/alcaldes-sitios.json", ".github/workflows/alcaldes.yml"]
 
 permissions:
   contents: write
@@ -22,12 +24,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Buscar el sitio y la foto de cada alcalde
+      - name: Buscar el sitio y la foto de cada alcalde (propuesta para revisar)
         run: python3 scripts/alcaldes_sitios.py
+      - name: Copiar la foto oficial de cada municipio revisado (huella SHA-256)
+        run: python3 scripts/alcaldes_perfiles.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Subir el resultado a la rama
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fuentes/alcaldes-descubrimiento.json
-          git commit -m "Sitios municipales y fotos de alcaldes (propuesta para revisar)" || exit 0
+          git add data/fuentes/alcaldes-descubrimiento.json data/fuentes/documentos-fotos-alcaldes.json data/data.js
+          git commit -m "Sitios municipales y fotos oficiales de alcaldes" || exit 0
           git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

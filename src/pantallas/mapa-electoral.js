@@ -30,7 +30,7 @@
     h += '<h4 class="mc-name">' + esc(mu.n) + '</h4>';
     if (pp) h += '<p class="mc-sub">' + esc(tt("mlPop", { p: fmtN(pp) })) + '<br>' + esc(tt("mlLbl")) + ' ' + esc(tt("mlN", { n: legSize(pp) })) + '</p>';
     function sec(title, items, note) { return items.length ? '<div class="mc-sec"><h5>' + esc(title) + '</h5><ul>' + items.join("") + '</ul>' + (note ? '<p class="mc-note">' + esc(note) + '</p>' : '') + '</div>' : ''; }
-    if (r) h += sec(tt("mcMayor"), ['<li><i class="sw" style="background:' + pcol(r.p) + '"></i><span>' + esc(r.m) + '</span> <small>' + esc(r.p) + '</small> ' + fuA(MY.src[0].u, "&#8599;", esc(tt("mayorSrc"))) + '</li>'], r.note ? (r.note[lang] || r.note.en) : "");
+    if (r) h += sec(tt("mcMayor"), ['<li><i class="sw" style="background:' + pcol(r.p) + '"></i><span>' + ALCF.link(mu.n, esc(r.m)) + '</span> <small>' + esc(r.p) + '</small> ' + fuA(MY.src[0].u, "&#8599;", esc(tt("mayorSrc"))) + '</li>'], r.note ? (r.note[lang] || r.note.en) : "");
     var areas = areasOf(mu);
     if (termMem("senate")) areas.forEach(function (sd) { h += sec(tt("mcSen") + " · " + tt("elecSdTitle", { r: ROM[sdIdx(sd)], n: sd }), senatorsOf(sd).map(function (m) { return personLi(m); })); });
     if (!isOld() && termMem("house")) {

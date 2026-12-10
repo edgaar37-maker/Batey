@@ -75,6 +75,7 @@ ENTIDADES = [
     ("univision", "Univision", "medio", None, None),
     ("loc", "Biblioteca del Congreso de EE. UU. (Law Library)", "federal", None, None),
     ("arroyo", "Municipio de Arroyo", "municipal", None, None),
+    ("prits", "Puerto Rico Innovation and Technology Service (PR.gov)", "pr", None, None),
     ("lexjuris", "LexJuris de Puerto Rico", "otro", None, None),
     ("justia", "Justia", "otro", None, None),
     ("leyespr-cloudfront", "Leyes de Puerto Rico anotadas (copia publicada en d1tvxue8o4w0fl.cloudfront.net)", "otro", None, None),
@@ -96,7 +97,7 @@ REGLAS = [
     (r"pbs\.org", "pbs"), (r"cnn\.com", "cnn"), (r"nbcnews\.com", "nbc"),
     (r"docs\.pr\.gov/files/OIG/", "oig"), (r"docs\.pr\.gov/files/ARV/", "arv"), (r"docs\.pr\.gov/files/ASES/", "ases"), (r"docs\.pr\.gov/files/ACAA/", "acaa"),
     (r"salud\.pr\.gov", "salud"), (r"cdc\.pr\.gov", "cdc"), (r"eticapr\.com", "oeg"),
-    (r"univision\.com", "univision"), (r"loc\.gov", "loc"), (r"arroyopr\.gov", "arroyo"), (r"lexjuris\.com", "lexjuris"),
+    (r"univision\.com", "univision"), (r"loc\.gov", "loc"), (r"arroyopr\.gov", "arroyo"), (r"www\.pr\.gov/", "prits"), (r"lexjuris\.com", "lexjuris"),
     (r"justia\.com", "justia"), (r"d1tvxue8o4w0fl\.cloudfront\.net/statute/laws-of-puerto-rico", "leyespr-cloudfront"),
 ]
 MEDIOS = {e[0] for e in ENTIDADES if e[2] == "medio"}

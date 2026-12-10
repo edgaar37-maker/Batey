@@ -117,6 +117,30 @@ test.describe("Fichas", () => {
     await expect(ficha(page)).toContainText("Pablo José Hernández Rivera");
   });
 
+  test("Alcalde: ficha con contacto, elección de 2024 y auditorías", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/alcaldias/ponce");
+    await expect(ficha(page)).toContainText("Marlese Sifre");
+    await expect(ficha(page)).toContainText("Alcaldía de Ponce");
+    await expect(ficha(page).locator(".af-el .af-win")).toContainText("30,968");
+    await expect(ficha(page)).toContainText("(787) 284-4141");
+    await expect(ficha(page).locator("#afAudSec")).toContainText("OC-");
+  });
+
+  test("Alcalde sustituto: la ficha muestra a quien ocupa el cargo y a quien ganó en 2024", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/alcaldias/gurabo");
+    await expect(ficha(page).locator("h2")).toHaveText("Vimarie Peña Dávila");
+    await expect(ficha(page).locator(".af-el .af-win")).toContainText("Rosachely Rivera Santana");
+  });
+
+  test("El nombre del alcalde en el panel del municipio abre su ficha", async ({ page, errores }) => {
+    await abrir(page, "#estructura");
+    await page.fill("#bqQ", "bayamon");
+    await page.locator("#bqP .bq-m", { hasText: /^Bayamón/ }).first().click();
+    await page.locator("#einfo [data-alc]").first().click();
+    await expect(ficha(page)).toContainText("Ramón Luis Rivera Cruz");
+    await expect(page).toHaveURL(/#gobierno\/alcaldias\/bayamon$/);
+  });
+
   test("Volver cierra la ficha", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
     await page.goto("/#gobierno/senado/2025/thomas-rivera-schatz");

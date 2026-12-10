@@ -86,10 +86,13 @@
     }
     // ----- Ficha de cada entidad del organigrama -----
     var S = {};
-    function slot(id) { return '<div class="oreg oaud" data-aud="' + esc(id) + '"></div>'; }
+    // id: entidad del organigrama, o «e:<ENTIDAD>» con el nombre exacto de la OCPR (ficha de cada alcalde: «e:MUNICIPIO DE PONCE»).
+    // empty: texto si no hay informes (sin él, la sección queda vacía).
+    function slot(id, empty) { return '<div class="oreg oaud" data-aud="' + esc(id) + '"' + (empty ? ' data-audempty="' + esc(empty) + '"' : '') + '></div>'; }
+    function q(id, o) { if (id.slice(0, 2) === "e:") o.entity = id.slice(2); else o.org = id; return o; }
     function sheetHtml(id) {
       var x = S[id];
-      if (!x || !x.total) return '';
+      if (!x || !x.total) { var em = x && document.querySelector('.oaud[data-aud="' + id + '"][data-audempty]'); return em ? '<p class="note">' + esc(em.dataset.audempty) + '</p>' : ''; }
       var d = x.rows[0] && x.rows[0].published ? fmtDate(x.rows[0].published) : "—";
       var s = '<h3>' + esc(tt("audH")) + '</h3><p class="regsum">' + esc(tt(x.total === 1 ? "audSum1" : "audSum", { n: fmtN(x.total), d: d })) + '</p>' +
         '<ul class="regl">' + x.rows.map(function (r) { return row(r, true); }).join("") + '</ul>';
@@ -102,14 +105,14 @@
       Array.prototype.forEach.call(els, function (e) {
         e.setAttribute("data-done", ""); var id = e.dataset.aud;
         if (S[id]) { e.innerHTML = sheetHtml(id); return; }
-        api({ org: id, limit: 5 }).then(function (r) { S[id] = { rows: r.rows, total: r.total }; paint(id); }, function () {});
+        api(q(id, { limit: 5 })).then(function (r) { S[id] = { rows: r.rows, total: r.total }; paint(id); }, function () {});
       });
     }
     document.addEventListener("click", function (e) {
       var m = e.target.closest && e.target.closest("[data-audsmore]"); if (!m) return;
       var id = m.dataset.audsmore, x = S[id]; if (!x) return;
       m.disabled = true;
-      api({ org: id, limit: 10, offset: x.rows.length }).then(function (r) { x.rows = x.rows.concat(r.rows); paint(id); }, function () { m.disabled = false; });
+      api(q(id, { limit: 10, offset: x.rows.length })).then(function (r) { x.rows = x.rows.concat(r.rows); paint(id); }, function () { m.disabled = false; });
     });
     new MutationObserver(function () { if (document.querySelector(".oaud[data-aud]:not([data-done])")) fill(); }).observe(document.body, { childList: true, subtree: true });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { head(); Object.keys(S).forEach(paint); }, 0); });

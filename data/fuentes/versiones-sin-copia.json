@@ -1,0 +1,21 @@
+{
+ "nota": "Versiones de un documento oficial cuya huella se tomó pero que la fuente reemplazó en la misma dirección antes de que documentos.yml copiara sus bytes a R2. No hay copia de estas versiones: se conserva su huella como constancia. La versión que sí se copió está en el inventario documentos-*.json indicado, con su propia ruta y fecha. Ninguna copia guardada en R2 se reemplaza nunca.",
+ "versiones": [
+  {
+   "informe": "OC-27-42",
+   "id": "f6dc65a4-ce3e-4a62-96fa-f3432c1340eb",
+   "entidad": "AUTORIDAD DE TIERRAS DE PUERTO RICO",
+   "publicado": "2026-11-25",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=f6dc65a4-ce3e-4a62-96fa-f3432c1340eb&nombre=OC-27-42",
+   "archivo": "OC-27-42.pdf",
+   "ruta": "contralor/oc-27-42.pdf",
+   "sha256": "df9a2a7eccd8646107d93e5072133233df9a2522d81ebc634b19de0e6e050e13",
+   "bytes": 3565708,
+   "inventario": "documentos-contralor-informes.json",
+   "tomada": "2026-12-04",
+   "detectado": "2026-12-10",
+   "reemplazada_por": "contralor/oc-27-42-2026-12-02.pdf",
+   "motivo": "documentos.yml (corrida 48585168182) bajó un PDF distinto en la misma dirección: 5,439,832 bytes, huella 3f4d2fa3…, creado el 2 dic. 2026."
+  }
+ ]
+}

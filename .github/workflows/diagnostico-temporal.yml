@@ -2,7 +2,7 @@ name: Diagnóstico temporal (documentos cambiados)
 on:
   push:
     branches: [arreglo/documentos-cambiados]
-    paths: [".diag/**", ".github/workflows/diagnostico-temporal.yml"]
+    paths: [".github/workflows/diagnostico-temporal.yml", "scripts/sincronizar-documentos.mjs"]
 permissions:
   contents: read
 jobs:
@@ -10,5 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .diag/diagnostico.py
-      - run: sudo apt-get install -y poppler-utils >/dev/null && for f in /tmp/oc-27-42-*.pdf; do pdfinfo "$f"; pdftotext -l 2 "$f" - | head -40; done
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/sincronizar-documentos.mjs --verificar --solo camara/calendario-ordenes
+      - run: node scripts/sincronizar-documentos.mjs --verificar --solo contralor/oc-27-42

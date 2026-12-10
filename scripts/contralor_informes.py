@@ -175,7 +175,7 @@ def main():
             h = hashlib.sha256(b).hexdigest()
             if url in ya:
                 if ya[url]["sha256"] != h:
-                    res["revisar"].append(f"Informe {r['numero']} de la OCPR: el PDF cambió de huella ({ya[url]['sha256'][:12]} → {h[:12]}); se conserva la copia guardada.")
+                    res["revisar"].append(f"Informe {r['numero']} de la OCPR: el PDF cambió de huella ({ya[url]['sha256'][:12]} → {h[:12]}); se conserva la copia guardada. Si aún no había copia en R2, la versión nueva va con ruta propia y fecha; ver «Documento que cambió en la fuente» en CLAUDE.md.")
                 continue
             n = re.sub(r"[^a-z0-9-]", "", r["numero"].lower()) or r["id"][:8].lower()
             d = {"informe": r["numero"], "id": r["id"], "entidad": r["entidad"], "publicado": r["publicado"], "url": url,

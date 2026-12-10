@@ -7,7 +7,8 @@
 // y lo sube. Nunca sube un archivo distinto al aprobado.
 //
 // Uso:
-//   node scripts/sincronizar-documentos.mjs --verificar        # solo descarga los originales y verifica huellas
+//   node scripts/sincronizar-documentos.mjs --verificar [--solo texto]  # solo descarga los originales y verifica huellas
+//       (--solo: solo los documentos cuya ruta o URL contiene ese texto; vale en todos los modos)
 //   R2_…=… node scripts/sincronizar-documentos.mjs             # sube a R2 lo que falte
 //   node scripts/sincronizar-documentos.mjs --verificar-r2 [--turno D/M]  # descarga cada copia pública de R2 (o 1/M) y verifica su huella
 //   R2_…=… SUPABASE_SECRET_KEY=… node scripts/sincronizar-documentos.mjs --borrar-supabase
@@ -36,8 +37,10 @@ const MODO = process.argv.includes("--verificar") ? "verificar" : process.argv.i
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 
+const iSolo = process.argv.indexOf("--solo"), SOLO = iSolo > 0 ? process.argv[iSolo + 1] : null;
 const docs = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f)).sort()
-  .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
+  .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos)
+  .filter((d) => !SOLO || d.ruta.includes(SOLO) || d.url.includes(SOLO));
 
 if ((MODO === "subir" || MODO === "borrar-supabase") && !(R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY)) {
   console.log("Faltan los secretos R2_ACCOUNT_ID, R2_ACCESS_KEY_ID o R2_SECRET_ACCESS_KEY: no se sube nada. Agréguelos en GitHub (Settings → Secrets and variables → Actions).");
@@ -66,14 +69,36 @@ const rutaUrl = (ruta) => ruta.split("/").map(encodeURIComponent).join("/");
 const publicaR2 = (d) => `${R2_PUBLICA}/${rutaUrl(d.ruta)}`;
 const publicaSupabase = (d) => `${SUPABASE}/storage/v1/object/public/documentos/${rutaUrl(d.ruta)}`;
 
+// La Cámara (camara.pr.gov) solo entrega el PDF con el enlace de su listado, que lleva un código
+// («nonce») que cambia en cada visita; la dirección estable ?recursos_download=N sin el código devuelve
+// la portada del sitio (HTML), no el PDF. El inventario guarda la dirección estable; aquí se busca en el
+// listado oficial el enlace vigente de ese mismo número. Si no aparece, se intenta la dirección estable.
+const CAMARA_LISTADO = "https://www.camara.pr.gov/calendario-de-ordenes-especiales/";
+let camaraEnlaces = null;
+async function enlaceCamara(url) {
+  const id = (url.match(/^https:\/\/www\.camara\.pr\.gov\/\?recursos_download=(\d+)$/) || [])[1];
+  if (!id) return null;
+  camaraEnlaces ??= intentar(() => bajar(CAMARA_LISTADO)).then((b) => {
+    const m = new Map();
+    for (const [, href, n] of b.toString("utf8").matchAll(/href="([^"]*[?&]recursos_download=(\d+)[^"]*)"/g))
+      m.set(n, href.replace(/&#0?38;|&amp;/g, "&"));
+    return m;
+  }).catch((e) => { console.log(`  … el listado de la Cámara no respondió (${e.message}): se usa la dirección estable`); return new Map(); });
+  return (await camaraEnlaces).get(id) || null;
+}
+const urlDescarga = async (d) => (await enlaceCamara(d.url)) || (/%[0-9A-Fa-f]{2}/.test(d.url) ? d.url : encodeURI(d.url)) /* ya codificada: no se codifica dos veces */;
+
 // El PDF aprobado: primero la copia anterior en Supabase (más rápida), si no el original oficial.
 async function obtener(d) {
   try {
     const b = await bajar(publicaSupabase(d));
     if (sha(b) === d.sha256) return b;
   } catch { /* no estaba en Supabase */ }
-  const b = await intentar(() => bajar(/%[0-9A-Fa-f]{2}/.test(d.url) ? d.url : encodeURI(d.url))  /* ya codificada: no se codifica dos veces */);
+  const u = await urlDescarga(d);
+  const b = await intentar(() => bajar(u));
   const h = sha(b);
+  if (h !== d.sha256 && /\.pdf$/i.test(d.ruta) && !b.subarray(0, 1024).includes("%PDF"))
+    throw new Error(`La fuente no entregó el documento (respondió ${b.subarray(0, 200).toString("latin1").match(/<html|<!doctype/i) ? "una página HTML" : "algo que no es un PDF"}): ${u}\n  Se intentará de nuevo en la próxima corrida.`);
   if (h !== d.sha256) throw new Error(`El original cambió en la fuente: ${d.url}\n  esperado ${d.sha256}\n  obtenido ${h}\n  Revise el documento y actualice el inventario en una PR.`);
   return b;
 }
@@ -134,21 +159,22 @@ if (MODO === "verificar") {
   await enParalelo(docs, 4, async (d) => { await obtener(d); n++; console.log(`  ✓ ${d.ruta}`); });
   console.log(`${n} documentos verificados contra su huella.`);
 } else if (MODO === "subir") {
-  // Un original que cambió en la fuente no detiene la subida de los demás: se apartan y se informan al final.
+  // Un original que cambió en la fuente (o que la fuente no entregó) no detiene la subida de los demás:
+  // se apartan y se informan al final.
   let subidos = 0, presentes = 0;
   const cambiados = [];
   await enParalelo(docs, 3, async (d) => {
     if (await existeR2(d)) { presentes++; return; }
     let pdf;
     try { pdf = await obtener(d); }
-    catch (e) { if (!/^El original cambió/.test(e.message)) throw e; cambiados.push(e.message); return; }
+    catch (e) { if (!/^(El original cambió|La fuente no entregó)/.test(e.message)) throw e; cambiados.push(e.message); return; }
     await intentar(() => subirR2(d, pdf));
     if (!(await verificadoR2(d))) throw new Error(`La copia pública de ${d.ruta} en R2 no coincide con su huella.`);
     subidos++; console.log(`  ↑ ${d.ruta}`);
   });
   console.log(`${subidos} subidos a R2 y verificados, ${presentes} ya estaban, ${docs.length} en total.`);
   if (cambiados.length) {
-    console.log(`\n${cambiados.length} sin subir porque el original cambió en la fuente (la copia aprobada no se reemplaza):`);
+    console.log(`\n${cambiados.length} sin subir porque el original cambió en la fuente o no se pudo obtener (nunca se sube un archivo distinto al aprobado):`);
     cambiados.forEach((m) => console.log("  ✗ " + m.replace(/\n/g, "\n    ")));
     process.exit(1);
   }

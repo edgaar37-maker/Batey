@@ -1,6 +1,6 @@
 {
  "fuente": "Oficina de la Contralora de Puerto Rico, Búsqueda de Informes de Auditoría / Investigaciones",
- "consultado": "2026-12-10T12:14:49Z",
+ "consultado": "2026-12-10T20:07:02Z",
  "nota": "PDF de cada informe publicado desde 2025-01-01, tal como lo publica la OCPR, con su huella SHA-256.",
  "documentos": [
   {
@@ -1550,9 +1550,11 @@
    "publicado": "2026-11-25",
    "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=f6dc65a4-ce3e-4a62-96fa-f3432c1340eb&nombre=OC-27-42",
    "archivo": "OC-27-42.pdf",
-   "ruta": "contralor/oc-27-42.pdf",
-   "sha256": "df9a2a7eccd8646107d93e5072133233df9a2522d81ebc634b19de0e6e050e13",
-   "bytes": 3565708
+   "ruta": "contralor/oc-27-42-2026-12-02.pdf",
+   "sha256": "3f4d2fa3308638cf00818b773dc6323d4ccdc56d09125933da6539c15a99baf7",
+   "bytes": 5439832,
+   "version": "2026-12-02",
+   "nota": "La OCPR reemplazó este PDF en la misma dirección: la huella tomada el 4 dic. 2026 (3,565,708 bytes) ya no coincide y esa versión no llegó a copiarse. Esta es la que publica hoy (fecha de creación del PDF: 2 dic. 2026, 8 páginas); la anterior consta en data/fuentes/versiones-sin-copia.json."
   },
   {
    "informe": "OC-27-43",

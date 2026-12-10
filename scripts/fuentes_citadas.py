@@ -53,6 +53,9 @@ ENTIDADES = [
     ("sen", "Senado de Puerto Rico", "pr", "sen", "propia"),
     ("cam", "Cámara de Representantes de Puerto Rico", "pr", "cam", "propia"),
     ("osl", "Oficina de Servicios Legislativos (SUTRA)", "pr", "osl", "propia"),
+    ("oig", "Oficina del Inspector General de Puerto Rico", "pr", "oig", "propia"),
+    ("arv", "Administración de Rehabilitación Vocacional", "pr", "arv", "propia"),
+    ("oeg", "Oficina de Ética Gubernamental", "pr", "oeg", "propia"),
     ("fortaleza", "Oficina del Gobernador (La Fortaleza)", "pr", "gob", "propia"),
     ("nga", "National Governors Association", "otro", None, None),
     ("uscongreso", "Cámara de Representantes de EE. UU. (Oficina del Historiador y Bioguide)", "federal", None, None),
@@ -91,6 +94,8 @@ REGLAS = [
     (r"whitehouse\.archives\.gov", "casablanca"), (r"energy\.gov", "doe"), (r"brookings\.edu", "brookings"), (r"aclu\.org", "aclu"),
     (r"electionspuertorico\.org", "electionspr"), (r"ballotpedia\.org", "ballotpedia"), (r"gist\.github\.com", "github-gist"),
     (r"pbs\.org", "pbs"), (r"cnn\.com", "cnn"), (r"nbcnews\.com", "nbc"),
+    (r"docs\.pr\.gov/files/OIG/", "oig"), (r"docs\.pr\.gov/files/ARV/", "arv"), (r"docs\.pr\.gov/files/ASES/", "ases"), (r"docs\.pr\.gov/files/ACAA/", "acaa"),
+    (r"salud\.pr\.gov", "salud"), (r"cdc\.pr\.gov", "cdc"), (r"eticapr\.com", "oeg"),
     (r"univision\.com", "univision"), (r"loc\.gov", "loc"), (r"arroyopr\.gov", "arroyo"), (r"lexjuris\.com", "lexjuris"),
     (r"justia\.com", "justia"), (r"d1tvxue8o4w0fl\.cloudfront\.net/statute/laws-of-puerto-rico", "leyespr-cloudfront"),
 ]

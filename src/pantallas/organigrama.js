@@ -393,6 +393,13 @@
     });
     return s + '<p class="note">' + esc(tt("orgDebNote")) + '</p>';
   }
+  // Fuente de quien dirige: un enlace al repertorio por fuente (nombramiento en SUTRA, documento oficial o noticia)
+  function headSrc(src) {
+    if (!src || !src.length) return "";
+    if (src.length > 1) return '<small class="oheadsrc">' + fuBtn(fuIds(src, "u"), src.length) + '</small>';
+    var f = src[0], lbl = tt("orgHeadSrc") + ': ' + (f.k === "prensa" ? tt("orgHeadNews") + ', ' : '') + f.o + (f.f && /^\d{4}-\d{2}-\d{2}$/.test(f.f) ? ', ' + fmtDate(f.f) : '');
+    return '<small class="oheadsrc">' + fuA(f.u, esc(lbl), esc(f.c || "")) + '</small>';
+  }
   function orgPanel(id) {
     var n = orgNodes()[id], O = D.org, hd = n.head, left, right = "";
     left = '<div class="meta"><span class="tag">' + esc(tt("orgEyebrow")) + '</span><span>' + esc(tt("orgType_" + n.blk)) + '</span></div><h2>' + esc(oname(n)) + '</h2>';
@@ -401,9 +408,9 @@
     left += '<h3>' + esc(tt("orgHead")) + '</h3>';
     if (n.conf) left += '<p class="oxconf">' + confTag(n) + '</p>';
     if (hd) {
-      var ck = hd.chk === "checked" ? "orgChkOk" : hd.chk === "cab" ? "orgChkCab" : "orgChkJan";
-      left += '<div class="ohead"><b>' + esc(hd.name) + '</b><span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + '<small>' + esc(tt(ck)) + '</small></div>';
-    } else left += '<p class="note">' + esc(tt("orgNoHead")) + '</p>';
+      var ck = { checked: "orgChkOk", cab: "orgChkCab", jan2025: "orgChkJan", pend: "orgChkPend", disc: "orgChkDisc" }[hd.chk];
+      left += '<div class="ohead"><b>' + esc(hd.name) + '</b><span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + (ck ? '<small>' + esc(tt(ck)) + '</small>' : '') + headSrc(hd.src) + '</div>';
+    } else left += '<p class="note">' + esc(n.head_nf ? tt("orgHeadNF", { d: fmtDate(n.head_nf.f) }) : tt("orgNoHead")) + '</p>';
     if (n.notes.length) left += '<h3>' + esc(tt("orgNotesH")) + '</h3>' + n.notes.map(function (k) { return '<p class="fnote"><b>' + esc(tt("orgNoteLbl", { n: k })) + '.</b> ' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</p>'; }).join("");
     if (FUE) left += FUE.slot(n.id);
     if (REGL) left += REGL.slot(n.id);

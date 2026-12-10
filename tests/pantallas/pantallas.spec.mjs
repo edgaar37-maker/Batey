@@ -284,6 +284,9 @@ test.describe("Búsqueda del encabezado", () => {
     await abrir(page, "#gobierno");
     await page.fill("#bqQ", "salud");
     await expect(page.locator("#bqP .bq-g h3", { hasText: "Agencias e informes" })).toBeVisible();
+    // Las leyes van al final: primero las fichas de personas y entidades
+    await expect(page.locator("#bqP .bq-g h3").first()).toContainText("Agencias e informes");
+    await expect(page.locator("#bqP .bq-m").first()).toContainText("Departamento");
     await page.keyboard.press("Escape");
     await expect(page.locator("#bqP")).toBeHidden();
     await page.locator("#bqQ").click();

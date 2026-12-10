@@ -14,8 +14,24 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".hxbtn[data-gov]")).toBeVisible();
     await expect(page.locator(".hxbtn[data-rc]")).toBeVisible();
     await expect(page.locator("#lawentry")).toBeVisible();
-    await expect(page.locator("#regentry #regQ")).toBeVisible();
-    await expect(page.locator("#audentry #audQ")).toBeVisible();
+    // Reglamentos y auditorías ya no van en Gobierno (decidido por el dueño, 10 dic. 2026): viven en el repertorio
+    await expect(page.locator("#regentry")).toBeHidden();
+    await expect(page.locator("#audentry")).toBeHidden();
+  });
+
+  test("Repertorio: bases de datos con buscador", async ({ page, errores }) => {
+    await abrir(page, "#estructura/fuentes");
+    await expect(page.locator("[data-fudb]")).toHaveCount(6);
+    await page.locator('[data-fudb="reglamentos"]').click();
+    await expect(page).toHaveURL(/#estructura\/fuentes\/bd\/reglamentos$/);
+    await expect(page.locator("#fuDbM #regentry #regQ")).toBeVisible();
+    await page.locator('button[data-fudb=""]').click();
+    await page.locator('[data-fudb="auditorias"]').click();
+    await expect(page.locator("#fuDbM #audentry #audQ")).toBeVisible();
+    await page.locator('button[data-fudb=""]').click();
+    await page.locator('[data-fudb="jsf-presupuesto"]').click();
+    await expect(page.locator("#fuDbM .regsum")).toContainText("registros");
+    await expect(page.locator("#fuDbM .regl > li").first()).toBeVisible();
   });
 
   test("Estructura", async ({ page, errores }) => {

@@ -236,3 +236,10 @@
 /* La ficha del titular (senador, representante, gobernante) se abre encima de la ficha de la entidad */
 html:has(#osheet) .sen { z-index: 320; }
 html:has(#osheet) .sen-lb { z-index: 330; }
+/* La Junta de Supervisión Fiscal, aparte de las tres ramas (abre sus bases de datos en el repertorio) */
+.odfed { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 18px; padding: 10px 14px; border: 1px dashed var(--rule2); border-radius: 10px; background: var(--paper); }
+.odfed span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.odfed b { font-weight: 600; font-size: 15px; }
+.odfed small { color: var(--ink2); font-size: 12.5px; line-height: 1.3; }
+.odfed i { font-style: normal; font-size: 22px; color: var(--ink2); }
+.odfed:hover, .odfed:focus-visible { border-style: solid; }

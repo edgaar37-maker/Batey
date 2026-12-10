@@ -14,7 +14,8 @@
   "houseBills": "gobierno/leyes",
   "commissioners": "gobierno/comisionados",
   "regulations": "gobierno/reglamentos",
-  "audits": "gobierno/auditorias"
+  "audits": "gobierno/auditorias",
+  "jsf": "estructura/jsf"
  },
  "entidades": [
   {
@@ -1922,6 +1923,17 @@
    "sha256": "6784f45ab90f26e76391731f301e0530844fc117ff5b7b19fdc269657f95b8e8",
    "bytes": 460750,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1mi3ztg",
+   "url": "https://juntasupervision.pr.gov/documentos/",
+   "url_citada": "https://juntasupervision.pr.gov/documentos/",
+   "titulo": "Junta de Supervisión Fiscal: biblioteca de documentos",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
   },
   {
    "id": "cita-1k3cb4q",

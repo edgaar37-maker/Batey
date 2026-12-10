@@ -320,6 +320,13 @@
    "relacion": null
   },
   {
+   "id": "cornell-lii",
+   "nombre": "Legal Information Institute (Cornell Law School)",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
    "id": "leyespr-cloudfront",
    "nombre": "Leyes de Puerto Rico anotadas (copia publicada en d1tvxue8o4w0fl.cloudfront.net)",
    "tipo": "otro",
@@ -327,9 +334,7 @@
    "relacion": null
   }
  ],
- "sin_entidad": [
-  "https://www.law.cornell.edu/uscode/text/48/891"
- ],
+ "sin_entidad": [],
  "fuentes": [
   {
    "id": "cita-zwrz5i",
@@ -1514,6 +1519,17 @@
    ]
   },
   {
+   "id": "cita-1kpaixs",
+   "url": "https://www.law.cornell.edu/uscode/text/48/891",
+   "url_citada": "https://www.law.cornell.edu/uscode/text/48/891",
+   "titulo": "48 U.S.C. § 891: elección del comisionado residente (Cornell LII)",
+   "entidad": "cornell-lii",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
    "id": "cita-b3t5cl",
    "url": "https://www.everycrsreport.com/reports/IN11858.html",
    "url_citada": "https://www.everycrsreport.com/reports/IN11858.html",
@@ -2619,7 +2635,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-10: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-10: <urlopen error timed out>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2633,7 +2649,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-10: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-10: <urlopen error timed out>"
   },
   {
    "id": "cita-1ijk8e7",

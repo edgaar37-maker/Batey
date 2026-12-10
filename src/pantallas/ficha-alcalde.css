@@ -12,3 +12,4 @@
 .af-el .af-win th, .af-el .af-win td { font-weight: 600; }
 .af-el .sen-st { margin-left: 6px; }
 .af-el tfoot th, .af-el tfoot td { color: var(--ink2); border-bottom: 0; }
+.alcf .oaud > h3 { display: none; }

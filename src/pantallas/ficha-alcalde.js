@@ -9,14 +9,14 @@
       afAddr: "Dirección postal", afFax: "Fax", afCtWho: "Casa alcaldía", afCtSrc: "Fuente: Directorio de Municipios de PR.gov (página actualizada el {d})", afCtNone: "El Directorio de Municipios de PR.gov no publica este dato.",
       afWeb: "Sitio oficial del municipio", afPhoto: "Foto: sitio oficial del Municipio de {m}",
       afJump: "Ir a otra sección", afFunH: "Funciones del cargo", afLeg: "Legislatura municipal: {n} miembros (Censo 2020: {p} habitantes).", afMunis: "Cómo funciona el gobierno municipal",
-      afElH: "Elección de 2024", afElSum: "Resultado oficial de la candidatura a la alcaldía de {m} en las elecciones generales del 5 de noviembre de 2024.", afElWin: "Electo", afElWinF: "Electa", afElCand: "Candidatura", afElVotes: "Votos", afElPct: "%", afElTot: "Total de votos a candidatos",
+      afElH: "Elección de 2024", afElSum: "Resultado oficial de la candidatura a la alcaldía de {m} en las elecciones generales del 5 de noviembre de 2024.", afElWin: "Ganó", afElCand: "Candidatura", afElVotes: "Votos", afElPct: "%", afElTot: "Total de votos a candidatos",
       afElSrc: "Fuente: Comisión Estatal de Elecciones, escrutinio general (datos del {d}). El porciento es sobre el total de votos a candidatos, como lo calcula la CEE.", afElNow: "Hoy ocupa el cargo:",
       afAudH: "Auditorías del Contralor", afNoAud: "La Oficina del Contralor no tiene informes publicados sobre este municipio." });
     Object.assign(UI.en, { afEyebrow: "Mayors · 2025–2029", afRole: "Mayor of {m}", afTerm: "Term", afMuni: "Municipality",
       afAddr: "Mailing address", afFax: "Fax", afCtWho: "City hall", afCtSrc: "Source: PR.gov Municipal Directory (page updated {d})", afCtNone: "The PR.gov Municipal Directory does not publish this.",
       afWeb: "Municipality's official website", afPhoto: "Photo: official website of the Municipality of {m}",
       afJump: "Go to another section", afFunH: "What the office does", afLeg: "Municipal legislature: {n} members (2020 Census: {p} residents).", afMunis: "How municipal government works",
-      afElH: "2024 election", afElSum: "Official result of the race for mayor of {m} in the general election of November 5, 2024.", afElWin: "Elected", afElWinF: "Elected", afElCand: "Candidate", afElVotes: "Votes", afElPct: "%", afElTot: "Total votes for candidates",
+      afElH: "2024 election", afElSum: "Official result of the race for mayor of {m} in the general election of November 5, 2024.", afElWin: "Won", afElCand: "Candidate", afElVotes: "Votes", afElPct: "%", afElTot: "Total votes for candidates",
       afElSrc: "Source: State Elections Commission, general canvass (data as of {d}). Percentages are of all votes for candidates, as the CEE computes them.", afElNow: "Currently in office:",
       afAudH: "Comptroller audits", afNoAud: "The Office of the Comptroller has no published reports on this municipality." });
     var el = null, S = null, lb = null;
@@ -56,7 +56,7 @@
     function funHtml(m) {
       var pp = D.mayors.pop && D.mayors.pop[m], src = (D.rulesSources && D.rulesSources.munis) || [];
       return '<p>' + esc(tt("roleMy")) + '</p>' + (pp ? '<p class="note">' + esc(tt("afLeg", { n: legSz(pp), p: fmtN(pp) })) + '</p>' : '') +
-        (src.length ? fuSrcBlock(fuIds(src, "u"), src.length, "h4") : '');
+        (src.length ? '<p class="orgsrc">' + fuBtn(fuIds(src, "u"), src.length) + '</p>' : '');
     }
     function elHtml(m, r) {
       var c = r.e, CEE = D.mayors.cee, tot = c.reduce(function (a, x) { return a + x[2]; }, 0);

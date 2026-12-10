@@ -1,0 +1,33 @@
+name: Ficha de cada alcalde
+
+# Busca el sitio oficial de cada municipio y, en él, la página y la foto del alcalde (GitHub sí
+# alcanza los sitios municipales; la nube de desarrollo no). Sube el resultado como commit a la
+# misma rama para revisarlo a mano en la PR. No usa secretos ni escribe en la base.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**", "datos/**", "fase-*/**"]
+    paths: ["scripts/alcaldes_sitios.py", ".github/workflows/alcaldes.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alcaldes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sitios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar el sitio y la foto de cada alcalde
+        run: python3 scripts/alcaldes_sitios.py
+      - name: Subir el resultado a la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/alcaldes-descubrimiento.json
+          git commit -m "Sitios municipales y fotos de alcaldes (propuesta para revisar)" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

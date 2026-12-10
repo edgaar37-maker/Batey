@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09",
+ "generado": "2026-12-10",
  "secciones": {
   "org": "estructura/organigrama",
   "cabinet": "estructura/gabinete",
@@ -148,6 +148,27 @@
    "nombre": "Oficina de Servicios Legislativos (SUTRA)",
    "tipo": "pr",
    "nodo": "osl",
+   "relacion": "propia"
+  },
+  {
+   "id": "oig",
+   "nombre": "Oficina del Inspector General de Puerto Rico",
+   "tipo": "pr",
+   "nodo": "oig",
+   "relacion": "propia"
+  },
+  {
+   "id": "arv",
+   "nombre": "Administración de Rehabilitación Vocacional",
+   "tipo": "pr",
+   "nodo": "arv",
+   "relacion": "propia"
+  },
+  {
+   "id": "oeg",
+   "nombre": "Oficina de Ética Gubernamental",
+   "tipo": "pr",
+   "nodo": "oeg",
    "relacion": "propia"
   },
   {
@@ -340,6 +361,22 @@
    "copiado": "2026-12-03"
   },
   {
+   "id": "cita-1aaka5z",
+   "url": "https://docs.pr.gov/files/AAFAF/Press_Room/PRESS RELEASES/2026/CP-nombramientos-14-agosto-2026.pdf",
+   "url_citada": "https://docs.pr.gov/files/AAFAF/Press_Room/PRESS%20RELEASES/2026/CP-nombramientos-14-agosto-2026.pdf",
+   "titulo": "AAFAF, comunicado de nombramientos (2026-08-14): titular de Autoridad de Asesoría Financiera y Agencia Fiscal (AAFAF)",
+   "entidad": "aafaf",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/aafaf/cita-1aaka5z-cp-nombramientos-14-agosto-2026.pdf",
+   "formato": "pdf",
+   "sha256": "5659371fab966bcbec648f5df23b965ad4584248f0d5cb612967842e44d8bde5",
+   "bytes": 1171885,
+   "copiado": "2026-12-10"
+  },
+  {
    "id": "cita-1e6pstl",
    "url": "https://puertoricobonds.pr.gov/commonwealth-of-puerto-ricopr/additional-info/i6904?i=1",
    "url_citada": "https://puertoricobonds.pr.gov/commonwealth-of-puerto-ricopr/additional-info/i6904?i=1",
@@ -348,6 +385,17 @@
    "tipo": "Página web",
    "lugares": [
     "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1jceqg0",
+   "url": "https://docs.pr.gov/files/ACAA/Comunicados de Prensa/CP_ACAA ofrece estipendio de $3,150 a estudiantes universitarios en su programa de internado de verano_2026.pdf",
+   "url_citada": "https://docs.pr.gov/files/ACAA/Comunicados%20de%20Prensa/CP_ACAA%20ofrece%20estipendio%20de%20$3,150%20a%20estudiantes%20universitarios%20en%20su%20programa%20de%20internado%20de%20verano_2026.pdf",
+   "titulo": "ACAA, comunicado de prensa (2026-04-28): titular de Administración de Compensaciones por Accidentes de Automóviles",
+   "entidad": "acaa",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
    ]
   },
   {
@@ -371,6 +419,28 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-17wdmj4",
+   "url": "https://docs.pr.gov/files/ARV/Comunicados de Prensa/Comunicado_ARV_invierte_$5_5_millones_para_brindar_la_primera_experiencia 28jul26 (002).pdf",
+   "url_citada": "https://docs.pr.gov/files/ARV/Comunicados%20de%20Prensa/Comunicado_ARV_invierte_$5_5_millones_para_brindar_la_primera_experiencia%2028jul26%20(002).pdf",
+   "titulo": "ARV, comunicado de prensa (2026-07-28): titular de Administración de Rehabilitación Vocacional",
+   "entidad": "arv",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-10gbcoc",
+   "url": "https://docs.pr.gov/files/ASES/Publicaciones/Ordenes Administrativas/ORDEN ADMINISTRATIVA ASES-OA-2026-0002-OE.pdf",
+   "url_citada": "https://docs.pr.gov/files/ASES/Publicaciones/Ordenes%20Administrativas/ORDEN%20ADMINISTRATIVA%20ASES-OA-2026-0002-OE.pdf",
+   "titulo": "ASES, Orden Administrativa OA-2026-0002 (2026): titular de Administración de Seguros de Salud",
+   "entidad": "ases",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
    ]
   },
   {
@@ -1331,6 +1401,17 @@
    ]
   },
   {
+   "id": "cita-yjv9l5",
+   "url": "https://cdc.pr.gov/SalaPrensa/Documents/CDC-Informe Anual-2024-2025.pdf",
+   "url_citada": "https://cdc.pr.gov/SalaPrensa/Documents/CDC-Informe%20Anual-2024-2025.pdf",
+   "titulo": "Comisión de Derechos Civiles, Informe Anual 2024-2025 (2025-06-30): titular de Comisión de Derechos Civiles",
+   "entidad": "cdc",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-2slm6",
    "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE Proclama Elecciones Generales.pdf",
    "url_citada": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE Proclama Elecciones Generales.pdf",
@@ -1500,6 +1581,61 @@
    ]
   },
   {
+   "id": "cita-aq3cvh",
+   "url": "https://www.elnuevodia.com/negocios/turismo/notas/veronica-ferraiuoli-tendra-doble-rol-bajo-la-admistracion-de-jenniffer-gonzalez/",
+   "url_citada": "https://www.elnuevodia.com/negocios/turismo/notas/veronica-ferraiuoli-tendra-doble-rol-bajo-la-admistracion-de-jenniffer-gonzalez/",
+   "titulo": "El Nuevo Día (2025-01-16): titular de Autoridad del Distrito del Centro de Convenciones de Puerto Rico",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-zte9gt",
+   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-anuncia-designacion-de-nueva-jefa-para-la-administracion-de-terrenos/",
+   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-anuncia-designacion-de-nueva-jefa-para-la-administracion-de-terrenos/",
+   "titulo": "El Nuevo Día (2026-06-25): titular de Administración de Terrenos",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-vl9u61",
+   "url": "https://www.elnuevodia.com/noticias/politica/notas/auditorias-del-contralor-electoral-815580-en-multas-relacionadas-a-campanas-del-2024/",
+   "url_citada": "https://www.elnuevodia.com/noticias/politica/notas/auditorias-del-contralor-electoral-815580-en-multas-relacionadas-a-campanas-del-2024/",
+   "titulo": "El Nuevo Día (2026-08-19): titular de Oficina del Contralor Electoral",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1x2zj50",
+   "url": "https://www.elnuevodia.com/noticias/locales/notas/se-acerca-la-salida-del-presidente-ejecutivo-de-la-aaa-aqui-los-nombres-que-suenan-para-sustituirlo/",
+   "url_citada": "https://www.elnuevodia.com/noticias/locales/notas/se-acerca-la-salida-del-presidente-ejecutivo-de-la-aaa-aqui-los-nombres-que-suenan-para-sustituirlo/",
+   "titulo": "El Nuevo Día (2026-09-04): titular de Autoridad de Acueductos y Alcantarillados",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1wx4rh2",
+   "url": "https://elnuevodia.com/negocios/turismo/notas/distrito-de-convenciones-se-asigna-un-nuevo-nombre-harbor-district",
+   "url_citada": "https://elnuevodia.com/negocios/turismo/notas/distrito-de-convenciones-se-asigna-un-nuevo-nombre-harbor-district",
+   "titulo": "El Nuevo Día (2026-10-22): titular de Autoridad del Distrito del Centro de Convenciones de Puerto Rico",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-18grfq7",
    "url": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-el-secretario-de-correccion-y-rehabilitacion/",
    "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-el-secretario-de-correccion-y-rehabilitacion/",
@@ -1643,7 +1779,7 @@
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 403: Forbidden"
+   "nota": "No se pudo bajar el 2026-12-10: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-1awr0i3",
@@ -1823,7 +1959,7 @@
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 403: Forbidden"
+   "nota": "No se pudo bajar el 2026-12-10: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-19x7nev",
@@ -1837,7 +1973,7 @@
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 403: Forbidden"
+   "nota": "No se pudo bajar el 2026-12-10: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-14gd759",
@@ -2025,6 +2161,160 @@
    ]
   },
   {
+   "id": "cita-euleaw",
+   "url": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
+   "url_citada": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
+   "titulo": "Metro Puerto Rico (2025-03-14): titular de Corporación de la Escuela de Artes Plásticas y Diseño de Puerto Rico",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1vscjz7",
+   "url": "https://www.metro.pr/noticias/2026/02/08/ombudsman-reclama-falta-de-respuesta-del-gobierno-a-gestiones-de-la-opc/",
+   "url_citada": "https://www.metro.pr/noticias/2026/02/08/ombudsman-reclama-falta-de-respuesta-del-gobierno-a-gestiones-de-la-opc/",
+   "titulo": "Metro Puerto Rico (2026-02-08): titular de Oficina del Procurador del Ciudadano (Ombudsman)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1u27rmb",
+   "url": "https://www.metro.pr/noticias/2026/02/25/administradora-de-la-cfse-afirma-que-operaciones-del-fondo-no-se-afectan-por-caso-phoenix-fund/",
+   "url_citada": "https://www.metro.pr/noticias/2026/02/25/administradora-de-la-cfse-afirma-que-operaciones-del-fondo-no-se-afectan-por-caso-phoenix-fund/",
+   "titulo": "Metro Puerto Rico (2026-02-25): titular de Corporación del Fondo del Seguro del Estado",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-81orgt",
+   "url": "https://www.metro.pr/noticias/2026/03/27/presidenta-de-la-upr-defiende-destituciones-y-afirma-que-la-inaccion-no-es-una-opcion/",
+   "url_citada": "https://www.metro.pr/noticias/2026/03/27/presidenta-de-la-upr-defiende-destituciones-y-afirma-que-la-inaccion-no-es-una-opcion/",
+   "titulo": "Metro Puerto Rico (2026-03-27): titular de Universidad de Puerto Rico",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-bhk46t",
+   "url": "https://www.metro.pr/noticias/2026/03/29/comision-para-la-seguridad-en-el-transito-reitera-su-compromiso-con-la-prevencion-de-incidentes-en-las-carreteras/",
+   "url_citada": "https://www.metro.pr/noticias/2026/03/29/comision-para-la-seguridad-en-el-transito-reitera-su-compromiso-con-la-prevencion-de-incidentes-en-las-carreteras/",
+   "titulo": "Metro Puerto Rico (2026-03-29): titular de Comisión para la Seguridad en el Tránsito",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1u6wzi1",
+   "url": "https://www.metro.pr/noticias/2026/04/06/gobernadora-nombra-a-secretario-de-la-vivienda-procuradora-del-paciente-y-administradora-de-adsef/",
+   "url_citada": "https://www.metro.pr/noticias/2026/04/06/gobernadora-nombra-a-secretario-de-la-vivienda-procuradora-del-paciente-y-administradora-de-adsef/",
+   "titulo": "Metro Puerto Rico (2026-04-06): titular de Administración de Servicios de Salud Mental y Contra la Adicción",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-qrf0uf",
+   "url": "https://www.metro.pr/noticias/2026/05/07/gobernadora-al-presidente-de-la-junta-de-planificacion-tiene-que-alinearse/",
+   "url_citada": "https://www.metro.pr/noticias/2026/05/07/gobernadora-al-presidente-de-la-junta-de-planificacion-tiene-que-alinearse/",
+   "titulo": "Metro Puerto Rico (2026-05-07): titular de Junta de Planificación",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-bei2n6",
+   "url": "https://www.metro.pr/noticias/2026/05/08/asem-defiende-presupuesto-de-2458-millones-ante-el-senado/",
+   "url_citada": "https://www.metro.pr/noticias/2026/05/08/asem-defiende-presupuesto-de-2458-millones-ante-el-senado/",
+   "titulo": "Metro Puerto Rico (2026-05-08): titular de Administración de Servicios Médicos de Puerto Rico",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-2xehbi",
+   "url": "https://www.metro.pr/noticias/2026/05/26/inauguran-mejoras-en-el-muelle-panamericano-oeste/",
+   "url_citada": "https://www.metro.pr/noticias/2026/05/26/inauguran-mejoras-en-el-muelle-panamericano-oeste/",
+   "titulo": "Metro Puerto Rico (2026-05-26): titular de Autoridad de los Puertos",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-rwoel7",
+   "url": "https://www.metro.pr/noticias/2026/07/21/ygri-rivera-desmiente-alegada-reunion-en-la-fortaleza-y-alegada-difusion-de-informacion-falaz/",
+   "url_citada": "https://www.metro.pr/noticias/2026/07/21/ygri-rivera-desmiente-alegada-reunion-en-la-fortaleza-y-alegada-difusion-de-informacion-falaz/",
+   "titulo": "Metro Puerto Rico (2026-07-21): titular de Oficina del Panel sobre el Fiscal Especial Independiente",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-wl1x5u",
+   "url": "https://www.metro.pr/noticias/2026/07/29/marina-de-ee-uu-transfiere-tres-parcelas-adicionales-para-el-redesarrollo-de-roosevelt-roads/",
+   "url_citada": "https://www.metro.pr/noticias/2026/07/29/marina-de-ee-uu-transfiere-tres-parcelas-adicionales-para-el-redesarrollo-de-roosevelt-roads/",
+   "titulo": "Metro Puerto Rico (2026-07-29): titular de Autoridad para el Redesarrollo de los Terrenos y Facilidades de la Estación Naval Roosevelt Roads",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-yh0sc0",
+   "url": "https://www.metro.pr/noticias/2026/09/03/renuncia-la-directora-de-la-autoridad-de-energia-electrica-mary-zapata/",
+   "url_citada": "https://www.metro.pr/noticias/2026/09/03/renuncia-la-directora-de-la-autoridad-de-energia-electrica-mary-zapata/",
+   "titulo": "Metro Puerto Rico (2026-09-03): titular de Autoridad de Energía Eléctrica",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-ld6woe",
+   "url": "https://www.metro.pr/noticias/2026/10/20/asg-defiende-subasta-de-transporte-escolar-ante-reclamos-por-contratos.md",
+   "url_citada": "https://www.metro.pr/noticias/2026/10/20/asg-defiende-subasta-de-transporte-escolar-ante-reclamos-por-contratos.md",
+   "titulo": "Metro Puerto Rico (2026-10-20): titular de Administración de Servicios Generales",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-ypp23e",
+   "url": "https://metro.pr/noticias/2026/11/26/josue-colon-asegura-que-3ppo-no-participara-en-proceso-de-transicion-de-luma",
+   "url_citada": "https://metro.pr/noticias/2026/11/26/josue-colon-asegura-que-3ppo-no-participara-en-proceso-de-transicion-de-luma",
+   "titulo": "Metro Puerto Rico (2026-11-26): titular de Autoridad para las Alianzas Público Privadas (AAPP)",
+   "entidad": "metro",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-s7w84s",
    "url": "https://www.metro.pr/noticias/2026/06/15/gobernadora-nombra-a-carlos-rios-pierluisi-para-dirigir-el-ddec-tras-la-salida-de-sebastian-negron/",
    "url_citada": "https://www.metro.pr/noticias/2026/06/15/gobernadora-nombra-a-carlos-rios-pierluisi-para-dirigir-el-ddec-tras-la-salida-de-sebastian-negron/",
@@ -2181,6 +2471,50 @@
    ]
   },
   {
+   "id": "cita-nc8nhh",
+   "url": "https://noticel.com/ultima-hora/20250319/gobernadora-designa-a-arnaldo-ortiz-miranda-para-administrar-los-sistemas-de-retiro/",
+   "url_citada": "https://noticel.com/ultima-hora/20250319/gobernadora-designa-a-arnaldo-ortiz-miranda-para-administrar-los-sistemas-de-retiro/",
+   "titulo": "NotiCel (2025-03-19): titular de Junta de Retiro del Gobierno de Puerto Rico",
+   "entidad": "noticel",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-g0g1vf",
+   "url": "https://noticel.com/en/noticias/20260515/comienza-el-dragado-y-la-canalizacion-del-cano-martin-pena/",
+   "url_citada": "https://noticel.com/en/noticias/20260515/comienza-el-dragado-y-la-canalizacion-del-cano-martin-pena/",
+   "titulo": "NotiCel (2026-05-15): titular de Corporación del Proyecto ENLACE del Caño Martín Peña",
+   "entidad": "noticel",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-a1fz2q",
+   "url": "https://noticel.com/noticias/20260617/ati-presenta-asistente-virtual-impulsado-por-inteligencia-artificial/",
+   "url_citada": "https://noticel.com/noticias/20260617/ati-presenta-asistente-virtual-impulsado-por-inteligencia-artificial/",
+   "titulo": "NotiCel (2026-06-17): titular de Autoridad de Transporte Integrado de Puerto Rico",
+   "entidad": "noticel",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-10n86xq",
+   "url": "https://noticel.com/noticias/20260716/invierten-2-3-millones-para-acondicionar-estacionamientos-en-escuelas-publicas-y-cuarteles/",
+   "url_citada": "https://noticel.com/noticias/20260716/invierten-2-3-millones-para-acondicionar-estacionamientos-en-escuelas-publicas-y-cuarteles/",
+   "titulo": "NotiCel (2026-07-16): titular de Autoridad de Edificios Públicos",
+   "entidad": "noticel",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-1xhwggg",
    "url": "https://noticel.com/en/?p=965972",
    "url_citada": "https://noticel.com/en/?p=965972",
@@ -2225,6 +2559,17 @@
    ]
   },
   {
+   "id": "cita-1uj6gum",
+   "url": "https://www.eticapr.com/images/documents/NuestraOficina/CartasCirculares/2025/CartaCircular2025-01.pdf",
+   "url_citada": "https://www.eticapr.com/images/documents/NuestraOficina/CartasCirculares/2025/CartaCircular2025-01.pdf",
+   "titulo": "OEG, Carta Circular 2025-01 (2025-01): titular de Oficina de Ética Gubernamental",
+   "entidad": "oeg",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-1ord07p",
    "url": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2020/0001-2025.pdf",
    "url_citada": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2020/0001-2025.pdf",
@@ -2236,7 +2581,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-10: <urlopen error timed out>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2250,7 +2595,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-10: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -2332,6 +2677,17 @@
    "sha256": "92c0589240c3866d3e9cc71fbde38ec5870c499c3f17d1e7497000536f7bd264",
    "bytes": 2459169,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1cmuefv",
+   "url": "https://docs.pr.gov/files/OIG/Sobre Nosotros/Plan Estratégico/Plan Estratégico Oficina del Inspector General de Puerto Rico 2026-2029.pdf",
+   "url_citada": "https://docs.pr.gov/files/OIG/Sobre%20Nosotros/Plan%20Estrat%C3%A9gico/Plan%20Estrat%C3%A9gico%20Oficina%20del%20Inspector%20General%20de%20Puerto%20Rico%202026-2029.pdf",
+   "titulo": "OIG, Plan Estratégico 2026-2029: titular de Oficina del Inspector General de Puerto Rico",
+   "entidad": "oig",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
   },
   {
    "id": "cita-16flxz3",
@@ -28069,10 +28425,43 @@
    ]
   },
   {
+   "id": "cita-1ue8ja",
+   "url": "https://sutra.oslpr.org/medidas/163079",
+   "url_citada": "https://sutra.oslpr.org/medidas/163079",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1658",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-24du89",
+   "url": "https://sutra.oslpr.org/medidas/163078",
+   "url_citada": "https://sutra.oslpr.org/medidas/163078",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1659",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
    "id": "cita-1ltygyq",
    "url": "https://sutra.oslpr.org/medidas/152732",
    "url_citada": "https://sutra.oslpr.org/medidas/152732",
    "titulo": "Ficha de la medida en SUTRA: P. del S. 166",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-4ma9h0",
+   "url": "https://sutra.oslpr.org/medidas/163077",
+   "url_citada": "https://sutra.oslpr.org/medidas/163077",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 1660",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -44704,6 +45093,17 @@
    "url": "https://sutra.oslpr.org/medidas/163045",
    "url_citada": "https://sutra.oslpr.org/medidas/163045",
    "titulo": "Ficha de la medida en SUTRA: R. C. del S. 234",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
+   "id": "cita-yur9za",
+   "url": "https://sutra.oslpr.org/medidas/163080",
+   "url_citada": "https://sutra.oslpr.org/medidas/163080",
+   "titulo": "Ficha de la medida en SUTRA: R. C. del S. 235",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -63158,6 +63558,17 @@
    ]
   },
   {
+   "id": "cita-z4qvo9",
+   "url": "https://sutra.oslpr.org/medidas/163081",
+   "url_citada": "https://sutra.oslpr.org/medidas/163081",
+   "titulo": "Ficha de la medida en SUTRA: R. del S. 695",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/legisladores"
+   ]
+  },
+  {
    "id": "cita-1ogt0kj",
    "url": "https://sutra.oslpr.org/medidas/152964",
    "url_citada": "https://sutra.oslpr.org/medidas/152964",
@@ -63545,30 +63956,6 @@
    ]
   },
   {
-   "id": "cita-dkza81",
-   "url": "https://sutra.oslpr.org/medidas/153073",
-   "url_citada": "https://sutra.oslpr.org/medidas/153073",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0003",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-duyvx0",
-   "url": "https://sutra.oslpr.org/medidas/153074",
-   "url_citada": "https://sutra.oslpr.org/medidas/153074",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0004",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-e4yhlz",
    "url": "https://sutra.oslpr.org/medidas/153075",
    "url_citada": "https://sutra.oslpr.org/medidas/153075",
@@ -63593,46 +63980,10 @@
    ]
   },
   {
-   "id": "cita-eoxozx",
-   "url": "https://sutra.oslpr.org/medidas/153077",
-   "url_citada": "https://sutra.oslpr.org/medidas/153077",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0007",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-aj3nlc",
    "url": "https://sutra.oslpr.org/medidas/153078",
    "url_citada": "https://sutra.oslpr.org/medidas/153078",
    "titulo": "Ficha del nombramiento en SUTRA: NM0008",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-at39ab",
-   "url": "https://sutra.oslpr.org/medidas/153079",
-   "url_citada": "https://sutra.oslpr.org/medidas/153079",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0009",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-b2zphb",
-   "url": "https://sutra.oslpr.org/medidas/153080",
-   "url_citada": "https://sutra.oslpr.org/medidas/153080",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0010",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -63653,34 +64004,10 @@
    ]
   },
   {
-   "id": "cita-bmywv9",
-   "url": "https://sutra.oslpr.org/medidas/153082",
-   "url_citada": "https://sutra.oslpr.org/medidas/153082",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0012",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-bczb6a",
    "url": "https://sutra.oslpr.org/medidas/153083",
    "url_citada": "https://sutra.oslpr.org/medidas/153083",
    "titulo": "Ficha del nombramiento en SUTRA: NM0013",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-9z1apf",
-   "url": "https://sutra.oslpr.org/medidas/153084",
-   "url_citada": "https://sutra.oslpr.org/medidas/153084",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0014",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -63765,18 +64092,6 @@
    "url": "https://sutra.oslpr.org/medidas/153093",
    "url_citada": "https://sutra.oslpr.org/medidas/153093",
    "titulo": "Ficha del nombramiento en SUTRA: NM0021",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-aixcle",
-   "url": "https://sutra.oslpr.org/medidas/153094",
-   "url_citada": "https://sutra.oslpr.org/medidas/153094",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0022",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -63873,18 +64188,6 @@
    "url": "https://sutra.oslpr.org/medidas/153103",
    "url_citada": "https://sutra.oslpr.org/medidas/153103",
    "titulo": "Ficha del nombramiento en SUTRA: NM0030",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-1dzvcts",
-   "url": "https://sutra.oslpr.org/medidas/153104",
-   "url_citada": "https://sutra.oslpr.org/medidas/153104",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0031",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -64097,30 +64400,6 @@
    ]
   },
   {
-   "id": "cita-nhmnrw",
-   "url": "https://sutra.oslpr.org/medidas/153669",
-   "url_citada": "https://sutra.oslpr.org/medidas/153669",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0049",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-1o40u8h",
-   "url": "https://sutra.oslpr.org/medidas/153671",
-   "url_citada": "https://sutra.oslpr.org/medidas/153671",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0050",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-1nk1muj",
    "url": "https://sutra.oslpr.org/medidas/153673",
    "url_citada": "https://sutra.oslpr.org/medidas/153673",
@@ -64241,18 +64520,6 @@
    ]
   },
   {
-   "id": "cita-16n1ln5",
-   "url": "https://sutra.oslpr.org/medidas/153891",
-   "url_citada": "https://sutra.oslpr.org/medidas/153891",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0061",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-15t2sk8",
    "url": "https://sutra.oslpr.org/medidas/153892",
    "url_citada": "https://sutra.oslpr.org/medidas/153892",
@@ -64293,18 +64560,6 @@
    "url": "https://sutra.oslpr.org/medidas/153990",
    "url_citada": "https://sutra.oslpr.org/medidas/153990",
    "titulo": "Ficha del nombramiento en SUTRA: NM0065",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-19t7k7m",
-   "url": "https://sutra.oslpr.org/medidas/153991",
-   "url_citada": "https://sutra.oslpr.org/medidas/153991",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0066",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -64553,18 +64808,6 @@
    ]
   },
   {
-   "id": "cita-77e89n",
-   "url": "https://sutra.oslpr.org/medidas/154092",
-   "url_citada": "https://sutra.oslpr.org/medidas/154092",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0087",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-6xemko",
    "url": "https://sutra.oslpr.org/medidas/154093",
    "url_citada": "https://sutra.oslpr.org/medidas/154093",
@@ -64613,18 +64856,6 @@
    ]
   },
   {
-   "id": "cita-xdhhw4",
-   "url": "https://sutra.oslpr.org/medidas/154220",
-   "url_citada": "https://sutra.oslpr.org/medidas/154220",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0092",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-1oqv985",
    "url": "https://sutra.oslpr.org/medidas/154340",
    "url_citada": "https://sutra.oslpr.org/medidas/154340",
@@ -64641,30 +64872,6 @@
    "url": "https://sutra.oslpr.org/medidas/154342",
    "url_citada": "https://sutra.oslpr.org/medidas/154342",
    "titulo": "Ficha del nombramiento en SUTRA: NM0094",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-1nwwg58",
-   "url": "https://sutra.oslpr.org/medidas/154343",
-   "url_citada": "https://sutra.oslpr.org/medidas/154343",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0095",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-1nmwug9",
-   "url": "https://sutra.oslpr.org/medidas/154344",
-   "url_citada": "https://sutra.oslpr.org/medidas/154344",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0096",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -64797,18 +65004,6 @@
    "url": "https://sutra.oslpr.org/medidas/154491",
    "url_citada": "https://sutra.oslpr.org/medidas/154491",
    "titulo": "Ficha del nombramiento en SUTRA: NM0107",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-ve9ft",
-   "url": "https://sutra.oslpr.org/medidas/154753",
-   "url_citada": "https://sutra.oslpr.org/medidas/154753",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0108",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -65609,42 +65804,6 @@
    ]
   },
   {
-   "id": "cita-re3k7w",
-   "url": "https://sutra.oslpr.org/medidas/156200",
-   "url_citada": "https://sutra.oslpr.org/medidas/156200",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0175",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-ro35wv",
-   "url": "https://sutra.oslpr.org/medidas/156201",
-   "url_citada": "https://sutra.oslpr.org/medidas/156201",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0176",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-qk4r4z",
-   "url": "https://sutra.oslpr.org/medidas/156205",
-   "url_citada": "https://sutra.oslpr.org/medidas/156205",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0177",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-kvz7ts",
    "url": "https://sutra.oslpr.org/medidas/156334",
    "url_citada": "https://sutra.oslpr.org/medidas/156334",
@@ -65897,18 +66056,6 @@
    ]
   },
   {
-   "id": "cita-1pdydi2",
-   "url": "https://sutra.oslpr.org/medidas/156376",
-   "url_citada": "https://sutra.oslpr.org/medidas/156376",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0199",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-6qm39n",
    "url": "https://sutra.oslpr.org/medidas/156436",
    "url_citada": "https://sutra.oslpr.org/medidas/156436",
@@ -66077,18 +66224,6 @@
    ]
   },
   {
-   "id": "cita-uj6f34",
-   "url": "https://sutra.oslpr.org/medidas/156590",
-   "url_citada": "https://sutra.oslpr.org/medidas/156590",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0214",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-ut60s3",
    "url": "https://sutra.oslpr.org/medidas/156591",
    "url_citada": "https://sutra.oslpr.org/medidas/156591",
@@ -66141,18 +66276,6 @@
    "url": "https://sutra.oslpr.org/medidas/156966",
    "url_citada": "https://sutra.oslpr.org/medidas/156966",
    "titulo": "Ficha del nombramiento en SUTRA: NM0219",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-n8jwtm",
-   "url": "https://sutra.oslpr.org/medidas/157339",
-   "url_citada": "https://sutra.oslpr.org/medidas/157339",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0220",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -66233,46 +66356,10 @@
    ]
   },
   {
-   "id": "cita-14314mm",
-   "url": "https://sutra.oslpr.org/medidas/157933",
-   "url_citada": "https://sutra.oslpr.org/medidas/157933",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0227",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-14wzxpj",
-   "url": "https://sutra.oslpr.org/medidas/157934",
-   "url_citada": "https://sutra.oslpr.org/medidas/157934",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0228",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-14n0c0k",
    "url": "https://sutra.oslpr.org/medidas/157935",
    "url_citada": "https://sutra.oslpr.org/medidas/157935",
    "titulo": "Ficha del nombramiento en SUTRA: NM0229",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-15gz53h",
-   "url": "https://sutra.oslpr.org/medidas/157936",
-   "url_citada": "https://sutra.oslpr.org/medidas/157936",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0230",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -66693,18 +66780,6 @@
    "url": "https://sutra.oslpr.org/medidas/157982",
    "url_citada": "https://sutra.oslpr.org/medidas/157982",
    "titulo": "Ficha del nombramiento en SUTRA: NM0265",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-143j3q9",
-   "url": "https://sutra.oslpr.org/medidas/157983",
-   "url_citada": "https://sutra.oslpr.org/medidas/157983",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0266",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -67157,18 +67232,6 @@
    ]
   },
   {
-   "id": "cita-aqn9vh",
-   "url": "https://sutra.oslpr.org/medidas/158775",
-   "url_citada": "https://sutra.oslpr.org/medidas/158775",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0304",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-1vdk4x7",
    "url": "https://sutra.oslpr.org/medidas/158870",
    "url_citada": "https://sutra.oslpr.org/medidas/158870",
@@ -67505,18 +67568,6 @@
    ]
   },
   {
-   "id": "cita-1xnjuda",
-   "url": "https://sutra.oslpr.org/medidas/159467",
-   "url_citada": "https://sutra.oslpr.org/medidas/159467",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0333",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-1w9ltwf",
    "url": "https://sutra.oslpr.org/medidas/159468",
    "url_citada": "https://sutra.oslpr.org/medidas/159468",
@@ -67533,18 +67584,6 @@
    "url": "https://sutra.oslpr.org/medidas/159500",
    "url_citada": "https://sutra.oslpr.org/medidas/159500",
    "titulo": "Ficha del nombramiento en SUTRA: NM0335",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-1y12ceh",
-   "url": "https://sutra.oslpr.org/medidas/159501",
-   "url_citada": "https://sutra.oslpr.org/medidas/159501",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0336",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -67629,18 +67668,6 @@
    "url": "https://sutra.oslpr.org/medidas/159602",
    "url_citada": "https://sutra.oslpr.org/medidas/159602",
    "titulo": "Ficha del nombramiento en SUTRA: NM0343",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-7x9f9a",
-   "url": "https://sutra.oslpr.org/medidas/159603",
-   "url_citada": "https://sutra.oslpr.org/medidas/159603",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0344",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -68249,18 +68276,6 @@
    ]
   },
   {
-   "id": "cita-1p3t51d",
-   "url": "https://sutra.oslpr.org/medidas/160875",
-   "url_citada": "https://sutra.oslpr.org/medidas/160875",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0395",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-1o9ubyg",
    "url": "https://sutra.oslpr.org/medidas/160876",
    "url_citada": "https://sutra.oslpr.org/medidas/160876",
@@ -68549,18 +68564,6 @@
    ]
   },
   {
-   "id": "cita-176xhqo",
-   "url": "https://sutra.oslpr.org/medidas/161369",
-   "url_citada": "https://sutra.oslpr.org/medidas/161369",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0420",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-8i80j6",
    "url": "https://sutra.oslpr.org/medidas/161370",
    "url_citada": "https://sutra.oslpr.org/medidas/161370",
@@ -68661,18 +68664,6 @@
    "url": "https://sutra.oslpr.org/medidas/161503",
    "url_citada": "https://sutra.oslpr.org/medidas/161503",
    "titulo": "Ficha del nombramiento en SUTRA: NM0429",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-16zyj2v",
-   "url": "https://sutra.oslpr.org/medidas/161504",
-   "url_citada": "https://sutra.oslpr.org/medidas/161504",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0430",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -68889,18 +68880,6 @@
    "url": "https://sutra.oslpr.org/medidas/161720",
    "url_citada": "https://sutra.oslpr.org/medidas/161720",
    "titulo": "Ficha del nombramiento en SUTRA: NM0448",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-1px7ko0",
-   "url": "https://sutra.oslpr.org/medidas/161721",
-   "url_citada": "https://sutra.oslpr.org/medidas/161721",
-   "titulo": "Ficha del nombramiento en SUTRA: NM0449",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -69676,6 +69655,474 @@
    ]
   },
   {
+   "id": "cita-1dzvcts",
+   "url": "https://sutra.oslpr.org/medidas/153104",
+   "url_citada": "https://sutra.oslpr.org/medidas/153104",
+   "titulo": "SUTRA (nombramiento) (2025-02-03): titular de Administración para el Sustento de Menores",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-at39ab",
+   "url": "https://sutra.oslpr.org/medidas/153079",
+   "url_citada": "https://sutra.oslpr.org/medidas/153079",
+   "titulo": "SUTRA (nombramiento) (2025-02-03): titular de Departamento de Educación",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-bmywv9",
+   "url": "https://sutra.oslpr.org/medidas/153082",
+   "url_citada": "https://sutra.oslpr.org/medidas/153082",
+   "titulo": "SUTRA (nombramiento) (2025-02-03): titular de Departamento de Hacienda",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-duyvx0",
+   "url": "https://sutra.oslpr.org/medidas/153074",
+   "url_citada": "https://sutra.oslpr.org/medidas/153074",
+   "titulo": "SUTRA (nombramiento) (2025-02-03): titular de Departamento de Transportación y Obras Públicas",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-9z1apf",
+   "url": "https://sutra.oslpr.org/medidas/153084",
+   "url_citada": "https://sutra.oslpr.org/medidas/153084",
+   "titulo": "SUTRA (nombramiento) (2025-02-10): titular de Departamento de Recreación y Deportes",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-dkza81",
+   "url": "https://sutra.oslpr.org/medidas/153073",
+   "url_citada": "https://sutra.oslpr.org/medidas/153073",
+   "titulo": "SUTRA (nombramiento) (2025-02-10): titular de Departamento de la Familia",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-nhmnrw",
+   "url": "https://sutra.oslpr.org/medidas/153669",
+   "url_citada": "https://sutra.oslpr.org/medidas/153669",
+   "titulo": "SUTRA (nombramiento) (2025-02-20): titular de Administración de Vivienda Pública",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-16n1ln5",
+   "url": "https://sutra.oslpr.org/medidas/153891",
+   "url_citada": "https://sutra.oslpr.org/medidas/153891",
+   "titulo": "SUTRA (nombramiento) (2025-02-20): titular de Junta Reglamentadora de Servicio Público",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-aixcle",
+   "url": "https://sutra.oslpr.org/medidas/153094",
+   "url_citada": "https://sutra.oslpr.org/medidas/153094",
+   "titulo": "SUTRA (nombramiento) (2025-03-06): titular de Departamento de Recursos Naturales y Ambientales",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-eoxozx",
+   "url": "https://sutra.oslpr.org/medidas/153077",
+   "url_citada": "https://sutra.oslpr.org/medidas/153077",
+   "titulo": "SUTRA (nombramiento) (2025-03-06): titular de Departamento de Seguridad Pública",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1o40u8h",
+   "url": "https://sutra.oslpr.org/medidas/153671",
+   "url_citada": "https://sutra.oslpr.org/medidas/153671",
+   "titulo": "SUTRA (nombramiento) (2025-03-06): titular de Oficina de Administración y Transformación de los Recursos Humanos (OATRH)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-77e89n",
+   "url": "https://sutra.oslpr.org/medidas/154092",
+   "url_citada": "https://sutra.oslpr.org/medidas/154092",
+   "titulo": "SUTRA (nombramiento) (2025-03-06): titular de Oficina del Procurador del Veterano",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-xdhhw4",
+   "url": "https://sutra.oslpr.org/medidas/154220",
+   "url_citada": "https://sutra.oslpr.org/medidas/154220",
+   "titulo": "SUTRA (nombramiento) (2025-03-31): titular de Comisión de Juegos del Gobierno de Puerto Rico",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-b2zphb",
+   "url": "https://sutra.oslpr.org/medidas/153080",
+   "url_citada": "https://sutra.oslpr.org/medidas/153080",
+   "titulo": "SUTRA (nombramiento) (2025-03-31): titular de Departamento de Salud",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1nwwg58",
+   "url": "https://sutra.oslpr.org/medidas/154343",
+   "url_citada": "https://sutra.oslpr.org/medidas/154343",
+   "titulo": "SUTRA (nombramiento) (2025-03-31): titular de Oficina de la Procuradora de las Mujeres",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-ve9ft",
+   "url": "https://sutra.oslpr.org/medidas/154753",
+   "url_citada": "https://sutra.oslpr.org/medidas/154753",
+   "titulo": "SUTRA (nombramiento) (2025-04-07): titular de Comisión Estatal de Elecciones",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-19t7k7m",
+   "url": "https://sutra.oslpr.org/medidas/153991",
+   "url_citada": "https://sutra.oslpr.org/medidas/153991",
+   "titulo": "SUTRA (nombramiento) (2025-04-07): titular de Oficina del Procurador de las Personas de Edad Avanzada",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1nmwug9",
+   "url": "https://sutra.oslpr.org/medidas/154344",
+   "url_citada": "https://sutra.oslpr.org/medidas/154344",
+   "titulo": "SUTRA (nombramiento) (2025-06-09): titular de Comisión de Desarrollo Cooperativo",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-re3k7w",
+   "url": "https://sutra.oslpr.org/medidas/156200",
+   "url_citada": "https://sutra.oslpr.org/medidas/156200",
+   "titulo": "SUTRA (nombramiento) (2025-06-09): titular de Departamento de Justicia",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-qk4r4z",
+   "url": "https://sutra.oslpr.org/medidas/156205",
+   "url_citada": "https://sutra.oslpr.org/medidas/156205",
+   "titulo": "SUTRA (nombramiento) (2025-06-09): titular de Departamento de Trabajo y Recursos Humanos",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1pdydi2",
+   "url": "https://sutra.oslpr.org/medidas/156376",
+   "url_citada": "https://sutra.oslpr.org/medidas/156376",
+   "titulo": "SUTRA (nombramiento) (2025-06-23): titular de Guardia Nacional de Puerto Rico",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-ro35wv",
+   "url": "https://sutra.oslpr.org/medidas/156201",
+   "url_citada": "https://sutra.oslpr.org/medidas/156201",
+   "titulo": "SUTRA (nombramiento) (2025-06-30): titular de Departamento de Estado",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-n8jwtm",
+   "url": "https://sutra.oslpr.org/medidas/157339",
+   "url_citada": "https://sutra.oslpr.org/medidas/157339",
+   "titulo": "SUTRA (nombramiento) (2025-08-21): titular de Instituto de Ciencias Forenses",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-14314mm",
+   "url": "https://sutra.oslpr.org/medidas/157933",
+   "url_citada": "https://sutra.oslpr.org/medidas/157933",
+   "titulo": "SUTRA (nombramiento) (2025-08-28): titular de Compañía de Fomento Industrial",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-14wzxpj",
+   "url": "https://sutra.oslpr.org/medidas/157934",
+   "url_citada": "https://sutra.oslpr.org/medidas/157934",
+   "titulo": "SUTRA (nombramiento) (2025-08-28): titular de Oficina para el Desarrollo Socioeconómico y Comunitario (ODSEC)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-uj6f34",
+   "url": "https://sutra.oslpr.org/medidas/156590",
+   "url_citada": "https://sutra.oslpr.org/medidas/156590",
+   "titulo": "SUTRA (nombramiento) (2025-09-08): titular de Oficina del Comisionado de Instituciones Financieras",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-aqn9vh",
+   "url": "https://sutra.oslpr.org/medidas/158775",
+   "url_citada": "https://sutra.oslpr.org/medidas/158775",
+   "titulo": "SUTRA (nombramiento) (2025-10-14): titular de Oficina del Contralor",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-143j3q9",
+   "url": "https://sutra.oslpr.org/medidas/157983",
+   "url_citada": "https://sutra.oslpr.org/medidas/157983",
+   "titulo": "SUTRA (nombramiento) (2025-11-03): titular de Comisión Apelativa del Servicio Público",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-15gz53h",
+   "url": "https://sutra.oslpr.org/medidas/157936",
+   "url_citada": "https://sutra.oslpr.org/medidas/157936",
+   "titulo": "SUTRA (nombramiento) (2025-11-03): titular de Oficina del Comisionado de Seguros",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1xnjuda",
+   "url": "https://sutra.oslpr.org/medidas/159467",
+   "url_citada": "https://sutra.oslpr.org/medidas/159467",
+   "titulo": "SUTRA (nombramiento) (2026-01-12): titular de Departamento de Agricultura",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1y12ceh",
+   "url": "https://sutra.oslpr.org/medidas/159501",
+   "url_citada": "https://sutra.oslpr.org/medidas/159501",
+   "titulo": "SUTRA (nombramiento) (2026-01-12): titular de Puerto Rico Innovation and Technology Service (PRITS)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-7x9f9a",
+   "url": "https://sutra.oslpr.org/medidas/159603",
+   "url_citada": "https://sutra.oslpr.org/medidas/159603",
+   "titulo": "SUTRA (nombramiento) (2026-01-26): titular de Defensoría de las Personas con Impedimentos",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1p3t51d",
+   "url": "https://sutra.oslpr.org/medidas/160875",
+   "url_citada": "https://sutra.oslpr.org/medidas/160875",
+   "titulo": "SUTRA (nombramiento) (2026-05-11): titular de Departamento de la Vivienda",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-176xhqo",
+   "url": "https://sutra.oslpr.org/medidas/161369",
+   "url_citada": "https://sutra.oslpr.org/medidas/161369",
+   "titulo": "SUTRA (nombramiento) (2026-06-08): titular de Junta de Libertad bajo Palabra",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-16zyj2v",
+   "url": "https://sutra.oslpr.org/medidas/161504",
+   "url_citada": "https://sutra.oslpr.org/medidas/161504",
+   "titulo": "SUTRA (nombramiento) (2026-06-22): titular de Departamento de Desarrollo Económico y Comercio",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1px7ko0",
+   "url": "https://sutra.oslpr.org/medidas/161721",
+   "url_citada": "https://sutra.oslpr.org/medidas/161721",
+   "titulo": "SUTRA (nombramiento) (2026-08-24): titular de Departamento de Corrección y Rehabilitación",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-1o48yo5",
    "url": "https://www.pbs.org/newshour/nation/puerto-ricos-new-governor-takes-office-amid-anger-following-major-blackout",
    "url_citada": "https://www.pbs.org/newshour/nation/puerto-ricos-new-governor-takes-office-amid-anger-following-major-blackout",
@@ -69709,6 +70156,28 @@
    "lugares": [
     "gobierno/gobernantes",
     "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1y8oj83",
+   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/secretario-de-agricultura-pasara-a-presidir-el-banco-de-desarrollo-economico/",
+   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/secretario-de-agricultura-pasara-a-presidir-el-banco-de-desarrollo-economico/",
+   "titulo": "Primera Hora (2025-10-31): titular de Banco de Desarrollo Económico para Puerto Rico",
+   "entidad": "primerahora",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-y7ofpk",
+   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/directora-de-prfaa-detalla-preacuerdo-para-poner-fin-al-tranque-en-el-congreso-federal/",
+   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/directora-de-prfaa-detalla-preacuerdo-para-poner-fin-al-tranque-en-el-congreso-federal/",
+   "titulo": "Primera Hora (2025-11-09): titular de Administración de Asuntos Federales de Puerto Rico",
+   "entidad": "primerahora",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/organigrama"
    ]
   },
   {
@@ -69786,6 +70255,17 @@
    "tipo": "Noticia",
    "lugares": [
     "estructura/gabinete"
+   ]
+  },
+  {
+   "id": "cita-1td9e0e",
+   "url": "https://www.salud.pr.gov/CMS/733",
+   "url_citada": "https://www.salud.pr.gov/CMS/733",
+   "titulo": "Departamento de Salud, comunicado (2026-10-13): titular de Corporación del Centro Cardiovascular de Puerto Rico y del Caribe",
+   "entidad": "salud",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
    ]
   },
   {
@@ -70263,6 +70743,22 @@
    ]
   },
   {
+   "id": "cita-xp0cxj",
+   "url": "https://senado.pr.gov/document_vault/peticiones/2026-0057.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/peticiones/2026-0057.pdf",
+   "titulo": "Senado, Petición 2026-0057 (2026-04-23): titular de Autoridad de Tierras",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/sen/cita-xp0cxj-2026-0057.pdf",
+   "formato": "pdf",
+   "sha256": "6dcdc8176b6851e4e89944a04ec9614ea5cfe12ac2ca1650ad5023bf24b2aa6f",
+   "bytes": 123411,
+   "copiado": "2026-12-10"
+  },
+  {
    "id": "cita-1jcudbm",
    "url": "https://senado.pr.gov/document_vault/session_diary/980/document/011209.pdf",
    "url_citada": "https://senado.pr.gov/document_vault/session_diary/980/document/011209.pdf",
@@ -70274,7 +70770,7 @@
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 404: Not Found"
+   "nota": "No se pudo bajar el 2026-12-10: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-10b8nt1",
@@ -70288,7 +70784,7 @@
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 404: Not Found"
+   "nota": "No se pudo bajar el 2026-12-10: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-1vtbrjj",
@@ -70302,7 +70798,7 @@
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-09: HTTP Error 404: Not Found"
+   "nota": "No se pudo bajar el 2026-12-10: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-tjyipv",
@@ -70314,6 +70810,22 @@
    "lugares": [
     "estructura/cronologia"
    ]
+  },
+  {
+   "id": "cita-10tcdol",
+   "url": "https://poderjudicial.pr/Documentos/OrdenAdministrativa/2025/OAJP-2025-137.pdf",
+   "url_citada": "https://poderjudicial.pr/Documentos/OrdenAdministrativa/2025/OAJP-2025-137.pdf",
+   "titulo": "Poder Judicial, OAJP-2025-137 (2025-11-12): titular de Oficina de Administración de Tribunales",
+   "entidad": "tsupremo",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/tsupremo/cita-10tcdol-oajp-2025-137.pdf",
+   "formato": "pdf",
+   "sha256": "c80eeb2a419196b4ed3b3adae34c9139c0eb7a2b3a6f3f73aa0415940dfdd4f6",
+   "bytes": 190190,
+   "copiado": "2026-12-10"
   },
   {
    "id": "cita-vhorc5",

@@ -1,8 +1,17 @@
 {
  "fuente": "Fuentes citadas en Borinquen (documentos oficiales o de dominio público)",
- "consultado": "2026-12-09",
+ "consultado": "2026-12-10",
  "nota": "Copia exacta de cada documento oficial que cita la app (ver fuentes-citadas.json).",
  "documentos": [
+  {
+   "producto": "cita-1aaka5z",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/AAFAF/Press_Room/PRESS RELEASES/2026/CP-nombramientos-14-agosto-2026.pdf",
+   "archivo": "cita-1aaka5z-cp-nombramientos-14-agosto-2026.pdf",
+   "ruta": "citadas/aafaf/cita-1aaka5z-cp-nombramientos-14-agosto-2026.pdf",
+   "sha256": "5659371fab966bcbec648f5df23b965ad4584248f0d5cb612967842e44d8bde5",
+   "bytes": 1171885
+  },
   {
    "producto": "cita-8ahpxq",
    "tipo": "citado",
@@ -200,6 +209,24 @@
    "ruta": "citadas/sen/cita-xehzgf-act1013.26.pdf",
    "sha256": "553174a94bc5c89d2472f68e9a68b635dc597f221e235c9bfa27e275f5bca572",
    "bytes": 337668
+  },
+  {
+   "producto": "cita-xp0cxj",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/peticiones/2026-0057.pdf",
+   "archivo": "cita-xp0cxj-2026-0057.pdf",
+   "ruta": "citadas/sen/cita-xp0cxj-2026-0057.pdf",
+   "sha256": "6dcdc8176b6851e4e89944a04ec9614ea5cfe12ac2ca1650ad5023bf24b2aa6f",
+   "bytes": 123411
+  },
+  {
+   "producto": "cita-10tcdol",
+   "tipo": "citado",
+   "url": "https://poderjudicial.pr/Documentos/OrdenAdministrativa/2025/OAJP-2025-137.pdf",
+   "archivo": "cita-10tcdol-oajp-2025-137.pdf",
+   "ruta": "citadas/tsupremo/cita-10tcdol-oajp-2025-137.pdf",
+   "sha256": "c80eeb2a419196b4ed3b3adae34c9139c0eb7a2b3a6f3f73aa0415940dfdd4f6",
+   "bytes": 190190
   },
   {
    "producto": "cita-fohxp2",

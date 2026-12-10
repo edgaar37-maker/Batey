@@ -2061,6 +2061,17 @@
    "copiado": "2026-12-03"
   },
   {
+   "id": "cita-1mi3ztg",
+   "url": "https://juntasupervision.pr.gov/documentos/",
+   "url_citada": "https://juntasupervision.pr.gov/documentos/",
+   "titulo": "Junta de Supervisión Fiscal: biblioteca de documentos",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
    "id": "cita-1k3cb4q",
    "url": "https://oversightboard.pr.gov/debt/",
    "url_citada": "https://oversightboard.pr.gov/debt/",
@@ -2596,7 +2607,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-10: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-10: <urlopen error timed out>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -71472,17 +71483,6 @@
    "tipo": "Página web",
    "lugares": [
     "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-1mi3ztg",
-   "url": "https://juntasupervision.pr.gov/documentos/",
-   "url_citada": "https://juntasupervision.pr.gov/documentos/",
-   "titulo": "Junta de Supervisión Fiscal: biblioteca de documentos",
-   "entidad": "jsf",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/jsf"
    ]
   }
  ]

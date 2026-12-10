@@ -184,6 +184,25 @@ test.describe("Estructura", () => {
     await expect(page.locator("#osheet")).toContainText(nombre);
   });
 
+  // Ficha simplificada (pedido del dueño, 10 dic. 2026): sin encabezado repetido, sin «Deuda» vacía ni
+  // bloque de fuentes; el presupuesto compartido muestra su cifra; años anteriores a un toque; titular enlazado
+  test("Ficha del Senado: titular enlazado y presupuesto", async ({ page, errores }) => {
+    await abrir(page, "#estructura/diagrama/leg");
+    await page.locator('[data-olo="sen"]').click();
+    const f = page.locator("#osheet.open");
+    await expect(f).toBeVisible();
+    await expect(f.locator(".oxc .meta, .fu-boxp")).toHaveCount(0);
+    await expect(f.locator("h3", { hasText: /^Deuda$/i })).toHaveCount(0);
+    await expect(f.locator("h3", { hasText: /^Fuentes$/i })).toHaveCount(0);
+    await expect(f.locator(".oxbig > div").first()).toContainText("millones");
+    await expect(f.locator(".byr:visible")).toHaveCount(1);
+    await f.locator("[data-byx]").click();
+    await expect(f.locator(".byr:visible")).toHaveCount(3);
+    await expect(f.locator(".byr .byh .srci")).toHaveCount(3);
+    await f.locator('.ohlink[data-ohf="senate"]').click();
+    await expect(page.locator(".sen-b").first()).toContainText("Thomas Rivera Schatz");
+  });
+
   test("Gráficas y análisis", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator("#ecoOpen").click();

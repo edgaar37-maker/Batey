@@ -1,0 +1,2285 @@
+{
+ "nota": "Propuesta automática para revisar a mano; nada de aquí se publica.",
+ "municipios": [
+  {
+   "municipio": "Adjuntas",
+   "alcalde_base": "José Hiram Soto Rivera",
+   "sitios": [
+    {
+     "url": "http://www.adjuntas.com",
+     "final": "http://adjuntas.com/",
+     "cert_invalido": false,
+     "titulo": "Home - Adjuntas.com",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.adjuntaspr.com/",
+     "final": "https://www.adjuntaspr.com/",
+     "cert_invalido": true,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Aguada",
+   "alcalde_base": "Christian Cortés",
+   "sitios": [
+    {
+     "url": "https://www.poraguadaes.com/",
+     "final": "https://www.poraguadaes.com/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Aguada",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://www.poraguadaes.com/atracciones/casa-alcaldia",
+       "texto": "",
+       "fotos": [
+        {
+         "src": "https://images.squarespace-cdn.com/content/v1/69022081ab492a7a6674cbec/1771954344649-HI6WKR2NQP0URN11I5T8/Foto+Alcaldia+Actualizada.jpeg",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": false
+      },
+      {
+       "url": "https://www.poraguadaes.com/atracciones/casa-alcaldia",
+       "texto": "Casa Alcaldía",
+       "fotos": [
+        {
+         "src": "https://images.squarespace-cdn.com/content/v1/69022081ab492a7a6674cbec/1771954344649-HI6WKR2NQP0URN11I5T8/Foto+Alcaldia+Actualizada.jpeg",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": false
+      },
+      {
+       "url": "https://www.poraguadaes.com/atracciones/casa-alcaldia",
+       "texto": "Leer más →",
+       "fotos": [
+        {
+         "src": "https://images.squarespace-cdn.com/content/v1/69022081ab492a7a6674cbec/1771954344649-HI6WKR2NQP0URN11I5T8/Foto+Alcaldia+Actualizada.jpeg",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": false
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://images.squarespace-cdn.com/content/v1/69022081ab492a7a6674cbec/1771954344649-HI6WKR2NQP0URN11I5T8/Foto+Alcaldia+Actualizada.jpeg",
+       "alt": "Foto del edificio de la Alcaldía de Aguada con fecha 1929, pintado de color verde pastel, con banderas en el frente y es"
+      },
+      {
+       "src": "https://images.squarespace-cdn.com/content/v1/69022081ab492a7a6674cbec/1771360707567-IWE03L0DNG1BEEVYV5XB/IMG_2573.jpeg",
+       "alt": "Casa Alcaldía"
+      }
+     ]
+    },
+    {
+     "url": "https://www.aguadapr.com/",
+     "final": "https://www.aguadapr.com/404.html",
+     "cert_invalido": false,
+     "titulo": "404 - PAGE NOT FOUND",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Aguadilla",
+   "alcalde_base": "Julio Roldán Concepción",
+   "sitios": [
+    {
+     "url": "http://www.aguadilla.city",
+     "final": "https://aguadilla.city/",
+     "cert_invalido": false,
+     "titulo": "Aguadilla",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.aguadillapr.com/",
+     "final": "https://aguadillapr.com/",
+     "cert_invalido": false,
+     "titulo": "Aguadillapr",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Aguas Buenas",
+   "alcalde_base": "Karina Nieves Serrano",
+   "sitios": [
+    {
+     "url": "https://aguasbuenas.pr.gov/",
+     "final": "https://aguasbuenas.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Sitio en Construcción",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.aguasbuenaspr.com/",
+     "final": "https://www.aguasbuenaspr.com/",
+     "cert_invalido": true,
+     "titulo": "Coming Soon",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Aibonito",
+   "alcalde_base": "William Alicea Pérez",
+   "sitios": []
+  },
+  {
+   "municipio": "Añasco",
+   "alcalde_base": "Kabir Solares",
+   "sitios": [
+    {
+     "url": "https://anasco.pr.gov/",
+     "final": "https://anasco.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Sitio en Construcción",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiodeanasco.com/",
+     "final": "https://www.municipiodeanasco.com/",
+     "cert_invalido": false,
+     "titulo": "Gobierno Municipal de Añasco 47 Calle 65 De Infanteria, Añasco, Puerto Rico",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.anascopr.com/",
+     "final": "https://www.anascopr.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Arecibo",
+   "alcalde_base": "Carlos Ramírez Irizarry",
+   "sitios": [
+    {
+     "url": "https://arecibo.pr.gov/",
+     "final": "https://arecibo.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Inicio | ARECIBO",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.arecibo.pr/",
+     "final": "https://www.arecibo.pr/",
+     "cert_invalido": false,
+     "titulo": "Descubre Cultura, Gastronomía, Eventos y Servicios en Arecibo - Arecibo.pr",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Arroyo",
+   "alcalde_base": "Eric Bachier Román",
+   "sitios": [
+    {
+     "url": "https://www.arroyopr.gov/",
+     "final": "https://www.arroyopr.gov/",
+     "cert_invalido": false,
+     "titulo": "Gobierno Municipal de Arroyo - Tu Alcaldía 24/7",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://www.arroyopr.gov/bio",
+       "texto": "Biografías de Arroyanos",
+       "fotos": [],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://www.arroyopr.gov/alcalde",
+       "texto": "Oficina del Alcalde",
+       "fotos": [
+        {
+         "src": "https://static.wixstatic.com/media/ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png/v1/fill/w_116,h_116,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png",
+         "alt": "foto del alcalde (1).png"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/ac31ac_869e34a9121745b598e3a81257132122~mv2.png/v1/fill/w_204,h_204,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/escudo-alcalde-arroyo.png",
+         "alt": "escudo-alcalde-arroyo.png"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/11062b_bc7125385fcf422cad29fbe20a2b237c~mv2.png/v1/fill/w_24,h_24,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_bc7125385fcf422cad29fbe20a2b237c~mv2.png",
+         "alt": "X"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/0fdef751204647a3bbd7eaa2827ed4f9.png/v1/fill/w_24,h_24,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/0fdef751204647a3bbd7eaa2827ed4f9.png",
+         "alt": "Facebook"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/01c3aff52f2a4dffa526d7a9843d46ea.png/v1/fill/w_24,h_24,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/01c3aff52f2a4dffa526d7a9843d46ea.png",
+         "alt": "Instagram"
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://www.arroyopr.gov/pasados-alcalde",
+       "texto": "Pasados Alcaldes",
+       "fotos": [],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://www.arroyopr.gov/alcalde",
+       "texto": "Conoce a nuestro Alcalde",
+       "fotos": [
+        {
+         "src": "https://static.wixstatic.com/media/ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png/v1/fill/w_116,h_116,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png",
+         "alt": "foto del alcalde (1).png"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/ac31ac_869e34a9121745b598e3a81257132122~mv2.png/v1/fill/w_204,h_204,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/escudo-alcalde-arroyo.png",
+         "alt": "escudo-alcalde-arroyo.png"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/11062b_bc7125385fcf422cad29fbe20a2b237c~mv2.png/v1/fill/w_24,h_24,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_bc7125385fcf422cad29fbe20a2b237c~mv2.png",
+         "alt": "X"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/0fdef751204647a3bbd7eaa2827ed4f9.png/v1/fill/w_24,h_24,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/0fdef751204647a3bbd7eaa2827ed4f9.png",
+         "alt": "Facebook"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/01c3aff52f2a4dffa526d7a9843d46ea.png/v1/fill/w_24,h_24,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/01c3aff52f2a4dffa526d7a9843d46ea.png",
+         "alt": "Instagram"
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://www.arroyopr.gov",
+       "texto": "HORARIO DE LA ALCALDÍA",
+       "fotos": [
+        {
+         "src": "https://static.wixstatic.com/media/ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png/v1/fill/w_426,h_426,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/foto%20del%20alcalde%20(1).png",
+         "alt": "Hombre sonriente con banderas de EE. UU. y Puerto Rico."
+        },
+        {
+         "src": "https://static.wixstatic.com/media/ac31ac_8c7ad583cb6c4b958cdcd85123dcd916~mv2.png/v1/crop/x_396,y_486,w_308,h_72/fill/w_182,h_44,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/foto%20del%20alcalde%20(2).png",
+         "alt": "Logotipo en cursiva blanca sobre fondo negro"
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://static.wixstatic.com/media/ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png/v1/fill/w_426,h_426,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/foto%20del%20alcalde%20(1).png",
+       "alt": "Hombre sonriente con banderas de EE. UU. y Puerto Rico."
+      },
+      {
+       "src": "https://static.wixstatic.com/media/ac31ac_8c7ad583cb6c4b958cdcd85123dcd916~mv2.png/v1/crop/x_396,y_486,w_308,h_72/fill/w_182,h_44,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/foto%20del%20alcalde%20(2).png",
+       "alt": "Logotipo en cursiva blanca sobre fondo negro"
+      }
+     ]
+    },
+    {
+     "url": "https://www.arroyopr.com/",
+     "final": "https://www.arroyopr.com/",
+     "cert_invalido": false,
+     "titulo": "Arroyo PR : El pueblo de los Arroyanos en PR",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": [
+      {
+       "src": "https://www.arroyopr.com/municipio-de-arroyo-pr-pueblo-de-arroyo-puerto-rico-alcaldia.png",
+       "alt": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "Barceloneta",
+   "alcalde_base": "Wanda Soler Rosario",
+   "sitios": [
+    {
+     "url": "https://barceloneta.pr.gov/",
+     "final": "https://barceloneta.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Barceloneta | Ciudad Industrial de Puerto Rico",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": [
+      {
+       "src": "https://barceloneta.pr.gov/wp-content/uploads/2026/08/1458708f-a754-48de-a36b-dc91ee862459.jpg",
+       "alt": "Casa Alcaldía"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "Barranquitas",
+   "alcalde_base": "Elliot Colón Blanco",
+   "sitios": [
+    {
+     "url": "https://barranquitas.pr.gov/",
+     "final": "https://barranquitas.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Municipio Autónomo de Barranquitas, PR | Portal oficial",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.barranquitaspr.com/",
+     "final": "https://www.barranquitaspr.com/",
+     "cert_invalido": false,
+     "titulo": "Coming Soon",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Bayamón",
+   "alcalde_base": "Ramón Luis Rivera Cruz",
+   "sitios": [
+    {
+     "url": "https://www.municipiodebayamon.com/",
+     "final": "https://www.municipiodebayamon.com/",
+     "cert_invalido": false,
+     "titulo": "Ciudad de Bayamón – Bienvenidos al Portal de la Ciudad de Bayamón",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://www.municipiodebayamon.com/administracion/administracion-municipal/",
+       "texto": "Biografía – Ramón Luis Rivera Cruz",
+       "fotos": [
+        {
+         "src": "https://www.municipiodebayamon.com/wp-content/uploads/2019/04/tapmTtYe.jpg",
+         "alt": "Ramon Luis Rivera Cruz"
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://www.municipiodebayamon.com/wp-content/uploads/2023/12/alcaldia.png",
+       "alt": ""
+      },
+      {
+       "src": "https://www.municipiodebayamon.com/wp-content/plugins/master-slider/public/assets/css/blank.gif",
+       "alt": "Mercado de Ellas el 11 de diciembre en la Plazoleta de la Casa Alcaldía"
+      }
+     ]
+    },
+    {
+     "url": "https://www.bayamonpr.com/",
+     "final": "https://bayamonpr.com/",
+     "cert_invalido": false,
+     "titulo": "Bayamón Marketplace",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Cabo Rojo",
+   "alcalde_base": "Jorge Morales Wiscovitch",
+   "sitios": [
+    {
+     "url": "https://www.caborojopr.com/",
+     "final": "https://caborojopr.com/",
+     "cert_invalido": false,
+     "titulo": "Best of Cabo Rojo Puerto Rico - 2026 - Best Things to Do, Beaches, Attractions",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Caguas",
+   "alcalde_base": "William Miranda Torres",
+   "sitios": [
+    {
+     "url": "http://www.caguas.gov.pr/",
+     "final": "https://caguas.gov.pr/",
+     "cert_invalido": false,
+     "titulo": "Home Caguas - Municipio de Caguas",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://caguas.gov.pr/hon-william-e-miranda-torres-alcalde/",
+       "texto": "Alcalde",
+       "fotos": [
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2019/04/willie-200x300-200x300.jpg",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://caguas.gov.pr/alcaldeentubarrio/",
+       "texto": "Conoce más",
+       "fotos": [
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2025/01/Alcalde-en-Tu-Barrio-Banner-2026.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2025/01/Alcalde-en-Tu-Barrio-Turabo-agost-2026.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/07/Alcalde-en-Tu-Barrio-Beatriz-jul2026.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/06/Alcalde-en-Tu-Barrio-Canabon-junio2026.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/05/Alcalde-en-Tu-Barrio-San-Antonio-mayo2026.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/04/Alcalde-en-tu-Barrio-abril-2026-Rio-Canaboncito.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2025/01/Alcalde-en-Tu-Barrio-Rio-Canas-marz2026.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/02/Alcalde-en-tu-Barrio-San-Salvador-feb2026-scaled.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/01/Alcalde-en-Tu-Barrio-Bo-Borinquen-2026-scaled.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2025/11/Alcalde-en-tu-Barrio-NOV-2025-Bo-Pueblo1.webp",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://caguas.gov.pr/competenciasdelaligaatleticaescolarcriollaylacopaalcalde/",
+       "texto": "🏆📚 ¡Competencias de la Liga Atlética Escolar Criolla y la Copa Alcalde!",
+       "fotos": [
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde2.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde3.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde4.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde5.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde6.webp",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://caguas.gov.pr/wp-content/uploads/2026/09/FI-Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde.webp",
+       "texto": "Gallery"
+      },
+      {
+       "url": "https://caguas.gov.pr/competenciasdelaligaatleticaescolarcriollaylacopaalcalde/",
+       "texto": "",
+       "fotos": [
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde2.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde3.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde4.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde5.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde6.webp",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://caguas.gov.pr/competenciasdelaligaatleticaescolarcriollaylacopaalcalde/",
+       "texto": "[...]",
+       "fotos": [
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde2.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde3.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde4.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde5.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde6.webp",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://caguas.gov.pr/wp-content/uploads/2026/02/Alcalde-en-Tu-Barrio-BG-2026.webp",
+       "alt": ""
+      },
+      {
+       "src": "https://caguas.gov.pr/wp-content/uploads/2026/02/Alcalde-en-Tu-Barrio-heroe-2026-800x533.webp",
+       "alt": ""
+      },
+      {
+       "src": "https://caguas.gov.pr/wp-content/uploads/2026/02/Alcalde-en-Tu-Barrio-BG-2026.webp",
+       "alt": ""
+      },
+      {
+       "src": "https://caguas.gov.pr/wp-content/uploads/2026/09/FI-Liga-Atletica-Escolar-Criolla-y-la-Copa-Alcalde.webp",
+       "alt": ""
+      }
+     ]
+    },
+    {
+     "url": "https://caguas.pr.gov/",
+     "final": "https://caguas.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Index of /",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.caguaspr.com/",
+     "final": "https://caguaspr.com/",
+     "cert_invalido": false,
+     "titulo": "Caguas Marketplace",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiocaguas.com/",
+     "final": "https://www.municipiocaguas.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.caguas.gobierno.pr/",
+     "final": "https://www.caguas.gobierno.pr/",
+     "cert_invalido": true,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Camuy",
+   "alcalde_base": "Gabriel Hernández",
+   "sitios": [
+    {
+     "url": "https://www.camuypr.com/",
+     "final": "https://puertoricoshop.com/",
+     "cert_invalido": false,
+     "titulo": "Puerto Rico Marketplace",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Canóvanas",
+   "alcalde_base": "Lornna Soto Villanueva",
+   "sitios": [
+    {
+     "url": "https://www.canovanas.pr/",
+     "final": "https://canovanas.pr/",
+     "cert_invalido": false,
+     "titulo": "¡Canóvanas es más! – Página Oficial del Gobierno Municipal de Canóvanas",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://canovanas.pr/biografia-alcaldesa/",
+       "texto": "Alcaldesa",
+       "fotos": [
+        {
+         "src": "https://canovanas.pr/wp-content/uploads/2025/06/Lornna-Soto-oficial.webp",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Carolina",
+   "alcalde_base": "José Carlos Aponte Dalmau",
+   "sitios": [
+    {
+     "url": "https://carolina.pr.gov/",
+     "final": "https://carolina.pr.gov/wfc/login",
+     "cert_invalido": true,
+     "titulo": "UKG Workforce Central(R)",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiocarolina.com/",
+     "final": "https://www.municipiocarolina.com/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Carolina – Viva Carolina, Viva su gente.",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://www.municipiocarolina.com/ex-alcaldes/",
+       "texto": "Ex Alcaldes",
+       "fotos": [
+        {
+         "src": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1-727x1024.png",
+         "alt": ""
+        },
+        {
+         "src": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1-213x300.png",
+         "alt": ""
+        },
+        {
+         "src": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1-213x300.png",
+         "alt": ""
+        },
+        {
+         "src": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/apontedlatorre.png",
+         "alt": ""
+        },
+        {
+         "src": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/apontedlatorre.png",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1-727x1024.png",
+       "alt": ""
+      },
+      {
+       "src": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1-213x300.png",
+       "alt": ""
+      },
+      {
+       "src": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1-213x300.png",
+       "alt": ""
+      }
+     ]
+    },
+    {
+     "url": "https://www.carolinapr.org/",
+     "final": "https://www.carolinapr.org/",
+     "cert_invalido": false,
+     "titulo": "Coming Soon",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Cataño",
+   "alcalde_base": "Hiram Torres Montalvo",
+   "sitios": [
+    {
+     "url": "https://catano.pr.gov/",
+     "final": "https://catano.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Cataño - Gobierno Municipal",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://catano.pr.gov/",
+       "texto": "Municipio de Cataño Gobierno Municipal",
+       "fotos": [],
+       "menciona_alcalde": false
+      }
+     ],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiocatano.com/",
+     "final": "https://transicioncatano.com/",
+     "cert_invalido": false,
+     "titulo": "Transición Municipal Cataño 2026 | Hiram J. Torres Montalvo",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [],
+     "fotos": [
+      {
+       "src": "https://transicioncatano.com/assets/escudo-800.webp",
+       "alt": ""
+      },
+      {
+       "src": "https://transicioncatano.com/assets/escudo-320.webp",
+       "alt": "Escudo de Cataño"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "Cayey",
+   "alcalde_base": "Rolando Ortiz Velázquez",
+   "sitios": [
+    {
+     "url": "https://www.cayeypr.com/",
+     "final": "http://www.puertoricohosting.com/",
+     "cert_invalido": true,
+     "titulo": "Puerto Rico Website Hosting - Web Hosting Services and Domain Name Registration | 787-316-1952",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Ceiba",
+   "alcalde_base": "Samuel Rivera Báez",
+   "sitios": [
+    {
+     "url": "http://www.ceiba-pr.com/",
+     "final": "http://www.ceiba-pr.com/",
+     "cert_invalido": false,
+     "titulo": "Domain is Parked",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.ceibapr.org/",
+     "final": "https://ceibapr.org/",
+     "cert_invalido": false,
+     "titulo": "ceibapr.org",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Ciales",
+   "alcalde_base": "Jesús Edgardo Resto Rivera",
+   "sitios": [
+    {
+     "url": "https://www.cialespr.com/",
+     "final": "https://manati.com/",
+     "cert_invalido": false,
+     "titulo": "Manatí Marketplace",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.cialespr.org/",
+     "final": "https://www.cialespr.org/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Cidra",
+   "alcalde_base": "Delvis Pagán Clavijo",
+   "sitios": []
+  },
+  {
+   "municipio": "Coamo",
+   "alcalde_base": "Juan Carlos García Padilla",
+   "sitios": []
+  },
+  {
+   "municipio": "Comerío",
+   "alcalde_base": "Irvin Rivera González",
+   "sitios": []
+  },
+  {
+   "municipio": "Corozal",
+   "alcalde_base": "Luis García",
+   "sitios": [
+    {
+     "url": "https://corozal.pr.gov/",
+     "final": "https://corozal.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Business 2",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Culebra",
+   "alcalde_base": "Edilberto Romero",
+   "sitios": [
+    {
+     "url": "https://www.culebrapr.com/",
+     "final": "https://culebrapuertorico.com/",
+     "cert_invalido": false,
+     "titulo": "Culebra Puerto Rico 2026 Travel Guide - Best Things to Do, Travel Info",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Dorado",
+   "alcalde_base": "Aníbal José Torres",
+   "sitios": []
+  },
+  {
+   "municipio": "Fajardo",
+   "alcalde_base": "José Aníbal Meléndez Méndez",
+   "sitios": [
+    {
+     "url": "https://fajardopr.org/",
+     "final": "https://fajardopr.org/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Fajardo",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://fajardopr.org/biografia-alcalde",
+       "texto": "Biografía del Alcalde",
+       "fotos": [],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://fajardopr.org/resumen-de-alcades-de-fajardo",
+       "texto": "Resumen de Alcaldes",
+       "fotos": [],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiodefajardo.com/",
+     "final": "https://www.municipiodefajardo.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Florida",
+   "alcalde_base": "José Gerena Polanco",
+   "sitios": [
+    {
+     "url": "https://florida.pr.gov/",
+     "final": "https://florida.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Florida | Municipio de Florida",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.floridapr.com/",
+     "final": "https://www.floridapr.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Guánica",
+   "alcalde_base": "Ismael Rodríguez Ramos",
+   "sitios": []
+  },
+  {
+   "municipio": "Guayama",
+   "alcalde_base": "O'Brain Vázquez Molina",
+   "sitios": [
+    {
+     "url": "https://www.guayamapr.com/",
+     "final": "https://www.guayamapr.com/",
+     "cert_invalido": false,
+     "titulo": "Guayama PR",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Guayanilla",
+   "alcalde_base": "Raúl Rivera Rodríguez",
+   "sitios": []
+  },
+  {
+   "municipio": "Guaynabo",
+   "alcalde_base": "Edward O'Neill",
+   "sitios": [
+    {
+     "url": "http://www.guaynabocity.gov.pr",
+     "final": "https://www.guaynabocity.gov.pr/",
+     "cert_invalido": false,
+     "titulo": "Home - Municipio Autónomo de Guaynabo",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://www.guaynabocity.gov.pr/oficina-del-alcalde/",
+       "texto": "Oficina del Alcalde",
+       "fotos": [
+        {
+         "src": "https://www.guaynabocity.gov.pr/wp-content/uploads/2024/03/Captura-de-Pantalla-2024-03-14-a-las-4.01.12-a.-m-1-199x300.jpg",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://www.guaynabocity.gov.pr/oficina-del-alcalde",
+       "texto": "Oficina del Alcalde",
+       "fotos": [
+        {
+         "src": "https://www.guaynabocity.gov.pr/wp-content/uploads/2024/03/Captura-de-Pantalla-2024-03-14-a-las-4.01.12-a.-m-1-199x300.jpg",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Gurabo",
+   "alcalde_base": "Vimarie Peña Dávila",
+   "sitios": [
+    {
+     "url": "http://www.gurabopr.com/",
+     "final": "http://www.gurabopr.com/",
+     "cert_invalido": false,
+     "titulo": "Municipio Autónomo de Gurabo | Próximamente",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://gurabo.pr.gov/",
+     "final": "https://gurabo.pr.gov/",
+     "cert_invalido": true,
+     "titulo": "Coming Soon",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Hatillo",
+   "alcalde_base": "Carlos Román Román",
+   "sitios": [
+    {
+     "url": "https://www.municipiodehatillo.com/",
+     "final": "https://municipiodehatillo.com/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Hatillo",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Hormigueros",
+   "alcalde_base": "Pedro García Figueroa",
+   "sitios": []
+  },
+  {
+   "municipio": "Humacao",
+   "alcalde_base": "Rosamar Trujillo Plumey",
+   "sitios": [
+    {
+     "url": "https://humacao.gov.pr/",
+     "final": "https://www.humacao.gov.pr/",
+     "cert_invalido": false,
+     "titulo": "Estamos construyendo nuestro sitio - Pronto estaremos en línea | Municipio Autónomo de Humacao",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Isabela",
+   "alcalde_base": "Miguel Méndez Pérez",
+   "sitios": [
+    {
+     "url": "https://www.isabelapr.com/",
+     "final": "https://isabelapr.com/",
+     "cert_invalido": true,
+     "titulo": "Unlocking the Power of Self-Care: A Journey to Wellness",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Jayuya",
+   "alcalde_base": "Jorge González Otero",
+   "sitios": []
+  },
+  {
+   "municipio": "Juana Díaz",
+   "alcalde_base": "Ramón Hernández Torres",
+   "sitios": [
+    {
+     "url": "http://www.juanadiaz.org/",
+     "final": "http://www.juanadiaz.org/",
+     "cert_invalido": false,
+     "titulo": "Juana Diaz, Puerto Rico - http://www.juanadiaz.org",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.juanadiazpr.com/",
+     "final": "https://www.juanadiazpr.com/",
+     "cert_invalido": false,
+     "titulo": "Juana Diaz, Puerto Rico - http://www.juanadiaz.org",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Juncos",
+   "alcalde_base": "Alfredo Alejandro Carrión",
+   "sitios": [
+    {
+     "url": "https://www.municipiodejuncos.gov.pr/",
+     "final": "https://www.municipiodejuncos.gov.pr/",
+     "cert_invalido": false,
+     "titulo": "Inicio | Portal Veda 2024",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://www.municipiodejuncos.gov.pr/services",
+       "texto": "Gobierno Municipal",
+       "fotos": [
+        {
+         "src": "https://static.wixstatic.com/media/765593_b9d9631a4df64abc926a0b24a3f940de~mv2.jpg/v1/fill/w_419,h_220,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Foto_Alcald%C3%ADa.jpg",
+         "alt": "Foto_Alcaldía.jpg"
+        }
+       ],
+       "menciona_alcalde": false
+      },
+      {
+       "url": "https://www.municipiodejuncos.gov.pr/renacer-atencion-adulto-mayor",
+       "texto": "Centro Renacer",
+       "fotos": [],
+       "menciona_alcalde": false
+      },
+      {
+       "url": "https://www.municipiodejuncos.gov.pr/copy-of-gobierno-municipal",
+       "texto": "Oficina del Alcalde",
+       "fotos": [
+        {
+         "src": "https://static.wixstatic.com/media/765593_756ebc06c626486bb611d731bf6f15eb~mv2.jpg/v1/fill/w_416,h_223,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/edificio%20alcaldia.jpg",
+         "alt": "edificio alcaldia.jpg"
+        }
+       ],
+       "menciona_alcalde": false
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://static.wixstatic.com/media/765593_2ab490b6a412409985263ac1568f917e~mv2.jpg/v1/fill/w_130,h_117,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Foto_Alcald%C3%ADa.jpg",
+       "alt": "Foto_Alcaldía.jpg"
+      }
+     ]
+    },
+    {
+     "url": "https://juncos.pr.gov/",
+     "final": "https://juncos.pr.gov/404.html",
+     "cert_invalido": true,
+     "titulo": "404 - PAGE NOT FOUND",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.juncos.pr/",
+     "final": "https://www.juncos.pr/",
+     "cert_invalido": false,
+     "titulo": "Index of /",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Lajas",
+   "alcalde_base": "Jayson Martínez",
+   "sitios": []
+  },
+  {
+   "municipio": "Lares",
+   "alcalde_base": "Fabián Arroyo Rodríguez",
+   "sitios": [
+    {
+     "url": "https://lares.pr.gov/",
+     "final": "https://lares.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Bienvenidos - Municipio de Lares",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://lares.pr.gov/mi_municipio/tu-alcalde-te-informa/",
+       "texto": "",
+       "fotos": [
+        {
+         "src": "https://lares.pr.gov/wp-content/uploads/tualcaldeinforma2-1-1024x562.jpg",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://lares.pr.gov/mi_municipio/tu-alcalde-te-informa/",
+       "texto": "¡Tu Alcalde Te Informa!",
+       "fotos": [
+        {
+         "src": "https://lares.pr.gov/wp-content/uploads/tualcaldeinforma2-1-1024x562.jpg",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://lares.pr.gov/alcalde",
+       "texto": "Oficina del Alcalde",
+       "fotos": [
+        {
+         "src": "https://lares.pr.gov/wp-content/uploads/Foto-Fabian-Arroyo-Alcalde-1-e1719354220424-150x150.webp",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://lares.pr.gov/wp-content/uploads/tualcaldeinforma3-1-768x768.jpg",
+       "alt": ""
+      },
+      {
+       "src": "https://lares.pr.gov/wp-content/uploads/lares-mirando-al-futuro-2030-768x768.jpg",
+       "alt": "Alcalde de Lares durante la presentacion de Lares Mirando al Futuro 2030"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "Las Marías",
+   "alcalde_base": "Edwin Soto Santiago",
+   "sitios": []
+  },
+  {
+   "municipio": "Las Piedras",
+   "alcalde_base": "Miguel López Rivera",
+   "sitios": []
+  },
+  {
+   "municipio": "Loíza",
+   "alcalde_base": "Julia Nazario Fuentes",
+   "sitios": [
+    {
+     "url": "https://www.loizapr.com/",
+     "final": "https://www.loizapr.com/",
+     "cert_invalido": false,
+     "titulo": "Coming Soon",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Luquillo",
+   "alcalde_base": "Jesús Márquez Rodríguez",
+   "sitios": [
+    {
+     "url": "https://www.luquillopr.com/",
+     "final": "https://www.luquillopr.com/",
+     "cert_invalido": false,
+     "titulo": "Coming Soon",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.luquillo.pr/",
+     "final": "https://www.luquillo.pr/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Manatí",
+   "alcalde_base": "José Sánchez",
+   "sitios": [
+    {
+     "url": "https://www.manati.pr/",
+     "final": "https://www.manati.pr/",
+     "cert_invalido": false,
+     "titulo": "Municipio Autónomo de Manatí | Municipio de Manatí | 10 Calle Quinoñes, Manatí, Puerto Rico",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://www.manati.pr/alcaldemanati",
+       "texto": "Gobierno Municipal",
+       "fotos": [
+        {
+         "src": "https://static.wixstatic.com/media/53ba95_a921bdf15adf4d0c93e05e96f5430dc5~mv2.jpg/v1/fill/w_95,h_53,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/53ba95_a921bdf15adf4d0c93e05e96f5430dc5~mv2.jpg",
+         "alt": "Alcaldia 2017_edited.jpg"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/53ba95_9a3bd22caee944e781a8e2c1323b539c~mv2.jpg/v1/fill/w_600,h_428,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/foto-oficial_josesanchezalcalde2017.jpg",
+         "alt": "foto-oficial_josesanchezalcalde2017.jpg"
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": []
+    },
+    {
+     "url": "https://www.manatipr.org/",
+     "final": "https://manatipr.org/",
+     "cert_invalido": false,
+     "titulo": "Centro de Conservación de Manatíes del Caribe | El Centro de Conservación de Manatíes del Caribe, dirigido por la Red Caribeña de Varamientos y la Universidad Interamericana de Puerto Rico, se dedica ",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Maricao",
+   "alcalde_base": "Wilfredo Ruiz",
+   "sitios": []
+  },
+  {
+   "municipio": "Maunabo",
+   "alcalde_base": "Ángel Omar Lafuente Amaro",
+   "sitios": [
+    {
+     "url": "https://www.maunabopr.com/",
+     "final": "https://www.maunabopr.com/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Maunabo",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://www.maunabopr.com/noticias/maunabo-celebrar-la-copa-alcalde-de-boxeo-este-s-bado-12-de-diciembre",
+       "texto": "8 de diciembre, 2026 Maunabo celebrará la Copa Alcalde de Boxeo este sábado, 1",
+       "fotos": [
+        {
+         "src": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/fa24508a-e97d-465d-88ef-e191007551f7/d36e6823-21cd-4a0a-9f6e-0ebda4e9dc84.jpg?t=1796738277",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://www.maunabopr.com/_next/image?url=https%3A%2F%2Fmedia.beehiiv.com%2Fcdn-cgi%2Fimage%2Ffit%3Dscale-down%2Cformat%3Dauto%2Conerror%3Dredirect%2Cquality%3D80%2Fuploads%2Fasset%2Ffile%2Fc1d8b5f8-d558-4fec-a2c5-c09b0e7ba506%2FCopa_Alcalde_Boxing_Event_Poster.png&w=3840&q=75",
+       "alt": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "Mayagüez",
+   "alcalde_base": "Jorge Luis Ramos Ruiz",
+   "sitios": [
+    {
+     "url": "https://www.mayaguezpr.com/",
+     "final": "https://www.mayaguezpr.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.mayaguezpr.org/",
+     "final": "https://www.mayaguezpr.org/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Moca",
+   "alcalde_base": "Efraín Barreto Barreto",
+   "sitios": [
+    {
+     "url": "https://www.municipiodemoca.com/",
+     "final": "https://www.moca.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Moca - Portal Oficial Municipio de Moca",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://www.moca.pr.gov/dependencias/alcalde",
+       "texto": "Oficina del Alcalde"
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://www.moca.pr.gov/wp-content/uploads/2023/08/alcaldia-enlinea.png",
+       "alt": ""
+      },
+      {
+       "src": "https://www.moca.pr.gov/wp-content/uploads/2024/08/Logo-Alcalde-White.svg",
+       "alt": "Gran Sello del Municipio de Moca"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "Morovis",
+   "alcalde_base": "Carmen Maldonado González",
+   "sitios": []
+  },
+  {
+   "municipio": "Naguabo",
+   "alcalde_base": "Miraidaliz Rosario Pagán",
+   "sitios": [
+    {
+     "url": "https://naguabo.pr.gov/",
+     "final": "https://www.exploranaguabopr.com/",
+     "cert_invalido": false,
+     "titulo": "Explora Naguabo",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://www.exploranaguabopr.com/hon-miraidaliz-rosario-pagán/alcaldesa",
+       "texto": "Alcaldesa"
+      },
+      {
+       "url": "https://www.exploranaguabopr.com/hon-exalcalde-germán-suárez-díaz",
+       "texto": "Hon. Exalcalde Germán Suárez Díaz"
+      },
+      {
+       "url": "https://www.exploranaguabopr.com/noticias-recientes/alcaldía-en-tu-comunidad",
+       "texto": "Alcaldía en tu comunidad"
+      }
+     ],
+     "fotos": []
+    },
+    {
+     "url": "https://www.naguabopr.com/",
+     "final": "https://www.naguabopr.com/",
+     "cert_invalido": false,
+     "titulo": "www.naguabopr.com",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://www.naguabopr.com/casa-alcaldía",
+       "texto": "Casa Alcaldía"
+      }
+     ],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Naranjito",
+   "alcalde_base": "Orlando Ortiz Chevres",
+   "sitios": [
+    {
+     "url": "https://www.municipiodenaranjito.com/",
+     "final": "https://municipiodenaranjito.com/",
+     "cert_invalido": false,
+     "titulo": "Municipio de Naranjito - La Puerta De La Montaña",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://municipiodenaranjito.com/alcalde/",
+       "texto": "Alcalde",
+       "fotos": [
+        {
+         "src": "https://municipiodenaranjito.com/wp-content/uploads/2022/03/honalcaldenaranjitopr.jpg",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.full.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.large.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.icon }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.size.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.image.src }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.medium.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.full.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.icon }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.size.url }}",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://municipiodenaranjito.com/alcalde/",
+       "texto": "",
+       "fotos": [
+        {
+         "src": "https://municipiodenaranjito.com/wp-content/uploads/2022/03/honalcaldenaranjitopr.jpg",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.full.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.large.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.icon }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.size.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.image.src }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.medium.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.full.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.icon }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.size.url }}",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://municipiodenaranjito.com/alcalde/",
+       "texto": "MÁS INFO",
+       "fotos": [
+        {
+         "src": "https://municipiodenaranjito.com/wp-content/uploads/2022/03/honalcaldenaranjitopr.jpg",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.full.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.large.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.icon }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.size.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.image.src }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.medium.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.sizes.full.url }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.icon }}",
+         "alt": ""
+        },
+        {
+         "src": "https://municipiodenaranjito.com/alcalde/{{ data.size.url }}",
+         "alt": ""
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://municipiodenaranjito.com/wp-content/uploads/2022/03/honalcaldenaranjitopr.jpg",
+       "alt": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "Orocovis",
+   "alcalde_base": "Jesús Colón Berlingeri",
+   "sitios": [
+    {
+     "url": "https://www.orocovispr.com/",
+     "final": "https://www.orocovispr.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Patillas",
+   "alcalde_base": "Maritza Sánchez Neris",
+   "sitios": []
+  },
+  {
+   "municipio": "Peñuelas",
+   "alcalde_base": "Josean González Febres",
+   "sitios": []
+  },
+  {
+   "municipio": "Ponce",
+   "alcalde_base": "Marlese Sifre",
+   "sitios": []
+  },
+  {
+   "municipio": "Quebradillas",
+   "alcalde_base": "Heriberto Vélez Vélez",
+   "sitios": [
+    {
+     "url": "https://quebradillas.pr.gov/",
+     "final": "https://quebradillas.pr.gov/",
+     "cert_invalido": true,
+     "titulo": "Coming Soon",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.quebradillas.gobierno.pr/",
+     "final": "https://www.quebradillas.gobierno.pr/",
+     "cert_invalido": true,
+     "titulo": "Coming Soon",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Rincón",
+   "alcalde_base": "Carlos López Bonilla",
+   "sitios": [
+    {
+     "url": "http://rincon.gov.pr/",
+     "final": "https://rincon.gov.pr/",
+     "cert_invalido": false,
+     "titulo": "Index of /",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.rinconpr.com/",
+     "final": "https://www.rinconpr.com/",
+     "cert_invalido": false,
+     "titulo": "Rincón Online",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Río Grande",
+   "alcalde_base": "Ángel González Damudt",
+   "sitios": [
+    {
+     "url": "https://www.riograndepr.com/",
+     "final": "https://www.riograndepr.com/",
+     "cert_invalido": false,
+     "titulo": "freeok追剧也很卷 - 2026最新热门电影电视剧综艺在线观看推荐",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Sabana Grande",
+   "alcalde_base": "Marcos Gilberto Valentín Flores",
+   "sitios": []
+  },
+  {
+   "municipio": "Salinas",
+   "alcalde_base": "Karilyn Bonilla Colón",
+   "sitios": [
+    {
+     "url": "https://www.salinaspr.com/",
+     "final": "https://www.salinaspr.com/",
+     "cert_invalido": false,
+     "titulo": "Salinas PR : Buenvenidos al website de Salinas Puerto Rico",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiosalinas.com/",
+     "final": "https://www.municipiosalinas.com/",
+     "cert_invalido": false,
+     "titulo": "INICIO | Municipio Salinas",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://www.municipiosalinas.com/alcaldesa",
+       "texto": "ALCALDESA",
+       "fotos": [
+        {
+         "src": "https://static.wixstatic.com/media/0761f4_cc5135588c5a483fa2169f63ed6f1771~mv2.jpg/v1/fill/w_147,h_82,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/0761f4_cc5135588c5a483fa2169f63ed6f1771~mv2.jpg",
+         "alt": "alcaldesa-strip.jpg"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/0761f4_d44284c3ea394464a7b94da957c14bbc~mv2.jpg/v1/fill/w_246,h_346,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Web-Karilyn-Bonilla_01.jpg",
+         "alt": "Web-Karilyn-Bonilla_01.jpg"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/11062b_9b5a3b3607694630a7253c5fc4ff6476~mv2.png/v1/fill/w_32,h_32,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_9b5a3b3607694630a7253c5fc4ff6476~mv2.png",
+         "alt": "Instagram"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/e316f544f9094143b9eac01f1f19e697.png/v1/fill/w_32,h_32,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/e316f544f9094143b9eac01f1f19e697.png",
+         "alt": "Facebook"
+        },
+        {
+         "src": "https://static.wixstatic.com/media/9c4b521dd2404cd5a05ed6115f3a0dc8.png/v1/fill/w_32,h_32,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9c4b521dd2404cd5a05ed6115f3a0dc8.png",
+         "alt": "Twitter"
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "San Germán",
+   "alcalde_base": "Virgilio Olivera Olivera",
+   "sitios": [
+    {
+     "url": "https://municipiodesangerman.com/",
+     "final": "https://municipiodesangerman.com/",
+     "cert_invalido": true,
+     "titulo": "IIS7",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.sangermanpr.com/",
+     "final": "https://www.sangermanpr.com/",
+     "cert_invalido": false,
+     "titulo": "San German, P.R.",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "San Juan",
+   "alcalde_base": "Miguel Romero Lugo",
+   "sitios": [
+    {
+     "url": "https://sanjuan.pr/",
+     "final": "https://sanjuan.pr/",
+     "cert_invalido": false,
+     "titulo": "Portal Oficial SJ",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiodesanjuan.com/",
+     "final": "https://www.municipiodesanjuan.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.sanjuanpr.com/",
+     "final": "https://sanjuanpuertorico.com/",
+     "cert_invalido": false,
+     "titulo": "San Juan Puerto Rico - 2026 Best of Tourism Guide - Travel Guide & Things to Do",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiosanjuan.com/",
+     "final": "https://expireddomains.com/domain/municipiosanjuan.com?utm_source=redi",
+     "cert_invalido": false,
+     "titulo": "municipiosanjuan.com for sale — descriptive .com domain",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.sanjuanpr.org/",
+     "final": "https://www.sanjuanpr.org/",
+     "cert_invalido": false,
+     "titulo": "San Juan, Puerto Rico — Coming Soon",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "San Lorenzo",
+   "alcalde_base": "Jaime Alverio Ramos",
+   "sitios": [
+    {
+     "url": "https://sanlorenzo.gov.pr/",
+     "final": "https://sanlorenzo.gov.pr/",
+     "cert_invalido": false,
+     "titulo": "Index of /",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.municipiodesanlorenzo.com/",
+     "final": "https://www.municipiodesanlorenzo.com/",
+     "cert_invalido": false,
+     "titulo": "Home",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [],
+     "fotos": [
+      {
+       "src": "https://www.municipiodesanlorenzo.com/images/stories/articulos2014/solicitud_cabildo1.jpg",
+       "alt": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "San Sebastián",
+   "alcalde_base": "Eladio Cardona Quiles",
+   "sitios": [
+    {
+     "url": "http://ssdelpepino.com/",
+     "final": "https://ssdelpepino.com/",
+     "cert_invalido": false,
+     "titulo": "San Sebastián de las Vegas del pepino - Cuna de gente humilde y trabajadora",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.sansebastianpr.com/",
+     "final": "https://sansebastianpr.com/",
+     "cert_invalido": false,
+     "titulo": "'Mi Sitio WordPress' |",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Santa Isabel",
+   "alcalde_base": "Meldwin Rivera Rodríguez",
+   "sitios": [
+    {
+     "url": "https://santaisabel.pr.gov/",
+     "final": "https://santaisabel.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "IIS Windows Server",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.santaisabelpr.com/",
+     "final": "https://www.santaisabelpr.com/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Toa Alta",
+   "alcalde_base": "Clemente Agosto",
+   "sitios": []
+  },
+  {
+   "municipio": "Toa Baja",
+   "alcalde_base": "Bernardo Márquez García",
+   "sitios": [
+    {
+     "url": "http://www.toabaja.com/",
+     "final": "https://toabaja.com/",
+     "cert_invalido": false,
+     "titulo": "Municipio Autónomo de Toa Baja – Orgullo Llanero",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://toabaja.com/wp-content/uploads/2026/10/Orden-Ejecutiva-Gobernador-Aprobacion-RIPT_web.pdf",
+       "texto": "Ver PDF ↗"
+      },
+      {
+       "url": "https://toabaja.com/wp-content/uploads/2026/10/Orden-Ejecutiva-Gobernador-Aprobacion-RIPT_web.pdf",
+       "texto": "Descargar ↓"
+      }
+     ],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Trujillo Alto",
+   "alcalde_base": "Pedro Rodríguez",
+   "sitios": [
+    {
+     "url": "https://www.trujilloalto.pr/",
+     "final": "https://www.municipiodetrujilloalto.com/",
+     "cert_invalido": false,
+     "titulo": "Municipio Autónomo de Trujillo Alto, Puerto Rico",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [
+      {
+       "url": "https://www.municipiodetrujilloalto.com/antigua-casa-alcaldía",
+       "texto": "Antigua Casa Alcaldía"
+      }
+     ],
+     "fotos": []
+    },
+    {
+     "url": "https://trujilloalto.gov.pr/",
+     "final": "https://accounts.google.com/v3/signin/identifier?continue=https://www.blogger.com/blogin?u%3Dhttps://sistematrujillo.blogspot.com/&followup=https://www.blogger.com/blogin?u%3Dhttps://sistematrujillo.blogspot.com/&passive=1209600&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-1810141049:1796944587973585",
+     "cert_invalido": true,
+     "titulo": "Acceso: Cuentas de Google",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    },
+    {
+     "url": "https://www.trujilloaltopr.com/",
+     "final": "https://trujilloaltopr.com/",
+     "cert_invalido": false,
+     "titulo": "Trujillo Alto PR",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Utuado",
+   "alcalde_base": "Jorge Pérez",
+   "sitios": [
+    {
+     "url": "https://www.utuadopr.com/",
+     "final": "https://www.utuadopr.com/",
+     "cert_invalido": false,
+     "titulo": "Las Páginas de Utuado, Puerto Rico",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Vega Alta",
+   "alcalde_base": "María Vega",
+   "sitios": [
+    {
+     "url": "https://vegaalta.pr.gov/",
+     "final": "https://www.vegaalta.pr.gov/",
+     "cert_invalido": false,
+     "titulo": "Municipio Autónomo de Vega Alta – Página Oficial",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [
+      {
+       "url": "https://www.vegaalta.pr.gov/alcaldes",
+       "texto": "ALCALDES",
+       "fotos": [
+        {
+         "src": "https://cdn.prod.website-files.com/66e9b59c47defc5a4c1f8986/68d5a707ab0ed52c9e2006fc_68b88080a6a3512a4eadcca1_22.jpeg",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9b59c47defc5a4c1f8986/68d5a707e6a79e8ba04714ec_68b8807ab723ac7aacaef169_21.jpeg",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9b59c47defc5a4c1f8986/68d5a70791e4da70a778bec6_68b8802607175ef336a37ab3_13.jpeg",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9b59c47defc5a4c1f8986/68d5a7067ff2a20089ba631b_68b8801f4bddbb937b3b7d42_12.jpeg",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9b59c47defc5a4c1f8986/68d5a70664a3f9734a00747c_68b87ff39f774ec5fbf64af4_06.jpeg",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9b59c47defc5a4c1f8986/68d5a706df70935830981d54_68b87febe49774a786cec912_05.jpeg",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9b59c47defc5a4c1f8986/68d5a7061280d6ba7ac70a5d_68b87fe4a6a3512a4ead9a59_04.jpeg",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9842c580f4010f756e691/66ec0952fd38e89aa312e9c5_256.png",
+         "alt": "Logo de Vega Alta 250 aniversario"
+        }
+       ],
+       "menciona_alcalde": true
+      },
+      {
+       "url": "https://www.vegaalta.pr.gov/alcaldesa",
+       "texto": "ALCALDESA",
+       "fotos": [
+        {
+         "src": "https://cdn.prod.website-files.com/66e9842c580f4010f756e691/689b45fa3640458323a73b4c_alcaldesa-icon.png",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9842c580f4010f756e691/66ea1c589ace0a3b71a2db24_Camiseta%20de%20Brigadas%20de%20Vega%20Alta.webp",
+         "alt": ""
+        },
+        {
+         "src": "https://cdn.prod.website-files.com/66e9842c580f4010f756e691/66ec0952fd38e89aa312e9c5_256.png",
+         "alt": "Logo de Vega Alta 250 aniversario"
+        }
+       ],
+       "menciona_alcalde": true
+      }
+     ],
+     "fotos": [
+      {
+       "src": "https://cdn.prod.website-files.com/66e9842c580f4010f756e691/66ec0952fd38e89aa312e9c5_256.png",
+       "alt": "Logo de Vega Alta 250 aniversario"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "municipio": "Vega Baja",
+   "alcalde_base": "Marcos Cruz Molina",
+   "sitios": [
+    {
+     "url": "http://www.vegabaja.gov.pr/",
+     "final": "http://www.vegabaja.gov.pr/",
+     "cert_invalido": false,
+     "titulo": "Municipio Autonomo de Vega Baja",
+     "menciona_municipio": true,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Vieques",
+   "alcalde_base": "José Corcino",
+   "sitios": [
+    {
+     "url": "https://www.viequespr.org/",
+     "final": "https://www.viequespr.org/",
+     "cert_invalido": false,
+     "titulo": "",
+     "menciona_municipio": false,
+     "menciona_alcalde": false,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  },
+  {
+   "municipio": "Villalba",
+   "alcalde_base": "Danny Santiago Núñez",
+   "sitios": []
+  },
+  {
+   "municipio": "Yabucoa",
+   "alcalde_base": "Rafael Surillo Ruiz",
+   "sitios": []
+  },
+  {
+   "municipio": "Yauco",
+   "alcalde_base": "Ángel Torres",
+   "sitios": [
+    {
+     "url": "https://www.yaucopr.com/",
+     "final": "https://yaucopr.com/",
+     "cert_invalido": false,
+     "titulo": "Inicio",
+     "menciona_municipio": true,
+     "menciona_alcalde": true,
+     "enlaces": [],
+     "fotos": []
+    }
+   ]
+  }
+ ]
+}

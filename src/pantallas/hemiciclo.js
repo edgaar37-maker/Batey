@@ -320,7 +320,7 @@
     var H = HX, MY = D.mayors, r = MY.rows[n], mu = D.map.munis.filter(function (x) { return x.n === n; })[0], pp = MY.pop && MY.pop[n], s = "";
     if (!inMember) {
       s += '<button type="button" class="lnk hxback" data-hxback>&larr; ' + esc(tt("hxBack")) + '</button>';
-      s += '<div class="hxperson"><i class="sw big" style="background:' + pcol(H.kind === "mayors" ? r && r.p : (hxMuniParties(H.kind, mu)[0])) + '"></i><div><h4 class="hxname">' + esc(n) + '</h4><p>' + (r ? esc(tt("mayorLbl")) + ' <b>' + esc(r.m) + '</b> ' + esc(r.p) : '') + '</p></div></div>';
+      s += '<div class="hxperson"><i class="sw big" style="background:' + pcol(H.kind === "mayors" ? r && r.p : (hxMuniParties(H.kind, mu)[0])) + '"></i><div><h4 class="hxname">' + esc(n) + '</h4><p>' + (r ? esc(tt("mayorLbl")) + ' <b>' + ALCF.link(n, esc(r.m)) + '</b> ' + esc(r.p) : '') + '</p></div></div>';
     } else s += '<p class="hxsub"><b>' + esc(n) + '</b></p>';
     if (r && r.note) s += '<p class="note">' + esc(r.note[lang] || r.note.en) + '</p>';
     s += '<dl class="hxdl">';

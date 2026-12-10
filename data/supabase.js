@@ -690,7 +690,7 @@
     return audJson.then(function (all) {
       var w = regFold(o.q).split(" ").filter(Boolean);
       var list = all.filter(function (r) {
-        return (!o.kind || o.kind === "all" || r.kind === o.kind) && (!o.org || r.org === o.org) && w.every(function (x) { return r.search.indexOf(x) >= 0; });
+        return (!o.kind || o.kind === "all" || r.kind === o.kind) && (!o.org || r.org === o.org) && (!o.entity || r.entity === o.entity) && w.every(function (x) { return r.search.indexOf(x) >= 0; });
       });
       var off = o.offset || 0;
       return { rows: list.slice(off, off + (o.limit || 20)), total: list.length, from: "json" };
@@ -701,6 +701,8 @@
     var p = ["select=" + AUD_SEL, "removed_on=is.null", "order=published_on.desc.nullslast,number.desc", "limit=" + (o.limit || 20), "offset=" + (o.offset || 0)];
     if (o.kind && o.kind !== "all") p.push("kind=eq." + encodeURIComponent(o.kind));
     if (o.org) p.push("org_node=eq." + encodeURIComponent(o.org));
+    // Entidad exacta tal como la escribe la OCPR (p. ej., «MUNICIPIO DE PONCE», en la ficha de cada alcalde)
+    if (o.entity) p.push("entity=eq." + encodeURIComponent(o.entity));
     var w = regFold(o.q).split(" ").filter(Boolean);
     if (w.length) p.push("and=(" + w.map(function (x) { return "search.ilike.*" + encodeURIComponent(x) + "*"; }).join(",") + ")");
     return fetchImpl(CONFIG.url + "/rest/v1/audit_reports?" + p.join("&"), { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } })

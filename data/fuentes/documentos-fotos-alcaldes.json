@@ -1,0 +1,127 @@
+{
+ "fuente": "Foto del alcalde publicada en el sitio oficial de su municipio (lista revisada en data/fuentes/alcaldes-sitios.json)",
+ "consultado": "2026-12-10",
+ "nota": "Una fila por municipio. Una foto guardada no se reemplaza: si el sitio cambia de foto, se informa para revisarla.",
+ "documentos": [
+  {
+   "persona": "Eric Bachier Román",
+   "municipio": "Arroyo",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://static.wixstatic.com/media/ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png",
+   "archivo": "ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png",
+   "ruta": "personas/alcaldes/arroyo-4e4e2650.png",
+   "sha256": "4e4e26508d24f14f3fdc7845976109008027a785475677641ae450aeb782d0c4",
+   "bytes": 1621801,
+   "perfil": "https://www.arroyopr.gov/alcalde"
+  },
+  {
+   "persona": "Ramón Luis Rivera Cruz",
+   "municipio": "Bayamón",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://www.municipiodebayamon.com/wp-content/uploads/2019/04/tapmTtYe.jpg",
+   "archivo": "tapmTtYe.jpg",
+   "ruta": "personas/alcaldes/bayamon-c16e9b46.jpg",
+   "sha256": "c16e9b46ab27a7dc86252e347c30fcbd831a65e40f36146761b34d9d026cfe60",
+   "bytes": 7538,
+   "perfil": "https://www.municipiodebayamon.com/administracion/administracion-municipal/"
+  },
+  {
+   "persona": "William Miranda Torres",
+   "municipio": "Caguas",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://caguas.gov.pr/wp-content/uploads/2019/04/willie-200x300.jpg",
+   "archivo": "willie-200x300.jpg",
+   "ruta": "personas/alcaldes/caguas-16df82f5.jpg",
+   "sha256": "16df82f5a228cbdcaa8ab66049cb063e7e70f4582cff69a09a1d73914f29ed6d",
+   "bytes": 16037,
+   "perfil": "https://caguas.gov.pr/hon-william-e-miranda-torres-alcalde/"
+  },
+  {
+   "persona": "Lornna Soto Villanueva",
+   "municipio": "Canóvanas",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://canovanas.pr/wp-content/uploads/2025/06/Lornna-Soto-oficial.webp",
+   "archivo": "Lornna-Soto-oficial.webp",
+   "ruta": "personas/alcaldes/canovanas-b6af95df.webp",
+   "sha256": "b6af95df8b6a64749e7943c82e7d142875cacdd971bac1e1ad81ab5c7da353db",
+   "bytes": 11838,
+   "perfil": "https://canovanas.pr/biografia-alcaldesa/"
+  },
+  {
+   "persona": "José Carlos Aponte Dalmau",
+   "municipio": "Carolina",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1.png",
+   "archivo": "FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1.png",
+   "ruta": "personas/alcaldes/carolina-8eb9f2d1.png",
+   "sha256": "8eb9f2d127ad3e41921585d8facaf7c0f449eebec704b09b7d02a8e97eade1fc",
+   "bytes": 1293964,
+   "perfil": "https://www.municipiocarolina.com/"
+  },
+  {
+   "persona": "Edward O'Neill",
+   "municipio": "Guaynabo",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://www.guaynabocity.gov.pr/wp-content/uploads/2024/03/Captura-de-Pantalla-2024-03-14-a-las-4.01.12-a.-m-1.jpg",
+   "archivo": "Captura-de-Pantalla-2024-03-14-a-las-4.01.12-a.-m-1.jpg",
+   "ruta": "personas/alcaldes/guaynabo-a03fcff3.jpg",
+   "sha256": "a03fcff3544aa3008d1e4898f621e6581f409a6d26fdff732f50d30214732cb6",
+   "bytes": 361593,
+   "perfil": "https://www.guaynabocity.gov.pr/oficina-del-alcalde/"
+  },
+  {
+   "persona": "Fabián Arroyo Rodríguez",
+   "municipio": "Lares",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://lares.pr.gov/wp-content/uploads/Foto-Fabian-Arroyo-Alcalde-1-e1719354220424.webp",
+   "archivo": "Foto-Fabian-Arroyo-Alcalde-1-e1719354220424.webp",
+   "ruta": "personas/alcaldes/lares-8c2925df.webp",
+   "sha256": "8c2925df1b11062f7d3fc0e8031895de41aa8bf19fa7667753dabdd10df4b3b7",
+   "bytes": 19052,
+   "perfil": "https://lares.pr.gov/alcalde"
+  },
+  {
+   "persona": "José Sánchez",
+   "municipio": "Manatí",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://static.wixstatic.com/media/53ba95_9a3bd22caee944e781a8e2c1323b539c~mv2.jpg",
+   "archivo": "53ba95_9a3bd22caee944e781a8e2c1323b539c~mv2.jpg",
+   "ruta": "personas/alcaldes/manati-da7f11ce.jpg",
+   "sha256": "da7f11cedc66bb6df0db1f33f3de0c8835733a0be432110a56a120969a89b864",
+   "bytes": 2737486,
+   "perfil": "https://www.manati.pr/alcaldemanati"
+  },
+  {
+   "persona": "Orlando Ortiz Chevres",
+   "municipio": "Naranjito",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://municipiodenaranjito.com/wp-content/uploads/2022/03/honalcaldenaranjitopr.jpg",
+   "archivo": "honalcaldenaranjitopr.jpg",
+   "ruta": "personas/alcaldes/naranjito-379b1de6.jpg",
+   "sha256": "379b1de666b5a43a0db35bdb2a7c96d0a165876190201bda259bd67c09568329",
+   "bytes": 145174,
+   "perfil": "https://municipiodenaranjito.com/alcalde/"
+  },
+  {
+   "persona": "Karilyn Bonilla Colón",
+   "municipio": "Salinas",
+   "cuerpo": "mayor",
+   "tipo": "photo",
+   "url": "https://static.wixstatic.com/media/0761f4_d44284c3ea394464a7b94da957c14bbc~mv2.jpg",
+   "archivo": "0761f4_d44284c3ea394464a7b94da957c14bbc~mv2.jpg",
+   "ruta": "personas/alcaldes/salinas-ca162037.jpg",
+   "sha256": "ca16203782368ef479fb7f30e094a47810dbc21a2ef13bd4e206f94cfa4db59b",
+   "bytes": 656608,
+   "perfil": "https://www.municipiosalinas.com/alcaldesa"
+  }
+ ]
+}

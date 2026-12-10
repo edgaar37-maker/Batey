@@ -1,0 +1,15 @@
+/* Ficha de cada alcalde: mismo diseño que las demás fichas (.sen-*); aquí solo lo propio */
+.sen-card > .af-jump { grid-column: 2; margin: 0; }
+@media (max-width: 640px) { .sen-card > .af-jump { grid-column: 1 / -1; } }
+.af-lnk { font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--rule2); text-underline-offset: 2px; cursor: pointer; }
+.af-lnk:hover, .af-lnk:focus-visible { color: var(--link); text-decoration-color: currentColor; }
+.af-el { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.af-el th, .af-el td { padding: 7px 8px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: baseline; }
+.af-el th:first-child { text-align: left; font-weight: 400; }
+.af-el thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.af-el .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.af-el small { color: var(--muted); }
+.af-el .af-win th, .af-el .af-win td { font-weight: 600; }
+.af-el .sen-st { margin-left: 6px; }
+.af-el tfoot th, .af-el tfoot td { color: var(--ink2); border-bottom: 0; }
+.alcf .oaud > h3 { display: none; }

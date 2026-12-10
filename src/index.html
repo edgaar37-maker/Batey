@@ -426,6 +426,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 .masthead .acctbtn { display: none !important; }
 /*@incluir pantallas/cuenta.css*/
 /*@incluir pantallas/fichas.css*/
+/*@incluir pantallas/ficha-alcalde.css*/
 .hxname .lnk { font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--rule2); }
 /*@incluir pantallas/repertorio.css*/
 /*@incluir pantallas/buscar.css*/
@@ -888,6 +889,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   //@incluir pantallas/ficha-legislador.js
   //@incluir pantallas/ficha-gobernante.js
   //@incluir pantallas/ficha-comisionado.js
+  //@incluir pantallas/ficha-alcalde.js
   //@incluir pantallas/repertorio.js
   //@incluir pantallas/buscar.js
   // Pestañas inferiores: Gobierno, Estructura (organigrama y economía) y El Batey
@@ -905,7 +907,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
   window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : null); if (k) setTab(k, false); });
   // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.
-  (window.BATEY_READY || Promise.resolve()).then(init, init).then(function () { SEN.fromHash() || GOVF.fromHash() || RCF.fromHash() || FUE.fromHash(); });
+  (window.BATEY_READY || Promise.resolve()).then(init, init).then(function () { SEN.fromHash() || GOVF.fromHash() || RCF.fromHash() || ALCF.fromHash() || FUE.fromHash(); });
 })();
 </script>
 

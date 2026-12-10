@@ -1,0 +1,55 @@
+{
+ "nota": "Revisado a mano (10 dic. 2026) a partir de alcaldes-descubrimiento.json: el sitio de cada municipio, la página donde publica a su alcalde y la foto oficial que aparece en ella (se comprobó a la vista que es un retrato de esa persona). Solo se añade un municipio cuando se comprueba; los que faltan quedan sin foto. Lo usa scripts/alcaldes_perfiles.py.",
+ "municipios": {
+  "Arroyo": {
+   "sitio": "https://www.arroyopr.gov/",
+   "perfil": "https://www.arroyopr.gov/alcalde",
+   "foto": "https://static.wixstatic.com/media/ac31ac_46a43ae13f5f44a9b8cef9da67f2550e~mv2.png"
+  },
+  "Bayamón": {
+   "sitio": "https://www.municipiodebayamon.com/",
+   "perfil": "https://www.municipiodebayamon.com/administracion/administracion-municipal/",
+   "foto": "https://www.municipiodebayamon.com/wp-content/uploads/2019/04/tapmTtYe.jpg"
+  },
+  "Caguas": {
+   "sitio": "https://caguas.gov.pr/",
+   "perfil": "https://caguas.gov.pr/hon-william-e-miranda-torres-alcalde/",
+   "foto": "https://caguas.gov.pr/wp-content/uploads/2019/04/willie-200x300.jpg"
+  },
+  "Canóvanas": {
+   "sitio": "https://canovanas.pr/",
+   "perfil": "https://canovanas.pr/biografia-alcaldesa/",
+   "foto": "https://canovanas.pr/wp-content/uploads/2025/06/Lornna-Soto-oficial.webp"
+  },
+  "Carolina": {
+   "sitio": "https://www.municipiocarolina.com/",
+   "perfil": "https://www.municipiocarolina.com/",
+   "foto": "https://www.municipiocarolina.com/wp-content/uploads/2025/10/FOTO-OFICIAL-ALCALDE-CORREGIDA-2013-scaled-1.png"
+  },
+  "Guaynabo": {
+   "sitio": "https://www.guaynabocity.gov.pr/",
+   "perfil": "https://www.guaynabocity.gov.pr/oficina-del-alcalde/",
+   "foto": "https://www.guaynabocity.gov.pr/wp-content/uploads/2024/03/Captura-de-Pantalla-2024-03-14-a-las-4.01.12-a.-m-1.jpg"
+  },
+  "Lares": {
+   "sitio": "https://lares.pr.gov/",
+   "perfil": "https://lares.pr.gov/alcalde",
+   "foto": "https://lares.pr.gov/wp-content/uploads/Foto-Fabian-Arroyo-Alcalde-1-e1719354220424.webp"
+  },
+  "Manatí": {
+   "sitio": "https://www.manati.pr/",
+   "perfil": "https://www.manati.pr/alcaldemanati",
+   "foto": "https://static.wixstatic.com/media/53ba95_9a3bd22caee944e781a8e2c1323b539c~mv2.jpg"
+  },
+  "Naranjito": {
+   "sitio": "https://municipiodenaranjito.com/",
+   "perfil": "https://municipiodenaranjito.com/alcalde/",
+   "foto": "https://municipiodenaranjito.com/wp-content/uploads/2022/03/honalcaldenaranjitopr.jpg"
+  },
+  "Salinas": {
+   "sitio": "https://www.municipiosalinas.com/",
+   "perfil": "https://www.municipiosalinas.com/alcaldesa",
+   "foto": "https://static.wixstatic.com/media/0761f4_d44284c3ea394464a7b94da957c14bbc~mv2.jpg"
+  }
+ }
+}

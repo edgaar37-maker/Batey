@@ -1,0 +1,632 @@
+{
+ "fuente": "PR.gov – Directorio de Municipios (Puerto Rico Innovation and Technology Service)",
+ "url": "https://www.pr.gov/gobierno-2/directorio-municipios",
+ "consultado": "2026-12-10",
+ "nota": "Tal como lo publica cada página del directorio, con la fecha de «Última Actualización» de cada una. No nombra al alcalde ni da el sitio web del municipio. Leído con el navegador (pr.gov no responde desde la nube de desarrollo).",
+ "municipios": [
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/adjuntas",
+   "municipio": "Adjuntas",
+   "direccion_postal": null,
+   "telefono": "787-829-3310",
+   "fax": "787-829-0686",
+   "actualizado": "2022-06-10"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/aguada",
+   "municipio": "Aguada",
+   "direccion_postal": "P.O. Box 517 Aguada, P.R. 00602",
+   "telefono": "(787) 868-6400",
+   "fax": "(787) 868-4600",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/aguadilla",
+   "municipio": "Aguadilla",
+   "direccion_postal": "P.O. Box 1008 Aguadilla, P.R. 00605-1008",
+   "telefono": "(787) 882-5435",
+   "fax": "(787) 891-2744",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/aguas-buenas",
+   "municipio": "Aguas Buenas",
+   "direccion_postal": "P.O. Box 128 Aguas Buenas, P.R. 00703-0128",
+   "telefono": "(787) 732-8621",
+   "fax": "(787) 732-2344",
+   "actualizado": "2022-06-10"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/aibonito",
+   "municipio": "Aibonito",
+   "direccion_postal": "P.O. Box 2004 Aibonito, P.R. 00705-2004",
+   "telefono": "(787) 735-8181",
+   "fax": null,
+   "actualizado": "2023-12-13"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/anasco",
+   "municipio": "Añasco",
+   "direccion_postal": "P.O. Box 1385 Añasco, P.R. 00610",
+   "telefono": "(787) 826-3100",
+   "fax": "(787) 826-7000",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/arecibo",
+   "municipio": "Arecibo",
+   "direccion_postal": "P.O. Box 1086 Arecibo, P.R. 00613-1086",
+   "telefono": "(787) 878-4338",
+   "fax": "(787) 880-6022",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/arroyo",
+   "municipio": "Arroyo",
+   "direccion_postal": "P.O. Box 0477 Arroyo, P.R. 00714- 0477",
+   "telefono": "(787) 839-3500",
+   "fax": "(787) 839-3840",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/barceloneta",
+   "municipio": "Barceloneta",
+   "direccion_postal": "P.O. Box 2049 Barceloneta , P.R. 00617-2049",
+   "telefono": "(787) 846-3400",
+   "fax": "(787) 846-0089",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/barranquitas",
+   "municipio": "Barranquitas",
+   "direccion_postal": "Municipio de Baranquitas Apartado 250 Barranquitas, Puerto Rico 00794",
+   "telefono": "(787)857-3810; (787)857-4456",
+   "fax": null,
+   "actualizado": "2022-06-10"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/bayamon",
+   "municipio": "Bayamón",
+   "direccion_postal": "P.O. Box 1588 Bayamón, P.R. 00960",
+   "telefono": "(787) 780-5552",
+   "fax": "(787) 798-6485",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/cabo-rojo",
+   "municipio": "Cabo Rojo",
+   "direccion_postal": "P.O. Box 1308 Cabo Rojo, P.R. 00623",
+   "telefono": "(787) 851-1025",
+   "fax": "(787) 851-3388",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/caguas",
+   "municipio": "Caguas",
+   "direccion_postal": "P.O. Box 907 Caguas, P.R. 00726-0907",
+   "telefono": "(787) 743-3400 / 744-8833",
+   "fax": "(787) 746-6562",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/camuy",
+   "municipio": "Camuy",
+   "direccion_postal": "P.O. Box 539 Camuy, P.R. 00627-0539",
+   "telefono": "(787) 898-2160",
+   "fax": "(787) 898-0260",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/canovanas",
+   "municipio": "Canóvanas",
+   "direccion_postal": "P.O. Box 1612 Canóvanas, P.R. 00729-1612",
+   "telefono": "(787) 876-2328",
+   "fax": "(787) 256-7269",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/carolina",
+   "municipio": "Carolina",
+   "direccion_postal": "P.O. Box 8 Carolina, P.R. 00984-0008",
+   "telefono": "(787) 757-2626",
+   "fax": "(787) 750-5330",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/catano",
+   "municipio": "Cataño",
+   "direccion_postal": "P.O. Box 428 Cataño, P.R. 00963-0428",
+   "telefono": "(787) 788-0404",
+   "fax": "(787) 788-0830",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/cayey",
+   "municipio": "Cayey",
+   "direccion_postal": "P.O. Box 371330 Cayey, P.R. 0000737-1330",
+   "telefono": "(787) 738-3211",
+   "fax": "(787) 263-0945",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/ceiba",
+   "municipio": "Ceiba",
+   "direccion_postal": "P.O. Box 224 Ceiba, P.R. 00735-0224",
+   "telefono": "(787) 885-2180",
+   "fax": "(787) 885-5700 / 885-5157",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/ciales",
+   "municipio": "Ciales",
+   "direccion_postal": "P.O. Box 1408 Ciales, P.R. 00638-1408",
+   "telefono": "(787) 871-3500",
+   "fax": "(787) 871-3743",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/cidra",
+   "municipio": "Cidra",
+   "direccion_postal": "P.O. Box 729 Cidra, P.R. 00739-0729",
+   "telefono": "787-434-1400",
+   "fax": "(787) 739-5118",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/coamo",
+   "municipio": "Coamo",
+   "direccion_postal": "P.O. Box 1875 Coamo, P.R. 00769",
+   "telefono": "(787) 825-1150",
+   "fax": "(787) 825-6502",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/comerio",
+   "municipio": "Comerío",
+   "direccion_postal": "P.O. Box 1108 Comerío, P.R. 00782-1108",
+   "telefono": "(787) 875-3445",
+   "fax": "(787) 875-5372 / 875-0650",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/corozal",
+   "municipio": "Corozal",
+   "direccion_postal": "9 Calle Cervantes Corozal, P.R. 00783",
+   "telefono": "(787) 859-3060",
+   "fax": "(787) 859-2268",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/culebra",
+   "municipio": "Culebra",
+   "direccion_postal": "P.O. Box 7 Culebra, P.R. 00775-0189",
+   "telefono": "(787) 742-3521",
+   "fax": "(787) 742-0616",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/dorado",
+   "municipio": "Dorado",
+   "direccion_postal": "P.O. Box 588 Dorado, P.R. 00646-0588",
+   "telefono": "(787) 796-1230",
+   "fax": "(787) 796-3660",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/fajardo",
+   "municipio": "Fajardo",
+   "direccion_postal": "P.O. Box 865 Fajardo, P.R. 00738-0865",
+   "telefono": "(787) 863-4013",
+   "fax": "(787) 863-0793",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/florida",
+   "municipio": "Florida",
+   "direccion_postal": "P.O. Box 1168 Florida, P.R. 00650-1168",
+   "telefono": "(787) 822-2600",
+   "fax": "(787) 822-1524",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/guanica",
+   "municipio": "Guánica",
+   "direccion_postal": "P.O. Box 785 Guánica, P.R. 000653-0785",
+   "telefono": "(787) 821-2777, (787)821-2077, (787) 821-2109, (787) 821-1532",
+   "fax": "(787) 821-0092, (787) 821-1748",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/guayama",
+   "municipio": "Guayama",
+   "direccion_postal": "P.O. Box 360 Guayama, P.R. 00785-0360",
+   "telefono": null,
+   "fax": "(787) 864-5070",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/guayanilla",
+   "municipio": "Guayanilla",
+   "direccion_postal": "P.O. Box 560550 Guayanilla, P.R. 00656-0560",
+   "telefono": "(787) 835-2660 / 835-2360",
+   "fax": "(787) 835-3713",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/guaynabo",
+   "municipio": "Guaynabo",
+   "direccion_postal": "P.O. Box 7885 Guaynabo, P.R. 000970-7885",
+   "telefono": "(787) 720-4040",
+   "fax": "(787) 287-3010",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/gurabo",
+   "municipio": "Gurabo",
+   "direccion_postal": "P.O. Box 3020 Gurabo, P.R. 00778-3020",
+   "telefono": "(787) 712-1100",
+   "fax": "(787) 737-5250",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/hatillo",
+   "municipio": "Hatillo",
+   "direccion_postal": "P.O. Box 8 Hatillo, P.R. 00659-0008",
+   "telefono": "(787) 898-3835 / 898-3840",
+   "fax": "(787) 898-2295/ 898-5220",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/hormigueros",
+   "municipio": "Hormigueros",
+   "direccion_postal": "P.O. Box 97 Hormigueros, P.R. 00660-0097",
+   "telefono": "(787) 849-2515",
+   "fax": "(787) 849-1251 / 849-1251",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/humacao",
+   "municipio": "Humacao",
+   "direccion_postal": "P.O. Box 178 Humacao, P.R. 00792-0178",
+   "telefono": "(787) 852-3066 / 852-2000",
+   "fax": "(787) 850-6767",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/isabela",
+   "municipio": "Isabela",
+   "direccion_postal": "P.O. Box 507 Isabela, P.R. 00662-0507",
+   "telefono": "(787) 872-2100",
+   "fax": "(787) 830-8045",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/jayuya",
+   "municipio": "Jayuya",
+   "direccion_postal": "P.O. Box 488 Jayuya, P.R. 00664-0488",
+   "telefono": "(787) 828-0900",
+   "fax": "(787) 828-1033",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/juana-diaz",
+   "municipio": "Juana Díaz",
+   "direccion_postal": "P.O. Box 1409 Juana Díaz, P.R. 00795-1409",
+   "telefono": "(787) 837-2185",
+   "fax": "(787) 837-2420",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/juncos",
+   "municipio": "Juncos",
+   "direccion_postal": "P.O. Box 1706 Juncos, P.R. 00777-1708",
+   "telefono": "(787) 734-0335",
+   "fax": "(787) 734-6866",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/lajas",
+   "municipio": "Lajas",
+   "direccion_postal": "P.O. Box 910 Lajas, P.R. 00667-0910",
+   "telefono": "(787) 899-1450 / 899-1550 - 899-7000",
+   "fax": "(787) 899-4760 / 899-3333",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/lares",
+   "municipio": "Lares",
+   "direccion_postal": "P.O. Box 218 Lares, P.R. 00669-218",
+   "telefono": "(787) 897-2300",
+   "fax": "(787) 897-7510",
+   "actualizado": "2025-03-14"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/las-marias",
+   "municipio": "Las Marías",
+   "direccion_postal": "P.O. Box 366 Las Marías, P.R. 00670",
+   "telefono": "(787) 827-3220",
+   "fax": "(787) 827-2021",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/las-piedras",
+   "municipio": "Las Piedras",
+   "direccion_postal": "P.O. Box 00068 Las Piedras, P.R. 00771",
+   "telefono": "(787) 733-2160",
+   "fax": "(787) 733-0165",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/loiza",
+   "municipio": "Loiza",
+   "direccion_postal": "P.O. Box 508 Loiza, P.R. 00772-0508",
+   "telefono": "(787) 876-1040",
+   "fax": "(787) 256-2570",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/luquillo",
+   "municipio": "Luquillo",
+   "direccion_postal": "P.O. Box 1012 Luquillo, P.R. 00773-1012",
+   "telefono": "(787) 889-2525",
+   "fax": "(787) 889-8260",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/manati",
+   "municipio": "Manatí",
+   "direccion_postal": "10 Calle Quiñónez Manatí, P.R. 00674",
+   "telefono": "(787) 854-2024",
+   "fax": "(787) 854-2274",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/maricao",
+   "municipio": "Maricao",
+   "direccion_postal": "P.O. Box 0837 Maricao, P.R. 00606-0837",
+   "telefono": "(787) 838-2290 / 5382 / 2480",
+   "fax": "(787) 838-3084",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/maunabo",
+   "municipio": "Maunabo",
+   "direccion_postal": "P.O. Box 8 Maunabo, P.R . 00707-0008",
+   "telefono": "(787) 861-0825",
+   "fax": "(787) 861-1165 / 861-1124",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/mayaguez",
+   "municipio": "Mayagüez",
+   "direccion_postal": "P.O. Box 447 Mayagüez. P.R. 00681-0447",
+   "telefono": "(787) 834-8585",
+   "fax": "(787) 265-2270",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/moca",
+   "municipio": "Moca",
+   "direccion_postal": "P.O. Box 1571 Moca, P.R. 00676",
+   "telefono": "(787) 877-1280",
+   "fax": "(787) 877-3560",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/morovis",
+   "municipio": "Morovis",
+   "direccion_postal": "P.O. Box 655 Morovis, P.R. 00687-0655",
+   "telefono": "(787) 862-2155",
+   "fax": "(787) 862-2421",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/naguabo",
+   "municipio": "Naguabo",
+   "direccion_postal": "P.O. Box 40 Naguabo, P.R. 00718-0040",
+   "telefono": "(787) 874-2265",
+   "fax": "(787) 874-1144",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/naranjito",
+   "municipio": "Naranjito",
+   "direccion_postal": "P.O. Box 53 Naranjito, P.R. 00719-0053",
+   "telefono": "(787) 869-2200",
+   "fax": "(787) 869-8282",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/orocovis",
+   "municipio": "Orocovis",
+   "direccion_postal": "P.O. Box 2106 Orocovis, P.R. 00720",
+   "telefono": "(787) 867-5000",
+   "fax": "(787) 867-0455",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/patillas",
+   "municipio": "Patillas",
+   "direccion_postal": "P.O. Box 698 Patillas, P. R. 00723",
+   "telefono": "(787) 839-4120",
+   "fax": "(787) 271-4618",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/penuelas",
+   "municipio": "Peñuelas",
+   "direccion_postal": "P.O Box 10 Peñuelas, P.R. 00624",
+   "telefono": "(787) 836-1218",
+   "fax": "(787) 836-0103 / 836-1136",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/ponce",
+   "municipio": "Ponce",
+   "direccion_postal": "P.O. Box 1709 Ponce P.R. 00733-1709",
+   "telefono": "(787) 284-4141",
+   "fax": "(787) 259-1317",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/quebradillas",
+   "municipio": "Quebradillas",
+   "direccion_postal": "P.O. Box 1544 Quebradillas, P.R. 00678-1544",
+   "telefono": "(787) 895-1070",
+   "fax": "(787) 895-7924 / 895-7415",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/rincon",
+   "municipio": "Rincón",
+   "direccion_postal": "P.O. Box 97 Rincón, P.R. 00677-0097",
+   "telefono": "(787) 823-2180 / 823-2050 / 823-2010",
+   "fax": "(787) 823-3240",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/rio-grande",
+   "municipio": "Rio Grande",
+   "direccion_postal": "P.O. Box 847 Rio Grande, P.R. 00745",
+   "telefono": "(787) 887-2370",
+   "fax": "(787) 888-1515",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/sabana-grande",
+   "municipio": "Sabana Grande",
+   "direccion_postal": "P.O. Box 356 Sabana Grande, P.R. 00637-0356",
+   "telefono": "(787) 873-2060",
+   "fax": "(787) 873-2590",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/salinas",
+   "municipio": "Salinas",
+   "direccion_postal": "P.O. Box 1149 Salinas, P.R. 00751-1149",
+   "telefono": "(787) 824-3060",
+   "fax": "(787) 824-4792",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/san-german",
+   "municipio": "San Germán",
+   "direccion_postal": "P.O. Box 85 San Germán, P.R. 00683-0085",
+   "telefono": "(787) 892-3500",
+   "fax": "(787) 892-1114",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/san-juan",
+   "municipio": "San Juan",
+   "direccion_postal": "Municipio de San Juan PO BOX 70179, San Juan, PR 00936-8179",
+   "telefono": "787-480-2500",
+   "fax": "(787) 725-5674",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/san-lorenzo",
+   "municipio": "San Lorenzo",
+   "direccion_postal": "P.O. Box 1289 San Lorenzo, P.R. 00754-1289",
+   "telefono": "(787)-736-3511",
+   "fax": "(787) 736-2818",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/san-sebastian",
+   "municipio": "San Sebastián",
+   "direccion_postal": "P.O. Box 1603 San Sebastián, P.R. 00685",
+   "telefono": "(787) 896-1550",
+   "fax": "(787) 896-8363",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/santa-isabel",
+   "municipio": "Santa Isabel",
+   "direccion_postal": "P.O. Box 725 Santa Isabel, P.R. 00757",
+   "telefono": "(787) 845-4040",
+   "fax": "(787) 845-4244",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/toa-alta",
+   "municipio": "Toa Alta",
+   "direccion_postal": "P.O. Box 82 Toa Alta, P.R. 00954-0082",
+   "telefono": "(787) 870-2100",
+   "fax": "(787) 870-1631",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/toa-baja",
+   "municipio": "Toa Baja",
+   "direccion_postal": "P.O. Box 2359 Toa Baja, P.R. 00951-0082",
+   "telefono": "(787) 261-0202",
+   "fax": "(787) 261-7958",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/trujillo-alto",
+   "municipio": "Trujillo Alto",
+   "direccion_postal": "PO BOX 1869 TRUJILLO ALTO, PR 00977",
+   "telefono": "(787) 761-0172",
+   "fax": "(787) 292-4165",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/utuado",
+   "municipio": "Utuado",
+   "direccion_postal": "P.O. Box 190 Utuado, P.R. 00641",
+   "telefono": "(787) 894-3505",
+   "fax": "(787) 894-0920",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/vega-alta",
+   "municipio": "Vega Alta",
+   "direccion_postal": "P.O. Box 1390 Vega Alta, P.R. 00692-1390",
+   "telefono": "(787) 883-5900",
+   "fax": "(787) 883-7832",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/vega-baja",
+   "municipio": "Vega Baja",
+   "direccion_postal": "PO Box 4555 Vega Baja, P.R. 00693-4555",
+   "telefono": "(787) 855-2500 / 855-2515",
+   "fax": "(787) 855-3767",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/vieques",
+   "municipio": "Vieques",
+   "direccion_postal": "Calle Carlos Lebrum #449 Vieques, P.R. 00765",
+   "telefono": "(787) 741-5000",
+   "fax": "(787) 741-0565",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/villalba",
+   "municipio": "Villalba",
+   "direccion_postal": "P.O. Box 1506 Villalba, P.R. 00766-1506",
+   "telefono": "(787) 847-2500; 2240",
+   "fax": "(787) 847-1528",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/yabucoa",
+   "municipio": "Yabucoa",
+   "direccion_postal": "P.O. Box 97 Yabucoa, P.R. 00767-0097",
+   "telefono": "(787) 893-3000",
+   "fax": "(787) 893-8140",
+   "actualizado": "2022-05-31"
+  },
+  {
+   "pagina": "https://www.pr.gov/directorio-municipos/yauco",
+   "municipio": "Yauco",
+   "direccion_postal": "P.O. Box 01 Yauco, P.R. 00698-0001",
+   "telefono": "(787) 856-1345",
+   "fax": "(787) 856-1340",
+   "actualizado": "2022-05-31"
+  }
+ ]
+}

@@ -1,0 +1,1951 @@
+{
+ "consultado": "2026-12-10",
+ "nota": "Titular de cada entidad del organigrama con su fuente pública. «oficial»: documento del gobierno (SUTRA, sitio o comunicado de la entidad, OIG). «prensa»: noticia, solo enlace. Nunca se adivina: si no hay fuente, «titular» queda vacío. Estados: verificado, por_verificar (fuente vieja o solo prensa con dudas), discrepancia, sin_hallar, en_app.",
+ "resumen": {
+  "en_app": 4,
+  "verificado": 65,
+  "sin_hallar": 21,
+  "por_verificar": 17,
+  "discrepancia": 1
+ },
+ "titulares": [
+  {
+   "id": "sen",
+   "entidad": "Senado",
+   "titular": "Thomas Rivera Schatz",
+   "cargo": "Presidente del Senado",
+   "estado": "en_app",
+   "en_app": "Thomas Rivera Schatz",
+   "fuentes": [],
+   "nota": "Ya verificado en la app (fuente: Estructura del Gobierno y ficha existente)."
+  },
+  {
+   "id": "cam",
+   "entidad": "Cámara de Representantes",
+   "titular": "Carlos \"Johnny\" Méndez Núñez",
+   "cargo": "Presidente de la Cámara",
+   "estado": "en_app",
+   "en_app": "Carlos \"Johnny\" Méndez Núñez",
+   "fuentes": [],
+   "nota": "Ya verificado en la app (fuente: Estructura del Gobierno y ficha existente)."
+  },
+  {
+   "id": "contr",
+   "entidad": "Oficina del Contralor",
+   "titular": "Carmen A. Vega Fournier",
+   "cargo": "Contralora",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/158775",
+     "fecha": "2025-10-14",
+     "cita": "NM0304: Lcda. Carmen A. Vega Fournier como Contralora de Puerto Rico — Confirmado por Cámara",
+     "votos": {
+      "a_favor": 27,
+      "en_contra": 1,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "procciud",
+   "entidad": "Oficina del Procurador del Ciudadano (Ombudsman)",
+   "titular": "Edwin García Feliciano",
+   "cargo": "Procurador del Ciudadano (Ombudsman)",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/02/08/ombudsman-reclama-falta-de-respuesta-del-gobierno-a-gestiones-de-la-opc/",
+     "fecha": "2026-02-08",
+     "cita": "Procurador del Ciudadano: Edwin García Feliciano"
+    }
+   ]
+  },
+  {
+   "id": "sup",
+   "entidad": "Superintendencia del Capitolio",
+   "titular": null,
+   "cargo": "Superintendente",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "cdc",
+   "entidad": "Comisión de Derechos Civiles",
+   "titular": "Andrés L. Córdova Phelps",
+   "cargo": "Presidente",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "Comisión de Derechos Civiles, Informe Anual 2024-2025",
+     "url": "https://cdc.pr.gov/SalaPrensa/Documents/CDC-Informe%20Anual-2024-2025.pdf",
+     "fecha": "2025-06-30",
+     "cita": "Presidente: Lcdo. Andrés L. Córdova Phelps; Director Ejecutivo: Lcdo. Ever Padilla Ruiz"
+    }
+   ],
+   "nota": "Director ejecutivo: Ever Padilla Ruiz (misma fuente)."
+  },
+  {
+   "id": "osl",
+   "entidad": "Oficina de Servicios Legislativos",
+   "titular": null,
+   "cargo": "Director(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "gob",
+   "entidad": "Gobernador",
+   "titular": "Jenniffer González Colón",
+   "cargo": "Gobernadora",
+   "estado": "en_app",
+   "en_app": "Jenniffer González Colón",
+   "fuentes": [],
+   "nota": "Ya verificado en la app (fuente: Estructura del Gobierno y ficha existente)."
+  },
+  {
+   "id": "prits",
+   "entidad": "Puerto Rico Innovation and Technology Service (PRITS)",
+   "titular": "Poincaré Díaz Peña",
+   "cargo": "Principal Ejecutivo de Innovación e Información y director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/159501",
+     "fecha": "2026-01-12",
+     "cita": "NM0336: Poincaré Díaz Peña como Principal Ejecutivo de Innovación e Información del Gobierno de Puerto Rico y Director Ejecutivo del Puerto Rico Innovation and Technology Service (PRITS) — Confirmado por Senado",
+     "votos": {
+      "a_favor": 21,
+      "en_contra": 7,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ogp",
+   "entidad": "Oficina de Gerencia y Presupuesto",
+   "titular": "Orlando Rivera",
+   "cargo": "Director",
+   "estado": "por_verificar",
+   "en_app": "Orlando Rivera",
+   "fuentes": [],
+   "nota": "Dato de la app (ene. 2025) sin fuente nueva."
+  },
+  {
+   "id": "oech",
+   "entidad": "Oficina Estatal de Conservación Histórica",
+   "titular": "Carlos A. Rubio Cancela",
+   "cargo": "Director ejecutivo",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
+     "fecha": "2025-03-14",
+     "cita": "Carlos Rubio: director ejecutivo, Oficina Estatal de Conservación Histórica (continúa en el cargo)"
+    }
+   ],
+   "nota": "Fuente de 2025; falta una más reciente. El nombre completo sale del nombramiento NM0450 (junta del ICP) y se debe confirmar que es la misma persona."
+  },
+  {
+   "id": "ocs",
+   "entidad": "Oficina del Comisionado de Seguros",
+   "titular": "Suzette Del Valle Lecároz",
+   "cargo": "Comisionada de Seguros",
+   "estado": "verificado",
+   "en_app": "Alfredo Ocasio Pérez",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/157936",
+     "fecha": "2025-11-03",
+     "cita": "NM0230: Lcda. Suzette Del Valle Lecároz como Comisionada de Seguros de Puerto Rico — Confirmado por Senado",
+     "votos": {
+      "a_favor": 26,
+      "en_contra": 1,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    }
+   ],
+   "nota": "La app decía Alfredo Ocasio Pérez: su nombramiento (NM0128) fue retirado."
+  },
+  {
+   "id": "procpac",
+   "entidad": "Oficina del Procurador del Paciente",
+   "titular": null,
+   "cargo": "Procurador(a) del Paciente",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/160876",
+     "fecha": "2026-06-25",
+     "cita": "NM0396: Dra. Catherine Oliver Franco como Procuradora del Paciente — Nombramiento retirado por la Gobernadora"
+    }
+   ],
+   "nota": "El nombramiento de Catherine Oliver Franco (abr. 2026) fue retirado; no se halló titular."
+  },
+  {
+   "id": "procedad",
+   "entidad": "Oficina del Procurador de las Personas de Edad Avanzada",
+   "titular": "Yolanda Varela Rosa",
+   "cargo": "Procuradora de las Personas de Edad Avanzada",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153991",
+     "fecha": "2025-04-07",
+     "cita": "NM0066: Dra. Yolanda Varela Rosa como Procuradora de las Personas de Edad Avanzada — Confirmado por Senado",
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "pmujeres",
+   "entidad": "Oficina de la Procuradora de las Mujeres",
+   "titular": "Astrid Piñeiro Vázquez",
+   "cargo": "Procuradora de las Mujeres",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/154343",
+     "fecha": "2025-03-31",
+     "cita": "NM0095: Lcda. Astrid Piñeiro Vázquez, como Procuradora de la Mujer — Confirmado por Senado",
+     "votos": {
+      "a_favor": 25,
+      "en_contra": 2,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "defens",
+   "entidad": "Defensoría de las Personas con Impedimentos",
+   "titular": "Fernando L. Díaz Rivera",
+   "cargo": "Defensor de las Personas con Impedimentos",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/159603",
+     "fecha": "2026-01-26",
+     "cita": "NM0344: Sr. Femando L. Díaz Rivera como Defensor de las Personas con Impedimentos — Confirmado por Senado",
+     "votos": {
+      "a_favor": 27,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    }
+   ],
+   "nota": "SUTRA escribe «Femando»; se usa la ortografía corriente y se conserva la cita literal."
+  },
+  {
+   "id": "pveterano",
+   "entidad": "Oficina del Procurador del Veterano",
+   "titular": "Agustín Montañez Allman",
+   "cargo": "Procurador del Veterano",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/154092",
+     "fecha": "2025-03-06",
+     "cita": "NM0087: Lcdo. Agustín Montañez Allman, como Procurador del Veterano, para un nuevo término — Confirmado por Senado",
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ts",
+   "entidad": "Tribunal Supremo",
+   "titular": "Maite Oronoz Rodríguez",
+   "cargo": "Jueza presidenta",
+   "estado": "en_app",
+   "en_app": "Maite Oronoz Rodríguez",
+   "fuentes": [],
+   "nota": "Ya verificado en la app (fuente: Estructura del Gobierno y ficha existente)."
+  },
+  {
+   "id": "oat",
+   "entidad": "Oficina de Administración de Tribunales",
+   "titular": "Sigfrido Steidel Figueroa",
+   "cargo": "Director Administrativo de los Tribunales",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "Poder Judicial, OAJP-2025-137",
+     "url": "https://poderjudicial.pr/Documentos/OrdenAdministrativa/2025/OAJP-2025-137.pdf",
+     "fecha": "2025-11-12",
+     "cita": "Sigfrido Steidel Figueroa / Director Administrativo de los Tribunales"
+    }
+   ]
+  },
+  {
+   "id": "ta",
+   "entidad": "Tribunal de Apelaciones",
+   "titular": null,
+   "cargo": "—",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No tiene un titular propio publicado: lo administra el Tribunal Supremo."
+  },
+  {
+   "id": "tpi",
+   "entidad": "Tribunal de Primera Instancia",
+   "titular": null,
+   "cargo": "—",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No tiene un titular propio publicado: lo administra el Tribunal Supremo."
+  },
+  {
+   "id": "recdep",
+   "entidad": "Departamento de Recreación y Deportes",
+   "titular": "Héctor Vázquez Muñiz",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Héctor Vázquez Muñiz",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153084",
+     "fecha": "2025-02-10",
+     "cita": "NM0014: Sr. Héctor Vázquez Muñiz como Secretario del Departamento de Recreación y Deportes — Confirmado por Senado",
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "viv",
+   "entidad": "Departamento de la Vivienda",
+   "titular": "Luis Augusto Martínez Román",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Luis Augusto Martínez Román",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/160875",
+     "fecha": "2026-05-11",
+     "cita": "NM0395: Lcdo. Luis Augusto Martínez Román como Secretario del Departamento de la Vivienda de Puerto Rico — Confirmado por Senado",
+     "votos": {
+      "a_favor": 23,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "avp",
+   "entidad": "Administración de Vivienda Pública",
+   "titular": "Juan Antonio Rosario Hernández",
+   "cargo": "Administrador",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153669",
+     "fecha": "2025-02-20",
+     "cita": "NM0049: Sr. Juan Antonio Rosario Hernández como Administrador de la Administración de Vivienda Pública — Confirmado por Senado",
+     "votos": {
+      "a_favor": 25,
+      "en_contra": 2,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dtop",
+   "entidad": "Departamento de Transportación y Obras Públicas",
+   "titular": "Edwin González Montalvo",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Edwin González",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153074",
+     "fecha": "2025-02-03",
+     "cita": "NM0004: Dr. Edwin Edgardo González Montalvo como Secretario del Departamento de Transportación y Obras Públicas — Confirmado por Senado",
+     "votos": {
+      "a_favor": 27,
+      "en_contra": 1,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "cst",
+   "entidad": "Comisión para la Seguridad en el Tránsito",
+   "titular": "José «Memo» González Mercado",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/03/29/comision-para-la-seguridad-en-el-transito-reitera-su-compromiso-con-la-prevencion-de-incidentes-en-las-carreteras/",
+     "fecha": "2026-03-29",
+     "cita": "director ejecutivo de la Comisión para la Seguridad en el Tránsito (CST), José \"Memo\" González Mercado"
+    }
+   ]
+  },
+  {
+   "id": "act",
+   "entidad": "Autoridad de Carreteras y Transportación",
+   "titular": "Edwin González Montalvo",
+   "cargo": "Director ejecutivo",
+   "estado": "por_verificar",
+   "en_app": "Edwin González",
+   "fuentes": [],
+   "nota": "Dato de la app (ene. 2025) sin fuente nueva."
+  },
+  {
+   "id": "puertos",
+   "entidad": "Autoridad de los Puertos",
+   "titular": "Norberto Negrón Díaz",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": "Norberto Negrón",
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/05/26/inauguran-mejoras-en-el-muelle-panamericano-oeste/",
+     "fecha": "2026-05-26",
+     "cita": "director ejecutivo de la Autoridad de los Puertos, Norberto Negrón Díaz"
+    }
+   ]
+  },
+  {
+   "id": "ati",
+   "entidad": "Autoridad de Transporte Integrado de Puerto Rico",
+   "titular": "Josué Menéndez Agosto",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "NotiCel",
+     "url": "https://noticel.com/noticias/20260617/ati-presenta-asistente-virtual-impulsado-por-inteligencia-artificial/",
+     "fecha": "2026-06-17",
+     "cita": "Josué Menéndez Agosto, director ejecutivo de ATI"
+    }
+   ]
+  },
+  {
+   "id": "salud",
+   "entidad": "Departamento de Salud",
+   "titular": "Víctor Manuel Ramos Otero",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Víctor Ramos",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153080",
+     "fecha": "2025-03-31",
+     "cita": "NM0010: Dr. Víctor Manuel Ramos Otero como Secretario del Departamento de Salud — Confirmado por Senado",
+     "votos": {
+      "a_favor": 20,
+      "en_contra": 7,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "assmca",
+   "entidad": "Administración de Servicios de Salud Mental y Contra la Adicción",
+   "titular": "Catherine Oliver Franco",
+   "cargo": "Administradora",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/04/06/gobernadora-nombra-a-secretario-de-la-vivienda-procuradora-del-paciente-y-administradora-de-adsef/",
+     "fecha": "2026-04-06",
+     "cita": "Actualmente administra ASSMCA y seguirá en ese cargo hasta que el Senado evalúe su nombramiento"
+    }
+   ],
+   "nota": "Su nombramiento a Procuradora del Paciente fue retirado (NM0396); falta una fuente posterior."
+  },
+  {
+   "id": "asem",
+   "entidad": "Administración de Servicios Médicos de Puerto Rico",
+   "titular": "Regino Colón Alsina",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": "Regino Colón Arsina",
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/05/08/asem-defiende-presupuesto-de-2458-millones-ante-el-senado/",
+     "fecha": "2026-05-08",
+     "cita": "El director ejecutivo de ASEM es el doctor Regino Colón Alsina"
+    }
+   ],
+   "nota": "La app escribía «Arsina»; falta una fuente oficial para la ortografía."
+  },
+  {
+   "id": "cardio",
+   "entidad": "Corporación del Centro Cardiovascular de Puerto Rico y del Caribe",
+   "titular": "Patricia Saldaña Vincenti",
+   "cargo": "Directora ejecutiva",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "Departamento de Salud, comunicado",
+     "url": "https://www.salud.pr.gov/CMS/733",
+     "fecha": "2026-10-13",
+     "cita": "Licenciada Patricia Saldaña Vincenti, del Centro Cardiovascular de Puerto Rico y del Caribe"
+    }
+   ]
+  },
+  {
+   "id": "familia",
+   "entidad": "Departamento de la Familia",
+   "titular": "Suzanne Roig Fuertes",
+   "cargo": "Secretaria",
+   "estado": "verificado",
+   "en_app": "Suzanne Roig",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153073",
+     "fecha": "2025-02-10",
+     "cita": "NM0003: Sra. Suzanne Roig Fuertes como Secretaria del Departamento de la Familia — Confirmado por Senado",
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ],
+   "nota": "Renuncia anunciada, efectiva el 31 dic. 2026 (nota ya en la app)."
+  },
+  {
+   "id": "asume",
+   "entidad": "Administración para el Sustento de Menores",
+   "titular": "María del Mar Mateu Meléndez",
+   "cargo": "Administradora",
+   "estado": "verificado",
+   "en_app": "María del Mar Mateu",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153104",
+     "fecha": "2025-02-03",
+     "cita": "NM0031: Lcda. María del Mar Mateu Meléndez como Administradora de la Administración para el Sustento de Menores — Confirmado por Senado",
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "adfan",
+   "entidad": "Administración de Familias y Niños",
+   "titular": "Wilma Ivonne Ortiz Rivera",
+   "cargo": "Administradora",
+   "estado": "por_verificar",
+   "en_app": "Wilma Ivonne Ortiz Rivera",
+   "fuentes": [],
+   "nota": "Dato de la app (ene. 2025) sin fuente nueva."
+  },
+  {
+   "id": "adsef",
+   "entidad": "Administración de Desarrollo Socioeconómico de la Familia",
+   "titular": "Blanca M. Medina Díaz",
+   "cargo": "Administradora",
+   "estado": "verificado",
+   "en_app": "Ramón Burgos Bermúdez",
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/04/06/gobernadora-nombra-a-secretario-de-la-vivienda-procuradora-del-paciente-y-administradora-de-adsef/",
+     "fecha": "2026-04-06",
+     "cita": "Blanca M. Medina Díaz: administradora de ADSEF, por designación directa"
+    }
+   ],
+   "nota": "La app decía Ramón Burgos Bermúdez."
+  },
+  {
+   "id": "acuden",
+   "entidad": "Administración para el Cuido y Desarrollo Integral de la Niñez",
+   "titular": "Amy Vega Ojeda",
+   "cargo": "Administradora",
+   "estado": "por_verificar",
+   "en_app": "Amy Vega Ojeda",
+   "fuentes": [],
+   "nota": "Dato de la app (ene. 2025) sin fuente nueva."
+  },
+  {
+   "id": "educ",
+   "entidad": "Departamento de Educación",
+   "titular": "Eliezer Ramos Parés",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Eliezer Ramos Parés",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153079",
+     "fecha": "2025-02-03",
+     "cita": "NM0009: Lcdo. Eliezer Ramos Parés como Secretario del Departamento de Educación — Confirmado por Senado",
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "just",
+   "entidad": "Departamento de Justicia",
+   "titular": "Lourdes L. Gómez Torres",
+   "cargo": "Secretaria",
+   "estado": "verificado",
+   "en_app": "Lourdes L. Gómez Torres",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/156200",
+     "fecha": "2025-06-09",
+     "cita": "NM0175: Licenciada Lourdes Lynnette Gómez Torres como Secretaria del Departamento de Justicia de Puerto Rico — Confirmado por Senado",
+     "votos": {
+      "a_favor": 22,
+      "en_contra": 2,
+      "abstenidos": 0,
+      "ausentes": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "corr",
+   "entidad": "Departamento de Corrección y Rehabilitación",
+   "titular": "Julie O. Gómez Gómez",
+   "cargo": "Secretaria",
+   "estado": "verificado",
+   "en_app": "Julie O. Gómez Gómez",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/161721",
+     "fecha": "2026-08-24",
+     "cita": "NM0449: Lcda. Julie O. Gómez Gómez como Secretaria del Departamento de Corrección y Rehabilitación — Confirmado por Senado",
+     "votos": {
+      "a_favor": 24,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "jlbp",
+   "entidad": "Junta de Libertad bajo Palabra",
+   "titular": "Samuel A. Silva Rosas",
+   "cargo": "Presidente",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/161369",
+     "fecha": "2026-06-08",
+     "cita": "NM0420: Lcdo. Samuel A. Silva Rosas como Presidente de la Junta de Libertad Bajo Palabra — Confirmado por Senado",
+     "votos": {
+      "a_favor": 27,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "trab",
+   "entidad": "Departamento de Trabajo y Recursos Humanos",
+   "titular": "María del Pilar Vélez Casanova",
+   "cargo": "Secretaria",
+   "estado": "verificado",
+   "en_app": "María del Pilar Vélez Casanova",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/156205",
+     "fecha": "2025-06-09",
+     "cita": "NM0177: María del Pilar Vélez Casanova como Secretaria del Departamento del Trabajo y Recursos Humanos — Confirmado por Senado",
+     "votos": {
+      "a_favor": 22,
+      "en_contra": 2,
+      "abstenidos": 0,
+      "ausentes": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "arv",
+   "entidad": "Administración de Rehabilitación Vocacional",
+   "titular": "Rosa H. Lugo Cabán",
+   "cargo": "Administradora",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "ARV, comunicado de prensa",
+     "url": "https://docs.pr.gov/files/ARV/Comunicados%20de%20Prensa/Comunicado_ARV_invierte_$5_5_millones_para_brindar_la_primera_experiencia%2028jul26%20(002).pdf",
+     "fecha": "2026-07-28",
+     "cita": "La administradora de la ARV, Dra. Rosa H. Lugo Cabán"
+    }
+   ]
+  },
+  {
+   "id": "hac",
+   "entidad": "Departamento de Hacienda",
+   "titular": "Ángel L. Pantoja Rodríguez",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Ángel Pantoja",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153082",
+     "fecha": "2025-02-03",
+     "cita": "NM0012: Lcdo. Angel L. Pantoja Rodríguez como Secretario del Departamento de Hacienda — Confirmado por Senado",
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "estado",
+   "entidad": "Departamento de Estado",
+   "titular": "Rosachely Rivera Santana",
+   "cargo": "Secretaria",
+   "estado": "verificado",
+   "en_app": "Rosachely Rivera Santana",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/156201",
+     "fecha": "2025-06-30",
+     "cita": "NM0176: Rosachely Rivera Santana como Secretaria de Estado — Confirmado por Cámara",
+     "votos": {
+      "a_favor": 24,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "daco",
+   "entidad": "Departamento de Asuntos del Consumidor",
+   "titular": null,
+   "cargo": "Secretario(a)",
+   "estado": "discrepancia",
+   "en_app": "Erwin Álvarez Rodríguez (interino)",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/159500",
+     "fecha": "2026-01-12",
+     "cita": "NM0335: Lcdo. Hiram Torres Montalvo como Secretario del Departamento de Asuntos del Consumidor — Confirmado por Senado",
+     "votos": {
+      "a_favor": 21,
+      "en_contra": 7,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ],
+   "nota": "Discrepancia: la app dice «Erwin Álvarez Rodríguez (interino)», pero SUTRA tiene confirmado a Hiram Torres Montalvo (NM0335). Revisar a mano."
+  },
+  {
+   "id": "ddec",
+   "entidad": "Departamento de Desarrollo Económico y Comercio",
+   "titular": "Carlos J. Ríos Pierluisi",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Carlos J. Ríos Pierluisi",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/161504",
+     "fecha": "2026-06-22",
+     "cita": "NM0430: Lcdo. Carlos J. Ríos Pierluisi como Secretario del Departamento de Desarrollo Económico y Comercio — Confirmado por Senado",
+     "votos": {
+      "a_favor": 25,
+      "en_contra": 1,
+      "abstenidos": 0,
+      "ausentes": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jp",
+   "entidad": "Junta de Planificación",
+   "titular": "Héctor Morales",
+   "cargo": "Presidente",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/05/07/gobernadora-al-presidente-de-la-junta-de-planificacion-tiene-que-alinearse/",
+     "fecha": "2026-05-07",
+     "cita": "El presidente de la Junta de Planificación es Héctor Morales"
+    }
+   ],
+   "nota": "Falta el nombre completo en una fuente oficial."
+  },
+  {
+   "id": "roosevelt",
+   "entidad": "Autoridad para el Redesarrollo de los Terrenos y Facilidades de la Estación Naval Roosevelt Roads",
+   "titular": "Carlos J. Ríos Pierluisi",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/07/29/marina-de-ee-uu-transfiere-tres-parcelas-adicionales-para-el-redesarrollo-de-roosevelt-roads/",
+     "fecha": "2026-07-29",
+     "cita": "director ejecutivo de la Autoridad para el Redesarrollo Local de Roosevelt Roads (LRA), Carlos J. Ríos Pierluisi"
+    }
+   ],
+   "nota": "También es secretario del DDEC."
+  },
+  {
+   "id": "pridco",
+   "entidad": "Compañía de Fomento Industrial",
+   "titular": "Roberto Lefranc Fortuño",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": "Eric Santiago Justiniano",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/157933",
+     "fecha": "2025-08-28",
+     "cita": "NM0227: Sr. Roberto Lefranc Fortuño como Director Ejecutivo de la Compañía de Fomento Industrial — Confirmado por Senado",
+     "votos": {
+      "a_favor": 20,
+      "en_contra": 3,
+      "abstenidos": 0,
+      "ausentes": 5
+     }
+    }
+   ],
+   "nota": "La app decía Eric Santiago Justiniano (NM0011, ene. 2025)."
+  },
+  {
+   "id": "agric",
+   "entidad": "Departamento de Agricultura",
+   "titular": "Irving Yoel Rodríguez Torres",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Irving Yoel Rodríguez Torres",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/159467",
+     "fecha": "2026-01-12",
+     "cita": "NM0333: Agr. Irving Yoel Rodríguez Torres como Secretario del Departamento de Agricultura de Puerto Rico — Confirmado por Senado",
+     "votos": {
+      "a_favor": 0,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "adea",
+   "entidad": "Administración para el Desarrollo de Empresas Agropecuarias",
+   "titular": null,
+   "cargo": "Administrador(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "csa",
+   "entidad": "Corporación de Seguros Agrícolas",
+   "titular": null,
+   "cargo": "Director(a) ejecutivo(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "OIG, OIG-E-27-001",
+     "url": "https://docs.pr.gov/files/OIG/Informes/2026-2027/Intervencion%20y%20Examenes/Ex%C3%A1menes/Informe%20de%20Examen%20OIG-E-27-001%20Corporaci%C3%B3n%20de%20Seguros%20Agr%C3%ADcolas.pdf",
+     "fecha": "2026-08-17",
+     "cita": "«Director Ejecutivo de la CSA» (sin nombre)"
+    }
+   ],
+   "nota": "El informe de la OIG no da el nombre."
+  },
+  {
+   "id": "tierras",
+   "entidad": "Autoridad de Tierras",
+   "titular": "Helga Méndez Soto",
+   "cargo": "Directora ejecutiva",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "Senado, Petición 2026-0057",
+     "url": "https://senado.pr.gov/document_vault/peticiones/2026-0057.pdf",
+     "fecha": "2026-04-23",
+     "cita": "la Agro. Helga Méndez Soto (directora ejecutiva de la Autoridad de Tierras)"
+    }
+   ]
+  },
+  {
+   "id": "drna",
+   "entidad": "Departamento de Recursos Naturales y Ambientales",
+   "titular": "Waldemar Quiles Pérez",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Waldemar Quiles Pérez",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153094",
+     "fecha": "2025-03-06",
+     "cita": "NM0022: Sr. Waldemar Quiles Pérez como Secretario del Departamento de Recursos Naturales y Ambientales — Confirmado por Senado",
+     "votos": {
+      "a_favor": 19,
+      "en_contra": 9,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "dsp",
+   "entidad": "Departamento de Seguridad Pública",
+   "titular": "Arthur J. Garffer Croly",
+   "cargo": "Secretario",
+   "estado": "verificado",
+   "en_app": "Arturo Garffer",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153077",
+     "fecha": "2025-03-06",
+     "cita": "NM0007: Gen. Arthur Juluis Garffer Croly como Secretario del Departamento de Seguridad Pública — Confirmado por Senado",
+     "votos": {
+      "a_favor": 26,
+      "en_contra": 2,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ],
+   "nota": "La app escribe «Arturo Garffer»."
+  },
+  {
+   "id": "cdcoop",
+   "entidad": "Comisión de Desarrollo Cooperativo",
+   "titular": "Liza Alfaro Mercado",
+   "cargo": "Comisionada de Desarrollo Cooperativo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/154344",
+     "fecha": "2025-06-09",
+     "cita": "NM0096: Sra. Liza Alfaro Mercado, como Comisionada de Desarrollo Cooperativo — Confirmado por Senado",
+     "votos": {
+      "a_favor": 24,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "cossec",
+   "entidad": "Corporación Pública para la Supervisión y Seguro de Cooperativas (COSSEC)",
+   "titular": null,
+   "cargo": "Presidenta ejecutiva",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "OIG, OIG-IE-26-024",
+     "url": "https://docs.pr.gov/files/OIG/Informes/2025-2026/Intervencion%20y%20Examenes/Informes%20Especiales/Informe%20Especial%20OIG-IE-26-024%20COSSEC.pdf",
+     "fecha": "2026-06-30",
+     "cita": "«Presidenta Ejecutiva de COSSEC» (sin nombre)"
+    }
+   ],
+   "nota": "El informe de la OIG no da el nombre."
+  },
+  {
+   "id": "pRFAA",
+   "entidad": "Administración de Asuntos Federales de Puerto Rico",
+   "titular": "Gabriella Boffelli",
+   "cargo": "Directora ejecutiva",
+   "estado": "verificado",
+   "en_app": "Gabriella Boffelli",
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Primera Hora",
+     "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/directora-de-prfaa-detalla-preacuerdo-para-poner-fin-al-tranque-en-el-congreso-federal/",
+     "fecha": "2025-11-09",
+     "cita": "Gabriella Boffelli, directora ejecutiva de la Administración de Asuntos Federales de Puerto Rico (PRFAA)"
+    }
+   ]
+  },
+  {
+   "id": "cee",
+   "entidad": "Comisión Estatal de Elecciones",
+   "titular": "Jorge Rafael Rivera Rueda",
+   "cargo": "Presidente",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/154753",
+     "fecha": "2025-04-07",
+     "cita": "NM0108: Hon. Jorge Rafael Rivera Rueda como Presidente de la Comisión Estatal de Elecciones — Confirmado por Cámara",
+     "votos": {
+      "a_favor": 20,
+      "en_contra": 8,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "oatrh",
+   "entidad": "Oficina de Administración y Transformación de los Recursos Humanos (OATRH)",
+   "titular": "Facundo M. Di Mauro Vázquez",
+   "cargo": "Director",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153671",
+     "fecha": "2025-03-06",
+     "cita": "NM0050: Lcdo. Facundo M. Di Mauro Vázquez como Director de la Oficina de Administración y Transformación de los Recursos Humanos del Gobierno de Puerto Rico (OATRH) — Confirmado por Senado",
+     "votos": {
+      "a_favor": 28,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "oeg",
+   "entidad": "Oficina de Ética Gubernamental",
+   "titular": "Luis A. Pérez Vargas",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "OEG, Carta Circular 2025-01",
+     "url": "https://www.eticapr.com/images/documents/NuestraOficina/CartasCirculares/2025/CartaCircular2025-01.pdf",
+     "fecha": "2025-01",
+     "cita": "Luis A. Pérez Vargas, Director Ejecutivo"
+    }
+   ]
+  },
+  {
+   "id": "asg",
+   "entidad": "Administración de Servicios Generales",
+   "titular": "Karla Mercado",
+   "cargo": "Administradora",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/10/20/asg-defiende-subasta-de-transporte-escolar-ante-reclamos-por-contratos.md",
+     "fecha": "2026-10-20",
+     "cita": "La administradora de la Administración de Servicios Generales (ASG), Karla Mercado"
+    }
+   ],
+   "nota": "Falta el nombre completo en una fuente oficial."
+  },
+  {
+   "id": "jretiro",
+   "entidad": "Junta de Retiro del Gobierno de Puerto Rico",
+   "titular": "Arnaldo J. Ortiz Miranda",
+   "cargo": "Administrador de los Sistemas de Retiro",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "NotiCel",
+     "url": "https://noticel.com/ultima-hora/20250319/gobernadora-designa-a-arnaldo-ortiz-miranda-para-administrar-los-sistemas-de-retiro/",
+     "fecha": "2025-03-19",
+     "cita": "Administrador de los Sistemas de Retiro de los Empleados del Gobierno y la Judicatura"
+    }
+   ],
+   "nota": "Falta confirmar que el cargo equivale a director ejecutivo de la Junta de Retiro."
+  },
+  {
+   "id": "ocif",
+   "entidad": "Oficina del Comisionado de Instituciones Financieras",
+   "titular": "Mónica Rodríguez Villa",
+   "cargo": "Comisionada de Instituciones Financieras",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/156590",
+     "fecha": "2025-09-08",
+     "cita": "NM0214: Lcda. Mónica Rodríguez Villa como Comisionada de Instituciones Financieras — Confirmado por Senado",
+     "votos": {
+      "a_favor": 26,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fei",
+   "entidad": "Oficina del Panel sobre el Fiscal Especial Independiente",
+   "titular": "Ygrí Rivera",
+   "cargo": "Presidenta del Panel",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/07/21/ygri-rivera-desmiente-alegada-reunion-en-la-fortaleza-y-alegada-difusion-de-informacion-falaz/",
+     "fecha": "2026-07-21",
+     "cita": "Ygrí Rivera (presidenta de la OPFEI)"
+    }
+   ],
+   "nota": "Falta el nombre completo en una fuente oficial."
+  },
+  {
+   "id": "odsec",
+   "entidad": "Oficina para el Desarrollo Socioeconómico y Comunitario (ODSEC)",
+   "titular": "Keren Riquelme Cabrera",
+   "cargo": "Directora ejecutiva",
+   "estado": "verificado",
+   "en_app": "Astrid Piñeiro",
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/157934",
+     "fecha": "2025-08-28",
+     "cita": "NM0228: Dra. Keren Riquelme Cabrera como Directora Ejecutiva de la Oficina para el Desarrollo Socioeconómico y Comunitario — Confirmado por Senado",
+     "votos": {
+      "a_favor": 25,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 3
+     }
+    }
+   ],
+   "nota": "La app decía Astrid Piñeiro, que pasó a ser Procuradora de las Mujeres (NM0095)."
+  },
+  {
+   "id": "ocelec",
+   "entidad": "Oficina del Contralor Electoral",
+   "titular": "Walter Vélez",
+   "cargo": "Contralor Electoral",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "El Nuevo Día",
+     "url": "https://www.elnuevodia.com/noticias/politica/notas/auditorias-del-contralor-electoral-815580-en-multas-relacionadas-a-campanas-del-2024/",
+     "fecha": "2026-08-19",
+     "cita": "Walter Vélez, contralor electoral"
+    }
+   ],
+   "nota": "Falta el nombre completo en una fuente oficial."
+  },
+  {
+   "id": "comind",
+   "entidad": "Comisión Industrial",
+   "titular": null,
+   "cargo": "Presidente(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/161127",
+     "fecha": "2026-05-14",
+     "cita": "NM0404: Lcda. Ana Marie Cruz Rodríguez como Comisionada de la Comisión Industrial de Puerto Rico — Confirmado por Senado",
+     "votos": {
+      "a_favor": 25,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 3
+     }
+    }
+   ],
+   "nota": "SUTRA tiene confirmados varios comisionados en 2026; no se identificó quién preside."
+  },
+  {
+   "id": "cipa",
+   "entidad": "Comisión de Investigación, Procesamiento y Apelación",
+   "titular": null,
+   "cargo": "Presidente(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "casp",
+   "entidad": "Comisión Apelativa del Servicio Público",
+   "titular": "Daniel E. Iturregui Pérez",
+   "cargo": "Comisionado y Presidente",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/157983",
+     "fecha": "2025-11-03",
+     "cita": "NM0266: Lcdo. Daniel E. Iturregui Pérez como Comisionado y Presidente de la Comisión Apelativa del Servicio Público, por un término de diez años — Confirmado por Senado",
+     "votos": {
+      "a_favor": 25,
+      "en_contra": 1,
+      "abstenidos": 1,
+      "ausentes": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "oig",
+   "entidad": "Oficina del Inspector General de Puerto Rico",
+   "titular": "Ivelisse Torres Rivera",
+   "cargo": "Inspectora General",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "OIG, Plan Estratégico 2026-2029",
+     "url": "https://docs.pr.gov/files/OIG/Sobre%20Nosotros/Plan%20Estrat%C3%A9gico/Plan%20Estrat%C3%A9gico%20Oficina%20del%20Inspector%20General%20de%20Puerto%20Rico%202026-2029.pdf",
+     "fecha": null,
+     "cita": "Ivelisse Torres Rivera … Inspectora General"
+    }
+   ]
+  },
+  {
+   "id": "inst",
+   "entidad": "Instituto de Estadísticas",
+   "titular": null,
+   "cargo": "Director(a) ejecutivo(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "Instituto de Estadísticas",
+     "url": "https://www.estadisticas.pr.gov/en-us/blogposts/nombran-nuevo-director-ejecutivo-del-instituto-de-estadisticas",
+     "fecha": "2025-12-29",
+     "cita": "Anuncio «Nombran nuevo director ejecutivo»; el nombre está en el PDF adjunto"
+    }
+   ],
+   "nota": "El nombre está en el PDF del anuncio: leerlo desde GitHub."
+  },
+  {
+   "id": "gn",
+   "entidad": "Guardia Nacional de Puerto Rico",
+   "titular": "Carlos José Rivera Román",
+   "cargo": "Ayudante General",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/156376",
+     "fecha": "2025-06-23",
+     "cita": "NM0199: Cnel. Carlos José Rivera Román como Ayudante General del Gobierno de Puerto Rico — Confirmado por Senado",
+     "votos": {
+      "a_favor": 26,
+      "en_contra": 2,
+      "abstenidos": 0,
+      "ausentes": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "jrt",
+   "entidad": "Junta de Relaciones del Trabajo",
+   "titular": null,
+   "cargo": "Presidente(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "juegos",
+   "entidad": "Comisión de Juegos del Gobierno de Puerto Rico",
+   "titular": "Juan Carlos Santaella Marchán",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/154220",
+     "fecha": "2025-03-31",
+     "cita": "NM0092: Licenciado Juan Carlos Santaella Marchán como Director Ejecutivo de la Comisión de Juegos del Gobierno de Puerto Rico — Confirmado por Senado",
+     "votos": {
+      "a_favor": 27,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "icf",
+   "entidad": "Instituto de Ciencias Forenses",
+   "titular": "María S. Conte Miller",
+   "cargo": "Directora ejecutiva",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/157339",
+     "fecha": "2025-08-21",
+     "cita": "NM0220: Dra. María S. Conte Miller como Directora Ejecutiva del Instituto de Ciencias Forenses de Puerto Rico — Confirmado por Senado",
+     "votos": {
+      "a_favor": 24,
+      "en_contra": 1,
+      "abstenidos": 0,
+      "ausentes": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "jrsp",
+   "entidad": "Junta Reglamentadora de Servicio Público",
+   "titular": "Edison Avilés Deliz",
+   "cargo": "Presidente",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "SUTRA (nombramiento)",
+     "url": "https://sutra.oslpr.org/medidas/153891",
+     "fecha": "2025-02-20",
+     "cita": "NM0061: Lcdo. Edison Avilés Deliz como Presidente de la Junta Reglamentadora de Servicio Público de Puerto Rico, para un nuevo término — Confirmado por Senado",
+     "votos": {
+      "a_favor": 27,
+      "en_contra": 0,
+      "abstenidos": 0,
+      "ausentes": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "adt",
+   "entidad": "Administración de Terrenos",
+   "titular": "Irmaris Vicenty",
+   "cargo": "Directora ejecutiva",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "El Nuevo Día",
+     "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-anuncia-designacion-de-nueva-jefa-para-la-administracion-de-terrenos/",
+     "fecha": "2026-06-25",
+     "cita": "Irmaris Vicenty, directora ejecutiva de la Administración de Terrenos"
+    }
+   ],
+   "nota": "Falta el nombre completo en una fuente oficial."
+  },
+  {
+   "id": "artesmus",
+   "entidad": "Corporación de las Artes Musicales",
+   "titular": null,
+   "cargo": "Director(a) ejecutivo(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "Melissa Santana la dirigía desde 2022 y en 2025 pasó al ICP; no se halló a quien la dirige hoy."
+  },
+  {
+   "id": "conserv",
+   "entidad": "Corporación del Conservatorio de Música",
+   "titular": "Orlando Manuel Calzada de Delgado",
+   "cargo": "Rector",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
+     "fecha": "2025-03-14",
+     "cita": "Orlando Manuel Calzada de Delgado: rector, Conservatorio de Música (se recomienda su permanencia)"
+    }
+   ],
+   "nota": "Fuente de 2025 y era solo una recomendación."
+  },
+  {
+   "id": "eapd",
+   "entidad": "Corporación de la Escuela de Artes Plásticas y Diseño de Puerto Rico",
+   "titular": "Ileana Muñoz Landrón",
+   "cargo": "Rectora",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
+     "fecha": "2025-03-14",
+     "cita": "Ileana Muñoz Landrón: rectora, Escuela de Artes Plásticas y Diseño"
+    }
+   ],
+   "nota": "Fuente de 2025."
+  },
+  {
+   "id": "icp",
+   "entidad": "Instituto de Cultura Puertorriqueña",
+   "titular": "Melissa Santana",
+   "cargo": "Directora ejecutiva",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
+     "fecha": "2025-03-14",
+     "cita": "Melisa Santana: directora, Instituto de Cultura Puertorriqueña (ICP)"
+    }
+   ],
+   "nota": "Fuente de 2025; El Nuevo Día escribe «Melissa»."
+  },
+  {
+   "id": "bellas",
+   "entidad": "Corporación del Centro de Bellas Artes",
+   "titular": "Jetppeht Pérez de Corcho Morgado",
+   "cargo": "Gerente general",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
+     "fecha": "2025-03-14",
+     "cita": "Jetppeht Pérez de Corcho Morgado: gerente general, Corporación del Centro de Bellas Artes"
+    }
+   ],
+   "nota": "Fuente de 2025."
+  },
+  {
+   "id": "wipr",
+   "entidad": "Corporación de Puerto Rico para la Difusión Pública",
+   "titular": "Luis Rodríguez Díaz",
+   "cargo": "Presidente",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
+     "fecha": "2025-03-14",
+     "cita": "Luis Rodríguez Díaz: presidente, Corporación para la Difusión Pública (WIPR)"
+    }
+   ],
+   "nota": "Fuente de 2025."
+  },
+  {
+   "id": "cc",
+   "entidad": "Autoridad del Distrito del Centro de Convenciones de Puerto Rico",
+   "titular": "Verónica Ferraiuoli Hornedo",
+   "cargo": "Directora ejecutiva",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "El Nuevo Día",
+     "url": "https://www.elnuevodia.com/negocios/turismo/notas/veronica-ferraiuoli-tendra-doble-rol-bajo-la-admistracion-de-jenniffer-gonzalez/",
+     "fecha": "2025-01-16",
+     "cita": "La secretaria de Estado también será la directora ejecutiva de la Autoridad del Distrito de Convenciones"
+    },
+    {
+     "tipo": "prensa",
+     "origen": "El Nuevo Día",
+     "url": "https://elnuevodia.com/negocios/turismo/notas/distrito-de-convenciones-se-asigna-un-nuevo-nombre-harbor-district",
+     "fecha": "2026-10-22",
+     "cita": "Verónica Ferraiuoli presentó la nueva identidad de marca Harbor District"
+    }
+   ],
+   "nota": "La nota de 2026 no dice su cargo; su nombramiento a Estado se retiró (NM0001)."
+  },
+  {
+   "id": "aafaf",
+   "entidad": "Autoridad de Asesoría Financiera y Agencia Fiscal (AAFAF)",
+   "titular": "Vicky González Vega",
+   "cargo": "Directora ejecutiva interina",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "AAFAF, comunicado de nombramientos",
+     "url": "https://docs.pr.gov/files/AAFAF/Press_Room/PRESS%20RELEASES/2026/CP-nombramientos-14-agosto-2026.pdf",
+     "fecha": "2026-08-14",
+     "cita": "Vicky González Vega: interim executive director, AAFAF"
+    }
+   ],
+   "nota": "Interina."
+  },
+  {
+   "id": "aapp",
+   "entidad": "Autoridad para las Alianzas Público Privadas (AAPP)",
+   "titular": "Josué Colón Ortiz",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": "Josué Colón Ortiz",
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://metro.pr/noticias/2026/11/26/josue-colon-asegura-que-3ppo-no-participara-en-proceso-de-transicion-de-luma",
+     "fecha": "2026-11-26",
+     "cita": "El director ejecutivo de la Autoridad para las Alianzas Público Privadas (AAPP), Josué Colón Ortiz"
+    }
+   ]
+  },
+  {
+   "id": "ases",
+   "entidad": "Administración de Seguros de Salud",
+   "titular": "Carlos A. Santiago Rosario",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "ASES, Orden Administrativa OA-2026-0002",
+     "url": "https://docs.pr.gov/files/ASES/Publicaciones/Ordenes%20Administrativas/ORDEN%20ADMINISTRATIVA%20ASES-OA-2026-0002-OE.pdf",
+     "fecha": "2026",
+     "cita": "Lcdo. Carlos A. Santiago Rosario … Director Ejecutivo"
+    }
+   ]
+  },
+  {
+   "id": "acaa",
+   "entidad": "Administración de Compensaciones por Accidentes de Automóviles",
+   "titular": "Wanda Ortega Álamo",
+   "cargo": "Directora ejecutiva",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "ACAA, comunicado de prensa",
+     "url": "https://docs.pr.gov/files/ACAA/Comunicados%20de%20Prensa/CP_ACAA%20ofrece%20estipendio%20de%20$3,150%20a%20estudiantes%20universitarios%20en%20su%20programa%20de%20internado%20de%20verano_2026.pdf",
+     "fecha": "2026-04-28",
+     "cita": "directora ejecutiva de la ACAA, Wanda Ortega Álamo"
+    }
+   ]
+  },
+  {
+   "id": "cfse",
+   "entidad": "Corporación del Fondo del Seguro del Estado",
+   "titular": "Enid Inalbis Ortiz Rodríguez",
+   "cargo": "Administradora",
+   "estado": "verificado",
+   "en_app": "Enid Inalbis Ortiz Rodríguez",
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/02/25/administradora-de-la-cfse-afirma-que-operaciones-del-fondo-no-se-afectan-por-caso-phoenix-fund/",
+     "fecha": "2026-02-25",
+     "cita": "La administradora de la CFSE es Enid Ortiz"
+    }
+   ]
+  },
+  {
+   "id": "upr",
+   "entidad": "Universidad de Puerto Rico",
+   "titular": "Zayira Jordán Conde",
+   "cargo": "Presidenta",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/03/27/presidenta-de-la-upr-defiende-destituciones-y-afirma-que-la-inaccion-no-es-una-opcion/",
+     "fecha": "2026-03-27",
+     "cita": "Presidenta de la UPR: Zayira Jordán Conde"
+    }
+   ]
+  },
+  {
+   "id": "cancer",
+   "entidad": "Centro de Cáncer de la Universidad de Puerto Rico",
+   "titular": "Luis J. Santos Reyes",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "oficial",
+     "origen": "Departamento de Salud, comunicado",
+     "url": "https://www.salud.pr.gov/CMS/733",
+     "fecha": "2026-10-13",
+     "cita": "Doctor Luis J. Santos Reyes, del Centro Comprensivo de Cáncer de Puerto Rico de la UPR"
+    }
+   ]
+  },
+  {
+   "id": "diabetes",
+   "entidad": "Centro de Investigaciones, Educación y Servicios Médicos para la Diabetes",
+   "titular": null,
+   "cargo": "Director(a) ejecutivo(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "aep",
+   "entidad": "Autoridad de Edificios Públicos",
+   "titular": "Félix Lasalle Toro",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": "Félix Lasalle Toro",
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "NotiCel",
+     "url": "https://noticel.com/noticias/20260716/invierten-2-3-millones-para-acondicionar-estacionamientos-en-escuelas-publicas-y-cuarteles/",
+     "fecha": "2026-07-16",
+     "cita": "Félix Laselle Toro, director ejecutivo de la Autoridad de Edificios Públicos"
+    }
+   ],
+   "nota": "La nota escribe «Laselle» y «Lasalle»; falta una fuente oficial."
+  },
+  {
+   "id": "afi",
+   "entidad": "Autoridad para el Financiamiento de la Infraestructura",
+   "titular": null,
+   "cargo": "Director(a) ejecutivo(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "El informe OIG-IE-27-005 no da el nombre."
+  },
+  {
+   "id": "afv",
+   "entidad": "Autoridad para el Financiamiento de la Vivienda",
+   "titular": "Ricardo Álvarez Barreto",
+   "cargo": "Director ejecutivo",
+   "estado": "por_verificar",
+   "en_app": "Ricardo Álvarez Barreto",
+   "fuentes": [],
+   "nota": "Dato de la app (ene. 2025) sin fuente nueva."
+  },
+  {
+   "id": "bde",
+   "entidad": "Banco de Desarrollo Económico para Puerto Rico",
+   "titular": "Josué E. Rivera Castro",
+   "cargo": "Presidente ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Primera Hora",
+     "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/secretario-de-agricultura-pasara-a-presidir-el-banco-de-desarrollo-economico/",
+     "fecha": "2025-10-31",
+     "cita": "Josué E. Rivera Castro, presidente ejecutivo del BDE"
+    }
+   ]
+  },
+  {
+   "id": "aee",
+   "entidad": "Autoridad de Energía Eléctrica",
+   "titular": "Fernando Osorio",
+   "cargo": "Director ejecutivo interino",
+   "estado": "por_verificar",
+   "en_app": "Mary Carmen Zapata Acosta",
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "Metro Puerto Rico",
+     "url": "https://www.metro.pr/noticias/2026/09/03/renuncia-la-directora-de-la-autoridad-de-energia-electrica-mary-zapata/",
+     "fecha": "2026-09-03",
+     "cita": "El ingeniero Fernando Osorio, director de operaciones de la AEE, fungirá como director interino"
+    }
+   ],
+   "nota": "La app decía Mary Carmen Zapata Acosta, que renunció el 2 sep. 2026. Falta confirmar si hay un nombramiento posterior."
+  },
+  {
+   "id": "aaa",
+   "entidad": "Autoridad de Acueductos y Alcantarillados",
+   "titular": "Luis González Delgado",
+   "cargo": "Presidente ejecutivo",
+   "estado": "por_verificar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "El Nuevo Día",
+     "url": "https://www.elnuevodia.com/noticias/locales/notas/se-acerca-la-salida-del-presidente-ejecutivo-de-la-aaa-aqui-los-nombres-que-suenan-para-sustituirlo/",
+     "fecha": "2026-09-04",
+     "cita": "Presidente ejecutivo: Luis González Delgado"
+    }
+   ],
+   "nota": "En sep. 2026 se informó de su posible salida; falta confirmarlo."
+  },
+  {
+   "id": "cantera",
+   "entidad": "Compañía para el Desarrollo Integral de la Península de Cantera",
+   "titular": null,
+   "cargo": "Director(a) ejecutivo(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "enlace",
+   "entidad": "Corporación del Proyecto ENLACE del Caño Martín Peña",
+   "titular": "Mario Núñez Mercado",
+   "cargo": "Director ejecutivo",
+   "estado": "verificado",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "NotiCel",
+     "url": "https://noticel.com/en/noticias/20260515/comienza-el-dragado-y-la-canalizacion-del-cano-martin-pena/",
+     "fecha": "2026-05-15",
+     "cita": "director ejecutivo de la Corporación del proyecto ENLACE del Caño Martín Peña"
+    }
+   ]
+  },
+  {
+   "id": "fgn",
+   "entidad": "Fideicomiso Institucional de la Guardia Nacional de Puerto Rico",
+   "titular": null,
+   "cargo": "—",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "afica",
+   "entidad": "AFICA",
+   "titular": null,
+   "cargo": "—",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "cofina",
+   "entidad": "Corporación del Fondo de Interés Apremiante de Puerto Rico (COFINA)",
+   "titular": null,
+   "cargo": "—",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "cofim",
+   "entidad": "Corporación de Financiamiento Municipal (COFIM)",
+   "titular": null,
+   "cargo": "—",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [],
+   "nota": "No se halló en fuentes públicas."
+  },
+  {
+   "id": "puertoponce",
+   "entidad": "Autoridad del Puerto de Ponce",
+   "titular": null,
+   "cargo": "Director(a) ejecutivo(a)",
+   "estado": "sin_hallar",
+   "en_app": null,
+   "fuentes": [
+    {
+     "tipo": "prensa",
+     "origen": "El Nuevo Día",
+     "url": "https://www.elnuevodia.com/negocios/turismo/notas/suspenden-al-director-ejecutivo-de-la-autoridad-del-puerto-de-ponce/",
+     "fecha": "2025-04-09",
+     "cita": "suspendió al director ejecutivo de la entidad, Héctor Agosto"
+    }
+   ],
+   "nota": "Su director fue suspendido en abr. 2025; no se halló quién la dirige hoy."
+  }
+ ]
+}

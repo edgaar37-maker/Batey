@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-09",
+ "consultado": "2026-12-10",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -17848,11 +17848,21 @@
    "producto": "indice-de-captacion-del-impuesto-sobre-ventas-y-uso-ivu",
    "fecha": null,
    "tipo": "estadistica",
-   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6954094903284c7bad2677b5_DH_Indice_Captacion_IVU_201605.zip",
-   "archivo": "DH_Indice_Captacion_IVU_201605.zip",
-   "ruta": "estadisticas/indice-de-captacion-del-impuesto-sobre-ventas-y-uso-ivu/dh_indice_captacion_ivu_201605.zip",
-   "sha256": "571b1497355ec7e4d966301d877d579e312a9156941c8274998064ce3ea54ed9",
-   "bytes": 1639261
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f4ecb7ec43a74fc5cb55_informe_captacion_ivu-16_mayo_2016_f.pdf",
+   "archivo": "informe_captacion_ivu-16_mayo_2016_f.pdf",
+   "ruta": "estadisticas/indice-de-captacion-del-impuesto-sobre-ventas-y-uso-ivu/informe_captacion_ivu-16_mayo_2016_f.pdf",
+   "sha256": "bd5d14bce0b57b48987adadadecb005d0b89a3156760cdafeb2898677896fe0d",
+   "bytes": 1087309
+  },
+  {
+   "producto": "indice-de-captacion-del-impuesto-sobre-ventas-y-uso-ivu",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16f4c7ccc1900066d402b9_presentacion_captacion.pdf",
+   "archivo": "presentacion_captacion.pdf",
+   "ruta": "estadisticas/indice-de-captacion-del-impuesto-sobre-ventas-y-uso-ivu/presentacion_captacion.pdf",
+   "sha256": "0d9f5209768fcb60c5b0bcf487bd91061ffa3337b92c081569479bfcdc9e34e1",
+   "bytes": 709591
   },
   {
    "producto": "indice-de-desarrollo-socioeconomico-por-municipio",
@@ -24063,6 +24073,16 @@
    "ruta": "estadisticas/informe-estadistico/911_informeestadistico_af2011-12.pdf",
    "sha256": "92f217b077e51b0e391f7160be4da32c0365f007bbe6c99bd5e989dcfe19bd7b",
    "bytes": 2757598
+  },
+  {
+   "producto": "informe-integrado-305-b-303-d-calidad-de-agua",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16ab687727c749fda0d907_2024-Puerto-Rico-305b-303d-Integrated-Report.pdf",
+   "archivo": "2024-Puerto-Rico-305b-303d-Integrated-Report.pdf",
+   "ruta": "estadisticas/informe-integrado-305-b-303-d-calidad-de-agua/2024-puerto-rico-305b-303d-integrated-report.pdf",
+   "sha256": "e3c429cff9e52ad950e71ffeaf03f381287353177f664fbd39af9c852a1df1b2",
+   "bytes": 6922912
   },
   {
    "producto": "informe-mensual-de-casos-en-programas-alternos-al-confinamiento-mensual-anual",
@@ -59555,6 +59575,16 @@
    "bytes": 70974
   },
   {
+   "producto": "quiebras",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1816f9ffdced9f4da7648a_USBC-BankruptcyFilings-2026-10.pdf",
+   "archivo": "USBC-BankruptcyFilings-2026-10.pdf",
+   "ruta": "estadisticas/quiebras/usbc-bankruptcyfilings-2026-10.pdf",
+   "sha256": "3a1d7248c0bebb14cc3bc370c674d7bcdb8a05a0170072a09e64277121d5b58e",
+   "bytes": 72016
+  },
+  {
    "producto": "quisqueya-en-borinquen-un-perfil-socioeconomico-de-la-poblacion-dominicana-en-puerto-rico",
    "fecha": null,
    "tipo": "estadistica",
@@ -61763,6 +61793,16 @@
    "ruta": "estadisticas/servicio-de-relevo-de-telecomunicaciones-trs/trs-3.pdf",
    "sha256": "1d132827fb72b8a8bdb26c4521745b0f63aa3e0e4680cde5a1648ba76142592a",
    "bytes": 230228
+  },
+  {
+   "producto": "servicio-universal",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12dfdd8185c666215158f3_Estadisticas_Trimestral_2019.pdf",
+   "archivo": "Estadisticas_Trimestral_2019.pdf",
+   "ruta": "estadisticas/servicio-universal/estadisticas_trimestral_2019.pdf",
+   "sha256": "4763bb539ab79adce9e97ba5a34e677217d9c0635ae93f9d1e725ec5e84a2a82",
+   "bytes": 1762703
   },
   {
    "producto": "servicio-universal",

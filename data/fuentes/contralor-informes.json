@@ -1,7 +1,7 @@
 {
  "fuente": "Oficina de la Contralora de Puerto Rico, Búsqueda de Informes de Auditoría / Investigaciones",
  "url": "https://iapconsulta.ocpr.gov.pr/",
- "consultado": "2026-12-09T12:06:14Z",
+ "consultado": "2026-12-10T12:14:49Z",
  "nota": "Cada informe de auditoría o de investigación que publica la OCPR, tal como lo muestra su búsqueda oficial: número, título, tipo, entidad, rama, fecha de publicación, periodo auditado y documento.",
  "inconsistencias": [
   {
@@ -74,6 +74,34 @@
   }
  ],
  "informes": [
+  {
+   "id": "286fd988-dcae-45b4-87ef-bd70897a330b",
+   "numero": "OC-27-45",
+   "titulo": "MUNICIPIO DE TOA ALTA",
+   "tipo": "INVESTIGACIONES",
+   "entidad": "MUNICIPIO DE TOA ALTA",
+   "rama": "MUNICIPIO",
+   "publicado": "2026-12-09",
+   "publicado_texto": "12/9/2026 12:00:00 AM",
+   "desde": "2019-01-01",
+   "hasta": "2025-06-30",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=286fd988-dcae-45b4-87ef-bd70897a330b&nombre=OC-27-45",
+   "primera_vez": "2026-12-10"
+  },
+  {
+   "id": "fc1e0c3e-0cc5-4c7f-9457-c5859c54d0cd",
+   "numero": "OC-27-44",
+   "titulo": "CONSORCIO DEL SUR - CONSUR CORP. AUDITORÍA DE DESEMPEÑO",
+   "tipo": "REGULAR",
+   "entidad": "CONSORCIO SUR-CENTRAL",
+   "rama": "MUNICIPIO",
+   "publicado": "2026-12-09",
+   "publicado_texto": "12/9/2026 12:00:00 AM",
+   "desde": "2022-06-06",
+   "hasta": "2024-12-31",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=fc1e0c3e-0cc5-4c7f-9457-c5859c54d0cd&nombre=OC-27-44",
+   "primera_vez": "2026-12-10"
+  },
   {
    "id": "6a2118a3-a8ed-47e5-b1ef-b4955c005a28",
    "numero": "OC-27-43",

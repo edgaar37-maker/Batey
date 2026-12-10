@@ -1,6 +1,6 @@
 {
  "fuente": "Oficina de la Contralora de Puerto Rico, Búsqueda de Informes de Auditoría / Investigaciones",
- "consultado": "2026-12-09T12:06:14Z",
+ "consultado": "2026-12-10T12:14:49Z",
  "nota": "PDF de cada informe publicado desde 2025-01-01, tal como lo publica la OCPR, con su huella SHA-256.",
  "documentos": [
   {
@@ -1564,6 +1564,28 @@
    "ruta": "contralor/oc-27-43.pdf",
    "sha256": "602f80fb524bae29e1fc92aa0c69679918ea499cb72002ec953d62c304629fa2",
    "bytes": 1155148
+  },
+  {
+   "informe": "OC-27-44",
+   "id": "fc1e0c3e-0cc5-4c7f-9457-c5859c54d0cd",
+   "entidad": "CONSORCIO SUR-CENTRAL",
+   "publicado": "2026-12-09",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=fc1e0c3e-0cc5-4c7f-9457-c5859c54d0cd&nombre=OC-27-44",
+   "archivo": "OC-27-44.pdf",
+   "ruta": "contralor/oc-27-44.pdf",
+   "sha256": "dbb205c41b4081840081d0ce38fafeb6d748bf1f415383296e169969db05c696",
+   "bytes": 3703174
+  },
+  {
+   "informe": "OC-27-45",
+   "id": "286fd988-dcae-45b4-87ef-bd70897a330b",
+   "entidad": "MUNICIPIO DE TOA ALTA",
+   "publicado": "2026-12-09",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=286fd988-dcae-45b4-87ef-bd70897a330b&nombre=OC-27-45",
+   "archivo": "OC-27-45.pdf",
+   "ruta": "contralor/oc-27-45.pdf",
+   "sha256": "a66c94739733c9d06d06887a29252c91e4755358d67b590231db3e4f53df36c5",
+   "bytes": 3624476
   }
  ]
 }

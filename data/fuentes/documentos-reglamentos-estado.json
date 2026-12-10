@@ -1,6 +1,6 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
- "consultado": "2026-12-09T12:02:15Z",
+ "consultado": "2026-12-10T12:08:33Z",
  "nota": "PDF de cada reglamento radicado desde 2025-01-01, tal como lo publica el registro oficial, con su huella SHA-256.",
  "documentos": [
   {
@@ -2378,6 +2378,94 @@
    "sha256": "c38b213b872b60d3d2d258cd5924e4d4369e6bce9edc48cd8cd4b5d62359f75b",
    "bytes": 6646565,
    "archivo": "9818.pdf"
+  },
+  {
+   "reglamento": "9819",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9819.pdf",
+   "archivo": "9819.pdf",
+   "ruta": "reglamentos/9819.pdf",
+   "sha256": "43c13ad2a3acc1b25c6b2eb7976d4abbfc51704b4e3ac2ecb7defe2ffe3a55da",
+   "bytes": 10739040
+  },
+  {
+   "reglamento": "9820",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9820.pdf",
+   "archivo": "9820.pdf",
+   "ruta": "reglamentos/9820.pdf",
+   "sha256": "0cbf219641defc731cdfc9bae3d4172e33511e06d578d482639913a05dfa389c",
+   "bytes": 20293955
+  },
+  {
+   "reglamento": "9821",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9821.pdf",
+   "archivo": "9821.pdf",
+   "ruta": "reglamentos/9821.pdf",
+   "sha256": "888cf2edc71c71fe0198ab17103bab0e547bacf68d665045440ede3b9cf1cf7a",
+   "bytes": 22603893
+  },
+  {
+   "reglamento": "9822",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9822.pdf",
+   "archivo": "9822.pdf",
+   "ruta": "reglamentos/9822.pdf",
+   "sha256": "523080f94c212a9209337949e434b2f0f8f5645d5913e2a1991c588519e3a5c6",
+   "bytes": 12618189
+  },
+  {
+   "reglamento": "9823",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9823.pdf",
+   "archivo": "9823.pdf",
+   "ruta": "reglamentos/9823.pdf",
+   "sha256": "56a622222f99cd8e058c2a5f6c0e20fe5400b0c9735b29f0af4e005c9aa7e5fb",
+   "bytes": 17104159
+  },
+  {
+   "reglamento": "9824",
+   "agencia": "Administración de Servicios Generales",
+   "radicado": "2026-12-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9824.pdf",
+   "archivo": "9824.pdf",
+   "ruta": "reglamentos/9824.pdf",
+   "sha256": "ac4769d486569636c0f2c94cd55fe8c18e39e77890a81eb0b33a0403d88cddae",
+   "bytes": 8305452
+  },
+  {
+   "reglamento": "9825",
+   "agencia": "Departamento de Transportación y Obras Públicas",
+   "radicado": "2026-12-07",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9825.pdf",
+   "archivo": "9825.pdf",
+   "ruta": "reglamentos/9825.pdf",
+   "sha256": "062067fce7d11cdb4b5d88390516fbaec4d3a16033774393a2d412863f1d6b81",
+   "bytes": 3424008
+  },
+  {
+   "reglamento": "9826",
+   "agencia": "Autoridad de Tierras de PR",
+   "radicado": "2026-12-08",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9826.pdf",
+   "archivo": "9826.pdf",
+   "ruta": "reglamentos/9826.pdf",
+   "sha256": "8f5ead49dd74c5ae8e9a52e76382daf9c2bad0399cc72e94edbe6ef6d997287f",
+   "bytes": 15377731
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-09T11:57:44Z",
+ "consultado": "2026-12-10T12:02:43Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -13835,7 +13835,7 @@
    "tipo": "Resolución Conjunta de la Cámara",
    "ficha_medida": "https://sutra.oslpr.org/medidas/162448",
    "radicada": "2026-09-29",
-   "titulo": "Para denominar con el nombre de José Antonio “El Olímpico” Valentín Méndez el complejo recreativo ubicado en el Municipio Autónomo de Manatí; ordenar la instalación, en dichas facilidades, de una tarja conmemorativa que reseñe la trayectoria deportiva del homenajeado; ordenar al Departamento de Recreación y Deportes y al Municipio Autónomo de Manatí realizar las gestiones necesarias para dar fiel cumplimiento a esta Resolución Conjunta; y para otros fines relacionados.",
+   "titulo": "Para denominar con el nombre de José Antonio “El Olímpico” Valentín Méndez el complejo recreativo ubicado en el Municipio Autónomo de Manatí; ordenar la instalación, en dichas facilidades, de una tarja conmemorativa que reseñe la trayectoria deportiva del homenajeado; ordenar al Municipio Autónomo de Manatí, titular de dichas facilidades, realizar las gestiones necesarias para dar fiel cumplimiento a esta Resolución Conjunta; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 24,
    "ultimo_evento": {
@@ -18161,10 +18161,10 @@
    "radicada": "2026-08-31",
    "titulo": "Para ordenar a la Comisión de Educación de la Cámara de Representantes de Puerto Rico realizar una investigación exhaustiva sobre las prácticas de las instituciones educativas privadas de Puerto Rico relacionadas con la preparación y requerimiento de listas de materiales escolares a sus estudiantes; el costo que dichas listas representa para los padres, madres y encargados; la naturaleza, cantidad y razonabilidad de los artículos requeridos; la exigencia de marcas comerciales específicas; la inclusión de productos de limpieza, higiene, oficina y otros artículos que puedan constituir gastos ordinarios de operación de la institución; los mecanismos existentes para informar previamente dichos costos a las familias; la reglamentación y fiscalización aplicable a estas prácticas; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-18"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-04"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-09-01",
@@ -19719,7 +19719,7 @@
    "tipo": "Proyecto de la Cámara",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161970",
    "radicada": "2026-08-19",
-   "titulo": "Para enmendar la Regla 37.2 de las Reglas de Procedimiento Civil para eliminar el inciso (q) y renumerar los incisos, (r ) y (s) como incisos (q) y (r), para enmendar la Regla 37.5 de las Reglas de Procedimiento Civil para eliminar el inciso (a) y renumerar los incisos (b) y (c) como incisos (a) y (b), y para enmendar la Regla 37.6 de las Reglas de Procedimiento Civil para disponer que la celebración de una conferencia para considerar la transacción del caso debe ser celebrada por un juez distinto al que habrá de celebrar el juicio en su fondo, y para otros fines relacionados.",
+   "titulo": "Para enmendar la Regla 37.2 de las Reglas de Procedimiento Civil de 2009 para eliminar el inciso (q) y renumerar los incisos (r) y (s) como incisos (q) y (r); enmendar la Regla 37.5 de las Reglas de Procedimiento Civil de 2009 para eliminar el inciso (a) y renumerar los incisos (b) y (c) como incisos (a) y (b); enmendar la Regla 37.6 de las Reglas de Procedimiento Civil de 2009 para disponer que el tribunal podrá ordenar, a solicitud conjunta de las partes, una conferencia sobre transacción que presidirá un juez o jueza de igual jerarquía, distinto de quien presidirá el juicio en su fondo; encomendar al Poder Judicial la reglamentación del procedimiento para asignar dichas conferencias; y para otros fines relacionados.",
    "administracion": "A-150",
    "eventos": 23,
    "ultimo_evento": {
@@ -19903,7 +19903,7 @@
    "tipo": "Proyecto de la Cámara",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161966",
    "radicada": "2026-08-19",
-   "titulo": "Para enmendar la Regla 60 de las Reglas de Procedimiento Civil de Puerto Rico de 2009, según enmendadas, a los fines de establecer que la devolución al remitente de una notificación-citación enviada por correo certificado, aun cuando contenga una marca o anotación postal de “Refused”, “Rechazada”, “No aceptada” o expresión análoga, no constituye diligenciamiento válido, no acredita que la parte demandada conoció la demanda o el señalamiento, no confiere jurisdicción sobre su persona y no podrá servir de fundamento para anotarle la rebeldía ni dictar sentencia en su contra; aclarar que ninguna presunción probatoria sobre el recibo de correspondencia podrá suplir el diligenciamiento requerido; disponer las alternativas procesales disponibles a la parte demandante, incluida la entrega personal, la conversión al procedimiento ordinario y, cuando proceda, el emplazamiento por edicto; salvaguardar el debido proceso de ley; y para otros fines relacionados.",
+   "titulo": "Para enmendar la Regla 60 de las Reglas de Procedimiento Civil de 2009, según enmendadas, a los fines de establecer que la devolución al remitente de una notificación-citación enviada por correo certificado, aun cuando contenga una marca o anotación postal de “Refused”, “Rechazada”, “No aceptada” o expresión análoga, no constituye diligenciamiento válido, no acredita que la parte demandada conoció la demanda o el señalamiento, no confiere jurisdicción sobre su persona y no podrá servir de fundamento para anotarle la rebeldía ni dictar sentencia en su contra; aclarar que ninguna presunción probatoria sobre el recibo de correspondencia podrá suplir el diligenciamiento requerido; disponer las alternativas procesales disponibles a la parte demandante, incluidos el reenvío por correo certificado a otra dirección de la parte demandada o la entrega personal, la conversión al procedimiento ordinario y, cuando proceda, el emplazamiento por edicto; salvaguardar el debido proceso de ley; y para otros fines relacionados.",
    "administracion": "A-146",
    "eventos": 23,
    "ultimo_evento": {
@@ -28164,7 +28164,7 @@
    "tipo": "Proyecto de la Cámara",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161446",
    "radicada": "2026-06-04",
-   "titulo": "Para enmendar el sub inciso (5) del inciso (C) de la Sección 5 de la Ley Núm. 221 de 15 de mayo de 1948, según enmendada, mejor conocida como “Ley de Juegos de Azar y Autorización de Máquinas Tragamonedas en los Casinos”, a los fines de aumentar la asignación de fondos recurrentes destinados a la celebración de eventos hípicos en Puerto Rico con el objetivo fomentar el turismo ecuestre e hípico; consolidar a Puerto Rico como sede de eventos hípicos de prestigio internacional; y para otros fines relacionados.",
+   "titulo": "Para enmendar el inciso (F)(2)(ii)(c) de la Sección 5 de la Ley Núm. 221 de 15 de mayo de 1948, según enmendada, mejor conocida como “Ley de Juegos de Azar y Autorización de Máquinas Tragamonedas en los Casinos”, a los fines de aumentar la asignación de fondos recurrentes destinados a la celebración de eventos hípicos en Puerto Rico con el objetivo de fomentar el turismo ecuestre e hípico; consolidar a Puerto Rico como sede de eventos hípicos de prestigio internacional; y para otros fines relacionados.",
    "administracion": "A-120",
    "eventos": 28,
    "ultimo_evento": {
@@ -29532,7 +29532,7 @@
    "tipo": "Resolución Conjunta de la Cámara",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161247",
    "radicada": "2026-05-14",
-   "titulo": "Para ordenar al Superintendente de la Policía de Puerto Rico a establecer un periodo de amnistía de sesenta (60) días para la entrega voluntaria de armas de fuego ilegales, legales, heredadas, pertenecientes a personas fallecidas, o con licencias vencidas; establecer mecanismos claros de recopilación, análisis y divulgación de datos que permitan medir su impacto real sobre la seguridad pública; disponer para la publicidad; presentación de informes; establecer que no se procesarán criminalmente a las personas que entreguen armas de fuego; y para otros fines relacionados.",
+   "titulo": "Para ordenar al Superintendente de la Policía de Puerto Rico a establecer un periodo de amnistía de sesenta (60) días para la entrega voluntaria de armas de fuego ilegales, legales, heredadas, pertenecientes a personas fallecidas, o con licencias vencidas; establecer mecanismos claros de recopilación, análisis y divulgación de datos que permitan medir su impacto real sobre la seguridad pública; disponer para la publicidad; requerir la presentación de informes; establecer que no se procesarán criminalmente a las personas que entreguen armas de fuego; establecer la responsabilidad investigativa coordinada del Instituto de Ciencias Forenses; proveer para que se puedan legalizar licencias vencidas o registrar armas legalmente obtenidas; disponer para la aprobación y/o enmiendas de reglamentos; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 24,
    "ultimo_evento": {
@@ -43922,7 +43922,7 @@
    "tipo": "Proyecto de la Cámara",
    "ficha_medida": "https://sutra.oslpr.org/medidas/160432",
    "radicada": "2026-02-10",
-   "titulo": "Para crear la \" Ley para la Regulación de la Elegibilidad Atlética Escolar Basada en la Madurez Biológica.\", a los fines de prohibir la reclasificación de estudiantes atletas con fines deportivos en Puerto Rico; establecer que la competencia se regirá por la edad cronológica y no por el grado escolar; prohibir el descenso de grado académico por motivaciones atléticas hasta el décimo grado; establecer la jurisdicción del Departamento de Recreación y Deportes; y para otros fines relacionados.”",
+   "titulo": "Para crear la “Ley para la Regulación de la Elegibilidad Atlética Escolar Basada en la Madurez Cronológica”, a los fines de prohibir la reclasificación de estudiantes atletas con fines deportivos en Puerto Rico; establecer que la competencia se regirá por la edad cronológica y no por el grado escolar; prohibir el descenso de grado académico por motivaciones atléticas; establecer la jurisdicción del Departamento de Recreación y Deportes; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 31,
    "ultimo_evento": {
@@ -63670,7 +63670,7 @@
    "tipo": "Proyecto de la Cámara",
    "ficha_medida": "https://sutra.oslpr.org/medidas/158715",
    "radicada": "2025-09-23",
-   "titulo": "Para enmendar los Artículos 1, 4 y 7 de la Ley 266-2004, según enmendada, a los fines de aclarar los días de la semana y el horario en que se pueden realizar excarcelaciones a las personas convictas por delitos de abuso sexual y abuso contra menores, establecer que el plazo de notificación será dentro de las veinticuatro (24) horas laborables de la excarcelación, ordenar agilizar los procesos a través del Sistema de Información de Justicia Criminal, realizar enmiendas técnicas al estatuto; establecer obligaciones adicionales para el Departamento de Justicia; y para otros fines relacionados.",
+   "titulo": "Para enmendar los Artículos 1, 4 y 7 de la Ley 266-2004, según enmendada, a los fines de establecer que el plazo de notificación de la excarcelación, de cambios de estatus y/o de información del ofensor será dentro del próximo día laborable, ordenar agilizar los procesos a través del Sistema de Información de Justicia Criminal, realizar enmiendas técnicas al estatuto; establecer obligaciones adicionales para el Departamento de Justicia; y para otros fines relacionados.",
    "administracion": "A-074",
    "eventos": 25,
    "ultimo_evento": {

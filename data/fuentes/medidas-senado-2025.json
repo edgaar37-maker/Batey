@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-09T11:56:35Z",
+ "consultado": "2026-12-10T12:00:33Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -767,6 +767,7 @@
    "sutra_id": "M-904",
    "pagina": "https://sutra.oslpr.org/legisladores/M-904",
    "medidas": [
+    163077,
     162906,
     162907,
     162908,
@@ -1274,6 +1275,9 @@
    "sutra_id": "M-895",
    "pagina": "https://sutra.oslpr.org/legisladores/M-895",
    "medidas": [
+    163079,
+    163080,
+    163081,
     162985,
     162904,
     162826,
@@ -1450,6 +1454,9 @@
    "sutra_id": "M-978",
    "pagina": "https://sutra.oslpr.org/legisladores/M-978",
    "medidas": [
+    163079,
+    163080,
+    163081,
     162904,
     162826,
     162827,
@@ -3193,6 +3200,7 @@
    "sutra_id": "M-914",
    "pagina": "https://sutra.oslpr.org/legisladores/M-914",
    "medidas": [
+    163078,
     163072,
     163073,
     163074,
@@ -6040,6 +6048,212 @@
   }
  ],
  "medidas": [
+  {
+   "sutra": 163077,
+   "codigo_sutra": "PS1660",
+   "medida": "P. del S. 1660",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163077",
+   "radicada": "2026-12-09",
+   "titulo": "Para añadir una nueva Sección 1023.08A al Subcapítulo C del Capítulo 2 del Subtítulo A; enmendar el apartado (a) de la Sección 1032.01 del Subcapítulo B del Capítulo 3 del Subtítulo A; y añadir disposiciones relacionadas con la certificación, elegibilidad, fiscalización y tratamiento contributivo de determinadas entidades conducto, incluyendo sociedades, sociedades especiales, corporaciones de individuos y compañías de responsabilidad limitada cuyos ingresos sean atribuibles a enfermeros elegibles; todo ello a la Ley Núm. 1-2011, según enmendada, conocida como “Código de Rentas Internas de Puerto Rico de 2011”, a los fines de establecer una tasa preferencial fija de contribución sobre ingresos de cinco porciento (5%) sobre el ingreso neto elegible generado por enfermeros residentes de Puerto Rico que presten servicios profesionales de enfermería como contratistas o subcontratistas independientes a facilidades de salud; establecer requisitos de elegibilidad y certificación ante el Departamento de Hacienda; establecer reglas especiales para entidades conducto y compañías de responsabilidad limitada; evitar la utilización abusiva de la clasificación de contratista independiente; facultar al Secretario de Hacienda para establecer procedimientos y requisitos administrativos; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-08"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Gregorio Matías Rosario",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-904",
+     "persona": "Gregorio Matías Rosario"
+    }
+   ]
+  },
+  {
+   "sutra": 163078,
+   "codigo_sutra": "PS1659",
+   "medida": "P. del S. 1659",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163078",
+   "radicada": "2026-12-09",
+   "titulo": "Para enmendar el Artículo 623 del Código de Enjuiciamiento Civil de Puerto Rico de 1933, según enmendado, a fin de requerir que la parte demandante notifique la presentación de determinadas demandas de desahucio a las agencias concernidas por correo certificado y correo electrónico, y disponer la habilitación de buzones electrónicos exclusivos para recibirlas.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-09"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Jamie Barlucea Rodríguez",
+     "cargo_sutra": "Senador Distrito V (Ponce), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-914",
+     "persona": "Jamie Barlucea Rodríguez"
+    }
+   ]
+  },
+  {
+   "sutra": 163081,
+   "codigo_sutra": "RS0695",
+   "medida": "R. del S. 695",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163081",
+   "radicada": "2026-12-08",
+   "titulo": "Para ordenar a la Comisión de Vivienda y Bienestar Social del Senado de Puerto Rico realizar una investigación exhaustiva sobre el manejo, administración, custodia, inventario, titularidad, arrendamiento, venta, segregación, transferencia y disposición de los terrenos y propiedades inmuebles bajo la titularidad, administración o control del Departamento de la Vivienda de Puerto Rico; examinar los procedimientos, controles internos y mecanismos de fiscalización utilizados por dicha agencia para garantizar la protección del patrimonio inmobiliario del gobierno; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-08"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Santiago Negrón",
+     "cargo_sutra": "Senador por Acumulación, PIP",
+     "camara": "senate",
+     "partido": "PIP",
+     "grupo": false,
+     "sutra_id": "M-895",
+     "persona": "María de L. Santiago Negrón"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Adrián González Costa",
+     "cargo_sutra": "Senador por Acumulación, PIP",
+     "camara": "senate",
+     "partido": "PIP",
+     "grupo": false,
+     "sutra_id": "M-978",
+     "persona": "Adrián González Costa"
+    }
+   ]
+  },
+  {
+   "sutra": 163080,
+   "codigo_sutra": "RCS0235",
+   "medida": "R. C. del S. 235",
+   "camara_origen": "senate",
+   "tipo": "Resolución Conjunta del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163080",
+   "radicada": "2026-12-08",
+   "titulo": "Para ordenarle al Registro de la Propiedad, a la Oficina de Inspección de Notarías (ODIN) y al Registro Demográfico, en colaboración con la Puerto Rico Innovation & Technology Service (PRITS), integrar, dentro de un término de un (1) año, sus bases de datos y plataformas cibernéticas a los fines de garantizar que quienes consulten al Registro de la Propiedad logren acceso a información relacionada y pertinente que obre en las bases de dato de ODIN y el Registro Demográfico.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-08"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Santiago Negrón",
+     "cargo_sutra": "Senador por Acumulación, PIP",
+     "camara": "senate",
+     "partido": "PIP",
+     "grupo": false,
+     "sutra_id": "M-895",
+     "persona": "María de L. Santiago Negrón"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Adrián González Costa",
+     "cargo_sutra": "Senador por Acumulación, PIP",
+     "camara": "senate",
+     "partido": "PIP",
+     "grupo": false,
+     "sutra_id": "M-978",
+     "persona": "Adrián González Costa"
+    }
+   ]
+  },
+  {
+   "sutra": 163079,
+   "codigo_sutra": "PS1658",
+   "medida": "P. del S. 1658",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163079",
+   "radicada": "2026-12-08",
+   "titulo": "Para derogar el Artículo 9-A de la Ley Núm. 35 de 14 de junio de 1969, según enmendada, conocida como “Ley para Venta de Parcelas a Usufructuarios u Ocupantes”, incorporado mediante la Ley Núm. 77 de 20 de junio de 1977, a los fines de eliminar la autorización general para transmitir títulos de propiedad mediante certificaciones administrativas expedidas por el Departamento de la Vivienda y restablecer la escritura pública como instrumento ordinario para formalizar dichas transmisiones; establecer un procedimiento de transición que proteja los derechos adquiridos y las solicitudes de titulación pendientes; garantizar el acceso gratuito o subsidiado a los servicios notariales para las familias de escasos y moderados recursos económicos; establecer mecanismos de fiscalización, autenticación y transparencia; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-08"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Santiago Negrón",
+     "cargo_sutra": "Senador por Acumulación, PIP",
+     "camara": "senate",
+     "partido": "PIP",
+     "grupo": false,
+     "sutra_id": "M-895",
+     "persona": "María de L. Santiago Negrón"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Adrián González Costa",
+     "cargo_sutra": "Senador por Acumulación, PIP",
+     "camara": "senate",
+     "partido": "PIP",
+     "grupo": false,
+     "sutra_id": "M-978",
+     "persona": "Adrián González Costa"
+    }
+   ]
+  },
   {
    "sutra": 163069,
    "codigo_sutra": "RKS0026",
@@ -13364,7 +13578,7 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/162646",
    "radicada": "2026-10-15",
-   "titulo": "Para enmendar los Artículos 1 y 4, añadir unos nuevos Artículos 5 y 6, reenumerar los actuales Artículos 5, 6, 7, 8 y 9 como los Artículos 7, 8, 9, 10 y 11, y enmendar el reenumerado Artículo 9 de la Ley 51-2022, según enmendada, conocida como “Ley para prohibir el expendio y utilización de plásticos de un solo uso en todo local comercial, de venta y distribución autorizada a realizar negocios conforme a las leyes del Estado Libre Asociado de Puerto Rico”, a los fines de extender hasta el 31 de diciembre de 2031 la moratoria a las prohibiciones y penalidades dispuestas en los Artículos 4 y 6, fijar su aplicación a partir del 1ro de enero de 2032 y establecer un periodo de transición escalonada en tres fases; restituir el periodo de avisos sin penalidad; disponer informes semestrales y un informe de preparación para la vigencia a la Asamblea Legislativa; autorizar diferimientos limitados por categoría de producto; actualizar el mandato de reglamentación; modificar el título de la Ley 51 2022; y para otros fines relacionados.",
+   "titulo": "Para enmendar los Artículos 1 y 4, añadir unos nuevos Artículos 5 y 6, reenumerar los actuales Artículos 5, 6, 7, 8 y 9 como los Artículos 7, 8, 9, 10 y 11, y enmendar el reenumerado Artículo 9 de la Ley 51-2022, según enmendada, conocida como “Ley para prohibir el expendio y utilización de plásticos de un solo uso en todo local comercial, de venta y distribución autorizada a realizar negocios conforme a las leyes del Estado Libre Asociado de Puerto Rico”, a los fines de extender hasta el 31 de diciembre de 2031 la moratoria a las prohibiciones y penalidades dispuestas en los Artículos 4 y 6, fijar su aplicación a partir del 1ro de enero de 2032 y establecer un periodo de transición escalonada en tres fases; restituir el periodo de avisos sin penalidad; disponer informes semestrales y un informe de preparación para la vigencia a la Asamblea Legislativa; autorizar diferimientos limitados por categoría de producto; actualizar el mandato de reglamentación; modificar el título de la Ley 51-2022; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 20,
    "ultimo_evento": {
@@ -21872,7 +22086,7 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161991",
    "radicada": "2026-08-20",
-   "titulo": "“Para enmendar las Secciones 8 y 9 de la Ley Núm. 139 de 26 de junio de 1968, según enmendada, conocida como “Ley de Beneficios por Incapacidad Temporal”; enmendar los Artículos 1 y 12 de la Ley Núm. 428 de 15 de mayo de 1950, según enmendada, conocida como “Ley del Seguro para Chóferes y Otros Empleados”, a los fines de consolidar y uniformar la fecha de radicación de las planillas relacionadas con las contribuciones sobre los salarios pagados a los empleados, en cumplimiento con lo dispuesto en el Artículo 33 de la Ley Núm. 65-2025; armonizar las disposiciones aplicables al pago de dichas contribuciones; y para otros fines relacionados.”",
+   "titulo": "Para enmendar las Secciones 8 y 9 de la Ley Núm. 139 de 26 de junio de 1968, según enmendada, conocida como “Ley de Beneficios por Incapacidad Temporal”; enmendar los Artículos 1 y 12 de la Ley Núm. 428 de 15 de mayo de 1950, según enmendada, a los fines de consolidar y uniformar la fecha de radicación de las planillas relacionadas con las contribuciones sobre los salarios pagados a los empleados, en cumplimiento con lo dispuesto en el Artículo 33 de la Ley Núm. 65-2025; armonizar las disposiciones aplicables al pago de dichas contribuciones; y para otros fines relacionados.",
    "administracion": "A-135",
    "eventos": 24,
    "ultimo_evento": {
@@ -29734,7 +29948,7 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161336",
    "radicada": "2026-05-26",
-   "titulo": "Para establecer la “Ley para la Aplicación Uniforme del Redondeo en Transacciones en Efectivo de Puerto Rico”; disponer la aplicación compulsoria del redondeo al múltiplo de cinco (5) centavos más cercano en pagos en efectivo; establecer su metodología uniforme; regular su aplicabilidad; garantizar la protección del consumidor; establecer deberes claros para los comerciantes; fijar penalidades; disponer el tratamiento contributivo del redondeo; facultar al Departamento de Asuntos del Consumidor y al Departamento de Hacienda a reglamentar, fiscalizar y auditar; y para otros fines relacionados.",
+   "titulo": "Para crear la “Ley para la Aplicación Uniforme del Redondeo en Transacciones en Efectivo de Puerto Rico”; disponer la aplicación compulsoria del redondeo al múltiplo de cinco (5) centavos más cercano en pagos en efectivo; establecer su metodología uniforme; regular su aplicabilidad; garantizar la protección del consumidor; establecer deberes claros para los comerciantes; fijar penalidades; disponer el tratamiento contributivo del redondeo; facultar al Departamento de Asuntos del Consumidor y al Departamento de Hacienda a reglamentar, fiscalizar y auditar; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 23,
    "ultimo_evento": {
@@ -32932,7 +33146,7 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161201",
    "radicada": "2026-05-11",
-   "titulo": "Para enmendar el inciso (a) del Artículo 1.55 y enmendar el inciso (d) del Artículo 3.11 de la Ley Núm. 22-2000, según enmendada, conocida como la “Ley de Vehículos y Transito de Puerto Rico”, a los fines de eliminar disposición que obliga a toda persona menor de dieciocho (18) años, pero mayor de 1dieciseis (16) años, contar con una licencia de aprendizaje durante seis (6) meses previos a tomar examen práctico para licencia de conducir en Puerto Rico; y para otros fines relacionados.",
+   "titulo": "Para enmendar los Artículos 1.55 y 3.11 de la Ley 22-2000, según enmendada, conocida como la “Ley de Vehículos y Tránsito de Puerto Rico”, a los fines de reducir de seis (6) meses a tres (3) meses el tiempo de espera para que una persona menor de dieciocho (18) años, pero mayor de dieciséis (16) años, con licencia de aprendizaje, pueda obtener el certificado de licencia de conducir; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 22,
    "ultimo_evento": {
@@ -50729,10 +50943,10 @@
    "radicada": "2026-01-30",
    "titulo": "Para enmendar el inciso (1) (a) y (b), inciso (2) (a), (b), (c) y (d), así como el inciso (3)(a), y añadir un inciso (4)(e), (f), (g) y (h) al Artículo 77 de la Ley Núm. 75 de 2 de julio de 1984, según enmendada, conocida como “Ley Notarial de Puerto Rico”, a los fines de establecer una estructura uniforme de honorarios notariales obligatorios; fijar tarifas mínimas; limitar la discreción en la negociación de honorarios notariales y requerir el pago inmediato de todos los aranceles y honorarios al momento de la autorización del instrumento público; para imponer penalidades por su incumplimiento; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 16,
+   "eventos": 17,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-09-10"
+    "evento": "Vista Pública: Audiencias 1",
+    "fecha": "2026-12-07"
    },
    "etapa": "aprobada_senado",
    "etapa_fecha": "2026-06-23",
@@ -59923,7 +60137,7 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/159657",
    "radicada": "2026-01-12",
-   "titulo": "Para derogar el Artículo 9 de la Ley Núm. 166-1995, según enmendada, conocida como “Ley del Programa de Desarrollo Artesanal” a los fines derogar su Junta Asesora; y para otros fines relacionados.",
+   "titulo": "Para enmendar los Artículos 3, 4, 5 y 8, derogar el Artículo 9, enmendar el Artículo 10 y renumerarlo como 9, renumerar los artículos 11 y 12 como 10 y 11, enmendar el Artículo 13 y renumerarlo como 12 y renumerar los artículos 14, 15, 16, 17 y 18 como 13, 14, 15, 16 y 17 de la Ley Núm. 166-1995, según enmendada, conocida como “Ley del Programa de Desarrollo Artesanal”, a los fines de derogar su Junta Asesora; y para otros fines relacionados.",
    "administracion": "A-093",
    "eventos": 24,
    "ultimo_evento": {

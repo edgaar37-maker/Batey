@@ -1,7 +1,7 @@
 {
  "fuente": "Cámara de Representantes de Puerto Rico — Calendario (camara.pr.gov)",
  "listado": "https://www.camara.pr.gov/wp-json/wp/v2/class",
- "consultado": "2026-12-08",
+ "consultado": "2026-12-10",
  "nota": "Cada evento es su página oficial (url): fecha, hora y representantes salen de ella; tipo, lugar y comisión, de la API pública del sitio. La Cámara los cambia; uno que desaparece del listado queda con estado «retirado». medidas sale del título del evento (titulo_sitio, p. ej. «PC1533,PC1306»).",
  "eventos": [
   {
@@ -18047,6 +18047,25 @@
    ],
    "titulo_sitio": "RC398",
    "modificado": "2026-12-07T13:44:47",
+   "estado": "programado"
+  },
+  {
+   "id": 100720,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100720",
+   "fecha": "2026-12-10",
+   "hora": "09:30",
+   "sesion": null,
+   "titulo": "Vista Pública, R. de la C. 1338",
+   "categoria": "Vista Pública",
+   "comision": "Jurídico",
+   "lugar": "Audiencias 6",
+   "encargado": null,
+   "descripcion": "Representantes: José J. Pérez Cordero, Wilson J. Román López, Axel «Chino» Roque Gracia, Félix Pacheco Burgos, Ángel Morey Noble, Gabriel Rodríguez Aguiló, Elinette González Aguayo, Joel I. Franqui Atiles, José 'Conny' Varela, Adriana Gutiérrez Colón, Lisie J. Burgos Muñiz.",
+   "medidas": [
+    "R. de la C. 1338"
+   ],
+   "titulo_sitio": "RC1338",
+   "modificado": "2026-12-09T13:40:02",
    "estado": "programado"
   }
  ]

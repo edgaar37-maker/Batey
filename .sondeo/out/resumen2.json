@@ -1,0 +1,395 @@
+{
+ "catalogo": {
+  "items": [
+   {
+    "name": "WEB_PUBLIC_BUD_DOCS_W_DRIVE",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/DOCS/list"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/DOCS/list",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/DOCS/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "WEB_PUBLIC_CONTRACTS",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/LIST/LIST"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/LIST/LIST",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/LIST/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "WEB_PUBLIC_DOCS_ENG",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/WEB_PUBLIC_DOCS_ENG/DOC_LIST"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/WEB_PUBLIC_DOCS_ENG/DOC_LIST",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/WEB_PUBLIC_DOCS_ENG/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "WEB_PUBLIC_DOCS_ESP",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/WEB_PUBLIC_DOCS_ESP/DOC_LIST"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/WEB_PUBLIC_DOCS_ESP/DOC_LIST",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/WEB_PUBLIC_DOCS_ESP/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "WEB_PUBLIC_NL_DOCS",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/WEB_PUBLIC_NL_DOCS/DOC_LIST"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/WEB_PUBLIC_NL_DOCS/DOC_LIST",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/WEB_PUBLIC_NL_DOCS/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "oracle.example.hr",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/hr/empinfo/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/hr/empinfo/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/hr/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "oracle.example.hr",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/hr/employees/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/hr/employees/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/hr/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "oracle.example.hr",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/hr/employeesfeed/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/hr/employeesfeed/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/hr/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "oracle.example.hr",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/hr/version/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/hr/version/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/hr/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "HTA_PROJECT_MASTER",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/hta_project_master/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/hta_project_master/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/hta_project_master/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "IMP_REPORT_TALLY",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/imp_report_tally/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/imp_report_tally/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/imp_report_tally/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "VIEW_BUD_REQUESTS_W_DRIVE_DOCS",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/view_bud_requests_w_drive_docs/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/view_bud_requests_w_drive_docs/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/view_bud_requests_w_drive_docs/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "VIEW_CONTRACTS",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/view_contracts/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/view_contracts/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/view_contracts/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "VIEW_NL_WEB",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/view_nl_web/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/view_nl_web/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/view_nl_web/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   },
+   {
+    "name": "VIEW_WEB_PUBLIC_DOCS_ENG",
+    "links": [
+     {
+      "rel": "describes",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/view_web_public_docs_eng/"
+     },
+     {
+      "rel": "canonical",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/view_web_public_docs_eng/",
+      "mediaType": "application/json"
+     },
+     {
+      "rel": "alternate",
+      "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/open-api-catalog/view_web_public_docs_eng/",
+      "mediaType": "application/openapi+json"
+     }
+    ]
+   }
+  ],
+  "hasMore": false,
+  "limit": 25,
+  "offset": 0,
+  "count": 15,
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/"
+   },
+   {
+    "rel": "first",
+    "href": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/metadata-catalog/"
+   }
+  ]
+ },
+ "WEB_PUBLIC_DOCS_ESP/DOC_LIST": {
+  "n": 6678,
+  "muestra": [
+   {
+    "documento": "JSAF - Carta - NEPR PREPA Zar Energía - Flujo de Generación",
+    "fecha": "2026-12-09",
+    "categoria": "Prensa y Correspondencia",
+    "tipo": "Cartas",
+    "descargar": "https://drive.google.com/file/d/1Z-NCqnfxNO6f1f85350TropFGSligG-6/view?usp=sharing"
+   },
+   {
+    "documento": "JSAF - Carta - Gobernadora y Legislatura - AEE AF27 Seguimiento a la presentación",
+    "fecha": "2026-12-08",
+    "categoria": "Prensa y Correspondencia",
+    "tipo": "Cartas",
+    "descargar": "https://drive.google.com/file/d/1Y_EIopZIf52ZH83VdmHLGRa7IYPU2cIY/view?usp=sharing"
+   },
+   {
+    "documento": "JSAF - Carta - Solicitud de AFICA Sección 207- LEAP Social Enterprise",
+    "fecha": "2026-12-07",
+    "categoria": "Prensa y Correspondencia",
+    "tipo": "Cartas",
+    "descargar": "https://drive.google.com/file/d/1hbBMK3WXGbUcJcvKjgu4EPZ-VUEmnVix/view?usp=sharing"
+   }
+  ]
+ },
+ "DOCS/list": {
+  "n": 4786,
+  "muestra": [
+   {
+    "fiscal year": "FY 2027",
+    "resolution": "Approved",
+    "date closed": "2026-12-03",
+    "entity": "Puerto Rico Department of Justice",
+    "category": "- Intra-governmental transfer<BR>",
+    "amount": 102019,
+    "request": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-37631_13348.pdf\">Download</a>",
+    "response": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+11-30-2026_13436.pdf\">Download</a>"
+   },
+   {
+    "fiscal year": "FY 2027",
+    "resolution": "Approved",
+    "date closed": "2026-12-03",
+    "entity": "Puerto Rico Labor Relations Board",
+    "category": "- Budget Reapportionments<BR>- New Object Allocation<BR>",
+    "amount": 6000,
+    "request": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-31471_13334.pdf\">Download</a>",
+    "response": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+11-30-2026_13445.pdf\">Download</a>"
+   },
+   {
+    "fiscal year": "FY 2027",
+    "resolution": "Approved",
+    "date closed": "2026-12-03",
+    "entity": "State Elections Commission",
+    "category": "- Budget Reapportionments<BR>",
+    "amount": 61751,
+    "request": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-19665_13280.pdf\">Download</a>",
+    "response": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+11-30-2026_13446.pdf\">Download</a>"
+   }
+  ]
+ },
+ "LIST/LIST": {
+  "n": 3215,
+  "muestra": [
+   {
+    "entity": "LUMA Energy Servco, LLC",
+    "counterpart": "Pro-Energy Supplies, Inc. (RFQ No. 62382)",
+    "amount": 176729.04,
+    "status": "Approved with Observations",
+    "completed": "2026-12-08",
+    "document": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8037_LUMAEnergyPro-EnergySuppliesInc.(RFQNo.62382)(December).pdf\">Download</a>"
+   },
+   {
+    "entity": "Genera PR, LLC",
+    "counterpart": "ARG Precision Corp. (Sole Source)",
+    "amount": 0,
+    "status": "Approved with Observations",
+    "completed": "2026-12-08",
+    "document": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8039_GeneraPR,LLCandARGPrecisionCorp.(SoleSource)(December2026).pdf\">Download</a>"
+   },
+   {
+    "entity": "Department of Education",
+    "counterpart": "JCM Holdings, Corp.",
+    "amount": 3789609,
+    "status": "Approved, Contingent",
+    "completed": "2026-12-08",
+    "document": "<a style=\"font-weight: bold;\" href=\"https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8040_PRDEandJCMHoldingsCorporation(December2026).pdf\">Download</a>"
+   }
+  ]
+ }
+}

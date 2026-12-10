@@ -225,7 +225,7 @@
     function openPlace(x) {
       setTab("gov");
       if (x.k === "rd" && ELEC.term !== "2025") ELEC.term = "2025";
-      ELEC.hover = -1; ELEC.sd = -1; ELEC.pin = -1;
+      ELEC.hover = -1; ELEC.sd = -1; ELEC.sd2 = -1; ELEC.pin = -1;
       if (x.k === "mu") ELEC.pin = x.i;
       else if (x.k === "sd") { ELEC.mode = "sen"; ELEC.sd = x.i; }
       else { ELEC.mode = "house"; D.map.munis.some(function (mu, i) { if ((mu.h || []).some(function (h) { return h[0] === x.d; })) { ELEC.pin = i; return true; } return false; }); }

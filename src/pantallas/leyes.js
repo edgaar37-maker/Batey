@@ -15,7 +15,7 @@
     // Cada nombre abre la ventana de su cuerpo con los datos de ese legislador; si no se reconoce, queda como texto
     function names(k, lbl, list, ch) { return '<details class="vgrp"><summary><i class="vsw vt-' + (k === "ab" ? "x" : k) + '"></i>' + esc(lbl) + ' <b>' + list.length + '</b></summary><ul class="lvn">' + list.map(function (m) { var who = legOf(ch, m.name); return '<li><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span>' + (who ? '<button type="button" class="lnk lvleg" data-lawleg="' + ch + '" data-name="' + esc(who.name) + '">' + esc(m.name) + '</button>' : '<b>' + esc(m.name) + '</b>') + '</li>'; }).join("") + '</ul></details>'; }
     function openLeg(ch, name, from) {
-      if (ELEC.term !== "2025") { ELEC.term = "2025"; ELEC.sd = -1; ELEC.hover = -1; ELEC.pin = -1; renderElec(); }
+      if (ELEC.term !== "2025") { ELEC.term = "2025"; ELEC.sd = -1; ELEC.sd2 = -1; ELEC.hover = -1; ELEC.pin = -1; renderElec(); }
       openHx(ch, from, { noAnim: true }); if (!HX) return;
       for (var i = 0; i < HX.data.items.length; i++) if (HX.data.items[i].m && HX.data.items[i].m.name === name) { hxSelect({ t: "m", k: i }); return; }
     }

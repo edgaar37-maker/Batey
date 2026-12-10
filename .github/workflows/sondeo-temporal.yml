@@ -1,0 +1,18 @@
+# Temporal: sondeo de la biblioteca de documentos de la Junta de Supervisión Fiscal. Se borra antes de la PR.
+name: Sondeo JSF (temporal)
+on:
+  push:
+    branches: [datos/junta-supervision]
+    paths: [.sondeo/*.py, .github/workflows/sondeo-temporal.yml]
+permissions:
+  contents: write
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .sondeo/jsf.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .sondeo/out && git commit -qm "Sondeo: JSF (temporal)" && git push || true

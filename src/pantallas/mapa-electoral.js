@@ -52,7 +52,59 @@
     svg.classList.toggle("has-hl", !!set);
     Array.prototype.forEach.call(ps, function (p) { p.classList.toggle("dim", !!set && !set[+p.dataset.i]); p.classList.toggle("pin", +p.dataset.i === ELEC.pin); });
     var idle = !html; if (idle && box.classList.contains("idle") && box.firstChild) { /* keep idle content as is */ } else { box.className = "einfo" + (idle ? " idle" : ""); var nh = html || elecIdle(); /* no rehacer el recuadro si no cambió: perdería el clic en sus enlaces */ if (box.__h !== nh || box.__f !== box.firstChild) { box.innerHTML = nh; box.__h = nh; box.__f = box.firstChild; } }
-    Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button, #elec .emap [data-sd]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd)); });
+    elecZoom(svg, zoomSet());
+  }
+  // ---------- acercamiento al distrito escogido ----------
+  // Senatoriales (o cuatrienio pasado): el distrito escogido en la leyenda, en su círculo o al tocar un municipio.
+  // Representativos: el distrito del municipio tocado; si no hay, el senatorial escogido en la leyenda.
+  function zoomSet() {
+    var G = D.map, set = null, region = ELEC.mode === "sen" || isOld();
+    if (!region && ELEC.pin >= 0) { var mu = G.munis[ELEC.pin]; set = {}; G.munis.forEach(function (o, k) { if (o.h.some(function (a) { return mu.h.some(function (b) { return b[0] === a[0]; }); })) set[k] = 1; }); }
+    else if (ELEC.sd >= 0) { var sd = G.order[ELEC.sd]; set = {}; G.munis.forEach(function (o, k) { if (areasOf(o).indexOf(sd) >= 0) set[k] = 1; }); }
+    return set;
+  }
+  function muBox(mu) {
+    if (!mu.__b) { var b = [1e9, 1e9, -1e9, -1e9], n = mu.d.match(/-?\d+(\.\d+)?/g) || []; for (var j = 0; j + 1 < n.length; j += 2) { var x = +n[j], y = +n[j + 1]; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; } mu.__b = b; }
+    return mu.__b;
+  }
+  function zoomBox(set, svg) {
+    var G = D.map, full = [0, 0, G.w, G.h]; if (!set) return full;
+    var b = [1e9, 1e9, -1e9, -1e9]; Object.keys(set).forEach(function (k) { var m = muBox(G.munis[+k]); b[0] = Math.min(b[0], m[0]); b[1] = Math.min(b[1], m[1]); b[2] = Math.max(b[2], m[2]); b[3] = Math.max(b[3], m[3]); });
+    if (b[0] > b[2]) return full;
+    // margen alrededor y nunca más de 4 aumentos. El mapa se hace más alto mientras está acercado
+    // (la isla es larga y un distrito es casi cuadrado): en el teléfono, bastante más.
+    var ar = (svg && svg.clientWidth || 800) < 600 ? 1.5 : 2.4, w = (b[2] - b[0]) * 1.25 + 14, h = (b[3] - b[1]) * 1.25 + 14;
+    w = Math.max(w, h * ar, G.w / 4); h = w / ar;
+    if (w >= G.w) return full;
+    var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, x = Math.min(Math.max(cx - w / 2, 0), G.w - w), y = h >= G.h ? cy - h / 2 : Math.min(Math.max(cy - h / 2, 0), G.h - h);
+    return [x, y, w, h];
+  }
+  function zoomApply(svg, v) {
+    var G = D.map, z = G.w / v[2], s = 1 / z, sb = 1 / Math.sqrt(z);
+    svg.setAttribute("viewBox", v.map(function (n) { return n.toFixed(2); }).join(" "));
+    svg.style.setProperty("--z", z.toFixed(4));
+    // las rayas y los puntos guardan su tamaño en pantalla; los círculos de cada distrito crecen un poco
+    Array.prototype.forEach.call(svg.querySelectorAll("pattern"), function (p) { p.setAttribute("patternTransform", (p.id === "edots" ? "" : "rotate(45) ") + "scale(" + s.toFixed(4) + ")"); });
+    Array.prototype.forEach.call(svg.querySelectorAll(".bd [data-sd]"), function (g) { g.setAttribute("transform", "translate(" + g.dataset.x + " " + g.dataset.y + ") scale(" + sb.toFixed(4) + ")"); });
+    svg.__vb = v;
+  }
+  function elecZoom(svg, set) {
+    var to = zoomBox(set, svg), from = svg.__vb, zoomed = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout");
+    if (rb) rb.hidden = !zoomed;
+    svg.classList.toggle("zoomed", zoomed);
+    if (svg.__zt && svg.__zt.join() === to.join()) return;
+    svg.__zt = to; if (svg.__raf) cancelAnimationFrame(svg.__raf);
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!from || calm) { zoomApply(svg, to); return; }
+    // lento y suave (1.1 s, aceleración y frenado), para que el ojo siga el movimiento
+    var t0 = 0, dur = 1100;
+    function step(t) {
+      if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      zoomApply(svg, from.map(function (a, j) { return a + (to[j] - a) * e; }));
+      if (k < 1) svg.__raf = requestAnimationFrame(step); else svg.__raf = 0;
+    }
+    svg.__raf = requestAnimationFrame(step);
   }
   function elecIdle() {
     // Sin selección no hay recuadro: solo una línea de ayuda (las reglas y el reparto están en la ventana de cada cuerpo)

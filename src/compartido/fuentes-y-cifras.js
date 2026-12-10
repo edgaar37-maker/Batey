@@ -46,4 +46,15 @@
   }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector(".srcpop")) { e.stopPropagation(); srcPopX(); } }, true);
   window.addEventListener("scroll", function () { var p = document.querySelector(".srcpop"); if (p && Date.now() - p._t > 400) p.remove(); }, true);
+  // Funciones de un cargo (encabezado de la ficha), con su ⓘ al repertorio y la fila de cada fuente resaltada
+  function roleP(txt, src, tip) { var ids = src && src.length ? fuIds(src, "u") : ""; return '<p class="sen-role">' + esc(txt) + (ids ? ' ' + srcIa('data-fubox="" data-fucita="' + ids + '" data-fuhl="' + ids + '"', tip) : '') + '</p>'; }
+  // Como en la ventana del Senado y la Cámara: al bajar por la ficha, las funciones se recogen para dar espacio
+  document.addEventListener("scroll", function (e) {
+    var b = e.target; if (!b.classList || !b.classList.contains("sen-b")) return;
+    var r = b.parentNode && b.parentNode.querySelector(".sen-h .sen-role"); if (!r) return;
+    if (!r.__h) { r.style.maxHeight = ""; r.__h = r.scrollHeight; }
+    var k = Math.min(Math.max(b.scrollTop, 0), r.__h);
+    r.style.maxHeight = (r.__h - k) + "px"; r.style.opacity = String(Math.max(0, 1 - k / (r.__h * .7))); r.classList.toggle("gone", k >= r.__h);
+  }, true);
+  window.addEventListener("resize", function () { Array.prototype.forEach.call(document.querySelectorAll(".sen-role"), function (r) { r.__h = 0; }); });
   function fuA(u, txt, title) { var id = citaId(u); return '<a href="#estructura/fuentes/' + id + '" data-fuo="' + id + '" data-fuu="' + esc(u) + '"' + (title ? ' title="' + title + '"' : '') + '>' + txt + '</a>'; }

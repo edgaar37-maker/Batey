@@ -671,14 +671,14 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       paths += '<path class="m" data-i="' + i + '" d="' + mu.d + '" fill="' + fill + '" tabindex="0" role="button" aria-label="' + esc(lbl) + '"/>';
       if (showH && mu.h.length > 1) dots += '<path d="' + mu.d + '" fill="url(#edots)"/>';
     });
-    G.order.forEach(function (sd, j) { var c = G.lab[sd]; badges += '<g><circle cx="' + c[0] + '" cy="' + c[1] + '" r="8.6"/><text x="' + c[0] + '" y="' + c[1] + '"' + (ROM[j].length > 2 ? ' font-size="6.4"' : '') + '>' + ROM[j] + '</text></g>'; });
+    G.order.forEach(function (sd, j) { var c = G.lab[sd]; badges += '<g data-sd="' + j + '" data-x="' + c[0] + '" data-y="' + c[1] + '" transform="translate(' + c[0] + ' ' + c[1] + ')" style="--sc:' + SENCOL[j] + '" tabindex="0" role="button" aria-pressed="false" aria-label="' + esc(tt("elecSdTitle", { r: ROM[j], n: sd })) + '"><circle r="8.6"/><text' + (ROM[j].length > 2 ? ' font-size="6.4"' : '') + '>' + ROM[j] + '</text></g>'; });
     var svgH = '<svg class="emap" viewBox="0 0 ' + G.w + ' ' + G.h + '" role="group" aria-label="' + esc(tt("elecAria")) + '"><defs>' + defs + '</defs>' + paths + '<g class="dots">' + dots + '</g>' + (showH ? '<path class="mhou" d="' + G.mesh.house + '"/>' : '') + '<path class="msen" d="' + G.mesh.sen + '"/><g class="bd">' + badges + '</g></svg>';
     var leg = '<div class="elegend" role="group" aria-label="' + esc(tt("elecLegend")) + '">' + G.order.map(function (sd, j) { return '<button type="button" data-sd="' + j + '" aria-pressed="false"><i style="background:' + SENCOL[j] + '">' + ROM[j] + '</i>' + esc(sd) + '</button>'; }).join("") + '</div>';
     function kx(k) { return '<span class="kL">' + esc(tt(k)) + '</span><span class="kS">' + esc(tt(k + "S")) + '</span>'; }
-    var key = '<p class="ekey"><span><i class="ln"></i>' + kx("elecKeySen") + '</span>' + (showH ? '<span><i class="ln2"></i>' + kx("elecKeyHouse") + '</span><span><i class="dt"></i>' + kx("elecKeyDots") + '</span>' : '') + '</p>';
+    var split = G.munis.some(function (mu) { return areasOf(mu).length > 1; }), key = '<p class="ekey"><span><i class="ln"></i>' + kx("elecKeySen") + '</span>' + (split ? '<span><i class="sp"></i>' + kx("elecKeySplit") + '</span>' : '') + (showH ? '<span><i class="ln2"></i>' + kx("elecKeyHouse") + '</span><span><i class="dt"></i>' + kx("elecKeyDots") + '</span>' : '') + '</p>';
     var seg = '<div class="seg" role="group" aria-label="' + esc(tt("elecMode")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("elecMapSen")) + '</button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("elecMapHouse")) + '</button></div>';
     el.setAttribute("aria-label", tt("elecEyebrow"));
-    el.innerHTML = '<div class="tab-gov">' + termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool"><span class="tlbl">' + esc(tt("elecDistLbl")) + '</span>' + seg + '</div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
+    el.innerHTML = '<div class="tab-gov">' + termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool"><span class="tlbl">' + esc(tt("elecDistLbl")) + '</span>' + seg + '<button type="button" class="btn sm ezout" data-ezout hidden>' + esc(tt("elecZoomOut")) + '</button></div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
     var tc2 = el.querySelector(".tchips"); if (tc2) tc2.scrollLeft = keepScroll;
     elecSet(); applyOrgFilter();
     if (ELEC.term === CAL_TERM) calLoad();
@@ -686,7 +686,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   function initElec() {
     var el = document.getElementById("elec");
     el.addEventListener("input", function (e) { if (e.target.id === "orgq") { ORG.q = e.target.value; applyOrgFilter(); } });
-    el.addEventListener("keydown", function (e) { var w = e.target.closest && e.target.closest(".hemiw"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openHx(w.dataset.hx, w); } });
+    el.addEventListener("keydown", function (e) { var bg = e.target.closest && e.target.closest(".emap [data-sd]"); if (bg && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); bg.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; } var w = e.target.closest && e.target.closest(".hemiw"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openHx(w.dataset.hx, w); } });
     el.addEventListener("mouseover", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
     el.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest("path.m")) { ELEC.hover = -1; elecSet(); } });
     el.addEventListener("focusin", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
@@ -707,6 +707,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       var o = e.target.closest("[data-open]"); if (o) { select("leg", o.dataset.open); return; }
       var tm = e.target.closest("[data-term]"); if (tm) { ELEC.term = tm.dataset.term; ELEC.sd = -1; ELEC.hover = -1; ELEC.pin = -1; renderElec(); return; }
       var b = e.target.closest("[data-emode]"); if (b) { ELEC.mode = b.dataset.emode; ELEC.hover = -1; ELEC.pin = -1; renderElec(); return; }
+      if (e.target.closest("[data-ezout]")) { ELEC.sd = -1; ELEC.hover = -1; ELEC.pin = -1; elecSet(); return; }
       var c = e.target.closest("[data-sd]"); if (c) { var j = +c.dataset.sd; ELEC.sd = ELEC.sd === j ? -1 : j; ELEC.hover = -1; ELEC.pin = -1; elecSet(); return; }
       var m = e.target.closest("path.m"); if (m) { var mu = D.map.munis[+m.dataset.i]; ELEC.sd = (ELEC.mode === "sen" || isOld()) && areasOf(mu).length ? sdIdx(areasOf(mu)[0]) : ELEC.sd; ELEC.hover = +m.dataset.i; ELEC.pin = ELEC.pin === +m.dataset.i ? -1 : +m.dataset.i; elecSet(); }
     });

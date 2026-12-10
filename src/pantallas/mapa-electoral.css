@@ -19,16 +19,22 @@
 .seg button.tab:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
 .ecard { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .etool { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
-.emap { width: 100%; height: auto; display: block; }
-.emap path.m { stroke: var(--paper); stroke-width: .6; stroke-linejoin: round; cursor: pointer; outline: none; transition: opacity .15s ease; }
+.emap { width: 100%; height: auto; display: block; overflow: hidden; }
+.emap path.m { stroke: var(--paper); stroke-width: calc(.6px / var(--z, 1)); stroke-linejoin: round; cursor: pointer; outline: none; transition: opacity .15s ease; }
 .emap.has-hl path.m.dim { opacity: .26; }
 .mayor { margin: 6px 0 8px; font-size: 13px; line-height: 1.4; } .mayor .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; } .mayor .ml { color: var(--muted); } .mayor a { text-decoration: none; color: var(--muted); } .mayor .mnote { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; } .mname { margin: 0 0 2px; font-size: 15px; }
-.emap path.m.pin { stroke: var(--ink); stroke-width: 1.6; } .einfo .pinnote { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
-.emap path.m:focus-visible { stroke: var(--ink); stroke-width: 1.6; }
-.emap .msen { fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
-.emap .mhou { fill: none; stroke: var(--ink); stroke-width: .8; stroke-linejoin: round; stroke-linecap: round; opacity: .75; pointer-events: none; }
+.emap path.m.pin { stroke: var(--ink); stroke-width: calc(1.6px / var(--z, 1)); } .einfo .pinnote { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+.emap path.m:focus-visible { stroke: var(--ink); stroke-width: calc(1.6px / var(--z, 1)); }
+.emap .msen { fill: none; stroke: var(--ink); stroke-width: calc(1.9px / var(--z, 1)); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.emap .mhou { fill: none; stroke: var(--ink); stroke-width: calc(.8px / var(--z, 1)); stroke-linejoin: round; stroke-linecap: round; opacity: .75; pointer-events: none; }
 .emap .dots { pointer-events: none; }
 .emap .bd { pointer-events: none; }
+/* El círculo de cada distrito es como su botón de la leyenda */
+.emap .bd [data-sd] { pointer-events: auto; cursor: pointer; outline: none; }
+.emap .bd [data-sd]:hover circle, .emap .bd [data-sd][aria-pressed="true"] circle { fill: var(--sc); stroke-width: 1.6; }
+.emap .bd [data-sd]:focus-visible circle { stroke: var(--link); stroke-width: 2; }
+.emap .bd text { pointer-events: none; }
+.etool .ezout { margin-left: auto; }
 .emap .bd circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
 .emap .bd text { font: 600 8px Inter, system-ui, sans-serif; fill: var(--solid); text-anchor: middle; dominant-baseline: central; }
 .elegend { display: flex; flex-wrap: wrap; gap: 6px 8px; }

@@ -320,6 +320,13 @@
    "relacion": null
   },
   {
+   "id": "cornell-lii",
+   "nombre": "Legal Information Institute (Cornell Law School)",
+   "tipo": "otro",
+   "nodo": null,
+   "relacion": null
+  },
+  {
    "id": "leyespr-cloudfront",
    "nombre": "Leyes de Puerto Rico anotadas (copia publicada en d1tvxue8o4w0fl.cloudfront.net)",
    "tipo": "otro",
@@ -1512,6 +1519,17 @@
    ]
   },
   {
+   "id": "cita-1kpaixs",
+   "url": "https://www.law.cornell.edu/uscode/text/48/891",
+   "url_citada": "https://www.law.cornell.edu/uscode/text/48/891",
+   "titulo": "48 U.S.C. § 891: elección del comisionado residente (Cornell LII)",
+   "entidad": "cornell-lii",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
    "id": "cita-b3t5cl",
    "url": "https://www.everycrsreport.com/reports/IN11858.html",
    "url_citada": "https://www.everycrsreport.com/reports/IN11858.html",
@@ -2077,6 +2095,30 @@
    "url_citada": "https://oversightboard.pr.gov/debt/",
    "titulo": "Oversight Board – Debt",
    "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-zh7t4s",
+   "url": "https://law.justia.com/constitution/puerto-rico/article-iv/section-1",
+   "url_citada": "https://law.justia.com/constitution/puerto-rico/article-iv/section-1",
+   "titulo": "Constitución de Puerto Rico, Art. IV, Sec. 1: el poder ejecutivo (Justia)",
+   "entidad": "justia",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-gwna9w",
+   "url": "https://law.justia.com/constitution/puerto-rico/article-iv/section-4/",
+   "url_citada": "https://law.justia.com/constitution/puerto-rico/article-iv/section-4/",
+   "titulo": "Constitución de Puerto Rico, Art. IV, Sec. 4: deberes y facultades del gobernador (Justia)",
+   "entidad": "justia",
    "tipo": "Página web",
    "lugares": [
     "gobierno/gobernantes",
@@ -71036,6 +71078,17 @@
    "url": "https://hernandez.house.gov/contact/office-locations",
    "url_citada": "https://hernandez.house.gov/contact/office-locations",
    "titulo": "Contacto oficial (PR): Pablo José Hernández Rivera",
+   "entidad": "uscongreso",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/comisionados"
+   ]
+  },
+  {
+   "id": "cita-1dhcql6",
+   "url": "https://hernandez.house.gov/about-pablo-jose/resident-commissioner",
+   "url_citada": "https://hernandez.house.gov/about-pablo-jose/resident-commissioner",
+   "titulo": "Oficina del comisionado residente: el cargo (Cámara de Representantes de EE. UU.)",
    "entidad": "uscongreso",
    "tipo": "Página web",
    "lugares": [

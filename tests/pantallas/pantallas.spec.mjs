@@ -98,6 +98,21 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#elec [data-ezout]")).toBeHidden();
   });
 
+  test("Mapa de representativos: círculo del distrito, acercamiento y municipio con varios distritos", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    await page.locator('#elec [data-emode="house"]').click();
+    const mapa = page.locator("#elec .emap");
+    await mapa.locator('.bd [data-hd="21"]').click();
+    await expect(mapa.locator('.bd [data-hd="21"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#einfo")).toContainText("Distrito representativo 21");
+    await expect(mapa).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+    await page.locator("#elec [data-ezout]").click();
+    await mapa.locator('path.m[aria-label^="San Juan:"]').dispatchEvent("click");
+    for (const d of ["1", "2", "3", "4", "5"]) await expect(mapa.locator(`.bd [data-hd="${d}"]`)).toHaveAttribute("aria-pressed", "true");
+    await expect(mapa.locator(".mpin")).toHaveAttribute("d", /^M/);
+  });
+
   test("Mapa: un municipio en dos distritos escoge los dos", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, "#gobierno");

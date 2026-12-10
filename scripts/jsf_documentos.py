@@ -25,11 +25,12 @@ primero), hasta tenerlos todos. Un archivo guardado nunca se reemplaza: si la Ju
 misma dirección, sale como «Revisar:». Se vuelve a bajar solo para comprobar su huella (--turno D/M).
 
 Corre en GitHub Actions (la Junta y Google Drive no responden desde la nube de Claude).
-Uso: python3 scripts/jsf_documentos.py [--sin-copias] [--max N] [--minutos M] [--turno D/M]
+Uso: python3 scripts/jsf_documentos.py [--sin-copias] [--max N] [--minutos M] [--hilos H] [--turno D/M]
 Escribe data/fuentes/jsf-documentos.json, documentos-jsf.json y el resumen
 data/fuentes/.actualizacion/jsf-documentos.json. Sale con 1 si la Junta no respondió.
 """
 import datetime, hashlib, json, re, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
@@ -44,6 +45,7 @@ args = sys.argv[1:]
 SIN_COPIAS = "--sin-copias" in args
 MAX = int(args[args.index("--max") + 1]) if "--max" in args else 2500
 MINUTOS = float(args[args.index("--minutos") + 1]) if "--minutos" in args else 240
+HILOS = int(args[args.index("--hilos") + 1]) if "--hilos" in args else 4
 TURNO = tuple(map(int, args[args.index("--turno") + 1].split("/"))) if "--turno" in args else None
 UA = {"User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)"}
 MINIMOS = {"biblioteca": 9000, "presupuesto": 4000, "contratos": 2500, "leyes": 1}
@@ -275,35 +277,57 @@ def main():
                 for _, u in archivos(r):
                     pend.append((r.get("fecha") or "", nombre, r, u))
         pend.sort(key=lambda x: x[0], reverse=True)
-        nuevos = 0
+        tareas, vistos_u, n_nuevas = [], set(), 0
         for _, nombre, r, u in pend:
-            if time.time() - t0 > MINUTOS * 60:
-                print(f"Se acabó el tiempo de esta corrida ({MINUTOS:.0f} min): sigue en la próxima."); break
-            if u in ya and not en_turno(u):
+            if u in vistos_u:
                 continue
-            if u not in ya and (nuevos >= MAX or u in malos):
-                continue
-            try:
-                b, h = intentar(lambda: leer(descarga(u), 180), 3, 10)
-            except Exception as e:
-                res["fallas"].append(f"{nombre} {r['id']}: {e}"); continue
+            vistos_u.add(u)
             if u in ya:
+                if en_turno(u):
+                    tareas.append((nombre, r, u))
+            elif u not in malos and n_nuevas < MAX:
+                tareas.append((nombre, r, u)); n_nuevas += 1
+
+        def bajar(t):
+            if time.time() - t0 > MINUTOS * 60:
+                return t, None, None, "tiempo"
+            try:
+                b, h = intentar(lambda: leer(descarga(t[2]), 180), 3, 10)
+                return t, b, h, None
+            except Exception as e:
+                return t, None, None, str(e)
+
+        # HILOS descargas a la vez; si Google Drive o la Junta frenan (muchas fallas seguidas), se para y sigue en la próxima corrida
+        nuevos, seguidas, corte = 0, 0, False
+        with ThreadPoolExecutor(HILOS) as pool:
+            for t, b, h, err in pool.map(bajar, tareas):
+                nombre, r, u = t
+                if corte or err == "tiempo":
+                    corte = True; continue
+                if err:
+                    res["fallas"].append(f"{nombre} {r['id']}: {err}"); seguidas += 1
+                    if seguidas >= 40:
+                        print("⚠️ 40 descargas seguidas fallaron: la fuente está frenando. Se sigue en la próxima corrida."); corte = True
+                    continue
+                seguidas = 0
+                if u in ya:
+                    hh = hashlib.sha256(b).hexdigest()
+                    if ya[u]["sha256"] != hh:
+                        res["revisar"].append(f"Documento de la Junta «{r.get('titulo_es') or r.get('titulo_en') or r.get('entidad')}»: el archivo cambió de huella "
+                                              f"({ya[u]['sha256'][:12]} → {hh[:12]}); se conserva la copia guardada.")
+                    continue
+                ext, nombre_arch = extension(b, h)
+                if not ext or len(b) < 100:  # una página de aviso de Drive u otro formato: se enlaza el original
+                    malos.add(u); res["sin_copia"] += 1; continue
                 hh = hashlib.sha256(b).hexdigest()
-                if ya[u]["sha256"] != hh:
-                    res["revisar"].append(f"Documento de la Junta «{r.get('titulo_es') or r.get('titulo_en') or r.get('entidad')}»: el archivo cambió de huella "
-                                          f"({ya[u]['sha256'][:12]} → {hh[:12]}); se conserva la copia guardada.")
-                continue
-            ext, nombre_arch = extension(b, h)
-            if not ext or len(b) < 100:  # una página de aviso de Drive u otro formato: se enlaza el original
-                malos.add(u); res["sin_copia"] += 1; continue
-            hh = hashlib.sha256(b).hexdigest()
-            ruta = ruta_de(nombre, u, ext)
-            if ruta in rutas:
-                ruta = ruta.rsplit(".", 1)[0] + "-" + hh[:8] + "." + ext
-            d = {"lista": nombre, "registro": r["id"], "fecha": r.get("fecha"), "fuente": u, "url": descarga(u),
-                 "archivo": nombre_arch or ruta.rsplit("/", 1)[-1], "ruta": ruta, "sha256": hh, "bytes": len(b)}
-            docs.append(d); ya[u] = d; rutas.add(ruta); nuevos += 1
-            time.sleep(0.2)
+                ruta = ruta_de(nombre, u, ext)
+                if ruta in rutas:
+                    ruta = ruta.rsplit(".", 1)[0] + "-" + hh[:8] + "." + ext
+                d = {"lista": nombre, "registro": r["id"], "fecha": r.get("fecha"), "fuente": u, "url": descarga(u),
+                     "archivo": nombre_arch or ruta.rsplit("/", 1)[-1], "ruta": ruta, "sha256": hh, "bytes": len(b)}
+                docs.append(d); ya[u] = d; rutas.add(ruta); nuevos += 1
+        if corte:
+            print(f"Se paró antes de terminar la tanda (tiempo de {MINUTOS:.0f} min o la fuente frenó): sigue en la próxima corrida.")
         res["copias_nuevas"] = nuevos
         docs.sort(key=lambda d: (d["lista"], d["fecha"] or "", d["ruta"]))
         DOCS.write_text(json.dumps({"fuente": out["fuente"], "consultado": out["consultado"],

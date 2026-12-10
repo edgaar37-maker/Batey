@@ -12,7 +12,7 @@ on:
     inputs:
       max:
         description: "Cuántos archivos nuevos copiar en esta corrida"
-        default: "1500"
+        default: "25000"
   push:
     branches-ignore: [main, datos/actualizacion-automatica]
     paths:
@@ -29,11 +29,11 @@ concurrency:
 jobs:
   documentos:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - name: Listas de la Junta y copia de una tanda de archivos
-        run: python3 scripts/jsf_documentos.py --max "${{ inputs.max || '1500' }}" --minutos 120 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/jsf_documentos.py --max "${{ inputs.max || '25000' }}" --minutos 330 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Subir el resultado a la rama
         if: github.ref_name != 'main'
         run: |

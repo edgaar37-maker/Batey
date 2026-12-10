@@ -48,6 +48,7 @@ test.describe("Leyes", () => {
     await expect(ficha(page).locator("#senFlL li")).toHaveCount(1);
     await page.locator("[data-senx]").click();
     await page.fill("#bqQ", "congelacion de precios");
+    await expect(p.locator(".bq-g h3").last()).toContainText("Leyes");
     const o = p.locator(".bq-m", { hasText: "OE-2026-056" });
     await expect(o).toContainText("Orden ejecutiva");
     await o.click();

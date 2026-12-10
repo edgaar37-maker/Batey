@@ -1,6 +1,6 @@
   // Búsqueda del encabezado (junto a «Borinquen»). Busca por QUIÉN o QUÉ es, no por cada lugar donde
   // aparece la palabra: una tarjeta por persona (con sus cargos y cuatrienios como etiquetas), por ley,
-  // por lugar y por agencia o informe. Grupos en orden fijo, 3 resultados por grupo y «Ver todos».
+  // por lugar y por agencia o informe. Grupos en orden fijo (personas, agencias, lugares y, al final, leyes), 3 resultados por grupo y «Ver todos».
   // Lo exacto va primero (un nombre completo, «Ley 60-2019», «P. del S. 123»). No incluye El Batey.
   // Personas, lugares y agencias se buscan en el teléfono (data/data.js); las leyes, en la lista del
   // cuatrienio que ya carga la pestaña Gobierno (BateySupabase.gov); los informes, en el repertorio.
@@ -86,7 +86,10 @@
       return L;
     }
     // ---------- agencias (organigrama) e informes (repertorio) ----------
-    function agencies() { return D.org.nodes.map(function (n) { return { k: "org", id: n.id, title: oname(n), sub: tt("bqAgency"), text: n.es + " " + n.en + " " + n.id + " " + (n.bk || "") }; }); }
+    // Tipo de entidad (el mismo rótulo de la leyenda del organigrama); a igual coincidencia, departamentos,
+    // agencias y corporaciones públicas antes que las demás
+    var CAT = { dep: ["orgLgDep", 0], agy: ["orgLgAgy", 1], corp: ["orgLgCorp", 2], gob: ["orgLgGov", 3] };
+    function agencies() { return D.org.nodes.map(function (n) { var c = CAT[n.cat]; return { k: "org", id: n.id, title: oname(n), sub: c ? tt(c[0]) : tt("bqAgency"), o: c ? c[1] : 4, text: n.es + " " + n.en + " " + n.id + " " + (n.bk || "") }; }); }
     function loadReps() {
       if (reps || repsErr || !FUE.lista) return;
       repsErr = null;
@@ -134,7 +137,7 @@
       // Los informes del repertorio solo con palabras completas (son cientos de títulos largos)
       // y después de las entidades que coinciden igual de bien
       var rp = reps ? rank(reps, qn, toks, function (x) { return x.title; }, function (x) { return x.text; }).filter(function (o) { return o.s >= 40; }).map(function (o) { o.s -= 25; return o; }) : [];
-      R.a = ag.concat(rp).sort(function (a, b) { return b.s - a.s || (a.x.k === "org" ? 0 : 1) - (b.x.k === "org" ? 0 : 1) || a.n - b.n; }).map(function (o) { return o.x; });
+      R.a = ag.concat(rp).sort(function (a, b) { return b.s - a.s || (a.x.k === "org" ? 0 : 1) - (b.x.k === "org" ? 0 : 1) || (a.x.o || 0) - (b.x.o || 0) || a.n - b.n; }).map(function (o) { return o.x; });
       if (laws) {
         var num = lawNum(q), code = alnum(q); ex = laws.filter(function (l) { return (num && l.law === num) || (code.length > 4 && alnum(l.code) === code); });
         var rest = rank(laws.filter(function (l) { return ex.indexOf(l) < 0; }), qn, toks, function (l) { return tt("bqLaw", { l: l.law }); }, function (l) { return l.law + " " + l.code + " " + l.title; })
@@ -158,7 +161,8 @@
       S.res = R; draw();
     }
     // ---------- dibujar ----------
-    var GROUPS = [["p", "bqPeople"], ["law", "bqLaws"], ["l", "bqPlaces"], ["a", "bqAgencies"]];
+    // Orden pedido por el dueño (10 dic 2026): primero las fichas (personas, entidades del gobierno), las leyes al final
+    var GROUPS = [["p", "bqPeople"], ["a", "bqAgencies"], ["l", "bqPlaces"], ["law", "bqLaws"]];
     function personHtml(g, i) {
       var r0 = g.roles[0], cur = g.roles.filter(function (r) { return r.k === "leg" && VOTES_TERM(r); })[0];
       var sub = [r0.role || roleLbl(r0).replace(/\s\d{4}.*$/, ""), g.party].filter(Boolean).join(" · ");

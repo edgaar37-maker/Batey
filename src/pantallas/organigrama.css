@@ -220,3 +220,19 @@
 .bl span { display: inline-flex; align-items: center; gap: 5px; }
 .bl i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 .detail .bchg { font-family: var(--f-sans); font-size: 13px; line-height: 1.5; color: var(--ink2); margin: 4px 0 0; } .detail .bchg b { font-weight: 600; }
+/* Titular con ficha: el nombre abre su ficha */
+.ohead .ohlink { all: unset; cursor: pointer; align-self: flex-start; font-size: 18px; line-height: 1.25; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule2); text-underline-offset: 3px; }
+.ohead .ohlink:hover { text-decoration-color: currentColor; }
+.ohead .ohlink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+/* Presupuesto: años anteriores a un toque */
+.byx { all: unset; cursor: pointer; margin: 2px 0 4px; font-size: 13px; color: var(--ink2); display: inline-flex; align-items: center; gap: 6px; }
+.byx::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .2s; }
+.byx[aria-expanded="true"]::before { transform: rotate(45deg); }
+.byx:hover { color: var(--ink); text-decoration: underline; }
+.byx:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+.byprev:not([hidden]) { animation: byin .25s ease-out; }
+@keyframes byin { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .byprev:not([hidden]) { animation: none; } .byx::before { transition: none; } }
+/* La ficha del titular (senador, representante, gobernante) se abre encima de la ficha de la entidad */
+html:has(#osheet) .sen { z-index: 320; }
+html:has(#osheet) .sen-lb { z-index: 330; }

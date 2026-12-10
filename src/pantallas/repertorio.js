@@ -138,7 +138,7 @@
     var ORD = { verde: 0, rojo: 1, amarillo: 2, gris: 3, "null": 4 };
     function sortP(a, b) { var x = ORD[a.st.c] - ORD[b.st.c]; if (x) return x; var na = next(a), nb = next(b); if (na && nb) return na.scheduled_on < nb.scheduled_on ? -1 : 1; if (na || nb) return na ? -1 : 1; return a.title.localeCompare(b.title, "es"); }
     function panelHtml(node) {
-      var L = (R.byNode[node] || []).slice().sort(sortP), box = (R.boxByNode[node] || []).length;
+      var L = (R.byNode[node] || []).slice().sort(sortP);
       var ok = L.filter(function (p) { return p.st.c === "verde" || p.st.c == null; }), late = L.filter(function (p) { return p.st.c !== "verde" && p.st.c != null; });
       var s = '<h3>' + esc(tt("fuH")) + '</h3>';
       if (!L.length) s += '<p class="note">' + esc(tt("fuNone")) + '</p>';
@@ -147,7 +147,7 @@
         if (late.length) s += '<details class="fu-late"' + (ok.length ? '' : ' open') + '><summary>' + esc(tt("fuLate", { n: late.length })) + '</summary><ul class="fu-l">' + late.map(function (p) { return row(p, node); }).join("") + '</ul></details>';
         s += '<details class="fu-rule"><summary>' + esc(tt("fuRule")) + '</summary><p class="note">' + esc(tt("fuRuleTxt")) + '</p></details>';
       }
-      s += '<p class="fu-boxp"><button type="button" class="btn sm" data-fubox="' + esc(box ? node : "") + '">' + esc(box ? tt("fuBoxBtn", { n: box }) : tt("fuBoxAll")) + '</button></p>';
+      // Sin botón «Fuentes» bajo los informes (pedido del dueño, 10 dic. 2026): cada ⓘ ya abre su fuente
       return s;
     }
     function slot(node) { return '<div class="ofu" data-fu="' + esc(node) + '"><h3>' + esc(tt("fuH")) + '</h3><p class="note">' + esc(tt("fuLoading")) + '</p></div>'; }

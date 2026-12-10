@@ -52,7 +52,11 @@
       if (!b) { b = document.createElement("div"); b.id = "zvbusy"; b.className = "zvbusy"; b.setAttribute("role", "status"); document.body.appendChild(b); }
       b.textContent = tt("zvLoading");
     }
-    function fail(m, e) { busy(false); var msg = e && e.message === "huella" ? tt("zvBad") : tt("zvFail"); if (window.console) console.warn("ZIP", m.name, e); toast(msg); }
+    // Si la copia del ZIP no se pudo leer (p. ej. aún no está en R2), se abre la ficha del informe en el
+    // repertorio, resaltando el archivo de esa fecha; una huella distinta nunca se esconde así.
+    function fail(m, e) {
+      if (!(e && e.message === "huella") && m.prod && typeof FUE !== "undefined" && FUE && FUE.open) { busy(false); if (window.console) console.warn("ZIP", m.name, e); FUE.open(m.prod, null, false, m.fb || null, null, { url: m.original || null }); return; }
+      busy(false); var msg = e && e.message === "huella" ? tt("zvBad") : tt("zvFail"); if (window.console) console.warn("ZIP", m.name, e); toast(msg); }
     function toast(t) { var b = document.createElement("div"); b.className = "zvbusy"; b.setAttribute("role", "alert"); b.textContent = t; document.body.appendChild(b); setTimeout(function () { b.remove(); }, 4000); }
     function open(m) {
       busy(true);

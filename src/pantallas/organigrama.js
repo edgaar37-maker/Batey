@@ -120,7 +120,7 @@
   function oxInner(id) {
     var n = orgNodes()[id], op = orgPanel(id), es = lang === "es", b = n.bud, O = D.org;
     var big = '<div class="oxbig">';
-    if (b) big += '<div><span>' + esc(tt("ocvBud27")) + '</span><b>' + (b.shared ? esc(tt("orgShared")) : money(b.c[2]) + budI(n.id, "c", 2)) + '</b>' + (b.shared ? '' : '<small>' + srcN(pctTxt(b.c[2], b.c[1]) + ' ' + esc(tt("ocvChg")), { pop: chgPop(n) }, tt("calcTip")) + '</small>') + '</div>';
+    if (b) big += '<div><span>' + esc(tt("ocvBud27")) + '</span><b>' + money(b.c[2]) + budI(n.id, "c", 2) + '</b>' + (b.shared ? '<small>' + esc(tt(b.shared === "legis" ? "orgSharedLegS" : "orgSharedCrtS")) + '</small>' : '<small>' + srcN(pctTxt(b.c[2], b.c[1]) + ' ' + esc(tt("ocvChg")), { pop: chgPop(n) }, tt("calcTip")) + '</small>') + '</div>';
     if (b && !b.shared) big += '<div><span>' + esc(tt("ocvShare")) + '</span><b>' + (b.c[2] / O.total[2] * 100).toLocaleString(NL(), { maximumFractionDigits: 2 }) + '%' + srcI({ pop: sharePop(n) }, tt("calcTip")) + '</b></div>';
     big += EMP.big(n);
     if (n.debt) n.debt.forEach(function (d) { if (d.m != null) big += '<div><span>' + esc(es ? d.sh_es : d.sh_en) + '</span><b>' + money(d.m * 1000) + debtI(d) + '</b></div>'; });
@@ -338,11 +338,13 @@
   Object.assign(UI.es, { ogpPg: "Ver en el PDF oficial de la OGP (página {p})", ogpDoc: "Ver el PDF oficial de la OGP", ogpNo: "Esta entidad no tiene fila en este informe de la OGP (cifra cero). Ver el PDF oficial",
     ogpT_c: "OGP: presupuesto aprobado AF2027, consolidado por agencia", ogpT_g: "OGP: presupuesto aprobado AF2027, Fondo General por agencia", ogpT_f: "OGP: presupuesto aprobado AF2027, fondos federales por agencia",
     calcTip: "Cómo se calcula", calcShare: "Parte del presupuesto total = presupuesto de la entidad ÷ presupuesto total del gobierno (AF2027).", calcChg: "Cambio = AF2027 ÷ AF2026 − 1.", calcOth: "Otros fondos = presupuesto total − Fondo General − fondos federales ({y}). Es un cálculo: la OGP no lo publica aparte.",
-    calcEnt: "Esta entidad", calcTot: "Todo el gobierno (agencias del plan fiscal)", calcAll: "Total", debtSrcT: "Ver el documento en el repertorio de fuentes" });
+    calcEnt: "Esta entidad", calcTot: "Todo el gobierno (agencias del plan fiscal)", calcAll: "Total", debtSrcT: "Ver el documento en el repertorio de fuentes",
+    orgBudPrev: "Ver años anteriores (AF2026 y AF2025)", orgBudPrevX: "Ocultar años anteriores", orgSharedLegS: "Toda la Asamblea Legislativa", orgSharedCrtS: "Todo el Tribunal General de Justicia" });
   Object.assign(UI.en, { ogpPg: "View in the official OGP PDF (page {p})", ogpDoc: "View the official OGP PDF", ogpNo: "This entity has no row in this OGP report (zero). View the official PDF",
     ogpT_c: "OGP: approved budget FY2027, consolidated by agency", ogpT_g: "OGP: approved budget FY2027, General Fund by agency", ogpT_f: "OGP: approved budget FY2027, federal funds by agency",
     calcTip: "How it is calculated", calcShare: "Share of total budget = the entity's budget ÷ the government's total budget (FY2027).", calcChg: "Change = FY2027 ÷ FY2026 − 1.", calcOth: "Other funds = total budget − General Fund − federal funds ({y}). It is a calculation: OGP does not publish it separately.",
-    calcEnt: "This entity", calcTot: "Whole government (fiscal plan agencies)", calcAll: "Total", debtSrcT: "View the document in the source directory" });
+    calcEnt: "This entity", calcTot: "Whole government (fiscal plan agencies)", calcAll: "Total", debtSrcT: "View the document in the source directory",
+    orgBudPrev: "Show previous years (FY2026 and FY2025)", orgBudPrevX: "Hide previous years", orgSharedLegS: "Whole Legislative Assembly", orgSharedCrtS: "Whole General Court of Justice" });
   var OGP = { d: null, k: { c: 0, g: 1, f: 2 } };
   fetch("data/fuentes/ogp-ubicaciones.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j) return; OGP.d = j;
@@ -372,11 +374,12 @@
     var b = n.bud, h = "";
     function yr(i, key) {
       var c = b.c[i], g = b.g[i], f = b.f[i], o = Math.max(0, c - g - f), mxc = Math.max(b.c[0], b.c[1], b.c[2], 1), seg = Math.max(1, g + f + o);
-      return '<div class="byr"><div class="byh"><span>' + esc(tt(key)) + '</span><b>' + budN(money(c), n.id, "c", i) + '</b></div>' +
+      return '<div class="byr"><div class="byh"><span>' + esc(tt(key)) + '</span><b>' + money(c) + budI(n.id, "c", i) + '</b></div>' +
         (c > 0 ? '<span class="sbw" style="width:' + Math.max(3, Math.round(c / mxc * 100)) + '%"><span class="sb2"><i class="g" style="flex:' + g / seg + '"></i><i class="f" style="flex:' + f / seg + '"></i><i class="o" style="flex:' + o / seg + '"></i></span></span>' : '') +
         '<div class="bl"><span><i class="g"></i>' + esc(tt("orgBudGF")) + ' ' + budN(money(g), n.id, "g", i) + '</span><span><i class="f"></i>' + esc(tt("orgBudFed")) + ' ' + budN(money(f), n.id, "f", i) + '</span><span><i class="o"></i>' + esc(tt("orgBudOth")) + ' ' + srcN(money(o), { pop: othPop(n, i, key) }, tt("calcTip")) + '</span></div></div>';
     }
-    h += yr(2, "orgFy27") + yr(1, "orgFy26") + yr(0, "orgFy25");
+    // Lo actual a la vista; los años anteriores, a un toque (se expanden debajo)
+    h += yr(2, "orgFy27") + '<button type="button" class="byx" data-byx aria-expanded="false">' + esc(tt("orgBudPrev")) + '</button><div class="byprev" hidden>' + yr(1, "orgFy26") + yr(0, "orgFy25") + '</div>';
     if (b.shared) h += '<p class="note">' + esc(tt(b.shared === "legis" ? "orgSharedLeg" : "orgSharedCrt")) + '</p>';
     if (b.rel) h += '<h3>' + esc(tt("orgRelH")) + '</h3><ul>' + b.rel.map(function (r, k) {
       var x = OGP.d && OGP.d.nodos[n.id], l = x && x.rel && x.rel[k];
@@ -400,23 +403,52 @@
     var f = src[0], lbl = tt("orgHeadSrc") + ': ' + (f.k === "prensa" ? tt("orgHeadNews") + ', ' : '') + f.o + (f.f && /^\d{4}-\d{2}-\d{2}$/.test(f.f) ? ', ' + fmtDate(f.f) : '');
     return '<small class="oheadsrc">' + fuA(f.u, esc(lbl), esc(f.c || "")) + '</small>';
   }
+  // Nombre del titular: enlace a su ficha cuando la app la tiene (gobernante, senador o representante del
+  // cuatrienio actual, por nombre exacto sin acentos; o la ficha de jefe de agencia, cuando exista JEFE.has(id)).
+  // Si no hay ficha, solo el nombre.
+  function headFicha(n, hd) {
+    if (typeof JEFE !== "undefined" && JEFE && JEFE.has && JEFE.has(n.id)) return { k: "jefe", id: n.id };
+    var f = fold(hd.name), g = (D.governors || []).filter(function (x) { return fold(x.name) === f; }).pop();
+    if (g) return { k: "gov", id: g.id };
+    var r = null;
+    [["senate", "senate-2025"], ["house", "house-2025"]].some(function (c) {
+      var M = D.members && D.members[c[1]], m = M && M.members.filter(function (x) { return fold(x.name) === f; })[0];
+      if (m) r = { k: c[0], id: m.name }; return !!m;
+    });
+    return r;
+  }
+  function headName(n, hd) {
+    var h = headFicha(n, hd);
+    return h ? '<button type="button" class="ohlink" data-ohf="' + esc(h.k) + '" data-ohid="' + esc(h.id) + '">' + esc(hd.name) + '</button>' : '<b>' + esc(hd.name) + '</b>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ohf]"); if (!b) return;
+    e.preventDefault();
+    var k = b.dataset.ohf, id = b.dataset.ohid;
+    if (k === "jefe") JEFE.open(id); else if (k === "gov") GOVF.open(id); else SEN.open("2025", id, false, k);
+  });
+  // Presupuesto: «Ver años anteriores» expande AF2026 y AF2025 debajo de AF2027
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-byx]"); if (!b) return;
+    var p = b.nextElementSibling, o = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(o)); b.textContent = tt(o ? "orgBudPrevX" : "orgBudPrev"); if (p) p.hidden = !o;
+  });
   function orgPanel(id) {
     var n = orgNodes()[id], O = D.org, hd = n.head, left, right = "";
-    left = '<div class="meta"><span class="tag">' + esc(tt("orgEyebrow")) + '</span><span>' + esc(tt("orgType_" + n.blk)) + '</span></div><h2>' + esc(oname(n)) + '</h2>';
+    left = '<h2>' + esc(oname(n)) + '</h2>';
     if (n.desc_es) left += '<p class="odesc">' + esc(lang === "es" ? n.desc_es : n.desc_en) + '</p>';
     if (n.id === "ts" && O.justices) left += '<h3>' + esc(tt("jusH", { n: O.justices.list.length })) + '</h3><ul class="oljl">' + O.justices.list.map(jusRow).join("") + '</ul><p class="note">' + esc(tt("jusNote").replace(/\s*(Fuentes|Sources):$/, "")) + '</p><p class="orgsrc">' + fuBtn(fuIds(O.justices.src, "u"), O.justices.src.length) + '</p>';
     left += '<h3>' + esc(tt("orgHead")) + '</h3>';
     if (n.conf) left += '<p class="oxconf">' + confTag(n) + '</p>';
     if (hd) {
-      var ck = { checked: "orgChkOk", cab: "orgChkCab", jan2025: "orgChkJan", pend: "orgChkPend", disc: "orgChkDisc" }[hd.chk];
-      left += '<div class="ohead"><b>' + esc(hd.name) + '</b><span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + (ck ? '<small>' + esc(tt(ck)) + '</small>' : '') + headSrc(hd.src) + '</div>';
+      var ck = { pend: "orgChkPend", disc: "orgChkDisc" }[hd.chk];
+      left += '<div class="ohead">' + headName(n, hd) + '<span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + (ck ? '<small>' + esc(tt(ck)) + '</small>' : '') + headSrc(hd.src) + '</div>';
     } else left += '<p class="note">' + esc(n.head_nf ? tt("orgHeadNF", { d: fmtDate(n.head_nf.f) }) : tt("orgNoHead")) + '</p>';
     if (n.notes.length) left += '<h3>' + esc(tt("orgNotesH")) + '</h3>' + n.notes.map(function (k) { return '<p class="fnote"><b>' + esc(tt("orgNoteLbl", { n: k })) + '.</b> ' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</p>'; }).join("");
     if (FUE) left += FUE.slot(n.id);
     if (REGL) left += REGL.slot(n.id);
     if (AUD) left += AUD.slot(n.id);
     right = '<h3>' + esc(tt("orgBudH")) + '</h3>' + (n.bud ? budBlock(n) : '<p class="note">' + esc(tt("orgNoBudTxt")) + '</p>');
-    right += '<h3>' + esc(tt("orgDebH")) + '</h3>' + debtBlock(n);
-    right += fuSrcBlock(fuIds(O.sources), O.sources.length);
+    if (n.debt) right += '<h3>' + esc(tt("orgDebH")) + '</h3>' + debtBlock(n);
     return { left: left, right: right };
   }

@@ -1,5 +1,5 @@
   // ---------- electoral map and rules ----------
-  var ELEC = { mode: "sen", sd: -1, hover: -1, pin: -1, term: "2025" }, SENCOL = ["#B9CBE6", "#F2D79B", "#BFDDB8", "#E9B8B2", "#CDBFE3", "#A9DAD6", "#EFC9A3", "#D6D6A0"], ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+  var ELEC = { mode: "sen", sd: -1, sd2: -1, hover: -1, pin: -1, term: "2025" }, SENCOL = ["#B9CBE6", "#F2D79B", "#BFDDB8", "#E9B8B2", "#CDBFE3", "#A9DAD6", "#EFC9A3", "#D6D6A0"], ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
   function sdIdx(n) { return D.map.order.indexOf(n); }
   function isOld() { return ELEC.term !== "2025"; }
   function termMem(ch) { return D.members[ch + "-" + ELEC.term]; }
@@ -47,12 +47,12 @@
       set = {}; G.munis.forEach(function (o, k) { if (region) { if (areasOf(o).some(function (a) { return ma.indexOf(a) >= 0; })) set[k] = 1; } else if (o.h.some(function (a) { return mu.h.some(function (b) { return b[0] === a[0]; }); })) set[k] = 1; });
       html = muniInfo(i);
     } else if (sdSel >= 0) {
-      var sd = G.order[sdSel]; set = {}; G.munis.forEach(function (o, k) { if (areasOf(o).indexOf(sd) >= 0) set[k] = 1; }); html = sdInfo(sdSel);
+      set = sdMunis(); html = sdInfo(sdSel) + (ELEC.sd2 >= 0 && ELEC.sd2 !== sdSel ? '<hr class="sdsep">' + sdInfo(ELEC.sd2) : '');
     }
     svg.classList.toggle("has-hl", !!set);
     Array.prototype.forEach.call(ps, function (p) { p.classList.toggle("dim", !!set && !set[+p.dataset.i]); p.classList.toggle("pin", +p.dataset.i === ELEC.pin); });
     var idle = !html; if (idle && box.classList.contains("idle") && box.firstChild) { /* keep idle content as is */ } else { box.className = "einfo" + (idle ? " idle" : ""); var nh = html || elecIdle(); /* no rehacer el recuadro si no cambió: perdería el clic en sus enlaces */ if (box.__h !== nh || box.__f !== box.firstChild) { box.innerHTML = nh; box.__h = nh; box.__f = box.firstChild; } }
-    Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button, #elec .emap [data-sd]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button, #elec .emap [data-sd]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd || +b.dataset.sd === ELEC.sd2)); });
     elecZoom(svg, zoomSet());
   }
   // ---------- acercamiento al distrito escogido ----------
@@ -61,7 +61,13 @@
   function zoomSet() {
     var G = D.map, set = null, region = ELEC.mode === "sen" || isOld();
     if (!region && ELEC.pin >= 0) { var mu = G.munis[ELEC.pin]; set = {}; G.munis.forEach(function (o, k) { if (o.h.some(function (a) { return mu.h.some(function (b) { return b[0] === a[0]; }); })) set[k] = 1; }); }
-    else if (ELEC.sd >= 0) { var sd = G.order[ELEC.sd]; set = {}; G.munis.forEach(function (o, k) { if (areasOf(o).indexOf(sd) >= 0) set[k] = 1; }); }
+    else if (ELEC.sd >= 0) set = sdMunis();
+    return set;
+  }
+  // Municipios del distrito escogido (y del segundo, si se tocó un municipio que está en dos)
+  function sdMunis() {
+    var G = D.map, sds = [G.order[ELEC.sd]].concat(ELEC.sd2 >= 0 ? [G.order[ELEC.sd2]] : []), set = {};
+    G.munis.forEach(function (o, k) { if (areasOf(o).some(function (a) { return sds.indexOf(a) >= 0; })) set[k] = 1; });
     return set;
   }
   function muBox(mu) {
@@ -72,12 +78,15 @@
     var G = D.map, full = [0, 0, G.w, G.h]; if (!set) return full;
     var b = [1e9, 1e9, -1e9, -1e9]; Object.keys(set).forEach(function (k) { var m = muBox(G.munis[+k]); b[0] = Math.min(b[0], m[0]); b[1] = Math.min(b[1], m[1]); b[2] = Math.max(b[2], m[2]); b[3] = Math.max(b[3], m[3]); });
     if (b[0] > b[2]) return full;
-    // margen alrededor y nunca más de 4 aumentos. El mapa se hace más alto mientras está acercado
-    // (la isla es larga y un distrito es casi cuadrado): en el teléfono, bastante más.
-    var ar = (svg && svg.clientWidth || 800) < 600 ? 1.5 : 2.4, w = (b[2] - b[0]) * 1.25 + 14, h = (b[3] - b[1]) * 1.25 + 14;
-    w = Math.max(w, h * ar, G.w / 4); h = w / ar;
+    // El distrito entero llena el ancho del mapa, con un margen y nunca más de 4 aumentos. Para que uno alto
+    // (Mayagüez, de costa a costa) se acerque tanto como uno ancho, el mapa se hace más alto mientras está
+    // acercado, hasta 7/10 del alto de la pantalla. El distrito queda centrado (aunque se vea mar a un lado).
+    var cw = (svg && svg.clientWidth) || 800, vh = window.innerHeight || 800, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
+    w = Math.max(w, G.w / 4);
+    var ar = Math.min(G.w / G.h, Math.max(w / h, cw / (vh * .7)));
+    w = Math.max(w, h * ar); h = w / ar;
     if (w >= G.w) return full;
-    var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, x = Math.min(Math.max(cx - w / 2, 0), G.w - w), y = h >= G.h ? cy - h / 2 : Math.min(Math.max(cy - h / 2, 0), G.h - h);
+    var x = (b[0] + b[2]) / 2 - w / 2, y = (b[1] + b[3]) / 2 - h / 2;
     return [x, y, w, h];
   }
   function zoomApply(svg, v) {

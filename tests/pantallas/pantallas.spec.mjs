@@ -97,6 +97,15 @@ test.describe("Gobierno", () => {
     await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 /);
     await expect(page.locator("#elec [data-ezout]")).toBeHidden();
   });
+
+  test("Mapa: un municipio en dos distritos escoge los dos", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    await page.locator('#elec .emap path.m[aria-label^="Guaynabo:"]').click();
+    await expect(page.locator('#elec .elegend [data-sd="0"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('#elec .elegend [data-sd="1"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#elec .emap")).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+  });
 });
 
 test.describe("Fichas", () => {

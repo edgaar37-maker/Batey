@@ -276,6 +276,39 @@ if (ord && ordAntes) {
   for (const x of cres?.revisar || []) resumen.push(`- ⚠️ Revisar: ${x}`);
 }
 
+// --- 4d. Documentos de la Junta de Supervisión Fiscal: registros nuevos o cambiados y copias nuevas (por tandas) ---
+{
+  const JF = "data/fuentes/jsf-documentos.json", js = actual(JF), jsAntes = base(JF);
+  const djs = nuevosDocs("data/fuentes/documentos-jsf.json");
+  const jres = actual("data/fuentes/.actualizacion/jsf-documentos.json");
+  if (js) {
+    const LIS = ["biblioteca", "presupuesto", "contratos", "leyes"], rec = { ...js }, cuenta = {};
+    let nuevosT = 0, cambiosT = 0;
+    const retirados = [];
+    for (const l of LIS) {
+      const prev = new Map((jsAntes?.[l] || []).map((x) => [x.id, x]));
+      rec[l] = (js[l] || []).filter((x) => JSON.stringify(prev.get(x.id)) !== JSON.stringify(x));
+      const nu = rec[l].filter((x) => !prev.has(x.id)).length;
+      nuevosT += nu; cambiosT += rec[l].length - nu;
+      retirados.push(...rec[l].filter((x) => x.retirado && !prev.get(x.id)?.retirado).map((x) => `${l}: ${x.titulo_es || x.titulo_en || x.entidad || x.ley || x.id}`));
+      cuenta[l] = nu;
+    }
+    if (nuevosT || cambiosT || djs?.documentos.length) {
+      const out = join(TMP, "jsf.sql");
+      console.error(node("scripts/generar-jsf.mjs", recortado("jsf-documentos.json", rec), djs?.documentos.length ? recortado("documentos-jsf.json", djs) : "-", out));
+      partes.push(`-- Junta de Supervisión Fiscal: ${nuevosT} registros nuevos, ${cambiosT} con cambios y ${djs?.documentos.length || 0} copias nuevas\n` + sqlDe(out));
+      const total = jres?.archivos, copias = jres?.copias;
+      resumen.push(`- **Junta de Supervisión Fiscal**: ${n(nuevosT, "registro nuevo", "registros nuevos")} (biblioteca ${cuenta.biblioteca}, presupuesto ${cuenta.presupuesto}, contratos ${cuenta.contratos}, leyes ${cuenta.leyes}); ` +
+        `${n(cambiosT, "con datos cambiados", "con datos cambiados")}; ${n(djs?.documentos.length || 0, "archivo copiado", "archivos copiados")}, con su huella SHA-256` +
+        (total ? ` (${copias} de ${total} archivos ya copiados)` : ""));
+      const lista = (L) => L.slice(0, 30).join("; ") + (L.length > 30 ? ` y ${L.length - 30} más` : "");
+      if (retirados.length > 20) resumen.push(`- ⚠️ ${retirados.length} registros ya no aparecen en la biblioteca de la Junta (${lista(retirados)}). Se marcan «retirados», nunca se borran; conviene confirmar en la Junta que no es una falla.`);
+      else if (retirados.length) resumen.push(`- ${n(retirados.length, "registro ya no aparece", "registros ya no aparecen")} en la biblioteca de la Junta (${lista(retirados)}): ${retirados.length === 1 ? "queda" : "quedan"} «retirado», sin borrar.`);
+    }
+  }
+  for (const x of jres?.revisar || []) resumen.push(`- ⚠️ Revisar: ${x}`);
+}
+
 // --- 5. Calendario del Senado y de la Cámara: eventos nuevos, cambiados o retirados y PDF de cada sesión ----
 for (const [CH, C, DC, SEN, CUERPO, DEL] of [
   ["senate", "data/fuentes/calendario-senado.json", "data/fuentes/documentos-calendario-senado.json", "Senado de Puerto Rico", "Senado", "del Senado"],

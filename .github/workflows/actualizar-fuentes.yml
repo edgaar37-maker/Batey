@@ -193,6 +193,11 @@ jobs:
         continue-on-error: true
         run: python3 scripts/contralor_informes.py --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/contralor-informes.txt; exit ${PIPESTATUS[0]}
 
+      - name: "Junta de Supervisión Fiscal: biblioteca de documentos, presupuesto, contratos y leyes (copia por tandas)"
+        id: jsf
+        continue-on-error: true
+        run: python3 scripts/jsf_documentos.py --max 2500 --minutos 50 --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/jsf-documentos.txt; exit ${PIPESTATUS[0]}
+
       - name: "Instituto de Estadísticas: archivos nuevos de cada informe (actuales y 1/7 del archivo)"
         id: estadisticas
         continue-on-error: true
@@ -362,6 +367,7 @@ jobs:
           ORDENES: ${{ steps.ordenes.outcome }}
           REGLAMENTOS: ${{ steps.reglamentos.outcome }}
           CONTRALOR: ${{ steps.contralor.outcome }}
+          JSF: ${{ steps.jsf.outcome }}
           ESTADISTICAS: ${{ steps.estadisticas.outcome }}
           ZIPS: ${{ steps.zips.outcome }}
           RECETAS: ${{ steps.recetas.outcome }}
@@ -385,6 +391,7 @@ jobs:
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."
           [ "$REGLAMENTOS" = "failure" ] && fallas="$fallas\n- El registro de reglamentos del Departamento de Estado (app.estado.gobierno.pr) no respondió o vino incompleto (no se cambió nada de los reglamentos)."
           [ "$CONTRALOR" = "failure" ] && fallas="$fallas\n- La búsqueda de informes de la Oficina del Contralor (iapconsulta.ocpr.gov.pr) no respondió o vino incompleta (no se cambió nada de los informes)."
+          [ "$JSF" = "failure" ] && fallas="$fallas\n- La biblioteca de documentos de la Junta de Supervisión Fiscal (documentlibrary.oversightboard.pr.gov) no respondió o vino incompleta (no se cambió nada de sus documentos)."
           [ "$SENADO" = "failure" ] && fallas="$fallas\n- El Senado (senado.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario), o no se pudo bajar algún PDF de sesión (se vuelve a intentar en la próxima revisión)."
           [ "$CAMARA_CAL" = "failure" ] && fallas="$fallas\n- La Cámara (camara.pr.gov) no respondió o cambió el formato de su calendario (no se cambió nada del calendario)."
           [ "$ESTADISTICAS" = "failure" ] && fallas="$fallas\n- El sitio del Instituto de Estadísticas (estadisticas.pr.gov) no respondió o cambió su formato (se conservan los archivos que ya estaban)."

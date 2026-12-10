@@ -872,7 +872,7 @@ await ok("el público lee entidades, productos y el calendario oficial", async (
   const r = (await as(null, `select (select count(*)::int from public.source_agencies where kind in ('pr', 'federal', 'municipal', 'privado')) a,
     (select count(*)::int from public.source_products where origin = 'instituto') p,
     (select count(*)::int from public.source_releases) c, (select count(*)::int from public.source_products where placement = 'structure') e`)).rows[0];
-  eq(r, { a: 111, p: 814, c: 288, e: 102 }, "conteos");
+  eq(r, { a: 114, p: 814, c: 288, e: 102 }, "conteos");
 });
 await ok("cada fuente que cita la app está en el repertorio con su entidad; las noticias no se copian", async () => {
   const r = (await as(null, `select count(*)::int n, count(*) filter (where p.agency_id is null)::int sin_entidad,
@@ -881,10 +881,10 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
       bool_or(p.agency_id = 'ogp' and p.url like '%FY27-Consolidado-por-Agencia%') ogp
     from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   // + la ficha de cada medida de la Cámara y de cada nombramiento en SUTRA (3 dic. 2026), y el Registro de Reglamentos del Departamento de Estado (4 dic. 2026)
-  eq(r, { n: 6323, sin_entidad: 0, org: 15, noticias_copiadas: 0, ogp: true }, "citadas");
+  eq(r, { n: 6363, sin_entidad: 0, org: 86, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  eq(c, { n: 23, mal: 0 }, "copias de documentos citados");
+  eq(c, { n: 26, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
   const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,

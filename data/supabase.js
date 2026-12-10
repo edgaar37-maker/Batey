@@ -712,6 +712,85 @@
       .catch(function () { return audFromJson(o, fetchImpl); });
   }
 
+  // Documentos de la Junta de Supervisión Fiscal (biblioteca oficial; tablas oversight_documents y oversight_files).
+  // o = { list: "biblioteca" | "presupuesto" | "contratos" | "leyes", q: texto (sin importar acentos ni idioma),
+  //       type: [tipo en español, tipo en inglés] (biblioteca), org: id de la entidad del organigrama, limit, offset }.
+  // Devuelve { rows, total, from }; cada fila trae sus archivos (copia en R2 si ya está; si no, el enlace de la Junta).
+  // Si la base no responde, lee data/fuentes/jsf-documentos.json (y su inventario de copias) y filtra aquí.
+  var JSF_SEL = "list,fomb_key,doc_date,title_es,title_en,category_es,category_en,type_es,type_en,entity,org_node,counterpart,fiscal_year,amount,status,law,urls,response_urls,detail";
+  var JSF_URL = "https://juntasupervision.pr.gov/documentos/";
+  function jsfFile(u, role, F) {
+    var c = F[u];
+    return { role: role, original: u, path: c ? c.storage_path : null, bytes: c ? c.bytes : null, name: c ? c.file_name : null,
+      url: c ? CONFIG.docs + "/" + c.storage_path.split("/").map(encodeURIComponent).join("/") : null };
+  }
+  function jsfObj(r, F) {
+    var files = (r.urls || []).map(function (u) { return jsfFile(u, r.list === "presupuesto" ? "solicitud" : "documento", F); })
+      .concat((r.response_urls || []).map(function (u) { return jsfFile(u, "respuesta", F); }));
+    return { list: r.list, key: r.fomb_key, date: r.doc_date, title_es: r.title_es, title_en: r.title_en, cat_es: r.category_es, cat_en: r.category_en,
+      type_es: r.type_es, type_en: r.type_en, entity: r.entity, org: r.org_node, counterpart: r.counterpart, fy: r.fiscal_year, amount: r.amount == null ? null : +r.amount,
+      status: r.status, law: r.law, detail: r.detail || null, files: files, source: JSF_URL };
+  }
+  var jsfJson = null;
+  function jsfFromJson(o, fetchImpl) {
+    if (!jsfJson) jsfJson = Promise.all([
+      fetchImpl("data/fuentes/jsf-documentos.json").then(function (r) { if (!r.ok) throw new Error("jsf " + r.status); return r.json(); }),
+      fetchImpl("data/fuentes/documentos-jsf.json").then(function (r) { return r.ok ? r.json() : { documentos: [] }; }, function () { return { documentos: [] }; }),
+      fetchImpl("data/fuentes/jsf-entidades.json").then(function (r) { return r.ok ? r.json() : { revisadas: {} }; }, function () { return { revisadas: {} }; })
+    ]).then(function (res) {
+      var F = {}, igual = {}, rev = res[2].revisadas || {}, out = [];
+      ((root.PR_DATA && root.PR_DATA.org && root.PR_DATA.org.nodes) || []).forEach(function (n) { igual[regFold(n.en)] = n.id; igual[regFold(n.es)] = n.id; });
+      res[1].documentos.forEach(function (d) { F[d.fuente] = { storage_path: d.ruta, bytes: d.bytes, file_name: d.archivo }; });
+      ["biblioteca", "presupuesto", "contratos", "leyes"].forEach(function (l) {
+        (res[0][l] || []).forEach(function (r) {
+          if (r.retirado) return;
+          var x = jsfObj({ list: l, fomb_key: r.id, doc_date: r.fecha, title_es: r.titulo_es || null, title_en: l === "leyes" ? r.ley + " – " + (r.tipo_en || "Review") : r.titulo_en || null,
+            category_es: r.categoria_es || null, category_en: r.categoria_en || null, type_es: r.tipo_es || null, type_en: r.tipo_en || null, entity: r.entidad || null,
+            org_node: r.entidad ? rev[r.entidad] || igual[regFold(r.entidad)] || null : null, counterpart: r.contraparte || null, fiscal_year: r.ano_fiscal || null,
+            amount: r.monto, status: r.estatus || null, law: r.ley || null, urls: l === "presupuesto" ? r.solicitud : r.url ? [r.url] : [], response_urls: l === "presupuesto" ? r.respuesta : [],
+            detail: l === "leyes" ? { aprobada: r.aprobada, certificada: r.certificada, revisada: r.revisada, impacto: r.impacto, evaluacion: r.evaluacion } : null }, F);
+          x.search = regFold([r.titulo_es, r.titulo_en, r.tipo_es, r.tipo_en, r.categoria_es, r.categoria_en, r.entidad, r.contraparte, r.ano_fiscal, r.ley, r.estatus].filter(Boolean).join(" "));
+          out.push(x);
+        });
+      });
+      return out;
+    }).catch(function (e) { jsfJson = null; throw e; });
+    return jsfJson.then(function (all) {
+      var w = regFold(o.q).split(" ").filter(Boolean);
+      var list = all.filter(function (r) {
+        return (!o.list || r.list === o.list) && (!o.org || r.org === o.org) && (!o.type || r.type_es === o.type[0] || r.type_en === o.type[1]) && w.every(function (x) { return r.search.indexOf(x) >= 0; });
+      });
+      list.sort(function (a, b) { return (b.date || "") < (a.date || "") ? -1 : (b.date || "") > (a.date || "") ? 1 : 0; });
+      var off = o.offset || 0;
+      return { rows: list.slice(off, off + (o.limit || 20)), total: list.length, from: "json" };
+    });
+  }
+  function jsf(o, fetchImpl) {
+    o = o || {}; fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var p = ["select=" + JSF_SEL, "removed_on=is.null", "order=doc_date.desc.nullslast,id.desc", "limit=" + (o.limit || 20), "offset=" + (o.offset || 0)];
+    if (o.list) p.push("list=eq." + encodeURIComponent(o.list));
+    if (o.org) p.push("org_node=eq." + encodeURIComponent(o.org));
+    if (o.type) p.push("or=(type_es.eq." + encodeURIComponent('"' + o.type[0] + '"') + ",type_en.eq." + encodeURIComponent('"' + o.type[1] + '"') + ")");
+    var w = regFold(o.q).split(" ").filter(Boolean);
+    if (w.length) p.push("and=(" + w.map(function (x) { return "search.ilike.*" + encodeURIComponent(x) + "*"; }).join(",") + ")");
+    var H = { headers: { apikey: CONFIG.key, Accept: "application/json" } };
+    return fetchImpl(CONFIG.url + "/rest/v1/oversight_documents?" + p.join("&"), { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("Supabase " + r.status + " en oversight_documents");
+        var cr = /\/(\d+)$/.exec(r.headers.get("Content-Range") || "");
+        return r.json().then(function (rows) {
+          var U = []; rows.forEach(function (x) { (x.urls || []).concat(x.response_urls || []).forEach(function (u) { if (U.indexOf(u) < 0) U.push(u); }); });
+          var fp = U.length ? fetchImpl(CONFIG.url + "/rest/v1/oversight_files?select=original_url,storage_path,bytes,file_name&original_url=in.(" +
+            U.map(function (u) { return encodeURIComponent('"' + u.replace(/"/g, '\\"') + '"'); }).join(",") + ")", H).then(function (r2) { return r2.ok ? r2.json() : []; }, function () { return []; }) : Promise.resolve([]);
+          return fp.then(function (fs) {
+            var F = {}; fs.forEach(function (f) { F[f.original_url] = f; });
+            return { rows: rows.map(function (x) { return jsfObj(x, F); }), total: cr ? +cr[1] : rows.length, from: "db" };
+          });
+        });
+      })
+      .catch(function () { return jsfFromJson(o, fetchImpl); });
+  }
+
   // Búsqueda del encabezado: medidas sin número de ley y órdenes ejecutivas (función buscar, en español y sin acentos)
   var buscarCache = {};
   function buscar(q, n, fetchImpl) {
@@ -721,6 +800,6 @@
     return (buscarCache[k] = get("rpc/buscar?q=" + encodeURIComponent(q) + "&n=" + (n || 10), fetchImpl).catch(function (e) { delete buscarCache[k]; throw e; }));
   }
 
-  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, audits: audits, config: CONFIG };
+  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

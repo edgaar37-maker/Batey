@@ -198,7 +198,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && f !== "documentos-contralor-informes.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && f !== "documentos-contralor-informes.json" && f !== "documentos-jsf.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -867,6 +867,44 @@ await ok("se busca sin importar acentos ni mayúsculas", async () => {
 });
 await fails("nadie del público escribe informes del Contralor", () => as(U, "update public.audit_reports set kind = 'X'"));
 
+console.log("\nDocumentos de la Junta de Supervisión Fiscal");
+const JS = leerSi("data/fuentes/jsf-documentos.json"), DJS = leerSi("data/fuentes/documentos-jsf.json");
+await ok("cada registro de la biblioteca de la Junta está en la base con su lista, su fecha, sus enlaces y la fuente", async () => {
+  if (!JS || JS.biblioteca.length < 9000 || JS.presupuesto.length < 4000 || JS.contratos.length < 2500) throw new Error("listas de la Junta incompletas en el archivo");
+  const r = (await as(null, `select o.list, o.fomb_key, o.doc_date::text f, o.title_es, o.title_en, o.entity, o.amount::float8 m, o.status, o.urls, o.response_urls, o.removed_on::text rm, s.url
+    from public.oversight_documents o join public.sources s on s.id = o.source_id`)).rows;
+  const todos = ["biblioteca", "presupuesto", "contratos", "leyes"].flatMap((l) => JS[l].map((g) => ({ l, g })));
+  eq(r.length, todos.length, "registros");
+  const by = new Map(r.map((x) => [x.list + "|" + x.fomb_key, x]));
+  const mal = todos.filter(({ l, g }) => { const x = by.get(l + "|" + g.id); if (!x) return true;
+    const urls = l === "presupuesto" ? g.solicitud : g.url ? [g.url] : [];
+    return x.f !== (g.fecha || null) || x.title_es !== (g.titulo_es || null) || (l === "biblioteca" && x.title_en !== (g.titulo_en || null)) || x.entity !== (g.entidad || null) ||
+      x.m !== (g.monto ?? null) || x.status !== (g.estatus || null) || JSON.stringify(x.urls) !== JSON.stringify(urls) ||
+      JSON.stringify(x.response_urls) !== JSON.stringify(l === "presupuesto" ? g.respuesta : []) || x.rm !== (g.retirado || null) || x.url !== JS.url; });
+  eq(mal.map(({ l, g }) => l + " " + g.id).slice(0, 5), [], "registros que no cuadran con el archivo");
+});
+await ok("la entidad de la Junta se ata al organigrama solo por nombre igual o revisado a mano", async () => {
+  const rev = JSON.parse(readFileSync(join(root, "data/fuentes/jsf-entidades.json"), "utf8")).revisadas;
+  const r = (await as(null, "select entity, org_node from public.oversight_documents where org_node is not null group by entity, org_node")).rows;
+  const ctx = {}; new Function("window", readFileSync(join(root, "data/data.js"), "utf8"))(ctx);
+  const nodes = new Map(ctx.PR_DATA.org.nodes.map((n) => [n.id, n]));
+  const f = (s) => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  eq(r.filter((x) => rev[x.entity] !== x.org_node && f(nodes.get(x.org_node)?.en) !== f(x.entity) && f(nodes.get(x.org_node)?.es) !== f(x.entity)).map((x) => x.entity), [], "entidades atadas sin regla");
+  if (r.length < 50) throw new Error("muy pocas entidades atadas: " + r.length);
+});
+await ok("cada archivo copiado de la Junta está en la base con su enlace oficial y su huella", async () => {
+  const docs = DJS ? DJS.documentos : [];
+  const r = (await as(null, "select original_url, storage_path, sha256, bytes from public.oversight_files")).rows;
+  eq(r.length, docs.length, "copias");
+  const by = new Map(r.map((x) => [x.storage_path, x]));
+  eq(docs.filter((d) => { const x = by.get(d.ruta); return !x || x.sha256 !== d.sha256 || x.bytes !== d.bytes || x.original_url !== d.fuente; }).map((d) => d.ruta).slice(0, 3), [], "copias que no cuadran");
+});
+await ok("se busca en los documentos de la Junta sin importar acentos ni idioma del título", async () => {
+  const r = (await as(null, "select count(*) filter (where search like '%carta%')::int es, count(*) filter (where search like '%letter%')::int en from public.oversight_documents where list = 'biblioteca'")).rows[0];
+  if (r.es < 1000 || r.en < 1000) throw new Error("búsqueda: " + JSON.stringify(r));
+});
+await fails("nadie del público escribe documentos de la Junta", () => as(U, "update public.oversight_documents set status = 'X'"));
+
 console.log("\nRepertorio de fuentes (Instituto de Estadísticas)");
 await ok("el público lee entidades, productos y el calendario oficial", async () => {
   const r = (await as(null, `select (select count(*)::int from public.source_agencies where kind in ('pr', 'federal', 'municipal', 'privado')) a,
@@ -881,7 +919,7 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
       bool_or(p.agency_id = 'ogp' and p.url like '%FY27-Consolidado-por-Agencia%') ogp
     from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   // + la ficha de cada medida de la Cámara y de cada nombramiento en SUTRA (3 dic. 2026), y el Registro de Reglamentos del Departamento de Estado (4 dic. 2026)
-  eq(r, { n: 6363, sin_entidad: 0, org: 86, noticias_copiadas: 0, ogp: true }, "citadas");
+  eq(r, { n: 6364, sin_entidad: 0, org: 86, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   eq(c, { n: 26, mal: 0 }, "copias de documentos citados");

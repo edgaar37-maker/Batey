@@ -16,7 +16,7 @@
       fuWhy_calendario: "El calendario oficial prometía {p} para el {d} y el último dato en el sitio es de {u}.", fuWhy_frecuencia: "El último dato es de {u} y se publica {f}.", "fuWhy_al-dia": "El último dato ({u}) llegó dentro de su frecuencia.",
       fuWhy_descontinuado: "El Instituto lo marca como descontinuado.", "fuWhy_sin-dato": "El sitio del Instituto no tiene un periodo de datos para este producto.", "fuWhy_sin-frecuencia": "El sitio no indica una frecuencia fija.",
       fuRule: "Cómo se decide el color", fuRuleTxt: "Verde: el último dato llegó dentro de su frecuencia más un margen (mensual: 4 meses; trimestral: 9½ meses; anual: 3 años), y no falta nada que el calendario oficial prometiera. Amarillo: está atrasado según esa regla o según una fecha ya pasada del calendario oficial. Rojo: atrasado y una ley exige publicarlo (solo con la ley confirmada en su texto). Gris: el Instituto lo marca como descontinuado. Nunca se dice «descontinuado» por cuenta propia.",
-      fuTitle: "Caja de fuentes", fuBoxIntro: "Todas las fuentes de Borinquen en un solo lugar: el inventario del Instituto de Estadísticas y cada documento, página o noticia que cita la app, agrupados por la entidad que los produce. Lo actual también aparece en la ficha de su entidad en Estructura.", fuCited: "Citadas en la app", fuIntl: "Organismos internacionales y academia", fuMedia: "Medios de comunicación", fuOther: "Otras fuentes", fuCitedIn: "Se cita en", fuCitedFilter: "Fuentes de {l}", fuDocType: "Tipo", fuStepDoc: "Fuente", fuLinkNews: "Solo enlace: es una noticia y no se copia, por derechos de autor. Se guarda la dirección y el título.", fuLinkWeb: "Solo enlace: es una página web que puede cambiar. Se guarda la dirección y el título.", fuCopyPend: "La copia de este documento se guardará en la próxima revisión.", "cit_estructura/organigrama": "Organigrama", "cit_estructura/gabinete": "Gabinete", "cit_estructura/cronologia": "Cronología económica", cit_estructura: "Estructura", "cit_gobierno/leyes": "Leyes", "cit_gobierno/votaciones": "Votaciones", "cit_gobierno/ordenes": "Órdenes ejecutivas", "cit_gobierno/legisladores": "Legisladores", "cit_gobierno/gobernantes": "Gobernantes", "cit_gobierno/comisionados": "Comisionados residentes", "cit_gobierno/alcaldias": "Alcaldías", "cit_gobierno/reglamentos": "Reglamentos", "cit_gobierno/auditorias": "Auditorías del Contralor", cit_gobierno: "Gobierno",
+      fuTitle: "Caja de fuentes", fuBoxIntro: "Todas las fuentes de Borinquen en un solo lugar: el inventario del Instituto de Estadísticas y cada documento, página o noticia que cita la app, agrupados por la entidad que los produce. Lo actual también aparece en la ficha de su entidad en Estructura.", fuCited: "Citadas en la app", fuIntl: "Organismos internacionales y academia", fuMedia: "Medios de comunicación", fuOther: "Otras fuentes", fuCitedIn: "Se cita en", fuCitedFilter: "Fuentes de {l}", fuDocType: "Tipo", fuStepDoc: "Fuente", fuLinkNews: "Solo enlace: es una noticia y no se copia, por derechos de autor. Se guarda la dirección y el título.", fuLinkWeb: "Solo enlace: es una página web que puede cambiar. Se guarda la dirección y el título.", fuCopyPend: "La copia de este documento se guardará en la próxima revisión.", "cit_estructura/organigrama": "Organigrama", "cit_estructura/gabinete": "Gabinete", "cit_estructura/cronologia": "Cronología económica", cit_estructura: "Estructura", "cit_gobierno/leyes": "Leyes", "cit_gobierno/votaciones": "Votaciones", "cit_gobierno/ordenes": "Órdenes ejecutivas", "cit_gobierno/legisladores": "Legisladores", "cit_gobierno/gobernantes": "Gobernantes", "cit_gobierno/comisionados": "Comisionados residentes", "cit_gobierno/alcaldias": "Alcaldías", "cit_gobierno/reglamentos": "Reglamentos", "cit_gobierno/auditorias": "Auditorías del Contralor", "cit_estructura/jsf": "Junta de Supervisión Fiscal", cit_gobierno: "Gobierno",
       fuQ: "Buscar informe o entidad", fuAll: "Todo", fuNow: "En Estructura", fuArch: "Archivo", fuNoAg: "Sin entidad identificada", fuNoAgNote: "El sitio del Instituto no dice quién produjo estos documentos (casi todos son de su biblioteca virtual). Una propuesta solo se aplica cuando el dueño de Borinquen la revisa.",
       fuProp: "Propuesta por revisar: {a}", fuFed: "Agencias federales", fuMun: "Municipios y entidades municipales", fuPriv: "Entidades privadas", fuPR: "Gobierno de Puerto Rico", fuNoHits: "Nada coincide con la búsqueda.", fuMore: "Ver {n} más",
       fuBack: "Volver", fuEyebrow: "Repertorio de fuentes", fuStepAg: "Entidad", fuStepPr: "Informe", fuStepFi: "Archivos", fuStepCal: "Calendario oficial 2026", fuStepCite: "Lo que usa esta gráfica",
@@ -34,7 +34,7 @@
       fuWhy_calendario: "The official calendar promised {p} for {d}, and the latest data on the site is from {u}.", fuWhy_frecuencia: "The latest data is from {u} and it is published {f}.", "fuWhy_al-dia": "The latest data ({u}) arrived within its frequency.",
       fuWhy_descontinuado: "The Institute marks it as discontinued.", "fuWhy_sin-dato": "The Institute's site has no data period for this product.", "fuWhy_sin-frecuencia": "The site gives no fixed frequency.",
       fuRule: "How the color is decided", fuRuleTxt: "Green: the latest data arrived within its frequency plus a margin (monthly: 4 months; quarterly: 9½ months; yearly: 3 years), and nothing the official calendar promised is missing. Yellow: behind schedule by that rule or by a past date in the official calendar. Red: behind schedule and a law requires it (only with the law confirmed in its text). Gray: the Institute marks it as discontinued. We never call something discontinued on our own.",
-      fuTitle: "Source box", fuBoxIntro: "Every Borinquen source in one place: the Statistics Institute inventory and every document, page or news story the app cites, grouped by the entity that produces it. Current items also appear on their entity's page in Structure.", fuCited: "Cited in the app", fuIntl: "International organizations and academia", fuMedia: "News media", fuOther: "Other sources", fuCitedIn: "Cited in", fuCitedFilter: "Sources for {l}", fuDocType: "Type", fuStepDoc: "Source", fuLinkNews: "Link only: it is a news story and is not copied, for copyright reasons. The address and title are kept.", fuLinkWeb: "Link only: it is a web page that may change. The address and title are kept.", fuCopyPend: "A copy of this document will be saved on the next review.", "cit_estructura/organigrama": "Organization chart", "cit_estructura/gabinete": "Cabinet", "cit_estructura/cronologia": "Economic timeline", cit_estructura: "Structure", "cit_gobierno/leyes": "Laws", "cit_gobierno/votaciones": "Votes", "cit_gobierno/ordenes": "Executive orders", "cit_gobierno/legisladores": "Legislators", "cit_gobierno/gobernantes": "Governors", "cit_gobierno/comisionados": "Resident commissioners", "cit_gobierno/alcaldias": "Mayors", "cit_gobierno/reglamentos": "Regulations", "cit_gobierno/auditorias": "Comptroller audits", cit_gobierno: "Government",
+      fuTitle: "Source box", fuBoxIntro: "Every Borinquen source in one place: the Statistics Institute inventory and every document, page or news story the app cites, grouped by the entity that produces it. Current items also appear on their entity's page in Structure.", fuCited: "Cited in the app", fuIntl: "International organizations and academia", fuMedia: "News media", fuOther: "Other sources", fuCitedIn: "Cited in", fuCitedFilter: "Sources for {l}", fuDocType: "Type", fuStepDoc: "Source", fuLinkNews: "Link only: it is a news story and is not copied, for copyright reasons. The address and title are kept.", fuLinkWeb: "Link only: it is a web page that may change. The address and title are kept.", fuCopyPend: "A copy of this document will be saved on the next review.", "cit_estructura/organigrama": "Organization chart", "cit_estructura/gabinete": "Cabinet", "cit_estructura/cronologia": "Economic timeline", cit_estructura: "Structure", "cit_gobierno/leyes": "Laws", "cit_gobierno/votaciones": "Votes", "cit_gobierno/ordenes": "Executive orders", "cit_gobierno/legisladores": "Legislators", "cit_gobierno/gobernantes": "Governors", "cit_gobierno/comisionados": "Resident commissioners", "cit_gobierno/alcaldias": "Mayors", "cit_gobierno/reglamentos": "Regulations", "cit_gobierno/auditorias": "Comptroller audits", "cit_estructura/jsf": "Financial Oversight Board", cit_gobierno: "Government",
       fuQ: "Search report or entity", fuAll: "All", fuNow: "In Structure", fuArch: "Archive", fuNoAg: "No entity identified", fuNoAgNote: "The Institute's site does not say who produced these documents (most are from its virtual library). A proposal only applies after Borinquen's owner reviews it.",
       fuProp: "Proposal to review: {a}", fuFed: "Federal agencies", fuMun: "Municipalities and municipal entities", fuPriv: "Private entities", fuPR: "Government of Puerto Rico", fuNoHits: "Nothing matches the search.", fuMore: "Show {n} more",
       fuBack: "Back", fuEyebrow: "Source directory", fuStepAg: "Entity", fuStepPr: "Report", fuStepFi: "Files", fuStepCal: "Official 2026 calendar", fuStepCite: "What this chart uses",
@@ -48,6 +48,42 @@
     var MG = { Diario: 60, Semanal: 60, Quincenal: 60, Mensual: 120, Trimestre: 200, Anual: 730, "Cada 5 Años": 730, Decenal: 1095 };
     var MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
     var R = null, RP = null, el = null, S = null, PAGE = 60;
+    // Bases de datos (decidido por el dueño el 10 dic. 2026): las listas completas con buscador (reglamentos, auditorías,
+    // documentos de la Junta) viven aquí, no en Gobierno. #estructura/fuentes/bd/<base>
+    Object.assign(UI.es, { fuDbH: "Bases de datos", fuDbIntro: "Listas completas que Borinquen copia de su fuente oficial, con buscador.", fuDbAll: "Todas las fuentes",
+      fuDb_reglamentos: "Reglamentos de las agencias", fuDbA_reglamentos: "Departamento de Estado",
+      fuDb_auditorias: "Informes del Contralor", fuDbA_auditorias: "Oficina del Contralor",
+      "fuDb_jsf-biblioteca": "Biblioteca de documentos", "fuDb_jsf-presupuesto": "Cambios de presupuesto", "fuDb_jsf-contratos": "Contratos revisados", "fuDb_jsf-leyes": "Revisión de leyes nuevas",
+      fuDbA_jsf: "Junta de Supervisión Fiscal" });
+    Object.assign(UI.en, { fuDbH: "Databases", fuDbIntro: "Complete lists Borinquen copies from their official source, with search.", fuDbAll: "All sources",
+      fuDb_reglamentos: "Agency regulations", fuDbA_reglamentos: "Department of State",
+      fuDb_auditorias: "Comptroller reports", fuDbA_auditorias: "Office of the Comptroller",
+      "fuDb_jsf-biblioteca": "Document library", "fuDb_jsf-presupuesto": "Budget changes", "fuDb_jsf-contratos": "Reviewed contracts", "fuDb_jsf-leyes": "New law reviews",
+      fuDbA_jsf: "Financial Oversight Board" });
+    var DBS = ["reglamentos", "auditorias", "jsf-biblioteca", "jsf-presupuesto", "jsf-contratos", "jsf-leyes"], DBN = { reglamentos: "regentry", auditorias: "audentry" }, JDB = {};
+    function dbAg(k) { return tt("fuDbA_" + (/^jsf-/.test(k) ? "jsf" : k)); }
+    function dbsHtml() {
+      return '<section class="fu-dbs"><h3>' + esc(tt("fuDbH")) + '</h3><p class="note">' + esc(tt("fuDbIntro")) + '</p><ul class="fu-dbl">' + DBS.map(function (k) {
+        return '<li><button type="button" class="fu-dbb" data-fudb="' + k + '"><b>' + esc(tt("fuDb_" + k)) + '</b><small>' + esc(dbAg(k)) + '</small><span aria-hidden="true">&rsaquo;</span></button></li>';
+      }).join("") + '</ul></section>';
+    }
+    function dbHtml(k) {
+      return '<section class="sen-sec"><p class="docb"><button type="button" class="btn sm" data-fudb="">&larr; ' + esc(tt("fuDbAll")) + '</button></p>' +
+        '<p class="eyebrow">' + esc(dbAg(k)) + '</p><h2 id="fuT">' + esc(tt("fuDb_" + k)) + '</h2><div id="fuDbM"></div></section>';
+    }
+    // Las secciones de REGL y AUD (y el buscador de cada lista de la Junta) se crean una vez y se mueven: así no pierden lo buscado
+    function dbNode(k) {
+      if (DBN[k]) return document.getElementById(DBN[k]);
+      if (!JDB[k] && typeof JSF !== "undefined") { var d = document.createElement("div"); d.className = "lawentry fudb"; JDB[k] = { el: d, api: JSF.mount(d, k.slice(4)) }; }
+      return JDB[k] && JDB[k].el;
+    }
+    function dbPark() {
+      var h = document.getElementById("fuDbHold"); if (!h || !el) return;
+      Array.prototype.forEach.call(el.querySelectorAll("#fuDbM > *"), function (n) { h.appendChild(n); });
+    }
+    function dbMount() {
+      var m = el.querySelector("#fuDbM"), n = m && dbNode(S.db); if (n) m.appendChild(n);
+    }
     function today() { return window.BateySupabase && BateySupabase.hoyPR ? BateySupabase.hoyPR(0) : new Date().toISOString().slice(0, 10); }
     function calCovers(p) {
       var m = /^([A-Z][a-z]{2})-(\d\d)$/.exec(p); if (m) return "20" + m[2] + "-" + ("0" + MON[m[1]]).slice(-2);
@@ -219,6 +255,7 @@
     function boxHtml() {
       var nd = S.node && orgNodes()[S.node];
       return '<section class="sen-sec"><h2 id="fuT">' + esc(S.cita ? citaTitle() : tt("fuTitle")) + (nd ? ' · ' + esc(oname(nd)) : '') + '</h2><p class="note">' + esc(tt("fuBoxIntro")) + '</p>' +
+        (nd || S.cita ? '' : dbsHtml()) +
         '<div class="sen-f"><input class="search" type="search" id="fuQ" placeholder="' + esc(tt("fuQ")) + '" aria-label="' + esc(tt("fuQ")) + '" value="' + esc(S.q || "") + '"></div>' +
         '<div class="fu-chips" role="group">' + [["all", "fuAll"], ["now", "fuNow"], ["arch", "fuArch"], ["cita", "fuCited"]].map(function (c) { return '<button type="button" class="chip" data-fuf="' + c[0] + '" aria-pressed="' + (S.f === c[0]) + '">' + esc(tt(c[1])) + '</button>'; }).join("") +
         (nd || S.cita ? '<button type="button" class="chip" data-funode="" aria-pressed="false">' + esc(tt("fuAllAg")) + '</button>' : '') + '</div>' +
@@ -313,8 +350,10 @@
       if (!el || !S) return;
       var fp = R && S.id && R.P[S.id];
       if (fp && !fp.filesOk && !fp.filesP) fp.filesP = BateySupabase.repFiles(fp.id).then(function (f) { fp.files = f; fp.filesOk = true; if (S && S.id === fp.id) render(); }, function () { fp.filesP = null; fp.filesErr = true; if (S && S.id === fp.id) render(); });
-      var body = !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>' + (S.url ? '<p class="docb"><a class="btn sm" href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '')) : boxHtml();
+      dbPark();
+      var body = S.db ? dbHtml(S.db) : !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>' + (S.url ? '<p class="docb"><a class="btn sm" href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '')) : boxHtml();
       el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-fux>&larr; ' + esc(tt("fuBack")) + '</button><p class="eyebrow">' + esc(tt("fuEyebrow")) + '</p></header><div class="sen-b"><div class="sen-in">' + body + '</div></div>';
+      if (S.db) dbMount();
       if (S.hl) { var my = S; setTimeout(function () { if (S === my) hlRun(); }, 30); }
     }
     // ---------- Resaltado: el ⓘ (o un enlace de fuente) abre el repertorio y señala unos segundos lo citado ----------
@@ -354,7 +393,7 @@
       var my = S;
       setTimeout(function () { T.forEach(function (t) { t.classList.remove("fu-hl"); }); if (S === my && Date.now() >= my.hlUntil) my.hl = null; }, left);
     }
-    function hashOf() { return "#estructura/fuentes" + (S.id ? "/" + encodeURIComponent(S.id) : "") + (!S.id && S.node ? "?entidad=" + encodeURIComponent(S.node) : !S.id && S.cita ? "?cita=" + encodeURIComponent(S.cita) : ""); }
+    function hashOf() { if (S.db) return "#estructura/fuentes/bd/" + S.db; return "#estructura/fuentes" + (S.id ? "/" + encodeURIComponent(S.id) : "") + (!S.id && S.node ? "?entidad=" + encodeURIComponent(S.node) : !S.id && S.cita ? "?cita=" + encodeURIComponent(S.cita) : ""); }
     function ensureEl() {
       if (el) return;
       el = document.createElement("div"); el.className = "sen fu"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "fuT"); el.hidden = true;
@@ -362,6 +401,10 @@
       el.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null; if (!t) return;
         if (t.closest("[data-fux]")) { close(true); return; }
+        // Una entidad en una base de datos (data-regorg) abre su ficha en Estructura (REGL la abre; aquí se cierra el repertorio)
+        if (t.closest("[data-regorg]")) { close(false); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} return; }
+        var db = t.closest("[data-fudb]");
+        if (db) { S.db = DBS.indexOf(db.dataset.fudb) >= 0 ? db.dataset.fudb : null; S.hl = null; try { history.pushState({ fu: 1 }, "", hashOf()); } catch (x) {} render(); var sbd = el.querySelector(".sen-b"); if (sbd) sbd.scrollTop = 0; return; }
         var dv = t.closest("[data-fudv]"), fp = S && S.id && R && R.P[S.id];
         if (dv && fp && fp.files) { viewFile(fp, fp.files[+dv.dataset.fudv]); return; }
         var zo = t.closest("[data-zvo]");
@@ -382,10 +425,10 @@
     }
     // id = producto (o null para la caja); node = filtra la caja por entidad; cite = {p, t, f} desde una gráfica
     // hl = {ids: [...]} o {url}: lo que se resalta al llegar (ver hlRun)
-    function open(id, node, fromHash, cite, cita, hl) {
+    function open(id, node, fromHash, cite, cita, hl, db) {
       ensureEl();
       var prev = S;
-      S = { id: id || null, node: node || null, cita: cita || null, f: node ? "arch" : "all", q: "", more: {}, cite: cite || null, err: false, hl: hl || (cite || (cita && !id) ? {} : null), url: hl && hl.url || null };
+      S = { db: db || null, id: id || null, node: node || null, cita: cita || null, f: node ? "arch" : "all", q: "", more: {}, cite: cite || null, err: false, hl: hl || (cite || (cita && !id) ? {} : null), url: hl && hl.url || null };
       if (!fromHash) { try { history.pushState({ fu: 1 }, "", hashOf()); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render();
@@ -399,7 +442,7 @@
     function close(user) {
       if (!el || el.hidden) return;
       FX.close(el);
-      el.hidden = true; el.innerHTML = ""; S = null;
+      dbPark(); el.hidden = true; el.innerHTML = ""; S = null;
       if (!document.querySelector(".sen:not(.fu):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#estructura\/fuentes/.test(location.hash)) return;
       if (history.state && history.state.fu) { history.back(); return; }
@@ -409,12 +452,14 @@
       var mm = /^#estructura\/fuentes(?:\/([^?]+))?(?:\?(.*))?$/.exec(location.hash);
       if (!mm) { if (S) close(false); return false; }
       var Q = {}; (mm[2] || "").split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) Q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
-      var id = mm[1] ? decodeURIComponent(mm[1]) : null, cite = Q.p || Q.t || Q.f ? { p: Q.p, t: Q.t, f: Q.f } : null;
-      if (!S || S.id !== id || S.node !== (Q.entidad || null) || S.cita !== (Q.cita || null)) open(id, Q.entidad || null, true, cite, Q.cita || null);
+      var id = mm[1] ? decodeURIComponent(mm[1]) : null, db = id && /^bd\//.test(id) ? id.slice(3) : null;
+      if (db) { if (DBS.indexOf(db) < 0) db = null; id = null; if (!S || S.db !== db) { if (S) { S.db = db; S.id = null; render(); } else open(null, null, true, null, null, null, db); } return true; }
+      var cite = Q.p || Q.t || Q.f ? { p: Q.p, t: Q.t, f: Q.f } : null;
+      if (!S || S.db || S.id !== id || S.node !== (Q.entidad || null) || S.cita !== (Q.cita || null)) open(id, Q.entidad || null, true, cite, Q.cita || null);
       return true;
     }
     window.addEventListener("hashchange", fromHash);
-    document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { render(); document.querySelectorAll(".ofu[data-done]").forEach(function (e) { if (R) e.innerHTML = panelHtml(e.dataset.fu); }); }, 0); });
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { Object.keys(JDB).forEach(function (k) { JDB[k].api.relabel(); }); render(); document.querySelectorAll(".ofu[data-done]").forEach(function (e) { if (R) e.innerHTML = panelHtml(e.dataset.fu); }); }, 0); });
     // Desde la ficha de una entidad (o cualquier enlace «Fuente» de una gráfica: data-fuo="<producto>")
     document.addEventListener("click", function (e) {
       if (!e.target.closest || (el && el.contains(e.target))) return;
@@ -425,5 +470,6 @@
     }, true);
     // Todos los informes del repertorio (para la búsqueda del encabezado)
     function lista() { return load().then(function (r) { return r.list; }); }
-    return { slot: slot, fill: fill, open: open, close: close, fromHash: fromHash, estado: estado, lista: lista };
+    function openDb(k) { return open(null, null, false, null, null, null, k); }
+    return { openDb: openDb, slot: slot, fill: fill, open: open, close: close, fromHash: fromHash, estado: estado, lista: lista };
   })();

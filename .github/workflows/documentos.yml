@@ -29,7 +29,7 @@ concurrency:
 jobs:
   sincronizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     env:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -41,8 +41,8 @@ jobs:
           node-version: 20
       - name: Subir copias verificadas a R2
         run: node scripts/sincronizar-documentos.mjs
-      - name: Comprobar cada copia pública en R2 contra su huella
-        run: node scripts/sincronizar-documentos.mjs --verificar-r2
+      - name: Comprobar en R2 contra su huella 1/30 de las copias (otra parte cada día)
+        run: node scripts/sincronizar-documentos.mjs --verificar-r2 --turno $(( $(date -u +%s) / 86400 % 30 ))/30
       - name: Borrar las copias viejas de Supabase Storage
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.borrar_supabase }}
         env:

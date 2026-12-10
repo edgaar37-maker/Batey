@@ -249,7 +249,10 @@
       OD_BR.forEach(function (br) {
         s += '<button type="button" class="odbr c-' + OD_CAT[br] + '" data-odgo="' + br + '" data-odk="' + br + '"><span class="odbt">' + esc(tt("odBr_" + br)) + '</span></button>';
       });
-      return s + '</div></div>';
+      // La Junta de Supervisión Fiscal no es de ninguna rama (la creó el Congreso con PROMESA): va aparte, debajo,
+      // y abre sus bases de datos en el repertorio de fuentes (módulo JSF)
+      s += '</div><button type="button" class="odfed" data-jsfo="jsf-biblioteca"><span><b>' + esc(tt("jsfH")) + '</b><small>' + esc(tt("odFed")) + '</small></span><i aria-hidden="true">&rsaquo;</i></button>';
+      return s + '</div>';
     }
     var key = p[p.length - 1], cat = orgNodes()[key] ? orgNodes()[key].cat : OD_CAT[key], body = "";
     if (p.length === 1 && p[0] === "exe") {
@@ -448,6 +451,7 @@
     if (FUE) left += FUE.slot(n.id);
     if (REGL) left += REGL.slot(n.id);
     if (AUD) left += AUD.slot(n.id);
+    if (JSF) left += JSF.slot(n.id);
     right = '<h3>' + esc(tt("orgBudH")) + '</h3>' + (n.bud ? budBlock(n) : '<p class="note">' + esc(tt("orgNoBudTxt")) + '</p>');
     if (n.debt) right += '<h3>' + esc(tt("orgDebH")) + '</h3>' + debtBlock(n);
     return { left: left, right: right };

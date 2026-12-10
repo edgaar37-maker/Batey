@@ -457,10 +457,14 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     <p class="orgsrc"><button type="button" class="btn sm" data-fubox="" data-fucita="gobierno" data-i18n="orgSrcAll">Sources for this page</button></p>
   </section>
 
-  <!-- Reglamentos de las agencias (Registro de Reglamentos del Departamento de Estado): la llena el módulo REGL -->
-  <section class="ecoentry lawentry tab-gov" id="regentry" aria-labelledby="regT"></section>
-  <!-- Informes de auditoría de la Oficina del Contralor (búsqueda oficial de la OCPR): la llena el módulo AUD -->
-  <section class="ecoentry lawentry tab-gov" id="audentry" aria-labelledby="audT"></section>
+  <!-- Bases de datos del repertorio de fuentes (decidido por el dueño el 10 dic. 2026: no van en Gobierno). Esperan aquí,
+       escondidas, y el repertorio (FUE) las pasa a su vista «Bases de datos» al abrirla.
+       Reglamentos de las agencias (Registro de Reglamentos del Departamento de Estado): la llena el módulo REGL.
+       Informes de auditoría de la Oficina del Contralor (búsqueda oficial de la OCPR): la llena el módulo AUD. -->
+  <div id="fuDbHold" hidden>
+    <section class="lawentry fudb" id="regentry" aria-labelledby="regT"></section>
+    <section class="lawentry fudb" id="audentry" aria-labelledby="audT"></section>
+  </div>
 
   <section class="ecoentry tab-eco" id="ecoentry">
     <div><p class="eyebrow" data-i18n="ecoEyebrow">History and economy</p><h3 data-i18n="ecoTitle">Puerto Rico's economic and political timeline</h3><p class="note" data-i18n="ecoSub">Population, income, debt, governors, disasters, laws and federal aid since 1947, on one interactive chart.</p></div>
@@ -879,6 +883,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   //@incluir pantallas/leyes.js
   //@incluir pantallas/reglamentos.js
   //@incluir pantallas/auditorias.js
+  //@incluir pantallas/junta.js
   //@incluir pantallas/ficha-legislador.js
   //@incluir pantallas/ficha-gobernante.js
   //@incluir pantallas/ficha-comisionado.js

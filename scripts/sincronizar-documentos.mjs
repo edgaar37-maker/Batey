@@ -9,7 +9,7 @@
 // Uso:
 //   node scripts/sincronizar-documentos.mjs --verificar        # solo descarga los originales y verifica huellas
 //   R2_…=… node scripts/sincronizar-documentos.mjs             # sube a R2 lo que falte
-//   node scripts/sincronizar-documentos.mjs --verificar-r2     # descarga cada copia pública de R2 y verifica su huella
+//   node scripts/sincronizar-documentos.mjs --verificar-r2 [--turno D/M]  # descarga cada copia pública de R2 (o 1/M) y verifica su huella
 //   R2_…=… SUPABASE_SECRET_KEY=… node scripts/sincronizar-documentos.mjs --borrar-supabase
 //       # verifica cada copia en R2 y, solo si coincide, borra la copia vieja de Supabase Storage
 // Las llaves solo existen como secretos de GitHub Actions (nunca en el repositorio).
@@ -72,7 +72,7 @@ async function obtener(d) {
     const b = await bajar(publicaSupabase(d));
     if (sha(b) === d.sha256) return b;
   } catch { /* no estaba en Supabase */ }
-  const b = await intentar(() => bajar(encodeURI(d.url)));
+  const b = await intentar(() => bajar(/%[0-9A-Fa-f]{2}/.test(d.url) ? d.url : encodeURI(d.url))  /* ya codificada: no se codifica dos veces */);
   const h = sha(b);
   if (h !== d.sha256) throw new Error(`El original cambió en la fuente: ${d.url}\n  esperado ${d.sha256}\n  obtenido ${h}\n  Revise el documento y actualice el inventario en una PR.`);
   return b;
@@ -153,9 +153,13 @@ if (MODO === "verificar") {
     process.exit(1);
   }
 } else if (MODO === "verificar-r2") {
-  const malos = await comprobarR2(docs);
+  // --turno D/M: solo 1/M de las copias (siempre las mismas para el mismo D): con decenas de miles de archivos,
+  // bajarlos todos en cada corrida tarda horas. Lo recién subido ya se verificó al subirlo.
+  const iT = process.argv.indexOf("--turno"), T = iT > 0 ? process.argv[iT + 1].split("/").map(Number) : null;
+  const lista = T ? docs.filter((d) => parseInt(sha(d.ruta).slice(0, 8), 16) % T[1] === T[0] % T[1]) : docs;
+  const malos = await comprobarR2(lista);
   malos.forEach((r) => console.log(`  ✗ ${r}`));
-  console.log(`${docs.length - malos.length} de ${docs.length} copias en R2 coinciden con su huella.`);
+  console.log(`${lista.length - malos.length} de ${lista.length} copias en R2 coinciden con su huella${T ? ` (turno ${T[0] % T[1]}/${T[1]} de ${docs.length})` : ""}.`);
   if (malos.length) process.exit(1);
 } else {
   if (!SUPABASE_SECRET_KEY) { console.log("Falta SUPABASE_SECRET_KEY."); process.exit(1); }

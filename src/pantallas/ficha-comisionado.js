@@ -4,7 +4,7 @@
   // ocupa el cargo hoy), y las medidas que presentó o copatrocinó según Congress.gov, con su último trámite.
   // Mismo diseño que la ficha de cada legislador (clases .sen-*). Datos: scripts/comisionados_perfiles.py.
   var RCF = (function () {
-    Object.assign(UI.es, { rcEyebrow: "Comisionado residente · {t}", rcEyebrowF: "Comisionada residente · {t}", rcRoleM: "Comisionado residente en Washington", rcRoleF: "Comisionada residente en Washington",
+    Object.assign(UI.es, { rcEyebrow: "Comisionado residente · {t}", rcFunc: "Representa a Puerto Rico en la Cámara de Representantes de Estados Unidos y es el único miembro del Congreso elegido por cuatro años. Presenta proyectos y enmiendas, participa en los debates del pleno y vota en las comisiones, pero no vota en la aprobación final de las leyes en el pleno.", rcFuncSrc: "Fuente: 48 U.S.C. § 891 y la oficina del comisionado residente", rcEyebrowF: "Comisionada residente · {t}", rcRoleM: "Comisionado residente en Washington", rcRoleF: "Comisionada residente en Washington",
       rcCaucus: "En la Cámara federal", rcCaucusD: "Caucus demócrata", rcCaucusR: "Caucus republicano",
       rcVoteH: "No vota en el pleno", rcVote: "Es miembro de la Cámara de Representantes federal con voz, pero sin voto en la aprobación final de las medidas en el pleno. Puede presentar medidas, hablar en el pleno y votar en las comisiones a las que pertenece.", rcVoteSrc: "Fuente: Servicio de Investigación del Congreso (CRS)",
       rcCom: "Comisiones", rcComSrc: "Fuente: Secretaría de la Cámara federal (clerk.house.gov), consultado el {d}", rcComNone: "Las comisiones de periodos anteriores aún no están cargadas; se añadirán con su fuente oficial.",
@@ -17,7 +17,7 @@
       rcAuA: "Autor", rcAuAF: "Autora", rcAuC: "Coautor", rcAuCF: "Coautora", rcAllR: "Autor y coautor ({n})", rcAllRF: "Autora y coautora ({n})", rcAllC: "Todos los Congresos ({n})", rcCongress: "{n}.º Congreso ({a}–{b})",
       rcFlQ: "Buscar en sus medidas", rcFiled: "Presentada el {d}", rcLast: "Último trámite: {e} ({d})", rcLaw: "Ley pública", rcSee: "Congress.gov",
       rcFlNote: "Fuente: Congress.gov (Biblioteca del Congreso). El último trámite se muestra tal como lo publica Congress.gov (en inglés). No incluye enmiendas.", rcFlAsOf: "Datos consultados el {d}." });
-    Object.assign(UI.en, { rcEyebrow: "Resident Commissioner · {t}", rcEyebrowF: "Resident Commissioner · {t}", rcRoleM: "Resident Commissioner in Washington", rcRoleF: "Resident Commissioner in Washington",
+    Object.assign(UI.en, { rcEyebrow: "Resident Commissioner · {t}", rcFunc: "Represents Puerto Rico in the U.S. House of Representatives and is the only member of Congress elected to a four-year term. Introduces bills and amendments, takes part in floor debate and votes in committees, but does not vote on final passage of legislation on the floor.", rcFuncSrc: "Source: 48 U.S.C. § 891 and the Resident Commissioner’s office", rcEyebrowF: "Resident Commissioner · {t}", rcRoleM: "Resident Commissioner in Washington", rcRoleF: "Resident Commissioner in Washington",
       rcCaucus: "In the U.S. House", rcCaucusD: "Democratic caucus", rcCaucusR: "Republican caucus",
       rcVoteH: "No floor vote", rcVote: "A member of the U.S. House of Representatives with a voice but no vote on final passage of measures on the floor. The Resident Commissioner can introduce measures, speak on the floor and vote in the committees they serve on.", rcVoteSrc: "Source: Congressional Research Service (CRS)",
       rcCom: "Committees", rcComSrc: "Source: Office of the Clerk of the U.S. House (clerk.house.gov), checked {d}", rcComNone: "Committees for earlier terms are not loaded yet; they will be added with their official source.",
@@ -126,7 +126,7 @@
     function render() {
       if (!el || !S) return;
       var r = byId(S.id);
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-rcx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt(FEM[r.id] ? "rcEyebrowF" : "rcEyebrow", { t: termLbl(r) })) + '</p></header>' +
+      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-rcx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt(FEM[r.id] ? "rcEyebrowF" : "rcEyebrow", { t: termLbl(r) })) + '</p>' + roleP(tt("rcFunc"), (D.rulesSources || {}).rc, tt("rcFuncSrc")) + '</header>' +
         '<div class="sen-b"><div class="sen-in">' + card(r) +
         '<section class="sen-sec"><h3>' + esc(tt("rcCom")) + '</h3>' + comHtml(r) + '</section>' +
         '<section class="sen-sec" id="rcFlSec"><h3>' + esc(tt("rcFlH")) + '</h3><div id="rcFl">' + flHtml() + '</div></section></div></div>';

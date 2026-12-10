@@ -82,6 +82,21 @@ test.describe("Gobierno", () => {
     await page.locator('.tchip[data-term="2013"]').click();
     await expect(page.locator('.tchip[data-term="2013"]')).toHaveAttribute("aria-pressed", "true");
   });
+
+  test("Mapa: el círculo del distrito escoge el distrito y acerca el mapa", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    const mapa = page.locator("#elec .emap");
+    await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+    await expect(page.locator("#elec .ekey .sp")).toBeVisible();
+    await mapa.locator('.bd [data-sd="2"]').click();
+    await expect(page.locator('#elec .elegend [data-sd="2"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#einfo")).toContainText("Arecibo");
+    await expect(mapa).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+    await page.locator("#elec [data-ezout]").click();
+    await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 /);
+    await expect(page.locator("#elec [data-ezout]")).toBeHidden();
+  });
 });
 
 test.describe("Fichas", () => {
@@ -105,6 +120,7 @@ test.describe("Fichas", () => {
   test("Gobernante", async ({ page, errores }) => {
     await abrir(page, "#gobierno/gobernacion/2025/jenniffer-gonzalez-colon");
     await expect(ficha(page)).toContainText("Jenniffer González Colón");
+    await expect(ficha(page).locator(".sen-role")).toContainText("Rama Ejecutiva");
   });
 
   test("Exgobernante", async ({ page, errores }) => {
@@ -115,6 +131,7 @@ test.describe("Fichas", () => {
   test("Comisionado residente", async ({ page, errores }) => {
     await abrir(page, "#gobierno/comisionado/2025/pablo-jose-hernandez-rivera");
     await expect(ficha(page)).toContainText("Pablo José Hernández Rivera");
+    await expect(ficha(page).locator(".sen-role")).toContainText("no vota en la aprobación final");
   });
 
   test("Volver cierra la ficha", async ({ page, errores }) => {

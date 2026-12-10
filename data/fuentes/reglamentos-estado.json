@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
  "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/ReglOnLine.aspx",
- "consultado": "2026-12-09T12:02:15Z",
+ "consultado": "2026-12-10T12:08:33Z",
  "nota": "Cada reglamento radicado en el Departamento de Estado según la Ley 38-2017 (LPAU), tal como lo muestra el registro oficial: número, título, agencia, fecha de radicación, estatus y PDF. Se lee agencia por agencia con «Status: Todos».",
  "agencias": 214,
  "agencias_fallidas": [],
@@ -99935,7 +99935,7 @@
    "agencia": "Panel sobre el Fiscal Especial Independiente",
    "radicado": "2019-11-14",
    "radicado_texto": "14-Nov-2019",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9124.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -99946,7 +99946,7 @@
    "agencia": "Panel sobre el Fiscal Especial Independiente",
    "radicado": "2019-11-14",
    "radicado_texto": "14-Nov-2019",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9125.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -99957,7 +99957,7 @@
    "agencia": "Panel sobre el Fiscal Especial Independiente",
    "radicado": "2019-11-14",
    "radicado_texto": "14-Nov-2019",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9126.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -106601,7 +106601,7 @@
    "agencia": "Administración de Servicios Generales",
    "radicado": "2026-02-09",
    "radicado_texto": "09-Feb-2026",
-   "estatus": "Activo",
+   "estatus": "Enmendado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9734.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9734ING.pdf",
    "primera_vez": "2026-12-04"
@@ -107529,6 +107529,94 @@
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9818.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
+  },
+  {
+   "numero": "9819",
+   "titulo": "REGLAMENTO PARA LA EVALUACIÓN Y PROCESAMIENTO EXPEDITO DE LAS SOLICITUDES DE INFORMACIÓN PÚBLICA BAJO LA CUSTODIA DE LA OFICINA DEL PANEL SOBRE EL FISCAL ESPECIAL INDEPENDIENTE",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "radicado_texto": "04-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9819.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-10"
+  },
+  {
+   "numero": "9820",
+   "titulo": "REGLAMENTO PARA EL MANEJO DEL ARMAS DE FUEGO Y MUNICIONES DE LA OFICINA DEL PANEL SOBRE EL FISCAL ESPECIAL INDEPENDIENTE.",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "radicado_texto": "04-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9820.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-10"
+  },
+  {
+   "numero": "9821",
+   "titulo": "RECLAMENTO DE LA UNIDAD DE PROCESAMIENTO ADMINISTRATIVO DISCIPLINARIO",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "radicado_texto": "04-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9821.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-10"
+  },
+  {
+   "numero": "9822",
+   "titulo": "REGLAMENTO PARA LA OBTENCIÓN, MANEJO Y DISPOSICIÓN DE HUELLAS DACTILARES Y FOTOGRAFÍAS TOMADAS A IMPUTADOS DE DELITO ANTE EL PANEL SOBRE EL FISCAL ESPECIAL INDEPENDIENTE",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "radicado_texto": "04-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9822.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-10"
+  },
+  {
+   "numero": "9823",
+   "titulo": "PROTOCOLO PARA LA PREVENCION Y MANEJ0 DE CASOS DE HOSTIGAMIENTO SEXUAL EN EL EMPLEO",
+   "agencia": "Panel sobre el Fiscal Especial Independiente",
+   "radicado": "2026-12-04",
+   "radicado_texto": "04-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9823.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-10"
+  },
+  {
+   "numero": "9824",
+   "titulo": "ENMIENDAS AL REGLAMENTO NÚM. 9734, REGLAMENTO UNIFORME DE COMPRAS, LICITACIONES Y CONTRATACIONES DE BIENES, OBRAS Y SERVICIOS NO PROFESIONALES DE LA ADMINISTRACIÓN DE SERVICIOS GENERALES DEL GOBIERNO DE PUERTO RICO",
+   "agencia": "Administración de Servicios Generales",
+   "radicado": "2026-12-07",
+   "radicado_texto": "07-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9824.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-10"
+  },
+  {
+   "numero": "9825",
+   "titulo": "REGLAMENTO PARA LA OPERACIÓN DEL CENTRO DE COORDINACIÓN DE EXCAVACIONES Y DEMOLICIONES DE LA DIRECTORIA DE EXCAVACIONES, DEMOLICIONES Y TUBERÍA ADSCRITA AL DEPARTAMENTO DE TRANSPORTACIÓN Y OBRAS PÚBLICAS",
+   "agencia": "Departamento de Transportación y Obras Públicas",
+   "radicado": "2026-12-07",
+   "radicado_texto": "07-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9825.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-10"
+  },
+  {
+   "numero": "9826",
+   "titulo": "REGLAMENTO PARA LA ADMINISTRACIÓN DEL FONDO DE MEJORAS MUNICIPALES BAJO EL PROGRAMA DE INFRAESTRUCTURA RURAL.",
+   "agencia": "Autoridad de Tierras de PR",
+   "radicado": "2026-12-08",
+   "radicado_texto": "08-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9826.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-10"
   }
  ]
 }

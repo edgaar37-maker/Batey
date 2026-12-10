@@ -35,6 +35,10 @@
 .odhead .odent { width: min(100%, 360px); }
 .odgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; align-items: stretch; }
 .odgrid.odlink { position: relative; padding-top: 16px; border-top: 2px solid var(--ink2); }
+.odrel { position: absolute; left: calc(50% + 6px); bottom: 2px; line-height: 0; }
+.odrel .srci { margin: 0; }
+.odgrid.odrest { margin-top: 18px; }
+.olsub { padding: 10px 12px 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink2); border-top: 1px solid var(--rule); }
 .odgrid.odgs4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .odent { position: relative; display: flex; flex-direction: column; border: 1px solid var(--ink); border-radius: 4px; background: var(--card); min-width: 0; transition: box-shadow .15s; }
 .odent.ro { border-radius: 12px; } .odent.c-dep { border-width: 2px; }

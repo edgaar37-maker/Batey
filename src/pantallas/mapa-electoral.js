@@ -1,5 +1,5 @@
   // ---------- electoral map and rules ----------
-  var ELEC = { mode: "sen", sd: -1, sd2: -1, hover: -1, pin: -1, term: "2025" }, SENCOL = ["#B9CBE6", "#F2D79B", "#BFDDB8", "#E9B8B2", "#CDBFE3", "#A9DAD6", "#EFC9A3", "#D6D6A0"], ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+  var ELEC = { mode: "sen", sd: -1, sd2: -1, hd: -1, hover: -1, pin: -1, term: "2025" }, SENCOL = ["#B9CBE6", "#F2D79B", "#BFDDB8", "#E9B8B2", "#CDBFE3", "#A9DAD6", "#EFC9A3", "#D6D6A0"], ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
   function sdIdx(n) { return D.map.order.indexOf(n); }
   function isOld() { return ELEC.term !== "2025"; }
   function termMem(ch) { return D.members[ch + "-" + ELEC.term]; }
@@ -13,6 +13,31 @@
     else if (sen) h += '<ul>' + senatorsOf(sd).map(function (m) { return personLi(m); }).join("") + '</ul>';
     else { var l = []; for (var d = i * 5 + 1; d <= i * 5 + 5; d++) { var r = repOf(d); if (r) l.push(personLi(r, tt("distHouse", { d: d }))); } h += '<ul>' + l.join("") + '</ul>'; }
     return h + '<p class="sub"><small>' + esc(tt("elecMunis")) + ': ' + esc(ms.join(", ")) + (ms.some(function (x) { return x.slice(-1) === "*"; }) ? ' · ' + esc(tt("elecStar")) : '') + '</small></p>';
+  }
+  // Distrito representativo: su representante y sus municipios (* = el municipio tiene más de un distrito)
+  function hdInfo(d) {
+    var r = repOf(d), ms = D.map.munis.filter(function (mu) { return mu.h.some(function (x) { return x[0] === d; }); }).map(function (mu) { return mu.n + (mu.h.length > 1 ? "*" : ""); });
+    return '<b>' + esc(tt("elecHdTitle", { d: d })) + '</b>' + (r ? '<ul>' + personLi(r) + '</ul>' : '') + '<p class="sub"><small>' + esc(tt("elecMunis")) + ': ' + esc(ms.join(", ")) + (ms.some(function (x) { return x.slice(-1) === "*"; }) ? ' · ' + esc(tt("elecStar")) : '') + '</small></p>';
+  }
+  function hdMunis(d) { var set = {}; D.map.munis.forEach(function (o, k) { if (o.h.some(function (x) { return x[0] === d; })) set[k] = 1; }); return set; }
+  // Círculo de cada distrito representativo: en el centro de los municipios que son solo suyos; si no tiene
+  // ninguno, dentro del municipio que comparte con menos distritos (el más grande si empatan), en fila con los
+  // demás círculos que caigan en ese municipio. Solo indica en qué municipios está, no su lugar exacto.
+  function hdSpots() {
+    var G = D.map; if (G.__hd) return G.__hd;
+    var out = {}, inMu = {};
+    for (var d = 1; d <= 40; d++) {
+      var own = G.munis.filter(function (mu) { return mu.h.length === 1 && mu.h[0][0] === d; });
+      if (own.length) { var bx = [1e9, 1e9, -1e9, -1e9], best = null, ba = -1; own.forEach(function (mu) { var b = muBox(mu), a = (b[2] - b[0]) * (b[3] - b[1]); if (a > ba) { ba = a; best = b; } }); out[d] = [(best[0] + best[2]) / 2, (best[1] + best[3]) / 2]; continue; }
+      var cand = G.munis.filter(function (mu) { return mu.h.some(function (x) { return x[0] === d; }); });
+      cand.sort(function (a, b) { var A = muBox(a), B = muBox(b); return a.h.length - b.h.length || (B[2] - B[0]) * (B[3] - B[1]) - (A[2] - A[0]) * (A[3] - A[1]); });
+      if (cand[0]) (inMu[cand[0].n] = inMu[cand[0].n] || { mu: cand[0], ds: [] }).ds.push(d);
+    }
+    Object.keys(inMu).forEach(function (n) {
+      var b = muBox(inMu[n].mu), ds = inMu[n].ds, cols = ds.length > 2 ? 2 : ds.length, rows = Math.ceil(ds.length / cols), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, step = 12;
+      ds.forEach(function (d, k) { out[d] = [cx + ((k % cols) - (cols - 1) / 2) * step, cy + (Math.floor(k / cols) - (rows - 1) / 2) * step]; });
+    });
+    return (G.__hd = out);
   }
   function legSize(p) { return p >= 40000 ? 16 : p > 20000 ? 14 : 12; }
   function mayorLine(name, withName) {
@@ -46,6 +71,8 @@
       var mu = G.munis[i], ma = areasOf(mu);
       set = {}; G.munis.forEach(function (o, k) { if (region) { if (areasOf(o).some(function (a) { return ma.indexOf(a) >= 0; })) set[k] = 1; } else if (o.h.some(function (a) { return mu.h.some(function (b) { return b[0] === a[0]; }); })) set[k] = 1; });
       html = muniInfo(i);
+    } else if (ELEC.hd > 0) {
+      set = hdMunis(ELEC.hd); html = hdInfo(ELEC.hd);
     } else if (sdSel >= 0) {
       set = sdMunis(); html = sdInfo(sdSel) + (ELEC.sd2 >= 0 && ELEC.sd2 !== sdSel ? '<hr class="sdsep">' + sdInfo(ELEC.sd2) : '');
     }
@@ -53,6 +80,11 @@
     Array.prototype.forEach.call(ps, function (p) { p.classList.toggle("dim", !!set && !set[+p.dataset.i]); p.classList.toggle("pin", +p.dataset.i === ELEC.pin); });
     var idle = !html; if (idle && box.classList.contains("idle") && box.firstChild) { /* keep idle content as is */ } else { box.className = "einfo" + (idle ? " idle" : ""); var nh = html || elecIdle(); /* no rehacer el recuadro si no cambió: perdería el clic en sus enlaces */ if (box.__h !== nh || box.__f !== box.firstChild) { box.innerHTML = nh; box.__h = nh; box.__f = box.firstChild; } }
     Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button, #elec .emap [data-sd]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd || +b.dataset.sd === ELEC.sd2)); });
+    // distritos representativos escogidos: el del círculo tocado, o todos los del municipio tocado
+    var hds = ELEC.hd > 0 ? [ELEC.hd] : ELEC.pin >= 0 && !region ? G.munis[ELEC.pin].h.map(function (x) { return x[0]; }) : [];
+    Array.prototype.forEach.call(svg.querySelectorAll("[data-hd]"), function (b) { b.setAttribute("aria-pressed", String(hds.indexOf(+b.dataset.hd) >= 0)); });
+    // borde del municipio escogido, encima de todo (sus vecinos, dibujados después, tapaban parte del borde)
+    var po = svg.querySelector(".mpin"); if (po) { if (ELEC.pin >= 0) po.setAttribute("d", G.munis[ELEC.pin].d); else po.removeAttribute("d"); }
     elecZoom(svg, zoomSet());
   }
   // ---------- acercamiento al distrito escogido ----------
@@ -61,6 +93,7 @@
   function zoomSet() {
     var G = D.map, set = null, region = ELEC.mode === "sen" || isOld();
     if (!region && ELEC.pin >= 0) { var mu = G.munis[ELEC.pin]; set = {}; G.munis.forEach(function (o, k) { if (o.h.some(function (a) { return mu.h.some(function (b) { return b[0] === a[0]; }); })) set[k] = 1; }); }
+    else if (!region && ELEC.hd > 0) set = hdMunis(ELEC.hd);
     else if (ELEC.sd >= 0) set = sdMunis();
     return set;
   }
@@ -95,7 +128,7 @@
     svg.style.setProperty("--z", z.toFixed(4));
     // las rayas y los puntos guardan su tamaño en pantalla; los círculos de cada distrito crecen un poco
     Array.prototype.forEach.call(svg.querySelectorAll("pattern"), function (p) { p.setAttribute("patternTransform", (p.id === "edots" ? "" : "rotate(45) ") + "scale(" + s.toFixed(4) + ")"); });
-    Array.prototype.forEach.call(svg.querySelectorAll(".bd [data-sd]"), function (g) { g.setAttribute("transform", "translate(" + g.dataset.x + " " + g.dataset.y + ") scale(" + sb.toFixed(4) + ")"); });
+    Array.prototype.forEach.call(svg.querySelectorAll(".bd [data-x]"), function (g) { g.setAttribute("transform", "translate(" + g.dataset.x + " " + g.dataset.y + ") scale(" + sb.toFixed(4) + ")"); });
     svg.__vb = v;
   }
   function elecZoom(svg, set) {

@@ -30,7 +30,12 @@
 .emap .dots { pointer-events: none; }
 .emap .bd { pointer-events: none; }
 /* El círculo de cada distrito es como su botón de la leyenda */
-.emap .bd [data-sd] { pointer-events: auto; cursor: pointer; outline: none; }
+.emap .bd [data-sd], .emap .bd [data-hd] { pointer-events: auto; cursor: pointer; outline: none; }
+.emap .bd [data-hd]:hover circle, .emap .bd [data-hd][aria-pressed="true"] circle { fill: var(--ink); }
+.emap .bd [data-hd]:hover text, .emap .bd [data-hd][aria-pressed="true"] text { fill: var(--paper); }
+.emap .bd [data-hd]:focus-visible circle { stroke: var(--link); stroke-width: 2; }
+/* borde del municipio escogido, encima de sus vecinos */
+.emap .mpin { fill: none; stroke: var(--ink); stroke-width: calc(2.2px / var(--z, 1)); stroke-linejoin: round; pointer-events: none; }
 .emap .bd [data-sd]:hover circle, .emap .bd [data-sd][aria-pressed="true"] circle { fill: var(--sc); stroke-width: 1.6; }
 .emap .bd [data-sd]:focus-visible circle { stroke: var(--link); stroke-width: 2; }
 .emap .bd text { pointer-events: none; }

@@ -687,6 +687,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   }
   function initElec() {
     var el = document.getElementById("elec");
+    elecPan(el);
     el.addEventListener("input", function (e) { if (e.target.id === "orgq") { ORG.q = e.target.value; applyOrgFilter(); } });
     el.addEventListener("keydown", function (e) { var bg = e.target.closest && e.target.closest(".emap [data-sd], .emap [data-hd]"); if (bg && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); bg.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; } var w = e.target.closest && e.target.closest(".hemiw"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openHx(w.dataset.hx, w); } });
     el.addEventListener("mouseover", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m && Date.now() < (ELEC.quiet || 0)) return; /* mientras el mapa se acerca, el municipio que pasa bajo el puntero no tapa lo escogido */ if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
@@ -694,7 +695,12 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     el.addEventListener("focusin", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
     el.addEventListener("focusout", function (e) { if (e.target.closest && e.target.closest("path.m")) { ELEC.hover = -1; elecSet(); } });
     el.addEventListener("click", function (e) {
-      if (e.target.closest(".emap, .elegend, [data-ezout]")) ELEC.quiet = Date.now() + 1300;
+      if (e.target.closest(".emap, .elegend, [data-ezout]")) {
+        ELEC.quiet = Date.now() + 1300;
+        // en el teléfono, lo escogido queda a la vista: el mapa arriba y su recuadro justo debajo
+        var wr0 = el.querySelector(".emapwrap");
+        if (wr0 && !e.target.closest("[data-ezout]") && window.matchMedia("(max-width: 900px)").matches) setTimeout(function () { var w1 = el.querySelector(".emapwrap"); if (w1 && w1.classList.contains("zoomed")) w1.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, 0);
+      }
       if (e.target.closest("[data-rules]")) { select("rules", "rules"); return; }
       var hxb = e.target.closest("[data-hx]"); if (hxb) { openHx(hxb.dataset.hx, hxb); return; }
       if (e.target.closest("[data-seats]")) { select("seats", "seats"); return; }

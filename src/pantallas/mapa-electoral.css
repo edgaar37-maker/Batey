@@ -40,6 +40,11 @@
 .emap .bd [data-sd]:focus-visible circle { stroke: var(--link); stroke-width: 2; }
 .emap .bd text { pointer-events: none; }
 .etool .ezout { margin-left: auto; }
+/* con algo escogido: sin leyenda (el recuadro de lo escogido queda debajo) y el mapa se mueve con el dedo o el ratón */
+.emapwrap.zoomed .mapfoot { display: none; }
+.emapwrap { scroll-margin-top: 8px; }
+.emap.zoomed { touch-action: none; cursor: grab; }
+.emap.zoomed.panning, .emap.zoomed.panning path.m { cursor: grabbing; }
 .emap .bd circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
 .emap .bd text { font: 600 8px Inter, system-ui, sans-serif; fill: var(--solid); text-anchor: middle; dominant-baseline: central; }
 .elegend { display: flex; flex-wrap: wrap; gap: 6px 8px; }

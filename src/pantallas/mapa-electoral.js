@@ -114,9 +114,10 @@
     // El distrito entero llena el ancho del mapa, con un margen y nunca más de 4 aumentos. Para que uno alto
     // (Mayagüez, de costa a costa) se acerque tanto como uno ancho, el mapa se hace más alto mientras está
     // acercado, hasta 7/10 del alto de la pantalla. El distrito queda centrado (aunque se vea mar a un lado).
-    var cw = (svg && svg.clientWidth) || 800, vh = window.innerHeight || 800, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
+    // En el teléfono (mapa arriba y recuadro debajo) el mapa deja ver el comienzo del recuadro de lo escogido.
+    var cw = (svg && svg.clientWidth) || 800, vh = window.innerHeight || 800, narrow = window.matchMedia && matchMedia("(max-width: 900px)").matches, maxH = narrow ? Math.max(200, vh - 330) : vh * .7, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
     w = Math.max(w, G.w / 4);
-    var ar = Math.min(G.w / G.h, Math.max(w / h, cw / (vh * .7)));
+    var ar = Math.min(G.w / G.h, Math.max(w / h, cw / maxH));
     w = Math.max(w, h * ar); h = w / ar;
     if (w >= G.w) return full;
     var x = (b[0] + b[2]) / 2 - w / 2, y = (b[1] + b[3]) / 2 - h / 2;
@@ -131,10 +132,38 @@
     Array.prototype.forEach.call(svg.querySelectorAll(".bd [data-x]"), function (g) { g.setAttribute("transform", "translate(" + g.dataset.x + " " + g.dataset.y + ") scale(" + sb.toFixed(4) + ")"); });
     svg.__vb = v;
   }
+  // Mover el mapa acercado con el dedo o el ratón; un arrastre no cuenta como toque
+  function elecPan(root) {
+    var drag = null;
+    root.addEventListener("pointerdown", function (e) {
+      var svg = e.target.closest && e.target.closest(".emap.zoomed"); if (!svg || !svg.__vb || (e.pointerType === "mouse" && e.button !== 0)) return;
+      drag = { svg: svg, x: e.clientX, y: e.clientY, vb: svg.__vb.slice(), k: svg.__vb[2] / svg.getBoundingClientRect().width, id: e.pointerId, moved: false };
+    });
+    root.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+      if (!drag.moved) { drag.moved = true; try { drag.svg.setPointerCapture(e.pointerId); } catch (x) {} drag.svg.classList.add("panning"); if (drag.svg.__raf) { cancelAnimationFrame(drag.svg.__raf); drag.svg.__raf = 0; } }
+      var G = D.map, v = drag.vb, x = v[0] - dx * drag.k, y = v[1] - dy * drag.k;
+      // sin salirse de la isla: al menos un tercio del recuadro sigue sobre el mapa
+      x = Math.min(Math.max(x, -v[2] * .66), G.w - v[2] * .34); y = Math.min(Math.max(y, -v[3] * .66), G.h - v[3] * .34);
+      zoomApply(drag.svg, [x, y, v[2], v[3]]);
+    });
+    function end(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      if (drag.moved) { ELEC.noclick = Date.now() + 400; drag.svg.classList.remove("panning"); }
+      drag = null;
+    }
+    root.addEventListener("pointerup", end); root.addEventListener("pointercancel", end);
+    // el toque que cierra un arrastre no escoge el municipio que quedó debajo
+    root.addEventListener("click", function (e) { if (Date.now() < (ELEC.noclick || 0) && e.target.closest && e.target.closest(".emap")) { e.stopPropagation(); e.preventDefault(); ELEC.noclick = 0; } }, true);
+  }
   function elecZoom(svg, set) {
     var to = zoomBox(set, svg), from = svg.__vb, zoomed = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout");
     if (rb) rb.hidden = !zoomed;
     svg.classList.toggle("zoomed", zoomed);
+    // con algo escogido, la leyenda se quita: debajo del mapa queda el recuadro de lo escogido
+    var wr = svg.closest(".emapwrap"); if (wr) wr.classList.toggle("zoomed", zoomed);
     if (svg.__zt && svg.__zt.join() === to.join()) return;
     svg.__zt = to; if (svg.__raf) cancelAnimationFrame(svg.__raf);
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

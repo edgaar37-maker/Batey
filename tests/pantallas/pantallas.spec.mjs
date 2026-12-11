@@ -113,6 +113,26 @@ test.describe("Gobierno", () => {
     await expect(mapa.locator(".mpin")).toHaveAttribute("d", /^M/);
   });
 
+  test("Mapa: al escoger se quita la leyenda y el mapa acercado se mueve arrastrando", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    const mapa = page.locator("#elec .emap");
+    await expect(page.locator("#elec .elegend")).toBeVisible();
+    await mapa.locator('.bd [data-sd="3"]').click();
+    await expect(page.locator("#elec .elegend")).toBeHidden();
+    await expect(page.locator("#einfo")).toContainText("Mayagüez");
+    const antes = await mapa.getAttribute("viewBox");
+    const caja = await mapa.boundingBox();
+    await page.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(caja.x + caja.width / 2 + 80, caja.y + caja.height / 2 + 10, { steps: 5 });
+    await page.mouse.up();
+    await expect(mapa).not.toHaveAttribute("viewBox", antes);
+    await expect(page.locator('#elec .elegend [data-sd="3"]')).toHaveAttribute("aria-pressed", "true");
+    await page.locator("#elec [data-ezout]").click();
+    await expect(page.locator("#elec .elegend")).toBeVisible();
+  });
+
   test("Mapa: un municipio en dos distritos escoge los dos", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, "#gobierno");

@@ -1,9 +1,9 @@
 /* Búsqueda del encabezado (módulo BQ): campo a la derecha de «Borinquen» y resultados debajo */
 .masthead { flex-wrap: nowrap; }
 .masthead > div:not(.bq) { flex: none; }
-.bq { position: relative; flex: 0 1 460px; min-width: 0; margin-bottom: 6px; display: flex; align-items: center; }
+.bq { position: relative; flex: 0 1 340px; min-width: 0; display: flex; align-items: center; }
 .bq > svg { position: absolute; left: 12px; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-.bq input { width: 100%; height: 44px; padding: 0 38px 0 38px; border: 1px solid var(--rule2); border-radius: 999px; background: var(--card); color: var(--ink); font: 400 16px/1 var(--f-sans); -webkit-appearance: none; appearance: none; }
+.bq input { width: 100%; height: 38px; padding: 0 38px 0 38px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); font: 400 16px/1 var(--f-sans); -webkit-appearance: none; appearance: none; }
 .bq input::-webkit-search-cancel-button { display: none; }
 .bq input::placeholder { color: var(--muted); }
 .bq input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy) 22%, transparent); }
@@ -34,8 +34,15 @@
 .bq-all { display: block; margin: 2px 16px 10px; padding: 6px 0; border: 0; background: transparent; color: var(--link); font: 600 13px/1.3 var(--f-sans); cursor: pointer; }
 .bq-all:hover, .bq-all:focus-visible { text-decoration: underline; outline: none; }
 @media (max-width: 640px) {
-  .masthead { gap: 10px 12px; }
-  .bq { flex: 1 1 auto; margin-bottom: 2px; }
-  .bq input { height: 40px; font-size: 16px; }
+  /* en el teléfono, solo la lupa; al tocarla, el campo ocupa toda la fila del encabezado */
+  .masthead { gap: 10px 12px; padding: 8px 2px; }
+  .masthead h1 { font-size: 26px; }
+  .bq { flex: 0 0 40px; }
+  .bq input { width: 40px; height: 40px; padding: 0; font-size: 16px; color: transparent; cursor: pointer; }
+  .bq input::placeholder { color: transparent; }
+  .bq > svg { left: 11px; stroke: var(--ink2); }
+  .bq:focus-within, .bq:has(input:not(:placeholder-shown)) { position: absolute; z-index: 5; left: 2px; right: 2px; top: 50%; transform: translateY(-50%); }
+  .bq:focus-within input, .bq:has(input:not(:placeholder-shown)) input { width: 100%; padding: 0 38px; color: var(--ink); cursor: text; }
+  .bq:focus-within input::placeholder { color: var(--muted); }
   .bq-p { width: calc(100vw - 32px); max-height: calc(100dvh - 190px); }
 }

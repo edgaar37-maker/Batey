@@ -214,12 +214,13 @@
   function govOfTerm(yr) { var s = yr + "-01-02"; return allGovs().filter(function (g) { return g.start <= s && (!g.end || g.end > s); })[0]; }
   function termYears() { return D.legislature.filter(function (t) { return t.chamber === "senate"; }).map(function (t) { return t.start.slice(0, 4); }).sort().reverse(); }
   function termBar() {
-    var h = '<div class="tbar"><span class="tlbl">' + esc(tt("igTermLbl")) + '</span><div class="tchips" role="group" aria-label="' + esc(tt("igTermAria")) + '">';
-    termYears().forEach(function (y) {
-      var g = govOfTerm(y);
-      h += '<button type="button" class="tchip" data-term="' + y + '" aria-pressed="' + (y === ELEC.term) + '">' + (g ? '<i class="sw" style="background:' + pcol(g.party) + '"></i>' : '') + y + '\u2013' + (+y + 4) + '' + '</button>';
+    var ys = termYears(), y0 = ELEC.term, g0 = govOfTerm(y0);
+    function sw(g) { return g ? '<i class="sw" style="background:' + pcol(g.party) + '"></i>' : ''; }
+    var h = '<div class="tdd"><button type="button" class="tddb" data-tdd aria-expanded="false" aria-controls="tddm"><small>' + esc(tt("igTermLbl")) + '</small>' + sw(g0) + y0 + '\u2013' + (+y0 + 4) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tddm" id="tddm" role="group" aria-label="' + esc(tt("igTermAria")) + '" hidden>';
+    ys.forEach(function (y, i) {
+      h += '<button type="button" class="tchip" data-term="' + y + '" aria-pressed="' + (y === ELEC.term) + '">' + sw(govOfTerm(y)) + y + '\u2013' + (+y + 4) + (i === 0 ? '<em>' + esc(tt("igCurrent")) + '</em>' : '') + '</button>';
     });
-    return h + '</div></div>';
+    return h + '<p>' + esc(tt("igTermColor")) + '</p></div></div>';
   }
   function leadersOf(M) {
     if (!M) return [];

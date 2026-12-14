@@ -40,6 +40,12 @@
 .emap .bd [data-sd]:focus-visible circle { stroke: var(--link); stroke-width: 2; }
 .emap .bd text { pointer-events: none; }
 .etool .ezout { margin-left: auto; }
+.ezout { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 10px; border: 1px solid var(--rule2); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; transition: opacity .2s ease, border-color .15s ease; }
+.ezout svg { width: 58px; height: auto; display: block; }
+.ezout path { fill: currentColor; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; }
+.ezout:hover:not(:disabled) { border-color: var(--navy); color: var(--link); }
+.ezout:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.ezout:disabled { opacity: .35; cursor: default; }
 /* con algo escogido: sin leyenda (el recuadro de lo escogido queda debajo) y el mapa se mueve con el dedo o el ratón */
 .emapwrap.zoomed .mapfoot { display: none; }
 .emapwrap { scroll-margin-top: 8px; }
@@ -133,7 +139,8 @@
 .mapfoot .ekey > span { display: flex; align-items: baseline; } .mapfoot .ekey i { flex: none; } .mapfoot .ekey .kS { display: none; }
 @media (max-width: 640px) {
   .ecard.emapcard { padding: 12px 12px 10px; }
-  .etool .tdd, .etool .tddb { flex: 1 1 100%; width: 100%; }
+  .etool .tdd { flex: 1 1 0; min-width: 0; } .etool .tddb { width: 100%; }
+  .etool .ezout { order: 1; margin-left: 0; } .etool .seg { order: 2; }
   .etool .tddb svg { margin-left: auto; }
   .etool .tddm { width: 100%; }
   .etool .seg { flex: 1 1 100%; display: flex; }

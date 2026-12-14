@@ -106,7 +106,8 @@ test.describe("Gobierno", () => {
     await expect(mapa).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
     await page.locator("#elec [data-ezout]").click();
     await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 /);
-    await expect(page.locator("#elec [data-ezout]")).toBeHidden();
+    await expect(page.locator("#elec [data-ezout]")).toBeDisabled();
+    await expect(page.locator("#elec [data-ezout]")).toHaveAttribute("aria-label", "Ver toda la isla");
   });
 
   test("Mapa de representativos: círculo del distrito, acercamiento y municipio con varios distritos", async ({ page, errores }) => {

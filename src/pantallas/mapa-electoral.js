@@ -160,7 +160,7 @@
   }
   function elecZoom(svg, set) {
     var to = zoomBox(set, svg), from = svg.__vb, zoomed = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout");
-    if (rb) rb.hidden = !zoomed;
+    if (rb) rb.disabled = !zoomed;
     svg.classList.toggle("zoomed", zoomed);
     // con algo escogido, la leyenda se quita: debajo del mapa queda el recuadro de lo escogido
     var wr = svg.closest(".emapwrap"); if (wr) wr.classList.toggle("zoomed", zoomed);

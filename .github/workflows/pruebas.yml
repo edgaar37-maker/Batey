@@ -1,15 +1,40 @@
 name: Pruebas
 
+# Corren en cada PR. En main ya no corren con cada fusión (era repetir las mismas pruebas de la PR
+# y gastaba la mitad de los minutos de esta tarea): corren una vez al día, a las 8:00 a. m. de PR,
+# solo si main cambió en las últimas 25 horas. Si fallan, abren el issue «Aviso: las pruebas
+# fallaron en main» y lo cierran solas cuando vuelven a pasar. También se pueden correr a mano.
 on:
   pull_request:
-  push:
-    branches: [main]
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  cambios:
+    # Solo en la corrida diaria: ¿llegó algo nuevo a main desde ayer?
+    runs-on: ubuntu-latest
+    outputs:
+      correr: ${{ steps.c.outputs.correr }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          fetch-depth: 50
+      - id: c
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ -n "$(git log --since='25 hours ago' --format=%H -1)" ]; then
+            echo "correr=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "main no cambió desde ayer: no hace falta volver a probar."
+          fi
+
   base-de-datos:
+    needs: cambios
+    if: needs.cambios.outputs.correr == '1'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +56,8 @@ jobs:
   pantallas:
     # Abre cada pantalla principal en un navegador (teléfono y escritorio) y falla si
     # alguna no carga o lanza un error de JavaScript. Ver tests/pantallas/README.md.
+    needs: cambios
+    if: needs.cambios.outputs.correr == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -53,3 +80,29 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  aviso:
+    # Solo en la corrida diaria de main: abre (o comenta) un aviso si algo falló y lo cierra cuando todo pasa.
+    needs: [cambios, base-de-datos, pantallas]
+    if: always() && github.event_name == 'schedule' && needs.cambios.outputs.correr == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BD: ${{ needs.base-de-datos.result }}
+      PANTALLAS: ${{ needs.pantallas.result }}
+      CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: |
+          titulo="Aviso: las pruebas fallaron en main"
+          hoy=$(TZ=America/Puerto_Rico date +%Y-%m-%d)
+          n=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number')
+          if [ "$BD" != "success" ] || [ "$PANTALLAS" != "success" ]; then
+            cuerpo="$(printf "Prueba diaria de main del $hoy:\n- Base de datos: $BD\n- Pantallas: $PANTALLAS\n\nAlgo que llegó a main en las últimas 24 horas rompió las pruebas. Detalle: $CORRIDA\n\nEste aviso se cierra solo cuando las pruebas vuelvan a pasar.")"
+            if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"; else gh issue create --title "$titulo" --body "$cuerpo" --assignee "${{ github.repository_owner }}" || gh issue create --title "$titulo" --body "$cuerpo"; fi
+          elif [ -n "$n" ]; then
+            gh issue comment "$n" --body "Las pruebas de main volvieron a pasar el $hoy: $CORRIDA"
+            gh issue close "$n"
+          fi

@@ -44,12 +44,6 @@ name: Actualizar fuentes oficiales
 #     las leyes (con sus votaciones) y 1/30 de las órdenes ejecutivas, de modo que cada ley se
 #     revisa una vez por semana y cada orden una vez al mes, sin un día más pesado que otro.
 #     La parte de cada día sale del número del día (--turno D/M) y siempre toca las mismas.
-# Pasos semanales (decidido por el dueño el 14 dic. 2026, para ahorrar minutos de GitHub): los más lentos
-# —registro de reglamentos, informes del Contralor, perfil de cada representante y archivos del Instituto
-# de Estadísticas con el índice de sus ZIP— corren solo los domingos (y cuando se corre a mano). La
-# comprobación de huellas de reglamentos y Contralor pasa a 1/4 por semana (cada PDF, una vez al mes,
-# como antes) y la del archivo del Instituto a 1/7 por semana. Si la PR del domingo queda abierta (hay
-# dudas), los pasos semanales siguen corriendo cada día hasta que se fusione, para no perder lo que trajeron.
 # También se puede correr a mano: pestaña Actions → «Actualizar fuentes oficiales» → Run workflow
 # (con «completo», revisa todo de una vez).
 on:
@@ -104,15 +98,7 @@ jobs:
           leyes="--turno $((dia % 7))/7"; ordenes="--turno $((dia % 30))/30"; completo=""
           if [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; ordenes="--completo"; completo=1; fi
           echo "leyes=$leyes" >> "$GITHUB_OUTPUT"; echo "ordenes=$ordenes" >> "$GITHUB_OUTPUT"; echo "completo=$completo" >> "$GITHUB_OUTPUT"
-          semana=$(( dia / 7 ))
-          echo "estadisticas=--turno $((semana % 7))/7" >> "$GITHUB_OUTPUT"
-          echo "mensual=--turno $((semana % 4))/4" >> "$GITHUB_OUTPUT"
-          # Pasos semanales: los domingos, a mano, o si la PR anterior sigue abierta (para no perder lo que trajo)
-          semanal=""
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/Puerto_Rico date +%u)" = "7" ]; then semanal=1; fi
-          if [ -z "$semanal" ] && [ -n "$(gh pr list --head "$RAMA" --state open --json number --jq '.[0].number')" ]; then semanal=1; echo "La PR anterior sigue abierta: hoy también corren los pasos semanales."; fi
-          echo "semanal=$semanal" >> "$GITHUB_OUTPUT"
-          [ -n "$semanal" ] && echo "Hoy corren también los pasos semanales (reglamentos, Contralor, representantes, Instituto)."
+          echo "estadisticas=--turno $((dia % 7))/7" >> "$GITHUB_OUTPUT"
           # PDF con Claude solo de lunes a viernes (hora de PR) en la corrida programada; el lunes lee lo que salió el fin de semana.
           # A mano (Run workflow) siempre se leen.
           dsem=$(TZ=America/Puerto_Rico date +%u)
@@ -197,27 +183,24 @@ jobs:
           grep -v "ya verificado$\|^página" data/fuentes/.actualizacion/ordenes.txt | tail -60
           exit $st
 
-      - name: "Departamento de Estado: registro de reglamentos (todas las agencias; PDF de los radicados desde 2025; semanal)"
+      - name: "Departamento de Estado: registro de reglamentos (todas las agencias; PDF de los radicados desde 2025)"
         id: reglamentos
         continue-on-error: true
-        if: steps.modo.outputs.semanal == '1'
-        run: python3 scripts/estado_reglamentos.py ${{ steps.modo.outputs.mensual }} 2>&1 | tee data/fuentes/.actualizacion/reglamentos.txt; exit ${PIPESTATUS[0]}
+        run: python3 scripts/estado_reglamentos.py --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/reglamentos.txt; exit ${PIPESTATUS[0]}
 
-      - name: "Oficina del Contralor: informes de auditoría (PDF de los publicados desde 2025; semanal)"
+      - name: "Oficina del Contralor: informes de auditoría (PDF de los publicados desde 2025)"
         id: contralor
         continue-on-error: true
-        if: steps.modo.outputs.semanal == '1'
-        run: python3 scripts/contralor_informes.py ${{ steps.modo.outputs.mensual }} 2>&1 | tee data/fuentes/.actualizacion/contralor-informes.txt; exit ${PIPESTATUS[0]}
+        run: python3 scripts/contralor_informes.py --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/contralor-informes.txt; exit ${PIPESTATUS[0]}
 
       - name: "Junta de Supervisión Fiscal: biblioteca de documentos, presupuesto, contratos y leyes (copia por tandas)"
         id: jsf
         continue-on-error: true
         run: python3 scripts/jsf_documentos.py --max 2500 --minutos 50 --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/jsf-documentos.txt; exit ${PIPESTATUS[0]}
 
-      - name: "Instituto de Estadísticas: archivos nuevos de cada informe (actuales y 1/7 del archivo; semanal)"
+      - name: "Instituto de Estadísticas: archivos nuevos de cada informe (actuales y 1/7 del archivo)"
         id: estadisticas
         continue-on-error: true
-        if: steps.modo.outputs.semanal == '1'
         run: |
           st=0; python3 scripts/estadisticas_archivos.py ${{ steps.modo.outputs.estadisticas }} > data/fuentes/.actualizacion/estadisticas.txt 2>&1 || st=$?
           grep -v ": [0-9]* archivos$" data/fuentes/.actualizacion/estadisticas.txt | tail -30
@@ -226,7 +209,6 @@ jobs:
       - name: "Instituto de Estadísticas: índice de lo que hay dentro de cada ZIP nuevo"
         id: zips
         continue-on-error: true
-        if: steps.modo.outputs.semanal == '1'
         run: python3 scripts/zip_miembros.py 2>&1 | tee data/fuentes/.actualizacion/zips.txt; exit ${PIPESTATUS[0]}
 
       - name: "Recetas de extracción: datos de los informes (Excel sin IA; PDF con Claude)"
@@ -250,9 +232,8 @@ jobs:
         continue-on-error: true
         run: python3 scripts/senado_contactos.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/contactos.txt; exit ${PIPESTATUS[0]}
 
-      - name: "Cámara: perfil oficial de cada representante (contacto, comisión, foto; semanal)"
+      - name: "Cámara: perfil oficial de cada representante (contacto, comisión, foto)"
         continue-on-error: true
-        if: steps.modo.outputs.semanal == '1'
         run: python3 scripts/camara_representantes.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/representantes.txt; exit ${PIPESTATUS[0]}
 
       - name: "Gobernación: foto y contacto de quien gobierna (fortaleza.pr.gov) y retrato de cada exgobernador (nga.org)"

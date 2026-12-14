@@ -18,6 +18,8 @@ const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : Array.
 const corto = (t) => t.length > 300 ? t.slice(0, 299) + "…" : t;
 const rows = (a, f) => a.map((x) => "  (" + f(x).map(q).join(", ") + ")").join(",\n");
 const ESTADO = { en_tramite: "in_process", confirmado: "confirmed", rechazado: "rejected", retirado: "withdrawn", expirado: "expired" };
+// Los votos van con ::int: si ninguno de los nombramientos de la migración tiene votación, la columna
+// de valores es toda null y Postgres la toma como text (falló la revisión diaria del 11 dic. 2026).
 // Gobernante de cada cuatrienio (id de D.governors en data/data.js)
 const GOB = { "2025-2028": "gonzalez" };
 const gob = GOB[N.cuatrienio];
@@ -49,7 +51,8 @@ insert into public.appointments (sutra_id, code, term, governor_id, title, nomin
   last_event_es, last_event_on, senate_yes, senate_no, senate_abstained, senate_absent, senate_vote_on,
   house_yes, house_no, house_abstained, house_absent, house_vote_on, source_id)
 select v.sutra_id, v.code, ${q(N.cuatrienio)}, ${q(gob)}, v.title, v.nominee, v.position, v.filed_on::date, v.status, v.status_es, v.status_on::date,
-  v.last_event_es, v.last_event_on::date, v.sy, v.sn, v.sab, v.sau, v.son::date, v.hy, v.hn, v.hab, v.hau, v.hon::date,
+  v.last_event_es, v.last_event_on::date, v.sy::int, v.sn::int, v.sab::int, v.sau::int, v.son::date,
+  v.hy::int, v.hn::int, v.hab::int, v.hau::int, v.hon::date,
   (select s.id from public.sources s where s.url = v.url order by s.id limit 1)
 from (values
 ${rows(noms, (n) => [n.sutra, n.codigo_sutra, n.titulo, n.nominado, n.cargo, n.radicada, ESTADO[n.estado], n.estado_evento, n.estado_fecha,

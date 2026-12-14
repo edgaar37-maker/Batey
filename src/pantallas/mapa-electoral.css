@@ -121,7 +121,17 @@
 /* Barra del mapa: cuatrienio + Senatoriales/Representativos en una fila. El mapa es lo principal: sin borde alrededor,
    la leyenda debajo y sin bordes, y la explicación de líneas y rayado detrás de un botón ⓘ (pedido del dueño, 14 dic. 2026) */
 .ecard.emapcard { border: 0; }
-.ecard.emapcard:has(> .sidecol > .einfo.idle:empty) { grid-template-columns: minmax(0, 1fr); }
+/* Sin nada escogido (.ewide) el mapa ocupa todo el ancho; al escoger, el recuadro se abre al lado. Las dos columnas
+   siempre existen para que el ancho cambie con suavidad, al mismo paso que el acercamiento (1.1 s) */
+@media (min-width: 901px) {
+  .ecard.emapcard { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); transition: grid-template-columns 1.1s cubic-bezier(.65, 0, .35, 1), column-gap 1.1s cubic-bezier(.65, 0, .35, 1); }
+  .ecard.emapcard.ewide { grid-template-columns: minmax(0, 1.7fr) minmax(0, 0fr); column-gap: 0; }
+  /* el recuadro de lo escogido no estira la fila mientras su columna se abre: toma el alto del mapa */
+  .ecard.emapcard > .sidecol { min-width: 0; overflow: hidden; contain: size; }
+  .ecard.emapcard { position: relative; }
+  .ecard.emapcard.ehov > .sidecol { position: absolute; z-index: 5; top: 66px; right: 16px; width: min(340px, 40%); contain: none; overflow: visible; pointer-events: none; }
+  .ecard.emapcard.ehov > .sidecol .einfo { min-height: 0; box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+}
 .etool { flex-direction: row; justify-content: flex-start; gap: 8px; }
 .etool .seg { border-radius: 6px; }
 .etool .seg button.tab { min-height: 34px; padding: 0 14px; font-size: 14px; }

@@ -78,7 +78,26 @@
     }
     svg.classList.toggle("has-hl", !!set);
     Array.prototype.forEach.call(ps, function (p) { p.classList.toggle("dim", !!set && !set[+p.dataset.i]); p.classList.toggle("pin", +p.dataset.i === ELEC.pin); });
-    var idle = !html; if (idle && box.classList.contains("idle") && box.firstChild) { /* keep idle content as is */ } else { box.className = "einfo" + (idle ? " idle" : ""); var nh = html || elecIdle(); /* no rehacer el recuadro si no cambió: perdería el clic en sus enlaces */ if (box.__h !== nh || box.__f !== box.firstChild) { box.innerHTML = nh; box.__h = nh; box.__f = box.firstChild; } }
+    var idle = !html;
+    // En el escritorio, sin nada escogido el mapa ocupa todo el ancho (.ewide) y el cambio de ancho acompaña al acercamiento
+    // (transición en el CSS). Lo que muestra el puntero sin escoger va flotando sobre el mapa (.ehov), sin mover nada.
+    var card = svg.closest(".emapcard"), sel = ELEC.pin >= 0 || ELEC.hd > 0 || ELEC.sd >= 0, wide = !sel && !(idle && elecIdle());
+    if (card) { if (!wide) svg.__cw = mapWidth(svg, false); card.classList.toggle("ewide", wide); card.classList.toggle("ehov", wide && !idle); }
+    if (box.__out) { box.__out.cancel(); box.__out = null; }
+    if (idle && !box.classList.contains("idle") && box.firstChild && svg.classList.contains("zoomed") && !calmNow() && box.animate) {
+      // al volver a toda la isla, el recuadro de lo escogido se desvanece al mismo paso que el mapa se aleja; en el teléfono
+      // (recuadro debajo del mapa) también se cierra su espacio, para que lo de abajo suba sin saltos
+      var out = box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ZDUR, easing: ZEASE, fill: "forwards" }), scA = null, gapA = null;
+      if (narrowMap()) { var sc = box.parentNode, rg = parseFloat(getComputedStyle(sc.parentNode).rowGap) || 0; sc.style.overflow = "hidden"; scA = sc.animate([{ height: sc.offsetHeight + "px" }, { height: "0px" }], { duration: ZDUR, easing: ZEASE, fill: "forwards" }); gapA = gapAnim(sc, rg, true); }
+      box.__out = out;
+      out.oncancel = function () { if (scA) { scA.cancel(); gapA && gapA.cancel(); box.parentNode.style.overflow = ""; } };
+      out.onfinish = function () { box.__out = null; out.cancel(); if (scA) { scA.cancel(); gapA && gapA.cancel(); box.parentNode.style.overflow = ""; } box.className = "einfo idle"; var ni = elecIdle(); box.innerHTML = ni; box.__h = ni; box.__f = box.firstChild; };
+    } else if (!idle && sel && box.classList.contains("idle") && !svg.classList.contains("zoomed") && svg.__vb && !calmNow() && box.animate) {
+      // al escoger desde toda la isla, el recuadro aparece poco a poco mientras el mapa se acerca (y en el teléfono se abre su espacio)
+      box.className = "einfo"; box.innerHTML = html; box.__h = html; box.__f = box.firstChild;
+      box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ZDUR, easing: ZEASE });
+      if (narrowMap()) { var sc2 = box.parentNode, rg2 = parseFloat(getComputedStyle(sc2.parentNode).rowGap) || 0, h2 = sc2.offsetHeight; sc2.style.overflow = "hidden"; var inA = sc2.animate([{ height: "0px" }, { height: h2 + "px" }], { duration: ZDUR, easing: ZEASE }); gapAnim(sc2, rg2, false); inA.onfinish = inA.oncancel = function () { sc2.style.overflow = ""; }; }
+    } else if (idle && box.classList.contains("idle") && box.firstChild) { /* keep idle content as is */ } else { box.className = "einfo" + (idle ? " idle" : ""); var nh = html || elecIdle(); /* no rehacer el recuadro si no cambió: perdería el clic en sus enlaces */ if (box.__h !== nh || box.__f !== box.firstChild) { box.innerHTML = nh; box.__h = nh; box.__f = box.firstChild; } }
     Array.prototype.forEach.call(document.querySelectorAll("#elec .elegend button, #elec .emap [data-sd]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.sd === ELEC.sd || +b.dataset.sd === ELEC.sd2)); });
     // distritos representativos escogidos: el del círculo tocado, o todos los del municipio tocado
     var hds = ELEC.hd > 0 ? [ELEC.hd] : ELEC.pin >= 0 && !region ? G.munis[ELEC.pin].h.map(function (x) { return x[0]; }) : [];
@@ -107,6 +126,22 @@
     if (!mu.__b) { var b = [1e9, 1e9, -1e9, -1e9], n = mu.d.match(/-?\d+(\.\d+)?/g) || []; for (var j = 0; j + 1 < n.length; j += 2) { var x = +n[j], y = +n[j + 1]; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; } mu.__b = b; }
     return mu.__b;
   }
+  // el acercamiento y el alejamiento duran lo mismo y con la misma curva (aceleración y frenado) que todo lo que los acompaña
+  var ZDUR = 1100, ZEASE = "cubic-bezier(.65, 0, .35, 1)";
+  // el espacio entre filas no se puede encoger con un margen negativo en una fila vacía: se sube lo que va debajo
+  function gapAnim(sc, rg, closing) {
+    var nx = sc.nextElementSibling; if (!nx || !rg || !nx.animate) return null;
+    var m = parseFloat(getComputedStyle(nx).marginTop) || 0, a = [{ marginTop: m + "px" }, { marginTop: (m - rg) + "px" }];
+    return nx.animate(closing ? a : a.reverse(), { duration: ZDUR, easing: ZEASE, fill: closing ? "forwards" : "none" });
+  }
+  function narrowMap() { return !!(window.matchMedia && matchMedia("(max-width: 900px)").matches); }
+  function calmNow() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  // ancho que tendrá el mapa con o sin el recuadro al lado (en el escritorio, sin nada escogido el mapa ocupa todo el ancho)
+  function mapWidth(svg, wide) {
+    var c = svg.closest(".emapcard"); if (!c || c.classList.contains("ewide") === wide) return svg.clientWidth;
+    c.style.transition = "none"; c.classList.toggle("ewide", wide); var w = svg.clientWidth; c.classList.toggle("ewide", !wide); void c.offsetWidth; c.style.transition = "";
+    return w;
+  }
   function zoomBox(set, svg) {
     var G = D.map, full = [0, 0, G.w, G.h]; if (!set) return full;
     var b = [1e9, 1e9, -1e9, -1e9]; Object.keys(set).forEach(function (k) { var m = muBox(G.munis[+k]); b[0] = Math.min(b[0], m[0]); b[1] = Math.min(b[1], m[1]); b[2] = Math.max(b[2], m[2]); b[3] = Math.max(b[3], m[3]); });
@@ -115,7 +150,7 @@
     // (Mayagüez, de costa a costa) se acerque tanto como uno ancho, el mapa se hace más alto mientras está
     // acercado, hasta 7/10 del alto de la pantalla. El distrito queda centrado (aunque se vea mar a un lado).
     // En el teléfono (mapa arriba y recuadro debajo) el mapa deja ver el comienzo del recuadro de lo escogido.
-    var cw = (svg && svg.clientWidth) || 800, vh = window.innerHeight || 800, narrow = window.matchMedia && matchMedia("(max-width: 900px)").matches, maxH = narrow ? Math.max(200, vh - 330) : vh * .7, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
+    var cw = (svg && (svg.__cw || svg.clientWidth)) || 800, vh = window.innerHeight || 800, narrow = window.matchMedia && matchMedia("(max-width: 900px)").matches, maxH = narrow ? Math.max(200, vh - 330) : vh * .7, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
     w = Math.max(w, G.w / 4);
     var ar = Math.min(G.w / G.h, Math.max(w / h, cw / maxH));
     w = Math.max(w, h * ar); h = w / ar;
@@ -159,19 +194,33 @@
     root.addEventListener("click", function (e) { if (Date.now() < (ELEC.noclick || 0) && e.target.closest && e.target.closest(".emap")) { e.stopPropagation(); e.preventDefault(); ELEC.noclick = 0; } }, true);
   }
   function elecZoom(svg, set) {
-    var to = zoomBox(set, svg), from = svg.__vb, zoomed = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout");
+    var to = zoomBox(set, svg), from = svg.__vb, zoomed = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout"), was = svg.classList.contains("zoomed"), calm = calmNow();
     if (rb) rb.disabled = !zoomed;
     svg.classList.toggle("zoomed", zoomed);
-    // con algo escogido, la leyenda se quita: debajo del mapa queda el recuadro de lo escogido
-    var wr = svg.closest(".emapwrap"); if (wr) wr.classList.toggle("zoomed", zoomed);
+    // con algo escogido, la leyenda se quita: debajo del mapa queda el recuadro de lo escogido. Al volver a toda la isla,
+    // la leyenda se abre poco a poco mientras el mapa se aleja, sin empujar de golpe lo de abajo
+    var wr = svg.closest(".emapwrap"), mf = wr && wr.querySelector(".mapfoot");
+    if (mf && mf.__in) { mf.__in.cancel(); mf.__in = null; }
+    if (mf && !was && zoomed && from && !calm && mf.animate) {
+      // al acercar, la leyenda se cierra poco a poco y se quita al final
+      var mh0 = mf.offsetHeight; mf.style.overflow = "hidden";
+      var ca = mf.animate([{ height: mh0 + "px", opacity: 1, marginTop: "2px" }, { height: "0px", opacity: 0, marginTop: "-10px" }], { duration: ZDUR, easing: ZEASE, fill: "forwards" });
+      mf.__in = ca;
+      ca.onfinish = function () { mf.__in = null; wr.classList.add("zoomed"); ca.cancel(); mf.style.overflow = ""; };
+      ca.oncancel = function () { mf.style.overflow = ""; };
+    } else if (wr) wr.classList.toggle("zoomed", zoomed);
+    if (mf && was && !zoomed && from && !calm && mf.animate) {
+      var mh = mf.offsetHeight; mf.style.overflow = "hidden";
+      var fa = mf.animate([{ height: "0px", opacity: 0, marginTop: "-10px" }, { height: mh + "px", opacity: 1, marginTop: "2px" }], { duration: ZDUR, easing: ZEASE });
+      fa.onfinish = fa.oncancel = function () { mf.style.overflow = ""; };
+    }
     if (svg.__zt && svg.__zt.join() === to.join()) return;
     svg.__zt = to; if (svg.__raf) cancelAnimationFrame(svg.__raf);
-    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!from || calm) { zoomApply(svg, to); return; }
-    // lento y suave (1.1 s, aceleración y frenado), para que el ojo siga el movimiento
-    var t0 = 0, dur = 1100;
+    // lento y suave (1.1 s, aceleración y frenado), para que el ojo siga el movimiento, al acercar y al alejar
+    var t0 = 0;
     function step(t) {
-      if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ZDUR), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       zoomApply(svg, from.map(function (a, j) { return a + (to[j] - a) * e; }));
       if (k < 1) svg.__raf = requestAnimationFrame(step); else svg.__raf = 0;
     }

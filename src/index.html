@@ -77,11 +77,11 @@ h3 { font-family: var(--f-sans); font-weight: 600; font-size: 11px; letter-spaci
 button, select, input { font: inherit; }
 
 /* masthead */
-.masthead { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 2px 20px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 40px; position: relative; }
-.masthead::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 1px solid var(--ink); }
-.masthead > div { min-width: 0; padding-top: 6px; }
+/* una sola fila: «Borinquen» a la izquierda y la búsqueda a la derecha, con una línea fina debajo (pedido del dueño, 14 dic. 2026) */
+.masthead { border-bottom: 1px solid var(--rule); padding: 12px 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; position: relative; }
+.masthead > div { min-width: 0; }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-.masthead h1 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(38px, 6.4vw, 66px); line-height: 1; margin: 0; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+.masthead h1 { font-family: var(--f-serif); font-weight: 500; font-size: 30px; line-height: 1; margin: 0; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
 .lede { font-family: var(--f-serif); font-style: italic; font-size: 18px; line-height: 1.45; max-width: 44ch; color: var(--ink2); padding-bottom: 4px; }
 
 /* tools */
@@ -232,7 +232,7 @@ details.listcard summary { cursor: pointer; font-family: var(--f-serif); font-we
 .method h3 { color: var(--ink); }
 /* El idioma se escoge en Cuenta › Ajustes; .lang queda oculto como el interruptor que escuchan las pantallas */
 .lang { display: none !important; }
-.masthead { padding-top: 26px; } .masthead::before { top: 3px; } .eyebrow { margin-top: 0; }
+.eyebrow { margin-top: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .parties { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
@@ -260,15 +260,24 @@ details.mlist li small.mn { font-style: italic; }
 .seats b { font-weight: 600; }
 /* electoral map + rules */
 .elec { display: flex; flex-direction: column; gap: 16px; }
-.tbar { display: flex; align-items: center; gap: 10px 12px; min-width: 0; }
+/* Cuatrienio: un menú junto a Senatoriales/Representativos (antes, una fila de botones); el color es el partido de quien gobernó */
 .tlbl { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); flex: none; }
-.tchips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; min-width: 0; scrollbar-width: thin; }
-.tchip { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 500; border: 1px solid var(--rule2); background: var(--paper); color: var(--link); border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
-.tchip small { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
-.tchip:hover { background: var(--card); border-color: var(--navy); }
-.tchip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-.tchip:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.tchip .sw { box-shadow: 0 0 0 1.5px var(--card); }
+.tdd { position: relative; }
+.tddb { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--rule2); border-radius: 6px; background: var(--paper); color: var(--ink); font: 500 14px/1 var(--f-sans); cursor: pointer; white-space: nowrap; }
+.tddb small { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tddb .sw { margin: 0; }
+.tddb svg { width: 14px; height: 14px; fill: none; stroke: var(--muted); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s ease; }
+.tddb[aria-expanded="true"] svg { transform: rotate(180deg); }
+.tddb:hover { border-color: var(--navy); }
+.tddb:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.tddm { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: 240px; max-height: min(360px, 60vh); overflow: auto; overscroll-behavior: contain; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,.22); padding: 6px; }
+.tchip { display: flex; width: 100%; align-items: center; gap: 10px; padding: 7px 10px; border: 0; border-radius: 5px; background: transparent; color: var(--ink); font: 400 14px/1.2 var(--f-sans); text-align: left; cursor: pointer; white-space: nowrap; }
+.tchip .sw { margin: 0; flex: none; width: 10px; height: 10px; }
+.tchip em { margin-left: auto; font-style: normal; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.tchip:hover { background: var(--rule); }
+.tchip[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.tchip:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.tddm p { margin: 6px 10px 4px; font-size: 11.5px; line-height: 1.35; color: var(--muted); }
 .ig-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; }
 .ig-head > div { min-width: 0; }
 .ig-title { margin: 0; font-family: var(--f-serif, Newsreader, Georgia, serif); font-size: 26px; font-weight: 500; letter-spacing: -.01em; text-transform: none; color: var(--ink, var(--ink)); }
@@ -301,7 +310,7 @@ details.mlist li small.mn { font-style: italic; }
 .myall li .sw { width: 9px; height: 9px; } .myall li span { color: var(--muted); } .myall li b { font-weight: 500; }
 .myall .note { font-size: 11.5px; } .myall .note a { color: var(--link); }
 .ig-chambers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
-@media (max-width: 760px) { .ig-chambers { grid-template-columns: minmax(0, 1fr); } .tbar { flex-direction: column; align-items: stretch; gap: 2px; } }
+@media (max-width: 760px) { .ig-chambers { grid-template-columns: minmax(0, 1fr); } }
 .igch { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .igch .hemi { max-width: 380px; margin: 2px auto 4px; }
 .igch-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -363,9 +372,7 @@ details.vgrp .hxlist { padding: 0 8px 6px; }
 /* reglas y reparto dentro de la ventana de cada cuerpo */
 .hxrules { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 0; font-size: 12.5px; color: var(--muted); }
 /* portada compacta */
-.masthead { padding-bottom: 12px; }
 .wrap { gap: 16px; }
-.etool { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 /* el recuadro del mapa toma solo el alto que necesita */
 .einfo, .emapcard .sidecol .einfo { height: auto; min-height: 0; flex: none; max-height: 70vh; }
 @media (max-width: 900px) { .emapcard .sidecol .einfo { height: auto; } }
@@ -657,7 +664,6 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   }
   function renderElec() {
     var el = document.getElementById("elec"), G = D.map; if (!el || !G) return;
-    var keepScroll = 0, tc = el.querySelector(".tchips"); if (tc) keepScroll = tc.scrollLeft;
     var house = ELEC.mode === "house", showH = house && !isOld(), defs = '<pattern id="edots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".95" fill="#18212E" fill-opacity=".55"/></pattern>', paths = "", dots = "", seen = {}, badges = "", k;
     
     G.munis.forEach(function (mu, i) {
@@ -677,11 +683,10 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     var svgH = '<svg class="emap" viewBox="0 0 ' + G.w + ' ' + G.h + '" role="group" aria-label="' + esc(tt("elecAria")) + '"><defs>' + defs + '</defs>' + paths + '<g class="dots">' + dots + '</g>' + (showH ? '<path class="mhou" d="' + G.mesh.house + '"/>' : '') + '<path class="msen" d="' + G.mesh.sen + '"/><path class="mpin"/><g class="bd">' + badges + '</g></svg>';
     var leg = '<div class="elegend" role="group" aria-label="' + esc(tt("elecLegend")) + '">' + G.order.map(function (sd, j) { return '<button type="button" data-sd="' + j + '" aria-pressed="false"><i style="background:' + SENCOL[j] + '">' + ROM[j] + '</i>' + esc(sd) + '</button>'; }).join("") + '</div>';
     function kx(k) { return '<span class="kL">' + esc(tt(k)) + '</span><span class="kS">' + esc(tt(k + "S")) + '</span>'; }
-    var split = G.munis.some(function (mu) { return areasOf(mu).length > 1; }), key = '<p class="ekey"><span><i class="ln"></i>' + kx("elecKeySen") + '</span>' + (split ? '<span><i class="sp"></i>' + kx("elecKeySplit") + '</span>' : '') + (showH ? '<span><i class="ln2"></i>' + kx("elecKeyHouse") + '</span><span><i class="dt"></i>' + kx("elecKeyDots") + '</span>' : '') + '</p>';
+    var split = G.munis.some(function (mu) { return areasOf(mu).length > 1; }), key = '<button type="button" class="ekeyb" data-ekey aria-expanded="false" aria-controls="ekey" aria-label="' + esc(tt("elecKeyBtn")) + '" title="' + esc(tt("elecKeyBtn")) + '">i</button><p class="ekey" id="ekey" hidden><span><i class="ln"></i>' + kx("elecKeySen") + '</span>' + (split ? '<span><i class="sp"></i>' + kx("elecKeySplit") + '</span>' : '') + (showH ? '<span><i class="ln2"></i>' + kx("elecKeyHouse") + '</span><span><i class="dt"></i>' + kx("elecKeyDots") + '</span>' : '') + '</p>';
     var seg = '<div class="seg" role="group" aria-label="' + esc(tt("elecMode")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("elecMapSen")) + '</button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("elecMapHouse")) + '</button></div>';
     el.setAttribute("aria-label", tt("elecEyebrow"));
-    el.innerHTML = '<div class="tab-gov">' + termBar() + '<div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool"><span class="tlbl">' + esc(tt("elecDistLbl")) + '</span>' + seg + '<button type="button" class="btn sm ezout" data-ezout hidden>' + esc(tt("elecZoomOut")) + '</button></div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
-    var tc2 = el.querySelector(".tchips"); if (tc2) tc2.scrollLeft = keepScroll;
+    el.innerHTML = '<div class="tab-gov"><div class="elec-grid"><div class="ecard emapcard"><div class="mapcol"><div class="emapwrap"><div class="etool">' + termBar() + seg + '<button type="button" class="btn sm ezout" data-ezout hidden>' + esc(tt("elecZoomOut")) + '</button></div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div><div class="igblock mapch">' + infographic() + '<div class="ig-chambers tri">' + chamberCard("senate", ELEC.term) + chamberCard("house", ELEC.term) + mayorCard(ELEC.term) + '</div></div></div>' + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
     elecSet(); applyOrgFilter();
     if (ELEC.term === CAL_TERM) calLoad();
   }
@@ -694,7 +699,13 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     el.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest("path.m")) { ELEC.hover = -1; elecSet(); } });
     el.addEventListener("focusin", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
     el.addEventListener("focusout", function (e) { if (e.target.closest && e.target.closest("path.m")) { ELEC.hover = -1; elecSet(); } });
+    // Menú del cuatrienio y explicación del mapa (ⓘ): se abren con su botón y se cierran al tocar fuera o con Escape
+    function popClose(keep) { Array.prototype.forEach.call(el.querySelectorAll('[data-tdd][aria-expanded="true"], [data-ekey][aria-expanded="true"]'), function (b) { if (b === keep) return; b.setAttribute("aria-expanded", "false"); var p = document.getElementById(b.getAttribute("aria-controls")); if (p) p.hidden = true; }); }
+    function popToggle(b) { var open = b.getAttribute("aria-expanded") !== "true", p = document.getElementById(b.getAttribute("aria-controls")); popClose(b); b.setAttribute("aria-expanded", String(open)); if (p) p.hidden = !open; if (open && p && b.hasAttribute("data-tdd")) { var on = p.querySelector('[aria-pressed="true"]'); if (on) { on.focus({ preventScroll: true }); on.scrollIntoView({ block: "nearest" }); } } }
+    document.addEventListener("click", function (e) { if (!(e.target.closest && e.target.closest(".tdd, .ekeyb, .ekey"))) popClose(); });
+    el.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var b = el.querySelector('[data-tdd][aria-expanded="true"], [data-ekey][aria-expanded="true"]'); if (b) { e.stopPropagation(); popClose(); b.focus(); } });
     el.addEventListener("click", function (e) {
+      var pb = e.target.closest("[data-tdd], [data-ekey]"); if (pb) { popToggle(pb); return; }
       if (e.target.closest(".emap, .elegend, [data-ezout]")) {
         ELEC.quiet = Date.now() + 1300;
         // en el teléfono, lo escogido queda a la vista: el mapa arriba y su recuadro justo debajo

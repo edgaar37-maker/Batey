@@ -8,7 +8,7 @@ test.describe("Pestañas", () => {
     await abrir(page, "#gobierno");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "gov");
     await expect(page.locator('.tabbar [data-tab="gov"]')).toHaveAttribute("aria-current", "page");
-    await expect(page.locator('.tchip[data-term="2025"]')).toBeVisible();
+    await expect(page.locator("#elec [data-tdd]")).toContainText("2025–2029");
     await expect(page.locator('.hxbtn[data-hx="senate"]')).toBeVisible();
     await expect(page.locator('.hxbtn[data-hx="house"]')).toBeVisible();
     await expect(page.locator(".hxbtn[data-gov]")).toBeVisible();
@@ -79,8 +79,14 @@ test.describe("Gobierno", () => {
 
   test("Otro cuatrienio", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
+    await page.locator("#elec [data-tdd]").click();
     await page.locator('.tchip[data-term="2013"]').click();
+    await expect(page.locator("#elec [data-tdd]")).toContainText("2013–2017");
+    await expect(page.locator("#tddm")).toBeHidden();
+    await page.locator("#elec [data-tdd]").click();
     await expect(page.locator('.tchip[data-term="2013"]')).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#tddm")).toBeHidden();
   });
 
   test("Mapa: el círculo del distrito escoge el distrito y acerca el mapa", async ({ page, errores }) => {
@@ -88,7 +94,12 @@ test.describe("Gobierno", () => {
     await abrir(page, "#gobierno");
     const mapa = page.locator("#elec .emap");
     await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+    await expect(page.locator("#elec .ekey")).toBeHidden();
+    await page.locator("#elec [data-ekey]").click();
     await expect(page.locator("#elec .ekey .sp")).toBeVisible();
+    await page.locator("#elec .tddb").click();
+    await expect(page.locator("#elec .ekey")).toBeHidden();
+    await page.locator("#elec .tddb").click();
     await mapa.locator('.bd [data-sd="2"]').click();
     await expect(page.locator('#elec .elegend [data-sd="2"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#einfo")).toContainText("Arecibo");
@@ -136,7 +147,8 @@ test.describe("Gobierno", () => {
   test("Mapa: un municipio en dos distritos escoge los dos", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, "#gobierno");
-    await page.locator('#elec .emap path.m[aria-label^="Guaynabo:"]').click();
+    // con el mapa más grande, el círculo «I» queda encima del centro de Guaynabo: se toca el municipio mismo
+    await page.locator('#elec .emap path.m[aria-label^="Guaynabo:"]').dispatchEvent("click");
     await expect(page.locator('#elec .elegend [data-sd="0"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator('#elec .elegend [data-sd="1"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#elec .emap")).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);

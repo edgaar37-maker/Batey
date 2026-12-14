@@ -54,23 +54,10 @@
 .mapfoot { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .emapwrap { position: relative; display: flex; flex-direction: column; gap: 10px; container-type: inline-size; }
 .ekey .kS { display: none; }
-@container (min-width: 660px) {
-  .emapwrap .mapfoot .ekey .kL { display: none; } .emapwrap .mapfoot .ekey .kS { display: inline; }
-  .emapwrap .mapfoot .elegend { pointer-events: none; } .emapwrap .mapfoot .elegend button { pointer-events: auto; }
-  .emapwrap .mapfoot { position: absolute; inset: 0; margin: 0; pointer-events: none; display: block; }
-  .emapwrap .mapfoot > * { pointer-events: auto; position: absolute; right: 0; }
-  .emapwrap .mapfoot .elegend { top: 0; width: min(48%, 400px); justify-content: flex-end; gap: 3px; }
-  .emapwrap .mapfoot .elegend button { padding: 1px 6px 1px 2px; gap: 3px; } .emapwrap .mapfoot .elegend i { width: 16px; height: 16px; font-size: 8px; }
-  .emapwrap .mapfoot .elegend button { font-size: 11px; background: rgba(var(--paper-rgb),.92); }
-  .emapwrap .mapfoot .ekey { bottom: 0; width: min(26%, 250px); flex-direction: column; flex-wrap: nowrap; gap: 3px; min-height: 0; font-size: 11px; line-height: 1.3; color: var(--muted); }
-  .emapwrap .mapfoot .ekey span { display: flex; align-items: baseline; } .emapwrap .mapfoot .ekey i { flex: none; }
-}
 .mapfoot .elegend { display: flex; flex-wrap: wrap; gap: 5px; }
 .mapfoot .elegend button { padding: 1px 8px 1px 2px; gap: 4px; }
 .mfrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .mapfoot .ekey { margin: 0; }
-@media (max-width: 900px) { .mapfoot .ekey { min-height: 42px; } }
-@media (max-width: 520px) { .mapfoot .ekey { min-height: 66px; } }
 .mbtns { display: flex; flex-wrap: wrap; gap: 8px; }
 .mbtns .btn { padding: 6px 12px; font-size: 12.5px; }
 .ecard.emapcard > .sidecol { align-self: stretch; }
@@ -125,3 +112,30 @@
 .rule p { font-size: 13.5px; line-height: 1.5; color: var(--ink2); }
 .esrc { font-size: 12px; color: var(--muted); line-height: 1.5; }
 .esrc a { color: var(--link); text-decoration-color: var(--rule2); text-underline-offset: 3px; }
+/* Barra del mapa: cuatrienio + Senatoriales/Representativos en una fila. El mapa es lo principal: sin borde alrededor,
+   la leyenda debajo y sin bordes, y la explicación de líneas y rayado detrás de un botón ⓘ (pedido del dueño, 14 dic. 2026) */
+.ecard.emapcard { border: 0; }
+.ecard.emapcard:has(> .sidecol > .einfo.idle:empty) { grid-template-columns: minmax(0, 1fr); }
+.etool { flex-direction: row; justify-content: flex-start; gap: 8px; }
+.etool .seg { border-radius: 6px; }
+.etool .seg button.tab { min-height: 34px; padding: 0 14px; font-size: 14px; }
+.emap { max-width: 980px; margin: 4px auto 0; }
+.mapfoot { position: relative; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; margin: 2px 0 0; }
+.mapfoot .elegend { justify-content: center; gap: 2px 4px; }
+.mapfoot .elegend button { border: 0; background: transparent; font-size: 12.5px; padding: 2px 6px 2px 2px; gap: 5px; }
+.mapfoot .elegend button:hover, .mapfoot .elegend button[aria-pressed="true"] { background: var(--card); }
+.mapfoot .elegend i { border: 0; box-shadow: inset 0 0 0 1px rgba(24,33,46,.35); }
+.ekeyb { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--rule2); border-radius: 50%; background: transparent; color: var(--muted); font: italic 600 12px/1 Georgia, serif; cursor: pointer; }
+.ekeyb:hover, .ekeyb[aria-expanded="true"] { border-color: var(--ink2); color: var(--ink); }
+.ekeyb:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.mapfoot .ekey { position: absolute; z-index: 30; right: 0; bottom: calc(100% + 8px); width: min(300px, 100%); flex-direction: column; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,.22); font-size: 12.5px; line-height: 1.45; }
+.mapfoot .ekey[hidden] { display: none; }
+.mapfoot .ekey > span { display: flex; align-items: baseline; } .mapfoot .ekey i { flex: none; } .mapfoot .ekey .kS { display: none; }
+@media (max-width: 640px) {
+  .ecard.emapcard { padding: 12px 12px 10px; }
+  .etool .tdd, .etool .tddb { flex: 1 1 100%; width: 100%; }
+  .etool .tddb svg { margin-left: auto; }
+  .etool .tddm { width: 100%; }
+  .etool .seg { flex: 1 1 100%; display: flex; }
+  .etool .seg button.tab { flex: 1; padding: 0 8px; }
+}

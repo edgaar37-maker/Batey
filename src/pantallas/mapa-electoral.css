@@ -128,6 +128,9 @@
   .ecard.emapcard.ewide { grid-template-columns: minmax(0, 1.7fr) minmax(0, 0fr); column-gap: 0; }
   /* el recuadro de lo escogido no estira la fila mientras su columna se abre: toma el alto del mapa */
   .ecard.emapcard > .sidecol { min-width: 0; overflow: hidden; contain: size; }
+  .ecard.emapcard { position: relative; }
+  .ecard.emapcard.ehov > .sidecol { position: absolute; z-index: 5; top: 66px; right: 16px; width: min(340px, 40%); contain: none; overflow: visible; pointer-events: none; }
+  .ecard.emapcard.ehov > .sidecol .einfo { min-height: 0; box-shadow: 0 8px 24px rgba(0,0,0,.16); }
 }
 .etool { flex-direction: row; justify-content: flex-start; gap: 8px; }
 .etool .seg { border-radius: 6px; }

@@ -79,6 +79,10 @@
     svg.classList.toggle("has-hl", !!set);
     Array.prototype.forEach.call(ps, function (p) { p.classList.toggle("dim", !!set && !set[+p.dataset.i]); p.classList.toggle("pin", +p.dataset.i === ELEC.pin); });
     var idle = !html;
+    // En el escritorio, sin nada escogido el mapa ocupa todo el ancho (.ewide) y el cambio de ancho acompaña al acercamiento
+    // (transición en el CSS). Lo que muestra el puntero sin escoger va flotando sobre el mapa (.ehov), sin mover nada.
+    var card = svg.closest(".emapcard"), sel = ELEC.pin >= 0 || ELEC.hd > 0 || ELEC.sd >= 0, wide = !sel && !(idle && elecIdle());
+    if (card) { if (!wide) svg.__cw = mapWidth(svg, false); card.classList.toggle("ewide", wide); card.classList.toggle("ehov", wide && !idle); }
     if (box.__out) { box.__out.cancel(); box.__out = null; }
     if (idle && !box.classList.contains("idle") && box.firstChild && svg.classList.contains("zoomed") && !calmNow() && box.animate) {
       // al volver a toda la isla, el recuadro de lo escogido se desvanece al mismo paso que el mapa se aleja; en el teléfono
@@ -88,7 +92,7 @@
       box.__out = out;
       out.oncancel = function () { if (scA) { scA.cancel(); gapA && gapA.cancel(); box.parentNode.style.overflow = ""; } };
       out.onfinish = function () { box.__out = null; out.cancel(); if (scA) { scA.cancel(); gapA && gapA.cancel(); box.parentNode.style.overflow = ""; } box.className = "einfo idle"; var ni = elecIdle(); box.innerHTML = ni; box.__h = ni; box.__f = box.firstChild; };
-    } else if (!idle && box.classList.contains("idle") && !svg.classList.contains("zoomed") && svg.__vb && !calmNow() && box.animate) {
+    } else if (!idle && sel && box.classList.contains("idle") && !svg.classList.contains("zoomed") && svg.__vb && !calmNow() && box.animate) {
       // al escoger desde toda la isla, el recuadro aparece poco a poco mientras el mapa se acerca (y en el teléfono se abre su espacio)
       box.className = "einfo"; box.innerHTML = html; box.__h = html; box.__f = box.firstChild;
       box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ZDUR, easing: ZEASE });
@@ -146,7 +150,7 @@
     // (Mayagüez, de costa a costa) se acerque tanto como uno ancho, el mapa se hace más alto mientras está
     // acercado, hasta 7/10 del alto de la pantalla. El distrito queda centrado (aunque se vea mar a un lado).
     // En el teléfono (mapa arriba y recuadro debajo) el mapa deja ver el comienzo del recuadro de lo escogido.
-    var cw = (svg && mapWidth(svg, false)) || 800, vh = window.innerHeight || 800, narrow = window.matchMedia && matchMedia("(max-width: 900px)").matches, maxH = narrow ? Math.max(200, vh - 330) : vh * .7, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
+    var cw = (svg && (svg.__cw || svg.clientWidth)) || 800, vh = window.innerHeight || 800, narrow = window.matchMedia && matchMedia("(max-width: 900px)").matches, maxH = narrow ? Math.max(200, vh - 330) : vh * .7, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
     w = Math.max(w, G.w / 4);
     var ar = Math.min(G.w / G.h, Math.max(w / h, cw / maxH));
     w = Math.max(w, h * ar); h = w / ar;
@@ -193,8 +197,6 @@
     var to = zoomBox(set, svg), from = svg.__vb, zoomed = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout"), was = svg.classList.contains("zoomed"), calm = calmNow();
     if (rb) rb.disabled = !zoomed;
     svg.classList.toggle("zoomed", zoomed);
-    // sin nada escogido, el mapa ocupa todo el ancho; el cambio de ancho acompaña al movimiento (transición en el CSS)
-    var card = svg.closest(".emapcard"); if (card) card.classList.toggle("ewide", !zoomed);
     // con algo escogido, la leyenda se quita: debajo del mapa queda el recuadro de lo escogido. Al volver a toda la isla,
     // la leyenda se abre poco a poco mientras el mapa se aleja, sin empujar de golpe lo de abajo
     var wr = svg.closest(".emapwrap"), mf = wr && wr.querySelector(".mapfoot");

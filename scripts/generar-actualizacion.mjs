@@ -34,6 +34,9 @@ const partes = [], resumen = [], pendientes = [], dudasVotos = [];
 const n = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
 
 // --- 1. Leyes nuevas o con datos cambiados (listado de SUTRA) ----------------------------
+// Nombre de cada campo en el resumen (lo lee el dueño en la PR y en el reporte diario)
+const CAMPO_LEY = { medida: "medida", medida_sutra: "ficha en SUTRA", camara_origen: "cuerpo de origen", firma: "fecha de firma",
+  efectividad: "vigencia", titulo: "título", tema: "tema", subtema: "subtema", ficha: "enlace de la ficha" };
 const L = "data/fuentes/leyes-2025-2028-sutra.json";
 const leyes = actual(L), leyesAntes = base(L);
 const antes = new Map((leyesAntes?.leyes || []).map((l) => [l.ley, l]));
@@ -67,7 +70,7 @@ on conflict (code) do update set
 `);
   if (nuevas.length) resumen.push(`- **${n(nuevas.length, "ley nueva", "leyes nuevas")}** en SUTRA: ${nuevas.map((l) => `[Ley ${l.ley}](${l.ficha}) (${l.medida})`).join(", ")}`);
   if (cambiadas.length) resumen.push(`- **${n(cambiadas.length, "ley", "leyes")} con datos cambiados** en SUTRA: ${cambiadas.map((l) => {
-    const a = antes.get(l.ley); return `Ley ${l.ley} (${Object.keys(l).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(l[k])).join(", ")})`;
+    const a = antes.get(l.ley); return `[Ley ${l.ley}](${l.ficha}) (${Object.keys(l).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(l[k])).map((k) => CAMPO_LEY[k] || k).join(", ")})`;
   }).join("; ")}`);
 }
 

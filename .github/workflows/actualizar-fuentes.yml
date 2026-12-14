@@ -328,6 +328,7 @@ jobs:
           n="${{ steps.pr.outputs.numero }}"
           if [ -s data/fuentes/.actualizacion/dudas.md ]; then
             echo "Hay dudas: la PR #$n queda abierta para el dueño." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "resultado=dudas" >> "$GITHUB_OUTPUT"
             gh pr comment "$n" --body "No se publicó sola: hay algo que conviene revisar (ver «Qué revisar»). Al fusionarla, todo lo demás se publica igual." || true
             exit 0
           fi
@@ -340,8 +341,10 @@ jobs:
           if [ "$estado" = "false" ]; then
             if [ "${{ inputs.reintento }}" = "true" ]; then
               echo "main volvió a cambiar: la PR #$n queda abierta y la próxima revisión la rehace." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "resultado=abierta" >> "$GITHUB_OUTPUT"
             else
               echo "main cambió mientras corría la revisión: se relanza sobre el main nuevo." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "resultado=relanzada" >> "$GITHUB_OUTPUT"
               gh workflow run actualizar-fuentes.yml --ref main -f reintento=true
             fi
             exit 0
@@ -350,8 +353,48 @@ jobs:
           gh api -X PUT "repos/${{ github.repository }}/pulls/$n/merge" -f merge_method=squash \
             -f commit_title="Datos: actualización de las fuentes oficiales ($(TZ=America/Puerto_Rico date +%Y-%m-%d)) (#$n)"
           echo "Publicada sola: PR #$n." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "resultado=publicada" >> "$GITHUB_OUTPUT"
           # Una fusión hecha por este flujo no dispara otros flujos: se lanza a mano la copia a R2
           gh workflow run documentos.yml --ref main
+
+      # Reporte diario (pedido por el dueño el 14 dic. 2026): lo que cambió hoy, agrupado por tipo y con
+      # enlaces, en un issue asignado al dueño (GitHub lo envía por correo; sin costo ni minutos aparte:
+      # solo lee lo que ya escribió esta corrida). Los días sin cambios no se envía nada. Cada reporte
+      # nuevo cierra el anterior; lo ya avisado que sigue en una PR sin fusionar no se repite.
+      - name: Reporte diario de cambios
+        if: always() && steps.generar.outcome == 'success' && steps.publicar.outputs.resultado != 'relanzada'
+        env:
+          CAMBIOS: ${{ steps.generar.outputs.cambios }}
+          PRUEBAS: ${{ steps.pruebas.outcome }}
+          RESULTADO: ${{ steps.publicar.outputs.resultado }}
+          PR: ${{ steps.pr.outputs.numero }}
+          REPO: ${{ github.repository }}
+          CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          export FECHA=$(TZ=America/Puerto_Rico date +%Y-%m-%d)
+          if [ "$CAMBIOS" != "1" ]; then export ESTADO=sin-pr
+          elif [ "$PRUEBAS" = "failure" ]; then export ESTADO=pruebas
+          elif [ -n "$RESULTADO" ]; then export ESTADO="$RESULTADO"
+          else export ESTADO=abierta; fi
+          prefijo="Reporte diario: cambios en las fuentes oficiales"
+          ant=$(gh issue list --state all --search "in:title \"$prefijo\"" --json number --jq 'sort_by(.number)|last|.number // empty')
+          export ANTERIOR=""
+          if [ -n "$ant" ]; then gh issue view "$ant" --json body --jq .body > /tmp/reporte-anterior.md && export ANTERIOR=/tmp/reporte-anterior.md; fi
+          hay=$(node scripts/reporte-diario.mjs | sed -n 's/^hay=//p')
+          if [ "$hay" != "1" ]; then echo "Sin cambios nuevos: hoy no hay reporte."; exit 0; fi
+          cat data/fuentes/.actualizacion/reporte.md >> "$GITHUB_STEP_SUMMARY"
+          titulo="$prefijo ($FECHA)"
+          hoy=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
+          if [ -n "$hoy" ]; then
+            gh issue comment "$hoy" --body-file data/fuentes/.actualizacion/reporte.md
+          else
+            gh issue create --title "$titulo" --body-file data/fuentes/.actualizacion/reporte.md --assignee "${{ github.repository_owner }}" \
+              || gh issue create --title "$titulo" --body-file data/fuentes/.actualizacion/reporte.md
+            # El reporte anterior se cierra: queda en el historial de issues (cerrados) para consultarlo
+            for v in $(gh issue list --state open --search "in:title \"$prefijo\"" --json number,title --jq ".[] | select(.title != \"$titulo\") | .number"); do
+              gh issue close "$v" --comment "Llegó el reporte del $FECHA." || true
+            done
+          fi
 
       - name: Avisar si algo falló
         if: always()

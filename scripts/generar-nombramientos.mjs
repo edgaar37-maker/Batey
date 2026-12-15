@@ -73,7 +73,7 @@ on conflict (sutra_id) do update set title = excluded.title, nominee = excluded.
 delete from public.appointment_events e using public.appointments a
 where e.appointment_id = a.id and a.sutra_id in (${noms.map((n) => n.sutra).join(", ")});
 insert into public.appointment_events (appointment_id, seq, event_es, event_on, detail)
-select a.id, v.seq, v.event_es, v.event_on::date, v.detail
+select a.id, v.seq, v.event_es, v.event_on::date, v.detail::text[]
 from (values
 ${rows(noms.flatMap((n) => n.eventos.map((e, i) => [n.sutra, i + 1, e.evento, e.fecha, e.detalle || []])), (r) => r)}
 ) v (sutra_id, seq, event_es, event_on, detail)

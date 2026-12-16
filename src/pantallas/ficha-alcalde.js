@@ -137,7 +137,7 @@
       if (!user || !/^#gobierno\/alcaldias\//.test(location.hash)) return;
       if (history.state && history.state.af) { history.back(); return; }
       // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve a Gobierno
-      try { history.replaceState(null, "", "#gobierno"); } catch (x) {}
+      try { history.replaceState(null, "", govHash()); } catch (x) {}
     }
     function fromHash() {
       var mm = /^#gobierno\/alcaldias\/([^/]+)$/.exec(location.hash);

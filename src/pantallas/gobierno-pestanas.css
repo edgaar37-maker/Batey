@@ -1,0 +1,40 @@
+/* Gobierno con pestañas (decidido por el dueño, 16 dic. 2026). En el encabezado, el título dice «Gobierno»
+   (en las demás secciones, «Borinquen») y el cuatrienio va al lado, en una pastilla. */
+.ttl-gov { display: none; }
+body[data-tab="gov"] .ttl-app { display: none; }
+body[data-tab="gov"] .ttl-gov { display: inline; }
+.masthead > div:has(h1) { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.gterm { display: none; }
+body[data-tab="gov"] .gterm { display: block; }
+.gterm .tdd { position: relative; }
+.gterm .tddb { height: 30px; padding: 0 10px 0 11px; border: 1px solid var(--rule2); border-radius: 16px; background: rgba(var(--ink-rgb), .04); font: 600 13.5px/1 var(--f-sans); color: var(--ink2); gap: 7px; }
+.gterm .tddb small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gterm .tddb .sw { width: 8px; height: 8px; border-radius: 50%; }
+.gterm .tddm { left: 0; z-index: 30; }
+/* Fila de pestañas: la casita (Resumen) aparte, con una raya, y las otras cinco */
+.gtabs { display: flex; align-items: center; gap: 22px; border-bottom: 1px solid var(--rule2); margin: 2px 0 14px; }
+.gtabs button { all: unset; cursor: pointer; white-space: nowrap; font: 500 15px/1 var(--f-sans); color: var(--muted); padding: 12px 2px 11px; border-bottom: 2px solid transparent; margin-bottom: -1px; -webkit-tap-highlight-color: transparent; }
+.gtabs button:hover { color: var(--ink); }
+.gtabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+.gtabs button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; border-radius: 4px; }
+.gtabs .gt-home { display: grid; place-items: center; padding: 9px 4px 8px; }
+.gtabs .gt-home svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gtabs .gt-sep { width: 1px; height: 20px; background: var(--rule2); margin: 0 -8px; }
+@media (max-width: 640px) { .gtabs { justify-content: space-between; gap: 0; } .gtabs button { font-size: 14px; } .gtabs .gt-sep { margin: 0; } }
+/* «Ver toda la isla» solo cuando el mapa está acercado; flota sobre la esquina del mapa */
+.emapwrap { position: relative; }
+.emapwrap .etool { position: absolute; top: 0; right: 0; z-index: 3; margin: 0; }
+.emapwrap .ezout:disabled { display: none; }
+/* Leyes solo en su pestaña */
+body:not([data-gtab="ley"]) #lawentry { display: none !important; }
+/* Contenido de cada pestaña: el hemiciclo sin el botón grande; abajo, enlaces sencillos */
+.gtpane .hxbtn { background: none; color: var(--ink); padding: 0; box-shadow: none; font: 500 20px/1.2 var(--f-serif); letter-spacing: 0; text-transform: none; }
+.gtpane .hxbtn:hover { background: none; color: var(--link); transform: none; }
+.gtpane .hxbtn span { display: none; }
+.gtpane .ig-chambers { display: block !important; max-width: 560px; margin: 0 auto; }
+.gtcard { max-width: 900px; }
+.gtlinks { display: flex; flex-direction: column; border-top: 1px solid var(--rule); margin-top: 10px; }
+.gtlink { all: unset; cursor: pointer; display: flex; justify-content: space-between; padding: 12px 2px; border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--ink); }
+.gtlink span { color: var(--muted); font-size: 18px; line-height: 1; }
+.gtlink:hover { color: var(--link); }
+.gtlink:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }

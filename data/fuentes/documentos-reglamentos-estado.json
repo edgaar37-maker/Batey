@@ -1,6 +1,6 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
- "consultado": "2026-12-10T12:08:33Z",
+ "consultado": "2026-12-16T11:07:09Z",
  "nota": "PDF de cada reglamento radicado desde 2025-01-01, tal como lo publica el registro oficial, con su huella SHA-256.",
  "documentos": [
   {
@@ -2466,6 +2466,17 @@
    "ruta": "reglamentos/9826.pdf",
    "sha256": "8f5ead49dd74c5ae8e9a52e76382daf9c2bad0399cc72e94edbe6ef6d997287f",
    "bytes": 15377731
+  },
+  {
+   "reglamento": "9827",
+   "agencia": "Departamento de Salud",
+   "radicado": "2026-12-14",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9827.pdf",
+   "archivo": "9827.pdf",
+   "ruta": "reglamentos/9827.pdf",
+   "sha256": "30f5940c4a42206a0a89f035c5658534b3f525c8dd30c53e262647d19e842de8",
+   "bytes": 1451389
   }
  ]
 }

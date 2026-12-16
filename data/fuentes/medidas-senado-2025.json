@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-10T12:00:33Z",
+ "consultado": "2026-12-16T11:02:53Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -1275,6 +1275,7 @@
    "sutra_id": "M-895",
    "pagina": "https://sutra.oslpr.org/legisladores/M-895",
    "medidas": [
+    163181,
     163079,
     163080,
     163081,
@@ -1454,6 +1455,7 @@
    "sutra_id": "M-978",
    "pagina": "https://sutra.oslpr.org/legisladores/M-978",
    "medidas": [
+    163181,
     163079,
     163080,
     163081,
@@ -5503,6 +5505,7 @@
    "sutra_id": "M-900",
    "pagina": "https://sutra.oslpr.org/legisladores/M-900",
    "medidas": [
+    163095,
     162958,
     162959,
     162747,
@@ -5619,6 +5622,10 @@
    "sutra_id": "M-901",
    "pagina": "https://sutra.oslpr.org/legisladores/M-901",
    "medidas": [
+    163177,
+    163178,
+    163179,
+    163180,
     162985,
     162954,
     162955,
@@ -6048,6 +6055,222 @@
   }
  ],
  "medidas": [
+  {
+   "sutra": 163180,
+   "codigo_sutra": "PS1664",
+   "medida": "P. del S. 1664",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163180",
+   "radicada": "2026-12-14",
+   "titulo": "Para enmendar el Artículo 3.13-A y añadir un nuevo Artículo 23.05-A a la Ley 22-2000, según enmendada, conocida como “Ley de Vehículos y Tránsito de Puerto Rico”, a los fines de establecer un mecanismo electrónico para la presentación, tramitación y resolución de reclamaciones relacionadas con errores administrativos en el registro y cobro de multas administrativas de tránsito y cargos relacionados con el sistema AutoExpreso, mediante la aplicación CESCO Digital; establecer un término para la resolución de dichas reclamaciones; paralizar la acumulación de recargos e intereses durante la tramitación de las reclamaciones; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-14"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163179,
+   "codigo_sutra": "PS1663",
+   "medida": "P. del S. 1663",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163179",
+   "radicada": "2026-12-14",
+   "titulo": "Para enmendar el Artículo 3.13-A, el inciso (q) del Artículo 23.05 y el Artículo 25.03 de la Ley 22-2000, según enmendada, conocida como “Ley de Vehículos y Tránsito de Puerto Rico”, a los fines de garantizar a los ciudadanos el acceso a información detallada sobre los recargos impuestos por demora en el pago de multas administrativas de tránsito; ampliar la información que deberán contener las notificaciones de cobro de multas administrativas de tránsito; promover la transparencia gubernamental y facilitar la fiscalización de las cantidades adeudadas por los ciudadanos; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-14"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163178,
+   "codigo_sutra": "PS1662",
+   "medida": "P. del S. 1662",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163178",
+   "radicada": "2026-12-14",
+   "titulo": "Para enmendar el inciso (h) del Artículo 23.05 de la Ley 22-2000, según enmendada, conocida como “Ley de Vehículos y Tránsito de Puerto Rico”, a los fines de limitar la cuantía total de recargos impuestos por demora en el pago de multas de tránsito al veinticinco por ciento (25%) del valor original de la multa; evitar la acumulación desproporcionada de recargos por dicho concepto; disponer que los términos para el pago de las multas, la concesión de descuentos por pronto pago y la imposición de recargos comenzarán a decursar a partir de la fecha en que la multa haya sido válidamente notificada conforme a las disposiciones de esta Ley; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-14"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163177,
+   "codigo_sutra": "PS1661",
+   "medida": "P. del S. 1661",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163177",
+   "radicada": "2026-12-14",
+   "titulo": "Para añadir un nuevo subinciso (11) al inciso (a) de la Sección 1033.15 de la Ley 1-2011, según enmendada, conocida como “Código de Rentas Internas para un Nuevo Puerto Rico”, a los fines de establecer una deducción contributiva por los gastos incurridos por los contribuyentes relacionados con la participación de sus dependientes menores de edad en actividades deportivas organizadas; establecer los requisitos y limitaciones aplicables a dicha deducción; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-14"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163181,
+   "codigo_sutra": "RS0696",
+   "medida": "R. del S. 696",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163181",
+   "radicada": "2026-12-10",
+   "titulo": "Para ordenar a la Comisión de Familia, Mujer, Personas de la Tercera Edad y Población con Diversidad Funcional e Impedimentos y a la Comisión de Hacienda, Presupuesto y PROMESA realizar una investigación conjunta sobre las denuncias de la existencia de un patrón de incumplimiento de pagos a los contratistas del Programa de Determinación de Incapacidad adscrito al Departamento de la Familia; adjudicar responsabilidades en caso de que se concluya que existe tal patrón; y examinar si los hechos podrían implicar la comisión de conducta antijurídica por parte de los directivos del programa referido, el Departamento de la Familia o el Departamento de Hacienda.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-10"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "María de Lourdes Santiago Negrón",
+     "cargo_sutra": "Senador por Acumulación, PIP",
+     "camara": "senate",
+     "partido": "PIP",
+     "grupo": false,
+     "sutra_id": "M-895",
+     "persona": "María de L. Santiago Negrón"
+    },
+    {
+     "orden": 2,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Adrián González Costa",
+     "cargo_sutra": "Senador por Acumulación, PIP",
+     "camara": "senate",
+     "partido": "PIP",
+     "grupo": false,
+     "sutra_id": "M-978",
+     "persona": "Adrián González Costa"
+    }
+   ]
+  },
+  {
+   "sutra": 163095,
+   "codigo_sutra": "RCS0236",
+   "medida": "R. C. del S. 236",
+   "camara_origen": "senate",
+   "tipo": "Resolución Conjunta del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163095",
+   "radicada": "2026-12-09",
+   "titulo": "Para ordenar al Negociado de Energía de Puerto Rico desistir de imponer, mediante el Reglamento para la Interconexión de Instalaciones de Generación y Microrredes que se tramita en el Caso Núm. NEPR-MI-2019-0009, o mediante cualquier otro reglamento, orden o tarifa, el cargo denominado “EPS Upgrade Fee” o cualquier otro cargo equivalente a los clientes que interconecten sistemas de generación distribuida con capacidad de exportación de veinticinco (25) kilovatios o menos; declarar la responsabilidad del Gobierno de Puerto Rico sobre el mantenimiento, desarrollo, modernización y estabilidad del sistema eléctrico en el país, incluidos los costos de las mejoras a transformadores y conductores que requiera la generación distribuida; ordenar a la Oficina de Gerencia y Presupuesto y a la Autoridad de Asesoría Financiera y Agencia Fiscal identificar las fuentes de fondos para sufragar dichos costos; requerir informes a la Asamblea Legislativa; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-09"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "José A. Santiago Rivera",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-900",
+     "persona": "José A. Santiago Rivera"
+    }
+   ]
+  },
   {
    "sutra": 163077,
    "codigo_sutra": "PS1660",
@@ -11408,13 +11631,13 @@
    "radicada": "2026-10-20",
    "titulo": "Para enmendar el inciso (a) del Artículo 1.037, el Artículo 1.048, el inciso (j) del Artículo 2.005, el inciso (a)(10) del Artículo 2.018, el Artículo 2.038, el inciso (e) del Artículo 2.040 y los Artículos 2.059 y 4.008; y añadir un nuevo inciso (o) al Artículo 2.036 de la Ley 107-2020, según enmendada, conocida como “Código Municipal de Puerto Rico”; a los fines de establecer normas mínimas y uniformes de procedimiento parlamentario para las Legislaturas Municipales; precisar el comienzo y la terminación de sus sesiones ordinarias; integrar los informes anuales de los directores de unidades administrativas al informe del Alcalde sobre las finanzas y actividades administrativas del Municipio; modernizar los procesos de adquisición municipales en el caso de alimentos; flexibilizar la distribución de la jornada regular de trabajo de los empleados municipales; permitir la publicación del aviso a persona desconocida sobre la intención de declarar una propiedad como estorbo público en una plataforma digital o red social de alto alcance público; enmendar el inciso (6) de la Sección 5(a) de la Ley de 12 de marzo de 1903, según enmendada, conocida como “Ley General de Expropiación Forzosa”; a fin de aclarar y agilizar los procedimientos municipales de expropiación de estorbos públicos, eliminando el depósito o pago previo de la justa compensación como condición para la investidura del título y disponiendo que la resolución u orden judicial que inviste el título constituye título suficiente para su inscripción en el Registro de la Propiedad; y para otros fines relacionados. Por Petición: Federación de Alcaldes de Puerto Rico y de la Federación de Legisladores Municipales de Puerto Rico",
    "administracion": null,
-   "eventos": 21,
+   "eventos": 22,
    "ultimo_evento": {
-    "evento": "Firmado por el Presidente de la Cámara",
-    "fecha": "2026-11-30"
+    "evento": "Enviado a la Gobernadora",
+    "fecha": "2026-12-15"
    },
-   "etapa": "aprobada_ambos",
-   "etapa_fecha": "2026-11-12",
+   "etapa": "gobernador",
+   "etapa_fecha": "2026-12-15",
    "ley": null,
    "veto": null,
    "autores": [

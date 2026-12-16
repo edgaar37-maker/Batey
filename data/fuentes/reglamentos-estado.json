@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
  "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/ReglOnLine.aspx",
- "consultado": "2026-12-10T12:08:33Z",
+ "consultado": "2026-12-16T11:07:09Z",
  "nota": "Cada reglamento radicado en el Departamento de Estado según la Ley 38-2017 (LPAU), tal como lo muestra el registro oficial: número, título, agencia, fecha de radicación, estatus y PDF. Se lee agencia por agencia con «Status: Todos».",
  "agencias": 214,
  "agencias_fallidas": [],
@@ -66,7 +66,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "1957-07-08",
    "radicado_texto": "08-Jul-1957",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/5.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/5ING.pdf",
    "primera_vez": "2026-12-04"
@@ -88,7 +88,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "1957-07-08",
    "radicado_texto": "08-Jul-1957",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/7.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/7ING.pdf",
    "primera_vez": "2026-12-04"
@@ -121,7 +121,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "1957-07-08",
    "radicado_texto": "08-Jul-1957",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/10.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/10ING.pdf",
    "primera_vez": "2026-12-04"
@@ -3091,7 +3091,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "1957-09-19",
    "radicado_texto": "19-Sep-1957",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/280.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/280ING.pdf",
    "primera_vez": "2026-12-04"
@@ -10296,7 +10296,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "1964-09-30",
    "radicado_texto": "30-Sep-1964",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/935.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/935ING.pdf",
    "primera_vez": "2026-12-04"
@@ -23243,7 +23243,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "1976-07-06",
    "radicado_texto": "6-Jul-1976",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/2112.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/2112ING.pdf",
    "primera_vez": "2026-12-04"
@@ -38434,7 +38434,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "1987-08-12",
    "radicado_texto": "12-Aug-1987",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/3493.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/3493ING.pdf",
    "primera_vez": "2026-12-04"
@@ -61864,7 +61864,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "1997-06-04",
    "radicado_texto": "4-Jun-1997",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/5640.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -67078,7 +67078,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2000-03-29",
    "radicado_texto": "29-Mar-2000",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/6119.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -72138,7 +72138,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2003-02-18",
    "radicado_texto": "18-Feb-2003",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/6583.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -72149,7 +72149,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2003-02-18",
    "radicado_texto": "18-Feb-2003",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/6584.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -75416,7 +75416,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2004-10-11",
    "radicado_texto": "11-Oct-2004",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/6882.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -80212,7 +80212,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2007-03-09",
    "radicado_texto": "9-Mar-2007",
-   "estatus": "Enmendado",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/7318.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -85569,7 +85569,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2010-01-28",
    "radicado_texto": "28-Jan-2010",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/7805.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -96338,7 +96338,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2016-08-09",
    "radicado_texto": "09-Aug-2016",
-   "estatus": "Enmendado",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/8785.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -96767,7 +96767,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2016-10-07",
    "radicado_texto": "07-Oct-2016",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/8824.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/8824ING.pdf",
    "primera_vez": "2026-12-04"
@@ -96778,7 +96778,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2016-10-12",
    "radicado_texto": "12-Oct-2016",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/8825.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -99473,7 +99473,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2019-05-06",
    "radicado_texto": "06-May-2019",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9082.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -100881,7 +100881,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2020-08-21",
    "radicado_texto": "21-Ago-2020",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9210.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -106117,7 +106117,7 @@
    "agencia": "Departamento de Salud",
    "radicado": "2025-09-09",
    "radicado_texto": "09-Sep-2025",
-   "estatus": "Activo",
+   "estatus": "Enmendado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9690.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -107617,6 +107617,17 @@
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9826.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-10"
+  },
+  {
+   "numero": "9827",
+   "titulo": "ENMIENDA AL REGLAMENTO NÚMERO 9690 PARA DEROGAR REGLAMENTACIÓN DEL DEPARTAMENTO DE SALUD DEL GOBIERNO DE PUERTO RICO QUE ESTÁ EN DESUSO U OBSOLETAS",
+   "agencia": "Departamento de Salud",
+   "radicado": "2026-12-14",
+   "radicado_texto": "14-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9827.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-16"
   }
  ]
 }

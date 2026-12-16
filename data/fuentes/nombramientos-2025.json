@@ -1,9 +1,93 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: listado de nombramientos (/medidas?num_medida=NM) y ficha de cada uno (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-03T23:06:47Z",
+ "consultado": "2026-12-16T11:03:22Z",
  "nota": "Cada nombramiento que la gobernadora envió a la Asamblea Legislativa en el cuatrienio, con su trámite tal como lo publica SUTRA. El estado sale del último evento decisivo (confirmado, rechazado, retirado o expirado); si no hay ninguno, está en trámite. Nombre y cargo salen del título solo cuando dice «<nombre> como <cargo>».",
  "nombramientos": [
+  {
+   "sutra": 163182,
+   "codigo_sutra": "NM0515",
+   "numero": 515,
+   "ficha": "https://sutra.oslpr.org/medidas/163182",
+   "radicada": "2026-12-14",
+   "titulo": "Sra. Keysla González Domínguez como Directora Ejecutiva de la Oficina para el Desarrollo Socioeconómico y Comunitario.",
+   "nominado": "Sra. Keysla González Domínguez",
+   "cargo": "Directora Ejecutiva de la Oficina para el Desarrollo Socioeconómico y Comunitario",
+   "estado": "en_tramite",
+   "estado_evento": null,
+   "estado_fecha": null,
+   "ultimo_evento": {
+    "evento": "Nominado",
+    "fecha": "2026-12-14"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-12-14",
+     "documentos": [
+      "/SutraFilesGen/163182/0515 - Keysla González Domínguez - directora ejecutiva ODSEC.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 163094,
+   "codigo_sutra": "NM0514",
+   "numero": 514,
+   "ficha": "https://sutra.oslpr.org/medidas/163094",
+   "radicada": "2026-12-10",
+   "titulo": "Sr. Julio A. Cabral Corrada como Miembro de la Junta de Directores de la Corporación de Puerto Rico para la Difusión Pública (WIPR).",
+   "nominado": "Sr. Julio A. Cabral Corrada",
+   "cargo": "Miembro de la Junta de Directores de la Corporación de Puerto Rico para la Difusión Pública (WIPR)",
+   "estado": "en_tramite",
+   "estado_evento": null,
+   "estado_fecha": null,
+   "ultimo_evento": {
+    "evento": "Nominado",
+    "fecha": "2026-12-10"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-12-10",
+     "documentos": [
+      "/SutraFilesGen/163094/0514 - Sr. Julio A. Cabral Corrada.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
+  {
+   "sutra": 163093,
+   "codigo_sutra": "NM0513",
+   "numero": 513,
+   "ficha": "https://sutra.oslpr.org/medidas/163093",
+   "radicada": "2026-12-10",
+   "titulo": "Sr. Erwin Álvarez Rodríguez como Secretario del Departamento de Asuntos del Consumidor.",
+   "nominado": "Sr. Erwin Álvarez Rodríguez",
+   "cargo": "Secretario del Departamento de Asuntos del Consumidor",
+   "estado": "en_tramite",
+   "estado_evento": null,
+   "estado_fecha": null,
+   "ultimo_evento": {
+    "evento": "Nominado",
+    "fecha": "2026-12-10"
+   },
+   "votos": null,
+   "eventos": [
+    {
+     "evento": "Nominado",
+     "fecha": "2026-12-10",
+     "documentos": [
+      "/SutraFilesGen/163093/0513 - Sr. Erwin Álvarez Rodríguez.pdf"
+     ],
+     "votos": null
+    }
+   ]
+  },
   {
    "sutra": 162876,
    "codigo_sutra": "NM0512",

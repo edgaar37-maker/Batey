@@ -1,6 +1,6 @@
 {
  "fuente": "Congress.gov (API v3 de la Biblioteca del Congreso), Secretaría de la Cámara federal (clerk.house.gov), Oficina del Historiador de la Cámara (history.house.gov) y el sitio oficial de la oficina",
- "consultado": "2026-12-05",
+ "consultado": "2026-12-16",
  "nota": "Datos tal como los publica cada fuente. El partido local y las fechas del cargo son los que ya tenía la app (coinciden con el Directorio biográfico). La oficina en Washington y las comisiones son las del Clerk, solo para quien ocupa el cargo hoy.",
  "comisionados": [
   {
@@ -318,7 +318,7 @@
     "telefono_api": "(202) 225-2615",
     "conteo": {
      "autor": 33,
-     "coautor": 230
+     "coautor": 231
     }
    },
    "washington": {
@@ -360,7 +360,7 @@
     "ext": "jpg",
     "fuente": "clerk.house.gov"
    },
-   "consultado": "2026-12-05"
+   "consultado": "2026-12-16"
   }
  ],
  "errores": [

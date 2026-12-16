@@ -1,8 +1,44 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: trámites de la ficha de cada nombramiento (/medidas/<id>)",
- "consultado": "2026-12-03T23:06:47Z",
+ "consultado": "2026-12-16T11:03:22Z",
  "nota": "PDF de cada evento del trámite de los nombramientos del cuatrienio 2025-2028 (carta de nominación, informe de comisión, votación, notificación, retiro), tal como los publica SUTRA, con su huella SHA-256.",
  "documentos": [
+  {
+   "nombramiento": "NM0515",
+   "sutra_id": 163182,
+   "ficha": "https://sutra.oslpr.org/medidas/163182",
+   "fecha": "2026-12-14",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/163182/0515 - Keysla González Domínguez - directora ejecutiva ODSEC.pdf",
+   "archivo": "0515 - Keysla González Domínguez - directora ejecutiva ODSEC.pdf",
+   "ruta": "nombramientos/163182/20261214-0515-keysla-gonzalez-dominguez-directora-ejecutiva-odsec.pdf",
+   "sha256": "d921f7c01eea9c8c64381b5db969de2606d9f40d5306cd2cf0ee28dd446d4cb2",
+   "bytes": 181106
+  },
+  {
+   "nombramiento": "NM0514",
+   "sutra_id": 163094,
+   "ficha": "https://sutra.oslpr.org/medidas/163094",
+   "fecha": "2026-12-10",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/163094/0514 - Sr. Julio A. Cabral Corrada.pdf",
+   "archivo": "0514 - Sr. Julio A. Cabral Corrada.pdf",
+   "ruta": "nombramientos/163094/20261210-0514-sr-julio-a-cabral-corrada.pdf",
+   "sha256": "572526833363209187721a67f26f70f3aa1ab16aed43449eaa2febdaabbcffe9",
+   "bytes": 395667
+  },
+  {
+   "nombramiento": "NM0513",
+   "sutra_id": 163093,
+   "ficha": "https://sutra.oslpr.org/medidas/163093",
+   "fecha": "2026-12-10",
+   "evento": "Nominado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/163093/0513 - Sr. Erwin Álvarez Rodríguez.pdf",
+   "archivo": "0513 - Sr. Erwin Álvarez Rodríguez.pdf",
+   "ruta": "nombramientos/163093/20261210-0513-sr-erwin-alvarez-rodriguez.pdf",
+   "sha256": "473174b3c3c8446a4709db114ec9da7a7841263579019d78e28f6a8c6e3474da",
+   "bytes": 381892
+  },
   {
    "nombramiento": "NM0445",
    "sutra_id": 161717,

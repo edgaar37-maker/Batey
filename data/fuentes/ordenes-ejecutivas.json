@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas",
  "listado": "https://www.estado.pr.gov/ordenes-ejecutivas",
- "consultado": "2026-11-28",
+ "consultado": "2026-12-16",
  "nota": "Listado oficial completo (todas las páginas). El gobernante sale del título de la orden cuando lo nombra; si no, del período en el cargo (data/data.js, governors). Las órdenes anteriores a 1996 están en otra página del Departamento y no se incluyen.",
  "avisos": [
   "OE-2023-028-English: PDF no disponible (la descarga no es un PDF)",
@@ -47,6 +47,54 @@
   "OE-2003-44: el listado enlaza el mismo PDF que otra orden (https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2003/OE-2003-44.pdf)"
  ],
  "ordenes": [
+  {
+   "numero": "OE-2026-059",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR EL BOLETÍN ADMINISTRATIVO NÚM. OE-2021-021 A LOS FINES DE EXTENDER SU VIGENCIA Y ATENDER OTROS ASUNTOS PERTINENTES PARA EXPEDITAR LOS TRABAJOS DE ACONDICIONAMIENTO EN LAS ESCUELAS PÚBLICAS DE PUERTO RICO",
+   "fecha": "2026-12-14",
+   "fecha_listado": "12/14/26",
+   "anio": "2026",
+   "estatus": "active",
+   "estatus_es": "Activa",
+   "gobernante": "gonzalez",
+   "gobernante_segun": "título",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE-2026-059.pdf",
+   "archivo": "OE-2026-059.pdf",
+   "ruta": "ordenes/2026/oe-2026-059.pdf",
+   "sha256": "a326bfbc7d436a21c04d373a5254390acc2f8218a1f20897c0b2217388ca52e1",
+   "bytes": 4100731
+  },
+  {
+   "numero": "OE-2026-058",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR LOS BOLETINES ADMINISTRATIVOS NÚMS. OE-2025-060 Y OE-2026-023, A LOS FINES DE EXTENDER EL TÉRMINO PARA EL PROCESO DE REGISTRO Y LA IMPLEMENTACIÓN OPERACIONAL DEL REGLAMENTO NÚM. 9682, EN LO RELATIVO AL SERVICIO DE TRANSPORTACIÓN MARÍTIMA DE LAS ISLAS MUNICIPIO DE VIEQUES Y CULEBRA",
+   "fecha": "2026-12-14",
+   "fecha_listado": "12/14/26",
+   "anio": "2026",
+   "estatus": "active",
+   "estatus_es": "Activa",
+   "gobernante": "gonzalez",
+   "gobernante_segun": "título",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE-2026-058.pdf",
+   "archivo": "OE-2026-058.pdf",
+   "ruta": "ordenes/2026/oe-2026-058.pdf",
+   "sha256": "abf63f06c2bfbe940c316986e8c6c1f61dce495468c32d6c768d08deb1a73c78",
+   "bytes": 2276479
+  },
+  {
+   "numero": "OE-2026-057",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ESTABLECER UN PROGRAMA EXCEPCIONAL Y TEMPORERO DE AUTOEXPRESO, DISPONER UN CALENDARIO DE APLICACIÓN DE MULTAS ESCALONADAS Y ORDENAR MEDIDAS INMEDIATAS DE SERVICIO Y VERIFICACIÓN DE CUMPLIMIENTO",
+   "fecha": "2026-12-10",
+   "fecha_listado": "12/10/26",
+   "anio": "2026",
+   "estatus": "active",
+   "estatus_es": "Activa",
+   "gobernante": "gonzalez",
+   "gobernante_segun": "título",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE 2026- 057.pdf",
+   "archivo": "OE 2026- 057.pdf",
+   "ruta": "ordenes/2026/oe-2026-057.pdf",
+   "sha256": "0071fa3368db5d766fd8f76389adb63b2536df49cb6d6dbc376a9f344647747b",
+   "bytes": 10716857
+  },
   {
    "numero": "OE-2026-056",
    "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR LA ORDEN EJECUTIVA NÚM. OE-2026-035 A LOS EFECTOS DE DEJAR SIN EFECTO SU SECCIÓN 7a, RELACIONADA CON LA CONGELACIÓN DE PRECIOS Y PARA OTROS FINES RELACIONADOS",
@@ -577,7 +625,7 @@
   },
   {
    "numero": "OE-2026-023",
-   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR EL BOLETÍN ADMINISTRATIVO NUM. OE-2025-060 A LOS FINES DE EXTENDER EL TÉRMINO PARA EL PROCESO DE REGISTRO Y LA IMPLEMENTACIÓN OPERACIONAL DEL REGLAMENTO NÚM. 9682, APLICABLE A LAS ISLAS MUNICIPIO DE VIEQUES Y CULEBRA. ENMENDADO POR EL BOLETÍN ADMINISTRATIVO NÚM. 2026-025 DEL 4 DE MAYO DE 2026",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR EL BOLETÍN ADMINISTRATIVO NUM. OE-2025-060 A LOS FINES DE EXTENDER EL TÉRMINO PARA EL PROCESO DE REGISTRO Y LA IMPLEMENTACIÓN OPERACIONAL DEL REGLAMENTO NÚM. 9682, APLICABLE A LAS ISLAS MUNICIPIO DE VIEQUES Y CULEBRA. ENMENDADO POR EL BOLETÍN ADMINISTRATIVO NÚM. 2026-025 DEL 4 DE MAYO DE 2026. ENMENDADA POR EL BOLETÍN ADMINISTRATIVO NÚM. OE-2026-059 DEL 14 DE DICIEMBRE DE 2026.",
    "fecha": "2026-05-04",
    "fecha_listado": "5/4/26",
    "anio": "2026",
@@ -945,7 +993,7 @@
   },
   {
    "numero": "OE-2025-060",
-   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ATENDER LA IMPLEMENTACIÓN DEL REGLAMENTO NÚM. 9682, APLICABLE A LAS ISLAS MUNICIPIO DE CULEBRA Y VIEQUES, GARANTIZAR LA CONTINUIDAD DE LOS SERVICIOS ESENCIALES Y DISPONER MEDIDAS TRANSITORIAS. ENMENDADA POR EL BOLETÍN ADMINISTRATIVO NÚM. OE-2026-008. ENMENDADA POR EL BOLETÍN ADMINISTRATIVO NÚM-OE-2026-060",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ATENDER LA IMPLEMENTACIÓN DEL REGLAMENTO NÚM. 9682, APLICABLE A LAS ISLAS MUNICIPIO DE CULEBRA Y VIEQUES, GARANTIZAR LA CONTINUIDAD DE LOS SERVICIOS ESENCIALES Y DISPONER MEDIDAS TRANSITORIAS. ENMENDADA POR EL BOLETÍN ADMINISTRATIVO NÚM. OE-2026-008. ENMENDADA POR EL BOLETÍN ADMINISTRATIVO NÚM-OE-2026-058.",
    "fecha": "2025-12-31",
    "fecha_listado": "12/31/25",
    "anio": "2025",
@@ -6185,12 +6233,12 @@
   },
   {
    "numero": "OE-2021-021",
-   "titulo": "Orden Ejecutiva del Gobernador de Puerto Rico, Hon. Pedro R. Pierluisi, a los fines de derogar y sustituir el Boletín Administrativo Núm. OE-2021-015, de decretar un Estado de Emergencia en las escuelas públicas de Puerto Rico y activar las disposiciones de la Ley Núm. 20-2017 para expeditar los trabajos de su acondicionamiento",
+   "titulo": "Orden Ejecutiva del Gobernador de Puerto Rico, Hon. Pedro R. Pierluisi, a los fines de derogar y sustituir el Boletín Administrativo Núm. OE-2021-015, de decretar un Estado de Emergencia en las escuelas públicas de Puerto Rico y activar las disposiciones de la Ley Núm. 20-2017 para expeditar los trabajos de su acondicionamiento. ENMENDADA POR EL BOLETÍN ADMINISTRATIVO NÚM. OE-2026-059.",
    "fecha": "2021-03-16",
    "fecha_listado": "3/16/21",
    "anio": "2021",
-   "estatus": null,
-   "estatus_es": "",
+   "estatus": "amended",
+   "estatus_es": "Enmendada",
    "gobernante": "pierluisi",
    "gobernante_segun": "título",
    "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2021/OE-2021-021.pdf",

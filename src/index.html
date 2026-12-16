@@ -672,14 +672,15 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     return '<nav class="gtabs" role="tablist" aria-label="' + esc(tt("gt_aria")) + '"><button type="button" role="tab" class="gt-home" data-gtab="res" aria-selected="' + (ELEC.gtab === "res") + '" aria-label="' + esc(tt("gt_res")) + '" title="' + esc(tt("gt_res")) + '">' + home + '</button><i class="gt-sep" aria-hidden="true"></i>' +
       ["eje", "sen", "cam", "alc", "ley"].map(function (k) { return '<button type="button" role="tab" data-gtab="' + k + '" aria-selected="' + (ELEC.gtab === k) + '">' + esc(tt("gt_" + k)) + '</button>'; }).join("") + '</nav>';
   }
-  // Debajo del hemiciclo de cada cuerpo: sus integrantes (la ventana con los nombres) y su calendario
-  function chamberLinks(ch) { return '<div class="gtlinks"><button type="button" class="gtlink" data-hx="' + ch + '">' + esc(tt("gtMembers")) + ' <span aria-hidden="true">›</span></button>' + (ELEC.term === CAL_TERM ? '<button type="button" class="gtlink" data-hxcal="' + ch + '">' + esc(tt("gtCalLink")) + ' <span aria-hidden="true">›</span></button>' : '') + '</div>'; }
-  function hxCal(ch) { var b = document.querySelector('.hxbtn[data-hx="' + ch + '"]') || null; openHx(ch, b); if (ELEC.term === CAL_TERM && typeof hxSetView === "function" && document.querySelector('[data-hxview="cal"]')) hxSetView("cal"); }
+  // Pestañas Senado y Cámara: la ficha completa del cuerpo (hemiciclo, mapa, calendario, votaciones e integrantes) dentro de la pestaña
+  function govInline() { var box = document.getElementById("gtfull"); if (!box || HX || box.firstChild) return; var k = box.dataset.hxk; if (k) openHx(k, null, { inline: box }); }
+  function hxCal(ch) { setTab("gov"); govTab(ch === "house" ? "cam" : "sen"); if (HX && ELEC.term === CAL_TERM && HX.el.querySelector('[data-hxview="cal"]')) hxSetView("cal"); var box = document.getElementById("gtfull"); if (box) box.scrollIntoView({ block: "start" }); }
   function govTab(k, keepHash) { if (!GTH.hasOwnProperty(k)) k = "res"; ELEC.gtab = k; ELEC.sd = -1; ELEC.sd2 = -1; ELEC.hd = -1; ELEC.hover = -1; ELEC.pin = -1; renderElec(); if (!keepHash) { try { history.replaceState(null, "", govHash()); } catch (x) {} } }
   function renderElec() {
     var el = document.getElementById("elec"), G = D.map; if (!el || !G) return;
     if (!ELEC.gtab) ELEC.gtab = gtFromHash() || "res";
-    ELEC.mode = ELEC.gtab === "cam" ? "house" : "sen";
+    // El mapa vive solo en Resumen, con su selector de distritos senatoriales o representativos (pedido del dueño, 16 dic. 2026)
+    if (ELEC.gtab !== "res" || !ELEC.mode) ELEC.mode = "sen";
     var house = ELEC.mode === "house", showH = house && !isOld(), defs = '<pattern id="edots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".95" fill="#18212E" fill-opacity=".55"/></pattern>', paths = "", dots = "", seen = {}, badges = "", k;
     
     G.munis.forEach(function (mu, i) {
@@ -706,13 +707,16 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     // Pestañas de Gobierno (decidido por el dueño, 16 dic. 2026): la casita es el Resumen (mapa de distritos
     // senatoriales y «Lo más reciente»); Ejecutivo, Senado, Cámara, Alcaldías y Leyes tienen cada una lo suyo.
     // El mapa de la pestaña Cámara muestra los 40 distritos representativos; las demás, los 8 senatoriales.
-    var gt = ELEC.gtab, withMap = gt === "res" || gt === "sen" || gt === "cam";
-    var pane = gt === "eje" ? infographic() : gt === "sen" ? '<div class="ig-chambers">' + chamberCard("senate", ELEC.term) + chamberLinks("senate") + '</div>' : gt === "cam" ? '<div class="ig-chambers">' + chamberCard("house", ELEC.term) + chamberLinks("house") + '</div>' : gt === "alc" ? '<div class="ig-chambers">' + mayorCard(ELEC.term) + '</div>' : "";
+    var gt = ELEC.gtab, withMap = gt === "res", hk = gt === "sen" ? "senate" : gt === "cam" ? "house" : "";
+    var seg = withMap ? '<div class="seg emode" role="group" aria-label="' + esc(tt("elecDistLbl")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("gt_sen")) + ' <small>8</small></button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("gt_cam")) + ' <small>40</small></button></div>' : "";
+    var pane = gt === "eje" ? infographic() : hk ? '<div class="gtfull" id="gtfull" data-hxk="' + hk + '"></div>' : gt === "alc" ? '<div class="ig-chambers">' + mayorCard(ELEC.term) + '</div>' : "";
     var gte = document.getElementById("gterm"); if (gte) gte.innerHTML = termBar();
     document.body.setAttribute("data-gpane", gt);
-    el.innerHTML = '<div class="tab-gov">' + govTabs() + '<div class="elec-grid gt-' + gt + '">' + (withMap ? '<div class="ecard emapcard ewide"><div class="mapcol"><div class="emapwrap"><div class="etool"><button type="button" class="ezout" data-ezout disabled aria-label="' + esc(tt("elecZoomOut")) + '" title="' + esc(tt("elecZoomOut")) + '">' + islandIcon() + '</button></div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div>' + (pane ? '<div class="igblock mapch gtpane">' + pane + '</div>' : '') + '</div>' : pane ? '<div class="ecard gtcard gtpane">' + pane + '</div>' : '') + (gt === "res" ? '<section class="nov" id="novedades" aria-label="' + esc(tt("novH")) + '"></section>' : '') + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
+    el.innerHTML = '<div class="tab-gov">' + govTabs() + '<div class="elec-grid gt-' + gt + '">' + (withMap ? '<div class="ecard emapcard ewide"><div class="mapcol">' + seg + '<div class="emapwrap"><div class="etool"><button type="button" class="ezout" data-ezout disabled aria-label="' + esc(tt("elecZoomOut")) + '" title="' + esc(tt("elecZoomOut")) + '">' + islandIcon() + '</button></div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div>' + (pane ? '<div class="igblock mapch gtpane">' + pane + '</div>' : '') + '</div>' : pane ? '<div class="ecard gtcard gtpane">' + pane + '</div>' : '') + (gt === "res" ? '<section class="nov" id="novedades" aria-label="' + esc(tt("novH")) + '"></section>' : '') + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
     elecSet(); applyOrgFilter();
     if (gt === "res") NOV.mount(document.getElementById("novedades"));
+    if (HX && HX.inline) closeHx(true, true);
+    if (hk && !HX) govInline();
     if (ELEC.term === CAL_TERM) calLoad();
   }
   function initElec() {
@@ -745,6 +749,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     el.addEventListener("click", function (e) {
       var pb = e.target.closest("[data-tdd], [data-ekey]"); if (pb) { popToggle(pb); return; }
       var gtb = e.target.closest("button[data-gtab]"); if (gtb) { govTab(gtb.dataset.gtab); var nb = el.querySelector('[data-gtab="' + gtb.dataset.gtab + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
+      var emb = e.target.closest("[data-emode]"); if (emb) { ELEC.mode = emb.dataset.emode; ELEC.sd = -1; ELEC.sd2 = -1; ELEC.hd = -1; ELEC.hover = -1; ELEC.pin = -1; renderElec(); return; }
       var hcb = e.target.closest("[data-hxcal]"); if (hcb && !hcb.closest(".nov")) { hxCal(hcb.dataset.hxcal); return; }
       if (e.target.closest(".emap, .elegend, [data-ezout]")) {
         ELEC.quiet = Date.now() + 1300;

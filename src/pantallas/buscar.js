@@ -229,8 +229,8 @@
       if (x.k === "mu") ELEC.pin = x.i;
       else if (x.k === "sd") { ELEC.mode = "sen"; ELEC.sd = x.i; }
       else { ELEC.mode = "house"; D.map.munis.some(function (mu, i) { if ((mu.h || []).some(function (h) { return h[0] === x.d; })) { ELEC.pin = i; return true; } return false; }); }
-      // la pestaña de Gobierno que tiene ese mapa: Cámara para un distrito representativo, si no Resumen (o la que ya tenga mapa)
-      ELEC.gtab = x.k === "rd" ? "cam" : x.k === "sd" ? (ELEC.gtab === "sen" ? "sen" : "res") : (/^(res|sen|cam)$/.test(ELEC.gtab) ? ELEC.gtab : "res");
+      // el mapa vive en Resumen (con su selector de distritos senatoriales o representativos)
+      ELEC.gtab = "res";
       try { history.replaceState(null, "", govHash()); } catch (e) {}
       renderElec(); elecSet();
       var m = document.querySelector("#elec .emap") || document.getElementById("elec"); if (m) m.scrollIntoView({ block: "start" });

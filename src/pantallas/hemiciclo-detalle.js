@@ -73,11 +73,13 @@
   var L = kind === "mayors" ? [["munis", "munisBtnS"]] : [["rules", "rulesBtn"], ["seats", "seatsBtnS"], ["munis", "munisBtnS"]];
   return '<p class="hxrules">' + L.map(function (x) { return '<button type="button" class="lnk" data-hxrules="' + x[0] + '">' + esc(tt(x[1])) + '</button>'; }).join('<span aria-hidden="true">·</span>') + '</p>';
 }
+// opts.inline: la ficha completa del cuerpo se dibuja dentro de ese contenedor (pestañas Senado y Cámara de Gobierno),
+// sin fondo, sin botón de cerrar y sin bloquear la página; si se abre otra ventana encima, al cerrarla vuelve a su lugar.
 function openHx(kind, from, opts) {
-    closeHx(true);
+    closeHx(true, true);
     var d = hxData(kind); if (!d.items.length) return;
-    var es = lang === "es", mapOk = hxMapOk(kind), id = kind + "-" + ELEC.term, t = legById[id], M = D.members[id];
-    HX = { kind: kind, from: from, data: d, sel: null, lab: "muni", view: kind === "mayors" ? "map" : "hemi" };
+    var es = lang === "es", mapOk = hxMapOk(kind), id = kind + "-" + ELEC.term, t = legById[id], M = D.members[id], inl = opts && opts.inline;
+    HX = { kind: kind, from: from, data: d, sel: null, lab: "muni", view: kind === "mayors" ? "map" : "hemi", inline: inl || null };
     var views = '<div class="seg hxviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '"><button class="tab" type="button" data-hxview="hemi" aria-pressed="false">' + esc(tt("hxVHemi")) + '</button><button class="tab" type="button" data-hxview="map" aria-pressed="false"' + (mapOk ? '' : ' disabled title="' + esc(tt("hxNoMap")) + '"') + '>' + esc(tt("hxVMap")) + '</button>' + (kind !== "mayors" && ELEC.term === CAL_TERM ? '<button class="tab" type="button" data-hxview="cal" aria-pressed="false">' + esc(tt("calTab")) + '</button>' : '') + '</div>';
     var hemi = '<div class="hxv hxv-hemi"><div class="hx-sv hemiz">' + hxSvg(d) + '</div>' + (d.names ? '' : '<p class="note hxvn">' + esc(tt("hxNoNames")) + '</p>') + '</div>';
     var mapv = "", tools = "", dleg = "";
@@ -110,9 +112,9 @@ function openHx(kind, from, opts) {
     var side, sum = "", tail = "";
     if (kind === "mayors") side = '<div class="hxbox" id="hxdet"></div><div class="hxbox">' + findH + '</div>' + '<div class="hxbox hxsrcbox">' + srcH + '</div>';
     else { side = ''; sum = '<div class="hxsum">' + hxBodySummary() + '</div>'; tail = '<div class="hxhow hxfind">' + findH + '</div><div class="hxhow hxsrcbox">' + srcH + srcNotes.join("") + '</div>'; }
-    var el = document.createElement("div"); el.className = "hx"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", d.title);
+    var el = document.createElement("div"); el.className = "hx" + (inl ? " hx-in" : ""); if (inl) { el.setAttribute("role", "region"); } else { el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); } el.setAttribute("aria-label", d.title);
     el.innerHTML = '<div class="hx-bg" data-hxclose></div><div class="hx-card"><div class="hx-h"><div><p class="eyebrow">' + esc(tt(kind === "mayors" ? "hxEyebrowMy" : "hxEyebrow")) + '</p><h3>' + esc(d.title) + '</h3></div><p class="hxrole">' + esc(tt(kind === "mayors" ? "roleMy" : kind === "senate" ? "roleSen" : "roleHou")) + '</p><button type="button" class="btn hx-x" data-hxclose aria-label="' + esc(tt("hxClose")) + '">' + esc(tt("hxClose")) + ' &times;</button></div><div class="hx-main' + (kind === "mayors" ? '' : ' nodet') + '"><div class="hx-vis"><div class="hxtop">' + views + (tools ? '<span class="hxmaponly">' + tools + '</span>' : '') + '</div>' + (kind === "mayors" ? '' : '<div class="hxqtop">' + qH + '</div>') + hemi + mapv + '<div class="hxv hxv-cal"></div>' + sum + dleg + more + tail + '</div><aside class="hx-side">' + side + '</aside></div></div>';
-    document.body.appendChild(el);
+    if (inl) { inl.innerHTML = ""; inl.appendChild(el); } else document.body.appendChild(el);
     HX.el = el;
     (function () {
       var role = el.querySelector(".hxrole"), hd = el.querySelector(".hx-h"), cd = el.querySelector(".hx-card"), R0 = 0, last = null;
@@ -122,12 +124,12 @@ function openHx(kind, from, opts) {
       el.addEventListener("scroll", function (e) { var t = e.target; if (!role || !t.classList || !(t.classList.contains("hx-vis") || t.classList.contains("hx-main"))) return; if (!R0) measure(); last = t; apply(t); }, true);
       window.addEventListener("resize", function () { if (role && role.isConnected) measure(); });
     })();
-    document.documentElement.classList.add("hx-lock");
+    if (!inl) document.documentElement.classList.add("hx-lock");
     hxSetView(opts && opts.view ? opts.view : HX.view);
     hxSelect(null);
     var card = el.querySelector(".hx-card"), src = from && (from.closest(".igch") || from).querySelector(".hemi");
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, tgt = hxCurVisual();
-    if (src && tgt && !reduce && !(opts && opts.noAnim)) {
+    if (src && tgt && !reduce && !(opts && opts.noAnim) && !inl) {
       var a = src.getBoundingClientRect(), b = tgt.getBoundingClientRect(), cr = card.getBoundingClientRect(), sc = a.width / b.width;
       card.style.transformOrigin = "0 0";
       card.style.transform = "translate(" + (a.left - cr.left - (b.left - cr.left) * sc) + "px," + (a.top - cr.top - (b.top - cr.top) * sc) + "px) scale(" + sc + ")";
@@ -136,7 +138,7 @@ function openHx(kind, from, opts) {
       requestAnimationFrame(function () { el.classList.add("open"); card.style.transform = "none"; setTimeout(function () { el.classList.add("ready"); hxLabels(); }, 380); });
     } else { el.classList.add("open", "ready"); }
     hemiZoomInit(el);
-    var x = el.querySelector(".hx-x"); if (x) x.focus({ preventScroll: true });
+    var x = el.querySelector(".hx-x"); if (x && !inl) x.focus({ preventScroll: true });
     el.addEventListener("click", function (e) {
       var tg = e.target, H = HX; if (!H) return;
       if (tg.closest("[data-hxclose]")) { closeHx(); return; }
@@ -146,7 +148,8 @@ function openHx(kind, from, opts) {
       var lb = tg.closest("[data-hxlab]"); if (lb) { H.lab = lb.dataset.hxlab; Array.prototype.forEach.call(el.querySelectorAll("[data-hxlab]"), function (b) { b.setAttribute("aria-pressed", String(b === lb)); }); hxLabels(); return; }
       var vo = tg.closest("[data-vgo]"); if (vo) { var dg = el.querySelector('details.vgrp[data-vg="' + vo.dataset.vgo + '"]'); if (dg) { dg.open = !dg.open; if (dg.open) dg.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
       var zb = tg.closest("[data-hxz]"); if (zb) { var z = +zb.dataset.hxz, v = H.vb; if (z === 0) hxVB(H.vb0, true); else hxZoomAt(z > 0 ? 1.8 : 1 / 1.8, v.x + v.w / 2, v.y + v.h / 2, true); return; }
-      var go = tg.closest("[data-hxgo]"); if (go) { var kd = go.dataset.hxgo, vv = H.view === "map" && hxMapOk(kd) ? "map" : null, fr = document.querySelector('.hxbtn[data-hx="' + kd + '"]'); openHx(kd, fr, { noAnim: true, view: vv }); return; }
+      var go = tg.closest("[data-hxgo]"); if (go && H.inline && (go.dataset.hxgo === "senate" || go.dataset.hxgo === "house")) { var gv = H.view; govTab(go.dataset.hxgo === "senate" ? "sen" : "cam"); if (HX && gv !== "hemi") hxSetView(gv); return; }
+      if (go) { var kd = go.dataset.hxgo, vv = H.view === "map" && hxMapOk(kd) ? "map" : null, fr = document.querySelector('.hxbtn[data-hx="' + kd + '"]'); openHx(kd, fr, { noAnim: true, view: vv }); return; }
       var gvb = tg.closest("[data-hxgov]"); if (gvb) { var gid = gvb.dataset.hxgov; closeHx(true); select("gov", gid); return; }
       var pn = tg.closest("[data-hxpanel]"); if (pn) { closeHx(true); select("munis", "munis"); return; }
       var dkb = tg.closest("[data-hxdk]"); if (dkb) { var dk = dkb.dataset.hxdk, key = H.kind === "senate" ? dk : +dk, same3 = H.sel && H.sel.t === "d" && String(H.sel.key) === dk; hxSelect(same3 ? null : { t: "d", key: key }); return; }
@@ -169,14 +172,17 @@ function openHx(kind, from, opts) {
     });
     el.addEventListener("input", function (e) { if (e.target.id === "hxq") hxFilter(e.target.value); });
     el.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { e.preventDefault(); if (HX && HX.sel && !e.target.closest("#hxq")) hxSelect(null); else closeHx(); return; }
+      if (e.key === "Escape") { if (HX && HX.inline) { if (HX.sel) { e.preventDefault(); hxSelect(null); } return; } e.preventDefault(); if (HX && HX.sel && !e.target.closest("#hxq")) hxSelect(null); else closeHx(); return; }
       if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("path.hxm, g.hxd")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
-      if (e.key === "Tab") { var f = Array.prototype.filter.call(el.querySelectorAll("button:not([disabled]), input, a[href], [tabindex='0']"), function (n) { return n.offsetParent !== null || n.closest("svg"); }); if (!f.length) return; var i0 = f.indexOf(document.activeElement); if (e.shiftKey && i0 <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i0 === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+      if (e.key === "Tab" && !(HX && HX.inline)) { var f = Array.prototype.filter.call(el.querySelectorAll("button:not([disabled]), input, a[href], [tabindex='0']"), function (n) { return n.offsetParent !== null || n.closest("svg"); }); if (!f.length) return; var i0 = f.indexOf(document.activeElement); if (e.shiftKey && i0 <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i0 === f.length - 1) { e.preventDefault(); f[0].focus(); } }
     });
   }
-  function closeHx(now) {
+  function closeHx(now, reopen) {
     if (!HX) return;
     var H = HX, el = H.el, card = el.querySelector(".hx-card"); HX = null;
+    // la ficha de la pestaña no se cierra: solo se quita cuando otra ventana se abre encima (y vuelve al cerrarla)
+    if (H.inline) { el.remove(); return; }
+    if (!reopen) setTimeout(function () { if (!HX && typeof govInline === "function") govInline(); }, 0);
     document.documentElement.classList.remove("hx-lock");
     var back = H.from && document.contains(H.from) ? H.from : document.querySelector('[data-hx="' + H.kind + '"]');
     var src = back && (back.closest(".igch") || back).querySelector(".hemi"), reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

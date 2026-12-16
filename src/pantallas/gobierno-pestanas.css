@@ -26,7 +26,7 @@ body[data-tab="gov"] .gterm { display: block; }
 .emapwrap .etool { position: absolute; top: 0; right: 0; z-index: 3; margin: 0; }
 .emapwrap .ezout:disabled { display: none; }
 /* Leyes solo en su pestaña */
-body:not([data-gtab="ley"]) #lawentry { display: none !important; }
+body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 /* Contenido de cada pestaña: el hemiciclo sin el botón grande; abajo, enlaces sencillos */
 .gtpane .hxbtn { background: none; color: var(--ink); padding: 0; box-shadow: none; font: 500 20px/1.2 var(--f-serif); letter-spacing: 0; text-transform: none; }
 .gtpane .hxbtn:hover { background: none; color: var(--link); transform: none; }

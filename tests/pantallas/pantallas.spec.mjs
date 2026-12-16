@@ -110,9 +110,9 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#elec .ekey")).toBeHidden();
     await page.locator("#elec [data-ekey]").click();
     await expect(page.locator("#elec .ekey .sp")).toBeVisible();
-    await page.locator("#elec .tddb").click();
+    await page.locator("#gterm .tddb").click();
     await expect(page.locator("#elec .ekey")).toBeHidden();
-    await page.locator("#elec .tddb").click();
+    await page.locator("#gterm .tddb").click();
     await mapa.locator('.bd [data-sd="2"]').click();
     await expect(page.locator('#elec .elegend [data-sd="2"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#einfo")).toContainText("Arecibo");

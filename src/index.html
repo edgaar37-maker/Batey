@@ -709,7 +709,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     var gt = ELEC.gtab, withMap = gt === "res" || gt === "sen" || gt === "cam";
     var pane = gt === "eje" ? infographic() : gt === "sen" ? '<div class="ig-chambers">' + chamberCard("senate", ELEC.term) + chamberLinks("senate") + '</div>' : gt === "cam" ? '<div class="ig-chambers">' + chamberCard("house", ELEC.term) + chamberLinks("house") + '</div>' : gt === "alc" ? '<div class="ig-chambers">' + mayorCard(ELEC.term) + '</div>' : "";
     var gte = document.getElementById("gterm"); if (gte) gte.innerHTML = termBar();
-    document.body.setAttribute("data-gtab", gt);
+    document.body.setAttribute("data-gpane", gt);
     el.innerHTML = '<div class="tab-gov">' + govTabs() + '<div class="elec-grid gt-' + gt + '">' + (withMap ? '<div class="ecard emapcard ewide"><div class="mapcol"><div class="emapwrap"><div class="etool"><button type="button" class="ezout" data-ezout disabled aria-label="' + esc(tt("elecZoomOut")) + '" title="' + esc(tt("elecZoomOut")) + '">' + islandIcon() + '</button></div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div>' + (pane ? '<div class="igblock mapch gtpane">' + pane + '</div>' : '') + '</div>' : pane ? '<div class="ecard gtcard gtpane">' + pane + '</div>' : '') + (gt === "res" ? '<section class="nov" id="novedades" aria-label="' + esc(tt("novH")) + '"></section>' : '') + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
     elecSet(); applyOrgFilter();
     if (gt === "res") NOV.mount(document.getElementById("novedades"));
@@ -744,7 +744,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     }
     el.addEventListener("click", function (e) {
       var pb = e.target.closest("[data-tdd], [data-ekey]"); if (pb) { popToggle(pb); return; }
-      var gtb = e.target.closest("[data-gtab]"); if (gtb) { govTab(gtb.dataset.gtab); var nb = el.querySelector('[data-gtab="' + gtb.dataset.gtab + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
+      var gtb = e.target.closest("button[data-gtab]"); if (gtb) { govTab(gtb.dataset.gtab); var nb = el.querySelector('[data-gtab="' + gtb.dataset.gtab + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
       var hcb = e.target.closest("[data-hxcal]"); if (hcb && !hcb.closest(".nov")) { hxCal(hcb.dataset.hxcal); return; }
       if (e.target.closest(".emap, .elegend, [data-ezout]")) {
         ELEC.quiet = Date.now() + 1300;

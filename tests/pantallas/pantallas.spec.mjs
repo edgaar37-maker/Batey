@@ -298,6 +298,34 @@ test.describe("Estructura", () => {
     await expect(page.locator("#osheet")).toContainText(nombre);
   });
 
+  // Nombramientos de SUTRA en la ficha de la entidad (decidido por el dueño el 16 dic. 2026): el nominado en
+  // trámite sale debajo de «Quién dirige»; si el Senado confirma a alguien después del titular guardado, pasa a
+  // ser el titular (con SUTRA como fuente) y el anterior queda como «Antes». Copia fija del JSON de SUTRA.
+  test("Ficha de una entidad: nominado en trámite y titular confirmado", async ({ page, errores }) => {
+    const nm = (codigo, nominado, cargo, estado, radicada, estado_fecha) => ({ sutra: Number(codigo.slice(2)), codigo_sutra: codigo, ficha: "https://sutra.oslpr.org/medidas/" + codigo,
+      radicada, titulo: nominado + " como " + cargo + ".", nominado, cargo, estado, estado_evento: null, estado_fecha, ultimo_evento: null, votos: null, eventos: [] });
+    const fijo = { nombramientos: [
+      nm("NM9001", "Sr. Nominado De Prueba", "Secretario del Departamento de Asuntos del Consumidor", "en_tramite", "2026-12-10", null),
+      nm("NM9002", "Sra. Confirmada De Prueba", "Directora Ejecutiva de la Oficina para el Desarrollo Socioeconómico y Comunitario", "confirmado", "2026-12-01", "2026-12-15"),
+      nm("NM9003", "Sr. Miembro De Prueba", "Miembro de la Junta de Directores de la Corporación de Puerto Rico para la Difusión Pública (WIPR)", "en_tramite", new Date().toISOString().slice(0, 10), null)] };
+    await page.route(/\/data\/fuentes\/nombramientos-2025\.json/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fijo) }));
+    await page.route(/\/data\/fuentes\/documentos-nombramientos-2025\.json/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"documentos":[]}' }));
+    const ficha = async (grupo, id) => {
+      if (await page.locator("#osheet.open").count()) { await page.keyboard.press("Escape"); await expect(page.locator("#osheet.open")).toHaveCount(0); }
+      await abrir(page, "#estructura/diagrama/" + grupo);
+      await page.locator('[data-olo="' + id + '"]').first().click();
+      await expect(page.locator("#osheet.open")).toBeVisible();
+    };
+    await ficha("exe/dep", "daco");
+    await expect(page.locator("#osheet .onom-p")).toContainText("Nominado De Prueba");
+    await expect(page.locator("#osheet .onom-p")).toContainText("NM9001");
+    await ficha("exe/ind", "odsec");
+    await expect(page.locator("#osheet .ohead").first()).toContainText("Confirmada De Prueba");
+    await expect(page.locator("#osheet .ohead").first()).toContainText("Antes:");
+    await ficha("exe/corp", "wipr");
+    await expect(page.locator("#osheet .onom-o")).toContainText("Miembro De Prueba");
+  });
+
   // Ficha simplificada (pedido del dueño, 10 dic. 2026): sin encabezado repetido, sin «Deuda» vacía ni
   // bloque de fuentes; el presupuesto compartido muestra su cifra; años anteriores a un toque; titular enlazado
   test("Ficha del Senado: titular enlazado y presupuesto", async ({ page, errores }) => {

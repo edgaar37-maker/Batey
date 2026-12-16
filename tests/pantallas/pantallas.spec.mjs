@@ -300,7 +300,7 @@ test.describe("Estructura", () => {
 
   // Nombramientos de SUTRA en la ficha de la entidad (decidido por el dueño el 16 dic. 2026): el nominado en
   // trámite sale debajo de «Quién dirige»; si el Senado confirma a alguien después del titular guardado, pasa a
-  // ser el titular (con SUTRA como fuente) y el anterior queda como «Antes». Copia fija del JSON de SUTRA.
+  // ser el titular (con SUTRA como fuente; «Sustituye a …») en la ficha y en la Lista. Copia fija del JSON de SUTRA.
   test("Ficha de una entidad: nominado en trámite y titular confirmado", async ({ page, errores }) => {
     const nm = (codigo, nominado, cargo, estado, radicada, estado_fecha) => ({ sutra: Number(codigo.slice(2)), codigo_sutra: codigo, ficha: "https://sutra.oslpr.org/medidas/" + codigo,
       radicada, titulo: nominado + " como " + cargo + ".", nominado, cargo, estado, estado_evento: null, estado_fecha, ultimo_evento: null, votos: null, eventos: [] });
@@ -321,9 +321,13 @@ test.describe("Estructura", () => {
     await expect(page.locator("#osheet .onom-p")).toContainText("NM9001");
     await ficha("exe/ind", "odsec");
     await expect(page.locator("#osheet .ohead").first()).toContainText("Confirmada De Prueba");
-    await expect(page.locator("#osheet .ohead").first()).toContainText("Antes:");
+    await expect(page.locator("#osheet .ohead").first()).toContainText("Sustituye a");
     await ficha("exe/corp", "wipr");
     await expect(page.locator("#osheet .onom-o")).toContainText("Miembro De Prueba");
+    // La Lista dice lo mismo que la ficha
+    await page.keyboard.press("Escape"); await expect(page.locator("#osheet.open")).toHaveCount(0);
+    await page.locator('[data-oview="list"]').click();
+    await expect(page.locator('li[data-ol="odsec"]')).toContainText("Confirmada De Prueba");
   });
 
   // Ficha simplificada (pedido del dueño, 10 dic. 2026): sin encabezado repetido, sin «Deuda» vacía ni

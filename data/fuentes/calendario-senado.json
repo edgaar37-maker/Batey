@@ -1,7 +1,7 @@
 {
  "fuente": "Senado de Puerto Rico — Calendario Legislativo, Vistas Públicas y Actividades",
  "listado": "https://senado.pr.gov/calendariolegislativo?id=",
- "consultado": "2026-12-05",
+ "consultado": "2026-12-16",
  "nota": "Cada evento es su página oficial (url). El Senado los publica entre unos días y una semana antes y a veces los cambia; uno que desaparece de la página queda con estado «retirado». medidas sale del título y la descripción del evento.",
  "eventos": [
   {
@@ -10766,6 +10766,22 @@
    "descripcion": "Proyecto del Senado 1525, “Para enmendar la Ley Núm. 45 de 18 de abril de 1935, según enmendada, conocida como la “Ley del Sistema de Compensaciones por Accidentes del Trabajo”, a los fines de aumentar de doce mil dólares ($12,000) a veinte mil dólares ($20,000) el límite máximo agregado de compensación por incapacidad parcial permanente; disponer expresamente que los honorarios de abogado fijados por la Comisión Industrial o por un tribunal, conforme al Artículo 33 de dicha Ley, son una obligación independiente, con cargo al Fondo del Seguro del Estado, y no estarán sujetos, reducidos, denegados ni condicionados por el límite máximo de compensación por incapacidad parcial permanente; requerir la interpretación armoniosa de los reglamentos aplicables; y para otros fines relacionados.”",
    "medidas": [
     "P. del S. 1525"
+   ]
+  },
+  {
+   "id": 739,
+   "url": "https://senado.pr.gov/calendariolegislativo?id=739",
+   "fecha": "2026-12-16",
+   "hora": "10:00",
+   "sesion": "5ta Sesión Ordinaria",
+   "titulo": "Vista Pública, Resolución del Senado 393",
+   "categoria": "Vista Pública",
+   "comision": "Comisión de Trabajo y Relaciones Laborales",
+   "lugar": "Salón María Martínez de Pérez Almiroty",
+   "encargado": "Hon. Luis Daniel Colón La Santa",
+   "descripcion": "Resolución del Senado 393, \"Para ordenar a la Comisión de Trabajo y Relaciones Laborales del Senado de Puerto Rico a realizar una investigación exhaustiva sobre el examen práctico requerido para la obtención de la licencia de perito electricista, que incluya la forma en que se administra dicho examen, el tiempo provisto para completarlo y los lugares designados para su ofrecimiento; las notificaciones cursadas a los aspirantes en cuanto a los materiales y requisitos necesarios para realizar el examen; los criterios de evaluación y puntuación utilizados por los examinadores; la notificación de los resultados a los aspirantes; las medidas adoptadas por la Junta Examinadora de Peritos Electricistas para ofrecer un examen práctico en cumplimiento con la reglamentación vigente. La Comisión deberá investigar además las determinaciones de la Junta Examinadora, con especial atención a las minutas de las reuniones de los pasados cinco (5) años y el cumplimiento con el quorum necesario y, cualquier otra información que durante la investigación surja pertinente investigar.\"",
+   "medidas": [
+    "R. del S. 393"
    ]
   }
  ]

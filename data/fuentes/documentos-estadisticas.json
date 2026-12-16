@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-10",
+ "consultado": "2026-12-16",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -15085,6 +15085,16 @@
    "bytes": 108995
   },
   {
+   "producto": "estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1aa8b472ab2d7fcd515943_USDOL-reclamosSeguroDesempleo-26-11-28.xlsx",
+   "archivo": "USDOL-reclamosSeguroDesempleo-26-11-28.xlsx",
+   "ruta": "estadisticas/estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data/usdol-reclamossegurodesempleo-26-11-28.xlsx",
+   "sha256": "346a8525674bac6850cd723e3d320b60afbac0a1c712069eabab81ecfde5e045",
+   "bytes": 109040
+  },
+  {
    "producto": "estadisticos-relacionados-querellas-de-maltrato-hacia-las-personas-de-edad-avanzada-60-reportadas-por-la-oficina-del-procurador-de-las-personas-de-edad-avanzada",
    "fecha": null,
    "tipo": "estadistica",
@@ -22545,6 +22555,16 @@
    "bytes": 679697
   },
   {
+   "producto": "informe-de-ingresos-y-egresos-en-las-instituciones-correccionales-mensual-anual",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1bf09f627c827d5fd92515_DCR-IngresosEgresos-2026-10.pdf",
+   "archivo": "DCR-IngresosEgresos-2026-10.pdf",
+   "ruta": "estadisticas/informe-de-ingresos-y-egresos-en-las-instituciones-correccionales-mensual-anual/dcr-ingresosegresos-2026-10.pdf",
+   "sha256": "1ff61fec637b4ebf46e2dcfee50ddc48a190601886c09dab8e59f581c8fc0cb7",
+   "bytes": 703031
+  },
+  {
    "producto": "informe-de-investigacion-especial-muelle-de-ceiba",
    "fecha": null,
    "tipo": "estadistica",
@@ -23233,6 +23253,16 @@
    "ruta": "estadisticas/informe-de-la-poblacion-correccional-promedio-diario-por-niveles-de-custodia/dcr-poblacioncorreccional-2026-10.pdf",
    "sha256": "4f84291e1f402d6dc99810c8e45afed968365ad25a127add632e04a5e197ec74",
    "bytes": 841194
+  },
+  {
+   "producto": "informe-de-la-poblacion-correccional-promedio-diario-por-niveles-de-custodia",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1bf0ee76ed5c6372451777_DCR-PoblacionCorreccional-2026-11.pdf",
+   "archivo": "DCR-PoblacionCorreccional-2026-11.pdf",
+   "ruta": "estadisticas/informe-de-la-poblacion-correccional-promedio-diario-por-niveles-de-custodia/dcr-poblacioncorreccional-2026-11.pdf",
+   "sha256": "5af37e5acc6d7ac07ccc9f92371b161e68b2b94fc3ed245a4990b811447c746b",
+   "bytes": 995919
   },
   {
    "producto": "informe-de-la-salud-en-puerto-rico",
@@ -26533,6 +26563,16 @@
    "ruta": "estadisticas/informe-semanal-de-enfermedades-arbovirales/ds-reporte-arbov-semana-48-2024.pdf",
    "sha256": "b7dc48e1988aa496b1fe93c8595db3368c4925da32f70b0a7c6c57d203081823",
    "bytes": 1782754
+  },
+  {
+   "producto": "informe-semanal-de-enfermedades-arbovirales",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b218dcfb0d042f642bd933c_DS-Reporte-ArboV-semana-48-2026.pdf",
+   "archivo": "DS-Reporte-ArboV-semana-48-2026.pdf",
+   "ruta": "estadisticas/informe-semanal-de-enfermedades-arbovirales/ds-reporte-arbov-semana-48-2026.pdf",
+   "sha256": "12a6463618f8e363610fe28227201f438be04a734658927e4205adab9b08f8ed",
+   "bytes": 739779
   },
   {
    "producto": "informe-semanal-de-enfermedades-arbovirales",
@@ -48108,6 +48148,66 @@
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1aa847b9192e8d95b8fa8f_DACO-PrecioMayoristas-2026-12-09.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-09.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-09.pdf",
+   "sha256": "ff5e2733d544ed1febdfc77b46dc23cd9eebc9841e6a459acc72591ee833e650",
+   "bytes": 172098
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1aa86c4506aae5dc6808cb_DACO-PrecioMayoristas-2026-12-10.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-10.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-10.pdf",
+   "sha256": "b4be8ca5e629a8c18ff6b1187e4990debc804fe4d3767446eb94a22c6c0fac91",
+   "bytes": 169548
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1bef9c76ed5c6372447c2f_DACO-PrecioMayoristas-2026-12-11.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-11.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-11.pdf",
+   "sha256": "475d2cf8674dd8683fb0de86e72db0d4d28041e70a41b32800b74fa68ff5fd70",
+   "bytes": 169642
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b200ca7602e77a92a436896_DACO-PrecioMayoristas-2026-12-12.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-12.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-12.pdf",
+   "sha256": "8f6bbf799a5b015f16917aa3a3b3d45bb4de895fb17fe592cb2f48540b3c0640",
+   "bytes": 169765
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b200cec602e77a92a439069_DACO-PrecioMayoristas-2026-12-14.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-14.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-14.pdf",
+   "sha256": "28571e062030c8c3efd412fa8ca648a3c5234a04ca78914b76f53b497d00a892",
+   "bytes": 169955
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b218bc0f922d420677f10f5_DACO-PrecioMayoristas-2026-12-15.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-15.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-15.pdf",
+   "sha256": "97e61c0105fd223e07079dcd554310088cfc936d49160d3814f5dc0e79c8dc60",
+   "bytes": 169244
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/694eb58ae3e0cc0250907c74_DACO_PrecioMayoristas_20160519.pdf",
    "archivo": "DACO_PrecioMayoristas_20160519.pdf",
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco_preciomayoristas_20160519.pdf",
@@ -58503,6 +58603,16 @@
    "ruta": "estadisticas/produccion-y-ventas-de-cemento/datoscemento-2026-10.xlsx",
    "sha256": "2f9f354b3e09846a7345b1ad893892de00688885f0c75985fc58a169771ece52",
    "bytes": 1816213
+  },
+  {
+   "producto": "produccion-y-ventas-de-cemento",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1bedc4248187e214689677_DatosCemento-2026-11.xlsx",
+   "archivo": "DatosCemento-2026-11.xlsx",
+   "ruta": "estadisticas/produccion-y-ventas-de-cemento/datoscemento-2026-11.xlsx",
+   "sha256": "ca37db6ae0c38b4392a4e2f85191711e00031f1e21cbc983145be043ddf345dd",
+   "bytes": 1820230
   },
   {
    "producto": "producer-price-index-manual",

@@ -1,7 +1,7 @@
 {
  "fuente": "Cámara de Representantes de Puerto Rico — Calendario (camara.pr.gov)",
  "listado": "https://www.camara.pr.gov/wp-json/wp/v2/class",
- "consultado": "2026-12-10",
+ "consultado": "2026-12-16",
  "nota": "Cada evento es su página oficial (url): fecha, hora y representantes salen de ella; tipo, lugar y comisión, de la API pública del sitio. La Cámara los cambia; uno que desaparece del listado queda con estado «retirado». medidas sale del título del evento (titulo_sitio, p. ej. «PC1533,PC1306»).",
  "eventos": [
   {
@@ -18066,6 +18066,45 @@
    ],
    "titulo_sitio": "RC1338",
    "modificado": "2026-12-09T13:40:02",
+   "estado": "programado"
+  },
+  {
+   "id": 100733,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100733",
+   "fecha": "2026-12-14",
+   "hora": "10:00",
+   "sesion": null,
+   "titulo": "Mesa de trabajo, P. de la C. 1593 y P. de la C. 1594",
+   "categoria": "Mesa de trabajo",
+   "comision": "Agricultura",
+   "lugar": "AUDITORIO EDIFICIO OSL",
+   "encargado": null,
+   "descripcion": "Representantes: Joe 'Joito' Colón Rodríguez, Fernando Sanabria Colón, Joel I. Franqui Atiles, Luis 'Josean' Jiménez Torres, Christian Muriel Sánchez, Ensol A. Rodríguez Torres, Odalys González González, Emilio Carlo Acosta, Swanny E. Vargas Laureano, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+   "medidas": [
+    "P. de la C. 1593",
+    "P. de la C. 1594"
+   ],
+   "titulo_sitio": "PC1593, PC1594 (CONVERSATORIO)",
+   "modificado": "2026-12-11T13:19:16",
+   "estado": "programado"
+  },
+  {
+   "id": 100754,
+   "url": "https://www.camara.pr.gov/evento-detalle/?event_id=100754",
+   "fecha": "2026-12-15",
+   "hora": "10:30",
+   "sesion": null,
+   "titulo": "Vista Ocular, R. de la C. 97",
+   "categoria": "Vista Ocular",
+   "comision": "Transportación e Infraestructura",
+   "lugar": "Carr PR416 y PR419, Municipio de Aguada",
+   "encargado": null,
+   "descripcion": "Representantes: José Hernández Concepción, Christian Muriel Sánchez, Víctor L. Parés Otero, Joe 'Joito' Colón Rodríguez, Edgar Robles Rivera, Fernando Sanabria Colón, Wilson J. Román López, Ensol A. Rodríguez Torres, Roberto Rivera Ruiz de Porras, Nelie Lebrón Robles, Lisie J. Burgos Muñiz.",
+   "medidas": [
+    "R. de la C. 97"
+   ],
+   "titulo_sitio": "RC97",
+   "modificado": "2026-12-15T11:50:06",
    "estado": "programado"
   }
  ]

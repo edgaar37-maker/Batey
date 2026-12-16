@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-10T12:02:43Z",
+ "consultado": "2026-12-16T11:03:18Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -1606,7 +1606,8 @@
     152588,
     152589,
     152590,
-    152593
+    152593,
+    163171
    ]
   },
   {
@@ -5222,10 +5223,10 @@
    "radicada": "2026-11-17",
    "titulo": "Para ordenar a la Comisión de Transportación e Infraestructura a realizar una minuciosa investigación sobre el servicio que la AAA ofrece a las comunidades que dependen de la bomba de agua de la Estación de Bombas de Cerro Gordo 1 y 2 en Bayamón, y determinar si dicho servicio cumple con los estándares de prontitud y excelencia que merece nuestra ciudadanía; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-12-04"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-11-17",
@@ -5460,10 +5461,10 @@
    "radicada": "2026-11-16",
    "titulo": "Para Para ordenar a la Comisión de la Región Este Central de la Cámara de Representantes de Puerto Rico realizar una investigación exhaustiva sobre la ejecución de los trabajos de LUMA Energy, LLC en los municipios de Caguas y Gurabo, pertenecientes al Distrito Representativo Núm. 31, específicamente en lo relativo a la atención y reparación de averías, los planes de mantenimiento preventivo y correctivo de la red eléctrica, la instalación, lectura, calibración y facturación de contadores, el desganche y limpieza de servidumbres y líneas eléctricas, así como el reemplazo y mantenimiento de postes, luminarias y focos del alumbrado público; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 5,
+   "eventos": 8,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-22"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-14"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-11-17",
@@ -5494,10 +5495,10 @@
    "radicada": "2026-11-16",
    "titulo": "Para ordenar a la Comisión de la Región Este Central de la Cámara de Representantes de Puerto Rico realizar una investigación abarcadora sobre el estado actual de construcción, reparación, mejoras geométricas, acondicionamiento y mantenimiento de las carreteras y avenidas principales en el área geográfica que comprende el Distrito Representativo Núm.31- Caguas y Gurabo; asimismo, los procesos de subastas, contratación y provisión de servicios para dicho fin y las proyecciones futuras del Departamento de Transportación y Obras Públicas y la Autoridad de Carreteras y Transportación en dicho asunto de política pública.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-21"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-11-17",
@@ -5528,10 +5529,10 @@
    "radicada": "2026-11-16",
    "titulo": "Para ordenar a la Comisión de la Región Este Central de la Cámara de Representantes de Puerto Rico, realizar una investigación exhaustiva sobre el estado de los trabajos de reparación de tuberías, reemplazo de alcantarillas, atención de socavones y control de salideros; evaluar las condiciones actuales y los planes de mantenimiento preventivo y correctivo de la infraestructura; fiscalizar el estatus de los proyectos de reconstrucción y recuperación de los sistemas; así como examinar la calidad y continuidad del servicio que brinda la Autoridad de Acueductos y Alcantarillados (AAA) en los municipios de Caguas y Gurabo, que componen el Distrito Representativo Núm. 31; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-21"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-11-17",
@@ -7776,10 +7777,10 @@
    "radicada": "2026-10-30",
    "titulo": "Para ordenar a la Comisión de Salud de la Cámara de Representantes de Puerto Rico realizar una investigación sobre la posible eliminación de la tarifa fija de $18 mensuales por paciente para los médicos primarios establecida por la Administración de Seguros de Salud de Puerto Rico (ASES), y sustituirla por un modelo sujeto a nuevas métricas y condiciones de desempeño; investigar sobre el pago de esta tarifa a los médicos en Puerto Rico; evaluar sobre el posible impacto económico de esta medida en los médicos primarios, la retención de estos profesionales y el acceso de la ciudadanía a servicios de salud; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-11-02"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-14"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-11-02",
@@ -9502,10 +9503,10 @@
    "radicada": "2026-10-19",
    "titulo": "Para ordenar a la Comisiónde Agricultura de la Cámara de Representantes de Puerto Rico, realizar una investigación sobre la utilización del heno como producto esencial para la actividad agrícola y pecuaria, y la conveniencia de establecer mecanismos de regulación de precios para garantizar su disponibilidad y acceso; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-30"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-19",
@@ -9854,10 +9855,10 @@
    "radicada": "2026-10-15",
    "titulo": "Para ordenar a la Comisión de Agricultura de la Cámara de Representantes de Puerto Rico realizar una investigación exhaustiva sobre la situación operacional, financiera y de cumplimiento de la Corporación de Seguros Agrícolas de Puerto Rico, creada por la Ley Núm. 12 de 12 de diciembre de 1966, según enmendada, incluyendo la suficiencia de sus reservas y de su reaseguro, el alcance de sus coberturas, los términos para reclamar y el pago de las reclamaciones, y los hallazgos del Informe de Examen OIG-E-27-001 de la Oficina del Inspector General; y sobre la administración, la capacidad y el uso de los fondos del Programa de Infraestructura Rural adscrito a la Autoridad de Tierras de Puerto Rico, incluyendo los hallazgos del Informe de Auditoría OC-26-27 de la Oficina del Contralor de Puerto Rico y la ejecución de los fondos del Fondo de Mejoras Municipales que administra; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-12-07"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-14"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-19",
@@ -9992,10 +9993,10 @@
    "radicada": "2026-10-15",
    "titulo": "Para ordenar a las comisiones de la Región Norte; de Recursos Naturales de la Cámara de Representantes de Puerto Rico, realizar una investigación exhaustiva sobre las gestiones, los programas, las medidas y las estrategias que está llevando a cabo el Gobierno de Puerto Rico, en coordinación con los municipios de Toa Baja y Cataño, para atender el impacto ambiental, ecológico y sobre la seguridad pública ocasionado por la proliferación de especies exóticas invasoras dentro de la jurisdicción del Distrito Representativo Núm. 10; incluyendo, sin limitarse a, caimanes, iguanas verdes, conocidas como gallinas de palo, peces invasores, entre ellos los comúnmente denominados “plecos”, serpientes, monos y cualquier otra especie cuya presencia represente una amenaza para la vida, la salud, la biodiversidad, los recursos naturales y el ambiente; evaluar la efectividad de las iniciativas de prevención, manejo y control implementadas en otros municipios de Puerto Rico; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la comisión",
-    "fecha": "2026-12-06"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-14"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-15",
@@ -12259,10 +12260,10 @@
    "radicada": "2026-10-08",
    "titulo": "Para ordenar a la Comisión de Gobierno de la Cámara de Representantes de Puerto Rico realizar una investigación exhaustiva sobre la implementación, funcionamiento, administración, desempeño, efectividad y utilización del nuevo sistema Enterprise Resource Planning (ERP) basado en Oracle Cloud adoptado por el Gobierno de Puerto Rico; examinar su impacto sobre los procesos financieros, presupuestarios, operacionales, de compras, contratación, manejo de inventarios, recursos humanos, facturación y desembolso de fondos públicos en las agencias, corporaciones públicas e instrumentalidades gubernamentales; investigar las causas de las demoras reportadas en el procesamiento de facturas y pagos a suplidores y contratistas; evaluar los costos, beneficios y resultados de su implantación; determinar si el sistema está cumpliendo con los objetivos para los cuales fue establecido; y para rendir informes con hallazgos, conclusiones y recomendaciones, incluyendo cualquier medida legislativa o administrativa que resulte necesaria.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-27"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-14"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-13",
@@ -13871,10 +13872,10 @@
    "radicada": "2026-09-29",
    "titulo": "Para ordenar a la Comisión de Asuntos del Consumidor, y a la Comisión de Hacienda de la Cámara de Representantes de Puerto Rico a realizar una investigación exhaustiva sobre la implementación, fiscalización y efectividad del Certificado de Tasa Reducida del Impuesto sobre Ventas y Uso (IVU) del siete por ciento (7%) en los establecimientos comerciales autorizados; evaluar tablas de datos, estadísticas y evidencia empírica que demuestren la eficiencia real de este beneficio para los consumidores; constatar si el impuesto está siendo cobrado y reportado debidamente; identificar fallas o lagunas en los mecanismos de cumplimiento; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-22"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-14"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-05",
@@ -13905,10 +13906,10 @@
    "radicada": "2026-09-29",
    "titulo": "Para ordenar a la Comisión Región Este Central de la Cámara de Representantes del Gobierno de Puerto Rico, realizar una investigación exhaustiva sobre el estatus, las condiciones físicas, operacionales y administrativas de las instalaciones deportivas y recreativas ubicadas en los municipios que componen el Distrito Representativo Núm. 31, a saber, Caguas y Gurabo; evaluar la respuesta, los planes de mantenimiento y el uso de fondos del Departamento de Recreación y Deportes (DRD) y de los municipios concernidos respecto a dichas facilidades; identificar cuáles de estas instalaciones cuentan con proyectos u obligaciones de la Agencia Federal para el Manejo de Emergencias (FEMA) y el estado actual de la ejecución de dichos fondos; indagar sobre los programas vigentes para la rehabilitación, conservación y uso óptimo de parques, canchas, estadios, pistas atléticas, complejos deportivos y áreas recreativas; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-25"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-05",
@@ -14577,10 +14578,10 @@
    "radicada": "2026-09-25",
    "titulo": "Para ordenar a la Comisión de Seguridad Pública de la Cámara de Representantes de Puerto Rico realizar una investigación exhaustiva y detallada sobre la capacidad operacional de los servicios de emergencia que atienden a los municipios de Loíza, Río Grande y Canóvanas, la disponibilidad y distribución de personal, vehículos, ambulancias, equipos especializados y recursos de respuesta, las condiciones y capacidad de sus instalaciones de emergencia, los tiempos de respuesta ante situaciones que amenacen la vida y seguridad de los ciudadanos, los mecanismos de coordinación entre los gobiernos municipales y las agencias estatales, la capacidad para responder simultáneamente a múltiples emergencias de gran magnitud, los sistemas de comunicación utilizados durante situaciones de emergencia, las deficiencias operacionales, presupuestarias y de recursos humanos existentes, y todas las medidas necesarias para fortalecer la capacidad de respuesta y garantizar la seguridad de los residentes de estos municipios; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-23"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-09-28",
@@ -15169,10 +15170,10 @@
    "radicada": "2026-09-23",
    "titulo": "Para ordenar a la Comisión Región Este Central de la Cámara de Representantes de Puerto Rico a llevar a cabo una investigación exhaustiva sobre la viabilidad y posibilidad de extender el sistema de carriles dinámicos (DTL) hacia la carretera PR-30, evaluando su impacto en la conectividad regional y el alivio de la congestión vehicular en la zona este-central; así como estudiar los métodos de determinación y cobro de peajes en los carriles dinámicos (DTL) de las autopistas PR-18 y PR-52, incluyendo, entre otros aspectos, la metodología utilizada para establecer tarifas, las fórmulas, índices y criterios técnicos aplicados, así como la consideración del flujo vehicular y del volumen de tráfico en diferentes periodos de demanda; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-21"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-14"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-09-24",
@@ -16001,10 +16002,10 @@
    "radicada": "2026-09-16",
    "titulo": "Para ordenar a la Comisión de Recursos Naturales de la Cámara de Representantes de Puerto Rico realizar una investigación sobre los incendios ocurridos durante los meses de agosto y septiembre de 2026 en el Jardín Botánico de la Universidad de Puerto Rico, en Río Piedras; sus causas; la respuesta de las entidades concernidas; los efectos sobre las comunidades y los recursos naturales; los protocolos de prevención, seguridad y comunicación; la suficiencia del personal y los recursos asignados; y los planes de restauración y prevención; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
-    "fecha": "2026-11-20"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-09-17",
@@ -17371,10 +17372,10 @@
    "radicada": "2026-09-03",
    "titulo": "Para ordenar al Centro de Recaudación de Ingresos Municipales (CRIM) realizar y presentar un Informe sobre el Gasto Tributario Municipal en Puerto Rico, que identifique, cuantifique y analice las exenciones, exoneraciones, créditos, incentivos, deducciones, descuentos y demás mecanismos que reduzcan o eliminen ingresos provenientes de impuestos municipales; establecer que dicho informe deberá presentarse dentro de un término de seis (6) meses a partir de la aprobación de esta Resolución Conjunta; disponer que los gastos razonables y necesarios para la preparación del informe serán sufragados con cargo a la cantidad de sesenta y seis millones de dólares ($66,000,000) reservada del Fondo de Consolidación Municipal, conforme a la Sección 21 del presupuesto vigente y al Plan Fiscal Certificado de 2023; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-09-10"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-09"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-09-10",
@@ -19339,7 +19340,7 @@
    "tipo": "Resolución Conjunta de la Cámara",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161941",
    "radicada": "2026-08-19",
-   "titulo": "Para conmemorar el Semiquincentenario de las Estados Unidos de América y solicitar al Presidente y al Congreso de las Estados Unidos la admisión de Puerto Rico coma Estado de la Unión; para requerir que copia de esta Resolución Conjunta sea remitida al Presidente y al Congreso de las Estados Unidos de América; y para otros fines relacionados.",
+   "titulo": "Para conmemorar el Semiquincentenario de los Estados Unidos de América y solicitar al Presidente y al Congreso de los Estados Unidos la admisión de Puerto Rico como Estado de la Unión; para requerir que copia de esta Resolución Conjunta sea remitida al Presidente y al Congreso de los Estados Unidos de América; y para otros fines relacionados.",
    "administracion": "A-124",
    "eventos": 23,
    "ultimo_evento": {
@@ -46309,10 +46310,10 @@
    "radicada": "2026-01-29",
    "titulo": "Para ordenar a la Departamento de Agricultura y a la Junta de Planificación de Puerto Rico de acuerdo con lo establecido, a liberar de las restricciones y condiciones sobre preservación e indivisión previamente impuestas y anotadas según dispuesto en la Ley Núm. 107 de 3 de julio de 1974, según enmendada, del predio de terreno marcado con el número seis (6) en el Plano de Subdivisión de la finca “Vega Redonda”, según consta en la Certificación de Titulo con Restricciones, otorgada en el Municipio de Guaynabo, el 19 de julio de 2010, sobre la Finca Número Diez Mil Seis Cientos Treinta y Uno (10,631), inscrita al Folio Número Ciento Cuarenta (140) del Tomo Ciento Sesenta y Dos (162) de Comerío, Registro de la Propiedad de Barranquitas, Inscripción Primera e inscrita a favor de don Rubén Rivera Burgos y Angelina Ortiz Rodríguez",
    "administracion": null,
-   "eventos": 28,
+   "eventos": 30,
    "ultimo_evento": {
-    "evento": "Se dispone que sea enrolado",
-    "fecha": "2026-11-16"
+    "evento": "Firmado por el Presidente del Senado",
+    "fecha": "2026-12-14"
    },
    "etapa": "aprobada_ambos",
    "etapa_fecha": "2026-10-08",
@@ -80008,10 +80009,10 @@
    "radicada": "2025-05-12",
    "titulo": "Para ordenar a la Comisión de Transportación e Infraestructura de la Cámara de Representantes, realizar una investigación abarcadora sobre la posibilidad de aumentar las ciclovías en Puerto Rico como alternativa de transporte segura; y para otros fines relacionados. Por Petición: Organización de Futuros Historiadores Deportivos de la Escuela Manuel González Pató",
    "administracion": null,
-   "eventos": 4,
+   "eventos": 7,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Oficina de la comisión",
-    "fecha": "2026-12-05"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-14"
    },
    "etapa": "comision",
    "etapa_fecha": "2025-05-15",
@@ -110400,10 +110401,10 @@
    "radicada": "2025-01-31",
    "titulo": "Para ordenar a la Comisión de Transportación e Infraestructura de la Cámara de Representantes de Puerto Rico a realizar una investigación sobre todo asunto relacionado con el diseño, investigación, programación, construcción y uso de los sistemas viales y de transportación colectiva ya sea por aire, tierra o mar; la funcionabilidad y el desempeño del Departamento de Transportación y Obras Públicas, la Autoridad de Transporte Integrado, la Autoridad de Carreteras y Transportación, la Autoridad Metropolitana de Autobuses, la Autoridad de Transporte Marítimo, la Autoridad de los Puertos y la Comisión para la Seguridad en el Tránsito; las facilidades de estacionamiento y el tránsito por las vías públicas; la seguridad de esos sistemas y las servidumbres legales relacionadas a estas; los estudios de nuevos métodos de transporte; las obras públicas estatales y las servidumbres legales relacionadas a estas; las vías públicas en general; el fortalecimiento de la infraestructura mediante proyectos estratégicos de transportación terrestre en masa, ferroviaria, marítima y aérea; los aeropuertos, muelles, autopistas y carreteras.",
    "administracion": null,
-   "eventos": 36,
+   "eventos": 37,
    "ultimo_evento": {
-    "evento": "Inspección Ocular: Carretera PR-146, Ciales",
-    "fecha": "2026-12-02"
+    "evento": "Inspección Ocular: Carr PR416 y PR419, Municipio de Aguada",
+    "fecha": "2026-12-15"
    },
    "etapa": "aprobada_camara",
    "etapa_fecha": "2025-02-13",

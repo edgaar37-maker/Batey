@@ -1,6 +1,6 @@
 {
  "fuente": "Junta de Supervisión y Administración Financiera para Puerto Rico, biblioteca de documentos",
- "consultado": "2026-12-10T16:31:43Z",
+ "consultado": "2026-12-16T11:10:08Z",
  "nota": "Copia exacta de cada archivo de la biblioteca de la Junta (Google Drive o docs.oversightboard.pr.gov), con su huella SHA-256. «fuente» es el enlace que publica la Junta; «url», la descarga directa. «sin_copia»: enlaces que no dieron un archivo (se enlaza el original).",
  "sin_copia": [
   "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/2022-33462_3185.docx",
@@ -101228,6 +101228,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "18eY-aZvIaMJtoYox4LCi-hkEAqz7sc5s",
+   "fecha": "2026-01-30",
+   "fuente": "https://drive.google.com/file/d/18eY-aZvIaMJtoYox4LCi-hkEAqz7sc5s/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=18eY-aZvIaMJtoYox4LCi-hkEAqz7sc5s&export=download&confirm=t",
+   "archivo": "JSAF - Carta - OGP - Planteamientos presupuestarios 01-15-2026 - 30 de enero de 2026.pdf",
+   "ruta": "jsf/biblioteca/18eY-aZvIaMJtoYox4LCi-hkEAqz7sc5s.pdf",
+   "sha256": "534ebd754de74c949fcc1cb07348a9bdee84d7d9edbbf15417a8fdd4bc4a6ef8",
+   "bytes": 227705
+  },
+  {
+   "lista": "biblioteca",
    "registro": "1CpFWB18qjUg3w-Qhnpmv_GJAds_eLzHn",
    "fecha": "2026-01-30",
    "fuente": "https://drive.google.com/file/d/1CpFWB18qjUg3w-Qhnpmv_GJAds_eLzHn/view?usp=sharing",
@@ -101503,6 +101514,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "1UaltYwbElV2tdFLT_yoONj4Tsc5tNCxP",
+   "fecha": "2026-02-13",
+   "fuente": "https://drive.google.com/file/d/1UaltYwbElV2tdFLT_yoONj4Tsc5tNCxP/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1UaltYwbElV2tdFLT_yoONj4Tsc5tNCxP&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora y Legislatura - Proceso presupuestario para el AF27 y Solicitud de InformacioÌn - 13 de febrero de 2026.pdf",
+   "ruta": "jsf/biblioteca/1UaltYwbElV2tdFLT_yoONj4Tsc5tNCxP.pdf",
+   "sha256": "a8b2fe340e64cb6c1ba684064ec98e8115161016226d3897db182b8aeb152fba",
+   "bytes": 552790
+  },
+  {
+   "lista": "biblioteca",
    "registro": "1W07bwIdu8W0k2IMubehsRwltXdaHiSs6",
    "fecha": "2026-02-13",
    "fuente": "https://drive.google.com/file/d/1W07bwIdu8W0k2IMubehsRwltXdaHiSs6/view?usp=sharing",
@@ -101753,6 +101775,17 @@
    "ruta": "jsf/biblioteca/1JQ9axqn-iDN_hgkF4Dx1R21TtC_2-3jY.pdf",
    "sha256": "c552d6efb0c149ed48adeaa74d5659de57ab556eb14c232943fbfe98f1f4496c",
    "bytes": 426084
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1byemHwxXfTWJKy59xB5K_K79h8K3iMgc",
+   "fecha": "2026-02-27",
+   "fuente": "https://drive.google.com/file/d/1byemHwxXfTWJKy59xB5K_K79h8K3iMgc/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1byemHwxXfTWJKy59xB5K_K79h8K3iMgc&export=download&confirm=t",
+   "archivo": "JSAF - Carta - ASG - TransicioÌn de la Oficina de Compras del DEPR a la ASG - 27 de febrero de 2026.pdf",
+   "ruta": "jsf/biblioteca/1byemHwxXfTWJKy59xB5K_K79h8K3iMgc.pdf",
+   "sha256": "01dd40f4879ebcbd36368d9ce57fb69f4b9850a17124f80f9bb5b74e1d50f0ca",
+   "bytes": 195866
   },
   {
    "lista": "biblioteca",
@@ -102083,6 +102116,17 @@
    "ruta": "jsf/biblioteca/13AWLCLan7vEmdpa_0juy5Gd6pcqExtL4.pdf",
    "sha256": "53860c737d50f709fa0eab4384e56a31121b57d27aadad841e05637b20246125",
    "bytes": 395114
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1ESx2eo9R1GA1N7PsxYvegaISnMCJw_KQ",
+   "fecha": "2026-03-12",
+   "fuente": "https://drive.google.com/file/d/1ESx2eo9R1GA1N7PsxYvegaISnMCJw_KQ/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1ESx2eo9R1GA1N7PsxYvegaISnMCJw_KQ&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora Asamblea Legislativa - Calendario para revisiones al Plan Fiscal de 2025 CRIM y Presupuesto AF2027 - 12 de marzo de 2026.pdf",
+   "ruta": "jsf/biblioteca/1ESx2eo9R1GA1N7PsxYvegaISnMCJw_KQ.pdf",
+   "sha256": "cf933847eddf4cd67bd8b33727b49b15cb44beca3100a0861736edd2c720e68b",
+   "bytes": 199009
   },
   {
    "lista": "biblioteca",
@@ -102933,6 +102977,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "1Mr943rCRetz7VHB7ZF8vaT5bDNWSkahZ",
+   "fecha": "2026-04-16",
+   "fuente": "https://drive.google.com/file/d/1Mr943rCRetz7VHB7ZF8vaT5bDNWSkahZ/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1Mr943rCRetz7VHB7ZF8vaT5bDNWSkahZ&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora y Asamblea Legislativa - Calendario revisado Presupuesto PRIDCO AF2027 - 16 de abril de 2026.pdf",
+   "ruta": "jsf/biblioteca/1Mr943rCRetz7VHB7ZF8vaT5bDNWSkahZ.pdf",
+   "sha256": "2a4f1496b125661ea73e7f1dbcca40b991d59bcfe8a52c804a4c62c43f7a3d5e",
+   "bytes": 193010
+  },
+  {
+   "lista": "biblioteca",
    "registro": "1QhqFSKTr9RO-YGpKfFdEJBMJFAWgPXyI",
    "fecha": "2026-04-16",
    "fuente": "https://drive.google.com/file/d/1QhqFSKTr9RO-YGpKfFdEJBMJFAWgPXyI/view?usp=sharing",
@@ -102996,6 +103051,28 @@
    "ruta": "jsf/biblioteca/1-rd08xiYa9RqXZfnfmMcCYAnDOhV6dRh.pdf",
    "sha256": "04b35e69cb0c24edb3530157209a0e8164fce26d4d2cd4d40cf040d057c8ce2a",
    "bytes": 234626
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "15-Lyxqfwk3f5BUMOMvANxiVT6CqJXmkG",
+   "fecha": "2026-04-17",
+   "fuente": "https://drive.google.com/file/d/15-Lyxqfwk3f5BUMOMvANxiVT6CqJXmkG/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=15-Lyxqfwk3f5BUMOMvANxiVT6CqJXmkG&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora - NotificacioÌn de incumplimiento PF AF26 CRIM - 17 de abril de 2026.pdf",
+   "ruta": "jsf/biblioteca/15-Lyxqfwk3f5BUMOMvANxiVT6CqJXmkG.pdf",
+   "sha256": "b5f1beaea56db858ec247c681dd944b55eb1523b1b9718119e22dab197ec35de",
+   "bytes": 254374
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1CffFi0hQfZMdKYjNSx2hsFsWGgZZqqwi",
+   "fecha": "2026-04-17",
+   "fuente": "https://drive.google.com/file/d/1CffFi0hQfZMdKYjNSx2hsFsWGgZZqqwi/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1CffFi0hQfZMdKYjNSx2hsFsWGgZZqqwi&export=download&confirm=t",
+   "archivo": "JSAF - Carta - OGP - Varios planteamientos presupuestarios 03-31-2026 - 17 de abril de 2026.pdf",
+   "ruta": "jsf/biblioteca/1CffFi0hQfZMdKYjNSx2hsFsWGgZZqqwi.pdf",
+   "sha256": "b766e949181fe18118a1b7c234d8153133e3590bfaf3c03e49fbe66af8c66b81",
+   "bytes": 198567
   },
   {
    "lista": "biblioteca",
@@ -103120,6 +103197,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "19UUzvvbZnq6CmtpAqpJv_DssYGkRaaXD",
+   "fecha": "2026-04-20",
+   "fuente": "https://drive.google.com/file/d/19UUzvvbZnq6CmtpAqpJv_DssYGkRaaXD/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=19UUzvvbZnq6CmtpAqpJv_DssYGkRaaXD&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora - CertificacioÌn de cumplimiento del Presupuesto de la UPR AF24 - 20 de abril de 2026.pdf",
+   "ruta": "jsf/biblioteca/19UUzvvbZnq6CmtpAqpJv_DssYGkRaaXD.pdf",
+   "sha256": "6f635f576a2757250d8410cb290f8b1c56265b53738b8d3a0855cc2bec9e56c2",
+   "bytes": 584581
+  },
+  {
+   "lista": "biblioteca",
    "registro": "1QpSN-LZJ9tWFADgcBCNnovtrgb35MUta",
    "fecha": "2026-04-20",
    "fuente": "https://drive.google.com/file/d/1QpSN-LZJ9tWFADgcBCNnovtrgb35MUta/view?usp=sharing",
@@ -103172,6 +103260,17 @@
    "ruta": "jsf/biblioteca/1go7MN-Fr3WN3k1xWs5-YfIJJ5TdCQdIE.pdf",
    "sha256": "c681536ba47ec98d1bacb5ac3891e3a4444d1e807b07d490be6dab385ede0921",
    "bytes": 169684
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1vARs2tdHJSsBa1EbTxLS9QHuHi8ZU7OH",
+   "fecha": "2026-04-20",
+   "fuente": "https://drive.google.com/file/d/1vARs2tdHJSsBa1EbTxLS9QHuHi8ZU7OH/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1vARs2tdHJSsBa1EbTxLS9QHuHi8ZU7OH&export=download&confirm=t",
+   "archivo": "JSAF - Carta - OGP - Planteamientos presupuestarios 03-31, 04-07 & 04-09-2026 - 20 de abril de 2026.pdf",
+   "ruta": "jsf/biblioteca/1vARs2tdHJSsBa1EbTxLS9QHuHi8ZU7OH.pdf",
+   "sha256": "497eb7520a577028461b84e816fc44dd85603827283061aa5a65f617a9afdbae",
+   "bytes": 387901
   },
   {
    "lista": "biblioteca",
@@ -103967,6 +104066,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "155gJi4BWjJ_Z47DNbLSjx0hyx5ExZ0gh",
+   "fecha": "2026-05-29",
+   "fuente": "https://drive.google.com/file/d/155gJi4BWjJ_Z47DNbLSjx0hyx5ExZ0gh/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=155gJi4BWjJ_Z47DNbLSjx0hyx5ExZ0gh&export=download&confirm=t",
+   "archivo": "JSAF - Carta - OGP - Planteamientos presupuestarios  05-18-2026 - 29 de mayo de 2026.pdf",
+   "ruta": "jsf/biblioteca/155gJi4BWjJ_Z47DNbLSjx0hyx5ExZ0gh.pdf",
+   "sha256": "cd7ea68b769407025b21ac528c45ebc6e54c985d95d1c64614610dfc671177d6",
+   "bytes": 228323
+  },
+  {
+   "lista": "biblioteca",
    "registro": "17HVvNmMizTIuBGU33E9XImcLaQTcw7fb",
    "fecha": "2026-05-29",
    "fuente": "https://drive.google.com/file/d/17HVvNmMizTIuBGU33E9XImcLaQTcw7fb/view?usp=sharing",
@@ -104019,6 +104129,28 @@
    "ruta": "jsf/biblioteca/1Q2odXisHQhulZG_lb3dz-0Sx59jeEc1W.pdf",
    "sha256": "a7afdc00823ea6d908697c2ee42fcc1822fdfb8a2aa2ca9ec39a663436edad72",
    "bytes": 1503515
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1bKyJHOhxMIRAToL6ypQOqgCXp8hB8q54",
+   "fecha": "2026-05-29",
+   "fuente": "https://drive.google.com/file/d/1bKyJHOhxMIRAToL6ypQOqgCXp8hB8q54/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1bKyJHOhxMIRAToL6ypQOqgCXp8hB8q54&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora CertificacioÌn de Cumplimiento Presupuestos Instrumentalidades AF2026 - 29 de mayo de 2026 (1).pdf",
+   "ruta": "jsf/biblioteca/1bKyJHOhxMIRAToL6ypQOqgCXp8hB8q54.pdf",
+   "sha256": "840531b160013fd9cfacfb9955257c0d1b0d7ca8f3a90d378d4deac9222522ea",
+   "bytes": 581413
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1qQ0uNfUg-ZuZiVMkmwF_BxBlcqnN7vCX",
+   "fecha": "2026-05-29",
+   "fuente": "https://drive.google.com/file/d/1qQ0uNfUg-ZuZiVMkmwF_BxBlcqnN7vCX/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1qQ0uNfUg-ZuZiVMkmwF_BxBlcqnN7vCX&export=download&confirm=t",
+   "archivo": "JSAF - Carta - OGP - LiberacioÌn del 5.0% como reserva presupuestaria AF2026 - 29 de mayo de 2026.pdf",
+   "ruta": "jsf/biblioteca/1qQ0uNfUg-ZuZiVMkmwF_BxBlcqnN7vCX.pdf",
+   "sha256": "3ab3796160652c4a5b5276e4d634e3598111647dbd8bc21d0787fbe8c09f2dc7",
+   "bytes": 171303
   },
   {
    "lista": "biblioteca",
@@ -104297,6 +104429,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "1DepmzBS3cPrkz8Og6tvazSq3721f-nnN",
+   "fecha": "2026-06-03",
+   "fuente": "https://drive.google.com/file/d/1DepmzBS3cPrkz8Og6tvazSq3721f-nnN/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1DepmzBS3cPrkz8Og6tvazSq3721f-nnN&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Legislatura - PC 984 - 3 de junio de 2026.pdf",
+   "ruta": "jsf/biblioteca/1DepmzBS3cPrkz8Og6tvazSq3721f-nnN.pdf",
+   "sha256": "5791a38d8275267c4875aaf730f0b8c4e3b5fb95da2b247fb1a6f5d41f49be6c",
+   "bytes": 242203
+  },
+  {
+   "lista": "biblioteca",
    "registro": "1QM_HgmdRc5iatO1dmP-IeEoqrTtTeePT",
    "fecha": "2026-06-03",
    "fuente": "https://drive.google.com/file/d/1QM_HgmdRc5iatO1dmP-IeEoqrTtTeePT/view?usp=sharing",
@@ -104374,6 +104517,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "1ERKTGRIsb_Eab8YFb8kn0Vvb48mL42t2",
+   "fecha": "2026-06-05",
+   "fuente": "https://drive.google.com/file/d/1ERKTGRIsb_Eab8YFb8kn0Vvb48mL42t2/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1ERKTGRIsb_Eab8YFb8kn0Vvb48mL42t2&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora y Asamblea Legislativa - ProyeccioÌn de ingresos UPR AF2027 - 5 de junio de 2026.pdf",
+   "ruta": "jsf/biblioteca/1ERKTGRIsb_Eab8YFb8kn0Vvb48mL42t2.pdf",
+   "sha256": "60bf908d69a2eca6b50a3516a8df2b2d3123edc97807f1f04727180edf6853cd",
+   "bytes": 255902
+  },
+  {
+   "lista": "biblioteca",
    "registro": "1Ens4ZnJ-kCarO7IowJPObsWvAhCqtgUR",
    "fecha": "2026-06-05",
    "fuente": "https://drive.google.com/file/d/1Ens4ZnJ-kCarO7IowJPObsWvAhCqtgUR/view?usp=sharing",
@@ -104382,6 +104536,17 @@
    "ruta": "jsf/biblioteca/1Ens4ZnJ-kCarO7IowJPObsWvAhCqtgUR.pdf",
    "sha256": "2cdcfeb47d37742967ff5b1dbde01ac40c3600c8cecccaaa743dce8142b368f7",
    "bytes": 341371
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1OlDAQnZbej_1aJUIPns9yakHxhDjbNcd",
+   "fecha": "2026-06-05",
+   "fuente": "https://drive.google.com/file/d/1OlDAQnZbej_1aJUIPns9yakHxhDjbNcd/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1OlDAQnZbej_1aJUIPns9yakHxhDjbNcd&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora - CertificacioÌn de cumplimiento de los presupuestos del AF2026 para las instrumentalidades - 5 de junio de 2026.pdf",
+   "ruta": "jsf/biblioteca/1OlDAQnZbej_1aJUIPns9yakHxhDjbNcd.pdf",
+   "sha256": "5b5baf2523194a5f4643ca82978c4ec35f08c7617a601c374183a3bb85064c4d",
+   "bytes": 657762
   },
   {
    "lista": "biblioteca",
@@ -104591,6 +104756,17 @@
    "ruta": "jsf/biblioteca/1CFyJWwPaIARUkcgHlS2eZ6nKdszqqVc6.pdf",
    "sha256": "23954e2157e5280ad8a60ae14e52dcca13a7547b505fb1cdce29ae4d1c5a6f4a",
    "bytes": 344037
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1N9JuairOacy-QCxBkWnt4Gy9q0nHaYAI",
+   "fecha": "2026-06-10",
+   "fuente": "https://drive.google.com/file/d/1N9JuairOacy-QCxBkWnt4Gy9q0nHaYAI/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1N9JuairOacy-QCxBkWnt4Gy9q0nHaYAI&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora - CertificacioÌn de Cumplimiento Presupuestos Instrumentalidades AF2026 - 10 de junio de 2026.pdf",
+   "ruta": "jsf/biblioteca/1N9JuairOacy-QCxBkWnt4Gy9q0nHaYAI.pdf",
+   "sha256": "929da2a76d1e6baac81799159fbea8769ab95a483fd1e1dbca79fcab97b4a790",
+   "bytes": 589561
   },
   {
    "lista": "biblioteca",
@@ -109104,6 +109280,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "18gDRAgDZtNKmPzN2T0dU_eQT4hwm4EJZ",
+   "fecha": "2026-11-23",
+   "fuente": "https://drive.google.com/file/d/18gDRAgDZtNKmPzN2T0dU_eQT4hwm4EJZ/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=18gDRAgDZtNKmPzN2T0dU_eQT4hwm4EJZ&export=download&confirm=t",
+   "archivo": "FOMB - Engagement Letter - Martin J. Bienenstock, Esq. - November 23, 2026.pdf",
+   "ruta": "jsf/biblioteca/18gDRAgDZtNKmPzN2T0dU_eQT4hwm4EJZ.pdf",
+   "sha256": "4167fad5fb5ec3c7dd4ab96812e02032d9d32a0cc6e5434d0fdcbb7709775faa",
+   "bytes": 238555
+  },
+  {
+   "lista": "biblioteca",
    "registro": "1Cv0FpgVHvYVfWj3fjchCnBr84plqlo8C",
    "fecha": "2026-11-23",
    "fuente": "https://drive.google.com/file/d/1Cv0FpgVHvYVfWj3fjchCnBr84plqlo8C/view?usp=sharing",
@@ -109225,6 +109412,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "1yAqfX_4_7nW0T_O-FB2kfeDBaAAGMUEG",
+   "fecha": "2026-12-07",
+   "fuente": "https://drive.google.com/file/d/1yAqfX_4_7nW0T_O-FB2kfeDBaAAGMUEG/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1yAqfX_4_7nW0T_O-FB2kfeDBaAAGMUEG&export=download&confirm=t",
+   "archivo": "FOMB - Letter - P3A - Response to P3Aâs Letter Dated December 3, 2026 - December 7, 2026.pdf",
+   "ruta": "jsf/biblioteca/1yAqfX_4_7nW0T_O-FB2kfeDBaAAGMUEG.pdf",
+   "sha256": "b7245aeaf866f2c1406704acdd109bf50107a07eef67fcf880b4eb334341d802",
+   "bytes": 373878
+  },
+  {
+   "lista": "biblioteca",
    "registro": "1Y_EIopZIf52ZH83VdmHLGRa7IYPU2cIY",
    "fecha": "2026-12-08",
    "fuente": "https://drive.google.com/file/d/1Y_EIopZIf52ZH83VdmHLGRa7IYPU2cIY/view?usp=sharing",
@@ -109255,6 +109453,105 @@
    "ruta": "jsf/biblioteca/1Z-NCqnfxNO6f1f85350TropFGSligG-6.pdf",
    "sha256": "a56418a2fbe5d7c141679df6d13aa9c30352baad181310c2553b5531f626ee9b",
    "bytes": 444463
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1bTQDPNTOWIQp8XD87wQbrtcy5J3N-Kb7",
+   "fecha": "2026-12-10",
+   "fuente": "https://drive.google.com/file/d/1bTQDPNTOWIQp8XD87wQbrtcy5J3N-Kb7/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1bTQDPNTOWIQp8XD87wQbrtcy5J3N-Kb7&export=download&confirm=t",
+   "archivo": "FOMB - Letter - ASES - Medicaid Policy Best Practice - December 10, 2026.pdf",
+   "ruta": "jsf/biblioteca/1bTQDPNTOWIQp8XD87wQbrtcy5J3N-Kb7.pdf",
+   "sha256": "203f47b7fcf091fef93aae24f956e338b22da22a9c33da8d0e3a3310ef54f962",
+   "bytes": 399258
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1pQmXno57BwLKX9Cn2tfPng1Hg6fRyA7m",
+   "fecha": "2026-12-10",
+   "fuente": "https://drive.google.com/file/d/1pQmXno57BwLKX9Cn2tfPng1Hg6fRyA7m/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1pQmXno57BwLKX9Cn2tfPng1Hg6fRyA7m&export=download&confirm=t",
+   "archivo": "FOMB - Report - Federal Funds in Puerto Rico.pdf",
+   "ruta": "jsf/biblioteca/1pQmXno57BwLKX9Cn2tfPng1Hg6fRyA7m.pdf",
+   "sha256": "a6f0742ce3fbee64b2390687ef98783e8933a776d1eb9e5abf12b8e23e08d98f",
+   "bytes": 4608211
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "15wWWgCyc1Xg1M9aiBw6CGqsrTLRO23kc",
+   "fecha": "2026-12-11",
+   "fuente": "https://drive.google.com/file/d/15wWWgCyc1Xg1M9aiBw6CGqsrTLRO23kc/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=15wWWgCyc1Xg1M9aiBw6CGqsrTLRO23kc&export=download&confirm=t",
+   "archivo": "JSAF - Carta - JRSP - Reglamento - Certificados de EnergiÌa Renovable y Cartera de EnergiÌa Renovable - 11 de diciembre de 2026 .pdf",
+   "ruta": "jsf/biblioteca/15wWWgCyc1Xg1M9aiBw6CGqsrTLRO23kc.pdf",
+   "sha256": "87fd33a018e3a9866ac94c84303b2a4df8abca5018e6c85138b92093bbee1fe2",
+   "bytes": 373005
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1KWl6N5JP_d54ZyJ2U_Sc8cY5VgtHSNCD",
+   "fecha": "2026-12-11",
+   "fuente": "https://drive.google.com/file/d/1KWl6N5JP_d54ZyJ2U_Sc8cY5VgtHSNCD/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1KWl6N5JP_d54ZyJ2U_Sc8cY5VgtHSNCD&export=download&confirm=t",
+   "archivo": "FOMB - Letter - JRSP - Regulation - Renewable Energy Certificates and Renewable Energy Portfolio - December 11, 2026.pdf",
+   "ruta": "jsf/biblioteca/1KWl6N5JP_d54ZyJ2U_Sc8cY5VgtHSNCD.pdf",
+   "sha256": "8d4137faff69609a504eb4eab5c277fb73688154f4966015c13b7f96309c5d1e",
+   "bytes": 740877
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1OsL8YqeiM-1_xsFjBNVcAdX3s42bLYwG",
+   "fecha": "2026-12-11",
+   "fuente": "https://drive.google.com/file/d/1OsL8YqeiM-1_xsFjBNVcAdX3s42bLYwG/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1OsL8YqeiM-1_xsFjBNVcAdX3s42bLYwG&export=download&confirm=t",
+   "archivo": "FOMB - Letter - CRIM - Procurement Regulation - December 11, 2026.pdf",
+   "ruta": "jsf/biblioteca/1OsL8YqeiM-1_xsFjBNVcAdX3s42bLYwG.pdf",
+   "sha256": "e73c11e703cd0b160a50ec5e796c01164d4570f522294c507a240ca00f0dddb6",
+   "bytes": 998986
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1TvfLtH4QuM9DH8BIAynxKCMu2Qk5_bvY",
+   "fecha": "2026-12-11",
+   "fuente": "https://drive.google.com/file/d/1TvfLtH4QuM9DH8BIAynxKCMu2Qk5_bvY/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1TvfLtH4QuM9DH8BIAynxKCMu2Qk5_bvY&export=download&confirm=t",
+   "archivo": "FOMB - Letter - PRFAA - Classification and Remuneration Plan - December 11, 2026.pdf",
+   "ruta": "jsf/biblioteca/1TvfLtH4QuM9DH8BIAynxKCMu2Qk5_bvY.pdf",
+   "sha256": "bdfe11ea2d71da89af870f5020eed6dfcf1a6639c8153243f5d1d0fa5d0669c1",
+   "bytes": 430611
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1vK5yHcSaZg0mPALpmyowzHs9AiVeMpZH",
+   "fecha": "2026-12-11",
+   "fuente": "https://drive.google.com/file/d/1vK5yHcSaZg0mPALpmyowzHs9AiVeMpZH/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1vK5yHcSaZg0mPALpmyowzHs9AiVeMpZH&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Reglamento de Subastas del CRIM - 11 de diciembre de 2026.pdf",
+   "ruta": "jsf/biblioteca/1vK5yHcSaZg0mPALpmyowzHs9AiVeMpZH.pdf",
+   "sha256": "92690dda7a6624145d3acec653ae4cce5a52cd1dacc4bc898bc094f3a754a9e1",
+   "bytes": 376883
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1O6tSxgFiQjFII278sshd3GMb8Tdi-us2",
+   "fecha": "2026-12-14",
+   "fuente": "https://drive.google.com/file/d/1O6tSxgFiQjFII278sshd3GMb8Tdi-us2/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1O6tSxgFiQjFII278sshd3GMb8Tdi-us2&export=download&confirm=t",
+   "archivo": "FOMB - Letter - OMB - Response to PP 2027-41700 reapportionment request - December 14, 2026.pdf",
+   "ruta": "jsf/biblioteca/1O6tSxgFiQjFII278sshd3GMb8Tdi-us2.pdf",
+   "sha256": "b96da70a8d01ff5ac4418f4c0775b93454a7fe6d4e85b4d8ff9565e25d91d18b",
+   "bytes": 379657
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1nPYRPBrIM18e4NCfg5Eua_9RZ6L7N5zJ",
+   "fecha": "2026-12-15",
+   "fuente": "https://drive.google.com/file/d/1nPYRPBrIM18e4NCfg5Eua_9RZ6L7N5zJ/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1nPYRPBrIM18e4NCfg5Eua_9RZ6L7N5zJ&export=download&confirm=t",
+   "archivo": "FOMB - Letter - AAFAF - Section 204(a) - JR 79- 2026 - December 15, 2026.pdf",
+   "ruta": "jsf/biblioteca/1nPYRPBrIM18e4NCfg5Eua_9RZ6L7N5zJ.pdf",
+   "sha256": "9ef51688cb0e29159edbeacb23fc23c902aba32ce91ac2c6c6ea9ffa63549c4c",
+   "bytes": 386933
   },
   {
    "lista": "contratos",
@@ -143300,6 +143597,270 @@
    "ruta": "jsf/contratos/8041_prdohandtetratech-inc.pdf",
    "sha256": "fa4623baa75efbbe1d05bf602db3c968b305241c020e45041152b658843562e7",
    "bytes": 296844
+  },
+  {
+   "lista": "contratos",
+   "registro": "a20c27fc5a150045",
+   "fecha": "2026-12-10",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8045_PRPAandCaribeTecnoCRL(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8045_PRPAandCaribeTecnoCRL(December2026).pdf",
+   "archivo": "8045_prpaandcaribetecnocrl-december2026-.pdf",
+   "ruta": "jsf/contratos/8045_prpaandcaribetecnocrl-december2026-.pdf",
+   "sha256": "5a026ff63a01b9b2711d62d0c30bc5261446e23e8889cea8cb988eaf2bac0313",
+   "bytes": 318014
+  },
+  {
+   "lista": "contratos",
+   "registro": "2d1522f7c60db4e5",
+   "fecha": "2026-12-11",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8042_GeneraPRLLCandRGEngineeringInc.(RFPNo.5160)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8042_GeneraPRLLCandRGEngineeringInc.(RFPNo.5160)(December2026).pdf",
+   "archivo": "8042_generaprllcandrgengineeringinc.-rfpno.5160-december2026-.pdf",
+   "ruta": "jsf/contratos/8042_generaprllcandrgengineeringinc.-rfpno.5160-december2026-.pdf",
+   "sha256": "a3d77e322962a562f457a6e2c6876fc5fecc1a2a6677700567ae489d72b8a5b0",
+   "bytes": 283678
+  },
+  {
+   "lista": "contratos",
+   "registro": "b2b034f208b27bfc",
+   "fecha": "2026-12-11",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8043_GeneraPRLLCandEnersysEngineeringCorporation(RFPNo.5054)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8043_GeneraPRLLCandEnersysEngineeringCorporation(RFPNo.5054)(December2026).pdf",
+   "archivo": "8043_generaprllcandenersysengineeringcorporation-rfpno.5054-december2026-.pdf",
+   "ruta": "jsf/contratos/8043_generaprllcandenersysengineeringcorporation-rfpno.5054-december2026-.pdf",
+   "sha256": "8d913747277a5e1c3b9f6125221286c553cd4bb31adcac58904435ec74755a7a",
+   "bytes": 284811
+  },
+  {
+   "lista": "contratos",
+   "registro": "037cf80f39ea3b33",
+   "fecha": "2026-12-11",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8044_PRDOHandAirekoEnergySolution,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8044_PRDOHandAirekoEnergySolution,LLC(December2026).pdf",
+   "archivo": "8044_prdohandairekoenergysolution-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8044_prdohandairekoenergysolution-llc-december2026-.pdf",
+   "sha256": "6eea729fb7bdb0742bd5186b4005ff372a0d4f2d438acf36db0709462d5ee370",
+   "bytes": 282225
+  },
+  {
+   "lista": "contratos",
+   "registro": "3e0cba988efcbb95",
+   "fecha": "2026-12-11",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8046_GeneraPR,LLCandARGCERESJV,LLCHyperion(RFP5032)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8046_GeneraPR,LLCandARGCERESJV,LLCHyperion(RFP5032)(December2026).pdf",
+   "archivo": "8046_generapr-llcandargceresjv-llchyperion-rfp5032-december2026-.pdf",
+   "ruta": "jsf/contratos/8046_generapr-llcandargceresjv-llchyperion-rfp5032-december2026-.pdf",
+   "sha256": "ff5117aad96c7ff55a93161826373d24e4918460e455448d35c8b9005ea723b6",
+   "bytes": 303937
+  },
+  {
+   "lista": "contratos",
+   "registro": "dc27275826b4c7ab",
+   "fecha": "2026-12-11",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8047_TheCorporationandSLSCO,LTD(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8047_TheCorporationandSLSCO,LTD(December2026).pdf",
+   "archivo": "8047_thecorporationandslsco-ltd-december2026-.pdf",
+   "ruta": "jsf/contratos/8047_thecorporationandslsco-ltd-december2026-.pdf",
+   "sha256": "fee98b4ef46b0cec169dc73a7ac1f1f6530bbca18507f8cbfaa7b15583879f33",
+   "bytes": 312916
+  },
+  {
+   "lista": "contratos",
+   "registro": "d94a076082bb49ea",
+   "fecha": "2026-12-14",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8054_OATandGMSectec,Corp.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8054_OATandGMSectec,Corp.(December2026).pdf",
+   "archivo": "8054_oatandgmsectec-corp.-december2026-.pdf",
+   "ruta": "jsf/contratos/8054_oatandgmsectec-corp.-december2026-.pdf",
+   "sha256": "8f04d0450a3d60c537931f2d9e47af6d176cc528fc225cfc81bcdf78f83b1288",
+   "bytes": 304025
+  },
+  {
+   "lista": "contratos",
+   "registro": "da0b8f80bead43fa",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8055_CRLetterPRDOHandPlexosGroup,LLC(Dec2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8055_CRLetterPRDOHandPlexosGroup,LLC(Dec2026).pdf",
+   "archivo": "8055_crletterprdohandplexosgroup-llc-dec2026-.pdf",
+   "ruta": "jsf/contratos/8055_crletterprdohandplexosgroup-llc-dec2026-.pdf",
+   "sha256": "43b883910b560d8d7cac035e60d0fc90123eebc140f909ab4c2d4c7195e1f83d",
+   "bytes": 283446
+  },
+  {
+   "lista": "contratos",
+   "registro": "b0cfe597db19c44d",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8056_UPRandUPRParkingSystem,Inc.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8056_UPRandUPRParkingSystem,Inc.(December2026).pdf",
+   "archivo": "8056_upranduprparkingsystem-inc.-december2026-.pdf",
+   "ruta": "jsf/contratos/8056_upranduprparkingsystem-inc.-december2026-.pdf",
+   "sha256": "e9b88dac3ab8109a4339754b4a9d4b73162909422e247d3f1759d9e96554e5c6",
+   "bytes": 317006
+  },
+  {
+   "lista": "contratos",
+   "registro": "6a60bfe519bf2a01",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8057_COR3andICFIncorporated,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8057_COR3andICFIncorporated,LLC(December2026).pdf",
+   "archivo": "8057_cor3andicfincorporated-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8057_cor3andicfincorporated-llc-december2026-.pdf",
+   "sha256": "ea3daaed2d3bbaefbd182cd9af3c6667cc56d5f3dd4b5b823f73c201250cd92c",
+   "bytes": 353542
+  },
+  {
+   "lista": "contratos",
+   "registro": "5e2dad9394047044",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8058_COR3andJacobsPR,PSC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8058_COR3andJacobsPR,PSC(December2026).pdf",
+   "archivo": "8058_cor3andjacobspr-psc-december2026-.pdf",
+   "ruta": "jsf/contratos/8058_cor3andjacobspr-psc-december2026-.pdf",
+   "sha256": "d34da537d27d201a8af41259adb8fe5e5e0e024e6dca2c054b4c5b1ceb4e9ef8",
+   "bytes": 355165
+  },
+  {
+   "lista": "contratos",
+   "registro": "efc696a3e40060c3",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8059_COR3andIEMInternational,Inc.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8059_COR3andIEMInternational,Inc.(December2026).pdf",
+   "archivo": "8059_cor3andieminternational-inc.-december2026-.pdf",
+   "ruta": "jsf/contratos/8059_cor3andieminternational-inc.-december2026-.pdf",
+   "sha256": "caa5d2ce0a9ca9b9763de33da02ffb4f7bd3646a87317ef8cdf31bb02d2fdc65",
+   "bytes": 315036
+  },
+  {
+   "lista": "contratos",
+   "registro": "a17225f02f80fb6c",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8060_COR3andDCMC,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8060_COR3andDCMC,LLC(December2026).pdf",
+   "archivo": "8060_cor3anddcmc-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8060_cor3anddcmc-llc-december2026-.pdf",
+   "sha256": "98f86a31293efeb2cb17e85e0163c49ae31f54db14e5d11bb02997bb8571f8d1",
+   "bytes": 355292
+  },
+  {
+   "lista": "contratos",
+   "registro": "b384d29ff6a00b31",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8061_PRHTAandConstructoraHartmann,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8061_PRHTAandConstructoraHartmann,LLC(December2026).pdf",
+   "archivo": "8061_prhtaandconstructorahartmann-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8061_prhtaandconstructorahartmann-llc-december2026-.pdf",
+   "sha256": "db416349a0b15c3511d69f7a670d4c3a9c69a460992219b6f30b437414fc2c53",
+   "bytes": 329459
+  },
+  {
+   "lista": "contratos",
+   "registro": "cbe91ca324fc453d",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8062_PRDEand4Contractors(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8062_PRDEand4Contractors(December2026).pdf",
+   "archivo": "8062_prdeand4contractors-december2026-.pdf",
+   "ruta": "jsf/contratos/8062_prdeand4contractors-december2026-.pdf",
+   "sha256": "d73cc658d01db3bfde5c81efe5aa7e00b401da9ca2a0987d8b099ffc650e6df1",
+   "bytes": 313941
+  },
+  {
+   "lista": "contratos",
+   "registro": "bfe8074059d490e5",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8063_PREPAandTRIPLE-SSALUD,INC(RFPNG-0057HO)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8063_PREPAandTRIPLE-SSALUD,INC(RFPNG-0057HO)(December2026).pdf",
+   "archivo": "8063_prepaandtriple-ssalud-inc-rfpng-0057ho-december2026-.pdf",
+   "ruta": "jsf/contratos/8063_prepaandtriple-ssalud-inc-rfpng-0057ho-december2026-.pdf",
+   "sha256": "be4e69091aa2d95c741f6d4d2a6289b2df976201257c37924f76d828cacc95f1",
+   "bytes": 315324
+  },
+  {
+   "lista": "contratos",
+   "registro": "b0196dd7656d20a7",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8064_GeneraPR,LLCandMechanicalDynamics&Analysis,LLC(RFP5165)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8064_GeneraPR,LLCandMechanicalDynamics&Analysis,LLC(RFP5165)(December2026).pdf",
+   "archivo": "8064_generapr-llcandmechanicaldynamics-analysis-llc-rfp5165-december2026-.pdf",
+   "ruta": "jsf/contratos/8064_generapr-llcandmechanicaldynamics-analysis-llc-rfp5165-december2026-.pdf",
+   "sha256": "0b750ce50d08fdea2dfd9b4e8e27234f754940c083966b791cae10002ef745fd",
+   "bytes": 282110
+  },
+  {
+   "lista": "contratos",
+   "registro": "bb4923ebe987be6d",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8066_GeneraPR,LLCandMalnat&Asociados,Inc.(RFP5109)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8066_GeneraPR,LLCandMalnat&Asociados,Inc.(RFP5109)(December2026).pdf",
+   "archivo": "8066_generapr-llcandmalnat-asociados-inc.-rfp5109-december2026-.pdf",
+   "ruta": "jsf/contratos/8066_generapr-llcandmalnat-asociados-inc.-rfp5109-december2026-.pdf",
+   "sha256": "1b2fdb4297c1589d7a937e5838fca27dac7a883de1e07a3b85f8c5f24f0dd41d",
+   "bytes": 285542
+  },
+  {
+   "lista": "contratos",
+   "registro": "de7449630bacafda",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8067_GeneraPR,LLCandEngineeringServicesInt'l,LLC(SoleSource)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8067_GeneraPR,LLCandEngineeringServicesInt'l,LLC(SoleSource)(December2026).pdf",
+   "archivo": "8067_generapr-llcandengineeringservicesint-l-llc-solesource-december2026-.pdf",
+   "ruta": "jsf/contratos/8067_generapr-llcandengineeringservicesint-l-llc-solesource-december2026-.pdf",
+   "sha256": "7fd7e15496b2e1eba8a048bc9f17d18f0b556d37de460b93e44b6e9ef17d1fab",
+   "bytes": 293892
+  },
+  {
+   "lista": "contratos",
+   "registro": "cfd0d075a1ba5bb1",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8068_GeneraPRLLCandRGEngineeringInc.(non-competitiveprocess)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8068_GeneraPRLLCandRGEngineeringInc.(non-competitiveprocess)(December2026).pdf",
+   "archivo": "8068_generaprllcandrgengineeringinc.-non-competitiveprocess-december2026-.pdf",
+   "ruta": "jsf/contratos/8068_generaprllcandrgengineeringinc.-non-competitiveprocess-december2026-.pdf",
+   "sha256": "7b9debc0274db061ac1e44e5d9eadf3c5a2d0b3f9c366cbb49511bb280b516db",
+   "bytes": 312171
+  },
+  {
+   "lista": "contratos",
+   "registro": "4a0af9bb0e2b99c0",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8070_GeneraPRLLCandEngineeringServicesInt'lLLC(RFQNo.4579)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8070_GeneraPRLLCandEngineeringServicesInt'lLLC(RFQNo.4579)(December2026).pdf",
+   "archivo": "8070_generaprllcandengineeringservicesint-lllc-rfqno.4579-december2026-.pdf",
+   "ruta": "jsf/contratos/8070_generaprllcandengineeringservicesint-lllc-rfqno.4579-december2026-.pdf",
+   "sha256": "3eae040c3efd567e623ff3b5e808513440555a42deb20005e207236e63ca1f53",
+   "bytes": 284963
+  },
+  {
+   "lista": "contratos",
+   "registro": "5bfc19bc66b38732",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8071_GeneraPRLLCandHTSLATAMLLC(RFPNo.4701)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8071_GeneraPRLLCandHTSLATAMLLC(RFPNo.4701)(December2026).pdf",
+   "archivo": "8071_generaprllcandhtslatamllc-rfpno.4701-december2026-.pdf",
+   "ruta": "jsf/contratos/8071_generaprllcandhtslatamllc-rfpno.4701-december2026-.pdf",
+   "sha256": "4f244f57fd525737fd231859c8d57ebf3a5fd95d422d89a6b1ef51778599c4da",
+   "bytes": 283641
+  },
+  {
+   "lista": "contratos",
+   "registro": "b42500968c3b1fa0",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8072_GeneraPRLLCandEngineeringServicesInt'lLLC(RFPNo.221853)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8072_GeneraPRLLCandEngineeringServicesInt'lLLC(RFPNo.221853)(December2026).pdf",
+   "archivo": "8072_generaprllcandengineeringservicesint-lllc-rfpno.221853-december2026-.pdf",
+   "ruta": "jsf/contratos/8072_generaprllcandengineeringservicesint-lllc-rfpno.221853-december2026-.pdf",
+   "sha256": "c0b1bd66a3d615e9b580a814379213d3cd2b7bcf537c1b63fca98862146b60d9",
+   "bytes": 285308
+  },
+  {
+   "lista": "contratos",
+   "registro": "012b47ffa8a632db",
+   "fecha": "2026-12-15",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8073_LUMAEnergyandStantecConsultingPuertoRicoLLP(RFPNo.172913)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8073_LUMAEnergyandStantecConsultingPuertoRicoLLP(RFPNo.172913)(December2026).pdf",
+   "archivo": "8073_lumaenergyandstantecconsultingpuertoricollp-rfpno.172913-december2026-.pdf",
+   "ruta": "jsf/contratos/8073_lumaenergyandstantecconsultingpuertoricollp-rfpno.172913-december2026-.pdf",
+   "sha256": "07304e635beec9a26b5fbb1dd97f99dcaa42df60351056e80d9497b36d0e8e0f",
+   "bytes": 284996
   },
   {
    "lista": "leyes",
@@ -238395,6 +238956,28 @@
    "ruta": "jsf/presupuesto/pp-2027-37631_13348.pdf",
    "sha256": "035d9a3c5062807b8b106ed870c2c9f16926aa7e5b57cbe71152bb2f194215da",
    "bytes": 281816
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "829a60b17e995070",
+   "fecha": "2026-12-14",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Response+to+PP+2027-41700+reapportionment+request+December+14,+2026_13458.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Response+to+PP+2027-41700+reapportionment+request+December+14,+2026_13458.pdf",
+   "archivo": "fomb---letter---omb---response-to-pp-2027-41700-reapportionment-request-december-14-2026_13458.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---response-to-pp-2027-41700-reapportionment-request-december-14-2026_13458.pdf",
+   "sha256": "b96da70a8d01ff5ac4418f4c0775b93454a7fe6d4e85b4d8ff9565e25d91d18b",
+   "bytes": 379657
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "829a60b17e995070",
+   "fecha": "2026-12-14",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-41700_13453.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-41700_13453.pdf",
+   "archivo": "pp-2027-41700_13453.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-41700_13453.pdf",
+   "sha256": "73d5f772ab042f53042471fcc26384e7ce5437e682535b50c200e4a8241b47b3",
+   "bytes": 290605
   }
  ]
 }

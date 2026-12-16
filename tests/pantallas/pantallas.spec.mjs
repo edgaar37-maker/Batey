@@ -20,11 +20,14 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".hxbtn[data-gov]")).toBeVisible();
     await expect(page.locator(".hxbtn[data-rc]")).toBeVisible();
     await expect(page.locator("#elec .emap")).toHaveCount(0);
+    // Senado y Cámara: la ficha completa del cuerpo dentro de la pestaña, sin el mapa de Resumen
     await page.locator('[data-gtab="sen"]').click();
-    await expect(page.locator('.hxbtn[data-hx="senate"]')).toBeVisible();
+    await expect(page.locator("#gtfull .hx #hxq")).toBeVisible();
+    await expect(page.locator("#gtfull .hx h3")).toContainText("Senado");
+    await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="cam"]').click();
-    await expect(page.locator('.hxbtn[data-hx="house"]')).toBeVisible();
-    await expect(page.locator('#elec .emap .bd [data-hd="21"]')).toHaveCount(1);
+    await expect(page.locator("#gtfull .hx h3")).toContainText("Cámara");
+    await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="ley"]').click();
     await expect(page.locator("#lawentry")).toBeVisible();
     // Reglamentos y auditorías ya no van en Gobierno (decidido por el dueño, 10 dic. 2026): viven en el repertorio
@@ -86,8 +89,12 @@ test.describe("Pestañas", () => {
 test.describe("Gobierno", () => {
   test("Hemiciclo del Senado", async ({ page, errores }) => {
     await abrir(page, "#gobierno/senado");
-    await page.locator('.hxbtn[data-hx="senate"]').click();
-    await expect(page.locator("#hxq")).toBeVisible();
+    await expect(page.locator("#gtfull #hxq")).toBeVisible();
+    // tocar un integrante muestra su detalle; Escape lo quita sin cerrar la ficha de la pestaña
+    await page.locator('#gtfull [data-hxview="hemi"]').click();
+    await expect(page.locator('#gtfull [data-hxview="hemi"]')).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#gtfull .hx")).toBeVisible();
   });
 
   test("Otro cuatrienio", async ({ page, errores }) => {
@@ -126,7 +133,10 @@ test.describe("Gobierno", () => {
 
   test("Mapa de representativos: círculo del distrito, acercamiento y municipio con varios distritos", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await abrir(page, "#gobierno/camara");
+    await abrir(page, "#gobierno");
+    // el selector de distritos de Resumen cambia a los 40 distritos representativos
+    await page.locator('#elec [data-emode="house"]').click();
+    await expect(page.locator('#elec [data-emode="house"]')).toHaveAttribute("aria-pressed", "true");
     const mapa = page.locator("#elec .emap");
     await mapa.locator('.bd [data-hd="21"]').click();
     await expect(mapa.locator('.bd [data-hd="21"]')).toHaveAttribute("aria-pressed", "true");

@@ -94,12 +94,11 @@ test.describe("Calendario", () => {
   test("Calendario del Senado y de la Cámara", async ({ page, errores }) => {
     for (const [cuerpo, pestana] of [["senate", "senado"], ["house", "camara"]]) {
       await abrir(page, "#gobierno/" + pestana);
-      await page.locator(`.hxbtn[data-hx="${cuerpo}"]`).click();
+      await expect(page.locator("#gtfull .hx")).toHaveAttribute("aria-label", cuerpo === "senate" ? /Senado/ : /Cámara/);
       await page.locator('[data-hxview="cal"]').click();
       await expect(page.locator('[data-hxview="cal"]')).toHaveAttribute("aria-pressed", "true");
       await expect(page.locator(".calev").first()).toBeVisible();
       await expect(page.getByText("No se pudo cargar el calendario")).toHaveCount(0);
-      await page.keyboard.press("Escape");
     }
   });
 });

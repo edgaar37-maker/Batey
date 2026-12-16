@@ -697,9 +697,13 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     elecPan(el);
     el.addEventListener("input", function (e) { if (e.target.id === "orgq") { ORG.q = e.target.value; applyOrgFilter(); } });
     el.addEventListener("keydown", function (e) { var bg = e.target.closest && e.target.closest(".emap [data-sd], .emap [data-hd]"); if (bg && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); bg.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; } var w = e.target.closest && e.target.closest(".hemiw"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openHx(w.dataset.hx, w); } });
-    el.addEventListener("mouseover", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m && Date.now() < (ELEC.quiet || 0)) return; /* mientras el mapa se acerca, el municipio que pasa bajo el puntero no tapa lo escogido */ if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
-    el.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest("path.m")) { ELEC.hover = -1; elecSet(); } });
-    el.addEventListener("focusin", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
+    // Pasar el cursor por un municipio lo muestra solo con un ratón de verdad (pointerover, no mouseover): el teléfono
+    // también manda mouseover al tocar, y si ese toque cambiaba el recuadro, el iPhone se quedaba en el «pasar por
+    // encima» y no mandaba el clic; había que tocar dos veces el mismo municipio para escogerlo.
+    el.addEventListener("pointerover", function (e) { if (e.pointerType !== "mouse") return; var m = e.target.closest && e.target.closest("path.m"); if (m && Date.now() < (ELEC.quiet || 0)) return; /* mientras el mapa se acerca, el municipio que pasa bajo el puntero no tapa lo escogido */ if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
+    el.addEventListener("pointerout", function (e) { if (e.pointerType !== "mouse") return; if (e.target.closest && e.target.closest("path.m")) { ELEC.hover = -1; elecSet(); } });
+    el.addEventListener("pointerdown", function (e) { ELEC.ptrAt = Date.now(); }, true);
+    el.addEventListener("focusin", function (e) { if (Date.now() - (ELEC.ptrAt || 0) < 800) return; /* solo con el teclado: el toque ya lo escoge con el clic */ var m = e.target.closest && e.target.closest("path.m"); if (m) { ELEC.hover = +m.dataset.i; elecSet(); } });
     el.addEventListener("focusout", function (e) { if (e.target.closest && e.target.closest("path.m")) { ELEC.hover = -1; elecSet(); } });
     // Menú del cuatrienio y explicación del mapa (ⓘ): se abren con su botón y se cierran al tocar fuera o con Escape
     function popClose(keep) { Array.prototype.forEach.call(el.querySelectorAll('[data-tdd][aria-expanded="true"], [data-ekey][aria-expanded="true"]'), function (b) { if (b === keep) return; b.setAttribute("aria-expanded", "false"); var p = document.getElementById(b.getAttribute("aria-controls")); if (p) p.hidden = true; }); }
@@ -891,8 +895,9 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     document.addEventListener("click", function (e) { var z = e.target.closest("[data-zoom]"); if (z) { zoomTo(z.dataset.zoom, true); return; } if (e.target.closest("[data-close]")) { closePanel(); return; } if (e.target.closest("[data-max]")) { toggleFull(); return; } var b = e.target.closest("#detail [data-id], #list [data-id]"); if (b) select(b.dataset.kind, b.dataset.id); });
     initResize();
     var dt = document.getElementById("detail");
-    dt.addEventListener("mouseover", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m && MAPCX && MAPCX.sticky < 0) showMuni(+m.dataset.muni); });
-    dt.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest("path.m")) showMuni(-1); });
+    // como en el mapa de Gobierno: solo con ratón, para que un toque escoja el municipio a la primera en el iPhone
+    dt.addEventListener("pointerover", function (e) { if (e.pointerType !== "mouse") return; var m = e.target.closest && e.target.closest("path.m"); if (m && MAPCX && MAPCX.sticky < 0) showMuni(+m.dataset.muni); });
+    dt.addEventListener("pointerout", function (e) { if (e.pointerType !== "mouse") return; if (e.target.closest && e.target.closest("path.m")) showMuni(-1); });
     dt.addEventListener("focusin", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m && MAPCX && MAPCX.sticky < 0) showMuni(+m.dataset.muni); });
     dt.addEventListener("click", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m && MAPCX) { MAPCX.sticky = MAPCX.sticky === +m.dataset.muni ? -1 : +m.dataset.muni; showMuni(MAPCX.sticky < 0 ? +m.dataset.muni : MAPCX.sticky); } });
     dt.addEventListener("keydown", function (e) { var m = e.target.closest && e.target.closest("path.m"); if (m && (e.key === "Enter" || e.key === " ") && MAPCX) { e.preventDefault(); MAPCX.sticky = +m.dataset.muni; showMuni(MAPCX.sticky); } });

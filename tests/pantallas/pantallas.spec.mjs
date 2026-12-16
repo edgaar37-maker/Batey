@@ -145,6 +145,14 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#elec .elegend")).toBeVisible();
   });
 
+  test("Mapa: con el ratón, pasar el cursor por un municipio lo muestra", async ({ page, errores }, info) => {
+    test.skip(info.project.name !== "escritorio", "solo con ratón");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    await page.locator('#elec .emap path.m[aria-label^="Arecibo:"]').hover();
+    await expect(page.locator("#einfo")).toContainText("Arecibo");
+  });
+
   test("Mapa: un municipio en dos distritos escoge los dos", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, "#gobierno");
@@ -153,6 +161,60 @@ test.describe("Gobierno", () => {
     await expect(page.locator('#elec .elegend [data-sd="0"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator('#elec .elegend [data-sd="1"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#elec .emap")).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+  });
+});
+
+test.describe("Toques en el teléfono", () => {
+  test.beforeEach(({}, info) => { test.skip(info.project.name !== "telefono", "solo en tamaño de teléfono"); });
+
+  test("Mapa: un toque escoge el municipio y el toque no cambia el recuadro como si pasara el cursor", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    const mapa = page.locator("#elec .emap"), muni = mapa.locator('path.m[aria-label^="Arecibo:"]');
+    // el teléfono manda mouseover al tocar: si cambiaba el recuadro, el iPhone no mandaba el clic (había que tocar dos veces)
+    const antes = await page.locator("#einfo").innerHTML();
+    await muni.dispatchEvent("mouseover");
+    await muni.dispatchEvent("pointerover", { pointerType: "touch" });
+    expect(await page.locator("#einfo").innerHTML()).toBe(antes);
+    // un solo toque lo escoge
+    const caja = await muni.boundingBox();
+    await page.touchscreen.tap(caja.x + caja.width / 2, caja.y + caja.height / 2);
+    await expect(mapa.locator(".mpin")).toHaveAttribute("d", /^M/);
+    await expect(page.locator("#einfo")).toContainText("Arecibo");
+    await expect(mapa).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+  });
+
+  test("Gobernante: las funciones del cargo se recogen al bajar sin cambiar el recorrido de la ficha", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/gobernacion/2025/jenniffer-gonzalez-colon");
+    const b = ficha(page).locator(".sen-b"), rol = ficha(page).locator(".sen-role");
+    await expect(rol).toBeVisible();
+    const medir = () => b.evaluate((el) => ({ rango: el.scrollHeight - el.clientHeight, top: el.scrollTop, rol: el.parentNode.querySelector(".sen-role").getBoundingClientRect().height }));
+    const r0 = await medir();
+    expect(r0.rol).toBeGreaterThan(40);
+    // al bajar poco a poco el rol se recoge, y el final de la ficha queda donde mismo (antes se movía y el rol se abría y cerraba solo)
+    for (const y of [40, 80, 120, 200, 400]) {
+      await b.evaluate((el, y) => { el.scrollTop = y; el.dispatchEvent(new Event("scroll")); }, y);
+      const r = await medir();
+      expect(Math.abs(r.rango - r0.rango)).toBeLessThanOrEqual(1);
+      expect(r.top).toBe(y);
+    }
+    await expect(rol).toHaveClass(/gone/);
+    // hasta el final y de vuelta arriba: sin saltos
+    await b.evaluate((el) => { el.scrollTop = el.scrollHeight; el.dispatchEvent(new Event("scroll")); });
+    expect(Math.abs((await medir()).rango - r0.rango)).toBeLessThanOrEqual(1);
+    await b.evaluate((el) => { el.scrollTop = 0; el.dispatchEvent(new Event("scroll")); });
+    await expect(rol).not.toHaveClass(/gone/);
+    expect(Math.abs((await medir()).rol - r0.rol)).toBeLessThanOrEqual(1);
+  });
+
+  test("Ficha corta: las funciones del cargo se quedan abiertas", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/gobernacion/2025/jenniffer-gonzalez-colon");
+    const b = ficha(page).locator(".sen-b"), rol = ficha(page).locator(".sen-role");
+    await expect(rol).toBeVisible();
+    const h0 = (await rol.boundingBox()).height;
+    // una ficha que apenas baja (p. ej. mientras cargan sus listas) no alcanza para recoger las funciones
+    await b.evaluate((el) => { const i = el.querySelector(".sen-in"); i.style.height = (el.clientHeight + 60) + "px"; i.style.overflow = "hidden"; el.scrollTop = 60; el.dispatchEvent(new Event("scroll")); });
+    expect(Math.abs((await rol.boundingBox()).height - h0)).toBeLessThanOrEqual(1);
   });
 });
 

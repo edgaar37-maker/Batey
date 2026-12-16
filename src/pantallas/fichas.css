@@ -8,7 +8,7 @@ html.sen-lock { overflow: hidden; }
 .sen-role.gone { visibility: hidden; }
 .sen-role .srci { vertical-align: -2px; }
 @media (max-width: 760px) { .sen-h:has(.sen-role) { flex-wrap: wrap; row-gap: 6px; } .sen-role { order: 3; flex-basis: 100%; margin: 0; padding: 0; border-left: 0; font-size: 12.5px; } }
-.sen-b { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.sen-b { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(40px + var(--rk, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .sen-in { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 .sen-card { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 18px; align-items: start; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
 .sen-ph { margin: 0; display: flex; flex-direction: column; gap: 6px; }

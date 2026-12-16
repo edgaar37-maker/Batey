@@ -462,6 +462,7 @@
       var ck = { pend: "orgChkPend", disc: "orgChkDisc" }[hd.chk];
       left += '<div class="ohead">' + headName(n, hd) + '<span>' + esc(lang === "es" ? hd.role_es : hd.role_en) + (hd.since_en ? ' · ' + esc(lang === "es" ? hd.since_es : hd.since_en) : '') + '</span>' + (hd.note_en ? '<small>' + esc(lang === "es" ? hd.note_es : hd.note_en) + '</small>' : '') + (ck ? '<small>' + esc(tt(ck)) + '</small>' : '') + headSrc(hd.src) + '</div>';
     } else left += '<p class="note">' + esc(n.head_nf ? tt("orgHeadNF", { d: fmtDate(n.head_nf.f) }) : tt("orgNoHead")) + '</p>';
+    if (NOMB) left += NOMB.slot(n.id); // nombramientos de SUTRA: nominado en trámite y titular confirmado después (nombramientos.js)
     if (n.notes.length) left += '<h3>' + esc(tt("orgNotesH")) + '</h3>' + n.notes.map(function (k) { return '<p class="fnote"><b>' + esc(tt("orgNoteLbl", { n: k })) + '.</b> ' + esc(O.notes[k][lang === "es" ? "es" : "en"]) + '</p>'; }).join("");
     if (FUE) left += FUE.slot(n.id);
     if (REGL) left += REGL.slot(n.id);

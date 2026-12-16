@@ -18,19 +18,15 @@
 .nov-fm b { font: 600 11px var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 4px 0 6px; }
 .nov-fm label { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14.5px; color: var(--ink); cursor: pointer; }
 .nov-fm input { width: 17px; height: 17px; accent-color: var(--navy); margin: 0; }
-.nov-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; border-top: 1px solid var(--rule2); }
-.nov-row:first-child { border-top: 0; }
-.nov-date { display: flex; flex-direction: column; align-items: center; padding-top: 13px; line-height: 1; }
-.nov-date b { font-family: var(--f-serif); font-weight: 500; font-size: 30px; color: var(--ink); margin: 3px 0 2px; }
-.nov-date small { font: 600 10.5px var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.nov-date.hoy small:first-child { color: var(--link); }
-.nov-it { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0,1fr); column-gap: 12px; align-items: start; width: 100%; padding: 12px 22px 12px 0; border-top: 1px solid var(--rule); position: relative; color: var(--ink); }
+.nov-date { position: relative; display: flex; justify-content: center; margin: 14px 0 4px; font: inherit; }
+.nov-row:first-child .nov-date { margin-top: 6px; }
+.nov-date::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+.nov-date span { position: relative; background: var(--bg); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; font: 600 11px/1.3 var(--f-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
+.nov-date span i { font-style: normal; color: var(--muted); }
+.nov-date.hoy span { color: var(--link); border-color: currentColor; }
+.nov-it { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 12px 22px 12px 0; border-top: 1px solid var(--rule); position: relative; color: var(--ink); }
 .nov-its .nov-it:first-child { border-top: 0; }
 .nov-it::after { content: "›"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 20px; }
-.nov-ic { width: 34px; height: 34px; border-radius: 50%; background: rgba(127,127,127,.13); display: grid; place-items: center; color: var(--tc); }
-.nov-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.nov-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.nov-it .nov-tag { color: var(--muted); }
 .nov-it:hover b { color: var(--link); }
 .nov-it:focus-visible, .nov-ue:focus-visible, .nov-more:focus-visible, .nov-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 6px; }
 .nov-tag { display: flex; align-items: center; gap: 6px; font: 600 11px/1.25 var(--f-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tc); }
@@ -50,4 +46,3 @@
 .nov-cd small { font: 600 10px var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .nov-link { all: unset; cursor: pointer; display: block; margin-top: 8px; color: var(--link); font-size: 13.5px; }
 @media (max-width: 900px) { .nov { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nov-up { position: static; order: -1; } }
-@media (max-width: 640px) { .nov-row { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; } .nov-date b { font-size: 26px; } }

@@ -34,12 +34,13 @@
     }
     function itemHtml(x) {
       var k = S.item.push(x) - 1, s = sub(x);
-      return '<button type="button" class="nov-it" data-novi="' + k + '" style="--tc:var(--nov-' + x.t + ')"><span class="nov-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[x.t] + '</svg></span><span class="nov-tx"><span class="nov-tag">' + (x.t === "cal" ? esc(s) : esc(tt("nov_" + x.t)) + (s ? ' · ' + esc(s) : '')) + '</span><b>' + esc(suave(x.n)) + '</b>' + (x.d ? '<span class="nov-d">' + esc(suave(x.d)) + '</span>' : '') + (x.m ? '<span class="nov-m">' + esc(suave(x.m)) + '</span>' : '') + '</span></button>';
+      return '<button type="button" class="nov-it" data-novi="' + k + '" style="--tc:var(--nov-' + x.t + ')"><span class="nov-tag"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[x.t] + '</svg>' + (x.t === "cal" ? esc(s) : esc(tt("nov_" + x.t)) + (s ? ' · ' + esc(s) : '')) + '</span><b>' + esc(suave(x.n)) + '</b>' + (x.d ? '<span class="nov-d">' + esc(suave(x.d)) + '</span>' : '') + (x.m ? '<span class="nov-m">' + esc(suave(x.m)) + '</span>' : '') + '</button>';
     }
+    // Cada día: una pastilla centrada sobre una raya («AYER · MAR 15 DIC»), sin columna aparte.
     function dayHead(f) {
       var D = dd(f), h = hoy(), ay = new Date(Date.parse(h + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
-      var rel = f === h ? tt("novToday") : f === ay ? tt("novYest") : D.toLocaleDateString(loc(), { weekday: "short" }).replace(".", "");
-      return '<div class="nov-date' + (f === h ? ' hoy' : '') + '"><small>' + esc(rel) + '</small><b>' + D.getDate() + '</b><small>' + esc(D.toLocaleDateString(loc(), { month: "short" }).replace(".", "")) + '</small></div>';
+      var rel = f === h ? tt("novToday") : f === ay ? tt("novYest") : "", o = function (k) { var r = {}; r[k] = "short"; return D.toLocaleDateString(loc(), r).replace(".", ""); };
+      return '<h4 class="nov-date' + (f === h ? ' hoy' : '') + '"><span>' + (rel ? esc(rel) + ' <i>·</i> ' : '') + esc(o("weekday") + ' ' + D.getDate() + ' ' + o("month")) + '</span></h4>';
     }
     function lista() {
       var h = hoy(), its = S.data.items.filter(function (x) { return (x.t === "cal" ? x.f < h : x.f <= h) && !S.off[x.t]; }), n = its.length;
@@ -53,7 +54,7 @@
       var h = hoy(), up = S.data.items.filter(function (x) { return x.t === "cal" && x.f >= h; }).sort(function (a, b) { return a.f.localeCompare(b.f) || String(a.h || "").localeCompare(String(b.h || "")); }).slice(0, 3);
       return '<h3>' + esc(tt("novUpH")) + '</h3>' + (up.length ? up.map(function (x) {
         var D = dd(x.f), k = S.item.push(x) - 1;
-        return '<button type="button" class="nov-ue" data-novi="' + k + '"><span class="nov-cd"><b>' + D.getDate() + '</b><small>' + esc(D.toLocaleDateString(loc(), { month: "short" }).replace(".", "")) + '</small></span><span><span class="nov-tag" style="--tc:var(--nov-cal)">' + esc(sub(x)) + '</span><b>' + esc(x.n) + '</b>' + (x.d ? '<span class="nov-m">' + esc(x.d) + '</span>' : '') + '</span></button>';
+        return '<button type="button" class="nov-ue" data-novi="' + k + '"><span class="nov-cd"><b>' + D.getDate() + '</b><small>' + esc(D.toLocaleDateString(loc(), { month: "short" }).replace(".", "")) + '</small></span><span><span class="nov-tag" style="--tc:var(--nov-cal)">' + esc(sub(x)) + '</span><b>' + esc(x.n) + '</b>' + (x.d ? '<span class="nov-m">' + esc(x.d) + '</span>' : '') + '</button>';
       }).join("") : '<p class="note">' + esc(tt("novUp0")) + '</p>') + '<button type="button" class="nov-link" data-hxcal="senate">' + esc(tt("novCalAll")) + ' ›</button>';
     }
     function filtro() {

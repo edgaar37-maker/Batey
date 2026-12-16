@@ -38,3 +38,6 @@ body:not([data-gtab="ley"]) #lawentry { display: none !important; }
 .gtlink span { color: var(--muted); font-size: 18px; line-height: 1; }
 .gtlink:hover { color: var(--link); }
 .gtlink:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* Ejecutivo: solo las dos filas (gobernante y comisionado), sin la raya de abajo que separaba el resto de la infografía */
+.gt-eje .igtop .ig-head { padding-bottom: 0; border-bottom: 0; }
+.gt-eje .igtop .ig-head > div:first-child:empty { display: none; }

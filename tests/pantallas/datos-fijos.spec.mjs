@@ -7,7 +7,7 @@ test.use({ datosFijos: true });
 
 test.describe("Leyes", () => {
   test("Lista, búsqueda y una ley con sus votaciones", async ({ page, errores }) => {
-    await abrir(page, "#gobierno");
+    await abrir(page, "#gobierno/leyes");
     const lista = page.locator("#lawList");
     await expect(lista.locator("[data-lawtog]")).toContainText("3");
     await page.fill("#lawQ", "2-2025");
@@ -56,7 +56,7 @@ test.describe("Leyes", () => {
   });
 
   test("Votación sin votos individuales legibles", async ({ page, errores }) => {
-    await abrir(page, "#gobierno");
+    await abrir(page, "#gobierno/leyes");
     await page.fill("#lawQ", "3-2025");
     await page.locator("#lawList details[data-li] summary").click();
     const votos = page.locator("#lawList details[data-li] .lvote");
@@ -65,7 +65,7 @@ test.describe("Leyes", () => {
   });
 
   test("Visor de la ley (PDF.js)", async ({ page, errores }) => {
-    await abrir(page, "#gobierno");
+    await abrir(page, "#gobierno/leyes");
     await page.fill("#lawQ", "2-2025");
     await page.locator("#lawList details[data-li] summary").click();
     await page.locator("#lawList details[data-li] .docb [data-docv]").first().click();
@@ -92,8 +92,8 @@ test.describe("Votaciones de un senador", () => {
 
 test.describe("Calendario", () => {
   test("Calendario del Senado y de la Cámara", async ({ page, errores }) => {
-    await abrir(page, "#gobierno");
-    for (const cuerpo of ["senate", "house"]) {
+    for (const [cuerpo, pestana] of [["senate", "senado"], ["house", "camara"]]) {
+      await abrir(page, "#gobierno/" + pestana);
       await page.locator(`.hxbtn[data-hx="${cuerpo}"]`).click();
       await page.locator('[data-hxview="cal"]').click();
       await expect(page.locator('[data-hxview="cal"]')).toHaveAttribute("aria-pressed", "true");

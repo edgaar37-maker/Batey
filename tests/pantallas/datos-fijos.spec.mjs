@@ -21,6 +21,25 @@ test.describe("Leyes", () => {
     await expect(ley.locator(".lvote .vgrp").first()).toBeVisible();
   });
 
+  test("Clasificación: filtro por naturaleza, etiquetas y la regla visible", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/leyes");
+    const cl = page.locator("#lawCl");
+    await expect(cl.locator('[data-lcn="conmemorativa"]')).toBeVisible();
+    await cl.locator('[data-lcn="conmemorativa"]').click();
+    const lista = page.locator("#lawList");
+    await expect(lista.locator("details[data-li]")).toHaveCount(1);
+    await expect(lista.locator(".ltags")).toContainText("Conmemorativa");
+    await lista.locator("details[data-li] summary").click();
+    // La ley dice por qué tiene esa naturaleza (el trozo literal del título) y que la materia está por revisar
+    await expect(lista.locator(".lcla")).toContainText("El título dice");
+    await expect(lista.locator(".lcla")).toContainText("Por revisar");
+    await cl.locator('[data-lcn=""]').click();
+    await expect(lista.locator("details[data-li]")).toHaveCount(3);
+    await cl.locator("button[data-lchow]").click();
+    await expect(cl.locator("#lclHow")).toBeVisible();
+    await expect(cl.locator("#lclHow")).toContainText("Código Penal");
+  });
+
   test("La búsqueda del encabezado encuentra una ley por su número y la abre", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
     await page.fill("#bqQ", "Ley 2-2025");

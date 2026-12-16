@@ -1,0 +1,66 @@
+{
+ "nota": "Ley base → título de las LPRA donde está codificada. Cada fila se revisa a mano con su fuente (la sección de las LPRA donde empieza la ley). Las leyes que enmiendan una ley base heredan su título como materia.",
+ "bases": {
+  "Ley 107-2020": {
+   "titulo": 21,
+   "ubicacion": "21 LPRA, Subtítulo 8 — Código Municipal de Puerto Rico",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-21/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 22-2000": {
+   "titulo": 9,
+   "ubicacion": "9 LPRA, Capítulo 27 — Ley de Vehículos y Tránsito de Puerto Rico de 2000",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-9/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 85-2018": {
+   "titulo": 3,
+   "ubicacion": "3 LPRA, Capítulo 133 — Ley de Reforma Educativa de Puerto Rico",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2018/titulo-3/capitulo-133/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 1-2011": {
+   "titulo": 13,
+   "ubicacion": "13 LPRA, Subtítulo 17 — Código de Rentas Internas para un Nuevo Puerto Rico",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-13/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 146-2012": {
+   "titulo": 33,
+   "ubicacion": "33 LPRA, Subtítulos 6 y 7 — Código Penal de 2012",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-33/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 55-2020": {
+   "titulo": 31,
+   "ubicacion": "31 LPRA — Código Civil de Puerto Rico (2020)",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-31/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 60-2019": {
+   "titulo": 13,
+   "ubicacion": "13 LPRA, Subtítulo 19 — Código de Incentivos de Puerto Rico",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-13/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 54-1989": {
+   "titulo": 8,
+   "ubicacion": "8 LPRA, Capítulo 29 — Prevención e Intervención con la Violencia Doméstica",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-8/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 121-2019": {
+   "titulo": 8,
+   "ubicacion": "8 LPRA, Capítulo 51 — Carta de Derechos y Política Pública del Gobierno a favor de los Adultos Mayores",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-8/",
+   "revisado": "2026-12-16"
+  },
+  "Ley 94-1977": {
+   "titulo": 8,
+   "ubicacion": "8 LPRA, Capítulo 19 — Establecimientos para Personas de Edad Avanzada",
+   "fuente": "https://law.justia.com/codes/puerto-rico/2020/titulo-8/",
+   "revisado": "2026-12-16"
+  }
+ },
+ "metodo": "Se busca en el índice de las LPRA (Justia) el capítulo o subtítulo con el mismo nombre que la ley base. Solo se anota una fila cuando el nombre coincide; si no, la ley base queda fuera y sus leyes quedan con la materia pendiente."
+}

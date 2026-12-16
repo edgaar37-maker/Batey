@@ -223,6 +223,15 @@ jobs:
           if [ -n "$ANTHROPIC_API_KEY" ] && [ -z "${{ steps.modo.outputs.sinpdf }}" ]; then pip install -q anthropic; fi
           python3 scripts/extraer_datos.py ${{ steps.modo.outputs.sinpdf }} 2>&1 | tee data/fuentes/.actualizacion/recetas.txt; exit ${PIPESTATUS[0]}
 
+      - name: "Clasificación de las leyes: naturaleza y materia (Haiku solo propone las dudosas)"
+        id: clasificacion
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ] && [ -z "${{ steps.modo.outputs.sinpdf }}" ]; then pip install -q anthropic; H=--haiku; fi
+          python3 scripts/clasificar_leyes.py $H 2>&1 | tee data/fuentes/.actualizacion/clasificacion.txt; exit ${PIPESTATUS[0]}
+
       - name: "Senado: calendario de vistas y sesiones, y PDF de cada sesión"
         id: senado
         continue-on-error: true

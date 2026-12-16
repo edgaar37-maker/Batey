@@ -8,11 +8,24 @@ test.describe("Pestañas", () => {
     await abrir(page, "#gobierno");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "gov");
     await expect(page.locator('.tabbar [data-tab="gov"]')).toHaveAttribute("aria-current", "page");
-    await expect(page.locator("#elec [data-tdd]")).toContainText("2025–2029");
-    await expect(page.locator('.hxbtn[data-hx="senate"]')).toBeVisible();
-    await expect(page.locator('.hxbtn[data-hx="house"]')).toBeVisible();
+    await expect(page.locator("#gterm [data-tdd]")).toContainText("2025–2029");
+    // Resumen (la casita): el mapa y «Lo más reciente»; cada rama vive solo en su pestaña
+    await expect(page.locator('[data-gtab="res"]')).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#elec .emap")).toBeVisible();
+    await expect(page.locator("#novedades .nov-it").first()).toBeVisible();
+    await expect(page.locator(".hxbtn[data-gov]")).toHaveCount(0);
+    await expect(page.locator("#lawentry")).toBeHidden();
+    await page.locator('[data-gtab="eje"]').click();
+    await expect(page).toHaveURL(/#gobierno\/ejecutivo$/);
     await expect(page.locator(".hxbtn[data-gov]")).toBeVisible();
     await expect(page.locator(".hxbtn[data-rc]")).toBeVisible();
+    await expect(page.locator("#elec .emap")).toHaveCount(0);
+    await page.locator('[data-gtab="sen"]').click();
+    await expect(page.locator('.hxbtn[data-hx="senate"]')).toBeVisible();
+    await page.locator('[data-gtab="cam"]').click();
+    await expect(page.locator('.hxbtn[data-hx="house"]')).toBeVisible();
+    await expect(page.locator('#elec .emap .bd [data-hd="21"]')).toHaveCount(1);
+    await page.locator('[data-gtab="ley"]').click();
     await expect(page.locator("#lawentry")).toBeVisible();
     // Reglamentos y auditorías ya no van en Gobierno (decidido por el dueño, 10 dic. 2026): viven en el repertorio
     await expect(page.locator("#regentry")).toBeHidden();
@@ -72,18 +85,18 @@ test.describe("Pestañas", () => {
 
 test.describe("Gobierno", () => {
   test("Hemiciclo del Senado", async ({ page, errores }) => {
-    await abrir(page, "#gobierno");
+    await abrir(page, "#gobierno/senado");
     await page.locator('.hxbtn[data-hx="senate"]').click();
     await expect(page.locator("#hxq")).toBeVisible();
   });
 
   test("Otro cuatrienio", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
-    await page.locator("#elec [data-tdd]").click();
+    await page.locator("#gterm [data-tdd]").click();
     await page.locator('.tchip[data-term="2013"]').click();
-    await expect(page.locator("#elec [data-tdd]")).toContainText("2013–2017");
+    await expect(page.locator("#gterm [data-tdd]")).toContainText("2013–2017");
     await expect(page.locator("#tddm")).toBeHidden();
-    await page.locator("#elec [data-tdd]").click();
+    await page.locator("#gterm [data-tdd]").click();
     await expect(page.locator('.tchip[data-term="2013"]')).toHaveAttribute("aria-pressed", "true");
     await page.keyboard.press("Escape");
     await expect(page.locator("#tddm")).toBeHidden();
@@ -97,23 +110,23 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#elec .ekey")).toBeHidden();
     await page.locator("#elec [data-ekey]").click();
     await expect(page.locator("#elec .ekey .sp")).toBeVisible();
-    await page.locator("#elec .tddb").click();
+    await page.locator("#gterm .tddb").click();
     await expect(page.locator("#elec .ekey")).toBeHidden();
-    await page.locator("#elec .tddb").click();
+    await page.locator("#gterm .tddb").click();
     await mapa.locator('.bd [data-sd="2"]').click();
     await expect(page.locator('#elec .elegend [data-sd="2"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#einfo")).toContainText("Arecibo");
     await expect(mapa).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+    await expect(page.locator("#elec [data-ezout]")).toHaveAttribute("aria-label", "Ver toda la isla");
     await page.locator("#elec [data-ezout]").click();
     await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 /);
-    await expect(page.locator("#elec [data-ezout]")).toBeDisabled();
-    await expect(page.locator("#elec [data-ezout]")).toHaveAttribute("aria-label", "Ver toda la isla");
+    // el botón de alejar solo se ve con el mapa acercado
+    await expect(page.locator("#elec [data-ezout]")).toBeHidden();
   });
 
   test("Mapa de representativos: círculo del distrito, acercamiento y municipio con varios distritos", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await abrir(page, "#gobierno");
-    await page.locator('#elec [data-emode="house"]').click();
+    await abrir(page, "#gobierno/camara");
     const mapa = page.locator("#elec .emap");
     await mapa.locator('.bd [data-hd="21"]').click();
     await expect(mapa.locator('.bd [data-hd="21"]')).toHaveAttribute("aria-pressed", "true");

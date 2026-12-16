@@ -352,7 +352,7 @@
       if (history.state && history.state.sen) { history.back(); return; }
       // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve al Senado o
       // a la Cámara, con el legislador escogido, en vez de a la página principal
-      try { history.replaceState(null, "", "#gobierno"); } catch (x) {}
+      try { history.replaceState(null, "", govHash()); } catch (x) {}
       if (!HX && back && back.term === ELEC.term) toChamber(back.ch, back.name);
     }
     function toChamber(ch, name) {

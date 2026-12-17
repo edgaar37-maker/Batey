@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-16",
+ "consultado": "2026-12-17",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -1083,6 +1083,16 @@
    "ruta": "estadisticas/asegurados-y-elegibles-por-region-y-municipios/ases-beneficiarios-2026-10.xlsx",
    "sha256": "7fe733f3119433d35ddc18e810febc4a1f432f877cbed360db6011ae734a95eb",
    "bytes": 157550
+  },
+  {
+   "producto": "asegurados-y-elegibles-por-region-y-municipios",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b22c52ed2177f22f0ecf421_ASES-beneficiarios-2026-11.xlsx",
+   "archivo": "ASES-beneficiarios-2026-11.xlsx",
+   "ruta": "estadisticas/asegurados-y-elegibles-por-region-y-municipios/ases-beneficiarios-2026-11.xlsx",
+   "sha256": "0a634fe016a96f7f2858ffb41d1cd0d7962fb17f86ded0863166d85bd44d76ed",
+   "bytes": 157685
   },
   {
    "producto": "asegurados-y-elegibles-por-region-y-municipios",
@@ -22058,6 +22068,16 @@
    "producto": "informe-de-infraestructura-de-unidades-de-vivienda-de-interes-social-iiuvis",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b22c84d5938d03d181a1a11_IIUVIS-2026-11.xls",
+   "archivo": "IIUVIS-2026-11.xls",
+   "ruta": "estadisticas/informe-de-infraestructura-de-unidades-de-vivienda-de-interes-social-iiuvis/iiuvis-2026-11.xls",
+   "sha256": "1f7c775599bb66d2634b8e2e3ebdf46057152df4f2f1670f4f09440a866200ca",
+   "bytes": 1799680
+  },
+  {
+   "producto": "informe-de-infraestructura-de-unidades-de-vivienda-de-interes-social-iiuvis",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69542f3ffdbf03c1119f3dba_INFORME IIUVIS ABRIL 2023.xls",
    "archivo": "INFORME IIUVIS ABRIL 2023.xls",
    "ruta": "estadisticas/informe-de-infraestructura-de-unidades-de-vivienda-de-interes-social-iiuvis/informe-iiuvis-abril-2023.xls",
@@ -32753,6 +32773,16 @@
    "ruta": "estadisticas/mercado-y-finanzas-de-instituciones-financieras/ocif_2025_q4.zip",
    "sha256": "3a15100af6b33bf9623f889e36e0b9c3f9bda070dfb8a054b4396081059455c7",
    "bytes": 7927312
+  },
+  {
+   "producto": "mercado-y-finanzas-de-instituciones-financieras",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b22b287bc6bc0f4be5397de_OCIF_2026_Q1.pdf",
+   "archivo": "OCIF_2026_Q1.pdf",
+   "ruta": "estadisticas/mercado-y-finanzas-de-instituciones-financieras/ocif_2026_q1.pdf",
+   "sha256": "bf4398837f40051d041c3dd463854b14fe9da7773b0c9af1a5153667adea2154",
+   "bytes": 9326262
   },
   {
    "producto": "migration-is-the-driving-force-of-rapid-aging-in-puerto-rico-a-research-brief",
@@ -48203,6 +48233,16 @@
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-15.pdf",
    "sha256": "97e61c0105fd223e07079dcd554310088cfc936d49160d3814f5dc0e79c8dc60",
    "bytes": 169244
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b22a53fd0d4a27c341799de_DACO-PrecioMayoristas-2026-12-16.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-16.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-16.pdf",
+   "sha256": "4c5bc72447b31c69918282d3c3906a8301cb09dcda93797fb1e2d6865af59c35",
+   "bytes": 169067
   },
   {
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",

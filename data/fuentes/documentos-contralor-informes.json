@@ -1,6 +1,6 @@
 {
  "fuente": "Oficina de la Contralora de Puerto Rico, Búsqueda de Informes de Auditoría / Investigaciones",
- "consultado": "2026-12-16T11:10:03Z",
+ "consultado": "2026-12-17T11:04:21Z",
  "nota": "PDF de cada informe publicado desde 2025-01-01, tal como lo publica la OCPR, con su huella SHA-256.",
  "documentos": [
   {
@@ -1588,6 +1588,39 @@
    "ruta": "contralor/oc-27-45.pdf",
    "sha256": "a66c94739733c9d06d06887a29252c91e4755358d67b590231db3e4f53df36c5",
    "bytes": 3624476
+  },
+  {
+   "informe": "OC-27-46",
+   "id": "59f62c0e-df4d-4304-87de-2a7a3389ddfc",
+   "entidad": "AUTORIDAD DE TIERRAS DE PUERTO RICO",
+   "publicado": "2026-12-16",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=59f62c0e-df4d-4304-87de-2a7a3389ddfc&nombre=OC-27-46",
+   "archivo": "OC-27-46.pdf",
+   "ruta": "contralor/oc-27-46.pdf",
+   "sha256": "207c38986ef7fa62d02e1d533ce6340e3ee47fcd4e57b697903139c3c6f3405d",
+   "bytes": 3217505
+  },
+  {
+   "informe": "OC-27-47",
+   "id": "fce967cd-0a03-40e2-bf92-0690e64eab3b",
+   "entidad": "DEPARTAMENTO DE HACIENDA",
+   "publicado": "2026-12-16",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=fce967cd-0a03-40e2-bf92-0690e64eab3b&nombre=OC-27-47",
+   "archivo": "OC-27-47.pdf",
+   "ruta": "contralor/oc-27-47.pdf",
+   "sha256": "bfa7400f331d401077fea20f2831584b4ec375422ac90306a044076f78f333cc",
+   "bytes": 3146424
+  },
+  {
+   "informe": "OC-27-48",
+   "id": "2473128f-4f6c-4ba8-a50d-5571d538c8ba",
+   "entidad": "DEPARTAMENTO DE SALUD",
+   "publicado": "2026-12-16",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=2473128f-4f6c-4ba8-a50d-5571d538c8ba&nombre=OC-27-48",
+   "archivo": "OC-27-48.pdf",
+   "ruta": "contralor/oc-27-48.pdf",
+   "sha256": "0cb86d572e35e4b9e1f37a7c1fa361101b83c44c5a9af566c3d915cdd2d7d905",
+   "bytes": 2973326
   }
  ]
 }

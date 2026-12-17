@@ -1,7 +1,7 @@
 {
  "fuente": "Senado de Puerto Rico — Calendario Legislativo, Vistas Públicas y Actividades",
  "listado": "https://senado.pr.gov/calendariolegislativo?id=",
- "consultado": "2026-12-16",
+ "consultado": "2026-12-17",
  "nota": "Cada evento es su página oficial (url). El Senado los publica entre unos días y una semana antes y a veces los cambia; uno que desaparece de la página queda con estado «retirado». medidas sale del título y la descripción del evento.",
  "eventos": [
   {
@@ -10783,6 +10783,20 @@
    "medidas": [
     "R. del S. 393"
    ]
+  },
+  {
+   "id": 740,
+   "url": "https://senado.pr.gov/calendariolegislativo?id=740",
+   "fecha": "2027-01-11",
+   "hora": "13:00",
+   "sesion": "5ta Sesión Ordinaria",
+   "titulo": "Sesión",
+   "categoria": "Sesión Ordinaria",
+   "comision": null,
+   "lugar": "Hemiciclo del Senado",
+   "encargado": "Hon. Thomas Rivera Schatz",
+   "descripcion": "Trabajos Legislativos",
+   "medidas": []
   }
  ]
 }

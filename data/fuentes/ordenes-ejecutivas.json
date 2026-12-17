@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas",
  "listado": "https://www.estado.pr.gov/ordenes-ejecutivas",
- "consultado": "2026-12-16",
+ "consultado": "2026-12-17",
  "nota": "Listado oficial completo (todas las páginas). El gobernante sale del título de la orden cuando lo nombra; si no, del período en el cargo (data/data.js, governors). Las órdenes anteriores a 1996 están en otra página del Departamento y no se incluyen.",
  "avisos": [
   "OE-2023-028-English: PDF no disponible (la descarga no es un PDF)",
@@ -47,6 +47,22 @@
   "OE-2003-44: el listado enlaza el mismo PDF que otra orden (https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2003/OE-2003-44.pdf)"
  ],
  "ordenes": [
+  {
+   "numero": "OE-2026-060",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA REITERAR LA OBSERVANCIA DE LOS DÍAS 1 Y 6 DE ENERO DE 2027 COMO DÍAS FERIADOS; AUTORIZAR EL DISFRUTE VOLUNTARIO DEL 4 DE ENERO DE 2027 COMO DIA LIBRE CON CARGO A LA LICENCIA DE VACACIONES, SUJETO A LAS NECESIDADES DEL SERVICIO; Y DECLARAR FERIADO EL 5 DE ENERO DE 2027, SIN CARGO A LICENCIA ALGUNA, CON MOTIVO DE LAS FESTIVIDADES DE ANO NUEVO Y DEL DIA DE REYES",
+   "fecha": "2026-12-16",
+   "fecha_listado": "12/16/26",
+   "anio": "2026",
+   "estatus": "active",
+   "estatus_es": "Activa",
+   "gobernante": "gonzalez",
+   "gobernante_segun": "título",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE-2026-060.pdf",
+   "archivo": "OE-2026-060.pdf",
+   "ruta": "ordenes/2026/oe-2026-060.pdf",
+   "sha256": "5fa20056e372ee63660a655ec4592c69edaf94cd3936ae0305f7019a04b22d01",
+   "bytes": 3050705
+  },
   {
    "numero": "OE-2026-059",
    "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR EL BOLETÍN ADMINISTRATIVO NÚM. OE-2021-021 A LOS FINES DE EXTENDER SU VIGENCIA Y ATENDER OTROS ASUNTOS PERTINENTES PARA EXPEDITAR LOS TRABAJOS DE ACONDICIONAMIENTO EN LAS ESCUELAS PÚBLICAS DE PUERTO RICO",

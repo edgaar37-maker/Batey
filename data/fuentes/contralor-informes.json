@@ -1,7 +1,7 @@
 {
  "fuente": "Oficina de la Contralora de Puerto Rico, Búsqueda de Informes de Auditoría / Investigaciones",
  "url": "https://iapconsulta.ocpr.gov.pr/",
- "consultado": "2026-12-16T11:10:03Z",
+ "consultado": "2026-12-17T11:04:21Z",
  "nota": "Cada informe de auditoría o de investigación que publica la OCPR, tal como lo muestra su búsqueda oficial: número, título, tipo, entidad, rama, fecha de publicación, periodo auditado y documento.",
  "inconsistencias": [
   {
@@ -74,6 +74,48 @@
   }
  ],
  "informes": [
+  {
+   "id": "2473128f-4f6c-4ba8-a50d-5571d538c8ba",
+   "numero": "OC-27-48",
+   "titulo": "DEPARTAMENTO DE SALUD, HOSPITAL PEDIÁTRICO UNIVERSITARIO DR. ANTONIO ORTIZ-CONTRATOS DE SERVICIOS PROFESIONALES Y CONSULTIVOS",
+   "tipo": "REGULAR",
+   "entidad": "DEPARTAMENTO DE SALUD",
+   "rama": "EJECUTIVA",
+   "publicado": "2026-12-16",
+   "publicado_texto": "12/16/2026 12:00:00 AM",
+   "desde": "2021-07-01",
+   "hasta": "2024-10-31",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=2473128f-4f6c-4ba8-a50d-5571d538c8ba&nombre=OC-27-48",
+   "primera_vez": "2026-12-17"
+  },
+  {
+   "id": "fce967cd-0a03-40e2-bf92-0690e64eab3b",
+   "numero": "OC-27-47",
+   "titulo": "COLABORACIÓN FORENSE DIGITAL EN UNA INVESTIGACIÓN DEL DEPARTAMENTO DE HACIENDA",
+   "tipo": "INVESTIGACIONES",
+   "entidad": "DEPARTAMENTO DE HACIENDA",
+   "rama": "EJECUTIVA",
+   "publicado": "2026-12-16",
+   "publicado_texto": "12/16/2026 12:00:00 AM",
+   "desde": "2026-01-01",
+   "hasta": "2026-07-31",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=fce967cd-0a03-40e2-bf92-0690e64eab3b&nombre=OC-27-47",
+   "primera_vez": "2026-12-17"
+  },
+  {
+   "id": "59f62c0e-df4d-4304-87de-2a7a3389ddfc",
+   "numero": "OC-27-46",
+   "titulo": "AUTORIDAD DE TIERRAS DE PUERTO RICO",
+   "tipo": "INVESTIGACIONES",
+   "entidad": "AUTORIDAD DE TIERRAS DE PUERTO RICO",
+   "rama": "EJECUTIVA",
+   "publicado": "2026-12-16",
+   "publicado_texto": "12/16/2026 12:00:00 AM",
+   "desde": "2021-01-01",
+   "hasta": "2024-12-31",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=59f62c0e-df4d-4304-87de-2a7a3389ddfc&nombre=OC-27-46",
+   "primera_vez": "2026-12-17"
+  },
   {
    "id": "286fd988-dcae-45b4-87ef-bd70897a330b",
    "numero": "OC-27-45",

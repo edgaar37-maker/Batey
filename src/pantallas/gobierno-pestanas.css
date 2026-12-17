@@ -58,3 +58,9 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 .elec-grid.gt-sen, .elec-grid.gt-cam { display: block; }
 .mapcol > .emode { align-self: flex-start; }
 .gt-sen > .gtpane, .gt-cam > .gtpane { max-width: none; border: 0; padding: 0; background: none; box-shadow: none; }
+/* Ficha de la pestaña: arriba el estado de la sesión (en vivo, más tarde o la próxima) y las funciones del cuerpo; sin «Mapa» ni buscador (el mapa vive en Resumen) */
+.hx-in .hx-h { align-items: center; }
+.hx-in .hxses { flex: none; }
+.hx-in .hxses:empty { display: none; }
+.hx-in .hxses + .hxrole { border-left: 1px solid var(--rule); }
+.hx-in [data-hxonmap] { display: none !important; }

@@ -22,11 +22,12 @@ test.describe("Pestañas", () => {
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     // Senado y Cámara: la ficha completa del cuerpo dentro de la pestaña, sin el mapa de Resumen
     await page.locator('[data-gtab="sen"]').click();
-    await expect(page.locator("#gtfull .hx #hxq")).toBeVisible();
-    await expect(page.locator("#gtfull .hx h3")).toContainText("Senado");
+    await expect(page.locator("#gtfull .hx .hx-h .insess")).toBeVisible();
+    await expect(page.locator("#gtfull .hx #hxq")).toHaveCount(0);
+    await expect(page.locator("#gtfull .hx .hxrole")).toContainText(/Cámara alta|upper chamber/);
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="cam"]').click();
-    await expect(page.locator("#gtfull .hx h3")).toContainText("Cámara");
+    await expect(page.locator("#gtfull .hx .hxrole")).toContainText(/Cámara baja|lower chamber/);
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="ley"]').click();
     await expect(page.locator("#lawentry")).toBeVisible();
@@ -89,7 +90,7 @@ test.describe("Pestañas", () => {
 test.describe("Gobierno", () => {
   test("Hemiciclo del Senado", async ({ page, errores }) => {
     await abrir(page, "#gobierno/senado");
-    await expect(page.locator("#gtfull #hxq")).toBeVisible();
+    await expect(page.locator("#gtfull .hx .hx-h .insess")).toBeVisible();
     // tocar un integrante muestra su detalle; Escape lo quita sin cerrar la ficha de la pestaña
     await page.locator('#gtfull [data-hxview="hemi"]').click();
     await expect(page.locator('#gtfull [data-hxview="hemi"]')).toHaveAttribute("aria-pressed", "true");

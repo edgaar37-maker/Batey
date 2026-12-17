@@ -26,7 +26,9 @@
     if (vivo) return { k: "live", label: tt("sessLive"), tip: tt("sessLiveT", { t: fmtTime(vivo.time) }) };
     var luego = hoy.filter(function (e) { return e.time && +e.time.slice(0, 2) * 60 + +e.time.slice(3, 5) > now.min; })[0];
     if (luego) return { k: "later", label: tt("sessLater", { t: fmtTime(luego.time) }), tip: tt("sessLaterT", { t: fmtTime(luego.time) }) };
-    return { k: "off", label: tt("sessOff"), tip: tt("sessOffT") + (next ? " " + tt("sessNext", { d: fmtDate(next.date) }) + "." : "") };
+    // sin sesión hoy: si el calendario anuncia otra, la etiqueta dice cuándo («Próxima sesión el 18 de diciembre»)
+    if (next) return { k: "off", label: tt("sessNextL", { d: new Date(next.date + "T12:00:00Z").toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "long", timeZone: "UTC" }) }), tip: tt("sessOffT") + " " + tt("sessNext", { d: fmtDate(next.date) }) + "." };
+    return { k: "off", label: tt("sessOff"), tip: tt("sessOffT") };
   }
   function sessDot(ch) {
     var s = sessState(ch);

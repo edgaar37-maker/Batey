@@ -1,0 +1,145 @@
+{
+ "fuente": "Leyes de Puerto Rico Anotadas (LPRA), edición de LexisNexis de Puerto Rico, reproducida en Justia",
+ "url_es": "https://law.justia.com/codes/puerto-rico/2018/",
+ "url_en": "https://law.justia.com/codes/puerto-rico/2025/",
+ "consultado": "2026-12-16",
+ "nota": "Los 34 títulos de las LPRA, la compilación de las leyes vigentes de Puerto Rico por materia. No se encontró un índice de títulos publicado por el Gobierno; la lista en español es la de la edición 2018 en Justia y la de 2025 tiene los mismos 34 títulos (en inglés).",
+ "titulos": {
+  "1": {
+   "es": "El Estado Libre Asociado",
+   "en": "The Commonwealth"
+  },
+  "2": {
+   "es": "Poder Legislativo",
+   "en": "Legislature"
+  },
+  "3": {
+   "es": "Poder Ejecutivo",
+   "en": "Executive"
+  },
+  "4": {
+   "es": "Poder Judicial",
+   "en": "Judiciary"
+  },
+  "5": {
+   "es": "Agricultura",
+   "en": "Agriculture"
+  },
+  "6": {
+   "es": "Asociaciones con Fines No Pecuniarios",
+   "en": "Nonprofit Associations"
+  },
+  "7": {
+   "es": "Banca",
+   "en": "Banking"
+  },
+  "8": {
+   "es": "Bienestar Público e Instituciones Caritativas",
+   "en": "Public Welfare and Charitable Institutions"
+  },
+  "9": {
+   "es": "Carreteras y Tránsito",
+   "en": "Highways and Traffic"
+  },
+  "10": {
+   "es": "Comercio",
+   "en": "Commerce"
+  },
+  "11": {
+   "es": "Compensaciones a Obreros",
+   "en": "Workmen's Compensation"
+  },
+  "12": {
+   "es": "Conservación",
+   "en": "Conservation"
+  },
+  "13": {
+   "es": "Contribuciones y Finanzas",
+   "en": "Taxation and Finance"
+  },
+  "14": {
+   "es": "Corporaciones Privadas",
+   "en": "Private Corporations"
+  },
+  "15": {
+   "es": "Deportes y Parques",
+   "en": "Sports and Parks"
+  },
+  "16": {
+   "es": "Elecciones e Inscripciones",
+   "en": "Election and Registration"
+  },
+  "17": {
+   "es": "Hogares",
+   "en": "Housing"
+  },
+  "18": {
+   "es": "Educación",
+   "en": "Education"
+  },
+  "19": {
+   "es": "Instrumentos Negociables",
+   "en": "Negotiable Instruments"
+  },
+  "20": {
+   "es": "Juntas Examinadoras y Asociaciones Profesionales",
+   "en": "Examining Boards and Professional Colleges"
+  },
+  "21": {
+   "es": "Municipios",
+   "en": "Municipalities"
+  },
+  "22": {
+   "es": "Obras Públicas",
+   "en": "Public Works"
+  },
+  "23": {
+   "es": "Planificación y Fomento Público",
+   "en": "Public Planning and Development"
+  },
+  "24": {
+   "es": "Salud y Sanidad",
+   "en": "Health and Sanitation"
+  },
+  "25": {
+   "es": "Seguridad Interna",
+   "en": "Internal Security"
+  },
+  "26": {
+   "es": "Seguros",
+   "en": "Insurance"
+  },
+  "27": {
+   "es": "Servicio Público",
+   "en": "Public Service"
+  },
+  "28": {
+   "es": "Terrenos Públicos",
+   "en": "Public Lands"
+  },
+  "29": {
+   "es": "Trabajo",
+   "en": "Labor"
+  },
+  "30": {
+   "es": "Ley Hipotecaria y su Reglamento",
+   "en": "Mortgage Law and Regulations"
+  },
+  "31": {
+   "es": "Código Civil",
+   "en": "Civil Code"
+  },
+  "32": {
+   "es": "Código de Enjuiciamiento Civil",
+   "en": "Code of Civil Procedure"
+  },
+  "33": {
+   "es": "Código Penal",
+   "en": "Penal Code"
+  },
+  "34": {
+   "es": "Código de Enjuiciamiento Criminal",
+   "en": "Code of Criminal Procedure"
+  }
+ }
+}

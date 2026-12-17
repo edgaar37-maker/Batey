@@ -64,6 +64,7 @@
     }
     return h + '</div>';
   }
+  window.addEventListener("resize", function () { var s = document.querySelector("#elec .emap"); if (s) { s.__cw = 0; s.__mh = 0; } });
   function elecSet() {
     var G = D.map, svg = document.querySelector("#elec .emap"), box = document.getElementById("einfo"); if (!svg || !box) return;
     var i = ELEC.pin >= 0 ? ELEC.pin : ELEC.hover >= 0 ? ELEC.hover : -1, sdSel = i >= 0 ? -1 : ELEC.sd, ps = svg.querySelectorAll("path.m"), set = null, html = "", region = ELEC.mode === "sen" || isOld();
@@ -82,7 +83,9 @@
     // En el escritorio, sin nada escogido el mapa ocupa todo el ancho (.ewide) y el cambio de ancho acompaña al acercamiento
     // (transición en el CSS). Lo que muestra el puntero sin escoger va flotando sobre el mapa (.ehov), sin mover nada.
     var card = svg.closest(".emapcard"), sel = ELEC.pin >= 0 || ELEC.hd > 0 || ELEC.sd >= 0, wide = !sel && !(idle && elecIdle());
-    if (card) { if (!wide) svg.__cw = mapWidth(svg, false); card.classList.toggle("ewide", wide); card.classList.toggle("ehov", wide && !idle); }
+    // El ancho y el alto disponibles para el acercamiento se miden una vez, al escoger: medirlos en cada «pasar el cursor»
+    // leía el ancho a medio camino de la transición y el acercamiento cambiaba de destino y volvía a empezar (se veía raro)
+    if (card) { if (!wide && (card.classList.contains("ewide") || !svg.__cw)) { svg.__cw = mapWidth(svg, false); svg.__mh = mapRoom(svg); } card.classList.toggle("ewide", wide); card.classList.toggle("ehov", wide && !idle); }
     if (box.__out) { box.__out.cancel(); box.__out = null; }
     if (idle && !box.classList.contains("idle") && box.firstChild && svg.classList.contains("zoomed") && !calmNow() && box.animate) {
       // al volver a toda la isla, el recuadro de lo escogido se desvanece al mismo paso que el mapa se aleja; en el teléfono
@@ -142,6 +145,8 @@
     c.style.transition = "none"; c.classList.toggle("ewide", wide); var w = svg.clientWidth; c.classList.toggle("ewide", !wide); void c.offsetWidth; c.style.transition = "";
     return w;
   }
+  // Alto máximo del mapa acercado en el escritorio: 7/10 de la pantalla, sin pasar del borde de abajo de la ventana
+  function mapRoom(svg) { var vh = window.innerHeight || 800, top = Math.max(0, svg.getBoundingClientRect().top); return Math.max(220, Math.min(vh * .7, vh - top - 16)); }
   function zoomBox(set, svg) {
     var G = D.map, full = [0, 0, G.w, G.h]; if (!set) return full;
     var b = [1e9, 1e9, -1e9, -1e9]; Object.keys(set).forEach(function (k) { var m = muBox(G.munis[+k]); b[0] = Math.min(b[0], m[0]); b[1] = Math.min(b[1], m[1]); b[2] = Math.max(b[2], m[2]); b[3] = Math.max(b[3], m[3]); });
@@ -150,7 +155,7 @@
     // (Mayagüez, de costa a costa) se acerque tanto como uno ancho, el mapa se hace más alto mientras está
     // acercado, hasta 7/10 del alto de la pantalla. El distrito queda centrado (aunque se vea mar a un lado).
     // En el teléfono (mapa arriba y recuadro debajo) el mapa deja ver el comienzo del recuadro de lo escogido.
-    var cw = (svg && (svg.__cw || svg.clientWidth)) || 800, vh = window.innerHeight || 800, narrow = window.matchMedia && matchMedia("(max-width: 900px)").matches, maxH = narrow ? Math.max(200, vh - 330) : vh * .7, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
+    var cw = (svg && (svg.__cw || svg.clientWidth)) || 800, vh = window.innerHeight || 800, narrow = window.matchMedia && matchMedia("(max-width: 900px)").matches, maxH = narrow ? Math.max(200, vh - 330) : (svg && svg.__mh) || vh * .7, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
     w = Math.max(w, G.w / 4);
     var ar = Math.min(G.w / G.h, Math.max(w / h, cw / maxH));
     w = Math.max(w, h * ar); h = w / ar;

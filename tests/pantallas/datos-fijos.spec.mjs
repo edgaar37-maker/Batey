@@ -102,3 +102,20 @@ test.describe("Calendario", () => {
     }
   });
 });
+
+test.describe("Pestañas Senado y Cámara", () => {
+  test("Ficha del cuerpo con el estado de la sesión, sin encabezado, «Mapa» ni buscador", async ({ page, errores }) => {
+    for (const pestana of ["senado", "camara"]) {
+      await abrir(page, "#gobierno/" + pestana);
+      const f = page.locator("#gtfull .hx");
+      await expect(f.locator(".hx-h .insess")).toBeVisible();
+      await expect(f.locator(".hx-h .insess")).not.toHaveText(/Calendario…|Sin calendario/);
+      await expect(f.locator(".hx-h h3, .hx-h .eyebrow")).toHaveCount(0);
+      await expect(f.locator('[data-hxview="map"]')).toHaveCount(0);
+      await expect(f.locator("#hxq")).toHaveCount(0);
+      await expect(f.locator('[data-hxview="cal"]')).toBeVisible();
+      if (process.env.CAPTURAS) await page.screenshot({ path: `${process.env.CAPTURAS}/${pestana}-${test.info().project.name}.png` });
+    }
+  });
+});
+

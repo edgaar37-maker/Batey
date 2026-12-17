@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-16T11:03:18Z",
+ "consultado": "2026-12-17T10:57:37Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {

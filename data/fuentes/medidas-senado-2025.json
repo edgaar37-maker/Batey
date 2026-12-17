@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-16T11:02:53Z",
+ "consultado": "2026-12-17T10:57:13Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -1952,6 +1952,8 @@
    "sutra_id": "M-909",
    "pagina": "https://sutra.oslpr.org/legisladores/M-909",
    "medidas": [
+    163209,
+    163177,
     163068,
     162988,
     162991,
@@ -5622,7 +5624,8 @@
    "sutra_id": "M-901",
    "pagina": "https://sutra.oslpr.org/legisladores/M-901",
    "medidas": [
-    163177,
+    163204,
+    163205,
     163178,
     163179,
     163180,
@@ -6056,6 +6059,108 @@
  ],
  "medidas": [
   {
+   "sutra": 163209,
+   "codigo_sutra": "PS1667",
+   "medida": "P. del S. 1667",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163209",
+   "radicada": "2026-12-16",
+   "titulo": "Para enmendar los incisos (a) y (b) de la Sección 1052.02 de la Ley Núm. 1-2011, según enmendada, conocida como “Código de Rentas Internas para un Nuevo Puerto Rico”, a los fines de aumentar los límites de ingresos aplicables para determinar la elegibilidad al crédito compensatorio personal reembolsable para personas de sesenta y cinco (65) años o más de bajos recursos; aumentar la cuantía del crédito concedido sujeto al cumplimiento de la prueba de ingresos netos del Fondo General; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-16"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Brenda Pérez Soto",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-909",
+     "persona": "Brenda Pérez Soto"
+    }
+   ]
+  },
+  {
+   "sutra": 163205,
+   "codigo_sutra": "PS1666",
+   "medida": "P. del S. 1666",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163205",
+   "radicada": "2026-12-15",
+   "titulo": "Para añadir un nuevo Artículo 22-A a la Ley 83-2025, conocida como “Ley de la Policía de Puerto Rico”, a fin de crear la Unidad Especializada de Maltrato contra los Animales en la Policía de Puerto Rico, con presencia en cada una de las áreas policiacas; disponer sus funciones; requerir el adiestramiento de su personal y de los cadetes de la Academia de la Policía; establecer la coordinación con el Departamento de Justicia, el Departamento de Salud, los municipios y las organizaciones de protección animal; requerir un registro estadístico y un informe anual; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-15"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163204,
+   "codigo_sutra": "PS1665",
+   "medida": "P. del S. 1665",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163204",
+   "radicada": "2026-12-15",
+   "titulo": "Para añadir un nuevo Artículo 12-A a la Ley Núm. 379 de 15 de mayo de 1948, según enmendada, conocida como “Ley para Establecer la Jornada de Trabajo en Puerto Rico”, a los fines de establecer la obligación de todo patrono de entregar a cada empleado un talonario de pago; disponer el término para su entrega y la información mínima que deberá contener, incluidos el desglose de las horas regulares y extra trabajadas, las deducciones y los balances de licencias; permitir su entrega por medios electrónicos; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-15"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
    "sutra": 163180,
    "codigo_sutra": "PS1664",
    "medida": "P. del S. 1664",
@@ -6181,13 +6286,13 @@
      "orden": 1,
      "rol": "autor",
      "rol_sutra": "Autor",
-     "nombre_sutra": "Ada Álvarez Conde",
-     "cargo_sutra": "Senador por Acumulación, PPD",
+     "nombre_sutra": "Brenda Pérez Soto",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
      "camara": "senate",
-     "partido": "PPD",
+     "partido": "PNP",
      "grupo": false,
-     "sutra_id": "M-901",
-     "persona": "Ada M. Álvarez Conde"
+     "sutra_id": "M-909",
+     "persona": "Brenda Pérez Soto"
     }
    ]
   },
@@ -59020,10 +59125,10 @@
    "radicada": "2026-01-13",
    "titulo": "Para ordenar a la Comisión de Trabajo y Relaciones Laborales del Senado de Puerto Rico a realizar una investigación exhaustiva sobre el examen práctico requerido para la obtención de la licencia de perito electricista, que incluya la forma en que se administra dicho examen, el tiempo provisto para completarlo y los lugares designados para su ofrecimiento; las notificaciones cursadas a los aspirantes en cuanto a los materiales y requisitos necesarios para realizar el examen; los criterios de evaluación y puntuación utilizados por los examinadores; la notificación de los resultados a los aspirantes; las medidas adoptadas por la Junta Examinadora de Peritos Electricistas para ofrecer un examen práctico en cumplimiento con la reglamentación vigente. La Comisión deberá investigar además las determinaciones de la Junta Examinadora, con especial atención a las minutas de las reuniones de los pasados cinco (5) años y el cumplimiento con el quorum necesario y, cualquier otra información que durante la investigación surja pertinente investigar.",
    "administracion": null,
-   "eventos": 11,
+   "eventos": 12,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-05-26"
+    "evento": "Vista Pública: Salón María Martínez de Pérez Almiroty",
+    "fecha": "2026-12-16"
    },
    "etapa": "aprobada_senado",
    "etapa_fecha": "2026-05-26",

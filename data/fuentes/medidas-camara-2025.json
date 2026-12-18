@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-17T10:57:37Z",
+ "consultado": "2026-12-18T10:58:48Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -23941,10 +23941,10 @@
    "radicada": "2026-07-16",
    "titulo": "Para añadir un nuevo Capítulo XXIV a la Ley 164-2009, según enmendada, conocida como “Ley General de Corporaciones”, a los fines de crear las Compañías de Responsabilidad Limitada Artística; establecer sus requisitos de organización, administración y protección de propiedad intelectual; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 5,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-08-17"
+    "evento": "Vista Pública: 6",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-08-17",

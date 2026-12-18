@@ -1,7 +1,7 @@
 {
  "fuente": "Oficina de la Contralora de Puerto Rico, Búsqueda de Informes de Auditoría / Investigaciones",
  "url": "https://iapconsulta.ocpr.gov.pr/",
- "consultado": "2026-12-17T11:04:21Z",
+ "consultado": "2026-12-18T11:29:20Z",
  "nota": "Cada informe de auditoría o de investigación que publica la OCPR, tal como lo muestra su búsqueda oficial: número, título, tipo, entidad, rama, fecha de publicación, periodo auditado y documento.",
  "inconsistencias": [
   {
@@ -74,6 +74,34 @@
   }
  ],
  "informes": [
+  {
+   "id": "7830777f-a72c-4ba7-a380-7d2e9e34110d",
+   "numero": "OC-27-50",
+   "titulo": "RESULTADOS DE UNA INVESTIGACIÓN-MUNICIPIO DE SAN LORENZO",
+   "tipo": "INVESTIGACIONES",
+   "entidad": "MUNICIPIO DE SAN LORENZO",
+   "rama": "MUNICIPIO",
+   "publicado": "2026-12-17",
+   "publicado_texto": "12/17/2026 12:00:00 AM",
+   "desde": "2021-01-01",
+   "hasta": "2023-12-31",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=7830777f-a72c-4ba7-a380-7d2e9e34110d&nombre=OC-27-50",
+   "primera_vez": "2026-12-18"
+  },
+  {
+   "id": "967cced1-4d66-4edd-afb7-dec683e251e5",
+   "numero": "OC-27-49",
+   "titulo": "INFORME DE INVESTIGACIÓN MUNICIPIO DE PEÑUELAS",
+   "tipo": "INVESTIGACIONES",
+   "entidad": "MUNICIPIO DE PEÑUELAS",
+   "rama": "MUNICIPIO",
+   "publicado": "2026-12-17",
+   "publicado_texto": "12/17/2026 12:00:00 AM",
+   "desde": "2025-01-01",
+   "hasta": "2025-05-31",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=967cced1-4d66-4edd-afb7-dec683e251e5&nombre=OC-27-49",
+   "primera_vez": "2026-12-18"
+  },
   {
    "id": "2473128f-4f6c-4ba8-a50d-5571d538c8ba",
    "numero": "OC-27-48",

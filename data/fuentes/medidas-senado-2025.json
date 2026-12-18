@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-17T10:57:13Z",
+ "consultado": "2026-12-18T10:57:58Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -51795,10 +51795,10 @@
    "radicada": "2026-01-29",
    "titulo": "Para ordenar a las Comisiones de Educación, Arte y Cultura; y de Familia, Mujer, Personas de la Tercera Edad y Población con Diversidad Funcional e Impedimentos del Senado de Puerto Rico, a realizar una investigación exhaustiva sobre los protocolos, procedimientos y medidas adoptadas por el Departamento de Educación para atender situaciones de maltrato, ausentismo escolar y condiciones inadecuadas de higiene, así como aquellos casos en los que se identifiquen patrones de conducta del menor o de su entorno familiar que representen un riesgo para su seguridad física o emocional o que menoscaben su capacidad para recibir una educación adecuada en el sistema público; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 10,
+   "eventos": 11,
    "ultimo_evento": {
     "evento": "Texto de Aprobación Final en Senado",
-    "fecha": "2026-04-30"
+    "fecha": "2026-11-16"
    },
    "etapa": "aprobada_senado",
    "etapa_fecha": "2026-02-02",

@@ -1,6 +1,6 @@
 {
  "fuente": "Oficina de la Contralora de Puerto Rico, Búsqueda de Informes de Auditoría / Investigaciones",
- "consultado": "2026-12-17T11:04:21Z",
+ "consultado": "2026-12-18T11:29:20Z",
  "nota": "PDF de cada informe publicado desde 2025-01-01, tal como lo publica la OCPR, con su huella SHA-256.",
  "documentos": [
   {
@@ -1621,6 +1621,28 @@
    "ruta": "contralor/oc-27-48.pdf",
    "sha256": "0cb86d572e35e4b9e1f37a7c1fa361101b83c44c5a9af566c3d915cdd2d7d905",
    "bytes": 2973326
+  },
+  {
+   "informe": "OC-27-49",
+   "id": "967cced1-4d66-4edd-afb7-dec683e251e5",
+   "entidad": "MUNICIPIO DE PEÑUELAS",
+   "publicado": "2026-12-17",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=967cced1-4d66-4edd-afb7-dec683e251e5&nombre=OC-27-49",
+   "archivo": "OC-27-49.pdf",
+   "ruta": "contralor/oc-27-49.pdf",
+   "sha256": "23a31b7eb3c0f6ff5cc33e2a183bfde3492cc965b3be7acb7144a87247679cac",
+   "bytes": 3087033
+  },
+  {
+   "informe": "OC-27-50",
+   "id": "7830777f-a72c-4ba7-a380-7d2e9e34110d",
+   "entidad": "MUNICIPIO DE SAN LORENZO",
+   "publicado": "2026-12-17",
+   "url": "https://iapconsulta.ocpr.gov.pr/OpenDoc.aspx?id=7830777f-a72c-4ba7-a380-7d2e9e34110d&nombre=OC-27-50",
+   "archivo": "OC-27-50.pdf",
+   "ruta": "contralor/oc-27-50.pdf",
+   "sha256": "243299b3b2cebc73ee9a6ebcc8a6132e744be62b708bd766d9e22d5ed8a1a5ed",
+   "bytes": 3121459
   }
  ]
 }

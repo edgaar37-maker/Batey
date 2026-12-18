@@ -64,3 +64,30 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 .hx-in .hxses:empty { display: none; }
 .hx-in .hxses + .hxrole { border-left: 1px solid var(--rule); }
 .hx-in [data-hxonmap] { display: none !important; }
+/* Alcaldías (aprobado por el dueño, 18 dic. 2026): la ficha de los alcaldes dentro de la pestaña, con un mapa
+   político de colores suaves (tinte del partido), el nombre del municipio y el alcalde al tocarlo */
+.elec-grid.gt-alc { display: block; }
+.gt-alc > .gtpane { max-width: none; border: 0; padding: 0; background: none; box-shadow: none; }
+.gt-alc { --alc: #18212E; --alc-rgb: 24,33,46; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gt-alc { --alc: #ECE8DE; --alc-rgb: 236,232,222; } }
+:root[data-theme="dark"] .gt-alc { --alc: #ECE8DE; --alc-rgb: 236,232,222; }
+.gt-alc .hx-in .hxtop { display: none; }
+.gt-alc .hxmapw { background: transparent; }
+.gt-alc .hxmap .hxsen { display: none; }
+.gt-alc .hxmap .hxm { fill-opacity: .16; stroke: rgba(var(--alc-rgb), .28); stroke-width: .7; }
+.gt-alc .hxmap .hxm:hover { filter: none; fill-opacity: .3; }
+.gt-alc .hxmap .hxm.sel { stroke: var(--alc); stroke-width: 2; }
+.gt-alc .hxlab text { fill: var(--alc); stroke: none; font-weight: 600; }
+.gt-alc .hxlab .mn { font-weight: 400; opacity: .8; }
+.gt-alc .hxzhint { position: static; background: none; padding: 6px 2px 0; }
+.hx-in .mybar { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.hx-in .mybar > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.hx-in .mybar .sw { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+/* en el teléfono, la ficha del municipio tocado va justo debajo del mapa */
+@media (max-width: 760px) {
+  .gt-alc .hx-main { display: flex; flex-direction: column; }
+  .gt-alc .hx-vis { display: contents; }
+  .gt-alc .hx-vis > * { order: 3; }
+  .gt-alc .hx-vis > .hxv-map { order: 1; }
+  .gt-alc .hx-side { order: 2; }
+}

@@ -707,7 +707,9 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     // Pestañas de Gobierno (decidido por el dueño, 16 dic. 2026): la casita es el Resumen (mapa de distritos
     // senatoriales y «Lo más reciente»); Ejecutivo, Senado, Cámara, Alcaldías y Leyes tienen cada una lo suyo.
     // El mapa de la pestaña Cámara muestra los 40 distritos representativos; las demás, los 8 senatoriales.
-    var gt = ELEC.gtab, withMap = gt === "res", hk = gt === "sen" ? "senate" : gt === "cam" ? "house" : "";
+    // Alcaldías (aprobado por el dueño, 18 dic. 2026): la ficha de los alcaldes dentro de la pestaña, con el mapa de
+    // los 78 municipios en colores suaves; los alcaldes solo están cargados para 2025–2029 (otro cuatrienio: la nota).
+    var gt = ELEC.gtab, withMap = gt === "res", hk = gt === "sen" ? "senate" : gt === "cam" ? "house" : gt === "alc" && D.mayors && ELEC.term === "2025" ? "mayors" : "";
     var seg = withMap ? '<div class="seg emode" role="group" aria-label="' + esc(tt("elecDistLbl")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("gt_sen")) + ' <small>8</small></button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("gt_cam")) + ' <small>40</small></button></div>' : "";
     var pane = gt === "eje" ? infographic() : hk ? '<div class="gtfull" id="gtfull" data-hxk="' + hk + '"></div>' : gt === "alc" ? '<div class="ig-chambers">' + mayorCard(ELEC.term) + '</div>' : "";
     var gte = document.getElementById("gterm"); if (gte) gte.innerHTML = termBar();

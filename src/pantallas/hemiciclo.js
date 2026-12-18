@@ -120,7 +120,7 @@
     function put(cx, cy, lines, fs, cls) { var y0 = cy - (lines.length - 1) * fs * 1.12 / 2 + fs * .35; return '<text x="' + cx.toFixed(1) + '" y="' + y0.toFixed(1) + '" font-size="' + fs.toFixed(2) + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + lines.map(function (l, q) { return '<tspan x="' + cx.toFixed(1) + '" dy="' + (q ? (fs * 1.12).toFixed(2) : 0) + '"' + (both && q ? ' class="mn"' : both ? ' class="mu"' : '') + '>' + esc(l) + '</tspan>'; }).join("") + '</text>'; }
     Array.prototype.forEach.call(svg.querySelectorAll("path.hxm"), function (p) {
       var bb = p.getBBox(), n = p.dataset.mu, cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, lines, mu = D.map.munis.filter(function (x) { return x.n === n; })[0];
-      if (H.kind === "mayors") { var r = MY.rows[n] || {}; lines = both ? [n].concat(hxWrap(r.m || "", Math.max(14, bb.width * .85), 2.6)) : H.lab === "mayor" ? hxWrap(r.m || n, Math.max(18, bb.width * .9), 3.4) : [n]; }
+      if (H.kind === "mayors") { var r = MY.rows[n] || {}; lines = both ? [n].concat(hxWrap(r.m || "", Math.max(14, bb.width * .85), 2.6)) : H.inline ? [n] : H.lab === "mayor" ? hxWrap(r.m || n, Math.max(18, bb.width * .9), 3.4) : [n]; }
       else if (H.kind === "house") {
         var ds = mu.h.map(function (x) { return x[0]; });
         if (both) { lines = [n]; ds.forEach(function (d) { var rp = hxMembersOfKey("house", d)[0]; lines.push(tt("hxDShort", { d: d }) + (rp ? " " + rp.name : "")); }); }

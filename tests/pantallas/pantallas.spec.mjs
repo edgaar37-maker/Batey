@@ -98,6 +98,17 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#gtfull .hx")).toBeVisible();
   });
 
+  test("Pestaña Alcaldías: mapa de los 78 municipios dentro de la pestaña", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/alcaldias");
+    await expect(page.locator("#gtfull .hx .mybar")).toContainText("PPD");
+    await expect(page.locator("#gtfull .hxmap path.hxm")).toHaveCount(78);
+    await expect(page.locator("#gtfull .hxlab text").first()).toBeVisible();
+    await expect(page.locator('#gtfull [data-hxview="map"]')).toBeHidden();
+    // tocar un municipio muestra su alcalde
+    await page.locator('#gtfull path.hxm[data-mu="Ponce"]').click({ force: true });
+    await expect(page.locator("#gtfull #hxdet")).toContainText("Marlese Sifre");
+  });
+
   test("Otro cuatrienio", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
     await page.locator("#gterm [data-tdd]").click();

@@ -60,7 +60,7 @@
     var c = H.el.querySelector(".hxcount"); if (c) c.textContent = f ? tt("hxHits", { n: shown }) : "";
   }
   function hxSetView(v) {
-    var H = HX; if (v === "map" && (!hxMapOk(H.kind) || H.inline)) return; H.view = v;
+    var H = HX; if (v === "map" && (!hxMapOk(H.kind) || (H.inline && H.kind !== "mayors"))) return; H.view = v;
     H.el.querySelector(".hx-main").classList.toggle("v-map", v === "map");
     H.el.querySelector(".hx-main").classList.toggle("v-cal", v === "cal");
     if (v === "cal") hxCalRender();
@@ -73,7 +73,9 @@
   var L = kind === "mayors" ? [["munis", "munisBtnS"]] : [["rules", "rulesBtn"], ["seats", "seatsBtnS"], ["munis", "munisBtnS"]];
   return '<p class="hxrules">' + L.map(function (x) { return '<button type="button" class="lnk" data-hxrules="' + x[0] + '">' + esc(tt(x[1])) + '</button>'; }).join('<span aria-hidden="true">·</span>') + '</p>';
 }
-// opts.inline: la ficha completa del cuerpo se dibuja dentro de ese contenedor (pestañas Senado y Cámara de Gobierno),
+// Conteo de alcaldes por partido: en la pestaña Alcaldías va arriba, donde el Senado y la Cámara llevan el círculo de sesión.
+function myBar(d) { var c = {}; d.items.forEach(function (it) { c[it.party] = (c[it.party] || 0) + 1; }); return '<span class="mybar">' + Object.keys(c).map(function (p) { return '<span><i class="sw" style="background:' + pcol(p) + '"></i>' + esc(p) + ' <b>' + c[p] + '</b></span>'; }).join('') + '</span>'; }
+// opts.inline: la ficha completa del cuerpo se dibuja dentro de ese contenedor (pestañas Senado, Cámara y Alcaldías de Gobierno),
 // sin fondo, sin botón de cerrar y sin bloquear la página; si se abre otra ventana encima, al cerrarla vuelve a su lugar.
 function openHx(kind, from, opts) {
     closeHx(true, true);
@@ -113,7 +115,7 @@ function openHx(kind, from, opts) {
     if (kind === "mayors") side = '<div class="hxbox" id="hxdet"></div><div class="hxbox">' + findH + '</div>' + '<div class="hxbox hxsrcbox">' + srcH + '</div>';
     else { side = ''; sum = '<div class="hxsum">' + hxBodySummary() + '</div>'; tail = '<div class="hxhow hxfind">' + findH + '</div><div class="hxhow hxsrcbox">' + srcH + srcNotes.join("") + '</div>'; }
     var el = document.createElement("div"); el.className = "hx" + (inl ? " hx-in" : ""); if (inl) { el.setAttribute("role", "region"); } else { el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); } el.setAttribute("aria-label", d.title);
-    el.innerHTML = '<div class="hx-bg" data-hxclose></div><div class="hx-card"><div class="hx-h">' + (inl ? '<div class="hxses">' + (ELEC.term === CAL_TERM ? sessDot(kind) : '') + '</div>' : '<div><p class="eyebrow">' + esc(tt(kind === "mayors" ? "hxEyebrowMy" : "hxEyebrow")) + '</p><h3>' + esc(d.title) + '</h3></div>') + '<p class="hxrole">' + esc(tt(kind === "mayors" ? "roleMy" : kind === "senate" ? "roleSen" : "roleHou")) + '</p><button type="button" class="btn hx-x" data-hxclose aria-label="' + esc(tt("hxClose")) + '">' + esc(tt("hxClose")) + ' &times;</button></div><div class="hx-main' + (kind === "mayors" ? '' : ' nodet') + '"><div class="hx-vis"><div class="hxtop">' + views + (tools ? '<span class="hxmaponly">' + tools + '</span>' : '') + '</div>' + (kind === "mayors" || inl ? '' : '<div class="hxqtop">' + qH + '</div>') + hemi + mapv + '<div class="hxv hxv-cal"></div>' + sum + dleg + more + tail + '</div><aside class="hx-side">' + side + '</aside></div></div>';
+    el.innerHTML = '<div class="hx-bg" data-hxclose></div><div class="hx-card"><div class="hx-h">' + (inl ? '<div class="hxses">' + (kind === "mayors" ? myBar(d) : ELEC.term === CAL_TERM ? sessDot(kind) : '') + '</div>' : '<div><p class="eyebrow">' + esc(tt(kind === "mayors" ? "hxEyebrowMy" : "hxEyebrow")) + '</p><h3>' + esc(d.title) + '</h3></div>') + '<p class="hxrole">' + esc(tt(kind === "mayors" ? "roleMy" : kind === "senate" ? "roleSen" : "roleHou")) + '</p><button type="button" class="btn hx-x" data-hxclose aria-label="' + esc(tt("hxClose")) + '">' + esc(tt("hxClose")) + ' &times;</button></div><div class="hx-main' + (kind === "mayors" ? '' : ' nodet') + '"><div class="hx-vis"><div class="hxtop">' + views + (tools ? '<span class="hxmaponly">' + tools + '</span>' : '') + '</div>' + (kind === "mayors" || inl ? '' : '<div class="hxqtop">' + qH + '</div>') + hemi + mapv + '<div class="hxv hxv-cal"></div>' + sum + dleg + more + tail + '</div><aside class="hx-side">' + side + '</aside></div></div>';
     if (inl) { inl.innerHTML = ""; inl.appendChild(el); } else document.body.appendChild(el);
     HX.el = el;
     (function () {

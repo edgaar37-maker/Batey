@@ -1,6 +1,6 @@
 {
  "fuente": "Junta de Supervisión y Administración Financiera para Puerto Rico, biblioteca de documentos",
- "consultado": "2026-12-17T11:04:27Z",
+ "consultado": "2026-12-18T11:29:51Z",
  "nota": "Copia exacta de cada archivo de la biblioteca de la Junta (Google Drive o docs.oversightboard.pr.gov), con su huella SHA-256. «fuente» es el enlace que publica la Junta; «url», la descarga directa. «sin_copia»: enlaces que no dieron un archivo (se enlaza el original).",
  "sin_copia": [
   "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/2022-33462_3185.docx",
@@ -109475,6 +109475,17 @@
    "ruta": "jsf/biblioteca/1pQmXno57BwLKX9Cn2tfPng1Hg6fRyA7m.pdf",
    "sha256": "a6f0742ce3fbee64b2390687ef98783e8933a776d1eb9e5abf12b8e23e08d98f",
    "bytes": 4608211
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "14ywOOPgo577HHnmpL1_KontxBz4p07ni",
+   "fecha": "2026-12-11",
+   "fuente": "https://drive.google.com/file/d/14ywOOPgo577HHnmpL1_KontxBz4p07ni/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=14ywOOPgo577HHnmpL1_KontxBz4p07ni&export=download&confirm=t",
+   "archivo": "FOMB - Letter - AAFAF - Section 207 - Municipality of Villalba - PRASA Payment Plan - December 11, 2026.pdf",
+   "ruta": "jsf/biblioteca/14ywOOPgo577HHnmpL1_KontxBz4p07ni.pdf",
+   "sha256": "8cc23c67c49b9d256d7ee709ca16d4882b5485099954cd2d6e050a5732291137",
+   "bytes": 398996
   },
   {
    "lista": "biblioteca",

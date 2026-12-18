@@ -1318,8 +1318,8 @@
    "propuesta": null,
    "frecuencia": "Anual",
    "ultimo_periodo": null,
-   "ultima_subida": null,
-   "archivos": 0,
+   "ultima_subida": "2026-12-07",
+   "archivos": 1,
    "formatos": "",
    "url": "https://www.estadisticas.pr.gov/productos/clientes-activos-de-la-autoridad-de-acueductos-y-alcantarillados",
    "externos": [
@@ -12931,7 +12931,7 @@
    "frecuencia": "Sin indicar",
    "ultimo_periodo": null,
    "ultima_subida": "2025-12-03",
-   "archivos": 11,
+   "archivos": 13,
    "formatos": "pdf:11",
    "url": "https://www.estadisticas.pr.gov/productos/informe-de-desarrollo-humano-para-puerto-rico",
    "externos": [
@@ -13435,8 +13435,8 @@
    "propuesta": null,
    "frecuencia": "Sin indicar",
    "ultimo_periodo": null,
-   "ultima_subida": null,
-   "archivos": 0,
+   "ultima_subida": "2026-12-17",
+   "archivos": 1,
    "formatos": "",
    "url": "https://www.estadisticas.pr.gov/productos/plan-estrategico-para-el-control-del-asma-espanol-e-ingles",
    "externos": [

@@ -2,8 +2,8 @@
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico",
  "listado": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-10T11:57:54.638Z",
- "total": 434,
+ "consultado": "2026-12-19T10:47:47.519Z",
+ "total": 438,
  "nota": "Fechas en formato ISO (AAAA-MM-DD) convertidas del formato MM/DD/AAAA de SUTRA. Se restituyó la palabra inicial «Para» de cada título.",
  "leyes": [
   {
@@ -5213,6 +5213,54 @@
    "tema": null,
    "subtema": null,
    "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161970"
+  },
+  {
+   "ley": "250-2026",
+   "medida": "P. del S. 1130",
+   "medida_sutra": "PS1130",
+   "camara_origen": "senate",
+   "firma": "2026-12-15",
+   "efectividad": "2026-12-15",
+   "titulo": "Para enmendar las Artículos 3, 4 y 19 de la Ley 114-2001, según enmendada, conocida coma \"Ley de la Corporación Pública para la Supervisión y Segura de Cooperativas de Puerto Rico\", a las fines de autorizar la publicación de las ordenes finales de destitución o inhabilitación emitidas par la Corporación; crear el \"Registro de Personas Destituidas o Inhabilitadas para Funciones de Dirección o Administración en Cooperativas\"; autorizar a la Corporación Pública para la Supervisión y Segura de Cooperativas de Puerto Rico (COSSEC) a expedir certificaciones sabre el estatus de elegibilidad de personas para ocupar cargos directivos o ejecutivos en cooperativas; disponer las facultades reglamentarias necesarias; enmendar el Articulo 5.27 de la Ley 255-2002, según enmendada, conocida coma \"Ley de Sociedades Cooperativas de Ahorro y Crédito de 2002\", a las fines de disponer que toda determinación final de separación o inhabilidad sea inscrita en el Registro creado mediante esta Ley; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/160679"
+  },
+  {
+   "ley": "251-2026",
+   "medida": "P. del S. 1222",
+   "medida_sutra": "PS1222",
+   "camara_origen": "senate",
+   "firma": "2026-12-15",
+   "efectividad": "2026-12-15",
+   "titulo": "Para enmendar las Artículos 5.09 y10.01 de la Ley 255-2002, según enmendada, conocida coma \"Ley de Sociedades Cooperativas de Ahorro y Crédito de 2002\", con el propósito de eliminar el uso de lenguaje sexista y promover la igualdad de genera; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/161110"
+  },
+  {
+   "ley": "252-2026",
+   "medida": "P. del S. 196",
+   "medida_sutra": "PS0196",
+   "camara_origen": "senate",
+   "firma": "2026-12-15",
+   "efectividad": "2026-12-15",
+   "titulo": "Para añadir un nuevo Artículo 11.05 a la Ley 85-2018, según enmendada, conocida coma \"Ley de Reforma Educativa de Puerto Rico\", a los fines de disponer para la creación de un denominado \"Programa de Alianzas Universitarias\", el cual tendrá el propósito de autorizar al Secretario del Departamento de Educación a suscribir los convenios o acuerdos de colaboración que sean necesarios con la Universidad de Puerto Rico, para que esta, a través de sus estudiantes y profesores de las distintas facultades de Educación de los recintos del sistema, brinde labores de mentoría, tutorías y apoyo a estudiantes y al personal docente y no docente, en tareas relacionadas a la atención y ofrecimiento de servicios suplementarios a la población estudiantil, en las distintas escuelas del sistema público de enseñanza, en aras de asegurar la obtención de ayuda remediativa a los alumnos que presenten rezago académico, siempre que dichos costos comparen razonablemente con los precios corrientes en el mercado y que, en efecto, puedan ser provistos por la referida institución universitaria; derogar la Ley 47-2019, conocida como \"Ley de Apoyo a Estudiantes de Escuelas Públicas del Gobierno de Puerto Rico\"; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/152834"
+  },
+  {
+   "ley": "253-2026",
+   "medida": "P. del S. 630",
+   "medida_sutra": "PS0630",
+   "camara_origen": "senate",
+   "firma": "2026-12-16",
+   "efectividad": "2026-12-16",
+   "titulo": "Para enmendar el Artículo 2.004 de la Ley 107-2020, según enmendada, conocida como \"Código Municipal de Puerto Rico\", a los fines de extender el termino de los nombramientos interinos de Directores de Unidades Administrativas hasta un máximo de ciento ochenta (180) días; y para otros fines relacionados.",
+   "tema": "MUNICIPIOS",
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/155882"
   }
  ]
 }

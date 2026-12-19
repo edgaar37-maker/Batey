@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-18",
+ "consultado": "2026-12-19",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -3598,6 +3598,16 @@
    "producto": "comercio-externo-de-bienes-de-puerto-rico",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2578163e3405a09806aa85_IE-ComercioExterno-2026-10.pdf",
+   "archivo": "IE-ComercioExterno-2026-10.pdf",
+   "ruta": "estadisticas/comercio-externo-de-bienes-de-puerto-rico/ie-comercioexterno-2026-10.pdf",
+   "sha256": "a667c98f9e8eae9d225e6f5f8c3fd536645924b49c7415c0fae61c53632ed95d",
+   "bytes": 495534
+  },
+  {
+   "producto": "comercio-externo-de-bienes-de-puerto-rico",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6973775fb50383cecb0d534b_IE_201212_ComercioExterno.pdf",
    "archivo": "IE_201212_ComercioExterno.pdf",
    "ruta": "estadisticas/comercio-externo-de-bienes-de-puerto-rico/ie_201212_comercioexterno.pdf",
@@ -6818,6 +6828,16 @@
    "producto": "datos-estadisticos-mensuales",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b25447477e1f23d45616691_CFSE-2026-10.zip",
+   "archivo": "CFSE-2026-10.zip",
+   "ruta": "estadisticas/datos-estadisticos-mensuales/cfse-2026-10.zip",
+   "sha256": "1c8a7bebe6d8c31ea8a9de88edf36d659bc9539e7782cf4866ceae5a821ca9a0",
+   "bytes": 7262425
+  },
+  {
+   "producto": "datos-estadisticos-mensuales",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/699613c41b0ac059bcdc171f_CFSE_201908.zip",
    "archivo": "CFSE_201908.zip",
    "ruta": "estadisticas/datos-estadisticos-mensuales/cfse_201908.zip",
@@ -9595,6 +9615,16 @@
    "bytes": 4266611
   },
   {
+   "producto": "empleo-asalariado-no-agricola-de-puerto-rico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2576cb4bbb98113251ec17_DTRH-EmpleoAsalariadoNoAgricola-2026-11.zip",
+   "archivo": "DTRH-EmpleoAsalariadoNoAgricola-2026-11.zip",
+   "ruta": "estadisticas/empleo-asalariado-no-agricola-de-puerto-rico/dtrh-empleoasalariadonoagricola-2026-11.zip",
+   "sha256": "1169133707de1e7fd9c10772b918fd8359c4fcc6aab003d1df8bf4e7ab24bc7f",
+   "bytes": 4181840
+  },
+  {
    "producto": "empleo-y-desempleo-en-los-jovenes",
    "fecha": null,
    "tipo": "estadistica",
@@ -10513,6 +10543,16 @@
    "ruta": "estadisticas/empleo-y-desempleo-waal0/dtrh-empleodesempleo-2026-10.zip",
    "sha256": "bbef00fcbe795df34c3735ce871578177c5b14497c498fd5050742292599a2fb",
    "bytes": 470913
+  },
+  {
+   "producto": "empleo-y-desempleo-waal0",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2577aa6313cf703d624c99_DTRH-EmpleoDesempleo-2026-11.zip",
+   "archivo": "DTRH-EmpleoDesempleo-2026-11.zip",
+   "ruta": "estadisticas/empleo-y-desempleo-waal0/dtrh-empleodesempleo-2026-11.zip",
+   "sha256": "154301d1fd1d9e26127f5cdf38a0ef1d35cce36192dba94ce0547db08630c961",
+   "bytes": 652145
   },
   {
    "producto": "empleo-y-desempleo-waal0",
@@ -48353,6 +48393,26 @@
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-16.pdf",
    "sha256": "4c5bc72447b31c69918282d3c3906a8301cb09dcda93797fb1e2d6865af59c35",
    "bytes": 169067
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b25436508a0db47db9eb705_DACO-PrecioMayoristas-2026-12-17.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-17.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-17.pdf",
+   "sha256": "a8a25ad925296d7813b019fb21559e923ebefdf25ccdb45d293be99efa6cb733",
+   "bytes": 169223
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b25439399a60f3908c7d61a_DACO-PrecioMayoristas-2026-12-18.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-18.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-18.pdf",
+   "sha256": "ac7c68da6202ceb9e8e06373d1af3e5406e82c0825efca007a259d975d2c136b",
+   "bytes": 171368
   },
   {
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",

@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-18T10:57:58Z",
+ "consultado": "2026-12-19T10:49:03Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -35256,16 +35256,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/161110",
    "radicada": "2026-05-05",
-   "titulo": "Para enmendar los artículos 5.09 y 10.01 de la Ley 255-2002, según enmendada, conocida como “Ley de Sociedades Cooperativas de Ahorro y Crédito de 2002”, con el propósito de eliminar el uso de lenguaje sexista y promover la igualdad de género; y para otros fines relacionados. Por Petición:",
+   "titulo": "Para enmendar las Artículos 5.09 y10.01 de la Ley 255-2002, según enmendada, conocida coma \"Ley de Sociedades Cooperativas de Ahorro y Crédito de 2002\", con el propósito de eliminar el uso de lenguaje sexista y promover la igualdad de genera; y para otros fines relacionados. Por Petición:",
    "administracion": null,
    "eventos": 21,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-15",
+   "ley": "251-2026",
    "veto": null,
    "autores": [
     {
@@ -43215,16 +43215,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/160679",
    "radicada": "2026-03-10",
-   "titulo": "Para enmendar los artículos 3, 4 y 19 de la Ley 114-2001, según enmendada, conocida como la “Ley de la Corporación Pública para la Supervisión y Seguro de Cooperativas de Puerto Rico”, a los fines de autorizar la publicación de las órdenes finales de destitución o inhabilitación emitidas por la Corporación; crear el “Registro de Personas Destituidas o Inhabilitadas para Funciones de Dirección o Administración en Cooperativas”; autorizar a la Corporación Pública para la Supervisión y Seguro de Cooperativas de Puerto Rico (COSSEC) a expedir certificaciones sobre el estatus de elegibilidad de personas para ocupar cargos directivos o ejecutivos en cooperativas; disponer las facultades reglamentarias necesarias; enmendar el Artículo 5.27 de la Ley 255-2002, según enmendada, conocida como la “Ley de Sociedades Cooperativas de Ahorro y Crédito de Puerto Rico”, a los fines de disponer que toda determinación final de separación o inhabilidad sea inscrita en el Registro creado mediante esta Ley; y para otros fines relacionados. Por Petición: de la Corporación Pública para la Supervisión y Seguro de Cooperativas de Puerto Rico",
+   "titulo": "Para enmendar las Artículos 3, 4 y 19 de la Ley 114-2001, según enmendada, conocida coma \"Ley de la Corporación Pública para la Supervisión y Segura de Cooperativas de Puerto Rico\", a las fines de autorizar la publicación de las ordenes finales de destitución o inhabilitación emitidas par la Corporación; crear el \"Registro de Personas Destituidas o Inhabilitadas para Funciones de Dirección o Administración en Cooperativas\"; autorizar a la Corporación Pública para la Supervisión y Segura de Cooperativas de Puerto Rico (COSSEC) a expedir certificaciones sabre el estatus de elegibilidad de personas para ocupar cargos directivos o ejecutivos en cooperativas; disponer las facultades reglamentarias necesarias; enmendar el Articulo 5.27 de la Ley 255-2002, según enmendada, conocida coma \"Ley de Sociedades Cooperativas de Ahorro y Crédito de 2002\", a las fines de disponer que toda determinación final de separación o inhabilidad sea inscrita en el Registro creado mediante esta Ley; y para otros fines relacionados. Por Petición: de la Corporación Pública para la Supervisión y Seguro de Cooperativas de Puerto Rico",
    "administracion": null,
    "eventos": 24,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-15",
+   "ley": "250-2026",
    "veto": null,
    "autores": [
     {
@@ -81864,10 +81864,10 @@
    "radicada": "2025-08-15",
    "titulo": "Para ordenar a las Comisiones de Turismo, Recursos Naturales y Ambientales; y de Planificación, Permisos, Infraestructura y Urbanismo a realizar una investigación exhaustiva sobre la crisis de suministro de agua potable en los municipios de Aguadilla, Aguada, Moca y Rincón, relacionada con la toma de agua del Río Culebrinas, e identificar soluciones permanentes para garantizar el acceso al servicio en igualdad de condiciones con los demás municipios de la Isla; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 12,
+   "eventos": 13,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-05-21"
+    "evento": "Texto de Aprobación Final en Senado",
+    "fecha": "2026-11-17"
    },
    "etapa": "aprobada_senado",
    "etapa_fecha": "2026-05-21",
@@ -90567,16 +90567,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/155882",
    "radicada": "2025-05-12",
-   "titulo": "Para enmendar el Artículo 2.004 de la Ley 107-2020, según enmendada, conocida como “Código Municipal de Puerto Rico” a los fines de extender el término de los nombramientos interinos de Directores de Unidades Administrativas hasta un máximo de ciento ochenta (180) días.; y para otros fines relacionados.",
+   "titulo": "Para enmendar el Artículo 2.004 de la Ley 107-2020, según enmendada, conocida como \"Código Municipal de Puerto Rico\", a los fines de extender el termino de los nombramientos interinos de Directores de Unidades Administrativas hasta un máximo de ciento ochenta (180) días; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 24,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-16",
+   "ley": "253-2026",
    "veto": null,
    "autores": [
     {
@@ -106204,7 +106204,7 @@
    "eventos": 21,
    "ultimo_evento": {
     "evento": "Texto de Aprobación Final en Senado",
-    "fecha": "2026-10-14"
+    "fecha": "2026-11-17"
    },
    "etapa": "aprobada_senado",
    "etapa_fecha": "2025-10-14",
@@ -123821,16 +123821,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/152834",
    "radicada": "2025-01-08",
-   "titulo": "Para añadir un nuevo Articulo 11.05 en la Ley 85-2018, según enmendada, conocida como \"Ley de Reforma Educativa de Puerto Rico\", a los fines de disponer para la creación de un denominado \"Programa de Alianzas Universitarias\", el cual tendrá el propósito de autorizar al Secretario del Departamento de Educación a suscribir cualesquiera convenios o acuerdos de colaboración que sean necesarios con la Universidad de Puerto Rico, para que esta última, a través de sus estudiantes y profesores de las distintas facultades de Educación de los recintos del sistema, le brinde labores de mentoria, tutorias y apoyo a estudiantes y al personal docente y no docente, en tareas relacionadas a la atención y ofrecimiento de servicios suplementarios a la población estudiantil, en las distintas escuelas del sistema público de enseñanza, en aras de asegurar la obtención de ayuda remediativa a los alumnos que presenten rezago académico, siempre que dichos costos comparen razonablemente con los precios corrientes en el mercado y que, en efecto, puedan ser provistos por la referida institución universitaria; derogar Ia Ley 47-2019, conocida como \"Ley de Apoyo a Estudiantes de Escuelas Públicas del Gobierno de Puerto Rico\"; y para otros fines relacionados.",
+   "titulo": "Para añadir un nuevo Artículo 11.05 a la Ley 85-2018, según enmendada, conocida coma \"Ley de Reforma Educativa de Puerto Rico\", a los fines de disponer para la creación de un denominado \"Programa de Alianzas Universitarias\", el cual tendrá el propósito de autorizar al Secretario del Departamento de Educación a suscribir los convenios o acuerdos de colaboración que sean necesarios con la Universidad de Puerto Rico, para que esta, a través de sus estudiantes y profesores de las distintas facultades de Educación de los recintos del sistema, brinde labores de mentoría, tutorías y apoyo a estudiantes y al personal docente y no docente, en tareas relacionadas a la atención y ofrecimiento de servicios suplementarios a la población estudiantil, en las distintas escuelas del sistema público de enseñanza, en aras de asegurar la obtención de ayuda remediativa a los alumnos que presenten rezago académico, siempre que dichos costos comparen razonablemente con los precios corrientes en el mercado y que, en efecto, puedan ser provistos por la referida institución universitaria; derogar la Ley 47-2019, conocida como \"Ley de Apoyo a Estudiantes de Escuelas Públicas del Gobierno de Puerto Rico\"; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 25,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-15",
+   "ley": "252-2026",
    "veto": null,
    "autores": [
     {
@@ -125924,10 +125924,10 @@
    "radicada": "2025-01-02",
    "titulo": "Para ordenar a la Comisión de Turismo, Recursos Naturales y Ambientales del Senado de Puerto Rico realizar una investigación sobre la expansión y operación del vertedero del Municipio Autónomo de Carolina, el proceso de otorgación de los permisos para la expansión; además de los posibles efectos ambientales causados y que se continúan causando, incluyendo pero sin limitarse a los acuíferos, recursos naturales y arqueológicos, así como la flora y fauna de la región, los efectos que esta contaminación puede causar a las vidas de los ciudadanos de la región; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 24,
+   "eventos": 25,
    "ultimo_evento": {
     "evento": "Texto de Aprobación Final en Senado",
-    "fecha": "2026-08-17"
+    "fecha": "2026-11-17"
    },
    "etapa": "aprobada_senado",
    "etapa_fecha": "2025-01-30",

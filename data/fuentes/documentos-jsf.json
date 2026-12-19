@@ -1,6 +1,6 @@
 {
  "fuente": "Junta de Supervisión y Administración Financiera para Puerto Rico, biblioteca de documentos",
- "consultado": "2026-12-18T11:29:51Z",
+ "consultado": "2026-12-19T11:16:38Z",
  "nota": "Copia exacta de cada archivo de la biblioteca de la Junta (Google Drive o docs.oversightboard.pr.gov), con su huella SHA-256. «fuente» es el enlace que publica la Junta; «url», la descarga directa. «sin_copia»: enlaces que no dieron un archivo (se enlaza el original).",
  "sin_copia": [
   "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/2022-33462_3185.docx",
@@ -104737,6 +104737,17 @@
   },
   {
    "lista": "biblioteca",
+   "registro": "1-pABZiT2JxgLVm00WfNtfDxKFzBquBLw",
+   "fecha": "2026-06-10",
+   "fuente": "https://drive.google.com/file/d/1-pABZiT2JxgLVm00WfNtfDxKFzBquBLw/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1-pABZiT2JxgLVm00WfNtfDxKFzBquBLw&export=download&confirm=t",
+   "archivo": "JSAF - Carta - OGP - Varios planteamientos presupuestarios para aumentos presupuestarios - 06-05-2026 - 10 de junio de 2026.pdf",
+   "ruta": "jsf/biblioteca/1-pABZiT2JxgLVm00WfNtfDxKFzBquBLw.pdf",
+   "sha256": "8dd30fb96553b2cf9b37dd0fea8d904b4273b7f683fb85c9e8d07c038c27a60d",
+   "bytes": 209630
+  },
+  {
+   "lista": "biblioteca",
    "registro": "16jeGtdCVrcAxygSZo6xjsqXtRQgWO-LM",
    "fecha": "2026-06-10",
    "fuente": "https://drive.google.com/file/d/16jeGtdCVrcAxygSZo6xjsqXtRQgWO-LM/view?usp=sharing",
@@ -104811,6 +104822,17 @@
    "ruta": "jsf/biblioteca/1jbaF6MdDzb060WWRuG2WLeS-Cs1Kmncf.pdf",
    "sha256": "75c6870078274698437769b98b788bdb92f7a239f4993da5a236bcf19fd81679",
    "bytes": 418124
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1oLAc4OlV-UpX8EjSN9OiC3UIPaj9pjWK",
+   "fecha": "2026-06-10",
+   "fuente": "https://drive.google.com/file/d/1oLAc4OlV-UpX8EjSN9OiC3UIPaj9pjWK/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1oLAc4OlV-UpX8EjSN9OiC3UIPaj9pjWK&export=download&confirm=t",
+   "archivo": "JSAF - Carta - OGP - Planteamientos presupuestarios  06-05-2026 - 10 de junio de 2026.pdf",
+   "ruta": "jsf/biblioteca/1oLAc4OlV-UpX8EjSN9OiC3UIPaj9pjWK.pdf",
+   "sha256": "7c3c81bb8c8d4d8e9a6acb87e3dc99ebd081323b3573a3088e63e76425dbf915",
+   "bytes": 535074
   },
   {
    "lista": "biblioteca",
@@ -108683,6 +108705,17 @@
    "ruta": "jsf/biblioteca/1MI-l-ZjrUMDyyVmUUt4lqxjokzj-ayaB.pdf",
    "sha256": "d8edd0a33073ad1655438bed7c5949ae0638fcab529a2801f8d6616394c4a245",
    "bytes": 974135
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1R9mOVsDZ9VnpuZ8Uc1SynYZbI2XkDdpB",
+   "fecha": "2026-10-22",
+   "fuente": "https://drive.google.com/file/d/1R9mOVsDZ9VnpuZ8Uc1SynYZbI2XkDdpB/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1R9mOVsDZ9VnpuZ8Uc1SynYZbI2XkDdpB&export=download&confirm=t",
+   "archivo": "JSAF - Carta - OGP - Varios planteamientos presupuestarios - 10-19-2026 - 22 de octubre de 2026.pdf",
+   "ruta": "jsf/biblioteca/1R9mOVsDZ9VnpuZ8Uc1SynYZbI2XkDdpB.pdf",
+   "sha256": "64592a0b2946f416a003b915ffc460eed7da5a0067dd3ee08e0806f291f85b59",
+   "bytes": 344641
   },
   {
    "lista": "biblioteca",

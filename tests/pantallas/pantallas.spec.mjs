@@ -17,9 +17,25 @@ test.describe("Pestañas", () => {
     await expect(page.locator("#lawentry")).toBeHidden();
     await page.locator('[data-gtab="eje"]').click();
     await expect(page).toHaveURL(/#gobierno\/ejecutivo$/);
-    await expect(page.locator(".hxbtn[data-gov]")).toBeVisible();
-    await expect(page.locator(".hxbtn[data-rc]")).toBeVisible();
+    // Ejecutivo (aprobado por el dueño, 21 dic. 2026): dos pestañas, Gobernación y Comisionado residente
+    await expect(page.locator('.ej [data-ejsub="gob"]')).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".ej-card .ej-nm")).toContainText("González Colón");
+    await expect(page.locator(".ej-card .srci")).toBeVisible();
+    await expect(page.locator(".ej-tiles a")).toHaveCount(4);
+    await expect(page.locator(".ej-ex [data-gov]").first()).toBeVisible();
     await expect(page.locator("#elec .emap")).toHaveCount(0);
+    await page.locator('.ej [data-ejsub="rc"]').click();
+    await expect(page).toHaveURL(/#gobierno\/ejecutivo\/comisionado$/);
+    await expect(page.locator(".ej-card .ej-nm")).toContainText("Hernández Rivera");
+    // Sin R2 (las pruebas no tienen red), la foto cae en las iniciales
+    await expect(page.locator(".ej-card .ej-ph .ini")).toBeVisible();
+    await expect(page.locator(".ej-feed .nov-it").first()).toBeVisible();
+    await expect(page.locator("#ejCom")).toContainText("Committee on");
+    await page.locator(".ej-card .ej-id").click();
+    await expect(page).toHaveURL(/#gobierno\/comisionado\/2025\/pablo-jose-hernandez-rivera$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#gobierno\/ejecutivo\/comisionado$/);
+    await expect(page.locator('.ej [data-ejsub="rc"]')).toHaveAttribute("aria-selected", "true");
     // Senado y Cámara: la ficha completa del cuerpo dentro de la pestaña, sin el mapa de Resumen
     await page.locator('[data-gtab="sen"]').click();
     await expect(page.locator("#gtfull .hx .hx-h .insess")).toBeVisible();

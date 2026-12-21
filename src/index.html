@@ -439,6 +439,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 /*@incluir pantallas/buscar.css*/
 /*@incluir pantallas/novedades.css*/
 /*@incluir pantallas/gobierno-pestanas.css*/
+/*@incluir pantallas/ejecutivo.css*/
 </style>
 
 <nav class="tabbar" aria-label="Sections">
@@ -649,24 +650,10 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       (x.original ? '<a class="btn sm" href="' + esc(x.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a>' : '') +
       (window.BateyConversaciones ? '<button type="button" class="btn sm" data-btorder="' + x.id + '">' + esc(tt("lawsTalk")) + '</button>' : '');
   }
-  function infographic() {
-    var y = ELEC.term, e = +y + 4, ts = y + "-01-02", te = e + "-01-02", g0 = govOfTerm(y), sl = legById["senate-" + y], hl = legById["house-" + y];
-    var govs = allGovs().filter(function (g) { return g.start < te && (!g.end || g.end > ts); }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
-    var h = '<div class="igcard igtop" id="infog"><div class="ig-head"><div></div>';
-    h += '<div class="ig-rows"><div class="ig-gov"><div class="ig-gl">' + (govs.length === 1 && (y === "2025" || EO_GOVS.indexOf(govs[0].id) >= 0) ? '<button type="button" class="hxbtn" data-gov="' + govs[0].id + '" aria-haspopup="dialog">' + esc(tt("igGov")) + '<span aria-hidden="true">&#10530;</span></button>' : esc(tt(govs.length > 1 ? "igGovs" : "igGov"))) + '</div><ul>' + (govs.length ? govs.map(function (g) {
-      return '<li><i class="sw" style="background:' + pcol(g.party) + '"></i>' + (govs.length > 1 && EO_GOVS.indexOf(g.id) >= 0 ? '<button type="button" class="hxbtn iggb" data-gov="' + g.id + '" aria-haspopup="dialog"><b>' + esc(gname(g)) + '</b><span aria-hidden="true">&#10530;</span></button>' : '<b>' + esc(gname(g)) + '</b>') + (govs.length > 1 ? ' <small>' + esc(g.party) + ' · ' + fmtDate(g.start) + tt("rangeTo") + (g.end ? fmtDate(g.end) : tt("present")) + '</small>' : '') + '</li>';
-    }).join("") : '<li class="note">' + esc(tt("igNoGov")) + '</li>') + '</ul></div>';
-    // Comisionado residente: botón a su ficha (RCF) en todos los cuatrienios; si hubo más de uno, cada nombre lleva a la suya
-    var rts = y + "-01-03", rcs = (D.commissioners || []).filter(function (r) { return r.start < te && (!r.end || r.end > rts); });
-    if (rcs.length) h += '<div class="ig-gov ig-rc"><div class="ig-gl">' + (rcs.length === 1 ? '<button type="button" class="hxbtn" data-rc="' + rcs[0].id + '" aria-haspopup="dialog">' + esc(tt("igRC")) + '<span aria-hidden="true">&#10530;</span></button>' : esc(tt("igRCs"))) + '</div><ul>' + rcs.map(function (r) {
-      return '<li><i class="sw" style="background:' + pcol(r.party) + '"></i>' + (rcs.length > 1 ? '<button type="button" class="hxbtn iggb" data-rc="' + r.id + '" aria-haspopup="dialog"><b>' + esc(r.name) + '</b><span aria-hidden="true">&#10530;</span></button>' : '<b>' + esc(r.name) + '</b>') + (rcs.length > 1 ? ' <small>' + esc(r.party) + ' · ' + fmtDate(r.start) + tt("rangeTo") + (r.end ? fmtDate(r.end) : tt("present")) + '</small>' : '') + '</li>';
-    }).join("") + '</ul></div>';
-    h += '</div></div></div>';
-    return h;
-  }
+  //@incluir pantallas/ejecutivo.js
   var GTH = { res: "", eje: "ejecutivo", sen: "senado", cam: "camara", alc: "alcaldias", ley: "leyes" };
-  function govHash() { var h = GTH[ELEC.gtab || "res"]; return "#gobierno" + (h ? "/" + h : ""); }
-  function gtFromHash() { var m = /^#gobierno\/([a-z]+)$/.exec(location.hash); if (!m) return location.hash === "#gobierno" ? "res" : null; var k = Object.keys(GTH).filter(function (x) { return GTH[x] === m[1]; })[0]; return k || null; }
+  function govHash() { var h = GTH[ELEC.gtab || "res"]; return "#gobierno" + (h ? "/" + h : "") + (ELEC.gtab === "eje" && ELEC.esub === "rc" ? "/comisionado" : ""); }
+  function gtFromHash() { var m = /^#gobierno\/([a-z]+)(\/comisionado)?$/.exec(location.hash); if (m && m[1] === "ejecutivo") ELEC.esub = m[2] ? "rc" : "gob"; if (!m) return location.hash === "#gobierno" ? "res" : null; var k = Object.keys(GTH).filter(function (x) { return GTH[x] === m[1]; })[0]; return k || null; }
   function govTabs() {
     var home = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg>';
     return '<nav class="gtabs" role="tablist" aria-label="' + esc(tt("gt_aria")) + '"><button type="button" role="tab" class="gt-home" data-gtab="res" aria-selected="' + (ELEC.gtab === "res") + '" aria-label="' + esc(tt("gt_res")) + '" title="' + esc(tt("gt_res")) + '">' + home + '</button><i class="gt-sep" aria-hidden="true"></i>' +
@@ -711,12 +698,13 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     // los 78 municipios en colores suaves; los alcaldes solo están cargados para 2025–2029 (otro cuatrienio: la nota).
     var gt = ELEC.gtab, withMap = gt === "res", hk = gt === "sen" ? "senate" : gt === "cam" ? "house" : gt === "alc" && D.mayors && ELEC.term === "2025" ? "mayors" : "";
     var seg = withMap ? '<div class="seg emode" role="group" aria-label="' + esc(tt("elecDistLbl")) + '"><button class="tab" type="button" data-emode="sen" aria-pressed="' + !house + '">' + esc(tt("gt_sen")) + ' <small>8</small></button><button class="tab" type="button" data-emode="house" aria-pressed="' + house + '">' + esc(tt("gt_cam")) + ' <small>40</small></button></div>' : "";
-    var pane = gt === "eje" ? infographic() : hk ? '<div class="gtfull" id="gtfull" data-hxk="' + hk + '"></div>' : gt === "alc" ? '<div class="ig-chambers">' + mayorCard(ELEC.term) + '</div>' : "";
+    var pane = gt === "eje" ? EJE.html() : hk ? '<div class="gtfull" id="gtfull" data-hxk="' + hk + '"></div>' : gt === "alc" ? '<div class="ig-chambers">' + mayorCard(ELEC.term) + '</div>' : "";
     var gte = document.getElementById("gterm"); if (gte) gte.innerHTML = termBar();
     document.body.setAttribute("data-gpane", gt);
     el.innerHTML = '<div class="tab-gov">' + govTabs() + '<div class="elec-grid gt-' + gt + '">' + (withMap ? '<div class="ecard emapcard ewide"><div class="mapcol">' + seg + '<div class="emapwrap"><div class="etool"><button type="button" class="ezout" data-ezout disabled aria-label="' + esc(tt("elecZoomOut")) + '" title="' + esc(tt("elecZoomOut")) + '">' + islandIcon() + '</button></div>' + svgH + '<div class="mapfoot">' + leg + key + '</div></div></div><div class="sidecol"><div class="einfo idle" id="einfo" aria-live="polite">' + elecIdle() + '</div></div>' + (pane ? '<div class="igblock mapch gtpane">' + pane + '</div>' : '') + '</div>' : pane ? '<div class="ecard gtcard gtpane">' + pane + '</div>' : '') + (gt === "res" ? '<section class="nov" id="novedades" aria-label="' + esc(tt("novH")) + '"></section>' : '') + '</div></div>' + (D.org ? '<div class="tab-eco elec-grid">' + orgChart() + '</div>' : '');
     elecSet(); applyOrgFilter();
     if (gt === "res") NOV.mount(document.getElementById("novedades"));
+    if (gt === "eje") EJE.mount();
     if (HX && HX.inline) closeHx(true, true);
     if (hk && !HX) govInline();
     if (ELEC.term === CAL_TERM) calLoad();

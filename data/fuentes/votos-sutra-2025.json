@@ -1,6 +1,6 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos",
- "consultado": "2026-12-19",
+ "consultado": "2026-12-21",
  "nota": "PDF de cada votación final (trámites «Aprobado por el Senado/Cámara en Votación Final», concurrencias, reconsideraciones e informes de conferencia) en la ficha de cada ley en SUTRA.",
  "leyes_sin_votacion_pdf": [
   "14-2025",
@@ -26411,6 +26411,314 @@
    "ruta": "medidas/155882/20261109-ps0630-votacion.pdf",
    "sha256": "58a01b516db2504c7edf3d686d59f36eb0d7b93981922e1fc16f38354e044da8",
    "bytes": 315424
+  },
+  {
+   "medida": "P. del S. 203",
+   "ley": "254-2026",
+   "sutra_id": 152841,
+   "ficha": "https://sutra.oslpr.org/medidas/152841",
+   "fecha": "2025-06-23",
+   "evento": "Aprobado por el Senado en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 24,
+    "no": 4,
+    "abstenidos": 0,
+    "ausentes": 0
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/152841/MeasuresAndVotes (12)-9.pdf",
+   "archivo": "MeasuresAndVotes (12)-9.pdf",
+   "ruta": "medidas/152841/20250623-measuresandvotes-12-9.pdf",
+   "sha256": "ff3631656e4e06e4fcf789a3e2a655d6c69bfabc6f09fba0564c38241e6bc885",
+   "bytes": 104370
+  },
+  {
+   "medida": "P. del S. 203",
+   "ley": "254-2026",
+   "sutra_id": 152841,
+   "ficha": "https://sutra.oslpr.org/medidas/152841",
+   "fecha": "2026-11-09",
+   "evento": "Aprobado por Cámara en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "house",
+   "votos": {
+    "si": 45,
+    "no": 4,
+    "abstenidos": 0,
+    "ausentes": 4
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/152841/PS0203 votacion.pdf",
+   "archivo": "PS0203 votacion.pdf",
+   "ruta": "medidas/152841/20261109-ps0203-votacion.pdf",
+   "sha256": "bd0a4f88cf06b656421e76908eef25fa4f5cb8d631f7e74dca93da2e8ff527ee",
+   "bytes": 311605
+  },
+  {
+   "medida": "P. del S. 203",
+   "ley": "254-2026",
+   "sutra_id": 152841,
+   "ficha": "https://sutra.oslpr.org/medidas/152841",
+   "fecha": "2026-11-16",
+   "evento": "Cuerpo de Origen concurre con enmiendas",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 23,
+    "no": 4,
+    "abstenidos": 0,
+    "ausentes": 1
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/152841/PS203conc.pdf",
+   "archivo": "PS203conc.pdf",
+   "ruta": "medidas/152841/20261116-ps203conc.pdf",
+   "sha256": "6775ca3c75cc0f49d3c2d33ced65545936bd16120a1d4e00cba1df4664cca52e",
+   "bytes": 104371
+  },
+  {
+   "medida": "P. del S. 344",
+   "ley": "255-2026",
+   "sutra_id": 153852,
+   "ficha": "https://sutra.oslpr.org/medidas/153852",
+   "fecha": "2025-08-25",
+   "evento": "Aprobado por el Senado en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 24,
+    "no": 0,
+    "abstenidos": 1,
+    "ausentes": 3
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/153852/PS 344 votacion.pdf",
+   "archivo": "PS 344 votacion.pdf",
+   "ruta": "medidas/153852/20250825-ps-344-votacion.pdf",
+   "sha256": "06835ac2e1ea33f3c2bd6b0d573908d0a11ad51ba99eead631ef0e30b2de48d9",
+   "bytes": 103846
+  },
+  {
+   "medida": "P. del S. 344",
+   "ley": "255-2026",
+   "sutra_id": 153852,
+   "ficha": "https://sutra.oslpr.org/medidas/153852",
+   "fecha": "2026-11-05",
+   "evento": "Aprobado por Cámara en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "house",
+   "votos": {
+    "si": 47,
+    "no": 0,
+    "abstenidos": 0,
+    "ausentes": 6
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/153852/PS0344 votacion.pdf",
+   "archivo": "PS0344 votacion.pdf",
+   "ruta": "medidas/153852/20261105-ps0344-votacion.pdf",
+   "sha256": "3dbc7370c24ce91e671a9f970a45f510f4f261d8a3e8c7b9b2b7ff12c773941f",
+   "bytes": 302552
+  },
+  {
+   "medida": "P. del S. 344",
+   "ley": "255-2026",
+   "sutra_id": 153852,
+   "ficha": "https://sutra.oslpr.org/medidas/153852",
+   "fecha": "2026-11-12",
+   "evento": "Cuerpo de Origen concurre con enmiendas",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 27,
+    "no": 0,
+    "abstenidos": 1,
+    "ausentes": 0
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/153852/PS344conc.pdf",
+   "archivo": "PS344conc.pdf",
+   "ruta": "medidas/153852/20261112-ps344conc.pdf",
+   "sha256": "79fe1e971b80c46eff5c4df095502605016da3372fed55fe57184fecebfb1929",
+   "bytes": 104872
+  },
+  {
+   "medida": "P. del S. 1007",
+   "ley": "256-2026",
+   "sutra_id": 160191,
+   "ficha": "https://sutra.oslpr.org/medidas/160191",
+   "fecha": "2026-06-25",
+   "evento": "Aprobado por el Senado en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 23,
+    "no": 2,
+    "abstenidos": 1,
+    "ausentes": 2
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160191/votPS1007.pdf",
+   "archivo": "votPS1007.pdf",
+   "ruta": "medidas/160191/20260625-votps1007.pdf",
+   "sha256": "298c4b808401949221845bd5efd4e16703c37a602a08f392a0cfdba8fad76455",
+   "bytes": 104410
+  },
+  {
+   "medida": "P. del S. 1007",
+   "ley": "256-2026",
+   "sutra_id": 160191,
+   "ficha": "https://sutra.oslpr.org/medidas/160191",
+   "fecha": "2026-11-09",
+   "evento": "Aprobado por Cámara en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "house",
+   "votos": {
+    "si": 46,
+    "no": 3,
+    "abstenidos": 0,
+    "ausentes": 4
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160191/PS1007 votacion.pdf",
+   "archivo": "PS1007 votacion.pdf",
+   "ruta": "medidas/160191/20261109-ps1007-votacion.pdf",
+   "sha256": "1ecee282c754cb12558f2efa318f66b9159d9ec9944b1a7ecba24dbc220724f0",
+   "bytes": 312156
+  },
+  {
+   "medida": "P. del S. 1007",
+   "ley": "256-2026",
+   "sutra_id": 160191,
+   "ficha": "https://sutra.oslpr.org/medidas/160191",
+   "fecha": "2026-11-16",
+   "evento": "Cuerpo de Origen concurre con enmiendas",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 24,
+    "no": 3,
+    "abstenidos": 0,
+    "ausentes": 1
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160191/PS1007conc.pdf",
+   "archivo": "PS1007conc.pdf",
+   "ruta": "medidas/160191/20261116-ps1007conc.pdf",
+   "sha256": "6e9b3156c62e71bcf2147072ce57f659a64657b7aa63d48905853aa62d41e946",
+   "bytes": 104365
+  },
+  {
+   "medida": "P. del S. 1149",
+   "ley": "257-2026",
+   "sutra_id": 160767,
+   "ficha": "https://sutra.oslpr.org/medidas/160767",
+   "fecha": "2026-09-21",
+   "evento": "Aprobado por el Senado en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 28,
+    "no": 0,
+    "abstenidos": 0,
+    "ausentes": 0
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160767/PS1149vot.pdf",
+   "archivo": "PS1149vot.pdf",
+   "ruta": "medidas/160767/20260921-ps1149vot.pdf",
+   "sha256": "797955ead707d456c276f4d9689c1b327da899caf62909f564d2d39426aea6f2",
+   "bytes": 104535
+  },
+  {
+   "medida": "P. del S. 1149",
+   "ley": "257-2026",
+   "sutra_id": 160767,
+   "ficha": "https://sutra.oslpr.org/medidas/160767",
+   "fecha": "2026-11-05",
+   "evento": "Aprobado por Cámara en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "house",
+   "votos": {
+    "si": 47,
+    "no": 0,
+    "abstenidos": 0,
+    "ausentes": 6
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160767/PS1149 votacion.pdf",
+   "archivo": "PS1149 votacion.pdf",
+   "ruta": "medidas/160767/20261105-ps1149-votacion.pdf",
+   "sha256": "2a02e3443008b784418f3cb0a2726cbe15095a44e8dca5ef1b0065209d618119",
+   "bytes": 304657
+  },
+  {
+   "medida": "P. del S. 332",
+   "ley": "258-2026",
+   "sutra_id": 153840,
+   "ficha": "https://sutra.oslpr.org/medidas/153840",
+   "fecha": "2025-08-18",
+   "evento": "Aprobado por el Senado en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 25,
+    "no": 0,
+    "abstenidos": 0,
+    "ausentes": 3
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/153840/votps332.pdf",
+   "archivo": "votps332.pdf",
+   "ruta": "medidas/153840/20250818-votps332.pdf",
+   "sha256": "d73fab5c9d7b6a246d714b6310a77631b6f68621877d5a8430c6e1ea580cda1c",
+   "bytes": 104551
+  },
+  {
+   "medida": "P. del S. 332",
+   "ley": "258-2026",
+   "sutra_id": 153840,
+   "ficha": "https://sutra.oslpr.org/medidas/153840",
+   "fecha": "2026-11-12",
+   "evento": "Aprobado por Cámara en Votación Final",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "house",
+   "votos": {
+    "si": 52,
+    "no": 0,
+    "abstenidos": 0,
+    "ausentes": 1
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/153840/PS0332 votacion.pdf",
+   "archivo": "PS0332 votacion.pdf",
+   "ruta": "medidas/153840/20261112-ps0332-votacion.pdf",
+   "sha256": "e53d374426425de8bceaf5f94782f782b359bdadad00967b0bb8955456977202",
+   "bytes": 301713
+  },
+  {
+   "medida": "P. del S. 332",
+   "ley": "258-2026",
+   "sutra_id": 153840,
+   "ficha": "https://sutra.oslpr.org/medidas/153840",
+   "fecha": "2026-11-17",
+   "evento": "Cuerpo de Origen concurre con enmiendas",
+   "tipo": "vote",
+   "titulo_en": "Final vote record",
+   "camara": "senate",
+   "votos": {
+    "si": 25,
+    "no": 2,
+    "abstenidos": 0,
+    "ausentes": 1
+   },
+   "url": "https://sutra.oslpr.org/SutraFilesGen/153840/PS332conc (2).pdf",
+   "archivo": "PS332conc (2).pdf",
+   "ruta": "medidas/153840/20261117-ps332conc-2.pdf",
+   "sha256": "7e6469724a1bdfc6b5a7b527b433c2d14fc7a9eed9badc1fb82cae648310b49f",
+   "bytes": 104502
   }
  ]
 }

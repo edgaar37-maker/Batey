@@ -2,8 +2,8 @@
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico",
  "listado": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-19T10:47:47.519Z",
- "total": 438,
+ "consultado": "2026-12-21T21:29:10.531Z",
+ "total": 443,
  "nota": "Fechas en formato ISO (AAAA-MM-DD) convertidas del formato MM/DD/AAAA de SUTRA. Se restituyó la palabra inicial «Para» de cada título.",
  "leyes": [
   {
@@ -5261,6 +5261,66 @@
    "tema": "MUNICIPIOS",
    "subtema": null,
    "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/155882"
+  },
+  {
+   "ley": "254-2026",
+   "medida": "P. del S. 203",
+   "medida_sutra": "PS0203",
+   "camara_origen": "senate",
+   "firma": "2026-12-17",
+   "efectividad": "2026-12-17",
+   "titulo": "Para añadir un nuevo inciso (s) en el Artículo 3 de la Ley 17-2017, según enmendada, conocida como \"Ley para la Promoción de Puerto Rico como Destino\", con el propósito de establecer que, como parte de sus estrategias, la Corporación para la Promoción de Puerto Rico como Destino, podrá desarrollar iniciativas dirigidas a mercadear a Puerto Rico, como un destino académico o de turismo culinario, deportivo y recreativo, cultural, medico, de naturaleza y aventura, de lujo y de convenciones, entre otros; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/152841"
+  },
+  {
+   "ley": "255-2026",
+   "medida": "P. del S. 344",
+   "medida_sutra": "PS0344",
+   "camara_origen": "senate",
+   "firma": "2026-12-17",
+   "efectividad": "2026-12-17",
+   "titulo": "Para enmendar el inciso uno (1); añadir nuevos incises ocho (8), nueve (9) y diez (10) y renumerar y enmendar el actual inciso ocho (8) como inciso once (11) del Artículo 6 de la Ley Núm. 23-1991, según enmendada, conocida como \"Ley del Fideicomiso Institucional de la Guardia Nacional de Puerto Rico\", a los fines de permitir a los empleados de dicho Fideicomiso, retirados de la Guardia Nacional y a los participantes de la Academia Puerto Rico Youth Challenge y del Programa de Patrulla Aerea Civil a participar de los beneficios de las tiendas militares de la Guardia Nacional de Puerto Rico; y para otros fines relacionados.",
+   "tema": "Fideicomiso Institucional de la Guardia Nacional",
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/153852"
+  },
+  {
+   "ley": "256-2026",
+   "medida": "P. del S. 1007",
+   "medida_sutra": "PS1007",
+   "camara_origen": "senate",
+   "firma": "2026-12-17",
+   "efectividad": "2026-12-17",
+   "titulo": "Para enmendar el Artículo 2.003 del Capítulo II de la Ley 107-2020, según enmendada, conocida como \"Código Municipal de Puerto Rico\", a fin de incluir la Oficina de Iniciativas Comunitarias y de Base de Fe entre las unidades administrativas de la estructura básica organizacional de cada municipio, con el propósito de fortalecer la cooperación y coordinación entre el gobierno municipal y estas entidades; y para otros fines relacionados.",
+   "tema": "MUNICIPIOS",
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/160191"
+  },
+  {
+   "ley": "257-2026",
+   "medida": "P. del S. 1149",
+   "medida_sutra": "PS1149",
+   "camara_origen": "senate",
+   "firma": "2026-12-17",
+   "efectividad": "2026-12-17",
+   "titulo": "Para enmendar el inciso 2 de la Sección 9.1 del Artículo 9 de la Ley 8-2017, según enmendada, conocida como \"Ley para la Administración y Transformación de los Recursos Humanos en el Gobierno de Puerto Rico\", a los fines de flexibilizar el uso de la licencia por enfermedad mediante una licencia especial a ser solicitada por el empleado en situaciones de tratamiento prolongado relacionado a sus hijos o hijas, así como de personas de edad avanzada o con impedimentos dentro de su núcleo familiar, en el cuarto grado de consanguinidad y segundo de afinidad, personas bajo su custodia o tutela legal, o personas que convivan bajo el mismo techo; y para otros fines relacionados.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/160767"
+  },
+  {
+   "ley": "258-2026",
+   "medida": "P. del S. 332",
+   "medida_sutra": "PS0332",
+   "camara_origen": "senate",
+   "firma": "2026-12-18",
+   "efectividad": "2026-12-18",
+   "titulo": "Para enmendar el Artículo 127-A de la Ley Núm. 146-2012, según enmendada, conocida como \"Código Penal de Puerto Rico\", a los fines de aumentar la pena impuesta por cometer el delito de maltrato a personas de edad avanzada.",
+   "tema": null,
+   "subtema": null,
+   "ficha": "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/153840"
   }
  ]
 }

@@ -4,7 +4,7 @@
 //
 //   node scripts/novedades.mjs [--hoy AAAA-MM-DD] [--dias 45]
 //
-// Cada acontecimiento lleva su fecha oficial (firma, publicación, radicación, nominación o la del evento
+// Cada acontecimiento lleva su fecha oficial (firma, publicación, radicación, nominación, la que pone la Junta o la del evento
 // del calendario), el texto literal de la fuente y el enlace oficial (u). Lo que tiene fecha futura (vistas y
 // sesiones ya anunciadas) también entra: la página lo muestra aparte, en «Próximo en el calendario».
 // Corre en actualizar-fuentes.yml justo antes de generar la migración.
@@ -54,6 +54,41 @@ for (const c of leer("contralor-informes.json").informes) {
   if (!dentro(c.publicado) || c.retirado) continue;
   out.push({ f: c.publicado, t: "oc", n: c.numero, d: c.titulo, m: c.titulo === c.entidad ? "" : c.entidad, q: c.numero, u: c.url });
 }
+// Junta de Supervisión Fiscal (su biblioteca y sus listas públicas): cada documento de la biblioteca va solo, con su
+// título; los contratos revisados y los cambios de presupuesto, uno por día y lista con su cantidad (son decenas al
+// mes y taparían lo demás); cada revisión de ley nueva, sola. La fecha es la que publica la Junta.
+{
+  const J = leer("jsf-documentos.json");
+  // La Junta sube muchas cartas dos veces, en español y su traducción al inglés, en archivos distintos (y con
+  // siglas distintas: OGP/OMB, NEPR/PREB). En el feed, cada documento solo en inglés se empareja con uno solo en
+  // español del mismo día y tipo, y no sale aparte; el que no tiene pareja sí sale. Todos siguen en su buscador.
+  // El tipo en inglés de uno solo en español sale de los documentos que traen los dos («Cartas» ↔ «Letters»)
+  const tipoEn = new Map((J.biblioteca || []).filter((b) => b.tipo_es && b.tipo_en).map((b) => [b.tipo_es, b.tipo_en]));
+  const clave = (b) => b.fecha + "|" + (b.tipo_en || tipoEn.get(b.tipo_es) || b.tipo_es), esSolo = new Map();
+  for (const b of J.biblioteca || []) if (dentro(b.fecha) && b.titulo_es && !b.titulo_en) esSolo.set(clave(b), (esSolo.get(clave(b)) || 0) + 1);
+  for (const b of J.biblioteca || []) {
+    if (!dentro(b.fecha) || b.retirado) continue;
+    if (!b.titulo_es && esSolo.get(clave(b)) > 0) { esSolo.set(clave(b), esSolo.get(clave(b)) - 1); continue; }
+    const tit = b.titulo_es || b.titulo_en;
+    out.push({ f: b.fecha, t: "jsf", g: "biblioteca", k: b.tipo_es || b.tipo_en, n: tit, q: tit, u: b.url });
+  }
+  for (const g of ["contratos", "presupuesto"]) {
+    const dias = new Map();
+    for (const r of J[g] || []) {
+      if (!dentro(r.fecha) || r.retirado) continue;
+      if (!dias.has(r.fecha)) dias.set(r.fecha, []);
+      dias.get(r.fecha).push(r);
+    }
+    for (const [f, rs] of dias) {
+      const ents = [...new Set(rs.map((r) => r.entidad).filter(Boolean))];
+      out.push({ f, t: "jsf", g, c: rs.length, m: ents.slice(0, 3).join(" · ") + (ents.length > 3 ? ` +${ents.length - 3}` : "") });
+    }
+  }
+  for (const l of J.leyes || []) {
+    if (!dentro(l.fecha) || l.retirado) continue;
+    out.push({ f: l.fecha, t: "jsf", g: "leyes", n: l.ley, d: l.impacto || l.estatus, q: l.ley, u: l.url });
+  }
+}
 // Calendario del Senado y de la Cámara (también lo anunciado para los próximos días)
 for (const [f, ch] of [["calendario-senado.json", "senate"], ["calendario-camara.json", "house"]]) {
   for (const e of leer(f).eventos) {
@@ -64,7 +99,7 @@ for (const [f, ch] of [["calendario-senado.json", "senate"], ["calendario-camara
     out.push({ f: e.fecha, h: e.hora || null, t: "cal", ch, k: e.categoria || "", n: tit || e.categoria, d: com, u: e.url });
   }
 }
-const orden = { ley: 0, oe: 1, nm: 2, rg: 3, oc: 4, cal: 5 };
+const orden = { ley: 0, oe: 1, nm: 2, rg: 3, oc: 4, jsf: 5, cal: 6 };
 out.sort((a, b) => b.f.localeCompare(a.f) || orden[a.t] - orden[b.t] || String(b.n).localeCompare(String(a.n), "es", { numeric: true }));
 for (const x of out) for (const k of Object.keys(x)) if (x[k] == null || x[k] === "") delete x[k];
 const res = {

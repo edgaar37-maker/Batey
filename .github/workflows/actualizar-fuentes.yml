@@ -44,11 +44,19 @@ name: Actualizar fuentes oficiales
 #     las leyes (con sus votaciones) y 1/30 de las órdenes ejecutivas, de modo que cada ley se
 #     revisa una vez por semana y cada orden una vez al mes, sin un día más pesado que otro.
 #     La parte de cada día sale del número del día (--turno D/M) y siempre toca las mismas.
+# Revisión liviana de la tarde (aprobada por el dueño el 21 dic. 2026): todos los días a las 5:00 p. m.
+# (hora de Puerto Rico) corre otra vez solo lo que alimenta «Lo más reciente»: leyes nuevas (con su PDF,
+# votaciones, autores, OCR y clasificación por reglas, sin Haiku), nombramientos, órdenes ejecutivas,
+# reglamentos, informes del Contralor y los calendarios del Senado y la Cámara. Solo busca lo nuevo
+# (sin --turno: no vuelve a bajar lo ya guardado) y se publica sola igual que la de la mañana. Lo lento
+# (medidas, vetos, Junta, Instituto, recetas y perfiles) queda para la mañana.
 # También se puede correr a mano: pestaña Actions → «Actualizar fuentes oficiales» → Run workflow
 # (con «completo», revisa todo de una vez).
 on:
   schedule:
     - cron: "17 10 * * *"
+    # Revisión liviana de la tarde: 5:00 p. m. en Puerto Rico (21:00 UTC; no cambia la hora)
+    - cron: "0 21 * * *"
   workflow_dispatch:
     inputs:
       completo:
@@ -59,6 +67,10 @@ on:
         description: "Aprobar datos extraídos pendientes ya revisados (ids separados por coma, del issue «Revisar: datos extraídos»)"
         type: string
         default: ""
+      liviana:
+        description: "Revisión liviana: solo lo de «Lo más reciente» (leyes, nombramientos, órdenes, reglamentos, Contralor y calendarios)"
+        type: boolean
+        default: false
       reintento:
         description: "Uso interno: corrida relanzada porque main cambió mientras corría la anterior"
         type: boolean
@@ -95,15 +107,22 @@ jobs:
         run: |
           # Número del día en Puerto Rico (UTC−4, sin cambio de hora): decide la parte fija que se revisa hoy
           dia=$(( ($(date -u +%s) - 4*3600) / 86400 ))
-          leyes="--turno $((dia % 7))/7"; ordenes="--turno $((dia % 30))/30"; completo=""
-          if [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; ordenes="--completo"; completo=1; fi
-          echo "leyes=$leyes" >> "$GITHUB_OUTPUT"; echo "ordenes=$ordenes" >> "$GITHUB_OUTPUT"; echo "completo=$completo" >> "$GITHUB_OUTPUT"
-          echo "estadisticas=--turno $((dia % 7))/7" >> "$GITHUB_OUTPUT"
+          leyes="--turno $((dia % 7))/7"; ordenes="--turno $((dia % 30))/30"; turno30="--turno $(( $(date -u +%s) / 86400 % 30 ))/30"; completo=""; liviana=""; sinpdf=""
+          if [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; ordenes="--completo"; completo=1
+          # Revisión liviana (la de las 5 p. m. o a mano): solo lo nuevo, sin volver a bajar lo guardado ni usar Haiku
+          elif [ "${{ github.event.schedule }}" = "0 21 * * *" ] || [ "${{ inputs.liviana }}" = "true" ]; then
+            leyes=""; ordenes=""; turno30=""; liviana=1; sinpdf="--sin-pdf"
+            echo "Revisión liviana: solo lo nuevo de leyes, nombramientos, órdenes, reglamentos, Contralor y calendarios"
+          fi
           # PDF con Claude solo de lunes a viernes (hora de PR) en la corrida programada; el lunes lee lo que salió el fin de semana.
           # A mano (Run workflow) siempre se leen.
           dsem=$(TZ=America/Puerto_Rico date +%u)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$dsem" -ge 6 ]; then echo "sinpdf=--sin-pdf" >> "$GITHUB_OUTPUT"; echo "PDF con Claude: hoy no (fin de semana)"; fi
-          echo "Leyes: lo nuevo y $leyes · Órdenes: lo nuevo y $ordenes"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$dsem" -ge 6 ]; then sinpdf="--sin-pdf"; echo "PDF con Claude: hoy no (fin de semana)"; fi
+          {
+            echo "leyes=$leyes"; echo "ordenes=$ordenes"; echo "turno30=$turno30"; echo "completo=$completo"
+            echo "liviana=$liviana"; echo "sinpdf=$sinpdf"; echo "estadisticas=--turno $((dia % 7))/7"
+          } >> "$GITHUB_OUTPUT"
+          echo "Leyes: lo nuevo ${leyes:+y $leyes} · Órdenes: lo nuevo ${ordenes:+y $ordenes}"
           mkdir -p data/fuentes/.actualizacion
 
       - name: Conservar el OCR ya hecho en una propuesta anterior sin fusionar
@@ -132,16 +151,19 @@ jobs:
         run: python3 scripts/sutra_autores.py ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/autores.txt; exit ${PIPESTATUS[0]}
 
       - name: "SUTRA: medidas de cada senador (nuevas, con eventos recientes y las del turno del día)"
+        if: steps.modo.outputs.liviana != '1'
         id: medidas
         continue-on-error: true
         run: python3 scripts/sutra_medidas_senado.py ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/medidas.txt; exit ${PIPESTATUS[0]}
 
       - name: "SUTRA: medidas de cada representante (nuevas, con eventos recientes y las del turno del día)"
+        if: steps.modo.outputs.liviana != '1'
         id: medidas_camara
         continue-on-error: true
         run: python3 scripts/sutra_medidas_senado.py --camara house ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/medidas-camara.txt; exit ${PIPESTATUS[0]}
 
       - name: "SUTRA: PDF de cada veto expreso nuevo"
+        if: steps.modo.outputs.liviana != '1'
         id: vetos
         continue-on-error: true
         run: python3 scripts/sutra_vetos.py 2>&1 | tee data/fuentes/.actualizacion/vetos.txt; exit ${PIPESTATUS[0]}
@@ -186,19 +208,21 @@ jobs:
       - name: "Departamento de Estado: registro de reglamentos (todas las agencias; PDF de los radicados desde 2025)"
         id: reglamentos
         continue-on-error: true
-        run: python3 scripts/estado_reglamentos.py --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/reglamentos.txt; exit ${PIPESTATUS[0]}
+        run: python3 scripts/estado_reglamentos.py ${{ steps.modo.outputs.turno30 }} 2>&1 | tee data/fuentes/.actualizacion/reglamentos.txt; exit ${PIPESTATUS[0]}
 
       - name: "Oficina del Contralor: informes de auditoría (PDF de los publicados desde 2025)"
         id: contralor
         continue-on-error: true
-        run: python3 scripts/contralor_informes.py --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/contralor-informes.txt; exit ${PIPESTATUS[0]}
+        run: python3 scripts/contralor_informes.py ${{ steps.modo.outputs.turno30 }} 2>&1 | tee data/fuentes/.actualizacion/contralor-informes.txt; exit ${PIPESTATUS[0]}
 
       - name: "Junta de Supervisión Fiscal: biblioteca de documentos, presupuesto, contratos y leyes (copia por tandas)"
+        if: steps.modo.outputs.liviana != '1'
         id: jsf
         continue-on-error: true
         run: python3 scripts/jsf_documentos.py --max 2500 --minutos 50 --turno $(( $(date -u +%s) / 86400 % 30 ))/30 2>&1 | tee data/fuentes/.actualizacion/jsf-documentos.txt; exit ${PIPESTATUS[0]}
 
       - name: "Instituto de Estadísticas: archivos nuevos de cada informe (actuales y 1/7 del archivo)"
+        if: steps.modo.outputs.liviana != '1'
         id: estadisticas
         continue-on-error: true
         run: |
@@ -207,11 +231,13 @@ jobs:
           exit $st
 
       - name: "Instituto de Estadísticas: índice de lo que hay dentro de cada ZIP nuevo"
+        if: steps.modo.outputs.liviana != '1'
         id: zips
         continue-on-error: true
         run: python3 scripts/zip_miembros.py 2>&1 | tee data/fuentes/.actualizacion/zips.txt; exit ${PIPESTATUS[0]}
 
       - name: "Recetas de extracción: datos de los informes (Excel sin IA; PDF con Claude)"
+        if: steps.modo.outputs.liviana != '1'
         id: recetas
         continue-on-error: true
         env:
@@ -238,18 +264,22 @@ jobs:
         run: python3 scripts/senado_calendario.py 2>&1 | tee data/fuentes/.actualizacion/senado.txt; exit ${PIPESTATUS[0]}
 
       - name: "Senado: teléfono y correo de cada senador en su perfil oficial"
+        if: steps.modo.outputs.liviana != '1'
         continue-on-error: true
         run: python3 scripts/senado_contactos.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/contactos.txt; exit ${PIPESTATUS[0]}
 
       - name: "Cámara: perfil oficial de cada representante (contacto, comisión, foto)"
+        if: steps.modo.outputs.liviana != '1'
         continue-on-error: true
         run: python3 scripts/camara_representantes.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/representantes.txt; exit ${PIPESTATUS[0]}
 
       - name: "Gobernación: foto y contacto de quien gobierna (fortaleza.pr.gov) y retrato de cada exgobernador (nga.org)"
+        if: steps.modo.outputs.liviana != '1'
         continue-on-error: true
         run: python3 scripts/gobernantes_perfiles.py --aplicar 2>&1 | tee data/fuentes/.actualizacion/gobernantes.txt; exit ${PIPESTATUS[0]}
 
       - name: "Comisionado residente: perfil, medidas (Congress.gov), oficinas y comisiones (Clerk), foto"
+        if: steps.modo.outputs.liviana != '1'
         continue-on-error: true
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
@@ -358,7 +388,7 @@ jobs:
             else
               echo "main cambió mientras corría la revisión: se relanza sobre el main nuevo." | tee -a "$GITHUB_STEP_SUMMARY"
               echo "resultado=relanzada" >> "$GITHUB_OUTPUT"
-              gh workflow run actualizar-fuentes.yml --ref main -f reintento=true
+              gh workflow run actualizar-fuentes.yml --ref main -f reintento=true -f liviana=${{ steps.modo.outputs.liviana == '1' }}
             fi
             exit 0
           fi
@@ -433,6 +463,7 @@ jobs:
           GENERAR: ${{ steps.generar.outcome }}
           PRUEBAS: ${{ steps.pruebas.outcome }}
           PR: ${{ steps.pr.outcome }}
+          LIVIANA: ${{ steps.modo.outputs.liviana }}
           CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           fallas=""
@@ -478,7 +509,8 @@ jobs:
             cuerpo="$(printf "Revisión del $(TZ=America/Puerto_Rico date '+%Y-%m-%d %H:%M') (hora de Puerto Rico):\n$fallas\n\nDetalle: $CORRIDA\n\nSe vuelve a intentar en la próxima revisión. Este aviso se cierra solo cuando todo vuelva a responder.")"
             if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"; else gh issue create --title "$titulo" --body "$cuerpo" --assignee "${{ github.repository_owner }}" || gh issue create --title "$titulo" --body "$cuerpo"; fi
             exit 1
-          elif [ -n "$n" ]; then
+          elif [ -n "$n" ] && [ -z "$LIVIANA" ]; then
+            # La revisión liviana no lee todas las fuentes: el aviso solo lo cierra una revisión completa
             gh issue comment "$n" --body "Las fuentes volvieron a responder en la revisión del $(TZ=America/Puerto_Rico date +%Y-%m-%d): $CORRIDA"
             gh issue close "$n"
           fi

@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-19",
+ "consultado": "2026-12-21",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -31793,6 +31793,36 @@
    "ruta": "estadisticas/informes-estadisticos/tipo-de-vivienda-de-clientes-.xlsx",
    "sha256": "0f9ec7642f90b7c726ff657a7304af5d1697452dc1b335c5f4c903697566c711",
    "bytes": 12005
+  },
+  {
+   "producto": "infoventas-el-informe-de-ventas-al-detalle-de-puerto-rico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16ec8bb3bbcfc140dc27c9_InfoVentas_1.pdf",
+   "archivo": "InfoVentas_1.pdf",
+   "ruta": "estadisticas/infoventas-el-informe-de-ventas-al-detalle-de-puerto-rico/infoventas_1.pdf",
+   "sha256": "d67de24d3a8cc36e692a380217ffc2de8070fd9125cf2e14c52cc7f329c8264d",
+   "bytes": 566361
+  },
+  {
+   "producto": "infoventas-el-informe-de-ventas-al-detalle-de-puerto-rico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16ecbb219f7f6986bac281_InfoVentas_2.pdf",
+   "archivo": "InfoVentas_2.pdf",
+   "ruta": "estadisticas/infoventas-el-informe-de-ventas-al-detalle-de-puerto-rico/infoventas_2.pdf",
+   "sha256": "2b9e5dd4e5521a98aed7419a9db1873e1766b491a1776b18245e43e4de7287ca",
+   "bytes": 158046
+  },
+  {
+   "producto": "infoventas-el-informe-de-ventas-al-detalle-de-puerto-rico",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16ecddebe3d30ca8a5e89d_InfoVentas_3.pdf",
+   "archivo": "InfoVentas_3.pdf",
+   "ruta": "estadisticas/infoventas-el-informe-de-ventas-al-detalle-de-puerto-rico/infoventas_3.pdf",
+   "sha256": "745027380dee55b5b99d0d3a87ddb4ead32259374f1a2d9ab3dd226508653860",
+   "bytes": 163963
   },
   {
    "producto": "ingreso-bruto-agricola",

@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-19T10:49:48Z",
+ "consultado": "2026-12-21T11:06:16Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -45145,10 +45145,10 @@
    "radicada": "2026-02-04",
    "titulo": "Para ordenar a la Comisión de Asuntos Municipales de la Cámara de Representantes de Puerto Rico realizar una investigación exhaustiva dirigida a evaluar la situación de la titularidad de los solares residenciales ubicados en el Sector Monserrate del Municipio Autónomo de Toa Baja, cuyos residentes no cuentan con títulos de propiedad, con el fin de identificar y evaluar los procesos necesarios para que se otorgue la titularidad a favor de sus residentes; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 12,
+   "eventos": 13,
    "ultimo_evento": {
-    "evento": "Reunión Ejecutiva: Salón de Audiencias #2",
-    "fecha": "2026-10-06"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-08"
    },
    "etapa": "aprobada_camara",
    "etapa_fecha": "2026-06-29",

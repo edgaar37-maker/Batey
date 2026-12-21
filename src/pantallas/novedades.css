@@ -1,8 +1,8 @@
 /* «Lo más reciente» (portada de Gobierno): línea de tiempo con la fecha a la izquierda; cada tipo con su color
    (ninguno es el color de un partido) */
-:root { --nov-ley: #2a7f7a; --nov-oe: #a86b12; --nov-nm: #6b5ca5; --nov-cal: #5b6573; --nov-rg: #8a5a3c; --nov-oc: #6f7a2e; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nov-ley: #5cc2bb; --nov-oe: #e0a64a; --nov-nm: #a99ce0; --nov-cal: #9aa6b5; --nov-rg: #c99673; --nov-oc: #b4c06a; } }
-:root[data-theme="dark"] { --nov-ley: #5cc2bb; --nov-oe: #e0a64a; --nov-nm: #a99ce0; --nov-cal: #9aa6b5; --nov-rg: #c99673; --nov-oc: #b4c06a; }
+:root { --nov-ley: #2a7f7a; --nov-oe: #a86b12; --nov-nm: #6b5ca5; --nov-cal: #5b6573; --nov-rg: #8a5a3c; --nov-oc: #6f7a2e; --nov-jsf: #3d6b8f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nov-ley: #5cc2bb; --nov-oe: #e0a64a; --nov-nm: #a99ce0; --nov-cal: #9aa6b5; --nov-rg: #c99673; --nov-oc: #b4c06a; --nov-jsf: #86b3d6; } }
+:root[data-theme="dark"] { --nov-ley: #5cc2bb; --nov-oe: #e0a64a; --nov-nm: #a99ce0; --nov-cal: #9aa6b5; --nov-rg: #c99673; --nov-oc: #b4c06a; --nov-jsf: #86b3d6; }
 .nov { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 28px; align-items: start; }
 .nov > * { min-width: 0; }
 .nov h3 { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: 22px; color: var(--ink); letter-spacing: 0; text-transform: none; }

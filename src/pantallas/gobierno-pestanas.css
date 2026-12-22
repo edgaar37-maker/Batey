@@ -50,8 +50,22 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 .gtfull { min-height: 60vh; }
 .hx.hx-in { position: static; inset: auto; z-index: auto; display: block; }
 .hx-in .hx-bg, .hx-in .hx-x { display: none !important; }
-.hx-in .hx-card { height: auto; max-height: none; border: 1px solid var(--rule2) !important; border-radius: 14px !important; overflow: visible; }
-.hx-in .hx-card > .hx-h { position: static; border-radius: 14px 14px 0 0; }
+/* Sin recuadro ni sombra (pedido del dueño, 22 dic. 2026): la ficha es parte de la página, no una ventana aparte */
+.hx-in .hx-card { height: auto; max-height: none; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none; overflow: visible; }
+.hx-in .hx-card > .hx-h { position: static; border-radius: 0; background: none; padding-left: 0; padding-right: 0; }
+.hx-in .hx-vis { padding-left: 0; padding-right: 0; }
+.hx-in .hx-side { background: none; padding-right: 0; }
+/* Vista «Lista»: los integrantes junto al hemiciclo o al mapa, no al final de la página */
+.hx-main:not(.v-list) .hxv-list { display: none; }
+.hx-main.v-list .hxv-hemi, .hx-main.v-list .hxv-map { display: none; }
+.hxv-list { display: flex; flex-direction: column; gap: 8px; }
+.hxv-list .hxq { max-width: 420px; }
+.hxv-list .hxall { max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 28px; }
+.hxv-list .hxall button span { white-space: normal; }
+/* las votaciones, como lista con rayas en vez de tarjetas con borde */
+.hx-in .hxvl { gap: 0 28px; }
+.hx-in .hxvl > li > button { border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; padding: 12px 4px; }
+.hx-in .hxvl > li > button:hover { background: var(--card); }
 .hx-in .hx-vis, .hx-in .hx-side { padding-top: 14px !important; }
 .hx-in .hx-main { flex: none; }
 .hx-in .hx-vis { overflow: visible; }
@@ -71,7 +85,8 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 .gt-alc { --alc: #18212E; --alc-rgb: 24,33,46; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gt-alc { --alc: #ECE8DE; --alc-rgb: 236,232,222; } }
 :root[data-theme="dark"] .gt-alc { --alc: #ECE8DE; --alc-rgb: 236,232,222; }
-.gt-alc .hx-in .hxtop { display: none; }
+.gt-alc .hx-in .hxmaponly { display: none; }
+.gt-alc .hxmapw { border: 0; }
 .gt-alc .hxmapw { background: transparent; }
 .gt-alc .hxmap .hxsen { display: none; }
 .gt-alc .hxmap .hxm { fill-opacity: .16; stroke: rgba(var(--alc-rgb), .28); stroke-width: .7; }
@@ -88,6 +103,7 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
   .gt-alc .hx-main { display: flex; flex-direction: column; }
   .gt-alc .hx-vis { display: contents; }
   .gt-alc .hx-vis > * { order: 3; }
-  .gt-alc .hx-vis > .hxv-map { order: 1; }
+  .gt-alc .hx-vis > .hxtop, .gt-alc .hx-vis > .hxv-map, .gt-alc .hx-vis > .hxv-list { order: 1; }
   .gt-alc .hx-side { order: 2; }
 }
+@media (max-width: 900px) { .hx-in .hx-side { padding-left: 0; } }

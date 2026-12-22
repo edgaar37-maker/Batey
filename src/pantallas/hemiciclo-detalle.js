@@ -60,7 +60,8 @@
     var c = H.el.querySelector(".hxcount"); if (c) c.textContent = f ? tt("hxHits", { n: shown }) : "";
   }
   function hxSetView(v) {
-    var H = HX; if (v === "map" && (!hxMapOk(H.kind) || (H.inline && H.kind !== "mayors"))) return; H.view = v;
+    var H = HX; if (v === "map" && (!hxMapOk(H.kind) || (H.inline && H.kind !== "mayors"))) return; if (v === "list" && !H.inline) return; H.view = v;
+    H.el.querySelector(".hx-main").classList.toggle("v-list", v === "list");
     H.el.querySelector(".hx-main").classList.toggle("v-map", v === "map");
     H.el.querySelector(".hx-main").classList.toggle("v-cal", v === "cal");
     if (v === "cal") hxCalRender();
@@ -82,7 +83,7 @@ function openHx(kind, from, opts) {
     var d = hxData(kind); if (!d.items.length) return;
     var es = lang === "es", mapOk = hxMapOk(kind), id = kind + "-" + ELEC.term, t = legById[id], M = D.members[id], inl = opts && opts.inline;
     HX = { kind: kind, from: from, data: d, sel: null, lab: "muni", view: kind === "mayors" ? "map" : "hemi", inline: inl || null };
-    var views = '<div class="seg hxviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '"><button class="tab" type="button" data-hxview="hemi" aria-pressed="false">' + esc(tt("hxVHemi")) + '</button>' + (inl ? '' : '<button class="tab" type="button" data-hxview="map" aria-pressed="false"' + (mapOk ? '' : ' disabled title="' + esc(tt("hxNoMap")) + '"') + '>' + esc(tt("hxVMap")) + '</button>') + (kind !== "mayors" && ELEC.term === CAL_TERM ? '<button class="tab" type="button" data-hxview="cal" aria-pressed="false">' + esc(tt("calTab")) + '</button>' : '') + '</div>';
+    var views = '<div class="seg hxviews" role="group" aria-label="' + esc(tt("hxViewAria")) + '">' + (inl && kind === "mayors" ? '<button class="tab" type="button" data-hxview="map" aria-pressed="false">' + esc(tt("hxVMap")) + '</button>' : '<button class="tab" type="button" data-hxview="hemi" aria-pressed="false">' + esc(tt("hxVHemi")) + '</button>') + (inl ? '<button class="tab" type="button" data-hxview="list" aria-pressed="false">' + esc(tt("hxVList")) + '</button>' : '<button class="tab" type="button" data-hxview="map" aria-pressed="false"' + (mapOk ? '' : ' disabled title="' + esc(tt("hxNoMap")) + '"') + '>' + esc(tt("hxVMap")) + '</button>') + (kind !== "mayors" && ELEC.term === CAL_TERM ? '<button class="tab" type="button" data-hxview="cal" aria-pressed="false">' + esc(tt("calTab")) + '</button>' : '') + '</div>';
     var hemi = '<div class="hxv hxv-hemi"><div class="hx-sv hemiz">' + hxSvg(d) + '</div>' + (d.names ? '' : '<p class="note hxvn">' + esc(tt("hxNoNames")) + '</p>') + '</div>';
     var mapv = "", tools = "", dleg = "";
     if (mapOk) {
@@ -112,10 +113,12 @@ function openHx(kind, from, opts) {
     var qH = '<label class="hxq"><span>' + esc(tt(kind === "mayors" ? "hxFindMu" : "hxFind")) + '</span><input type="search" class="search" id="hxq" autocomplete="off"></label><p class="hxcount note" aria-live="polite"></p>';
     var findH = (kind === "mayors" ? qH : '') + '<ul class="hxlist hxall">' + all.join("") + '</ul>', srcH = '<h4>' + esc(tt("sources")) + '</h4>' + srcs;
     var side, sum = "", tail = "";
-    if (kind === "mayors") side = '<div class="hxbox" id="hxdet"></div><div class="hxbox">' + findH + '</div>' + '<div class="hxbox hxsrcbox">' + srcH + '</div>';
-    else { side = ''; sum = '<div class="hxsum">' + hxBodySummary() + '</div>'; tail = '<div class="hxhow hxfind">' + findH + '</div><div class="hxhow hxsrcbox">' + srcH + srcNotes.join("") + '</div>'; }
+    // En la pestaña (inline) la lista de integrantes es una vista más («Lista»), junto al hemiciclo o al mapa, no el final de la página
+    var listv = inl ? '<div class="hxv hxv-list">' + findH + '</div>' : "";
+    if (kind === "mayors") side = '<div class="hxbox" id="hxdet"></div>' + (inl ? '' : '<div class="hxbox">' + findH + '</div>') + '<div class="hxbox hxsrcbox">' + srcH + '</div>';
+    else { side = ''; sum = '<div class="hxsum">' + hxBodySummary() + '</div>'; tail = (inl ? '' : '<div class="hxhow hxfind">' + findH + '</div>') + '<div class="hxhow hxsrcbox">' + srcH + srcNotes.join("") + '</div>'; }
     var el = document.createElement("div"); el.className = "hx" + (inl ? " hx-in" : ""); if (inl) { el.setAttribute("role", "region"); } else { el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); } el.setAttribute("aria-label", d.title);
-    el.innerHTML = '<div class="hx-bg" data-hxclose></div><div class="hx-card"><div class="hx-h">' + (inl ? '<div class="hxses">' + (kind === "mayors" ? myBar(d) : ELEC.term === CAL_TERM ? sessDot(kind) : '') + '</div>' : '<div><p class="eyebrow">' + esc(tt(kind === "mayors" ? "hxEyebrowMy" : "hxEyebrow")) + '</p><h3>' + esc(d.title) + '</h3></div>') + '<p class="hxrole">' + esc(tt(kind === "mayors" ? "roleMy" : kind === "senate" ? "roleSen" : "roleHou")) + '</p><button type="button" class="btn hx-x" data-hxclose aria-label="' + esc(tt("hxClose")) + '">' + esc(tt("hxClose")) + ' &times;</button></div><div class="hx-main' + (kind === "mayors" ? '' : ' nodet') + '"><div class="hx-vis"><div class="hxtop">' + views + (tools ? '<span class="hxmaponly">' + tools + '</span>' : '') + '</div>' + (kind === "mayors" || inl ? '' : '<div class="hxqtop">' + qH + '</div>') + hemi + mapv + '<div class="hxv hxv-cal"></div>' + sum + dleg + more + tail + '</div><aside class="hx-side">' + side + '</aside></div></div>';
+    el.innerHTML = '<div class="hx-bg" data-hxclose></div><div class="hx-card"><div class="hx-h">' + (inl ? '<div class="hxses">' + (kind === "mayors" ? myBar(d) : ELEC.term === CAL_TERM ? sessDot(kind) : '') + '</div>' : '<div><p class="eyebrow">' + esc(tt(kind === "mayors" ? "hxEyebrowMy" : "hxEyebrow")) + '</p><h3>' + esc(d.title) + '</h3></div>') + '<p class="hxrole">' + esc(tt(kind === "mayors" ? "roleMy" : kind === "senate" ? "roleSen" : "roleHou")) + '</p><button type="button" class="btn hx-x" data-hxclose aria-label="' + esc(tt("hxClose")) + '">' + esc(tt("hxClose")) + ' &times;</button></div><div class="hx-main' + (kind === "mayors" ? '' : ' nodet') + '"><div class="hx-vis"><div class="hxtop">' + views + (tools ? '<span class="hxmaponly">' + tools + '</span>' : '') + '</div>' + (kind === "mayors" || inl ? '' : '<div class="hxqtop">' + qH + '</div>') + hemi + mapv + listv + '<div class="hxv hxv-cal"></div>' + sum + dleg + more + tail + '</div><aside class="hx-side">' + side + '</aside></div></div>';
     if (inl) { inl.innerHTML = ""; inl.appendChild(el); } else document.body.appendChild(el);
     HX.el = el;
     (function () {

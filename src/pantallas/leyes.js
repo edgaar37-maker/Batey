@@ -1,7 +1,7 @@
-  // Leyes del cuatrienio en la pestaña Gobierno: lista que se abre y se cierra con un toque (empieza cerrada);
+  // Leyes del cuatrienio en la pestaña Gobierno: lista que se abre y se cierra con un toque (empieza abierta, pedido del dueño el 22 dic. 2026);
   // el buscador la filtra. Cada ley se abre con su PDF, sus documentos y las votaciones cargadas, como en las ventanas de cada cuerpo.
   (function () {
-    var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), laws = null, failed = false, shown = false, view = [];
+    var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), laws = null, failed = false, shown = true, view = [];
     var es = function () { return lang === "es"; }, N = function (n) { return n.toLocaleString("es-PR"); };
     // Clasificación por naturaleza y materia (data/fuentes/clasificacion-leyes.json, de scripts/clasificar_leyes.py).
     // Solo se muestra lo que pasó las reglas o se revisó a mano; lo demás queda «Por revisar».
@@ -42,14 +42,14 @@
       if (!CL || !laws) { clBox.hidden = true; return; }
       var cn = {}, cm = {}, np = 0;
       laws.forEach(function (l) { var c = cl(l); if (!c) return; natOk(c).forEach(function (k) { cn[k] = (cn[k] || 0) + 1; }); if (matOf(c)) cm[c.m] = (cm[c.m] || 0) + 1; if (c.pend.indexOf("naturaleza") >= 0) np++; });
-      var chip = function (k, lbl, n) { return '<button type="button" class="lc-chip" data-lcn="' + k + '" aria-pressed="' + (fNat === k) + '">' + esc(lbl) + (n != null ? '<b>' + N(n) + '</b>' : '') + '</button>'; };
-      var h = '<div class="lclrow"><span class="lcll" id="lclN">' + esc(tt("clN")) + '</span><div class="lc-chips" role="group" aria-labelledby="lclN">' + chip("", tt("clAll")) +
-        NATS.filter(function (k) { return cn[k]; }).map(function (k) { return chip(k, tt("nat_" + k), cn[k]); }).join("") + (np ? chip("pend", tt("clPend"), np) : "") + '</div></div>';
-      h += '<div class="lclrow"><label class="lcll" for="lclM">' + esc(tt("clM")) + '</label><select class="lsel" id="lclM"><option value="">' + esc(tt("clMAll")) + '</option>' +
-        Object.keys(cm).sort(function (a, b) { return a - b; }).map(function (k) { return '<option value="' + k + '"' + (fMat === k ? " selected" : "") + '>' + esc(matName(k)) + ' · ' + esc(es() ? "Título" : "Title") + ' ' + k + ' (' + N(cm[k]) + ')</option>'; }).join("") +
-        '</select><button type="button" class="lcli" data-lchow aria-expanded="false" aria-controls="lclHow">ⓘ ' + esc(tt("clHow")) + '</button></div>' + howHtml();
+      // Naturaleza y materia: dos listas desplegables en una fila, las dos con «Todas» de entrada (pedido del dueño, 22 dic. 2026)
+      var opt = function (v, lbl, n, sel) { return '<option value="' + v + '"' + (sel === v ? " selected" : "") + '>' + esc(lbl) + (n != null ? ' (' + N(n) + ')' : '') + '</option>'; };
+      var h = '<div class="lclrow"><label class="lcf"><span class="lcll">' + esc(tt("clN")) + '</span><select class="lsel" id="lclN">' + opt("", tt("clAll"), null, fNat) +
+        NATS.filter(function (k) { return cn[k]; }).map(function (k) { return opt(k, tt("nat_" + k), cn[k], fNat); }).join("") + (np ? opt("pend", tt("clPend"), np, fNat) : "") + '</select></label>' +
+        '<label class="lcf"><span class="lcll">' + esc(tt("clM")) + '</span><select class="lsel" id="lclM">' + opt("", tt("clAll"), null, fMat) +
+        Object.keys(cm).sort(function (a, b) { return a - b; }).map(function (k) { return opt(k, matName(k), cm[k], fMat); }).join("") + '</select></label>' +
+        '<button type="button" class="lcli" data-lchow aria-expanded="false" aria-controls="lclHow">ⓘ ' + esc(tt("clHow")) + '</button></div>' + howHtml();
       clBox.innerHTML = h; clBox.hidden = false;
-      var a = clBox.querySelector('.lc-chip[aria-pressed="true"]'); if (a && fNat) a.parentNode.scrollLeft = a.offsetLeft - 40;
     }
     function howHtml() {
       var T = LPRA ? Object.keys(LPRA.titulos).map(function (k) { return k + '. ' + esc(matName(k)); }).join(" · ") : "";
@@ -57,10 +57,9 @@
     }
     function showHow() { var p = clBox.querySelector("#lclHow"), b = clBox.querySelector("button[data-lchow]"); if (!p) return; p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden)); if (!p.hidden) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     clBox.addEventListener("click", function (e) {
-      var c = e.target.closest("[data-lcn]"); if (c) { fNat = c.dataset.lcn; shown = true; renderCl(); render(); return; }
       if (e.target.closest("[data-lchow]")) showHow();
     });
-    clBox.addEventListener("change", function (e) { if (e.target.id === "lclM") { fMat = e.target.value; shown = true; render(); } });
+    clBox.addEventListener("change", function (e) { if (e.target.id === "lclM") { fMat = e.target.value; shown = true; render(); } else if (e.target.id === "lclN") { fNat = e.target.value; shown = true; render(); } });
     function loadCl() {
       var j = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
       Promise.all([j("data/fuentes/clasificacion-leyes.json"), j("data/fuentes/lpra-titulos.json"), j("data/fuentes/leyes-base-lpra.json")]).then(function (r) {

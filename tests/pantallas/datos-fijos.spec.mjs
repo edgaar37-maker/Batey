@@ -24,8 +24,13 @@ test.describe("Leyes", () => {
   test("Clasificación: filtro por naturaleza, etiquetas y la regla visible", async ({ page, errores }) => {
     await abrir(page, "#gobierno/leyes");
     const cl = page.locator("#lawCl");
-    await expect(cl.locator('[data-lcn="conmemorativa"]')).toBeVisible();
-    await cl.locator('[data-lcn="conmemorativa"]').click();
+    // La lista de leyes ya está abierta al entrar
+    await expect(page.locator("#lawUl")).toBeVisible();
+    // Naturaleza y materia son listas desplegables que empiezan en «Todas»
+    await expect(cl.locator("#lclN")).toHaveValue("");
+    await expect(cl.locator("#lclM")).toHaveValue("");
+    await expect(cl.locator("#lclN option").first()).toHaveText("Todas");
+    await cl.locator("#lclN").selectOption("conmemorativa");
     const lista = page.locator("#lawList");
     await expect(lista.locator("details[data-li]")).toHaveCount(1);
     await expect(lista.locator(".ltags")).toContainText("Conmemorativa");
@@ -33,7 +38,7 @@ test.describe("Leyes", () => {
     // La ley dice por qué tiene esa naturaleza (el trozo literal del título) y que la materia está por revisar
     await expect(lista.locator(".lcla")).toContainText("El título dice");
     await expect(lista.locator(".lcla")).toContainText("Por revisar");
-    await cl.locator('[data-lcn=""]').click();
+    await cl.locator("#lclN").selectOption("");
     await expect(lista.locator("details[data-li]")).toHaveCount(3);
     await cl.locator("button[data-lchow]").click();
     await expect(cl.locator("#lclHow")).toBeVisible();

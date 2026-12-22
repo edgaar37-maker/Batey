@@ -367,7 +367,7 @@
   {
    "id": "corrada",
    "fuente": "congress.gov medidas",
-   "error": "https://api.congress.gov/v3/member/C000788/cosponsored-legislation?limit=250&offset=1250&format=json&"
+   "error": "https://api.congress.gov/v3/member/C000788/cosponsored-legislation?limit=250&offset=1000&format=json&"
   },
   {
    "id": "fuster",

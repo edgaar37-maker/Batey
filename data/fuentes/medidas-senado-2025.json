@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-19T10:49:03Z",
+ "consultado": "2026-12-22T11:00:41Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -1953,6 +1953,7 @@
    "pagina": "https://sutra.oslpr.org/legisladores/M-909",
    "medidas": [
     163209,
+    163276,
     163177,
     163068,
     162988,
@@ -5050,6 +5051,16 @@
    "sutra_id": "M-903",
    "pagina": "https://sutra.oslpr.org/legisladores/M-903",
    "medidas": [
+    163277,
+    163278,
+    163280,
+    163281,
+    163283,
+    163288,
+    163289,
+    163290,
+    163291,
+    163292,
     163022,
     163023,
     163024,
@@ -5624,6 +5635,10 @@
    "sutra_id": "M-901",
    "pagina": "https://sutra.oslpr.org/legisladores/M-901",
    "medidas": [
+    163284,
+    163285,
+    163286,
+    163287,
     163204,
     163205,
     163178,
@@ -6058,6 +6073,516 @@
   }
  ],
  "medidas": [
+  {
+   "sutra": 163287,
+   "codigo_sutra": "PS1677",
+   "medida": "P. del S. 1677",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163287",
+   "radicada": "2026-12-18",
+   "titulo": "Para crear la “ Ley de Prevención y Detección Temprana del Cáncer Ocupacional en Bomberos de Puerto Rico”; establecer un programa de vigilancia médica voluntaria y sin costo; adoptar protocolos para reducir la exposición a carcinógenos; establecer una presunción refutable de origen ocupacional para determinados cánceres en reclamaciones ante la Corporación del Fondo del Seguro del Estado; disponer la coordinación interagencial, la protección de datos clínicos, la evaluación del programa y su financiamiento; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-18"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163286,
+   "codigo_sutra": "PS1676",
+   "medida": "P. del S. 1676",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163286",
+   "radicada": "2026-12-18",
+   "titulo": "Para establecer la “Ley de Mediación Compulsoria y Acceso Efectivo a la Justicia en los Procedimientos Civiles de Puerto Rico” para garantizar el acceso efectivo a una justicia justa, rápida, económica y accesible; y disponer el referido a mediación desde la contestación de la demanda en los casos civiles ante el Tribunal de Primera Instancia, el período de mediación y la suspensión del litigio, las excepciones y garantías procesales, la selección de mediadores, el arbitraje voluntario y la distribución de sus gastos, la implantación de la Ley y la publicación de estadísticas; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-18"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163285,
+   "codigo_sutra": "PS1675",
+   "medida": "P. del S. 1675",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163285",
+   "radicada": "2026-12-18",
+   "titulo": "Para enmendar el inciso (f) del Artículo 4 de la Ley 266-2004, según enmendada, conocida como “Ley del Registro de Personas Convictas por Delitos Sexuales y Abuso Contra Menores”, a los fines de ampliar los lugares respecto a los cuales se prohíbe que un ofensor sexual convicto por delitos contra un menores de edad establezca su residencia a quinientos (500) pies o menos; para incluir en el área de protección a los centros de tutoría o terapia para menores, los campamentos de niños, los parques recreativos, las instalaciones deportivas destinadas al uso de menores de edad y las academias de deporte, música, baile y otras disciplinas en las que participan principalmente menores de edad; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-18"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163284,
+   "codigo_sutra": "PS1674",
+   "medida": "P. del S. 1674",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163284",
+   "radicada": "2026-12-18",
+   "titulo": "Para enmendar el Artículo 136 de la Ley 146-2012, según enmendada, conocida como “Código Penal de Puerto Rico”, a los fines de establecer una modalidad grave del delito de exposiciones obscenas, aplicable a toda persona que propósitos sexuales, exponga cualquier parte íntima de su cuerpo con la intención de que otra persona la vea, con temeridad en cuanto a si dicha exposición le causará alarma, angustia o humillación; disponer la pena correspondiente; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-18"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163291,
+   "codigo_sutra": "RS0700",
+   "medida": "R. del S. 700",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163291",
+   "radicada": "2026-12-17",
+   "titulo": "Para ordenar a la Comisión de Trabajo y Relaciones Laborales del Senado de Puerto Rico realizar una investigación sobre los servicios de rehabilitación, readiestramiento y reincorporación al empleo de trabajadores lesionados bajo la administración de la Corporación del Fondo del Seguro del Estado; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163290,
+   "codigo_sutra": "RS0699",
+   "medida": "R. del S. 699",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163290",
+   "radicada": "2026-12-17",
+   "titulo": "Para ordenar a la Comisión de Ciencia, Tecnología e Inteligencia Artificial del Senado de Puerto Rico realizar una investigación sobre los preparativos, mecanismos de implantación, accesibilidad y seguimiento de la Ley 116-2026, denominada “Ley de Transparencia y Derecho a la Interacción Humana en Servicios Públicos Asistidos por Inteligencia Artificial”; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163289,
+   "codigo_sutra": "RS0698",
+   "medida": "R. del S. 698",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163289",
+   "radicada": "2026-12-17",
+   "titulo": "Para ordenar a la Comisión de Ciencia, Tecnología e Inteligencia Artificial del Senado de Puerto Rico realizar una investigación sobre la utilización existente o proyectada de sistemas de inteligencia artificial como apoyo en la atención de llamadas, clasificación de incidentes, traducción y despacho de servicios de emergencia en Puerto Rico; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163288,
+   "codigo_sutra": "RS0697",
+   "medida": "R. del S. 697",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163288",
+   "radicada": "2026-12-17",
+   "titulo": "Para ordenar a la Comisión de Ciencia, Tecnología e Inteligencia Artificial del Senado de Puerto Rico realizar una investigación sobre la infraestructura, los recursos humanos, la colaboración interinstitucional y las oportunidades de financiamiento para la investigación científica en inteligencia artificial en universidades e instituciones de educación superior de Puerto Rico; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163283,
+   "codigo_sutra": "PS1673",
+   "medida": "P. del S. 1673",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163283",
+   "radicada": "2026-12-17",
+   "titulo": "Para crear la «Ley de Garantías para el Registro Digital de Asistencia mediante Dispositivos Electrónicos Personales»; establecer condiciones para el uso voluntario de teléfonos, tabletas y otros dispositivos personales en sistemas patronales de registro de asistencia; garantizar un método alterno sin costo para el trabajador; delimitar la recopilación de datos de localización y los permisos de acceso de las aplicaciones; disponer sobre información, protección de datos, fallas tecnológicas, prohibición de represalias, fiscalización y reglamentación; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163281,
+   "codigo_sutra": "PS1672",
+   "medida": "P. del S. 1672",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163281",
+   "radicada": "2026-12-17",
+   "titulo": "Para crear la «Ley de Tarifa Mínima para Servicios Institucionales de Salud en Instalaciones Públicas de Puerto Rico»; exigir a los aseguradores y a las organizaciones de servicios de salud que paguen a las instituciones públicas participantes, por servicios cubiertos bajo planes comerciales, al menos la menor tarifa pactada con instituciones privadas de la misma red por servicios equivalentes; establecer el método de cálculo y pago; prohibir el cobro del ajuste al paciente; y facultar al Comisionado de Seguros para reglamentar y fiscalizar su cumplimiento, adjudicar querellas y ordenar el pago de diferencias.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163280,
+   "codigo_sutra": "PS1671",
+   "medida": "P. del S. 1671",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163280",
+   "radicada": "2026-12-17",
+   "titulo": "Para crear el Programa «Cubierta a tu Alcance» y ofrecer, mediante una prima mensual, un plan médico voluntario a residentes sin cubierta médica integral cuyos ingresos excedan el límite del Plan de Salud del Gobierno de Puerto Rico (Plan Vital); establecer los requisitos de participación, contratación y financiamiento; y disponer las garantías de acceso, fiscalización y cumplimiento.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163278,
+   "codigo_sutra": "PS1670",
+   "medida": "P. del S. 1670",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163278",
+   "radicada": "2026-12-17",
+   "titulo": "Para crear la «Ley de Pago Oportuno a la Administración de Servicios Médicos de Puerto Rico», a fin de exigir a la Administración de Compensaciones por Accidentes de Automóviles y a la Corporación del Fondo del Seguro del Estado el pago oportuno de los servicios médico-hospitalarios prestados por dicha Administración cuya responsabilidad de pago les corresponda; establecer términos de facturación, objeción, pago y recobro; disponer la conciliación de cuentas pendientes; enmendar el apartado (3) del inciso (G) del Artículo 4 de la Ley 111-2020, conocida como «Ley de Protección Social por Accidentes de Vehículos de Motor», y el inciso (1) del Artículo 2 de la Ley Núm. 80 de 3 de junio de 1980, según enmendada; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163277,
+   "codigo_sutra": "PS1669",
+   "medida": "P. del S. 1669",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163277",
+   "radicada": "2026-12-17",
+   "titulo": "Para crear la «Ley Apadrina a Centro Médico» y establecer aportaciones voluntarias mediante la renovación del marbete, el reintegro contributivo y un portal de donativos; crear un fondo especial para equipos, suministros y mejoras de las instalaciones que administra u opera la Administración de Servicios Médicos de Puerto Rico (ASEM); regular el apadrinamiento de proyectos, la aceptación de bienes y la administración, implantación y fiscalización del Programa; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163292,
+   "codigo_sutra": "PS0701",
+   "medida": "P. del S. 701",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163292",
+   "radicada": "2026-12-17",
+   "titulo": "Para ordenar a la Comisión de Trabajo y Relaciones Laborales del Senado de Puerto Rico realizar una investigación sobre la protección de trabajadores expuestos a calor extremo en sus centros de trabajo y las actuaciones de prevención, vigilancia, orientación e inspección del sistema de seguridad y salud ocupacional de Puerto Rico; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Roxanna I. Soto Aguilú",
+     "cargo_sutra": "Senador por Acumulación, PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-903",
+     "persona": "Roxanna I. Soto Aguilú"
+    }
+   ]
+  },
+  {
+   "sutra": 163276,
+   "codigo_sutra": "PS1668",
+   "medida": "P. del S. 1668",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163276",
+   "radicada": "2026-12-16",
+   "titulo": "Para añadir un nuevo Artículo 23-A, y enmendar el Artículo 27 de la Ley Núm. 163-2024, según enmendada, conocida como “Ley para la Protección, Seguridad, Integración, Bienestar y Desarrollo Integral de las Personas con el Trastorno del Espectro Autista” los fines de establecer expresamente el derecho de las personas con el trastorno del espectro autista a recibir turnos prioritarios en las oficinas médicas públicas y privadas de Puerto Rico; disponer las obligaciones de los proveedores de servicios médicos; establecer los mecanismos de fiscalización y las penalidades aplicables por incumplimiento; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-16"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Brenda Pérez Soto",
+     "cargo_sutra": "Senador Distrito III (Arecibo), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-909",
+     "persona": "Brenda Pérez Soto"
+    }
+   ]
+  },
   {
    "sutra": 163209,
    "codigo_sutra": "PS1667",
@@ -32678,15 +33203,19 @@
    "radicada": "2026-05-12",
    "titulo": "Para enmendar el inciso (a)(1) del Artículo 5 de la Ley 57-2023, según enmendada, conocida como “Ley para Prevención del Maltrato, Preservación de la Unidad Familiar y para la Seguridad, Bienestar y Protección de los Menores”, a los fines de establecer que los empleados del Departamento de Educación harán los referidos de situaciones de maltrato de estudiantes dentro de un término no mayor de veinticuatro (24) horas; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 25,
+   "eventos": 26,
    "ultimo_evento": {
-    "evento": "Enviado a la Gobernadora",
-    "fecha": "2026-11-18"
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-17"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
+   "etapa": "vetada",
+   "etapa_fecha": "2026-12-17",
    "ley": null,
-   "veto": null,
+   "veto": {
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-17",
+    "documento": null
+   },
    "autores": [
     {
      "orden": 1,
@@ -36004,15 +36533,19 @@
    "radicada": "2026-04-29",
    "titulo": "Para ordenar al Departamento de la Familia del Gobierno de Puerto Rico a establecer y poner en funcionamiento, dentro del término improrrogable de ciento ochenta (180) días, una oficina local en el Municipio de Adjuntas; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 22,
+   "eventos": 23,
    "ultimo_evento": {
-    "evento": "Enviado a la Gobernadora",
-    "fecha": "2026-11-18"
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
+   "etapa": "vetada",
+   "etapa_fecha": "2026-12-18",
    "ley": null,
-   "veto": null,
+   "veto": {
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-18",
+    "documento": null
+   },
    "autores": [
     {
      "orden": 1,
@@ -41192,16 +41725,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/160767",
    "radicada": "2026-03-19",
-   "titulo": "Para enmendar el inciso 2 de la Sección 9.1 del Artículo 9 de la Ley 8-2017, según enmendada, conocida como “Ley para la Administración y Transformación de los Recursos Humanos en el Gobierno de Puerto Rico”, a los fines de flexibilizar el uso de la licencia por enfermedad mediante una licencia especial a ser solicitada por el empleado en situaciones de tratamiento prolongado relacionado a sus hijos o hijas, así como de personas de edad avanzada o con impedimentos dentro de su núcleo familiar, personas bajo su custodia o tutela legal, o personas que convivan bajo el mismo techo; y para otros fines relacionados.",
+   "titulo": "Para enmendar el inciso 2 de la Sección 9.1 del Artículo 9 de la Ley 8-2017, según enmendada, conocida como \"Ley para la Administración y Transformación de los Recursos Humanos en el Gobierno de Puerto Rico\", a los fines de flexibilizar el uso de la licencia por enfermedad mediante una licencia especial a ser solicitada por el empleado en situaciones de tratamiento prolongado relacionado a sus hijos o hijas, así como de personas de edad avanzada o con impedimentos dentro de su núcleo familiar, en el cuarto grado de consanguinidad y segundo de afinidad, personas bajo su custodia o tutela legal, o personas que convivan bajo el mismo techo; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 20,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-17",
+   "ley": "257-2026",
    "veto": null,
    "autores": [
     {
@@ -49463,15 +49996,19 @@
    "radicada": "2026-02-04",
    "titulo": "Para designar el primer párrafo del Artículo 2.6 como inciso (a) y añadir un nuevo inciso (b) a la Ley Núm. 106 de 23 de agosto de 2017, según enmendada, conocida como “Ley para Garantizar el Pago a Nuestros Pensionados y Establecer un Nuevo Plan de Aportaciones Definidas para los Servidores Públicos”, con el propósito de incluir a los padres o madres que se separen del servicio para dedicarse al cuido de sus hijos con incapacidad o enfermedad terminal, permitiéndoles acceder a los beneficios de retiro acumulados; y para otros fines.",
    "administracion": null,
-   "eventos": 23,
+   "eventos": 24,
    "ultimo_evento": {
-    "evento": "Enviado a la Gobernadora",
-    "fecha": "2026-11-18"
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
+   "etapa": "vetada",
+   "etapa_fecha": "2026-12-18",
    "ley": null,
-   "veto": null,
+   "veto": {
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-18",
+    "documento": null
+   },
    "autores": [
     {
      "orden": 1,
@@ -53421,16 +53958,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/160191",
    "radicada": "2026-01-29",
-   "titulo": "Para añadir un nuevo inciso (i) al Artículo 2.003 de la Ley 107-2020, según enmendada, conocida como “Código Municipal de Puerto Rico”, con el propósito de incluir la Oficina de Iniciativas Comunitarias y de Base de Fe entre las unidades administrativas de la estructura básica organizacional de cada municipio, con el fin de fortalecer la cooperación y coordinación entre el gobierno municipal y estas entidades para promover el bienestar y desarrollo económico de nuestras comunidades, crear conciencia social, fomentar el desarrollo de valores y la sana convivencia social; y para otros fines relacionados. Por Petición:",
+   "titulo": "Para enmendar el Artículo 2.003 del Capítulo II de la Ley 107-2020, según enmendada, conocida como \"Código Municipal de Puerto Rico\", a fin de incluir la Oficina de Iniciativas Comunitarias y de Base de Fe entre las unidades administrativas de la estructura básica organizacional de cada municipio, con el propósito de fortalecer la cooperación y coordinación entre el gobierno municipal y estas entidades; y para otros fines relacionados. Por Petición:",
    "administracion": null,
    "eventos": 27,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-17",
+   "ley": "256-2026",
    "veto": null,
    "autores": [
     {
@@ -61943,15 +62480,19 @@
    "radicada": "2026-01-07",
    "titulo": "Para enmendar el Artículo 6 de la Ley Núm. 23-1991, según enmendada, conocida como “Ley del Fideicomiso Institucional de la Guardia Nacional de Puerto Rico”, a fin de incluir a los policías municipales y a los Oficiales de Custodia entre aquellos funcionarios que pueden beneficiarse de la compra directa de productos en las tiendas militares y cantinas operadas por la Guardia Nacional de Puerto Rico; atemperar a legislación vigente; y realizar correcciones técnicas y de estilo.",
    "administracion": null,
-   "eventos": 25,
+   "eventos": 26,
    "ultimo_evento": {
-    "evento": "Enviado a la Gobernadora",
-    "fecha": "2026-11-18"
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
+   "etapa": "vetada",
+   "etapa_fecha": "2026-12-18",
    "ley": null,
-   "veto": null,
+   "veto": {
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-18",
+    "documento": null
+   },
    "autores": [
     {
      "orden": 1,
@@ -63255,15 +63796,19 @@
    "radicada": "2025-12-15",
    "titulo": "Para enmendar los artículos 1, 2, 3, 4, 5, 6, 7 y 8 de la Ley 19-2011, según enmendada, conocida como “Ley del Registro Interactivo de Propiedades Públicas con Oportunidad de Desarrollo Económico o Conservación y Protección”, con el propósito de ampliar los alcances de dicha Ley, para que puedan aprovecharse las fincas agrícolas vacantes pertenecientes a la Autoridad de Tierras de Puerto Rico, así como cualquier otro predio disponible que sea propiedad de la Compañía de Fomento Industrial, la Administración de Terrenos y el Departamento de la Vivienda; renombrar la Ley como “Ley del Registro Interactivo de Propiedades Públicas y Fincas Agrícolas con Oportunidad de Desarrollo Económico, Aprovechamiento o Conservación y Protección”; hacer enmiendas técnicas; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 25,
+   "eventos": 26,
    "ultimo_evento": {
-    "evento": "Enviado a la Gobernadora",
-    "fecha": "2026-11-18"
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
+   "etapa": "vetada",
+   "etapa_fecha": "2026-12-18",
    "ley": null,
-   "veto": null,
+   "veto": {
+    "evento": "Veto de Bolsillo",
+    "fecha": "2026-12-18",
+    "documento": null
+   },
    "autores": [
     {
      "orden": 1,
@@ -112565,16 +113110,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/153852",
    "radicada": "2025-02-19",
-   "titulo": "Para enmendar el Artículo 6 de la Ley Núm. 23-1991, según enmendada, conocida como “Ley del Fideicomiso Institucional de la Guardia Nacional de Puerto Rico”, a los fines de permitir a los empleados, retirados de FIGNA y retirados de la Guardia Nacional a participar de los beneficios de las tiendas militares de la Guardia Nacional de Puerto Rico y para otros fines. Por Petición:",
+   "titulo": "Para enmendar el inciso uno (1); añadir nuevos incises ocho (8), nueve (9) y diez (10) y renumerar y enmendar el actual inciso ocho (8) como inciso once (11) del Artículo 6 de la Ley Núm. 23-1991, según enmendada, conocida como \"Ley del Fideicomiso Institucional de la Guardia Nacional de Puerto Rico\", a los fines de permitir a los empleados de dicho Fideicomiso, retirados de la Guardia Nacional y a los participantes de la Academia Puerto Rico Youth Challenge y del Programa de Patrulla Aerea Civil a participar de los beneficios de las tiendas militares de la Guardia Nacional de Puerto Rico; y para otros fines relacionados. Por Petición:",
    "administracion": null,
    "eventos": 26,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-17",
+   "ley": "255-2026",
    "veto": null,
    "autores": [
     {
@@ -113591,16 +114136,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/153840",
    "radicada": "2025-02-18",
-   "titulo": "Para enmendar el Artículo 127-A de la Ley 146-2012, según enmendada, conocida como “Código Penal de Puerto Rico”, a los fines de aumentar la pena impuesta por cometer el delito de maltrato a personas de edad avanzada.",
+   "titulo": "Para enmendar el Artículo 127-A de la Ley Núm. 146-2012, según enmendada, conocida como \"Código Penal de Puerto Rico\", a los fines de aumentar la pena impuesta por cometer el delito de maltrato a personas de edad avanzada.",
    "administracion": null,
    "eventos": 31,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-12-01"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-12-01",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-18",
+   "ley": "258-2026",
    "veto": null,
    "autores": [
     {
@@ -123175,16 +123720,16 @@
    "tipo": "Proyecto del Senado",
    "ficha_medida": "https://sutra.oslpr.org/medidas/152841",
    "radicada": "2025-01-08",
-   "titulo": "Para añadir un nuevo inciso (r) en el Articulo 3 de la Ley 17'2017, conocida como \"Ley para la Promoción de Puerto Rico como Destino\", con el propósito de establecer que, como parte de sus estrategias, la Corporación para la Promoción de Puerto Rico como Destino, podría desarrollar iniciativas dirigidas a mercadear a Puerto Rico, como un destino académico o de turismo culinario, deportivo y recreativo, cultural, médico, de naturaleza y aventura, de lujo y de convenciones, entre otros; y para otros fines relacionados.",
+   "titulo": "Para añadir un nuevo inciso (s) en el Artículo 3 de la Ley 17-2017, según enmendada, conocida como \"Ley para la Promoción de Puerto Rico como Destino\", con el propósito de establecer que, como parte de sus estrategias, la Corporación para la Promoción de Puerto Rico como Destino, podrá desarrollar iniciativas dirigidas a mercadear a Puerto Rico, como un destino académico o de turismo culinario, deportivo y recreativo, cultural, medico, de naturaleza y aventura, de lujo y de convenciones, entre otros; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 22,
    "ultimo_evento": {
     "evento": "Enviado a la Gobernadora",
     "fecha": "2026-11-18"
    },
-   "etapa": "gobernador",
-   "etapa_fecha": "2026-11-18",
-   "ley": null,
+   "etapa": "ley",
+   "etapa_fecha": "2026-12-17",
+   "ley": "254-2026",
    "veto": null,
    "autores": [
     {

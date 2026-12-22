@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-21",
+ "consultado": "2026-12-22",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -15153,6 +15153,16 @@
    "ruta": "estadisticas/estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data/usdol-reclamossegurodesempleo-26-11-28.xlsx",
    "sha256": "346a8525674bac6850cd723e3d320b60afbac0a1c712069eabab81ecfde5e045",
    "bytes": 109040
+  },
+  {
+   "producto": "estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b29603a0a059ba4d0e05d71_USDOL-reclamosSeguroDesempleo-26-12-05.xlsx",
+   "archivo": "USDOL-reclamosSeguroDesempleo-26-12-05.xlsx",
+   "ruta": "estadisticas/estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data/usdol-reclamossegurodesempleo-26-12-05.xlsx",
+   "sha256": "3fb52dac26fa932643fc12274de28dc10daf13bdf6820a3f0c451bf0ddfe452f",
+   "bytes": 109082
   },
   {
    "producto": "estadisticos-relacionados-querellas-de-maltrato-hacia-las-personas-de-edad-avanzada-60-reportadas-por-la-oficina-del-procurador-de-las-personas-de-edad-avanzada",
@@ -48448,6 +48458,26 @@
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b293ef78253cc9ad99f0891_DACO-PrecioMayoristas-2026-12-19.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-19.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-19.pdf",
+   "sha256": "53f2f39afc2b9dc8fd0dab3911fbacb585b38fc8e1cac1ed0ed19a4c030f8262",
+   "bytes": 171368
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b293f1d8b94732e2bb98b37_DACO-PrecioMayoristas-2026-12-21.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-21.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-21.pdf",
+   "sha256": "7ff113cb53958b20281a9cd385cd43318a34986f8e9de572e9d92a40b1ac1e60",
+   "bytes": 171210
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/694eb58ae3e0cc0250907c74_DACO_PrecioMayoristas_20160519.pdf",
    "archivo": "DACO_PrecioMayoristas_20160519.pdf",
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco_preciomayoristas_20160519.pdf",
@@ -60853,6 +60883,16 @@
    "ruta": "estadisticas/registro-de-emanaciones-de-gases-y-olores-objetables-en-las-escuelas-publicas/datos-sobre-emanaciones-de-gas.pdf",
    "sha256": "37870e9f238019d391677041d3fe93050bff14b34958da974c6a308c81c1f10a",
    "bytes": 128971
+  },
+  {
+   "producto": "registro-de-establecimientos-de-cuidado-desarrollo-y-aprendizaje-ccda-de-los-ninos-y-ninas",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b23e3f43dd648dc6cc6a39c_Centros de Cuidado y Desarrollo del Aprendizaje Diurno Niños - JUL2024.pdf",
+   "archivo": "Centros de Cuidado y Desarrollo del Aprendizaje Diurno Niños - JUL2024.pdf",
+   "ruta": "estadisticas/registro-de-establecimientos-de-cuidado-desarrollo-y-aprendizaje-ccda-de-los-ninos-y-ninas/centros-de-cuidado-y-desarrollo-del-aprendizaje-diurno-ni-os---jul2024.pdf",
+   "sha256": "1edc7f342f4f9782a80bedbf28937990df46884f01f9ab25d66072dad62f9330",
+   "bytes": 395651
   },
   {
    "producto": "registro-de-establecimientos-de-cuidado-desarrollo-y-aprendizaje-ccda-de-los-ninos-y-ninas",

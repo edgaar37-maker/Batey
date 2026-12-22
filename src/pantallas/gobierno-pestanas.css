@@ -62,7 +62,9 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 .hx-main.v-list .hxv-hemi, .hx-main.v-list .hxv-map { display: none; }
 .hxv-list { display: flex; flex-direction: column; gap: 8px; }
 .hxv-list .hxq { max-width: 420px; }
-.hxv-list .hxall { max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 28px; }
+/* Espacio definido con scroll propio (pedido del dueño, 22 dic. 2026): media pantalla, mide siempre lo mismo al filtrar o buscar;
+   la última fila queda cortada y desvanecida para indicar que hay más; fuera de la lista se mueve la página. */
+.hxv-list .hxall { height: 50vh; height: 50svh; max-height: none; overflow-y: auto; overscroll-behavior: contain; align-content: start; padding-bottom: 28px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 28px; }
 .hxv-list .hxall button span { white-space: normal; }
 /* las votaciones, como lista con rayas en vez de tarjetas con borde */
 .hx-in .hxvl { gap: 0 28px; }
@@ -110,3 +112,8 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 }
 @media (max-width: 900px) { .hx-in .hx-side { padding-left: 0; } }
 .hxv-list .hxall li.sfout { display: none; }
+/* Recuadro de la persona en la pestaña: sin «Volver al resumen»; una X lo cierra */
+.hx-in #hxdet { position: relative; }
+.hx-in .hxx { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; border-radius: 8px; cursor: pointer; }
+.hx-in .hxx:hover { background: rgba(var(--ink-rgb), .07); color: var(--ink); }
+.hx-in .hxx + .hxperson { padding-right: 34px; }

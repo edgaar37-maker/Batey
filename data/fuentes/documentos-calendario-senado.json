@@ -4,7 +4,7 @@
   "https://senado.pr.gov/orden-de-los-asuntos",
   "https://senado.pr.gov/calendario-ordenes-especiales-del-dia"
  ],
- "consultado": "2026-12-03",
+ "consultado": "2026-12-22",
  "nota": "PDF oficial de cada sesión, como lo publica el Senado (el listado muestra las últimas 30). La Orden de los Asuntos sale el mismo día de la sesión; el Calendario, el día antes.",
  "documentos": [
   {
@@ -726,6 +726,18 @@
    "ruta": "senado/calendario-ordenes/2026/calendario-de-ordenes-especiales-del-da-martes-17-de-noviembre-del-2026.pdf",
    "sha256": "7d1b1ece39ceac87976ad6cca72c790f554a208b55e0df8ca22eab71d2a856ba",
    "bytes": 29724058
+  },
+  {
+   "camara": "senate",
+   "tipo": "special_orders",
+   "fecha": "2027-01-11",
+   "titulo": "Calendario de Órdenes Especiales del Día",
+   "sesion": "5ta Sesión Ordinaria",
+   "url": "https://senado.pr.gov/document_vault/calendario_ordenes_esp/Calendario-de-Ordenes-Especiales-del-Da-Lunes-11-de-enero-de-2027.pdf",
+   "archivo": "Calendario-de-Ordenes-Especiales-del-Da-Lunes-11-de-enero-de-2027.pdf",
+   "ruta": "senado/calendario-ordenes/2027/calendario-de-ordenes-especiales-del-da-lunes-11-de-enero-de-2027.pdf",
+   "sha256": "3a80b87a35c36ae4631b8b7fe2c7c7d1a529d2c9c927861308c3b0de48d6a64a",
+   "bytes": 63494621
   }
  ]
 }

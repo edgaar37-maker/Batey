@@ -41,6 +41,11 @@ test.describe("Pestañas", () => {
     await expect(page.locator("#gtfull .hx .hx-h .insess")).toBeVisible();
     await expect(page.locator("#gtfull .hx #hxq")).toHaveCount(0);
     await expect(page.locator("#gtfull .hx .hxrole")).toContainText(/Cámara alta|upper chamber/);
+    // «Lista» junto al hemiciclo; la lista ya no va al final de la página
+    await expect(page.locator("#gtfull .hxfind")).toHaveCount(0);
+    await page.locator('#gtfull [data-hxview="list"]').click();
+    await expect(page.locator("#gtfull .hxv-list .hxall li").first()).toBeVisible();
+    await expect(page.locator("#gtfull .hxsvg")).toBeHidden();
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="cam"]').click();
     await expect(page.locator("#gtfull .hx .hxrole")).toContainText(/Cámara baja|lower chamber/);
@@ -119,7 +124,11 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#gtfull .hx .mybar")).toContainText("PPD");
     await expect(page.locator("#gtfull .hxmap path.hxm")).toHaveCount(78);
     await expect(page.locator("#gtfull .hxlab text").first()).toBeVisible();
-    await expect(page.locator('#gtfull [data-hxview="map"]')).toBeHidden();
+    // «Lista» junto al mapa: los 78 alcaldes con su buscador
+    await page.locator('#gtfull [data-hxview="list"]').click();
+    await expect(page.locator("#gtfull .hxv-list .hxall li")).toHaveCount(78);
+    await expect(page.locator("#gtfull .hxmap")).toBeHidden();
+    await page.locator('#gtfull [data-hxview="map"]').click();
     // tocar un municipio muestra su alcalde
     await page.locator('#gtfull path.hxm[data-mu="Ponce"]').click({ force: true });
     await expect(page.locator("#gtfull #hxdet")).toContainText("Marlese Sifre");

@@ -31,12 +31,13 @@
   }
   function hxSeatType(m) { return m.seat === "d" ? "d" : m.added ? "x" : "a"; }
   function hxSeatF(k) {
-    var H = HX; H.sf = H.sf === k ? null : k; if (H.sf && H.view !== "hemi") hxSetView("hemi");
+    var H = HX; H.sf = H.sf === k ? null : k; if (H.sf && H.view !== "hemi" && H.view !== "list") hxSetView("hemi");
     if (H.sf && H.vote != null) { H.vote = null; vtApply(); if (!H.sel) hxShow(""); }
     if (H.sf && H.sel) hxSelect(null);
     var vis = H.el.querySelector(".hx-vis");
     Array.prototype.forEach.call(vis.querySelectorAll("g.hxd"), function (g) { var it = H.data.items[+g.dataset.k]; g.classList.toggle("sfh", !!H.sf && !!it && !!it.m && hxSeatType(it.m) === H.sf); });
     vis.classList.toggle("has-sf", !!H.sf);
+    Array.prototype.forEach.call(H.el.querySelectorAll(".hxv-list .hxall [data-hxk]"), function (b) { var it = H.data.items[+b.dataset.hxk]; b.parentNode.classList.toggle("sfout", !!H.sf && !(it && it.m && hxSeatType(it.m) === H.sf)); });
     Array.prototype.forEach.call(H.el.querySelectorAll("[data-hxsf]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.hxsf === H.sf)); });
   }
   function hxSelect(sel) {

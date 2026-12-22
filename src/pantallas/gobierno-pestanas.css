@@ -107,3 +107,4 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
   .gt-alc .hx-side { order: 2; }
 }
 @media (max-width: 900px) { .hx-in .hx-side { padding-left: 0; } }
+.hxv-list .hxall li.sfout { display: none; }

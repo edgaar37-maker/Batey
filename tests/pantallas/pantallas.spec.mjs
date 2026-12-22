@@ -46,6 +46,14 @@ test.describe("Pestañas", () => {
     await page.locator('#gtfull [data-hxview="list"]').click();
     await expect(page.locator("#gtfull .hxv-list .hxall li").first()).toBeVisible();
     await expect(page.locator("#gtfull .hxsvg")).toBeHidden();
+    // «16 por distrito · 11 por acumulación · 1 por minoría» también filtran la lista, sin volver al hemiciclo
+    const todos = await page.locator("#gtfull .hxv-list .hxall li:visible").count();
+    await page.locator('#gtfull [data-hxsf="a"]').click();
+    await expect(page.locator('#gtfull [data-hxview="list"]')).toHaveAttribute("aria-pressed", "true");
+    const acum = await page.locator('#gtfull [data-hxsf="a"]').innerText();
+    await expect(page.locator("#gtfull .hxv-list .hxall li:visible")).toHaveCount(parseInt(acum, 10));
+    await page.locator('#gtfull [data-hxsf="a"]').click();
+    await expect(page.locator("#gtfull .hxv-list .hxall li:visible")).toHaveCount(todos);
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="cam"]').click();
     await expect(page.locator("#gtfull .hx .hxrole")).toContainText(/Cámara baja|lower chamber/);

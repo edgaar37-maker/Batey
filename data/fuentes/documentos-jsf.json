@@ -1,6 +1,6 @@
 {
  "fuente": "Junta de Supervisión y Administración Financiera para Puerto Rico, biblioteca de documentos",
- "consultado": "2026-12-22T11:12:23Z",
+ "consultado": "2026-12-23T11:07:21Z",
  "nota": "Copia exacta de cada archivo de la biblioteca de la Junta (Google Drive o docs.oversightboard.pr.gov), con su huella SHA-256. «fuente» es el enlace que publica la Junta; «url», la descarga directa. «sin_copia»: enlaces que no dieron un archivo (se enlaza el original).",
  "sin_copia": [
   "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/2022-33462_3185.docx",
@@ -109719,6 +109719,28 @@
    "bytes": 209385
   },
   {
+   "lista": "biblioteca",
+   "registro": "16l075v_YnnnqGUCBLp46xx4PK-Vscvsm",
+   "fecha": "2026-12-22",
+   "fuente": "https://drive.google.com/file/d/16l075v_YnnnqGUCBLp46xx4PK-Vscvsm/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=16l075v_YnnnqGUCBLp46xx4PK-Vscvsm&export=download&confirm=t",
+   "archivo": "JSAF - Carta - COR3 - Arbitrios de construccioÌn municipal - 22 de diciembre de 2026.pdf",
+   "ruta": "jsf/biblioteca/16l075v_YnnnqGUCBLp46xx4PK-Vscvsm.pdf",
+   "sha256": "0dcbf503a43c0d896c4a87627e5b94a98917b2fc6e13c4ff6672caebeab61d6d",
+   "bytes": 264855
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1xzCHjogLxhJ_g2RfXiDr8h3FaWPAOAN4",
+   "fecha": "2026-12-22",
+   "fuente": "https://drive.google.com/file/d/1xzCHjogLxhJ_g2RfXiDr8h3FaWPAOAN4/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1xzCHjogLxhJ_g2RfXiDr8h3FaWPAOAN4&export=download&confirm=t",
+   "archivo": "FOMB - Letter - COR3 - Municipal Excise Taxes - December 22, 2026-.pdf",
+   "ruta": "jsf/biblioteca/1xzCHjogLxhJ_g2RfXiDr8h3FaWPAOAN4.pdf",
+   "sha256": "17e45269167d3cb53c6a70bd76f9ac16a98ad1b04fdcde065529ba2c77f0ce46",
+   "bytes": 921686
+  },
+  {
    "lista": "contratos",
    "registro": "fb72f0325a190d01",
    "fecha": "2017-11-23",
@@ -144268,6 +144290,17 @@
    "ruta": "jsf/contratos/8095_prasaandantillespowerdepot-inc.-december2026-.pdf",
    "sha256": "bda7e1af053e89882210ef01e1010ae5765eb110469b55395eda353d566d7b0e",
    "bytes": 308781
+  },
+  {
+   "lista": "contratos",
+   "registro": "363d60ce5da6c2f8",
+   "fecha": "2026-12-22",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8087_PRIFAandDelValleGroup,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8087_PRIFAandDelValleGroup,LLC(December2026).pdf",
+   "archivo": "8087_prifaanddelvallegroup-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8087_prifaanddelvallegroup-llc-december2026-.pdf",
+   "sha256": "7999bf86685ee4407a1631d4fb82902501d6920327eaa015241bef2c27d11a58",
+   "bytes": 296752
   },
   {
    "lista": "leyes",

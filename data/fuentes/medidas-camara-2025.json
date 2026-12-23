@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-22T11:02:14Z",
+ "consultado": "2026-12-23T11:00:12Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -8049,10 +8049,10 @@
    "radicada": "2026-10-29",
    "titulo": "Para ordenar a la Autoridad de Energía Eléctrica de Puerto Rico (AEE), la Autoridad para las Alianzas Público-Privadas de Puerto Rico (AAPP), la Autoridad de los Puertos de Puerto Rico (AP) y cualquier otra entidad o instrumentalidad pública concernida, a iniciar inmediatamente los procedimientos legales y administrativos necesarios para cancelar los contratos que mantienen con NFEnergia LLC correspondiente al suministro de gas natural y la exclusividad de uso en los Muelles A y B en el sector portuario de Puerto Nuevo en la Bahía de San Juan, así como cualquier acuerdo suplementario relacionado a dichos contratos; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 12,
+   "eventos": 15,
    "ultimo_evento": {
-    "evento": "Vista Pública: Salón María Martínez de Pérez Almiroty",
-    "fecha": "2026-12-02"
+    "evento": "Remitido a la Comisión de Reglas y Calendario del Senado",
+    "fecha": "2026-12-17"
    },
    "etapa": "aprobada_camara",
    "etapa_fecha": "2026-11-02",

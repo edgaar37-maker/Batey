@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-22T11:00:41Z",
+ "consultado": "2026-12-23T10:59:48Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -2828,6 +2828,8 @@
    "sutra_id": "M-911",
    "pagina": "https://sutra.oslpr.org/legisladores/M-911",
    "medidas": [
+    163355,
+    163354,
     162992,
     162879,
     162796,
@@ -5635,6 +5637,10 @@
    "sutra_id": "M-901",
    "pagina": "https://sutra.oslpr.org/legisladores/M-901",
    "medidas": [
+    163356,
+    163357,
+    163358,
+    163359,
     163284,
     163285,
     163286,
@@ -6074,6 +6080,176 @@
  ],
  "medidas": [
   {
+   "sutra": 163359,
+   "codigo_sutra": "RS0705",
+   "medida": "R. del S. 705",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163359",
+   "radicada": "2026-12-22",
+   "titulo": "Para ordenar a la Comisión de Vivienda y Bienestar Social del Senado del Gobierno de Puerto Rico, realizar una investigación exhaustiva sobre el impacto en el mercado inmobiliario, compradores y comunidades por las ventas de propiedades residenciales exclusivamente en efectivo; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-22"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163358,
+   "codigo_sutra": "RS0704",
+   "medida": "R. del S. 704",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163358",
+   "radicada": "2026-12-22",
+   "titulo": "Para ordenar a las Comisiones de Transportación, Telecomunicaciones, Servicios Públicos y Asuntos del Consumidor; y de Asuntos Municipales del Senado de Puerto Rico investigar el trámite de los boletos de tránsito expedidos por los cuerpos policiacos municipales, desde su expedición hasta su notificación al CESCO Digital, con el propósito de procurar el mejoramiento del sistema de transmisión y notificación de boletos municipales, facilitar el pago oportuno de multas y salvaguardar el debido proceso de los consumidores; y para fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-22"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163357,
+   "codigo_sutra": "RS0703",
+   "medida": "R. del S. 703",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163357",
+   "radicada": "2026-12-22",
+   "titulo": "Para ordenar a las Comisiones de Educación, Arte y Cultura; y de Salud del Senado de Puerto Rico realizar una investigación sobre la disponibilidad, el acceso y la continuidad de los servicios de salud mental para estudiantes de nivel elemental y secundario de las escuelas públicas y privadas de Puerto Rico; evaluar la suficiencia de los recursos y la efectividad de los mecanismos de detección temprana, prevención del suicidio, intervención en crisis y seguimiento; e identificar las medidas administrativas, presupuestarias y legislativas necesarias para fortalecer dichos servicios; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-22"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163356,
+   "codigo_sutra": "PS1678",
+   "medida": "P. del S. 1678",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163356",
+   "radicada": "2026-12-22",
+   "titulo": "Para crear la “Ley de Pareo Salarial para Agentes de la Policía Municipal”, a los fines de establecer un programa voluntario de pareo de fondos entre la Policía de Puerto Rico y los gobiernos municipales para equiparar el salario base de los agentes municipales participantes con el salario base inicial de los agentes de la Policía de Puerto Rico; fortalecer el reclutamiento y la retención de agentes municipales; autorizar convenios de colaboración para la prestación de servicios policiacos; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-22"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163355,
+   "codigo_sutra": "RS0702",
+   "medida": "R. del S. 702",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163355",
+   "radicada": "2026-12-21",
+   "titulo": "Para ordenar a la Comisión de Familia, Mujer, Personas de la Tercera Edad y Población con Diversidad Funcional e Impedimentos del Senado de Puerto Rico, realizar una investigación en torno a la presunta falta de pagos a los establecimientos que se dedican al cuidado de adultos mayores contratados por el Departamento de la Familia, poniendo en precario los servicios que se supone reciba esta población; identificar posibles alternativas administrativas, legales o reglamentarias que faciliten y agilicen los pagos a estas instituciones por parte del Gobierno de Puerto Rico; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-21"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Jeison Rosa Ramos",
+     "cargo_sutra": "Senador Distrito IV (Aguadilla), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-911",
+     "persona": "Jeison Rosa Ramos"
+    }
+   ]
+  },
+  {
    "sutra": 163287,
    "codigo_sutra": "PS1677",
    "medida": "P. del S. 1677",
@@ -6206,6 +6382,40 @@
      "grupo": false,
      "sutra_id": "M-901",
      "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163354,
+   "codigo_sutra": "RS0701",
+   "medida": "R. del S. 701",
+   "camara_origen": "senate",
+   "tipo": "Resolución del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163354",
+   "radicada": "2026-12-17",
+   "titulo": "Para ordenar a la Comisión de Trabajo y Relaciones Laborales del Senado de Puerto Rico realizar una investigación sobre la protección de trabajadores expuestos a calor extremo en sus centros de trabajo y las actuaciones de prevención, vigilancia, orientación e inspección del sistema de seguridad y salud ocupacional de Puerto Rico; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-17"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Jeison Rosa Ramos",
+     "cargo_sutra": "Senador Distrito IV (Aguadilla), PNP",
+     "camara": "senate",
+     "partido": "PNP",
+     "grupo": false,
+     "sutra_id": "M-911",
+     "persona": "Jeison Rosa Ramos"
     }
    ]
   },

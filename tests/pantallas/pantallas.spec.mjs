@@ -54,6 +54,17 @@ test.describe("Pestañas", () => {
     await expect(page.locator("#gtfull .hxv-list .hxall li:visible")).toHaveCount(parseInt(acum, 10));
     await page.locator('#gtfull [data-hxsf="a"]').click();
     await expect(page.locator("#gtfull .hxv-list .hxall li:visible")).toHaveCount(todos);
+    // La lista mide siempre lo mismo (scroll propio), filtre o no
+    const alto = (await page.locator("#gtfull .hxv-list .hxall").boundingBox()).height;
+    await page.locator('#gtfull [data-hxsf="x"]').click();
+    expect((await page.locator("#gtfull .hxv-list .hxall").boundingBox()).height).toBe(alto);
+    await page.locator('#gtfull [data-hxsf="x"]').click();
+    // Recuadro de la persona: el nombre abre la ficha; sin «Volver al resumen» ni botones; una X lo cierra
+    await page.locator("#gtfull .hxv-list [data-hxk]").first().click();
+    await expect(page.locator("#gtfull #hxdet .hxname [data-hxsen]")).toBeVisible();
+    await expect(page.locator("#gtfull #hxdet .hxback, #gtfull #hxdet .hxact")).toHaveCount(0);
+    await page.locator("#gtfull #hxdet .hxx").click();
+    await expect(page.locator("#gtfull #hxdet .hxname")).toHaveCount(0);
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="cam"]').click();
     await expect(page.locator("#gtfull .hx .hxrole")).toContainText(/Cámara baja|lower chamber/);

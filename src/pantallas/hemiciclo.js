@@ -273,10 +273,12 @@
     s += '<div class="hxsc hxdyn" id="hxdet"></div>';
     return s;
   }
+  // En la pestaña no hay resumen al cual volver: una X cierra el recuadro
+  function hxBackH() { return HX.inline ? '<button type="button" class="hxx" data-hxback aria-label="' + esc(tt("hxClose")) + '" title="' + esc(tt("hxClose")) + '">&times;</button>' : '<button type="button" class="lnk hxback" data-hxback>&larr; ' + esc(tt("hxBack")) + '</button>'; }
   function hxMemberDetail(k) {
     var H = HX, it = H.data.items[k], m = it && it.m, es = lang === "es"; if (!it) return "";
-    var s = '<button type="button" class="lnk hxback" data-hxback>&larr; ' + esc(tt("hxBack")) + '</button><div class="hxperson"><i class="sw big" style="background:' + pcol(it.party) + '"></i><div><h4 class="hxname">' + ((H.kind === "senate" || H.kind === "house") && m ? '<button type="button" class="lnk" data-hxsen>' + esc(it.name) + '</button>' : esc(it.name || pname(it.party))) + '</h4><p>' + esc(pname(it.party)) + '</p></div></div>';
-    if (H.kind === "mayors") return s.replace('<h4 class="hxname">' + esc(it.name), '<h4 class="hxname">' + esc(it.name)) + hxMuniDetail(it.muni, true);
+    var s = hxBackH() + '<div class="hxperson"><i class="sw big" style="background:' + pcol(it.party) + '"></i><div><h4 class="hxname">' + ((H.kind === "senate" || H.kind === "house") && m ? '<button type="button" class="lnk" data-hxsen>' + esc(it.name) + '</button>' : esc(it.name || pname(it.party))) + '</h4><p>' + esc(pname(it.party)) + '</p></div></div>';
+    if (H.kind === "mayors") return (H.inline ? s.replace('<h4 class="hxname">' + esc(it.name), '<h4 class="hxname">' + ALCF.link(it.muni, esc(it.name))) : s) + hxMuniDetail(it.muni, true);
     if (!m) return s + '<p class="note">' + esc(tt("hxNoNames")) + '</p>';
     s += '<dl class="hxdl">';
     if (m.role_es) s += '<dt>' + esc(tt("hxRole")) + '</dt><dd>' + esc(es ? m.role_es : m.role_en) + '</dd>';
@@ -291,7 +293,7 @@
     if (H.kind === "senate" || H.kind === "house") act.push('<button type="button" class="btn pri" data-hxsen>' + esc(tt("senOpen")) + '</button>');
     if (mus.length && hxMapOk(H.kind)) act.push('<button type="button" class="btn" data-hxonmap>' + esc(tt("hxOnMap")) + '</button>');
     if (m.url) act.push(nameLink({ name: tt("hxProfile") + " ↗", url: m.url, url_ok: m.url_ok }));
-    if (act.length) s += '<p class="hxact">' + act.join(" ") + '</p>';
+    if (act.length && !H.inline) s += '<p class="hxact">' + act.join(" ") + '</p>';
     return s;
   }
   function hxDistKeysAll(kind) {
@@ -311,7 +313,7 @@
   }
   function hxDistDetail(key) {
     var H = HX, ms = hxMembersOfKey(H.kind, key), mus = D.map.munis.filter(function (mu) { return hxDistKeys(H.kind, mu).indexOf(key) >= 0; }).map(function (mu) { return mu.n; });
-    var s = '<button type="button" class="lnk hxback" data-hxback>&larr; ' + esc(tt("hxBack")) + '</button><div class="hxperson"><i class="sw big" style="background:' + hxDistSw(ms) + '"></i><div><h4 class="hxname">' + esc(hxDistLabel(H.kind, key)) + '</h4><p>' + esc(tt(H.kind === "senate" ? "hxDLegS1" : "hxDLegH1")) + '</p></div></div>';
+    var s = hxBackH() + '<div class="hxperson"><i class="sw big" style="background:' + hxDistSw(ms) + '"></i><div><h4 class="hxname">' + esc(hxDistLabel(H.kind, key)) + '</h4><p>' + esc(tt(H.kind === "senate" ? "hxDLegS1" : "hxDLegH1")) + '</p></div></div>';
     s += '<ul class="hxlist">' + ms.map(function (m) { return '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></button></li>'; }).join("") + '</ul>';
     if (mus.length) s += '<h4>' + esc(tt("hxDMunis", { n: mus.length })) + '</h4><p class="note">' + esc(mus.sort(function (a, b) { return a.localeCompare(b, "es"); }).join(", ")) + '</p>';
     return s;
@@ -319,7 +321,7 @@
   function hxMuniDetail(n, inMember) {
     var H = HX, MY = D.mayors, r = MY.rows[n], mu = D.map.munis.filter(function (x) { return x.n === n; })[0], pp = MY.pop && MY.pop[n], s = "";
     if (!inMember) {
-      s += '<button type="button" class="lnk hxback" data-hxback>&larr; ' + esc(tt("hxBack")) + '</button>';
+      s += hxBackH();
       s += '<div class="hxperson"><i class="sw big" style="background:' + pcol(H.kind === "mayors" ? r && r.p : (hxMuniParties(H.kind, mu)[0])) + '"></i><div><h4 class="hxname">' + esc(n) + '</h4><p>' + (r ? esc(tt("mayorLbl")) + ' <b>' + ALCF.link(n, esc(r.m)) + '</b> ' + esc(r.p) : '') + '</p></div></div>';
     } else s += '<p class="hxsub"><b>' + esc(n) + '</b></p>';
     if (r && r.note) s += '<p class="note">' + esc(r.note[lang] || r.note.en) + '</p>';

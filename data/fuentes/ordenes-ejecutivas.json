@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas",
  "listado": "https://www.estado.pr.gov/ordenes-ejecutivas",
- "consultado": "2026-12-17",
+ "consultado": "2026-12-24",
  "nota": "Listado oficial completo (todas las páginas). El gobernante sale del título de la orden cuando lo nombra; si no, del período en el cargo (data/data.js, governors). Las órdenes anteriores a 1996 están en otra página del Departamento y no se incluyen.",
  "avisos": [
   "OE-2023-028-English: PDF no disponible (la descarga no es un PDF)",
@@ -47,6 +47,38 @@
   "OE-2003-44: el listado enlaza el mismo PDF que otra orden (https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2003/OE-2003-44.pdf)"
  ],
  "ordenes": [
+  {
+   "numero": "OE-2026-062",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR EL BOLETÍN ADMINISTRATIVO NÚM. OE-2026-055, ÚNICAMENTE A LOS EFECTOS DE DECLARAR EL JUEVES, 24 DE DICIEMBRE DE 2026, COMO DÍA FERIADO SIN CARGO A LICENCIA ALGUNA, EN ARMONÍA CON LO DISPUESTO POR EL PRESIDENTE DE LOS ESTADOS UNIDOS DE AMÉRICA MEDIANTE EL EXECUTIVE ORDER NO. 14444",
+   "fecha": "2026-12-23",
+   "fecha_listado": "12/23/26",
+   "anio": "2026",
+   "estatus": "active",
+   "estatus_es": "Activa",
+   "gobernante": "gonzalez",
+   "gobernante_segun": "título",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE-2026-062.pdf",
+   "archivo": "OE-2026-062.pdf",
+   "ruta": "ordenes/2026/oe-2026-062.pdf",
+   "sha256": "941898db343f41f6e338e2f70e377477c3171da486218f2f19f51a8478e36d0d",
+   "bytes": 463909
+  },
+  {
+   "numero": "OE-2026-061",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR LA SECCIÓN 2a DEL BOLETÍN ADMINISTRATIVO NÚM. OE-2026-059, A LOS FINES DE PRECISAR LAS DISPOSICIONES RELATIVAS A LA CONTRATACIÓN PARA LOS TRABAJOS DE RECUPERACIÓN DE LA INFRAESTRUCTURA DE LAS ESCUELAS PÚBLICAS DE PUERTO RICO",
+   "fecha": "2026-12-23",
+   "fecha_listado": "12/23/26",
+   "anio": "2026",
+   "estatus": "active",
+   "estatus_es": "Activa",
+   "gobernante": "gonzalez",
+   "gobernante_segun": "título",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE-2026-061.pdf",
+   "archivo": "OE-2026-061.pdf",
+   "ruta": "ordenes/2026/oe-2026-061.pdf",
+   "sha256": "30bed1d7f0cee2147e674a85894e0ecccc5208abfc169fd625f5ca3e39e9df03",
+   "bytes": 432244
+  },
   {
    "numero": "OE-2026-060",
    "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA REITERAR LA OBSERVANCIA DE LOS DÍAS 1 Y 6 DE ENERO DE 2027 COMO DÍAS FERIADOS; AUTORIZAR EL DISFRUTE VOLUNTARIO DEL 4 DE ENERO DE 2027 COMO DIA LIBRE CON CARGO A LA LICENCIA DE VACACIONES, SUJETO A LAS NECESIDADES DEL SERVICIO; Y DECLARAR FERIADO EL 5 DE ENERO DE 2027, SIN CARGO A LICENCIA ALGUNA, CON MOTIVO DE LAS FESTIVIDADES DE ANO NUEVO Y DEL DIA DE REYES",

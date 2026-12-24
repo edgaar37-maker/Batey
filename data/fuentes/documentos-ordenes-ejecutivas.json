@@ -1,9 +1,29 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas",
  "listado": "https://www.estado.pr.gov/ordenes-ejecutivas",
- "consultado": "2026-12-17",
+ "consultado": "2026-12-24",
  "nota": "PDF oficial de cada orden ejecutiva (ver ordenes-ejecutivas.json). Sin las órdenes que el listado publica sin fecha (no se guardan como filas).",
  "documentos": [
+  {
+   "numero": "OE-2026-062",
+   "fecha": "2026-12-23",
+   "tipo": "executive_order",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE-2026-062.pdf",
+   "archivo": "OE-2026-062.pdf",
+   "ruta": "ordenes/2026/oe-2026-062.pdf",
+   "sha256": "941898db343f41f6e338e2f70e377477c3171da486218f2f19f51a8478e36d0d",
+   "bytes": 463909
+  },
+  {
+   "numero": "OE-2026-061",
+   "fecha": "2026-12-23",
+   "tipo": "executive_order",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE-2026-061.pdf",
+   "archivo": "OE-2026-061.pdf",
+   "ruta": "ordenes/2026/oe-2026-061.pdf",
+   "sha256": "30bed1d7f0cee2147e674a85894e0ecccc5208abfc169fd625f5ca3e39e9df03",
+   "bytes": 432244
+  },
   {
    "numero": "OE-2026-060",
    "fecha": "2026-12-16",

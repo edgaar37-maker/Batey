@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-23",
+ "consultado": "2026-12-24",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -2453,6 +2453,16 @@
    "ruta": "estadisticas/caracteristicas-sociodemograficas-y-epidemiologicas-de-la-clientela-atendida/assmca_caracter-sticasdelaclientelaatendida_2011-12.pdf",
    "sha256": "0133e3b98ce8b65717961c75cc52e1018c0fc9d06b53fd37490bd68b486d05f3",
    "bytes": 705722
+  },
+  {
+   "producto": "caracteristicas-sociodemograficas-y-epidemiologicas-de-la-clientela-atendida",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2bd61dbbc01dfcd90710bb_Perfil Residencial para Adolescentes AF 22-23 (1).pdf",
+   "archivo": "Perfil Residencial para Adolescentes AF 22-23 (1).pdf",
+   "ruta": "estadisticas/caracteristicas-sociodemograficas-y-epidemiologicas-de-la-clientela-atendida/perfil-residencial-para-adolescentes-af-22-23-1-.pdf",
+   "sha256": "ca2aa12b4069e2d4d03621d6cf2533de6a83101e86266ae7cf02ca8073124a23",
+   "bytes": 120205
   },
   {
    "producto": "carga-y-pasajeros-aereos-y-maritimos",
@@ -12028,6 +12038,56 @@
    "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2bdfc59a1eb974328b3916_Business data dictionary 2015.pdf",
+   "archivo": "Business data dictionary 2015.pdf",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/business-data-dictionary-2015.pdf",
+   "sha256": "7ed29e0b2900d95d25d4210fb809da9a6f486e0b0742d5a513d8167c92eeab9e",
+   "bytes": 803747
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2be05f5977e6726e173d36_Business data dictionary 2017.csv",
+   "archivo": "Business data dictionary 2017.csv",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/business-data-dictionary-2017.csv",
+   "sha256": "e32fb21be72d8d129bf6c84d046bf8a8cb4820904f00ace1b0fc6dfc4b8c9b3a",
+   "bytes": 32332
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2be00133aaad8814a4f44d_Business Technology Assessment 2015.csv",
+   "archivo": "Business Technology Assessment 2015.csv",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/business-technology-assessment-2015.csv",
+   "sha256": "aa5d8f1d364edd20224ead8edaf4d941e75011fdb7fcaef24475bc23786e8a14",
+   "bytes": 288443
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2be08e53a552263b9d4242_Business Technology Assessment 2017.csv",
+   "archivo": "Business Technology Assessment 2017.csv",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/business-technology-assessment-2017.csv",
+   "sha256": "5f5de4187cb9142160982d88f994756b316daf8e35af6ab10bb4dbaa5b6dec22",
+   "bytes": 6791456
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2be0f1e242632f19045f23_Business Technology Assessment 2019.csv",
+   "archivo": "Business Technology Assessment 2019.csv",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/business-technology-assessment-2019.csv",
+   "sha256": "6e8079115c3e264d1148f2c335d39c3927ed344809158342cf43fb094f4ed8b4",
+   "bytes": 6767049
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6954e23f8d2299a1b0340cce_Connect_PR_BusinessSurveyOverview_final_2014_0.pdf",
    "archivo": "Connect_PR_BusinessSurveyOverview_final_2014_0.pdf",
    "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/connect_pr_businesssurveyoverview_final_2014_0.pdf",
@@ -12103,6 +12163,46 @@
    "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/pr_residential-survey-results_062818.zip",
    "sha256": "d86bcc01856750fbebc99d31ad6cb47c55b68a17fe6936c90df9356d79081c38",
    "bytes": 112852
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2be0273610b89cb2e88c95_Residential data dictionary 2016.csv",
+   "archivo": "Residential data dictionary 2016.csv",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/residential-data-dictionary-2016.csv",
+   "sha256": "9f5cb005ddd3b4463bd93438f4500c3baccfe325387d719581ee5c1292069198",
+   "bytes": 45921
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2be0d5d4c5d4dca5ae2cae_Residential data dictionary 2018.csv",
+   "archivo": "Residential data dictionary 2018.csv",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/residential-data-dictionary-2018.csv",
+   "sha256": "3b68f8f746b77c421d1b8c657db229e170f338283ef06dbde68132c8d7e63574",
+   "bytes": 47428
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2be041a15216a1cc9c3193_Residential Technology Assessment 2016.csv",
+   "archivo": "Residential Technology Assessment 2016.csv",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/residential-technology-assessment-2016.csv",
+   "sha256": "87245af802ffcf27d250f0c1e50ae9ffa2c51dd672cbc5f04236d7682e6c65ec",
+   "bytes": 3317999
+  },
+  {
+   "producto": "encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2be0b9bc4d5b4d82c10d24_Residential Technology Assessment 2018.csv",
+   "archivo": "Residential Technology Assessment 2018.csv",
+   "ruta": "estadisticas/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr/residential-technology-assessment-2018.csv",
+   "sha256": "846959bd1e311e4fe04c69da59ef346eb008979bc992908deaf9238359fb4ff9",
+   "bytes": 3636230
   },
   {
    "producto": "encuesta-de-alfabetizacion-pr-brfss-state-added-questions-2010",
@@ -32205,6 +32305,16 @@
    "bytes": 170113
   },
   {
+   "producto": "ingresos-netos-al-fondo-general",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2bef8bff18d57e18cce850_DH-IngresoNetoFondoGeneral-2026-10.pdf",
+   "archivo": "DH-IngresoNetoFondoGeneral-2026-10.pdf",
+   "ruta": "estadisticas/ingresos-netos-al-fondo-general/dh-ingresonetofondogeneral-2026-10.pdf",
+   "sha256": "8fe1ea6e501bd3a73dc9bf921e9e45bfe049e10ee7a16ea0c52778fb128e034d",
+   "bytes": 68372
+  },
+  {
    "producto": "ingresos-y-gastos-del-fondo-general-af-2000-2022",
    "fecha": null,
    "tipo": "estadistica",
@@ -48463,6 +48573,16 @@
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-22.pdf",
    "sha256": "415bc1f101b1c7c365f398ddf1ab4fa66efd753ab4062477e80a8d5af78a1d98",
    "bytes": 171015
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2bd642f8a1462bc570b15b_DACO-PrecioMayoristas-2026-12-23.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-23.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-23.pdf",
+   "sha256": "601735e9fcee599c7493618a73e0d30ad69fa95e0162318b6556bea90e48aac3",
+   "bytes": 171210
   },
   {
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",

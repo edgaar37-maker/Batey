@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-23T10:59:48Z",
+ "consultado": "2026-12-24T11:06:02Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -5637,10 +5637,14 @@
    "sutra_id": "M-901",
    "pagina": "https://sutra.oslpr.org/legisladores/M-901",
    "medidas": [
+    163363,
+    163364,
     163356,
     163357,
     163358,
     163359,
+    163361,
+    163362,
     163284,
     163285,
     163286,
@@ -6080,6 +6084,74 @@
  ],
  "medidas": [
   {
+   "sutra": 163364,
+   "codigo_sutra": "RCS0237",
+   "medida": "R. C. del S. 237",
+   "camara_origen": "senate",
+   "tipo": "Resolución Conjunta del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163364",
+   "radicada": "2026-12-23",
+   "titulo": "Para ordenar a la Autoridad del Distrito del Centro de Convenciones de Puerto Rico y a la Policía de Puerto Rico habilitar un depósito para la custodia temporera de armas de fuego en el cuartel de la Policía ubicado en el Distrito T-Mobile, en aras de prevenir el hurto de armas de fuego en vehículos de motor y promover la seguridad pública; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-23"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163363,
+   "codigo_sutra": "PS1681",
+   "medida": "P. del S. 1681",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163363",
+   "radicada": "2026-12-23",
+   "titulo": "Para enmendar el Artículo 4 de la Ley 46-2008, según enmendada, conocida como “Ley de Seguridad para los Edificios Públicos del Estado Libre Asociado de Puerto Rico”, a fin de establecer excepciones para la portación de armas de fuego por miembros de la Asamblea Legislativa en el Distrito Capitolino de Puerto Rico y por alcaldes en las edificaciones destinadas a la administración municipal; establecer los requisitos de licenciamiento y certificación anual; disponer su reglamentación; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-23"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
    "sutra": 163359,
    "codigo_sutra": "RS0705",
    "medida": "R. del S. 705",
@@ -6156,6 +6228,74 @@
    "ficha_medida": "https://sutra.oslpr.org/medidas/163357",
    "radicada": "2026-12-22",
    "titulo": "Para ordenar a las Comisiones de Educación, Arte y Cultura; y de Salud del Senado de Puerto Rico realizar una investigación sobre la disponibilidad, el acceso y la continuidad de los servicios de salud mental para estudiantes de nivel elemental y secundario de las escuelas públicas y privadas de Puerto Rico; evaluar la suficiencia de los recursos y la efectividad de los mecanismos de detección temprana, prevención del suicidio, intervención en crisis y seguimiento; e identificar las medidas administrativas, presupuestarias y legislativas necesarias para fortalecer dichos servicios; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-22"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163362,
+   "codigo_sutra": "PS1680",
+   "medida": "P. del S. 1680",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163362",
+   "radicada": "2026-12-22",
+   "titulo": "Para crear la “Ley de la Licencia para Microproductores Agrícolas de Puerto Rico”; establecer una licencia única, gratuita y voluntaria, expedida por el Departamento de Agricultura, para la producción y venta directa al consumidor de huevos y otros alimentos frescos a pequeña escala; disponer requisitos sanitarios, de rotulación y de bioseguridad según el riesgo; establecer un período de transición para las operaciones pequeñas existentes; disponer sobre permisos y otorgamiento de licencias; disponer sobre fiscalización, multas administrativas y confidencialidad; disponer sobre el uso de la información provista, incluso para fines contributivos; añadir un nuevo Artículo 9-A a la Ley 238-1996, según enmendada, conocida como “Ley para el Ordenamiento de las Industrias Agropecuarias de Puerto Rico”; asignar fondos para su cumplimiento; y para otros fines relacionados.",
+   "administracion": null,
+   "eventos": 1,
+   "ultimo_evento": {
+    "evento": "Radicado",
+    "fecha": "2026-12-22"
+   },
+   "etapa": "radicada",
+   "etapa_fecha": null,
+   "ley": null,
+   "veto": null,
+   "autores": [
+    {
+     "orden": 1,
+     "rol": "autor",
+     "rol_sutra": "Autor",
+     "nombre_sutra": "Ada Álvarez Conde",
+     "cargo_sutra": "Senador por Acumulación, PPD",
+     "camara": "senate",
+     "partido": "PPD",
+     "grupo": false,
+     "sutra_id": "M-901",
+     "persona": "Ada M. Álvarez Conde"
+    }
+   ]
+  },
+  {
+   "sutra": 163361,
+   "codigo_sutra": "PS1679",
+   "medida": "P. del S. 1679",
+   "camara_origen": "senate",
+   "tipo": "Proyecto del Senado",
+   "ficha_medida": "https://sutra.oslpr.org/medidas/163361",
+   "radicada": "2026-12-22",
+   "titulo": "Para crear la “Ley de Acceso a Tierras, Incentivos y Apoyo Técnico para Microproductores Agrícolas”; establecer una categoría de incentivo de equipo para productores de huevos y otros alimentos a pequeña escala; crear el Registro de Tierras Agrícolas Públicas Subutilizadas y disponer su actualización periódica; ordenar a la Autoridad de Tierras de Puerto Rico que ofrezca parcelas de cinco (5) cuerdas o menos en arrendamiento a microproductores; disponer la orientación técnica; ordenar el estudio y desarrollo de una póliza grupal de responsabilidad; añadir un párrafo (4) al apartado (a) de la Sección 1020.08 de la Ley 60-2019, según enmendada, conocida como “Código de Incentivos de Puerto Rico”, para aclarar cómo los microproductores acreditan que cualifican como Agricultor Bona Fide; enmendar el inciso b) del Artículo 3 y el inciso 3 del Artículo 4 de la Ley 12-2026, conocida como “Ley del Registro Digital de Agricultores y Productos Locales”, para proteger la localización de las fincas; enmendar el inciso (j) del Artículo 7.092 de la Ley 107-2020, según enmendada, conocida como “Código Municipal de Puerto Rico”, a los fines de aclarar el alcance de la exención contributiva sobre bienes de producción avícola; asignar fondos para su cumplimiento; y para otros fines relacionados.",
    "administracion": null,
    "eventos": 1,
    "ultimo_evento": {

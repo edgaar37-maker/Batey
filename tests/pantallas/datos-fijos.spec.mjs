@@ -33,6 +33,22 @@ test.describe("Leyes", () => {
     await expect(page.locator("#lawUl")).toBeVisible();
   });
 
+  test("Una ley que nombra otra del cuatrienio la enlaza y la abre", async ({ page, errores }) => {
+    // La Ley 3-2025 de la copia fija pasa a nombrar la Ley 2-2025 en lo que hace
+    await page.route(/supabase\.co\/rest\/v1\/measures\?.*law_number=not\.is\.null/, async (ruta) => {
+      const r = await ruta.fetch(), filas = await r.json();
+      filas.forEach((f) => { if (f.law_number === "3-2025") f.title_es = 'Para enmendar la Ley 81-1912, conocida como "Ley Orgánica del Departamento de Salud", a los fines de armonizarla con la Ley 2-2025; y para otros fines relacionados.'; });
+      await ruta.fulfill({ response: r, json: filas });
+    });
+    await abrir(page, "#gobierno/leyes");
+    const lista = page.locator("#lawList");
+    const enlace = lista.locator('[data-lawgo="2-2025"]');
+    await expect(enlace).toHaveText("Ley 2-2025");
+    await enlace.click();
+    const ley2 = lista.locator("details[data-li]").filter({ hasText: "Ley 2-2025" }).filter({ hasText: "ALIVIO" });
+    await expect(ley2).toHaveAttribute("open", "");
+  });
+
   test("Clasificación: filtro por naturaleza, etiquetas y la regla visible", async ({ page, errores }) => {
     await abrir(page, "#gobierno/leyes");
     const cl = page.locator("#lawCl");
@@ -46,10 +62,11 @@ test.describe("Leyes", () => {
     const lista = page.locator("#lawList");
     await expect(lista.locator("details[data-li]")).toHaveCount(1);
     await expect(lista.locator(".ltags")).toContainText("Conmemorativa");
+    // El nombre sale del título oficial (lo que va entre comillas); al abrirla ya no hay recuadro de clasificación
+    await expect(lista.locator(".lnm")).toHaveText("Dia de la Mujer en la Aviación");
     await lista.locator("details[data-li] summary").click();
-    // La ley dice por qué tiene esa naturaleza (el trozo literal del título) y que la materia está por revisar
-    await expect(lista.locator(".lcla")).toContainText("El título dice");
-    await expect(lista.locator(".lcla")).toContainText("Por revisar");
+    await expect(lista.locator(".lbody .docb")).toBeVisible();
+    await expect(lista.locator(".lcla")).toHaveCount(0);
     await cl.locator("#lclN").selectOption("");
     await expect(lista.locator("details[data-li]")).toHaveCount(3);
     await cl.locator("button[data-lchow]").click();

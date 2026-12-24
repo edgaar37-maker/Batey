@@ -28,22 +28,20 @@
     // o el suyo si es nueva o conmemorativa) y, debajo, lo que hace: el texto después de «a los fines de» o «con el
     // propósito de». Sin comillas, se muestra el título oficial como siempre. Nunca se inventa: todo es texto del título.
     function lawName(l) {
-      var t = String(l.title || ""), m = t.match(/["\u201C\u201D\u00AB]([^"\u201C\u201D\u00AB\u00BB]{4,200})["\u201C\u201D\u00BB]/);
+      var t = String(l.title || ""), m = t.match(/["\u201C\u201D\u00AB]([^"\u201C\u201D\u00AB\u00BB]{4,200}?)(?:["\u201C\u201D\u00BB]|''|\u2019\u2019)/);
       if (!m) return null;
       var w = t.match(/(?:a los fines de|a fin de|con el prop[oó]sito de|con el fin de)\s+([\s\S]+)$/i);
       var what = w ? "Para " + w[1].replace(/;?\s*y para otros fines(?: relacionados)?\.?\s*$/i, "").replace(/[;,.\s]+$/, "") + "." : "";
-      return { name: m[1].replace(/^[\s,.]+|[\s,.]+$/g, ""), what: what };
+      // Número de la ley que lleva ese nombre, si el título lo dice justo antes («Ley 83-2025, según enmendada, conocida como …»)
+      var before = t.slice(Math.max(0, m.index - 140), m.index), refs = before.match(/Ley(?:\s+N[uú]m\.?)?\s+\d+-\d{4}/gi), ref = null;
+      if (refs) ref = refs[refs.length - 1].match(/(\d+-\d{4})/)[1];
+      return { name: m[1].replace(/^[\s,.]+|[\s,.]+$/g, ""), what: what, ref: ref };
     }
-    function clBody(l) {
-      var c = cl(l); if (!c) return "";
-      var s = '<h4>' + esc(tt("clH")) + '</h4><div class="lcla">';
-      if (c.pend.indexOf("naturaleza") < 0) s += '<p><b>' + esc(tt("clN")) + ':</b> ' + c.n.map(function (k) { return esc(tt("nat_" + k)); }).join(" · ") + '<span class="why">' + (c.rev ? esc(tt("clMRev")) : esc(tt("clWhy", { q: c.n.map(function (k) { return c.ev[k]; }).filter(Boolean).join("» " + (es() ? "y" : "and") + " «") }))) + '</span></p>';
-      else s += '<p><b>' + esc(tt("clN")) + ':</b> ' + esc(tt("clPend")) + '<span class="why">' + esc(tt("clNPend")) + '</span></p>';
-      if (matOf(c)) {
-        var b = c.base && BASES[c.base];
-        s += '<p><b>' + esc(tt("clM")) + ':</b> ' + esc(tt("clMat", { t: matName(c.m), n: c.m })) + '<span class="why">' + (b && !c.mrev ? tt("clMWhy", { b: esc(c.base), u: fuA(b.fuente, esc(b.ubicacion)) }) : esc(tt("clMRev"))) + '</span></p>';
-      } else s += '<p><b>' + esc(tt("clM")) + ':</b> ' + esc(tt("clPend")) + '<span class="why">' + esc(tt("clMPend")) + '</span></p>';
-      return s + '<p class="lcnote">' + esc(tt("clNote")) + ' <button type="button" class="lcli" data-lchow>' + esc(tt("clHow")) + '</button></p></div>';
+    // Enlace a otra ley que está en la lista (solo las de este cuatrienio: las demás no están en la app)
+    function hasLaw(n) { return !!(laws && laws.some(function (x) { return x.law === n; })); }
+    function goA(n, html) { return '<a href="#gobierno/leyes" class="lgo" data-lawgo="' + esc(n) + '">' + html + '</a>'; }
+    function linkify(txt, self) {
+      return esc(txt).replace(/Ley(?:\s+N[uú]m\.?)?\s+(\d+-\d{4})/gi, function (all, n) { return n !== self && hasLaw(n) ? goA(n, all) : all; });
     }
     // Filtros: naturaleza (botones) y materia (lista de títulos de las LPRA con leyes)
     var clBox = document.createElement("div"); clBox.className = "lcl"; clBox.id = "lawCl"; clBox.hidden = true;
@@ -137,9 +135,8 @@
       });
     }
     function body(l, i) {
-      var s = (lawName(l) ? '<h4>' + esc(tt("lawsOfTitle")) + '</h4><p class="lofT">' + esc(l.title) + '</p>' : '') + '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
+      var s = '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
       if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
-      s += clBody(l);
       s += AUT.slot(l.code);
       s += '<h4>' + esc(tt("lawsVotes")) + '</h4><div class="lvs" data-li="' + i + '"><p class="note">' + esc(tt("lawsVLoading")) + '</p></div>';
       return s;
@@ -156,12 +153,19 @@
         h += '<ul class="govl" id="lawUl">' + view.map(function (l, i) {
           var nm = lawName(l);
           return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><span class="lwh"><b>' + esc(tt("govLaw", { n: l.law })) + '</b>' + tagsHtml(l) + '</span>' +
-            (nm ? '<span class="lnm">' + esc(nm.name) + '</span>' + (nm.what ? '<span class="lt">' + esc(nm.what) + '</span>' : '') : '<span class="lt">' + esc(l.title) + '</span>') + '</span></summary><div class="lbody">' + (open[l.law] ? body(l, i) : '') + '</div></details></li>';
+            (nm ? '<span class="lnm">' + (nm.ref && nm.ref !== l.law && hasLaw(nm.ref) ? goA(nm.ref, esc(nm.name)) : esc(nm.name)) + '</span>' + (nm.what ? '<span class="lt">' + linkify(nm.what, l.law) + '</span>' : '') : '<span class="lt">' + linkify(l.title, l.law) + '</span>') + '</span></summary><div class="lbody">' + (open[l.law] ? body(l, i) : '') + '</div></details></li>';
         }).join("") + '</ul>';
         if (!view.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
         else if (view.length > 8) h += '<button type="button" class="btn sm lawup" data-lawtog>' + esc(tt("lawsHide")) + ' &uarr;</button>';
       }
       box.innerHTML = h; fillVotes();
+    }
+    // Abre otra ley de la lista: sin filtros ni búsqueda, desplegada y a la vista
+    function goLaw(n) {
+      fNat = ""; fMat = ""; q.value = ""; shown = true; renderCl(); render();
+      var k = -1; view.forEach(function (x, i) { if (x.law === n) k = i; });
+      var d = k >= 0 && box.querySelector('details[data-li="' + k + '"]'); if (!d) return;
+      d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" });
     }
     function load() {
       if (!window.BateySupabase) { failed = true; render(); return; }
@@ -179,6 +183,8 @@
     box.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target : null; if (!t) return;
       if (t.closest("[data-lawretry]")) { failed = false; load(); return; }
+      var go = t.closest("[data-lawgo]");
+      if (go) { e.preventDefault(); goLaw(go.dataset.lawgo); return; }
       var tg = t.closest("[data-lawtog]");
       if (tg) { var up = tg.classList.contains("lawup"); shown = !shown; render(); if (up) document.getElementById("lawentry").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
       if (t.closest("[data-lchow]")) { var p = clBox.querySelector("#lclHow"); if (p && p.hidden) showHow(); else if (p) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }

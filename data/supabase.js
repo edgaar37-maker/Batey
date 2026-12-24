@@ -140,11 +140,16 @@
     if (govCache) return govCache;
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
     var docSel = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))";
+    // Si la base no contesta en 30 s, se corta la petición: así la pantalla dice que no respondió (y deja reintentar)
+    // en vez de quedarse en «Cargando…» para siempre.
+    var ctl = root.AbortController ? new root.AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
     govCache = Promise.all([
-      get("measures?select=id,code,law_number,title_es,signed_on,sources(url)," + docSel + "&law_number=not.is.null&order=signed_on.desc,id.desc", fetchImpl),
+      get("measures?select=id,code,law_number,title_es,signed_on,sources(url)," + docSel + "&law_number=not.is.null&order=signed_on.desc,id.desc", fetchImpl, ctl && ctl.signal),
       // Vetos: cada medida con un evento de veto en SUTRA (expreso o de bolsillo) y, si existe, el PDF del veto
-      get("measures?select=code,title_es,status_es,status_en,veto_es,veto_on,sources(url)," + docSel + "&veto_on=not.is.null&order=veto_on.desc,code", fetchImpl)
+      get("measures?select=code,title_es,status_es,status_en,veto_es,veto_on,sources(url)," + docSel + "&veto_on=not.is.null&order=veto_on.desc,code", fetchImpl, ctl && ctl.signal)
     ]).then(function (res) {
+      clearTimeout(timer);
       var num = function (l) { var p = l.split("-"); return +p[1] * 10000 + +p[0]; };
       var laws = res[0].map(function (m) {
         var pdf = (m.measure_documents || []).filter(function (d) { return d.doc_type === "law"; }).map(docObj)[0] || null;
@@ -156,7 +161,7 @@
                  measure: { code: m.code, title_es: m.title_es, status_es: m.status_es, status_en: m.status_en } };
       });
       return { laws: laws, vetoes: vetoes };
-    }).catch(function (e) { govCache = null; throw e; });
+    }).catch(function (e) { clearTimeout(timer); govCache = null; throw e; });
     return govCache;
   }
 

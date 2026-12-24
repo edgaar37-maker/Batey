@@ -135,7 +135,7 @@
       return s;
     }
     function render() {
-      if (failed) { box.innerHTML = '<p class="note">' + esc(tt("govFail")) + '</p>'; return; }
+      if (failed) { box.innerHTML = '<p class="note">' + esc(tt("govFail")) + ' <button type="button" class="btn sm" data-lawretry>' + esc(tt("lawsRetry")) + '</button></p>'; return; }
       if (!laws) { box.innerHTML = '<p class="note">' + esc(tt("lawsLoading")) + '</p>'; return; }
       var open = {}; box.querySelectorAll("details[data-li][open]").forEach(function (d) { open[view[+d.dataset.li].law] = 1; });
       var f = fold(q.value.trim());
@@ -166,6 +166,7 @@
     }, true);
     box.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target : null; if (!t) return;
+      if (t.closest("[data-lawretry]")) { failed = false; load(); return; }
       var tg = t.closest("[data-lawtog]");
       if (tg) { var up = tg.classList.contains("lawup"); shown = !shown; render(); if (up) document.getElementById("lawentry").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
       if (t.closest("[data-lchow]")) { var p = clBox.querySelector("#lclHow"); if (p && p.hidden) showHow(); else if (p) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }

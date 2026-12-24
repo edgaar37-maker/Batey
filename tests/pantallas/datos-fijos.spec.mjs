@@ -21,6 +21,18 @@ test.describe("Leyes", () => {
     await expect(ley.locator(".lvote .vgrp").first()).toBeVisible();
   });
 
+  test("Si la base no responde, la lista lo dice y deja reintentar", async ({ page, errores }) => {
+    // La primera petición de las leyes falla; al reintentar, la base responde con la copia fija
+    let fallos = 1;
+    await page.route(/supabase\.co\/rest\/v1\/measures\?.*law_number=not\.is\.null/, (ruta) => (fallos-- > 0 ? ruta.fulfill({ status: 503, body: "" }) : ruta.fallback()));
+    await abrir(page, "#gobierno/leyes");
+    const lista = page.locator("#lawList");
+    await expect(lista).toContainText("no respondió");
+    await lista.locator("[data-lawretry]").click();
+    await expect(lista.locator("[data-lawtog]")).toContainText("3");
+    await expect(page.locator("#lawUl")).toBeVisible();
+  });
+
   test("Clasificación: filtro por naturaleza, etiquetas y la regla visible", async ({ page, errores }) => {
     await abrir(page, "#gobierno/leyes");
     const cl = page.locator("#lawCl");

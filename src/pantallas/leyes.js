@@ -24,6 +24,16 @@
       if (c.pend.indexOf("naturaleza") >= 0) h += '<i class="ltg ltp">' + esc(tt("clPend")) + '</i>';
       return h ? '<span class="ltags">' + h + '</span>' : "";
     }
+    // Nombre de la ley en la lista: el primero que el título oficial pone entre comillas (el de la ley que enmienda,
+    // o el suyo si es nueva o conmemorativa) y, debajo, lo que hace: el texto después de «a los fines de» o «con el
+    // propósito de». Sin comillas, se muestra el título oficial como siempre. Nunca se inventa: todo es texto del título.
+    function lawName(l) {
+      var t = String(l.title || ""), m = t.match(/["\u201C\u201D\u00AB]([^"\u201C\u201D\u00AB\u00BB]{4,200})["\u201C\u201D\u00BB]/);
+      if (!m) return null;
+      var w = t.match(/(?:a los fines de|a fin de|con el prop[oó]sito de|con el fin de)\s+([\s\S]+)$/i);
+      var what = w ? "Para " + w[1].replace(/;?\s*y para otros fines(?: relacionados)?\.?\s*$/i, "").replace(/[;,.\s]+$/, "") + "." : "";
+      return { name: m[1].replace(/^[\s,.]+|[\s,.]+$/g, ""), what: what };
+    }
     function clBody(l) {
       var c = cl(l); if (!c) return "";
       var s = '<h4>' + esc(tt("clH")) + '</h4><div class="lcla">';
@@ -127,7 +137,7 @@
       });
     }
     function body(l, i) {
-      var s = '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
+      var s = (lawName(l) ? '<h4>' + esc(tt("lawsOfTitle")) + '</h4><p class="lofT">' + esc(l.title) + '</p>' : '') + '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
       if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
       s += clBody(l);
       s += AUT.slot(l.code);
@@ -144,7 +154,9 @@
       var h = '<button type="button" class="lawtog" data-lawtog aria-expanded="' + shown + '" aria-controls="lawUl"><span>' + esc(lbl) + '</span><b>' + esc(tt(shown ? "lawsHide" : "lawsShow")) + '</b></button>';
       if (shown) {
         h += '<ul class="govl" id="lawUl">' + view.map(function (l, i) {
-          return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><b>' + esc(tt("govLaw", { n: l.law })) + '</b><span class="lt">' + esc(l.title) + '</span>' + tagsHtml(l) + '</span></summary><div class="lbody">' + (open[l.law] ? body(l, i) : '') + '</div></details></li>';
+          var nm = lawName(l);
+          return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><span class="lwh"><b>' + esc(tt("govLaw", { n: l.law })) + '</b>' + tagsHtml(l) + '</span>' +
+            (nm ? '<span class="lnm">' + esc(nm.name) + '</span>' + (nm.what ? '<span class="lt">' + esc(nm.what) + '</span>' : '') : '<span class="lt">' + esc(l.title) + '</span>') + '</span></summary><div class="lbody">' + (open[l.law] ? body(l, i) : '') + '</div></details></li>';
         }).join("") + '</ul>';
         if (!view.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
         else if (view.length > 8) h += '<button type="button" class="btn sm lawup" data-lawtog>' + esc(tt("lawsHide")) + ' &uarr;</button>';

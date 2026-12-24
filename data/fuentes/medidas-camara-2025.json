@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-23T11:00:12Z",
+ "consultado": "2026-12-24T11:06:26Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -23907,10 +23907,10 @@
    "radicada": "2026-07-20",
    "titulo": "Para crear la “Ley para Uniformar los Criterios de Evaluación de Solicitudes de Acomodo Razonable por las Juntas Examinadoras del Gobierno de Puerto Rico”, a los fines de establecer una política pública uniforme para la evaluación de solicitudes de acomodo razonable en los procesos de licenciamiento, certificación, autorización, recertificación o reinstalación de credenciales profesionales; disponer los principios rectores que deberán observar las juntas examinadoras del Gobierno de Puerto Rico; armonizar dichos procedimientos con la Americans with Disabilities Act de 1990, según enmendada, el ADA Amendments Act de 2008, el Rehabilitation Act de 1973, la Ley de Procedimiento Administrativo Uniforme del Gobierno de Puerto Rico y las demás disposiciones legales aplicables; establecer parámetros uniformes para la evaluación individualizada de las solicitudes, la valoración de la evidencia, la fundamentación de las determinaciones administrativas y los procedimientos de reconsideración; requerir la adopción o enmienda de reglamentos compatibles con esta Ley; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-08-17"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-26"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-08-17",
@@ -78035,10 +78035,10 @@
    "radicada": "2025-05-27",
    "titulo": "Para ordenar a la Comisión de Bienestar Social de la Cámara de Representantes del Estado Libre Asociado de Puerto Rico llevar a cabo un estudio y evaluación en torno a la implantación de los estatutos contenidos en la Ley Núm. 22 de 5 de agosto de 2021 conocida como “Ley de la Oficina Enlace de la Comunidad Sorda con el Gobierno de Puerto Rico”; así mismo justipreciar su efectividad para cumplir con su objetivo.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2025-05-29"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2027-01-07"
    },
    "etapa": "comision",
    "etapa_fecha": "2025-05-29",

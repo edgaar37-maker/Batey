@@ -6081,8 +6081,8 @@
    "propuesta": null,
    "frecuencia": "Mensual",
    "ultimo_periodo": "2026-09",
-   "ultima_subida": "2026-11-10",
-   "archivos": 12,
+   "ultima_subida": "2026-12-23",
+   "archivos": 13,
    "formatos": "pdf:12",
    "url": "https://www.estadisticas.pr.gov/productos/ingresos-netos-al-fondo-general",
    "externos": [
@@ -11660,8 +11660,8 @@
    "propuesta": null,
    "frecuencia": "Anual",
    "ultimo_periodo": "2011-12",
-   "ultima_subida": "2025-12-11",
-   "archivos": 1,
+   "ultima_subida": "2026-12-23",
+   "archivos": 2,
    "formatos": "pdf:1",
    "url": "https://www.estadisticas.pr.gov/productos/caracteristicas-sociodemograficas-y-epidemiologicas-de-la-clientela-atendida",
    "externos": [
@@ -14633,8 +14633,8 @@
    "propuesta": null,
    "frecuencia": "Anual",
    "ultimo_periodo": "2017-12",
-   "ultima_subida": "2025-12-31",
-   "archivos": 9,
+   "ultima_subida": "2026-12-23",
+   "archivos": 18,
    "formatos": "pdf:5 xlsx:1 zip:3",
    "url": "https://www.estadisticas.pr.gov/productos/encuesta-de-adopcion-de-tecnologia-de-banda-ancha-connect-pr",
    "externos": [
@@ -16709,8 +16709,8 @@
    "propuesta": null,
    "frecuencia": "Sin indicar",
    "ultimo_periodo": "2026-12",
-   "ultima_subida": "2026-12-22",
-   "archivos": 927,
+   "ultima_subida": "2026-12-23",
+   "archivos": 928,
    "formatos": "pdf:908 xlsx:2 zip:1",
    "url": "https://www.estadisticas.pr.gov/productos/precios-prevalecientes-de-mayoristas-de-gasolina",
    "externos": [

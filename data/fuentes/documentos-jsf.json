@@ -1,6 +1,6 @@
 {
  "fuente": "Junta de Supervisión y Administración Financiera para Puerto Rico, biblioteca de documentos",
- "consultado": "2026-12-23T11:07:21Z",
+ "consultado": "2026-12-24T11:13:25Z",
  "nota": "Copia exacta de cada archivo de la biblioteca de la Junta (Google Drive o docs.oversightboard.pr.gov), con su huella SHA-256. «fuente» es el enlace que publica la Junta; «url», la descarga directa. «sin_copia»: enlaces que no dieron un archivo (se enlaza el original).",
  "sin_copia": [
   "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/2022-33462_3185.docx",
@@ -109741,6 +109741,61 @@
    "bytes": 921686
   },
   {
+   "lista": "biblioteca",
+   "registro": "1HwdqYS6MdMFPpZMfR-sOFRYS79S_Nswh",
+   "fecha": "2026-12-23",
+   "fuente": "https://drive.google.com/file/d/1HwdqYS6MdMFPpZMfR-sOFRYS79S_Nswh/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1HwdqYS6MdMFPpZMfR-sOFRYS79S_Nswh&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-060 - 23 de diciembre de 2026.pdf",
+   "ruta": "jsf/biblioteca/1HwdqYS6MdMFPpZMfR-sOFRYS79S_Nswh.pdf",
+   "sha256": "701c3607c7876d52928254cede8cbaf8163cb49cd729014c0ec484a85358eb2e",
+   "bytes": 354248
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1NtwbDxZjIYsMWvpEu37FtH2eQGc8-A_e",
+   "fecha": "2026-12-23",
+   "fuente": "https://drive.google.com/file/d/1NtwbDxZjIYsMWvpEu37FtH2eQGc8-A_e/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1NtwbDxZjIYsMWvpEu37FtH2eQGc8-A_e&export=download&confirm=t",
+   "archivo": "FOMB - Letter - Governor - Executive Order 2026-060 - December 23, 2026.pdf",
+   "ruta": "jsf/biblioteca/1NtwbDxZjIYsMWvpEu37FtH2eQGc8-A_e.pdf",
+   "sha256": "b10b8537b929cf67d30eb01f5a54e890ed4afb4d0a39cad6915f043a4378647c",
+   "bytes": 424560
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM",
+   "fecha": "2026-12-23",
+   "fuente": "https://drive.google.com/file/d/1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM&export=download&confirm=t",
+   "archivo": "FOMB - Letter - Governor - Executive Order 2026-059 - December 23, 2026.pdf",
+   "ruta": "jsf/biblioteca/1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM.pdf",
+   "sha256": "30a68f0ffd2ecec4b7428aea1c036c6d02eea8f2ccfc7f54f37bfdf821353327",
+   "bytes": 465315
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z",
+   "fecha": "2026-12-23",
+   "fuente": "https://drive.google.com/file/d/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z&export=download&confirm=t",
+   "archivo": "FOMB - Letter - OATRH & OGP - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026.pdf",
+   "ruta": "jsf/biblioteca/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z.pdf",
+   "sha256": "5fa583c1ad6b6184ac9c18db837c25b3e82d437a1d6fc7e46e3589a8b1b2abe6",
+   "bytes": 363493
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3",
+   "fecha": "2026-12-23",
+   "fuente": "https://drive.google.com/file/d/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3&export=download&confirm=t",
+   "archivo": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-059 - 23 de diciembre de 2026.pdf",
+   "ruta": "jsf/biblioteca/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3.pdf",
+   "sha256": "60f1229e445984eb08bd4fcf5e00537e2606a8eb3bf47077f4aa14b2f1f94af9",
+   "bytes": 401441
+  },
+  {
    "lista": "contratos",
    "registro": "fb72f0325a190d01",
    "fecha": "2017-11-23",
@@ -144301,6 +144356,138 @@
    "ruta": "jsf/contratos/8087_prifaanddelvallegroup-llc-december2026-.pdf",
    "sha256": "7999bf86685ee4407a1631d4fb82902501d6920327eaa015241bef2c27d11a58",
    "bytes": 296752
+  },
+  {
+   "lista": "contratos",
+   "registro": "a392a949d04ad17b",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8096_PRPAandCashmanDredging&Marine(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8096_PRPAandCashmanDredging&Marine(December2026).pdf",
+   "archivo": "8096_prpaandcashmandredging-marine-december2026-.pdf",
+   "ruta": "jsf/contratos/8096_prpaandcashmandredging-marine-december2026-.pdf",
+   "sha256": "930341bf74f681d5e5b5a984ae12ec5eefd2711e65252c45fcf73d089768f75b",
+   "bytes": 295113
+  },
+  {
+   "lista": "contratos",
+   "registro": "97402af1c2f8a9cb",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8097_PRITSandOracleCaribbean,Inc.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8097_PRITSandOracleCaribbean,Inc.(December2026).pdf",
+   "archivo": "8097_pritsandoraclecaribbean-inc.-december2026-.pdf",
+   "ruta": "jsf/contratos/8097_pritsandoraclecaribbean-inc.-december2026-.pdf",
+   "sha256": "7d496c7837170672521034d53fed1d92d0507dce98dc0e6ba723a1d85c057a50",
+   "bytes": 299913
+  },
+  {
+   "lista": "contratos",
+   "registro": "bce0d1acb9a1a2cc",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8098_PRDEandJJMConst(MaximoDonoso)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8098_PRDEandJJMConst(MaximoDonoso)(December2026).pdf",
+   "archivo": "8098_prdeandjjmconst-maximodonoso-december2026-.pdf",
+   "ruta": "jsf/contratos/8098_prdeandjjmconst-maximodonoso-december2026-.pdf",
+   "sha256": "2efb36225d12196d9d1adb1f19b7762f802347a7c38a9db4ab61512a2b8005b8",
+   "bytes": 293203
+  },
+  {
+   "lista": "contratos",
+   "registro": "891ad186f1f543d1",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8099_PRDEandJJMConst(EstebanRosado)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8099_PRDEandJJMConst(EstebanRosado)(December2026).pdf",
+   "archivo": "8099_prdeandjjmconst-estebanrosado-december2026-.pdf",
+   "ruta": "jsf/contratos/8099_prdeandjjmconst-estebanrosado-december2026-.pdf",
+   "sha256": "0520aaa81e6ffc12e573b5c90e9a56755c5b4aee0f382351d7759592c7645c52",
+   "bytes": 293903
+  },
+  {
+   "lista": "contratos",
+   "registro": "45a3327c6ee85c05",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8100_PRDEandGenesisSecurityServices,Inc.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8100_PRDEandGenesisSecurityServices,Inc.(December2026).pdf",
+   "archivo": "8100_prdeandgenesissecurityservices-inc.-december2026-.pdf",
+   "ruta": "jsf/contratos/8100_prdeandgenesissecurityservices-inc.-december2026-.pdf",
+   "sha256": "acbe5389e9797ffa998472d404a038647fe7c8aab178bae2545aa6dcf3ba3538",
+   "bytes": 316528
+  },
+  {
+   "lista": "contratos",
+   "registro": "744ffec7597f6bf8",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8101_HaciendaandDeloitteConsulting,LLP(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8101_HaciendaandDeloitteConsulting,LLP(December2026).pdf",
+   "archivo": "8101_haciendaanddeloitteconsulting-llp-december2026-.pdf",
+   "ruta": "jsf/contratos/8101_haciendaanddeloitteconsulting-llp-december2026-.pdf",
+   "sha256": "1c3462b67cad33402061311de5e5d9272d433f66673df59a92be033b4a8f7827",
+   "bytes": 296520
+  },
+  {
+   "lista": "contratos",
+   "registro": "733e3682b0a49d28",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8102_PRDEandPurico,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8102_PRDEandPurico,LLC(December2026).pdf",
+   "archivo": "8102_prdeandpurico-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8102_prdeandpurico-llc-december2026-.pdf",
+   "sha256": "ab32da8c807b03afa6fad6045b9f7372f7d26a33b6bbcd447b77b527b68e4ef9",
+   "bytes": 294236
+  },
+  {
+   "lista": "contratos",
+   "registro": "e68c693f80e9f0ac",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8103_PRDOHandHeartlandEnergyPartners,LLC;et.al.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8103_PRDOHandHeartlandEnergyPartners,LLC;et.al.(December2026).pdf",
+   "archivo": "8103_prdohandheartlandenergypartners-llc.pdf",
+   "ruta": "jsf/contratos/8103_prdohandheartlandenergypartners-llc.pdf",
+   "sha256": "4b8ec1adfa9f0cdb435f5291ecec31bac35623d62a0dd3e60c5adf55e3125e19",
+   "bytes": 328658
+  },
+  {
+   "lista": "contratos",
+   "registro": "89aca2b570bfe0d9",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8104_ASESandAbarcaHealth,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8104_ASESandAbarcaHealth,LLC(December2026).pdf",
+   "archivo": "8104_asesandabarcahealth-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8104_asesandabarcahealth-llc-december2026-.pdf",
+   "sha256": "64372d1c547f7364505d3448bbeb0c2395fb9b395a1058c4b8358d87a3cb7ac9",
+   "bytes": 291768
+  },
+  {
+   "lista": "contratos",
+   "registro": "accc9e534b6743b1",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8105_PRASA-JacobsSolutionsPuertoRico,Inc.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8105_PRASA-JacobsSolutionsPuertoRico,Inc.(December2026).pdf",
+   "archivo": "8105_prasa-jacobssolutionspuertorico-inc.-december2026-.pdf",
+   "ruta": "jsf/contratos/8105_prasa-jacobssolutionspuertorico-inc.-december2026-.pdf",
+   "sha256": "2491e7f78d8922e14b4cbda7e10692862e33cfa1eac5560db9fe4ac45a48ae60",
+   "bytes": 315987
+  },
+  {
+   "lista": "contratos",
+   "registro": "4c909092611f0863",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8106_PRASAandTruenorth,Corp.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8106_PRASAandTruenorth,Corp.(December2026).pdf",
+   "archivo": "8106_prasaandtruenorth-corp.-december2026-.pdf",
+   "ruta": "jsf/contratos/8106_prasaandtruenorth-corp.-december2026-.pdf",
+   "sha256": "4162f7d83b11c73b3f9e96919055773d1950ccb4e9a554066c17a7c021eca92d",
+   "bytes": 289718
+  },
+  {
+   "lista": "contratos",
+   "registro": "a03e60dc9c4a5734",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8107_PRASAandDNERandCaribbeanComposting,Inc.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8107_PRASAandDNERandCaribbeanComposting,Inc.(December2026).pdf",
+   "archivo": "8107_prasaanddnerandcaribbeancomposting-inc.-december2026-.pdf",
+   "ruta": "jsf/contratos/8107_prasaanddnerandcaribbeancomposting-inc.-december2026-.pdf",
+   "sha256": "87845a818000945a88bae502f2b5a5d66ff5537728be1005b1f1dfee0ef66054",
+   "bytes": 293795
   },
   {
    "lista": "leyes",
@@ -239418,6 +239605,17 @@
    "ruta": "jsf/presupuesto/pp-2027-41700_13453.pdf",
    "sha256": "73d5f772ab042f53042471fcc26384e7ce5437e682535b50c200e4a8241b47b3",
    "bytes": 290605
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "1a37c84e73ed5823",
+   "fecha": "2026-12-23",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-40094_13461.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-40094_13461.pdf",
+   "archivo": "pp-2027-40094_13461.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-40094_13461.pdf",
+   "sha256": "8fb1b787d8fa2ff6796f3730dd2e2cbef5d21794ba99b23bc4c4ab948b37b924",
+   "bytes": 297546
   }
  ]
 }

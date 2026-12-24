@@ -63,3 +63,10 @@
 .lcla .why { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 .lcla .lcnote { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 7px; }
 @media (max-width: 600px) { .lcf { flex: 1 1 100%; } .lcf .lcll { width: 92px; } }
+/* Nombre de cada ley (sale del título oficial) con sus etiquetas al lado del número */
+.lawlist .lwh { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.lawlist .lwh .ltags { margin-top: 0; }
+.lawlist .lw .lnm { font-weight: 600; font-size: 16px; line-height: 1.3; color: var(--ink); margin-top: 2px; }
+.lawlist details[open] .lw .lnm + .lt { display: block; }
+.lawlist .lgo { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.lawlist .lgo:hover { text-decoration-color: currentColor; }

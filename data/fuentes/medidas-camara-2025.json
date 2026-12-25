@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-24T11:06:26Z",
+ "consultado": "2026-12-25T11:00:05Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -15420,10 +15420,10 @@
    "radicada": "2026-09-21",
    "titulo": "Para ordenar a la Comisión de Recursos Naturales de la Cámara de Representantes de Puerto Rico a realizar una investigación exhaustiva sobre la contratación por parte de la Autoridad de Acueductos y Alcantarillados (AAA) de la empresa Seeding Operations & Atmospheric Research (SOAR) para llevar a cabo operaciones de siembra de nubes en Puerto Rico; evaluar el proceso de contratación, el costo y alcance de los servicios, la metodología utilizada, el fundamento científico, los permisos y autorizaciones aplicables, los posibles efectos sobre la salud y el ambiente, los resultados obtenidos y cualquier otro asunto relacionado; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-09-24"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-23"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-09-24",
@@ -39961,10 +39961,10 @@
    "radicada": "2026-02-26",
    "titulo": "Para ordenar a la Comisión de Adultos Mayores y Bienestar Social de la Cámara de Representantes del Gobierno de Puerto Rico, realizar una investigación exhaustiva sobre la estructura de costos y la imposición de tarifas presuntamente abusivas en los centros de cuido para adultos mayores; evaluar la carencia de regulación efectiva sobre los precios de estos servicios; y analizar el impacto de esta carga económica en la seguridad financiera de la población de edad avanzada en Puerto Rico.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-03-09"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-22"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-03-09",

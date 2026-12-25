@@ -127,7 +127,7 @@ test.describe("Leyes", () => {
     await expect(visor.locator("h3")).toContainText("Ley 2-2025");
     await expect(visor.locator("canvas").first()).toBeVisible();
     await expect(visor.locator(".docv-msg")).toHaveCount(0);
-    // El encabezado se esconde al bajar y vuelve al subir un poco, sin llegar al principio
+    // El encabezado se esconde al bajar y vuelve al tercer paso de rueda hacia arriba, sin llegar al principio
     const cabeza = visor.locator(".docv-h"), hoja = visor.locator(".docv-p");
     const mover = async (dy) => { for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, dy / 10); await page.waitForTimeout(30); } };
     await expect(cabeza).toBeInViewport();
@@ -135,9 +135,9 @@ test.describe("Leyes", () => {
     await hoja.hover();
     await mover(700);
     await expect(cabeza).not.toBeInViewport();
-    await mover(-30);
+    for (let i = 0; i < 2; i++) { await page.mouse.wheel(0, -100); await page.waitForTimeout(400); }
     await expect(cabeza).not.toBeInViewport();
-    await mover(-120);
+    await page.mouse.wheel(0, -100);
     await expect(cabeza).toBeInViewport({ ratio: 1 });
     expect(await hoja.evaluate((e) => e.scrollTop)).toBeGreaterThan(200);
     await visor.locator("[data-docx]").click();

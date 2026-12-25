@@ -14,8 +14,8 @@ html.hx-lock { overflow: hidden; }
 .hx-card > .hx-h { position: absolute; top: 0; left: 0; right: 0; z-index: 6; background: var(--paper); }
 .hx-vis { padding-top: calc(var(--hxh, 72px) + 14px) !important; } .hx-side { padding-top: calc(var(--hxh, 72px) + 14px) !important; }
 @media (max-width: 900px) { .hx-side { padding-top: 14px !important; } }
-.hxrole { flex: 1; min-width: 0; max-width: 760px; margin: 0 auto 0 12px; padding-left: 16px; border-left: 2px solid var(--rule2); font-size: 13.5px; line-height: 1.45; color: var(--ink2); }
-@media (max-width: 760px) { .hx-h { flex-wrap: wrap; } .hxrole { order: 3; flex-basis: 100%; margin: 0; padding: 6px 0 0; border-left: 0; font-size: 12.5px; } }
+.hxrole { flex: 1; min-width: 0; max-width: 760px; margin: 0 auto 0 12px; padding-left: 16px; border-left: 2px solid var(--rule2); font-family: var(--f-serif); font-size: 15.5px; line-height: 1.45; color: var(--ink2); }
+@media (max-width: 760px) { .hx-h { flex-wrap: wrap; } .hxrole { order: 3; flex-basis: 100%; margin: 0; padding: 6px 0 0; border-left: 0; font-size: 15px; } }
 .hx-body { overflow: auto; padding: 12px 20px 18px; display: flex; flex-direction: column; gap: 8px; overscroll-behavior: contain; }
 .hx-body .note { font-size: 12.5px; color: var(--muted); margin: 0; }
 .hx:not(.ready) .hx-h, .hx:not(.ready) .hx-side, .hx:not(.ready) .hxvn, .hx:not(.ready) .hxtools, .hx:not(.ready) .hxlab { opacity: 0; }
@@ -128,7 +128,7 @@ html.hx-lock { overflow: hidden; }
 .hxvl > li > button:hover { border-color: var(--navy); } .hxvl > li > button:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; }
 .hxvl > li > button[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); background: var(--c-F3F6FB, #F3F6FB); }
 .vtm { font-size: 12px; color: var(--muted); } .vtm b { color: var(--ink); } .vtm i { font-style: normal; color: var(--t-2D6A3E, #2D6A3E); font-weight: 600; }
-.vtt { font-size: 13.5px; line-height: 1.4; color: var(--ink); }
+.vtt { font-family: var(--f-serif); font-size: 15.5px; line-height: 1.4; color: var(--ink); }
 .vtbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 1px; margin-top: 2px; }
 .vtc { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11.5px; color: var(--ink2); }
 .vtc span { display: inline-flex; align-items: center; gap: 4px; }
@@ -159,7 +159,7 @@ html.hx-lock { overflow: hidden; }
 .sfdot { color: var(--muted); }
 .hbau { font-size: 12px; color: var(--muted); } .hbau b { color: var(--ink2); font-weight: 500; }
 .hxnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.hxlead { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.hxlead { margin: 0; font-family: var(--f-serif); font-size: 16px; line-height: 1.5; color: var(--ink2); }
 .hxact { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .hxsub { margin: 4px 0 0; font-size: 13px; }
 .hxmuni { width: 100%; display: flex; flex-direction: column; gap: 6px; }

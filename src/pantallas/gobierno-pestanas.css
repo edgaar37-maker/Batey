@@ -81,6 +81,7 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 .hx-in .hxses { flex: none; }
 .hx-in .hxses:empty { display: none; }
 .hx-in .hxses + .hxrole { border-left: 1px solid var(--rule); }
+@media (max-width: 760px) { .hx-in .hxses + .hxrole { border-left: 0; } }
 .hx-in [data-hxonmap] { display: none !important; }
 /* Alcaldías (aprobado por el dueño, 18 dic. 2026): la ficha de los alcaldes dentro de la pestaña, con un mapa
    político de colores suaves (tinte del partido), el nombre del municipio y el alcalde al tocarlo */

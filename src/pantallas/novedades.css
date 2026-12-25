@@ -32,7 +32,8 @@
 .nov-tag { display: flex; align-items: center; gap: 6px; font: 600 11px/1.25 var(--f-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tc); }
 .nov-tag svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .nov-it b, .nov-ue b { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
-.nov-d { font-size: 13.5px; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nov-it b { font-family: var(--f-serif); font-size: 17.5px; line-height: 1.28; }
+.nov-d { font-family: var(--f-serif); font-size: 15.5px; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .nov-m { font-size: 12.5px; color: var(--muted); }
 .nov-more { all: unset; cursor: pointer; display: block; text-align: center; padding: 11px; margin-top: 8px; border: 1px solid var(--rule2); border-radius: 10px; font: 500 14px var(--f-sans); color: var(--ink); }
 .nov-up { position: sticky; top: 12px; border: 1px solid var(--rule2); border-radius: 14px; padding: 16px; background: var(--paper); }

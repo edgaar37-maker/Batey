@@ -34,10 +34,15 @@
 </style></head><body>
 <title>Borinquen</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" href="vendor/eb-garamond/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Concept: a formal historical atlas. Warm ivory paper, deep navy ink, serif display type with a quiet sans for data,
    hairline rules, shape-coded event markers. One committed light look, so every color is explicit. */
+/* EB Garamond (vendor/eb-garamond): títulos y texto largo; Inter: menús, botones, etiquetas y datos (decidido por el dueño, 24 dic. 2026).
+   size-adjust: a igual tamaño, EB Garamond se ve más pequeña que Inter */
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; font-display: swap; size-adjust: 109%; src: url("vendor/eb-garamond/eb-garamond-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 800; font-display: swap; size-adjust: 109%; src: url("vendor/eb-garamond/eb-garamond-latin-wght-italic.woff2") format("woff2"); }
 :root {
   --bg: #F4F1E8; --paper: #FCFBF7; --card: #fff; --ink: #18212E; --ink2: #454E5C; --muted: #5F6673; --rule: #DDD7C8; --rule2: #BDB5A2;
   --navy: #1E3556; --link: #1E3556; --accent: #7A5A1F; --solid: #18212E; --solid-fg: #F0DCA8;
@@ -45,7 +50,7 @@
   --h0: #F4D98B; --h1: #EBA93E; --h2: #D8662F; --h3: #A9301F; --h4: #6B1B18;
   --ppd: #B81D2A; --pnp: #1E50A2; --pip: #1E8449;
   --live: #9A6412; --live-rgb: 154,100,18;
-  --f-serif: Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --f-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 :root[data-theme="dark"] {
@@ -280,7 +285,7 @@ details.mlist li small.mn { font-style: italic; }
 .tddm p { margin: 6px 10px 4px; font-size: 11.5px; line-height: 1.35; color: var(--muted); }
 .ig-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; }
 .ig-head > div { min-width: 0; }
-.ig-title { margin: 0; font-family: var(--f-serif, Newsreader, Georgia, serif); font-size: 26px; font-weight: 500; letter-spacing: -.01em; text-transform: none; color: var(--ink, var(--ink)); }
+.ig-title { margin: 0; font-family: var(--f-serif); font-size: 26px; font-weight: 500; letter-spacing: -.01em; text-transform: none; color: var(--ink, var(--ink)); }
 .igstat { border: 1px solid var(--rule2); border-radius: 8px; padding: 7px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 1px; max-width: 360px; }
 .igstat b { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .igstat span { color: var(--muted); }

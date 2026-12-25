@@ -64,7 +64,7 @@
       }
       s += '</g>';
     });
-    s += '<text x="' + cx + '" y="' + (cy - 40) + '" text-anchor="middle" font-size="64" font-family="Newsreader,Georgia,serif" fill="#18212E">' + N + '</text><text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-size="15" letter-spacing="2" font-family="Inter,system-ui,sans-serif" fill="#454E5C">' + esc(d.word.toUpperCase()) + '</text></svg>';
+    s += '<text x="' + cx + '" y="' + (cy - 40) + '" text-anchor="middle" font-size="64" font-family="EB Garamond,Georgia,serif" fill="#18212E">' + N + '</text><text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-size="15" letter-spacing="2" font-family="Inter,system-ui,sans-serif" fill="#454E5C">' + esc(d.word.toUpperCase()) + '</text></svg>';
     return s;
   }
   var HX = null;

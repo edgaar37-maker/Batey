@@ -143,7 +143,7 @@
 .olr.hit > .olrow .olb { background: var(--c-FFF6D9, #FFF6D9); }
 .olnone { margin: 4px 0; }
 .oldesc { font-size: 12.5px; line-height: 1.4; color: var(--t-3C4350, #3C4350); margin-top: 2px; max-width: 80ch; }
-.odesc { font-size: 15px; line-height: 1.5; margin: 4px 0 6px; }
+.odesc, .oxb p.odesc { font-family: var(--f-serif); font-size: 16.5px; line-height: 1.5; margin: 4px 0 6px; }
 .olnb { cursor: default; } .olnb:hover { background: transparent !important; }
 .jsw { border-radius: 50% !important; }
 .jrole { font-weight: 500; font-size: 12px; color: var(--t-3C4350, #3C4350); margin-left: 4px; }

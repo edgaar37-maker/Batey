@@ -143,7 +143,7 @@
       var a = runs[r][runs[r].length - 1], b = runs[r + 1][0], gx0 = xs(a.yr + 1), gx1 = xs(b.yr);
       if (!m.sparse) out.push('<rect x="' + gx0.toFixed(1) + '" y="' + (WAVE_BOTTOM - 8) + '" width="' + Math.max(0, gx1 - gx0).toFixed(1) + '" height="8" fill="url(#hatch)"/>');
       out.push('<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" stroke="#454E5C" stroke-width="1.8" stroke-dasharray="1 6" stroke-linecap="round"/>');
-      if (!m.sparse && gx1 - gx0 > 100) out.push('<text x="' + ((gx0 + gx1) / 2).toFixed(1) + '" y="' + (WAVE_BOTTOM - 38) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="Newsreader,Georgia,serif" fill="#5F6673" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + tt(m.group === "debt" ? "noAudit" : "noFig") + '</text>');
+      if (!m.sparse && gx1 - gx0 > 100) out.push('<text x="' + ((gx0 + gx1) / 2).toFixed(1) + '" y="' + (WAVE_BOTTOM - 38) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + tt(m.group === "debt" ? "noAudit" : "noFig") + '</text>');
     }
     // paper-cut wave layers
     out.push('<g>');
@@ -163,7 +163,7 @@
     // margin notes with hand-drawn arrows
     function note(px, py, lines, dx, dy, anchor) {
       var tx2 = px + dx, ty2 = py + dy, s = "";
-      lines.forEach(function (ln, k) { s += '<text x="' + tx2.toFixed(1) + '" y="' + (ty2 + k * 17).toFixed(1) + '" text-anchor="' + anchor + '" font-size="14.5" font-style="italic" font-weight="500" font-family="Newsreader,Georgia,serif" fill="#18212E" style="paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">' + esc(ln) + '</text>'; });
+      lines.forEach(function (ln, k) { s += '<text x="' + tx2.toFixed(1) + '" y="' + (ty2 + k * 17).toFixed(1) + '" text-anchor="' + anchor + '" font-size="14.5" font-style="italic" font-weight="500" font-family="EB Garamond,Georgia,serif" fill="#18212E" style="paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">' + esc(ln) + '</text>'; });
       var sx = anchor === "end" ? tx2 + 4 : tx2 - 4, sy = ty2 + (dy < 0 ? (lines.length - 1) * 17 + 5 : -14);
       var ex = px + (dx > 0 ? 6 : -6) * (anchor === "end" ? -1 : 1), ey = py + (dy < 0 ? -7 : 7);
       s += '<path d="M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + ((sx + ex) / 2 + (dy < 0 ? -8 : 8)).toFixed(1) + ',' + ((sy + ey) / 2 + 10).toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + '" fill="none" stroke="#18212E" stroke-width="1.6" stroke-linecap="round"/>' +
@@ -212,8 +212,8 @@
       markerOut.push('<g data-kind="event" data-id="' + e.id + '" tabindex="0" role="button" aria-label="' + esc(etitle(e)) + ', ' + fmtDate(e.date) + '" style="cursor:pointer" opacity="' + (dim ? 0.28 : 1) + '"><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="15" fill="transparent"/>' + icon(e.track, cx, cy, r, sel) + '</g>');
     });
     out.push(leaderOut.join("")); out.push(tagOut.join(""));
-    if (!showLabels && evs.length) out.push('<text x="' + X1 + '" y="' + (CALL_TOP + 14) + '" text-anchor="end" font-size="13.5" font-style="italic" font-family="Newsreader,Georgia,serif" fill="#5F6673">' + (W < 560 ? tt("hint16s") : tt("hint16")) + '</text>');
-    else if (showLabels && labeled < wanted) out.push('<text x="' + X1 + '" y="' + (CALL_TOP + CALL_H + 6) + '" text-anchor="end" font-size="13" font-style="italic" font-family="Newsreader,Georgia,serif" fill="#5F6673">' + (W < 560 ? tt("hiddenS") : tt("hiddenTags")) + '</text>');
+    if (!showLabels && evs.length) out.push('<text x="' + X1 + '" y="' + (CALL_TOP + 14) + '" text-anchor="end" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673">' + (W < 560 ? tt("hint16s") : tt("hint16")) + '</text>');
+    else if (showLabels && labeled < wanted) out.push('<text x="' + X1 + '" y="' + (CALL_TOP + CALL_H + 6) + '" text-anchor="end" font-size="13" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673">' + (W < 560 ? tt("hiddenS") : tt("hiddenTags")) + '</text>');
     out.push(markerOut.join(""));
 
     // sea lines + governors
@@ -256,7 +256,7 @@
         out.push('<g data-kind="aid" data-id="' + q.p.date + '" tabindex="0" role="button" aria-label="' + esc(aidx().label(q.p)) + '" style="cursor:pointer"><circle cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="15" fill="transparent"/>' + icon("aid", q.x, q.y, sel ? 10 : 8.5, sel) +
           (lab ? '<text x="' + q.x.toFixed(1) + '" y="' + (q.y - 14).toFixed(1) + '" text-anchor="' + (q.x > X1 - 44 ? "end" : "middle") + '" font-size="12" font-weight="600" font-family="Inter,system-ui,sans-serif" fill="#18212E" style="pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">$' + q.p.value + BN() + '</text>' : "") + '</g>');
       });
-      if (!ap.length) out.push('<text x="' + ((X0 + X1) / 2) + '" y="' + (ay + 28 + AH / 2) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="Newsreader,Georgia,serif" fill="#5F6673">' + tt("noAid") + '</text>');
+      if (!ap.length) out.push('<text x="' + ((X0 + X1) / 2) + '" y="' + (ay + 28 + AH / 2) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673">' + tt("noAid") + '</text>');
       H = base + 12;
     }
     out.push('<rect id="brush" y="' + WAVE_TOP + '" height="' + WAVE_H + '" fill="#18212E" opacity="0.14" stroke="#18212E" stroke-dasharray="5 4" style="pointer-events:none" display="none"/>');
@@ -339,7 +339,7 @@
     dots.sort(function (a, b) { return b.th - a.th || a.r - b.r; });
     var out = '<svg class="hemi" viewBox="0 0 400 214" role="img" aria-label="' + esc(tt("hemiLabel")) + '">';
     dots.forEach(function (d, k) { var m = list[k]; out += '<circle cx="' + d.x.toFixed(1) + '" cy="' + d.y.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + pcol(m.party) + '"><title>' + esc(m.name + " · " + m.party + (t ? " · " + howOf(t, m).short : "")) + '</title></circle>'; });
-    out += '<text x="200" y="176" text-anchor="middle" font-size="40" font-family="Newsreader,Georgia,serif" fill="#18212E">' + N + '</text><text x="200" y="196" text-anchor="middle" font-size="12" letter-spacing="1.2" font-family="Inter,system-ui,sans-serif" fill="#454E5C">' + esc((word || tt("seatWord")).toUpperCase()) + '</text></svg>';
+    out += '<text x="200" y="176" text-anchor="middle" font-size="40" font-family="EB Garamond,Georgia,serif" fill="#18212E">' + N + '</text><text x="200" y="196" text-anchor="middle" font-size="12" letter-spacing="1.2" font-family="Inter,system-ui,sans-serif" fill="#454E5C">' + esc((word || tt("seatWord")).toUpperCase()) + '</text></svg>';
     return out;
   }
   var MAPCX = null;

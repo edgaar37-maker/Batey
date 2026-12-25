@@ -614,3 +614,55 @@ test.describe("Búsqueda del encabezado", () => {
     await expect(page.locator("#bqP")).toContainText("Nada coincide");
   });
 });
+
+// Al acercar el hemiciclo, el punto entre los dos dedos (o bajo el cursor) se queda en su sitio
+test.describe("Acercar el hemiciclo", () => {
+  // Punto del dibujo en esas coordenadas de la pantalla, y cuántos píxeles mide cada unidad
+  const punto = (page, x, y) => page.evaluate(([x, y]) => {
+    const m = document.querySelector("#gtfull .hxsvg").getScreenCTM(), i = m.inverse();
+    return { x: i.a * x + i.e, y: i.d * y + i.f, k: m.a };
+  }, [x, y]);
+  const cerca = (a, b) => {
+    expect(Math.abs(a.x - b.x) * b.k, "horizontal, en píxeles").toBeLessThan(3);
+    expect(Math.abs(a.y - b.y) * b.k, "vertical, en píxeles").toBeLessThan(3);
+  };
+
+  for (const camara of ["senado", "camara"]) {
+    for (const [fx, fy] of [[0.15, 0.8], [0.5, 0.1], [0.85, 0.7], [0.3, 0.95]]) {
+      test(`${camara}, en ${fx * 100}% × ${fy * 100}%`, async ({ page, errores, hasTouch }) => {
+        await abrir(page, "#gobierno/" + camara);
+        const svg = page.locator("#gtfull .hxsvg");
+        await svg.evaluate((e) => e.scrollIntoView({ block: "center" })); // lejos de las barras fijas
+        const r = await svg.boundingBox(), x = r.x + r.width * fx, y = r.y + r.height * fy;
+        const antes = await punto(page, x, y);
+        if (hasTouch) {
+          const cdp = await page.context().newCDPSession(page);
+          const dedos = (d, px = x, py = y) => [{ x: px - d, y: py, id: 0 }, { x: px + d, y: py, id: 1 }];
+          await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: dedos(20) });
+          for (const d of [23, 30, 40, 50]) {
+            await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: dedos(d) });
+            const ahora = await punto(page, x, y);
+            expect(ahora.k / antes.k).toBeCloseTo(d / 20, 1);
+            cerca(antes, ahora);
+          }
+          // Los dos dedos juntos también mueven la vista
+          await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: dedos(50, x + 12, y + 8) });
+          cerca(antes, await punto(page, x + 12, y + 8));
+          // Al juntar los dedos vuelve a verse completo
+          await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: dedos(12) });
+          await expect(page.locator("#gtfull .hemiz")).not.toHaveClass(/zoomed/);
+          await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        } else {
+          await page.mouse.move(x, y);
+          await page.keyboard.down("Control");
+          await page.mouse.wheel(0, -60);
+          await page.keyboard.up("Control");
+          await expect(page.locator("#gtfull .hemiz")).toHaveClass(/zoomed/);
+          const ahora = await punto(page, x, y);
+          expect(ahora.k).toBeGreaterThan(antes.k * 1.5);
+          cerca(antes, ahora);
+        }
+      });
+    }
+  }
+});

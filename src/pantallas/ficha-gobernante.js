@@ -98,11 +98,37 @@
       });
       return s.length ? '<p class="gf-rel" title="' + esc(tt("gfRelSrc")) + '">' + s.join("") + '</p>' : "";
     }
+    // Cada cosa de la ficha va como en la lista de Leyes (pedido del dueño, 25 dic. 2026): número y etiqueta arriba,
+    // un nombre claro y, debajo, lo que hace; el resto (fecha, documentos, enlaces) solo al abrirla.
+    // Todo sale del título oficial, sin inventar nada: el nombre es su primera parte y «lo que hace», el resto.
+    // Títulos casi todo en mayúsculas («PARA ENMENDAR LA SECCIÓN 2a…»): en letra normal, como en Inicio
+    function suave(t) {
+      t = String(t || ""); var L = t.replace(/[^A-Za-zÁÉÍÓÚÑÜáéíóúñü]/g, ""), U = L.replace(/[^A-ZÁÉÍÓÚÑÜ]/g, "");
+      if (L.length < 8 || U.length < L.length * 0.85 || typeof NOV === "undefined" || !NOV.suave) return t;
+      return NOV.suave(t.toUpperCase()).replace(/estados unidos(?: de américa)?/gi, function (w) { return w.replace(/\b(estados|unidos|américa)\b/gi, function (x) { return x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); }); }).replace(/executive order/gi, "Executive Order");
+    }
+    var QRE = /["\u201C\u201D\u00AB]([^"\u201C\u201D\u00AB\u00BB]{4,200}?)(?:["\u201C\u201D\u00BB]|''|\u2019\u2019)/;
+    var CUT = /\s*(?:;|,?\s+(?=(?:a los fines de|a fin de|con el prop[oó]sito de|con el fin de|[uú]nicamente a los efectos de|para los fines de)\b))\s*/i;
+    function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+    function clean(t) { return t.replace(/;?\s*y,?\s+para otros fines(?: relacionados)?\.?\s*$/i, "").replace(/[;,.\s]+$/, ""); }
+    function nameWhat(t, quoted) {
+      t = clean(String(t || "").replace(/\s+/g, " ").trim());
+      var m = quoted && t.match(QRE), w = t.match(/(?:a los fines de|a fin de|con el prop[oó]sito de|con el fin de)\s+([\s\S]+)$/i);
+      if (m) return { name: m[1].replace(/^[\s,.]+|[\s,.]+$/g, ""), what: w ? "Para " + clean(w[1]) + "." : "" };
+      var i = t.search(CUT);
+      if (i < 15) return { name: clean(t), what: "" };
+      var rest = t.slice(i).replace(/^[\s;,]+/, "").replace(/^y\s+/i, "");
+      rest = /^(?:a los fines de|a fin de|con el prop[oó]sito de|con el fin de)\s+/i.test(rest) ? "Para " + rest.replace(/^(?:a los fines de|a fin de|con el prop[oó]sito de|con el fin de)\s+/i, "") : cap(rest);
+      return { name: clean(t.slice(0, i)), what: clean(rest) + "." };
+    }
+    function item(head, name, what, body, attrs) {
+      return '<li' + (attrs || '') + '><details><summary><span class="lw"><span class="lwh">' + head + '</span>' + (name ? '<span class="lnm">' + name + '</span>' : '') + (what ? '<span class="lt">' + what + '</span>' : '') + '</span></summary><div class="lbody">' + body + '</div></details></li>';
+    }
+    function ilist(rows) { return '<div class="lawlist gfll"><ul class="govl">' + rows + '</ul></div>'; }
     function eoRow(x) {
-      // El estado lleva el mismo color que su conteo en el resumen (punto, etiqueta y borde de la tarjeta).
-      // Una orden enmendada sigue vigente: «Activa · enmendada» (derogada = ya no aplica).
-      return '<li' + (x.status ? ' class="gfo-' + x.status + '"' : '') + ' data-gfn="' + esc(x.number) + '"><span class="m">' + esc(x.number) + '</span>' + (x.status ? '<span class="v"><span class="gf-tag gfo-' + x.status + '"><i class="vsw gfst-' + x.status + '"></i>' + esc(x.status === "amended" ? tt("gfAmendedTag") : tt("eo_" + x.status)) + '</span></span>' : '<span></span>') +
-        '<p class="t" title="' + esc(x.title) + '">' + esc(eoShort(x.title, eoNames())) + '</p>' + eoRel(x) + '<p class="e">' + esc(fmtDate(x.signed)) + '</p><p class="docb">' + eoBtns(x) + '</p></li>';
+      var nw = nameWhat(suave(eoShort(x.title, eoNames())));
+      var tag = x.status ? '<span class="gf-tag gfo-' + x.status + '"><i class="vsw gfst-' + x.status + '"></i>' + esc(x.status === "amended" ? tt("gfAmendedTag") : tt("eo_" + x.status)) + '</span>' : '';
+      return item('<b>' + esc(x.number) + '</b>' + tag, esc(nw.name), esc(nw.what), '<small>' + esc(tt("lawsSigned", { d: fmtDate(x.signed) })) + '</small>' + eoRel(x) + '<p class="docb">' + eoBtns(x) + '</p>', ' data-gfn="' + esc(x.number) + '"');
     }
     // Ir a otra orden: si es de este gobernante, se busca en la lista; si no, se abre la ficha de quien la firmó
     function eoGo(num, gov) {
@@ -112,12 +138,13 @@
       el.querySelectorAll("[data-gfst]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
       part("gfEOL", eoList());
       var li = el.querySelector('#gfEOL li[data-gfn="' + num + '"]') || el.querySelector("#gfEOQ");
+      if (li && li.querySelector("details")) li.querySelector("details").open = true;
       if (li) { li.scrollIntoView({ behavior: "smooth", block: "center" }); li.classList.add("gf-hit"); setTimeout(function () { li.classList.remove("gf-hit"); }, 1600); }
     }
     function eoList() {
       var L = eoFiltered(), shown = L.slice(0, S.en);
       var s = '<p class="note" aria-live="polite">' + esc(tt("senShown", { s: N(shown.length), n: N(L.length) })) + (S.st !== "all" ? ' · ' + esc(tt("eo_" + S.st)) + ' · <button type="button" class="lnk" data-gfst="all">' + esc(tt("senClear")) + '</button>' : '') + '</p>';
-      s += shown.length ? '<ul class="sen-l sen-au">' + shown.map(eoRow).join("") + '</ul>' : '<p class="note">' + esc(tt(S.eo.length ? "govNoneEO" : "govEOEmpty")) + '</p>';
+      s += shown.length ? ilist(shown.map(eoRow).join("")) : '<p class="note">' + esc(tt(S.eo.length ? "govNoneEO" : "govEOEmpty")) + '</p>';
       if (L.length > S.en) s += '<button type="button" class="btn sen-more" data-gfmore="eo">' + esc(tt("senMore", { n: Math.min(PAGE, L.length - S.en) })) + '</button>';
       return s;
     }
@@ -143,10 +170,11 @@
     function lawList() {
       var q = fold(S.lq.trim()), L = S.lw.laws.filter(function (l) { return !q || fold(l.law + " " + l.code + " " + l.title).indexOf(q) >= 0; }), shown = L.slice(0, S.ln);
       var s = '<p class="note" aria-live="polite">' + esc(tt("senShown", { s: N(shown.length), n: N(L.length) })) + '</p>';
-      s += shown.length ? '<ul class="sen-l sen-au">' + shown.map(function (l) {
-        return '<li><span class="m">' + esc(tt("govLaw", { n: l.law })) + ' <small>' + esc(l.code) + '</small></span><span></span><p class="t" title="' + esc(l.title) + '">' + esc(l.title) + '</p><p class="e">' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + '</p>' +
-          '<p class="docb">' + lawBtns(l) + '</p><details class="gf-au"><summary>' + esc(tt("gfAuthors")) + '</summary>' + AUT.slot(l.code) + '</details></li>';
-      }).join("") + '</ul>' : '<p class="note">' + esc(tt("govNone")) + '</p>';
+      s += shown.length ? ilist(shown.map(function (l) {
+        var L2 = window.LEYN, nm = L2 && L2.name(l), nw = nm ? { name: nm.name, what: nm.what || "" } : nameWhat(l.title, true);
+        return item('<b>' + esc(tt("govLaw", { n: l.law })) + '</b>' + (L2 ? L2.tags(l) : ''), esc(nw.name), esc(nw.what),
+          '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p><details class="gf-au"><summary>' + esc(tt("gfAuthors")) + '</summary>' + AUT.slot(l.code) + '</details>');
+      }).join("")) : '<p class="note">' + esc(tt("govNone")) + '</p>';
       if (L.length > S.ln) s += '<button type="button" class="btn sen-more" data-gfmore="law">' + esc(tt("senMore", { n: Math.min(PAGE, L.length - S.ln) })) + '</button>';
       return s;
     }
@@ -159,12 +187,13 @@
       if (S.lwErr) return '<p class="note">' + esc(tt("govFail")) + '</p>';
       if (!S.lw) return '<p class="note">' + esc(tt("gfLoading")) + '</p>';
       var es = lang === "es";
-      return '<p class="sen-ausum">' + tt(S.lw.vetoes.length === 1 ? "gfVetoSum1" : "gfVetoSum", { n: N(S.lw.vetoes.length) }) + '</p><ul class="sen-l sen-au">' + S.lw.vetoes.map(function (v) {
-        var d = v.pdf, k = d ? DOCV.push(d) - 1 : -1;
-        return '<li><span class="m">' + esc(v.code || "") + '</span><span class="v">' + esc(v.kind || "") + '</span><p class="t" title="' + esc(v.title || "") + '">' + esc(v.title || "") + '</p><p class="e">' + esc(fmtDate(v.date)) + (v.date > BateySupabase.hoyPR() ? ' · <small>' + esc(tt("gfVetoFut")) + '</small>' : '') + '</p>' +
+      return '<p class="sen-ausum">' + tt(S.lw.vetoes.length === 1 ? "gfVetoSum1" : "gfVetoSum", { n: N(S.lw.vetoes.length) }) + '</p>' + ilist(S.lw.vetoes.map(function (v) {
+        var d = v.pdf, k = d ? DOCV.push(d) - 1 : -1, nw = nameWhat(suave(v.title || ""), true);
+        return item('<b>' + esc(v.code || "") + '</b>' + (v.kind ? '<span class="gf-tag gfv"><i class="vsw gfst-repealed"></i>' + esc(v.kind) + '</span>' : ''), esc(nw.name), esc(nw.what),
+          '<small>' + esc(fmtDate(v.date)) + (v.date > BateySupabase.hoyPR() ? ' · ' + esc(tt("gfVetoFut")) : '') + '</small>' +
           '<p class="docb">' + (d ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button><a class="btn sm" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a>' : '<small class="note">' + esc(tt("gfVetoNoPdf")) + '</small>') +
-          (v.ficha ? fuA(v.ficha, esc(tt("fuSrc")), "").replace("<a ", '<a class="btn sm" ') : '') + '</p></li>';
-      }).join("") + '</ul><p class="note">' + esc(tt("gfVetoNote")) + '</p>';
+          (v.ficha ? fuA(v.ficha, esc(tt("fuSrc")), "").replace("<a ", '<a class="btn sm" ') : '') + '</p>');
+      }).join("")) + '<p class="note">' + esc(tt("gfVetoNote")) + '</p>';
     }
     // --- Nombramientos ante la Asamblea Legislativa (SUTRA; solo donde están cargados) ---
     var AP_ST = ["in_process", "confirmed", "rejected", "withdrawn", "expired"];
@@ -174,21 +203,20 @@
     }
     function apVote(c, v) { return v ? '<p class="gf-apv">' + esc(tt("gfApVote", { c: tt(c), y: N(v.y), n: N(v.n), a: N(v.a), x: N(v.x) })) + ' · ' + esc(fmtDate(v.date)) + '</p>' : ''; }
     function apRow(a) {
-      var who = a.nominee ? '<b>' + esc(a.nominee) + '</b> · ' + esc(a.position) : esc(a.title);
+      var nw = a.nominee ? { name: a.nominee, what: a.position || "" } : nameWhat(a.title);
       var docs = a.docs.length ? '<details class="gf-au"><summary>' + esc(tt("gfApDocs", { n: N(a.docs.length) })) + '</summary><ul class="sen-l">' + a.docs.map(function (d) {
         var k = DOCV.push(d) - 1;
         return '<li><span class="m">' + esc(fmtDate(d.date)) + '</span><span></span><p class="t">' + esc(d.title_es) + '</p><p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button><a class="btn sm" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a></p></li>';
       }).join("") + '</ul></details>' : '';
-      return '<li><span class="m">' + esc(a.code) + '</span><span class="v"><span class="gf-tag"><i class="vsw gfap-' + a.status + '"></i>' + esc(tt("ap_" + a.status)) + '</span></span>' +
-        '<p class="t" title="' + esc(a.title) + '">' + who + '</p>' +
-        '<p class="e">' + esc(tt("gfApFiled", { d: fmtDate(a.filed) })) + (a.last ? ' · ' + esc(tt("gfApLast", { e: a.last.ev, d: fmtDate(a.last.date) })) : '') + '</p>' +
+      return item('<b>' + esc(a.code) + '</b><span class="gf-tag"><i class="vsw gfap-' + a.status + '"></i>' + esc(tt("ap_" + a.status)) + '</span>', esc(nw.name), esc(nw.what),
+        '<small>' + esc(tt("gfApFiled", { d: fmtDate(a.filed) })) + (a.last ? ' · ' + esc(tt("gfApLast", { e: a.last.ev, d: fmtDate(a.last.date) })) : '') + '</small>' +
         apVote("gfApSen", a.senate) + apVote("gfApHouse", a.house) +
-        '<p class="docb">' + (a.ficha ? fuA(a.ficha, esc(tt("fuSrc")), "").replace("<a ", '<a class="btn sm" ') : '') + '</p>' + docs + '</li>';
+        '<p class="docb">' + (a.ficha ? fuA(a.ficha, esc(tt("fuSrc")), "").replace("<a ", '<a class="btn sm" ') : '') + '</p>' + docs);
     }
     function apList() {
       var L = apFiltered(), shown = L.slice(0, S.an);
       var s = '<p class="note" aria-live="polite">' + esc(tt("senShown", { s: N(shown.length), n: N(L.length) })) + (S.ast !== "all" ? ' · ' + esc(tt("ap_" + S.ast)) + ' · <button type="button" class="lnk" data-gfap="all">' + esc(tt("senClear")) + '</button>' : '') + '</p>';
-      s += shown.length ? '<ul class="sen-l sen-au">' + shown.map(apRow).join("") + '</ul>' : '<p class="note">' + esc(tt("govNone")) + '</p>';
+      s += shown.length ? ilist(shown.map(apRow).join("")) : '<p class="note">' + esc(tt("govNone")) + '</p>';
       if (L.length > S.an) s += '<button type="button" class="btn sen-more" data-gfmore="ap">' + esc(tt("senMore", { n: Math.min(PAGE, L.length - S.an) })) + '</button>';
       return s;
     }
@@ -326,6 +354,8 @@
       return true;
     }
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
+    // Los nombres y etiquetas de las leyes (LEYN) llegan después: la lista se vuelve a dibujar con ellos
+    document.addEventListener("leyn", function () { if (el && S && S.lw) part("gfLawL", lawList()); });
     window.addEventListener("hashchange", fromHash);
     // Nombre o botón del gobernante en el resto de la página (resumen del cuatrienio): abre esta ficha
     document.addEventListener("click", function (e) {

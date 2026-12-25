@@ -23,6 +23,16 @@ test.describe("Leyes", () => {
     await expect(ley.locator(".lvote .vgrp").first()).toBeVisible();
   });
 
+  test("Las leyes de la gobernadora en Gobernación van como en Leyes: nombre a la vista, el resto al abrirla", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/ejecutivo");
+    await page.locator('#ejCard [data-ejsec="gfLawSec"]').click();
+    const ley = page.locator("#gfLawSec .gfll li").filter({ hasText: "Ley 3-2025" });
+    await expect(ley.locator(".lnm")).toHaveText("Ley Orgánica del Departamento de Salud");
+    await expect(ley.locator(".docb")).toBeHidden();
+    await ley.locator("summary").first().click();
+    await expect(ley.locator(".docb").first()).toBeVisible();
+  });
+
   test("Si la base no responde, la lista lo dice y deja reintentar", async ({ page, errores }) => {
     // La primera petición de las leyes falla; al reintentar, la base responde con la copia fija
     let fallos = 1;

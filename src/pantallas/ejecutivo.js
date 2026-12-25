@@ -1,35 +1,34 @@
   // ----- Pestaña Ejecutivo de Gobierno (aprobada por el dueño, 21 dic. 2026) -----
-  // Dos pestañas propias: «Gobernación» (quien gobierna, en grande: funciones, cifras, lo último que firmó y envió,
-  // gabinete y gobernantes anteriores) y «Comisionado residente» (el mismo formato, con lo que presentó en el Congreso,
-  // sus comisiones y oficinas). La ruta es #gobierno/ejecutivo y #gobierno/ejecutivo/comisionado.
-  // Cada tarjeta y cada cifra abre la ficha completa (GOVF, RCF). La foto es la copia en R2; si no carga, la oficial; si
-  // tampoco, las iniciales (como en las fichas).
+  // Dos pestañas propias: «Gobernación» (quien gobierna, en grande: funciones, cifras, gabinete y gobernantes anteriores)
+  // y «Comisionado residente» (el mismo formato, con sus oficinas y los comisionados anteriores). La ruta es
+  // #gobierno/ejecutivo y #gobierno/ejecutivo/comisionado. Todo lo de la ficha se ve en la propia pestaña (pedido del
+  // dueño, 25 dic. 2026): GOVF.mount y RCF.mount dibujan sus secciones debajo de la tarjeta, una a la vez, escogida con
+  // las cifras. La foto es la copia en R2; si no carga, la oficial; si tampoco, las iniciales (como en las fichas).
   var EJE = (function () {
     Object.assign(UI.es, { ejAria: "Poder Ejecutivo", ejGob: "Gobernación", ejRC: "Comisionado residente", ejRCF: "Comisionada residente", ejNow: "en funciones", ejSince: "Desde el {d}", ejSinceRC: "Desde el {d} · Cámara de Representantes de EE. UU.", ejUntil: "{a} a {b}",
       ejGovM: "Gobernador", ejGovF: "Gobernadora", ejFuncG: "Dirige la Rama Ejecutiva: hace cumplir las leyes, nombra a los secretarios y jueces (muchos con el consentimiento del Senado), firma o veta lo que aprueba la Asamblea Legislativa y presenta el presupuesto.",
       ejFuncRC: "Representa a Puerto Rico en la Cámara federal: presenta medidas, participa en los debates y vota en las comisiones, pero no en la aprobación final de las leyes en el pleno. No vota ni firma leyes de Puerto Rico.",
       ejFuncSrcG: "Fuente: Constitución de Puerto Rico, Art. IV", ejFuncSrcRC: "Fuente: 48 U.S.C. § 891 y la oficina del comisionado residente", ejOpen: "Abrir la ficha de {n}",
-      ejStOE: "órdenes ejecutivas", ejStLaw: "leyes", ejStVeto: "medidas vetadas", ejStAp: "nombramientos", ejStAu: "medidas presentadas", ejStCo: "como coautor", ejStCom: "comisiones", ejStSub: "subcomisiones",
-      ejFeedRC: "Lo que presentó en el Congreso", ejAll: "Todo", ejF_autor: "Como autor", ejF_coautor: "Como coautor",
-      ejT_autor: "Autor", ejT_coautor: "Coautor", ejMore: "Ver todo en su ficha", ejLoading: "Cargando…", ejFail: "No se pudo cargar; está en su ficha.", ejNone: "Nada que mostrar.",
-      ejNoMs: "Aún no hay medidas cargadas de este comisionado; su ficha enlaza a Congress.gov.", ejEnNote: "Título y último trámite tal como los publica Congress.gov, en inglés.",
+      ejStOE: "órdenes ejecutivas", ejStLaw: "leyes", ejStVeto: "medidas vetadas", ejStAp: "nombramientos", ejStAu: "medidas presentadas", ejStCo: "como coautor", ejStCom: "comisiones", ejStSub: "subcomisiones", ejCauD: "caucus demócrata", ejCauR: "caucus republicano",
+         
+           ejNone: "Nada que mostrar.",
+       
       ejCab: "Gabinete y agencias", ejPend: "Pendientes de confirmación del Senado", ejPendAll: "Ver los {n} nombramientos en trámite ›", ejNomM: "nominado", ejNomF: "nominada", ejPendSince: "desde el {d}",
-      ejCom: "Sus comisiones", ejComNote: "Nombres oficiales, de la Secretaría de la Cámara federal.", ejOff: "Sus oficinas", ejSrc: "Fuente", ejCt: "Oficina:", ejDC: "Washington", ejPR: "Puerto Rico",
+        ejOff: "Sus oficinas", ejSrc: "Fuente", ejCt: "Oficina:", ejDC: "Washington", ejPR: "Puerto Rico",
       ejPrevG: "Gobernantes anteriores", ejPrevRC: "Comisionados anteriores", ejAlso: "También en este cuatrienio", ejNoGov: "No hay datos del gobernante de este cuatrienio." });
     Object.assign(UI.en, { ejAria: "Executive Branch", ejGob: "Governorship", ejRC: "Resident Commissioner", ejRCF: "Resident Commissioner", ejNow: "in office", ejSince: "Since {d}", ejSinceRC: "Since {d} · U.S. House of Representatives", ejUntil: "{a} to {b}",
       ejGovM: "Governor", ejGovF: "Governor", ejFuncG: "Heads the Executive Branch: enforces the laws, appoints cabinet secretaries and judges (many with the Senate's consent), signs or vetoes what the Legislative Assembly passes and submits the budget.",
       ejFuncRC: "Represents Puerto Rico in the U.S. House: introduces bills, takes part in debate and votes in committees, but not on final passage on the floor. Does not vote on or sign Puerto Rico laws.",
       ejFuncSrcG: "Source: Constitution of Puerto Rico, Art. IV", ejFuncSrcRC: "Source: 48 U.S.C. § 891 and the Resident Commissioner’s office", ejOpen: "Open {n}'s profile",
-      ejStOE: "executive orders", ejStLaw: "laws", ejStVeto: "vetoed bills", ejStAp: "appointments", ejStAu: "bills filed", ejStCo: "as co-sponsor", ejStCom: "committees", ejStSub: "subcommittees",
-      ejFeedRC: "What was filed in Congress", ejAll: "All", ejF_autor: "As sponsor", ejF_coautor: "As co-sponsor",
-      ejT_autor: "Sponsor", ejT_coautor: "Co-sponsor", ejMore: "See everything in the profile", ejLoading: "Loading…", ejFail: "Could not load; it is in the profile.", ejNone: "Nothing to show.",
-      ejNoMs: "No bills are loaded for this commissioner yet; the profile links to Congress.gov.", ejEnNote: "Title and latest action as published by Congress.gov.",
+      ejStOE: "executive orders", ejStLaw: "laws", ejStVeto: "vetoed bills", ejStAp: "appointments", ejStAu: "bills filed", ejStCo: "as co-sponsor", ejStCom: "committees", ejStSub: "subcommittees", ejCauD: "Democratic caucus", ejCauR: "Republican caucus",
+         
+           ejNone: "Nothing to show.",
+       
       ejCab: "Cabinet and agencies", ejPend: "Awaiting Senate confirmation", ejPendAll: "See the {n} pending appointments ›", ejNomM: "nominee", ejNomF: "nominee", ejPendSince: "since {d}",
-      ejCom: "Committees", ejComNote: "Official names, from the Clerk of the U.S. House.", ejOff: "Offices", ejSrc: "Source", ejCt: "Office:", ejDC: "Washington", ejPR: "Puerto Rico",
+        ejOff: "Offices", ejSrc: "Source", ejCt: "Office:", ejDC: "Washington", ejPR: "Puerto Rico",
       ejPrevG: "Previous governors", ejPrevRC: "Previous commissioners", ejAlso: "Also this term", ejNoGov: "No data on this term's governor." });
-    var GFEM = { calderon: 1, vazquez: 1, gonzalez: 1 }, RFEM = { "gonzalez-colon": 1 }, LAWGOV = "gonzalez", N_FEED = 6;
-    var ICO = { rc: '<path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3 10l9-6 9 6z"/>' };
-    var S = { rf: "all", sec: "gfEOSec", g: {}, r: {} };
+    var GFEM = { calderon: 1, vazquez: 1, gonzalez: 1 }, RFEM = { "gonzalez-colon": 1 }, LAWGOV = "gonzalez";
+    var S = { sec: "gfEOSec", rsec: "fl", rrol: "autor", g: {}, r: {} };
     function N(n) { return Number(n).toLocaleString("es-PR"); }
     // Fecha corta para la etiqueta de cada cosa («14 dic.»; con el año si no es el de hoy)
     function fdS(f) { var d = new Date(f + "T12:00:00"), o = { day: "numeric", month: "short" }; if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric"; return d.toLocaleDateString(lang === "en" ? "en-US" : "es-PR", o); }
@@ -58,10 +57,6 @@
         '<span class="ej-pt"><i class="sw" style="background:' + pcol(o.party) + '"></i>' + esc(o.pt) + '</span><span class="ej-since">' + esc(o.since) + '</span></span>';
       return '<section class="ej-card"' + (o.id ? ' id="' + o.id + '"' : '') + '>' + (o.a ? '<button type="button" class="ej-id" ' + o.a + ' aria-label="' + esc(tt("ejOpen", { n: o.name })) + '">' + who + '<span class="ej-go" aria-hidden="true">›</span></button>' : '<div class="ej-id">' + who + '</div>') +
         '<p class="ej-fn">' + esc(o.fn) + o.info + '</p>' + (o.extra || '') + o.stats + '</section>';
-    }
-    function chips(key, list, on) { return '<div class="ej-chips" role="group">' + list.map(function (k) { return '<button type="button" data-ejf="' + key + ':' + k + '" aria-pressed="' + (on === k) + '">' + esc(tt(k === "all" ? "ejAll" : "ejF_" + k)) + '</button>'; }).join("") + '</div>'; }
-    function item(t, tag, date, name, d, m, a) {
-      return '<button type="button" class="nov-it" ' + a + ' style="--tc:var(--nov-' + "rc" + ')"><span class="nov-tag"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.rc + '</svg>' + esc(tag) + (date ? ' · ' + esc(fdS(date)) : '') + '</span><b>' + name + '</b>' + (d ? '<span class="nov-d">' + esc(d) + '</span>' : '') + (m ? '<span class="nov-m">' + esc(m) + '</span>' : '') + '</button>';
     }
     function prevChips(list, attr, nameOf) {
       return '<div class="ej-exl">' + list.map(function (p) { return '<button type="button" ' + attr + '="' + esc(p.id) + '">' + photo(p, nameOf(p), "xs") + '<span>' + esc(nameOf(p)) + '</span> <small>' + p.start.slice(0, 4) + '–' + (p.end ? p.end.slice(0, 4) : '') + '</small></button>'; }).join("") + '</div>';
@@ -133,40 +128,46 @@
     // --- Comisionado residente ---
     var fileP = null;
     function rcFile() { fileP = fileP || fetch("data/fuentes/medidas-comisionados.json").then(function (x) { if (!x.ok) throw new Error("medidas " + x.status); return x.json(); }).catch(function (e) { fileP = null; throw e; }); return fileP; }
+    // Comisionado residente (pedido del dueño, 25 dic. 2026): igual que Gobernación, todo a la vista sin entrar a la ficha.
+    // Debajo de la tarjeta va una sección de la ficha a la vez (medidas, con sus filtros y buscador, o comisiones: RCF.mount),
+    // escogida con las cifras de la tarjeta; al lado, sus oficinas.
+    function rcCard(r) {
+      var R = S.r[r.id] || {}, cur = !r.end, ms = R.ms, fem = RFEM[r.id];
+      var mine = ms && ms.filter(function (m) { return m.presentada >= r.start && (!r.end || m.presentada < r.end); });
+      var coms = r.comisiones || [];
+      var na = function (f) { return mine ? mine.filter(f).length : R.err ? "—" : null; };
+      var on = function (k) { return ' aria-pressed="' + (k === "com" ? S.rsec === "com" : S.rsec === "fl" && S.rrol === k) + '"'; };
+      var st = stats((R.none ? [] : [{ t: "rc", k: "ejStAu", n: na(function (m) { return m.rol === "autor"; }), a: 'data-ejrc="autor"' + on("autor") }, { t: "rc", k: "ejStCo", n: na(function (m) { return m.rol !== "autor"; }), a: 'data-ejrc="coautor"' + on("coautor") }])
+        .concat(coms.length ? [{ t: "rc", k: "ejStCom", n: coms.length, a: 'data-ejrc="com"' + on("com") }, { t: "rc", k: "ejStSub", n: coms.reduce(function (n, c) { return n + (c.s || []).length; }, 0), a: 'data-ejrc="com"' + on("com") }] : []));
+      var links = [r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(tt(/bioguide/.test(r.url) ? "rcProfB" : "rcProf")) + ' &#8599;</a>' : '', r.web && cur ? '<a href="' + esc(r.web) + '" target="_blank" rel="noopener">' + esc(tt("rcWeb")) + ' &#8599;</a>' : ''].filter(Boolean);
+      return card({ id: "ejCard", ph: photo(r, r.name, "lg"), eb: tt(fem ? "ejRCF" : "ejRC") + (cur ? ' · ' + tt("ejNow") : ' · ' + r.start.slice(0, 4) + '–' + r.end.slice(0, 4)), name: r.name, party: r.party,
+        pt: pname(r.party) + (r.caucus === "D" ? ' · ' + tt("ejCauD") : r.caucus === "R" ? ' · ' + tt("ejCauR") : ''),
+        since: cur ? tt("ejSinceRC", { d: fmtDate(r.start) }) : tt("ejUntil", { a: fmtDate(r.start), b: fmtDate(r.end) }), fn: tt("ejFuncRC"), info: info((D.rulesSources || {}).rc, tt("ejFuncSrcRC")),
+        extra: links.length ? '<p class="ej-ct">' + links.join(' · ') + '</p>' : '', stats: st });
+    }
     function rcHtml() {
       var rs = rcsOf(); if (!rs.length) return '<p class="note">' + esc(tt("ejNone")) + '</p>';
-      var r = rs[rs.length - 1], R = S.r[r.id] || {}, cur = !r.end, ms = R.ms, fem = RFEM[r.id];
-      var mine = ms && ms.filter(function (m) { return m.presentada >= r.start && (!r.end || m.presentada < r.end); });
-      var coms = cur ? (r.comisiones || []) : [];
-      var a = 'data-rc="' + r.id + '"';
-      var st = R.none && !coms.length ? '' : stats((R.none ? [] : [{ t: "rc", k: "ejStAu", n: mine ? mine.filter(function (m) { return m.rol === "autor"; }).length : R.err ? "—" : null, a: a }, { t: "rc", k: "ejStCo", n: mine ? mine.filter(function (m) { return m.rol !== "autor"; }).length : R.err ? "—" : null, a: a }])
-        .concat(coms.length ? [{ t: "rc", k: "ejStCom", n: coms.length, a: 'data-ejto="ejCom"' }, { t: "rc", k: "ejStSub", n: coms.reduce(function (n, c) { return n + (c.s || []).length; }, 0), a: 'data-ejto="ejCom"' }] : []));
-      var s = card({ a: a, ph: photo(r, r.name, "lg"), eb: tt(fem ? "ejRCF" : "ejRC") + (cur ? ' · ' + tt("ejNow") : ' · ' + r.start.slice(0, 4) + '–' + r.end.slice(0, 4)), name: r.name, party: r.party,
-        pt: pname(r.party) + (r.caucus === "D" ? ' · caucus demócrata' : r.caucus === "R" ? ' · caucus republicano' : ''),
-        since: cur ? tt("ejSinceRC", { d: fmtDate(r.start) }) : tt("ejUntil", { a: fmtDate(r.start), b: fmtDate(r.end) }), fn: tt("ejFuncRC"), info: info((D.rulesSources || {}).rc, tt("ejFuncSrcRC")), stats: st });
+      var r = rs[rs.length - 1], cur = !r.end;
+      var s = rcCard(r);
       if (rs.length > 1) s += '<div class="ej-also"><span>' + esc(tt("ejAlso")) + '</span>' + prevChips(rs.slice(0, -1), "data-rc", function (p) { return p.name; }) + '</div>';
-      var list = mine && mine.filter(function (m) { return S.rf === "all" || m.rol === S.rf; }).sort(function (x, y) { return x.presentada < y.presentada ? 1 : -1; }).slice(0, N_FEED);
-      var feed = '<section class="ej-feed"><h3>' + esc(tt("ejFeedRC")) + '</h3>' + chips("r", ["all", "autor", "coautor"], S.rf) + '<div id="ejFeed">' +
-        (!mine ? '<p class="note">' + esc(tt(R.none ? "ejNoMs" : R.err ? "ejFail" : "ejLoading")) + '</p>' : !list.length ? '<p class="note">' + esc(tt("ejNone")) + '</p>' : '<div class="nov-its">' + list.map(function (m) {
-          return item(m.rol === "autor" ? "autor" : "coautor", tt(m.rol === "autor" ? "ejT_autor" : "ejT_coautor"), m.presentada, esc(m.codigo) + (m.titulo ? ' <span lang="en" class="ej-en">' + esc(m.titulo) + '</span>' : ''), m.ultimo && m.ultimo.texto, "", a);
-        }).join("") + '</div><p class="note">' + esc(tt("ejEnNote")) + '</p>') + '</div><button type="button" class="nov-more" ' + a + '>' + esc(tt("ejMore")) + '</button></section>';
-      var side = "";
-      if (coms.length) side += '<section class="ej-box" id="ejCom"><h4>' + esc(tt("ejCom")) + '</h4><ul class="ej-com">' + coms.map(function (c) { return '<li><b lang="en">' + esc(c.n) + '</b>' + (c.s || []).map(function (x) { return '<span lang="en">' + esc(x) + '</span>'; }).join("") + '</li>'; }).join("") + '</ul><p class="note">' + esc(tt("ejComNote")) + '</p></section>';
-      var ct = cur && r.contacto;
+      var main = '<div class="ej-gf ej-rf" id="ejRF" data-sec="' + S.rsec + '"></div>';
+      var side = "", ct = cur && r.contacto;
       if (ct && (ct.dc || ct.pr)) side += '<section class="ej-box"><h4>' + esc(tt("ejOff")) + '</h4><ul class="ej-pend">' + [["dc", "ejDC"], ["pr", "ejPR"]].filter(function (k) { return ct[k[0]]; }).map(function (k) {
         var o = ct[k[0]]; return '<li><b>' + esc(tt(k[1])) + '</b>' + (o.dir ? '<span>' + esc(o.dir) + '</span>' : '') + (o.tel ? '<a href="tel:+1' + o.tel.replace(/\D/g, "") + '">' + esc(o.tel) + '</a>' : '') + (o.u ? '<small>' + fuA(o.u, esc(tt("ejSrc"))) + '</small>' : '') + '</li>';
       }).join("") + '</ul></section>';
-      s += '<div class="ej-cols' + (side ? '' : ' one') + '">' + feed + (side ? '<aside class="ej-side">' + side + '</aside>' : '') + '</div>';
+      s += '<div class="ej-cols' + (side ? '' : ' one') + '">' + main + (side ? '<aside class="ej-side">' + side + '</aside>' : '') + '</div>';
       var prev = (D.commissioners || []).filter(function (o) { return rs.indexOf(o) < 0; }).sort(function (x, y) { return x.start < y.start ? 1 : -1; });
       if (prev.length) s += '<section class="ej-ex"><h4>' + esc(tt("ejPrevRC")) + '</h4>' + prevChips(prev, "data-rc", function (p) { return p.name; }) + '</section>';
       return s;
     }
     function rcLoad() {
       var rs = rcsOf(), r = rs[rs.length - 1]; if (!r) return;
+      if (typeof RCF !== "undefined") RCF.mount(document.getElementById("ejRF"), r.id, S.rsec === "fl" ? S.rrol : undefined);
       var R = S.r[r.id] = S.r[r.id] || {}; if (R.ms !== undefined || R.p) return;
-      function redo() { if (sub() !== "rc" || ELEC.gtab !== "eje") return; var box = document.getElementById("ejBody"); if (box) box.innerHTML = rcHtml(); }
-      R.p = rcFile().then(function (F) { var c = r.bioguide && F.comisionados && F.comisionados[r.bioguide]; R.ms = c ? c.medidas || [] : null; R.none = !c; redo(); }, function () { R.ms = null; R.err = true; R.p = null; redo(); });
+      function redo() { if (sub() !== "rc" || ELEC.gtab !== "eje") return; var c = document.getElementById("ejCard"); if (c) c.outerHTML = rcCard(r); }
+      R.p = rcFile().then(function (F) { var c = r.bioguide && F.comisionados && F.comisionados[r.bioguide]; R.ms = c ? c.medidas || [] : null; R.none = !c; if (R.none && S.rsec === "fl" && (r.comisiones || []).length) S.rsec = "com"; redo(); var b = document.getElementById("ejRF"); if (b) b.dataset.sec = S.rsec; }, function () { R.ms = null; R.err = true; R.p = null; redo(); });
     }
+    function pressRC() { document.querySelectorAll("#ejCard [data-ejrc]").forEach(function (b) { var k = b.dataset.ejrc; b.setAttribute("aria-pressed", String(k === "com" ? S.rsec === "com" : S.rsec === "fl" && S.rrol === k)); }); }
 
     function html() {
       var rs = rcsOf(), fr = rs.length && RFEM[rs[rs.length - 1].id];
@@ -189,10 +190,10 @@
     document.addEventListener("click", function (e) {
       var t = e.target; if (!t.closest || !t.closest(".ej")) return;
       var sb = t.closest("[data-ejsub]"); if (sb) { if (sb.getAttribute("aria-selected") !== "true") setSub(sb.dataset.ejsub); return; }
-      var fb = t.closest("[data-ejf]"); if (fb) { var p = fb.dataset.ejf.split(":"); S.rf = p[1]; var box = document.getElementById("ejBody"); if (box) box.innerHTML = rcHtml(); return; }
+      // Comisionado: «medidas presentadas» y «como coautor» muestran sus medidas con ese filtro; las comisiones, su lista
+      var rc = t.closest("[data-ejrc]"); if (rc) { var k = rc.dataset.ejrc, rf = document.getElementById("ejRF"); if (k === "com") S.rsec = "com"; else { S.rsec = "fl"; S.rrol = k; if (typeof RCF !== "undefined") RCF.role(k); } if (rf) { rf.dataset.sec = S.rsec; pressRC(); if (rf.getBoundingClientRect().top < 0) rf.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
       // Gobernación: cada cifra de la tarjeta muestra su sección debajo (una a la vez, para no tener una página interminable)
       var sc = t.closest("[data-ejsec]"); if (sc) { S.sec = sc.dataset.ejsec; var gf = document.getElementById("ejGF"); if (gf) { gf.dataset.sec = S.sec; document.querySelectorAll("#ejCard [data-ejsec]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ejsec === S.sec)); }); if (gf.getBoundingClientRect().top < 0 || sc.closest("#ejSide")) gf.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
-      var to = t.closest("[data-ejto]"); if (to) { var sec = document.getElementById(to.dataset.ejto); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     });
     document.addEventListener("error", function (e) {
       var img = e.target; if (!img || img.tagName !== "IMG" || !img.closest || !img.closest(".ej-ph")) return;

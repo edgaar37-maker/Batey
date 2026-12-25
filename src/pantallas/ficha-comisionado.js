@@ -36,6 +36,11 @@
     var OLD = { F000087: true, P000405: true, C000775: true };
     var CRS = "https://crsreports.congress.gov/product/pdf/R/R40555";
     var PAGE = 25, el = null, S = null, lb = null, fileP = null;
+    // ov = la ficha encima de la página; IN = la misma ficha dentro de la pestaña Comisionado residente (pedido del dueño,
+    // 25 dic. 2026: todo a la vista sin entrar a la ficha). Mientras la de encima está abierta, la de la pestaña espera en IN.
+    var ov = null, IN = null;
+    function inl() { return !!IN && el === IN.el; }
+    function fresh(r) { return { id: r.id, fl: null, err: false, asOf: null, q: "", r: "all", c: "all", n: PAGE }; }
     function N(n) { return n.toLocaleString("es-PR"); }
     function list() { return D.commissioners || []; }
     function byId(id) { return list().filter(function (r) { return r.id === id; })[0] || null; }
@@ -126,10 +131,12 @@
     function render() {
       if (!el || !S) return;
       var r = byId(S.id);
+      var com = '<section class="sen-sec" id="rcComSec"><h3>' + esc(tt("rcCom")) + '</h3>' + comHtml(r) + '</section>',
+        fl = '<section class="sen-sec" id="rcFlSec"><h3>' + esc(tt("rcFlH")) + '</h3><div id="rcFl">' + flHtml() + '</div></section>';
+      if (inl()) { el.innerHTML = fl + com; return; }
       el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-rcx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt(FEM[r.id] ? "rcEyebrowF" : "rcEyebrow", { t: termLbl(r) })) + '</p>' + roleP(tt("rcFunc"), (D.rulesSources || {}).rc, tt("rcFuncSrc")) + '</header>' +
         '<div class="sen-b"><div class="sen-in">' + card(r) +
-        '<section class="sen-sec"><h3>' + esc(tt("rcCom")) + '</h3>' + comHtml(r) + '</section>' +
-        '<section class="sen-sec" id="rcFlSec"><h3>' + esc(tt("rcFlH")) + '</h3><div id="rcFl">' + flHtml() + '</div></section></div></div>';
+        com + fl + '</div></div>';
       if (lb) el.appendChild(lb);
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
         img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { img.closest(".ph").innerHTML = ini(r); } });
@@ -163,33 +170,42 @@
     }
     window.addEventListener("popstate", function () { if (lb && !(history.state && history.state.rcph)) lbClose(false); });
     function ensureEl() {
-      if (el) return;
-      el = document.createElement("div"); el.className = "sen rcf"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "rcT"); el.hidden = true;
-      document.body.appendChild(el);
-      el.addEventListener("click", function (e) {
+      if (ov) return;
+      ov = document.createElement("div"); ov.className = "sen rcf"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "rcT"); ov.hidden = true;
+      document.body.appendChild(ov);
+      bind(ov);
+      ov.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (lb) { e.preventDefault(); lbClose(true); return; }
+        e.preventDefault(); close(true);
+      });
+    }
+    // Lo que se toca dentro de la ficha (encima o en la pestaña); cada escucha trabaja con la ficha a la que pertenece
+    function bind(node) {
+      if (node._rcb) return; node._rcb = 1;
+      function mine() { if (node === ov || !IN || node !== IN.el) return true; return el === node; }
+      node.addEventListener("click", function (e) {
+        if (!mine()) return;
         var t = e.target.closest ? e.target : null; if (!t || t.closest(".sen-lb")) return;
         if (t.closest("[data-rcx]")) { close(true); return; }
         var pb = t.closest("[data-rcph]"); if (pb) { lbOpen(pb); return; }
         if (t.closest("[data-rcmore]")) { S.n += PAGE; part("rcL", listHtml()); return; }
         var ti = t.closest(".sen-l .t"); if (ti) ti.classList.toggle("open");
       });
-      el.addEventListener("input", function (e) { if (e.target.id === "rcQ") { S.q = e.target.value; S.n = PAGE; part("rcL", listHtml()); } });
-      el.addEventListener("change", function (e) {
+      node.addEventListener("input", function (e) { if (!mine()) return; if (e.target.id === "rcQ") { S.q = e.target.value; S.n = PAGE; part("rcL", listHtml()); } });
+      node.addEventListener("change", function (e) {
+        if (!mine()) return;
         if (e.target.id === "rcR") { S.r = e.target.value; S.n = PAGE; part("rcL", listHtml()); }
         if (e.target.id === "rcC") { S.c = e.target.value; S.n = PAGE; part("rcL", listHtml()); }
-      });
-      el.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
-        if (lb) { e.preventDefault(); lbClose(true); return; }
-        e.preventDefault(); close(true);
       });
     }
     // Abre la ficha; fromHash = viene de la dirección (no se vuelve a escribir en el historial)
     function open(id, fromHash) {
       var r = byId(id); if (!r) return false;
       ensureEl();
-      var wasOpen = !!S;
-      S = { id: r.id, fl: null, err: false, asOf: null, q: "", r: "all", c: "all", n: PAGE };
+      var wasOpen = !ov.hidden;
+      if (!wasOpen && inl()) IN.S = S;
+      el = ov; S = fresh(r);
       if (!fromHash) { var h = hashOf(r); try { if (wasOpen) history.replaceState({ rc: 1 }, "", h); else history.pushState({ rc: 1 }, "", h); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render(); load();
@@ -199,10 +215,11 @@
       return true;
     }
     function close(user) {
-      if (!el || el.hidden) return;
+      if (!ov || ov.hidden) return;
       if (lb) { lb.remove(); lb = null; }
-      FX.close(el);
-      el.hidden = true; el.innerHTML = ""; S = null;
+      FX.close(ov);
+      ov.hidden = true; ov.innerHTML = ""; S = null; el = null;
+      if (IN && IN.el.isConnected) { el = IN.el; S = IN.S; render(); if (!S.fl && !S.err) load(); }
       if (!document.querySelector(".sen:not(.rcf):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#gobierno\/comisionado\//.test(location.hash)) return;
       if (history.state && history.state.rc) { history.back(); return; }
@@ -211,9 +228,28 @@
     }
     function fromHash() {
       var mm = /^#gobierno\/comisionado\/(\d{4})\/([^/]+)$/.exec(location.hash);
-      if (mm) { var r = find(mm[1], decodeURIComponent(mm[2])); if (r && (!S || S.id !== r.id)) open(r.id, true); return !!r; }
-      if (S) close(false);
+      if (mm) { var r = find(mm[1], decodeURIComponent(mm[2])); if (r && (!ov || ov.hidden || !S || S.id !== r.id)) open(r.id, true); return !!r; }
+      if (ov && !ov.hidden) close(false);
       return false;
+    }
+    // La ficha dentro de la pestaña: solo medidas y comisiones (la tarjeta y las oficinas las pone la pestaña).
+    // rol = «autor» o «coautor» para filtrar las medidas al llegar desde una cifra de la tarjeta.
+    function mount(box, id, rol) {
+      var r = byId(id); if (!box || !r) return false;
+      var over = ov && !ov.hidden, st = IN && IN.S && IN.S.id === r.id ? IN.S : fresh(r);
+      if (rol !== undefined && st.r !== rol) { st.r = rol; st.n = PAGE; }
+      IN = { el: box, S: st }; bind(box);
+      if (over) return true;
+      el = box; S = st; render();
+      if (!S.fl && !S.err) load();
+      return true;
+    }
+    // Cambia el filtro de autor/coautor de la ficha de la pestaña sin volver a dibujarla entera
+    function role(rol) {
+      if (!IN) return; IN.S.r = rol; IN.S.n = PAGE;
+      if (el !== IN.el) return;
+      var sel = el.querySelector("#rcR"); if (sel) sel.value = rol;
+      part("rcL", listHtml());
     }
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     window.addEventListener("hashchange", fromHash);
@@ -222,5 +258,5 @@
       var b = e.target.closest && e.target.closest("[data-rc]"); if (!b || b.closest(".rcf")) return;
       if (open(b.dataset.rc)) { e.preventDefault(); e.stopPropagation(); }
     }, true);
-    return { open: open, close: close, fromHash: fromHash };
+    return { open: open, close: close, fromHash: fromHash, mount: mount, role: role };
   })();

@@ -311,7 +311,7 @@
     }
     function fromHash() {
       var mm = /^#gobierno\/gobernacion\/(\d{4})\/([^/]+)$/.exec(location.hash);
-      if (mm) { var g = find(mm[1], decodeURIComponent(mm[2])); if (g && (!S || S.id !== g.id)) open(g.id, true); return !!g; }
+      if (mm) { var g = find(mm[1], decodeURIComponent(mm[2])); if (g && (!ov || ov.hidden || !S || S.id !== g.id)) open(g.id, true); return !!g; }
       if (ov && !ov.hidden) close(false);
       return false;
     }

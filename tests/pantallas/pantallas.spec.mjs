@@ -22,6 +22,14 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".ej-card .ej-nm")).toContainText("González Colón");
     await expect(page.locator(".ej-card .srci")).toBeVisible();
     await expect(page.locator(".ej-tiles a")).toHaveCount(4);
+    // Todo lo de la gobernadora a la vista en la pestaña (pedido del dueño, 25 dic. 2026): sus secciones, una a la vez
+    await expect(page.locator("#ejGF #gfEOSec")).toBeVisible();
+    await expect(page.locator("#ejGF #gfLawSec")).toBeHidden();
+    await page.locator('#ejCard [data-ejsec="gfLawSec"]').click();
+    await expect(page.locator("#ejGF #gfLawSec")).toBeVisible();
+    await expect(page.locator("#ejGF #gfEOSec")).toBeHidden();
+    await expect(page.locator(".gf:not([hidden])")).toHaveCount(0);
+    await expect(page).toHaveURL(/#gobierno\/ejecutivo$/);
     await expect(page.locator(".ej-ex [data-gov]").first()).toBeVisible();
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('.ej [data-ejsub="rc"]').click();

@@ -25,6 +25,12 @@
     // Leyes y vetos cargados en la base: solo los del cuatrienio 2025–2029
     var LAWS = { gonzalez: true };
     var PAGE = 25, el = null, S = null, lb = null;
+    // ov = la ficha encima de la página; IN = la misma ficha dentro de la pestaña Gobernación (pedido del dueño, 25 dic. 2026:
+    // todo lo de la gobernadora a la vista sin entrar a su ficha). Las dos usan el mismo S y el; mientras la de encima
+    // está abierta, la de la pestaña espera guardada en IN y vuelve al cerrarla.
+    var ov = null, IN = null;
+    function inl() { return !!IN && el === IN.el; }
+    function fresh(g, q) { return { id: g.id, laws: !!LAWS[g.id], eo: null, eoErr: false, eq: "", en: PAGE, st: "all", lw: null, lwErr: false, lq: "", ln: PAGE, q: q || "", links: null, ap: null, apErr: false, aq: "", an: PAGE, ast: "all" }; }
     var ST = ["active", "amended", "repealed"];
     function N(n) { return n.toLocaleString("es-PR"); }
     function slug(n) { return fold(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
@@ -198,11 +204,12 @@
     function render() {
       if (!el || !S) return;
       var g = govById[S.id];
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-gfx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("gfEyebrow", { t: termLbl(g) })) + '</p>' + roleP(tt("gfFunc"), (D.rulesSources || {}).gov, tt("gfFuncSrc")) + '</header>' +
-        '<div class="sen-b"><div class="sen-in">' + card(g) +
-        '<section class="sen-sec" id="gfEOSec"><h3>' + esc(tt("gfEOH")) + '</h3><div id="gfEO">' + eoHtml() + '</div></section>' +
+      var secs = '<section class="sen-sec" id="gfEOSec"><h3>' + esc(tt("gfEOH")) + '</h3><div id="gfEO">' + eoHtml() + '</div></section>' +
         (S.laws ? '<section class="sen-sec" id="gfLawSec"><h3>' + esc(tt("gfLawH")) + '</h3><div id="gfLaw">' + lawHtml() + '</div></section><section class="sen-sec" id="gfVetoSec"><h3>' + esc(tt("gfVetoH")) + '</h3><div id="gfVeto">' + vetoHtml() + '</div></section><section class="sen-sec" id="gfApSec"><h3>' + esc(tt("gfApH")) + '</h3><div id="gfAp">' + apHtml() + '</div></section>'
-          : '<section class="sen-sec"><h3>' + esc(tt("gfLawH")) + ' · ' + esc(tt("gfVetoH")) + '</h3><p class="note">' + esc(tt("gfNotLoaded")) + '</p></section>') + '</div></div>';
+          : '<section class="sen-sec"><h3>' + esc(tt("gfLawH")) + ' · ' + esc(tt("gfVetoH")) + '</h3><p class="note">' + esc(tt("gfNotLoaded")) + '</p></section>');
+      if (inl()) { el.innerHTML = secs; return; }
+      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-gfx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("gfEyebrow", { t: termLbl(g) })) + '</p>' + roleP(tt("gfFunc"), (D.rulesSources || {}).gov, tt("gfFuncSrc")) + '</header>' +
+        '<div class="sen-b"><div class="sen-in">' + card(g) + secs + '</div></div>';
       if (lb) el.appendChild(lb);
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
         img.addEventListener("error", function () { var alt = img.getAttribute("data-alt"); if (alt) { img.removeAttribute("data-alt"); img.src = alt; } else { var ph = img.closest(".ph"); ph.innerHTML = ini(g); } });
@@ -238,10 +245,19 @@
     }
     window.addEventListener("popstate", function () { if (lb && !(history.state && history.state.gfph)) lbClose(false); });
     function ensureEl() {
-      if (el) return;
-      el = document.createElement("div"); el.className = "sen gf"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "gfT"); el.hidden = true;
-      document.body.appendChild(el);
-      el.addEventListener("click", function (e) {
+      if (ov) return;
+      ov = document.createElement("div"); ov.className = "sen gf"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "gfT"); ov.hidden = true;
+      document.body.appendChild(ov);
+      bind(ov);
+      ov.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (lb) { e.preventDefault(); lbClose(true); return; }
+        if (!document.querySelector(".docv:not([hidden])")) { e.preventDefault(); close(true); }
+      });
+    }
+    // Lo que se puede tocar en la ficha (encima o dentro de la pestaña)
+    function bind(node) {
+      node.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null; if (!t || t.closest(".sen-lb")) return;
         if (t.closest("[data-gfx]")) { close(true); return; }
         var pb = t.closest("[data-gfph]"); if (pb) { lbOpen(pb); return; }
@@ -258,16 +274,11 @@
         var au = t.closest("[data-auleg]"); if (au) { e.stopPropagation(); close(false); SEN.open("2025", au.dataset.name, false, au.dataset.auch); return; }
         var ti = t.closest(".sen-l .t"); if (ti) ti.classList.toggle("open");
       });
-      el.addEventListener("toggle", function (e) { if (e.target.open) AUT.fill(e.target); }, true);
-      el.addEventListener("input", function (e) {
+      node.addEventListener("toggle", function (e) { if (e.target.open) AUT.fill(e.target); }, true);
+      node.addEventListener("input", function (e) {
         if (e.target.id === "gfEOQ") { S.eq = e.target.value; S.en = PAGE; part("gfEOL", eoList()); }
         if (e.target.id === "gfLawQ") { S.lq = e.target.value; S.ln = PAGE; part("gfLawL", lawList()); }
         if (e.target.id === "gfApQ") { S.aq = e.target.value; S.an = PAGE; part("gfApL", apList()); }
-      });
-      el.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
-        if (lb) { e.preventDefault(); lbClose(true); return; }
-        if (!document.querySelector(".docv:not([hidden])")) { e.preventDefault(); close(true); }
       });
     }
     // Abre la ficha; fromHash = viene de la dirección (no se vuelve a escribir en el historial)
@@ -275,8 +286,9 @@
     function open(id, fromHash, q) {
       var g = govById[id]; if (!has(g)) return false;
       ensureEl();
-      var wasOpen = !!S;
-      S = { id: g.id, laws: !!LAWS[g.id], eo: null, eoErr: false, eq: "", en: PAGE, st: "all", lw: null, lwErr: false, lq: "", ln: PAGE, q: q || "", links: null, ap: null, apErr: false, aq: "", an: PAGE, ast: "all" };
+      var wasOpen = !ov.hidden;
+      if (!wasOpen && inl()) IN.S = S;
+      el = ov; S = fresh(g, q);
       if (!fromHash) { var h = hashOf(g); try { if (wasOpen && !q) history.replaceState({ gf: 1 }, "", h); else history.pushState({ gf: 1 }, "", h); } catch (x) {} }
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render(); load();
@@ -286,10 +298,11 @@
       return true;
     }
     function close(user) {
-      if (!el || el.hidden) return;
+      if (!ov || ov.hidden) return;
       if (lb) { lb.remove(); lb = null; }
-      FX.close(el);
-      el.hidden = true; el.innerHTML = ""; S = null;
+      FX.close(ov);
+      ov.hidden = true; ov.innerHTML = ""; S = null; el = null;
+      if (IN && IN.el.isConnected) { el = IN.el; S = IN.S; render(); load(); }
       if (!document.querySelector(".sen:not(.gf):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#gobierno\/gobernacion\//.test(location.hash)) return;
       if (history.state && history.state.gf) { history.back(); return; }
@@ -299,8 +312,18 @@
     function fromHash() {
       var mm = /^#gobierno\/gobernacion\/(\d{4})\/([^/]+)$/.exec(location.hash);
       if (mm) { var g = find(mm[1], decodeURIComponent(mm[2])); if (g && (!S || S.id !== g.id)) open(g.id, true); return !!g; }
-      if (S) close(false);
+      if (ov && !ov.hidden) close(false);
       return false;
+    }
+    // La ficha dentro de la pestaña: solo las secciones (órdenes, leyes, vetos y nombramientos); la tarjeta la pone la pestaña
+    function mount(box, id) {
+      var g = govById[id]; if (!box || !has(g)) return false;
+      var over = ov && !ov.hidden, st = IN && IN.S && IN.S.id === g.id && !IN.el.isConnected ? IN.S : fresh(g);
+      IN = { el: box, S: st }; bind(box);
+      if (over) return true; // se dibuja al cerrar la de encima
+      el = box; S = st; render();
+      if (!S.eo && !S.eoErr) load(); else if (S.q) eoGo(S.q);
+      return true;
     }
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(render, 0); });
     window.addEventListener("hashchange", fromHash);
@@ -309,5 +332,5 @@
       var b = e.target.closest && e.target.closest("[data-gov]"); if (!b || b.closest(".gf")) return;
       if (open(b.dataset.gov)) { e.preventDefault(); e.stopPropagation(); }
     }, true);
-    return { open: open, close: close, fromHash: fromHash };
+    return { open: open, close: close, fromHash: fromHash, mount: mount };
   })();

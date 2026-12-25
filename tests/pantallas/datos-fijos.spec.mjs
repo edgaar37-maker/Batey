@@ -23,6 +23,16 @@ test.describe("Leyes", () => {
     await expect(ley.locator(".lvote .vgrp").first()).toBeVisible();
   });
 
+  test("Las leyes de la gobernadora en Gobernación van como en Leyes: nombre a la vista, el resto al abrirla", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/ejecutivo");
+    await page.locator('#ejCard [data-ejsec="gfLawSec"]').click();
+    const ley = page.locator("#gfLawSec .gfll li").filter({ hasText: "Ley 3-2025" });
+    await expect(ley.locator(".lnm")).toHaveText("Ley Orgánica del Departamento de Salud");
+    await expect(ley.locator(".docb")).toBeHidden();
+    await ley.locator("summary").first().click();
+    await expect(ley.locator(".docb").first()).toBeVisible();
+  });
+
   test("Órdenes de la gobernadora en Gobernación: sin título ni párrafo, la fuente en el ⓘ del total y las que no tienen estatus aparte", async ({ page, errores }) => {
     await abrir(page, "#gobierno/ejecutivo");
     const eo = page.locator("#ejGF #gfEOSec");
@@ -222,10 +232,12 @@ test.describe("Lo más reciente", () => {
     await expect(nov.locator(".nov-e.open")).toHaveCount(1);
     await una("cal").locator("[data-novi]").click();
     await expect(una("cal").locator(".calev")).toBeVisible();
-    // Sin respuesta de la base: lo dice y deja el documento oficial
+    // Orden: ya abierta, como en Gobernación (estado, nombre y lo que hace), sin repetir el número ni el título de la tarjeta
     await una("oe").locator("[data-novi]").click();
-    await expect(una("oe").locator(".nov-x")).toContainText("No se pudo cargar");
-    await expect(una("oe").locator(".nov-x a")).toHaveAttribute("href", "https://docs.pr.gov/x.pdf");
+    await expect(una("oe").locator(".nov-x .lnm")).toContainText("Para disponer medidas transitorias");
+    await expect(una("oe").locator(".nov-x .gf-tag")).toHaveText("Activa");
+    await expect(una("oe").locator(".nov-x .lwh > b")).toBeHidden();
+    await expect(una("oe").locator(".nov-x .docb")).toBeVisible();
     // Tocarla otra vez la cierra; en todo momento se sigue en Resumen
     await una("oe").locator("[data-novi]").click();
     await expect(nov.locator(".nov-e.open")).toHaveCount(0);
@@ -241,5 +253,14 @@ test.describe("Lo más reciente", () => {
     await expect(page.locator(".sen:not([hidden])")).toBeVisible();
     await page.goBack();
     await expect(una("ley").locator(".lvote")).toHaveCount(3);
+  });
+
+  test("Una orden que la base no entrega: lo dice y deja el documento oficial", async ({ page, errores }) => {
+    await page.route("**/data/novedades.json", (ruta) => ruta.fulfill({ json: { items: [{ ...items[1], gov: "rossello" }] } }));
+    await abrir(page, "#gobierno");
+    const oe = page.locator("#novedades .nov-e-oe");
+    await oe.locator("[data-novi]").click();
+    await expect(oe.locator(".nov-x")).toContainText("No se pudo cargar");
+    await expect(oe.locator(".nov-x a")).toHaveAttribute("href", "https://docs.pr.gov/x.pdf");
   });
 });

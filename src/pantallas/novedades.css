@@ -51,7 +51,7 @@
 .nov-e > .nov-it::after { transition: transform .15s; }
 .nov-e.open > .nov-it::after { transform: translateY(-50%) rotate(90deg); }
 .nov-e.open > .nov-it .nov-d { display: block; overflow: visible; }
-.nov-e-ley.open > .nov-it .nov-d, .nov-g-leyes.open > .nov-it .nov-d, .nov-e.open > .nov-it .nov-m, .nov-e-cal.open > .nov-it .nov-d, .nov-e-cal.open > .nov-ue .nov-m { display: none; }
+.nov-e-ley.open > .nov-it .nov-d, .nov-e-oe.open > .nov-it .nov-d, .nov-g-leyes.open > .nov-it .nov-d, .nov-e.open > .nov-it .nov-m, .nov-e-cal.open > .nov-it .nov-d, .nov-e-cal.open > .nov-ue .nov-m { display: none; }
 .nov-x { padding: 0 0 16px; min-width: 0; }
 .nov-x > .note { margin: 0 0 8px; }
 .nov-x .lawlist .lbody { padding: 10px 0 0; }
@@ -63,9 +63,10 @@
 .nov-x .sen-l > li { background: none; border: 0; border-radius: 0; padding: 0; --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
 .nov-x .sen-l p { margin: 0; }
 .nov-x .gf-au .sen-l > li { padding: 8px 0; border-top: 1px solid var(--rule); }
-.nov-e-oe .nov-x .m, .nov-e-oe .nov-x .t, .nov-e-nm .nov-x .sen-au > li > .t, .nov-e-rg .rh b, .nov-e-rg .nov-x .rt, .nov-e-oc .rh b, .nov-e-oc .nov-x .rt, .nov-g-leyes .rh b, .nov-g-biblioteca .rh, .nov-g-biblioteca .nov-x .rt, .nov-e-cal .calev .calt, .nov-e-cal .calev .calh { display: none; }
+.nov-e-oe .nov-x .lwh > b, .nov-e-nm .nov-x .gf1 > .lw > .lnm, .nov-e-nm .nov-x .gf1 > .lw > .lt, .nov-e-rg .rh b, .nov-e-rg .nov-x .rt, .nov-e-oc .rh b, .nov-e-oc .nov-x .rt, .nov-g-leyes .rh b, .nov-g-biblioteca .rh, .nov-g-biblioteca .nov-x .rt, .nov-e-cal .calev .calt, .nov-e-cal .calev .calh { display: none; }
 .nov-x .gf-au .t { display: block; overflow: visible; cursor: auto; }
-.nov-e-oe .nov-x .v { justify-self: start; }
+.nov-x .gfll { margin: 0; --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
+.nov-x .gfll .lw .lnm { display: block; overflow: visible; }
 .nov-e-cal .calev { grid-template-columns: minmax(0, 1fr); }
 .nov-e-cal .nov-x a { color: var(--link); }
 .nov-e-cal .caldocs { margin-top: 8px; }

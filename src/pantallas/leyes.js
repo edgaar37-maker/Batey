@@ -44,6 +44,8 @@
       if (refs) ref = refs[refs.length - 1].match(/(\d+-\d{4})/)[1];
       return { name: m[1].replace(/^[\s,.]+|[\s,.]+$/g, ""), what: what, ref: ref };
     }
+    // La ficha de quien gobierna muestra sus leyes con el mismo nombre y las mismas etiquetas
+    window.LEYN = { name: lawName, tags: tagsHtml };
     // Enlace a otra ley que está en la lista (solo las de este cuatrienio: las demás no están en la app)
     function hasLaw(n) { return !!(laws && laws.some(function (x) { return x.law === n; })); }
     function goA(n, html) { return '<a href="#gobierno/leyes" class="lgo" data-lawgo="' + esc(n) + '">' + html + '</a>'; }
@@ -78,9 +80,9 @@
     function loadCl() {
       var j = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }, nom, cla;
       // Nombres revisados a mano para las leyes cuyo título no trae uno entre comillas (o trae uno que no es el de una ley)
-      nom = j("data/fuentes/nombres-leyes.json").then(function (r) { NOMS = r.leyes || {}; if (laws) render(); }, function () {});
+      nom = j("data/fuentes/nombres-leyes.json").then(function (r) { NOMS = r.leyes || {}; if (laws) render(); document.dispatchEvent(new Event("leyn")); }, function () {});
       cla = Promise.all([j("data/fuentes/clasificacion-leyes.json"), j("data/fuentes/lpra-titulos.json"), j("data/fuentes/leyes-base-lpra.json")]).then(function (r) {
-        CL = r[0].leyes; LPRA = r[1]; BASES = r[2].bases || {}; renderCl(); render();
+        CL = r[0].leyes; LPRA = r[1]; BASES = r[2].bases || {}; renderCl(); render(); document.dispatchEvent(new Event("leyn"));
       }, function () { CL = null; renderCl(); });
       clReady = Promise.all([nom, cla]);
     }

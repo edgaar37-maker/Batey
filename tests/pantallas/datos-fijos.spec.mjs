@@ -10,6 +10,8 @@ test.describe("Leyes", () => {
     await abrir(page, "#gobierno/leyes");
     const lista = page.locator("#lawList");
     await expect(lista.locator("[data-lawtog]")).toContainText("3");
+    // Nombre revisado a mano (data/fuentes/nombres-leyes.json): el título de la 3-2025 no cierra sus comillas
+    await expect(lista.locator("details[data-li]").filter({ hasText: "Ley 3-2025" }).locator(".lnm")).toHaveText("Ley Orgánica del Departamento de Salud");
     await page.fill("#lawQ", "2-2025");
     await expect(lista.locator("details[data-li]")).toHaveCount(1);
     await lista.locator("details[data-li] summary").click();

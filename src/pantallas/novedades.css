@@ -25,7 +25,7 @@
 .nov-date span i { font-style: normal; color: var(--muted); }
 .nov-date.hoy span { color: var(--link); border-color: currentColor; }
 .nov-it { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 12px 22px 12px 0; border-top: 1px solid var(--rule); position: relative; color: var(--ink); }
-.nov-its .nov-it:first-child { border-top: 0; }
+.nov-its > .nov-it:first-child, .nov-its > .nov-e:first-child > .nov-it { border-top: 0; }
 .nov-it::after { content: "›"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 20px; }
 .nov-it:hover b { color: var(--link); }
 .nov-it:focus-visible, .nov-ue:focus-visible, .nov-more:focus-visible, .nov-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 6px; }
@@ -39,11 +39,35 @@
 .nov-up { position: sticky; top: 12px; border: 1px solid var(--rule2); border-radius: 14px; padding: 16px; background: var(--paper); }
 .nov-up h3 { font-size: 18px; margin-bottom: 4px; }
 .nov-ue { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); color: var(--ink); }
-.nov-up h3 + .nov-ue { border-top: 0; }
+.nov-up h3 + .nov-e > .nov-ue { border-top: 0; }
 .nov-ue > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .nov-ue b { font-size: 14px; }
 .nov-cd { text-align: center; border: 1px solid var(--rule2); border-radius: 8px; padding: 5px 0; line-height: 1; align-self: start; }
 .nov-cd b { display: block; font-family: var(--f-serif); font-size: 20px; font-weight: 500; }
 .nov-cd small { font: 600 10px var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .nov-link { all: unset; cursor: pointer; display: block; margin-top: 8px; color: var(--link); font-size: 13.5px; }
+/* Un acontecimiento abierto debajo de su tarjeta: mismo contenido que en su pantalla, sin recuadro y sin repetir
+   lo que la tarjeta ya dice (número, título, hora) */
+.nov-e > .nov-it::after { transition: transform .15s; }
+.nov-e.open > .nov-it::after { transform: translateY(-50%) rotate(90deg); }
+.nov-e.open > .nov-it .nov-d { display: block; overflow: visible; }
+.nov-e-ley.open > .nov-it .nov-d, .nov-e-oe.open > .nov-it .nov-d, .nov-g-leyes.open > .nov-it .nov-d, .nov-e.open > .nov-it .nov-m, .nov-e-cal.open > .nov-it .nov-d, .nov-e-cal.open > .nov-ue .nov-m { display: none; }
+.nov-x { padding: 0 0 16px; min-width: 0; }
+.nov-x > .note { margin: 0 0 8px; }
+.nov-x .lawlist .lbody { padding: 10px 0 0; }
+.nov-x .lawlist .lw .lt { display: block; overflow: visible; }
+.nov-x .lawlist .lbody h4 { margin-top: 14px; }
+.nov-x .regl > li { padding: 10px 0; }
+.nov-x .regl > li:first-child { border-top: 0; padding-top: 0; }
+.nov-x .regl > li:last-child { padding-bottom: 0; }
+.nov-x .sen-l > li { background: none; border: 0; border-radius: 0; padding: 0; --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
+.nov-x .sen-l p { margin: 0; }
+.nov-x .gf-au .sen-l > li { padding: 8px 0; border-top: 1px solid var(--rule); }
+.nov-e-oe .nov-x .lwh > b, .nov-e-nm .nov-x .gf1 > .lw > .lnm, .nov-e-nm .nov-x .gf1 > .lw > .lt, .nov-e-rg .rh b, .nov-e-rg .nov-x .rt, .nov-e-oc .rh b, .nov-e-oc .nov-x .rt, .nov-g-leyes .rh b, .nov-g-biblioteca .rh, .nov-g-biblioteca .nov-x .rt, .nov-e-cal .calev .calt, .nov-e-cal .calev .calh { display: none; }
+.nov-x .gf-au .t { display: block; overflow: visible; cursor: auto; }
+.nov-x .gfll { margin: 0; --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
+.nov-x .gfll .lw .lnm { display: block; overflow: visible; }
+.nov-e-cal .calev { grid-template-columns: minmax(0, 1fr); }
+.nov-e-cal .nov-x a { color: var(--link); }
+.nov-e-cal .caldocs { margin-top: 8px; }
 @media (max-width: 900px) { .nov { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nov-up { position: static; order: -1; } }

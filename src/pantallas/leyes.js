@@ -1,11 +1,11 @@
   // Leyes del cuatrienio en la pestaña Gobierno: lista que se abre y se cierra con un toque (empieza abierta, pedido del dueño el 22 dic. 2026);
   // el buscador la filtra. Cada ley se abre con su PDF, sus documentos y las votaciones cargadas, como en las ventanas de cada cuerpo.
-  (function () {
+  var LEYES = (function () {
     var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), laws = null, failed = false, shown = true, view = [];
     var es = function () { return lang === "es"; }, N = function (n) { return n.toLocaleString("es-PR"); };
     // Clasificación por naturaleza y materia (data/fuentes/clasificacion-leyes.json, de scripts/clasificar_leyes.py).
     // Solo se muestra lo que pasó las reglas o se revisó a mano; lo demás queda «Por revisar».
-    var CL = null, LPRA = null, BASES = {}, NOMS = {}, fNat = "", fMat = "", NATS = ["enmienda", "nueva", "derogacion", "organica", "presupuesto", "contributiva", "conmemorativa"];
+    var clReady = null, CL = null, LPRA = null, BASES = {}, NOMS = {}, fNat = "", fMat = "", NATS = ["enmienda", "nueva", "derogacion", "organica", "presupuesto", "contributiva", "conmemorativa"];
     function cl(l) { return CL && CL[l.law] || null; }
     function natOk(c) { return c && c.pend.indexOf("naturaleza") < 0 ? c.n : []; }
     function matOf(c) { return c && c.m ? c.m : null; }
@@ -78,12 +78,13 @@
     });
     clBox.addEventListener("change", function (e) { if (e.target.id === "lclM") { fMat = e.target.value; shown = true; render(); } else if (e.target.id === "lclN") { fNat = e.target.value; shown = true; render(); } });
     function loadCl() {
-      var j = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
+      var j = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }, nom, cla;
       // Nombres revisados a mano para las leyes cuyo título no trae uno entre comillas (o trae uno que no es el de una ley)
-      j("data/fuentes/nombres-leyes.json").then(function (r) { NOMS = r.leyes || {}; if (laws) render(); document.dispatchEvent(new Event("leyn")); }, function () {});
-      Promise.all([j("data/fuentes/clasificacion-leyes.json"), j("data/fuentes/lpra-titulos.json"), j("data/fuentes/leyes-base-lpra.json")]).then(function (r) {
+      nom = j("data/fuentes/nombres-leyes.json").then(function (r) { NOMS = r.leyes || {}; if (laws) render(); document.dispatchEvent(new Event("leyn")); }, function () {});
+      cla = Promise.all([j("data/fuentes/clasificacion-leyes.json"), j("data/fuentes/lpra-titulos.json"), j("data/fuentes/leyes-base-lpra.json")]).then(function (r) {
         CL = r[0].leyes; LPRA = r[1]; BASES = r[2].bases || {}; renderCl(); render(); document.dispatchEvent(new Event("leyn"));
       }, function () { CL = null; renderCl(); });
+      clReady = Promise.all([nom, cla]);
     }
     // Votaciones registradas de la medida de una ley (Senado y Cámara, cuatrienio 2025)
     function lawVotes(code) {
@@ -137,10 +138,11 @@
       if (docs.length) s += docsHtml({ docs: docs.filter(function (d) { return !l.pdf || d.url !== l.pdf.url; }) });
       return s;
     }
-    function fillVotes() {
-      AUT.fill(box);
-      box.querySelectorAll(".lvs[data-li]:not([data-done])").forEach(function (el) {
-        var l = view[+el.dataset.li]; el.setAttribute("data-done", "");
+    function fillVotes() { fillIn(box, function (el) { return view[+el.dataset.li]; }); }
+    function fillIn(root, lawOf) {
+      AUT.fill(root);
+      root.querySelectorAll(".lvs[data-li]:not([data-done])").forEach(function (el) {
+        var l = lawOf(el); el.setAttribute("data-done", "");
         if (!l || !BateySupabase.votes) { el.innerHTML = localVotes(l); return; }
         BateySupabase.votes(l.code).then(function (rows) { el.innerHTML = rows.length ? rows.map(rcHtml).join("") : localVotes(l); }, function () { el.innerHTML = localVotes(l); });
       });
@@ -194,15 +196,30 @@
     box.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target : null; if (!t) return;
       if (t.closest("[data-lawretry]")) { failed = false; load(); return; }
-      var go = t.closest("[data-lawgo]");
-      if (go) { e.preventDefault(); goLaw(go.dataset.lawgo); return; }
+      if (tap(e)) return;
       var tg = t.closest("[data-lawtog]");
       if (tg) { var up = tg.classList.contains("lawup"); shown = !shown; render(); if (up) document.getElementById("lawentry").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
       if (t.closest("[data-lchow]")) { var p = clBox.querySelector("#lclHow"); if (p && p.hidden) showHow(); else if (p) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
-      var lg = t.closest("[data-lawleg]"); if (lg) { if (SEN.open("2025", lg.dataset.name, false, lg.dataset.lawleg)) return; openLeg(lg.dataset.lawleg, lg.dataset.name, lg); return; }
-      var bl = t.closest("[data-btlaw]");
-      if (bl) { setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); }
     });
+    // Lo que se puede tocar dentro de una ley abierta (en esta lista o en «Lo más reciente»): otra ley, un legislador, su conversación
+    function tap(e) {
+      var t = e.target, go = t.closest("[data-lawgo]"), lg = t.closest("[data-lawleg]"), bl = t.closest("[data-btlaw]");
+      if (go) { e.preventDefault(); if (ELEC.gtab !== "ley") govTab("ley"); goLaw(go.dataset.lawgo); }
+      else if (lg) { if (!SEN.open("2025", lg.dataset.name, false, lg.dataset.lawleg)) openLeg(lg.dataset.lawleg, lg.dataset.name, lg); }
+      else if (bl) { setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); }
+      else return false;
+      return true;
+    }
+    // Una sola ley, con lo mismo que muestra la lista al abrirla, para «Lo más reciente» (que ya dice el número)
+    function one(n) {
+      return Promise.all([BateySupabase.gov(), clReady]).then(function (r) {
+        var l = r[0].laws.filter(function (x) { return x.law === n; })[0]; if (!l) throw new Error("Ley " + n + " no está en la base");
+        var nm = lawName(l);
+        return { html: '<div class="lawlist"><div class="lw">' + tagsHtml(l) + (nm ? '<span class="lnm">' + esc(nm.name) + '</span>' : '') + '<span class="lt">' + linkify(nm && nm.what || l.title, l.law) + '</span></div><div class="lbody">' + body(l, 0) + '</div></div>',
+          fill: function (el) { fillIn(el, function () { return l; }); } };
+      });
+    }
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { renderCl(); render(); }, 0); });
     load(); loadCl();
+    return { one: one, tap: tap };
   })();

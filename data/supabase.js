@@ -462,13 +462,13 @@
 
   // Calendario de la Cámara y el Senado: eventos desde hace `dias` días en adelante y el PDF de
   // cada sesión de esas fechas (Orden de los Asuntos, Calendario de Órdenes). Hora de Puerto Rico.
-  var calCache = null;
+  var calCache = {};
   function hoyPR(menos) { return new Date(Date.now() - 4 * 3600e3 - (menos || 0) * 864e5).toISOString().slice(0, 10); }
   function calendar(fetchImpl, dias) {
-    if (calCache) return calCache;
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
     var desde = hoyPR(dias == null ? 21 : dias);
-    calCache = Promise.all([
+    if (calCache[desde]) return calCache[desde];
+    calCache[desde] = Promise.all([
       get("legislative_events?select=chamber,source_event_id,starts_on,starts_at,session_name,title,category,committee,place,chair,description,measure_codes,status,sources(url)" +
         "&starts_on=gte." + desde + "&order=starts_on,starts_at,source_event_id&limit=1000", fetchImpl),
       get("session_documents?select=chamber,kind,session_on,title,storage_path,file_name,bytes,sources(url)&session_on=gte." + desde + "&order=session_on,kind,id", fetchImpl)
@@ -483,8 +483,8 @@
             measures: r.measure_codes || [], withdrawn: r.status === "withdrawn", url: r.sources && r.sources.url };
         })
       };
-    }).catch(function (e) { calCache = null; throw e; });
-    return calCache;
+    }).catch(function (e) { delete calCache[desde]; throw e; });
+    return calCache[desde];
   }
 
   // Repertorio de fuentes (agencia → producto → archivo): de la base de datos; si aún no responde
@@ -721,7 +721,7 @@
 
   // Documentos de la Junta de Supervisión Fiscal (biblioteca oficial; tablas oversight_documents y oversight_files).
   // o = { list: "biblioteca" | "presupuesto" | "contratos" | "leyes", q: texto (sin importar acentos ni idioma),
-  //       type: [tipo en español, tipo en inglés] (biblioteca), org: id de la entidad del organigrama, limit, offset }.
+  //       type: [tipo en español, tipo en inglés] (biblioteca), org: id de la entidad del organigrama, date: AAAA-MM-DD, limit, offset }.
   // Devuelve { rows, total, from }; cada fila trae sus archivos (copia en R2 si ya está; si no, el enlace de la Junta).
   // Si la base no responde, lee data/fuentes/jsf-documentos.json (y su inventario de copias) y filtra aquí.
   var JSF_SEL = "list,fomb_key,doc_date,title_es,title_en,category_es,category_en,type_es,type_en,entity,org_node,counterpart,fiscal_year,amount,status,law,urls,response_urls,detail";
@@ -765,7 +765,7 @@
     return jsfJson.then(function (all) {
       var w = regFold(o.q).split(" ").filter(Boolean);
       var list = all.filter(function (r) {
-        return (!o.list || r.list === o.list) && (!o.org || r.org === o.org) && (!o.type || r.type_es === o.type[0] || r.type_en === o.type[1]) && w.every(function (x) { return r.search.indexOf(x) >= 0; });
+        return (!o.list || r.list === o.list) && (!o.date || r.date === o.date) && (!o.org || r.org === o.org) && (!o.type || r.type_es === o.type[0] || r.type_en === o.type[1]) && w.every(function (x) { return r.search.indexOf(x) >= 0; });
       });
       list.sort(function (a, b) { return (b.date || "") < (a.date || "") ? -1 : (b.date || "") > (a.date || "") ? 1 : 0; });
       var off = o.offset || 0;
@@ -776,6 +776,7 @@
     o = o || {}; fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
     var p = ["select=" + JSF_SEL, "removed_on=is.null", "order=doc_date.desc.nullslast,id.desc", "limit=" + (o.limit || 20), "offset=" + (o.offset || 0)];
     if (o.list) p.push("list=eq." + encodeURIComponent(o.list));
+    if (o.date) p.push("doc_date=eq." + encodeURIComponent(o.date));
     if (o.org) p.push("org_node=eq." + encodeURIComponent(o.org));
     if (o.type) p.push("or=(type_es.eq." + encodeURIComponent('"' + o.type[0] + '"') + ",type_en.eq." + encodeURIComponent('"' + o.type[1] + '"') + ")");
     var w = regFold(o.q).split(" ").filter(Boolean);

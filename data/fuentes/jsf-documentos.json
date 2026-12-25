@@ -3,7 +3,7 @@
  "url": "https://juntasupervision.pr.gov/documentos/",
  "url_en": "https://oversightboard.pr.gov/documents/",
  "api": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/",
- "consultado": "2026-12-24T11:13:25Z",
+ "consultado": "2026-12-25T11:08:23Z",
  "nota": "Cada documento que publica la Junta en su biblioteca (en español y en inglés), cada solicitud de cambio de presupuesto, cada contrato revisado y cada revisión de ley nueva, tal como los lista su servicio público. Títulos, categorías y estatus, literales.",
  "biblioteca": [
   {"id": "1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3", "fecha": "2026-12-23", "url": "https://drive.google.com/file/d/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3/view?usp=sharing", "titulo_es": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-059", "categoria_es": "Prensa y Correspondencia", "tipo_es": "Cartas", "primera_vez": "2026-12-24"},

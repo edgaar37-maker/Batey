@@ -1,6 +1,6 @@
 .gfap-confirmed { background: #2E7D4F; } .gfap-in_process { background: var(--accent); } .gfap-rejected { background: #A4553F; } .gfap-withdrawn, .gfap-expired { background: #B9B5AA; }
 .gf-apv { margin: 2px 0 0; font-size: .86em; color: var(--muted); }
-.gfst-active { background: #2E7D4F; } .gfst-amended { background: var(--accent); } .gfst-repealed { background: #B9B5AA; }
+.gfst-active { background: #2E7D4F; } .gfst-amended { background: var(--accent); } .gfst-repealed { background: #B9B5AA; } .gfst-none { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
 .gf { --gfo-active: #2E7D4F; --gfo-amended: var(--accent); --gfo-repealed: #B9B5AA; }
 .gf .sen-l > li.gfo-active { border-left-color: var(--gfo-active); } .gf .sen-l > li.gfo-amended { border-left-color: var(--gfo-amended); } .gf .sen-l > li.gfo-repealed { border-left-color: var(--gfo-repealed); }
 .gf-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink); border: 1px solid var(--gfc); background: color-mix(in srgb, var(--gfc) 16%, transparent); }

@@ -88,21 +88,21 @@
       if (r.length < 8) return t;
       return r.charAt(0).toUpperCase() + r.slice(1);
     }
-    function eoNames() { var g = govById[S.id]; return g ? fold(person(g)).split(/[^a-z]+/).filter(function (w) { return w.length > 3; }).slice(-2) : []; }
+    function eoNames(gid) { var g = govById[gid]; return g ? fold(person(g)).split(/[^a-z]+/).filter(function (w) { return w.length > 3; }).slice(-2) : []; }
     // Órdenes que esta enmienda o deroga, y las que la enmendaron o derogaron (BateySupabase.orderLinks),
     // cada una como enlace a esa orden, aunque sea de otro gobernante
-    function eoRel(x) {
-      var r = S.links && S.links[BateySupabase.eoKey(x.number)]; if (!r) return "";
+    function eoRel(x, links) {
+      var r = links && links[BateySupabase.eoKey(x.number)]; if (!r) return "";
       var s = ["amendedBy", "repealedBy", "amends", "repeals"].filter(function (f) { return r[f].length; }).map(function (f) {
         return '<span>' + esc(tt("gf" + f.charAt(0).toUpperCase() + f.slice(1))) + ' ' + r[f].map(function (o) { return '<button type="button" class="lnk" data-gfeo="' + esc(o.number) + '" data-gfeog="' + esc(o.gov || "") + '">' + esc(o.number) + '</button>'; }).join(", ") + '</span>';
       });
       return s.length ? '<p class="gf-rel" title="' + esc(tt("gfRelSrc")) + '">' + s.join("") + '</p>' : "";
     }
-    function eoRow(x) {
+    function eoRow(x, gid, links) {
       // El estado lleva el mismo color que su conteo en el resumen (punto, etiqueta y borde de la tarjeta).
       // Una orden enmendada sigue vigente: «Activa · enmendada» (derogada = ya no aplica).
       return '<li' + (x.status ? ' class="gfo-' + x.status + '"' : '') + ' data-gfn="' + esc(x.number) + '"><span class="m">' + esc(x.number) + '</span>' + (x.status ? '<span class="v"><span class="gf-tag gfo-' + x.status + '"><i class="vsw gfst-' + x.status + '"></i>' + esc(x.status === "amended" ? tt("gfAmendedTag") : tt("eo_" + x.status)) + '</span></span>' : '<span></span>') +
-        '<p class="t" title="' + esc(x.title) + '">' + esc(eoShort(x.title, eoNames())) + '</p>' + eoRel(x) + '<p class="e">' + esc(fmtDate(x.signed)) + '</p><p class="docb">' + eoBtns(x) + '</p></li>';
+        '<p class="t" title="' + esc(x.title) + '">' + esc(eoShort(x.title, eoNames(gid))) + '</p>' + eoRel(x, links) + '<p class="e">' + esc(fmtDate(x.signed)) + '</p><p class="docb">' + eoBtns(x) + '</p></li>';
     }
     // Ir a otra orden: si es de este gobernante, se busca en la lista; si no, se abre la ficha de quien la firmó
     function eoGo(num, gov) {
@@ -117,7 +117,7 @@
     function eoList() {
       var L = eoFiltered(), shown = L.slice(0, S.en);
       var s = '<p class="note" aria-live="polite">' + esc(tt("senShown", { s: N(shown.length), n: N(L.length) })) + (S.st !== "all" ? ' · ' + esc(tt("eo_" + S.st)) + ' · <button type="button" class="lnk" data-gfst="all">' + esc(tt("senClear")) + '</button>' : '') + '</p>';
-      s += shown.length ? '<ul class="sen-l sen-au">' + shown.map(eoRow).join("") + '</ul>' : '<p class="note">' + esc(tt(S.eo.length ? "govNoneEO" : "govEOEmpty")) + '</p>';
+      s += shown.length ? '<ul class="sen-l sen-au">' + shown.map(function (x) { return eoRow(x, S.id, S.links); }).join("") + '</ul>' : '<p class="note">' + esc(tt(S.eo.length ? "govNoneEO" : "govEOEmpty")) + '</p>';
       if (L.length > S.en) s += '<button type="button" class="btn sen-more" data-gfmore="eo">' + esc(tt("senMore", { n: Math.min(PAGE, L.length - S.en) })) + '</button>';
       return s;
     }
@@ -332,5 +332,15 @@
       var b = e.target.closest && e.target.closest("[data-gov]"); if (!b || b.closest(".gf")) return;
       if (open(b.dataset.gov)) { e.preventDefault(); e.stopPropagation(); }
     }, true);
-    return { open: open, close: close, fromHash: fromHash, mount: mount };
+    // Una sola orden o un solo nombramiento, con lo mismo que muestra la ficha, para «Lo más reciente»
+    function pick(L, f) { var x = L.filter(f)[0]; if (!x) throw new Error("no está en la base"); return x; }
+    function oneOrder(num, gid) {
+      return Promise.all([BateySupabase.orders([gid]), BateySupabase.orderLinks().catch(function () { return null; })]).then(function (r) {
+        return { html: '<ul class="sen-l sen-au">' + eoRow(pick(r[0], function (x) { return x.number === num; }), gid, r[1]) + '</ul>' };
+      });
+    }
+    function oneAppt(ficha, gid) {
+      return BateySupabase.appointments(gid).then(function (A) { return { html: '<ul class="sen-l sen-au">' + apRow(pick(A, function (a) { return a.ficha === ficha; })) + '</ul>' }; });
+    }
+    return { open: open, close: close, fromHash: fromHash, mount: mount, oneOrder: oneOrder, oneAppt: oneAppt };
   })();

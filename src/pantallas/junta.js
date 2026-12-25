@@ -156,5 +156,13 @@
     });
     new MutationObserver(function () { if (document.querySelector(".ojsf[data-jsf]:not([data-done])")) fill(); }).observe(document.body, { childList: true, subtree: true });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { Object.keys(S).forEach(paintS); }, 0); });
-    return { slot: slot, mount: mount, LISTAS: ["biblioteca", "presupuesto", "contratos", "leyes"] };
+    // Lo de un día en una lista, para «Lo más reciente»: un documento (u = su enlace en la Junta) o, sin u, todos los de ese día
+    function day(list, date, u) {
+      return api({ list: list, date: date, limit: 200 }).then(function (r) {
+        var L = u ? r.rows.filter(function (x) { return x.files.some(function (f) { return f.original === u; }); }).slice(0, 1) : r.rows;
+        if (!L.length) throw new Error("no está en la base");
+        return { html: '<ul class="regl">' + L.map(function (x) { return row(x, false); }).join("") + '</ul>' };
+      });
+    }
+    return { slot: slot, day: day, mount: mount, LISTAS: ["biblioteca", "presupuesto", "contratos", "leyes"] };
   })();

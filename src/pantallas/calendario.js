@@ -60,8 +60,18 @@
     return Object.keys(days).sort().map(function (day) {
       var dd = docs.filter(function (d) { return d.date === day; });
       return '<section class="calday' + (day === today ? ' today' : '') + '"><h4>' + esc(calDayLabel(day, today)) + '</h4>' + days[day].map(calEvent).join("") +
-        (dd.length ? '<div class="caldocs"><span class="calm">' + esc(tt("calDocs")) + ':</span>' + dd.map(function (d) { return '<span><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.title_es) + ' (PDF)</a>' + (d.original ? ' · <a href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("calDocOrig")) + '</a>' : '') + '</span>'; }).join("") + '</div>' : '') + '</section>';
+        calDocsHtml(dd) + '</section>';
     }).join("");
+  }
+  function calDocsHtml(dd) {
+    return dd.length ? '<div class="caldocs"><span class="calm">' + esc(tt("calDocs")) + ':</span>' + dd.map(function (d) { return '<span><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.title_es) + ' (PDF)</a>' + (d.original ? ' · <a href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("calDocOrig")) + '</a>' : '') + '</span>'; }).join("") + '</div>' : '';
+  }
+  // Un solo evento, con lo mismo que muestra el calendario de su cuerpo (y, si es una sesión, los documentos de ese día), para «Lo más reciente»
+  function calOne(ch, date, url) {
+    return BateySupabase.calendar(null, 46).then(function (C) {
+      var e = C.events.filter(function (e) { return e.chamber === ch && e.date === date && e.url === url; })[0]; if (!e) throw new Error("no está en la base");
+      return { html: calEvent(e) + (isSess(e) ? calDocsHtml(C.docs.filter(function (d) { return d.chamber === ch && d.date === date; })) : '') };
+    });
   }
   function hxCalRender() {
     var H = HX, box = H && H.el.querySelector(".hxv-cal"); if (!box) return;

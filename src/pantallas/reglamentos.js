@@ -119,5 +119,12 @@
     });
     new MutationObserver(function () { if (document.querySelector(".oreg[data-reg]:not([data-done])")) fill(); }).observe(document.body, { childList: true, subtree: true });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { head(); Object.keys(S).forEach(paint); }, 0); });
-    return { slot: slot };
+    // Un solo registro por su número, para «Lo más reciente»
+    function one(n) {
+      return api({ q: n, status: "all", limit: 20 }).then(function (r) {
+        var x = r.rows.filter(function (x) { return String(x.number) === String(n); })[0]; if (!x) throw new Error(n + " no está en la base");
+        return { html: '<ul class="regl">' + row(x, false) + '</ul>' };
+      });
+    }
+    return { slot: slot, one: one };
   })();

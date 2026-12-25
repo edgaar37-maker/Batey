@@ -5,7 +5,7 @@
     var es = function () { return lang === "es"; }, N = function (n) { return n.toLocaleString("es-PR"); };
     // Clasificación por naturaleza y materia (data/fuentes/clasificacion-leyes.json, de scripts/clasificar_leyes.py).
     // Solo se muestra lo que pasó las reglas o se revisó a mano; lo demás queda «Por revisar».
-    var CL = null, LPRA = null, BASES = {}, fNat = "", fMat = "", NATS = ["enmienda", "nueva", "derogacion", "organica", "presupuesto", "contributiva", "conmemorativa"];
+    var CL = null, LPRA = null, BASES = {}, NOMS = {}, fNat = "", fMat = "", NATS = ["enmienda", "nueva", "derogacion", "organica", "presupuesto", "contributiva", "conmemorativa"];
     function cl(l) { return CL && CL[l.law] || null; }
     function natOk(c) { return c && c.pend.indexOf("naturaleza") < 0 ? c.n : []; }
     function matOf(c) { return c && c.m ? c.m : null; }
@@ -27,11 +27,18 @@
     // Nombre de la ley en la lista: el primero que el título oficial pone entre comillas (el de la ley que enmienda,
     // o el suyo si es nueva o conmemorativa) y, debajo, lo que hace: el texto después de «a los fines de» o «con el
     // propósito de». Sin comillas, se muestra el título oficial como siempre. Nunca se inventa: todo es texto del título.
-    function lawName(l) {
-      var t = String(l.title || ""), m = t.match(/["\u201C\u201D\u00AB]([^"\u201C\u201D\u00AB\u00BB]{4,200}?)(?:["\u201C\u201D\u00BB]|''|\u2019\u2019)/);
-      if (!m) return null;
+    function whatOf(t) {
       var w = t.match(/(?:a los fines de|a fin de|con el prop[oó]sito de|con el fin de)\s+([\s\S]+)$/i);
-      var what = w ? "Para " + w[1].replace(/;?\s*y para otros fines(?: relacionados)?\.?\s*$/i, "").replace(/[;,.\s]+$/, "") + "." : "";
+      return w ? "Para " + w[1].replace(/;?\s*y,? para otros fines(?: relacionados)?\.?\s*$/i, "").replace(/[;,.\s]+$/, "") + "." : "";
+    }
+    function lawName(l) {
+      var t = String(l.title || ""), fix = NOMS[l.law], m;
+      if (fix) {
+        return { name: fix.nombre, what: whatOf(t), ref: null };
+      }
+      m = t.match(/["\u201C\u201D\u00AB]([^"\u201C\u201D\u00AB\u00BB]{4,200}?)(?:["\u201C\u201D\u00BB]|''|\u2019\u2019)/);
+      if (!m) return null;
+      var what = whatOf(t);
       // Número de la ley que lleva ese nombre, si el título lo dice justo antes («Ley 83-2025, según enmendada, conocida como …»)
       var before = t.slice(Math.max(0, m.index - 140), m.index), refs = before.match(/Ley(?:\s+N[uú]m\.?)?\s+\d+-\d{4}/gi), ref = null;
       if (refs) ref = refs[refs.length - 1].match(/(\d+-\d{4})/)[1];
@@ -70,6 +77,8 @@
     clBox.addEventListener("change", function (e) { if (e.target.id === "lclM") { fMat = e.target.value; shown = true; render(); } else if (e.target.id === "lclN") { fNat = e.target.value; shown = true; render(); } });
     function loadCl() {
       var j = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
+      // Nombres revisados a mano para las leyes cuyo título no trae uno entre comillas (o trae uno que no es el de una ley)
+      j("data/fuentes/nombres-leyes.json").then(function (r) { NOMS = r.leyes || {}; if (laws) render(); }, function () {});
       Promise.all([j("data/fuentes/clasificacion-leyes.json"), j("data/fuentes/lpra-titulos.json"), j("data/fuentes/leyes-base-lpra.json")]).then(function (r) {
         CL = r[0].leyes; LPRA = r[1]; BASES = r[2].bases || {}; renderCl(); render();
       }, function () { CL = null; renderCl(); });
@@ -153,7 +162,7 @@
         h += '<ul class="govl" id="lawUl">' + view.map(function (l, i) {
           var nm = lawName(l);
           return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><span class="lwh"><b>' + esc(tt("govLaw", { n: l.law })) + '</b>' + tagsHtml(l) + '</span>' +
-            (nm ? '<span class="lnm">' + (nm.ref && nm.ref !== l.law && hasLaw(nm.ref) ? goA(nm.ref, esc(nm.name)) : esc(nm.name)) + '</span>' + (nm.what ? '<span class="lt">' + linkify(nm.what, l.law) + '</span>' : '') : '<span class="lt">' + linkify(l.title, l.law) + '</span>') + '</span></summary><div class="lbody">' + (open[l.law] ? body(l, i) : '') + '</div></details></li>';
+            (nm ? '<span class="lnm">' + (nm.ref && nm.ref !== l.law && hasLaw(nm.ref) ? goA(nm.ref, esc(nm.name)) : esc(nm.name)) + '</span>' + '<span class="lt">' + linkify(nm.what || l.title, l.law) + '</span>' : '<span class="lt">' + linkify(l.title, l.law) + '</span>') + '</span></summary><div class="lbody">' + (open[l.law] ? body(l, i) : '') + '</div></details></li>';
         }).join("") + '</ul>';
         if (!view.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
         else if (view.length > 8) h += '<button type="button" class="btn sm lawup" data-lawtog>' + esc(tt("lawsHide")) + ' &uarr;</button>';

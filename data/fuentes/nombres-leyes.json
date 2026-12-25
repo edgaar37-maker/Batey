@@ -1,0 +1,258 @@
+{
+ "descripcion": "Nombre que la lista de Leyes muestra cuando el título oficial no trae uno entre comillas, o trae uno que no es el de una ley (p. ej. «Refused»). tipo «titulo»: texto del título oficial de SUTRA (a veces acortado, con las letras mal leídas del texto corregidas, p. ej. «Recreaci6n» → «Recreación»); tipo «resumen»: nombre corto que Borinquen escribió a partir del título oficial, sin añadir nada que el título no diga. Revisado a mano el 25 dic. 2026.",
+ "fuente": "Título oficial de cada ley en SUTRA (sutra.oslpr.org)",
+ "leyes": {
+  "246-2026": {
+   "nombre": "Notificación de excarcelación y cambios de estatus de ofensores",
+   "tipo": "resumen"
+  },
+  "248-2026": {
+   "nombre": "Reglas de Procedimiento Civil de 2009",
+   "tipo": "titulo"
+  },
+  "249-2026": {
+   "nombre": "Reglas de Procedimiento Civil de 2009",
+   "tipo": "titulo"
+  },
+  "245-2026": {
+   "nombre": "Reglas de Procedimiento Civil de 2009",
+   "tipo": "titulo"
+  },
+  "244-2026": {
+   "nombre": "Ley para prohibir el expendio y utilización de plásticos de un solo uso",
+   "tipo": "titulo"
+  },
+  "237-2026": {
+   "nombre": "Ruta Gastronómica y Panorámica «Sabor de la Atenas»",
+   "tipo": "titulo"
+  },
+  "238-2026": {
+   "nombre": "Reconocimiento oficial de la Lengua de Señas Puertorriqueña",
+   "tipo": "titulo"
+  },
+  "229-2026": {
+   "nombre": "Derogación de la Ley Núm. 80 del 1 de mayo de 1941",
+   "tipo": "titulo"
+  },
+  "228-2026": {
+   "nombre": "Requisitos de admisión a la práctica de la cirugía dental",
+   "tipo": "resumen"
+  },
+  "226-2026": {
+   "nombre": "Documentos de los tribunales presentados ante agencias y municipios",
+   "tipo": "resumen"
+  },
+  "219-2026": {
+   "nombre": "Cuidado sustituto para adultos mayores y adultos con diversidad funcional como servicio esencial",
+   "tipo": "resumen"
+  },
+  "211-2026": {
+   "nombre": "Exámenes especiales para el diploma equivalente al de escuela superior",
+   "tipo": "resumen"
+  },
+  "200-2026": {
+   "nombre": "Tuna Puertorriqueña como Patrimonio Cultural Intangible de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "189-2026": {
+   "nombre": "Requisitos de admisión a la abogacía",
+   "tipo": "resumen"
+  },
+  "178-2026": {
+   "nombre": "Reglas de Procedimiento Civil de 2009",
+   "tipo": "titulo"
+  },
+  "172-2026": {
+   "nombre": "Reglas de Procedimiento Civil de 2009",
+   "tipo": "titulo"
+  },
+  "159-2026": {
+   "nombre": "Bosque Gabia (Finca Gabia, Coamo)",
+   "tipo": "titulo"
+  },
+  "142-2026": {
+   "nombre": "Becas de matrícula para cónyuges supérstites e hijos",
+   "tipo": "resumen"
+  },
+  "113-2026": {
+   "nombre": "Mes de la Concientización Sobre Leptospirosis",
+   "tipo": "titulo"
+  },
+  "109-2026": {
+   "nombre": "Reglas de Procedimiento Criminal de 1963",
+   "tipo": "titulo"
+  },
+  "106-2026": {
+   "nombre": "Ley para Establecer el Programa de Desarrollo de la Industria Cinematográfica",
+   "tipo": "titulo"
+  },
+  "104-2026": {
+   "nombre": "Carta de Derechos de las Personas con Impedimentos",
+   "tipo": "titulo"
+  },
+  "95-2026": {
+   "nombre": "Ley de Procedimientos Legales Especiales del Código de Enjuiciamiento Civil de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "60-2026": {
+   "nombre": "Ley de Sustancias Controladas de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "59-2026": {
+   "nombre": "Pruebas de sustancias controladas a entrenadores deportivos",
+   "tipo": "resumen"
+  },
+  "56-2026": {
+   "nombre": "Ley de Reflexión y Meditación en las agencias del Gobierno de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "37-2026": {
+   "nombre": "Ley Orgánica del Departamento de Justicia",
+   "tipo": "titulo"
+  },
+  "31-2026": {
+   "nombre": "Código de Enjuiciamiento Civil de Puerto Rico de 1933",
+   "tipo": "titulo"
+  },
+  "30-2026": {
+   "nombre": "Penalidades más severas bajo la Ley Núm. 221 de 15 de mayo de 1948",
+   "tipo": "resumen"
+  },
+  "24-2026": {
+   "nombre": "Zona de Turismo Gastronómico del Frente Marítimo de Cataño",
+   "tipo": "titulo"
+  },
+  "22-2026": {
+   "nombre": "Reglas de Procedimiento Civil de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "16-2026": {
+   "nombre": "SER de Puerto Rico como Patrimonio del Pueblo de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "185-2025": {
+   "nombre": "Prohibición de dispositivos electrónicos personales en las escuelas públicas hasta octavo grado",
+   "tipo": "resumen"
+  },
+  "178-2025": {
+   "nombre": "Código de Rentas Internas de Puerto Rico de 2011",
+   "tipo": "titulo"
+  },
+  "166-2025": {
+   "nombre": "Ley «Keishla Madlane»",
+   "tipo": "titulo"
+  },
+  "161-2025": {
+   "nombre": "Derogación de la Ley Núm. 402 de 12 de mayo de 1952",
+   "tipo": "titulo"
+  },
+  "156-2025": {
+   "nombre": "Ley de Transparencia y Procedimiento Expedito para el Acceso a la Información Pública",
+   "tipo": "titulo"
+  },
+  "132-2025": {
+   "nombre": "Reglas de Procedimiento Civil de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "128-2025": {
+   "nombre": "Ley de Vehículos y Tránsito de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "119-2025": {
+   "nombre": "Derogación de la Ley Núm. 312 de 13 de mayo de 1949",
+   "tipo": "titulo"
+  },
+  "115-2025": {
+   "nombre": "Ley del Fideicomiso Perpetuo para las Comunidades Especiales",
+   "tipo": "titulo"
+  },
+  "96-2025": {
+   "nombre": "Juntas Examinadoras adscritas al Departamento de Estado",
+   "tipo": "resumen"
+  },
+  "74-2025": {
+   "nombre": "Derogación de la Ley Núm. 63 de 3 de julio de 1986",
+   "tipo": "titulo"
+  },
+  "72-2025": {
+   "nombre": "Código de Rentas Internas de Puerto Rico de 2011",
+   "tipo": "titulo"
+  },
+  "69-2025": {
+   "nombre": "Carta de Derechos del Estudiante",
+   "tipo": "titulo"
+  },
+  "68-2025": {
+   "nombre": "Plan de Reorganización del Departamento de la Familia",
+   "tipo": "titulo"
+  },
+  "64-2025": {
+   "nombre": "Código de Rentas Internas de Puerto Rico de 2011",
+   "tipo": "titulo"
+  },
+  "63-2025": {
+   "nombre": "Ley para la protección de la salud y el bienestar de los menores de edad en Puerto Rico",
+   "tipo": "titulo"
+  },
+  "47-2025": {
+   "nombre": "Ley para Prohibir el Expendio y Utilización de Plásticos de un Solo Uso",
+   "tipo": "titulo"
+  },
+  "46-2025": {
+   "nombre": "Ley de la Defensoría de las Personas con Impedimentos",
+   "tipo": "titulo"
+  },
+  "24-2025": {
+   "nombre": "Ley de Armas de Puerto Rico de 2020",
+   "tipo": "titulo"
+  },
+  "204-2026": {
+   "nombre": "Ley para Manejar el Estudio, Desarrollo e Investigación del Cannabis para la Innovación, Normas Aplicables y Límites (Ley MEDICINAL)",
+   "tipo": "titulo"
+  },
+  "201-2026": {
+   "nombre": "Ley que Regula las Relaciones Contractuales entre los Estudiantes Militares de Educación Post-secundaria y las Instituciones Superiores de Enseñanza",
+   "tipo": "titulo"
+  },
+  "195-2026": {
+   "nombre": "Ley Orgánica del Departamento de Recreación y Deportes",
+   "tipo": "titulo"
+  },
+  "121-2026": {
+   "nombre": "Ley de Compensación y Servicios a las Víctimas y Testigos de Delito",
+   "tipo": "titulo"
+  },
+  "98-2026": {
+   "nombre": "Ley de Agencias de Informes de Crédito",
+   "tipo": "titulo"
+  },
+  "94-2026": {
+   "nombre": "Ley del Registro de la Propiedad Inmobiliaria del Estado Libre Asociado de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "52-2026": {
+   "nombre": "Ley de Notificaciones de Pérdidas o Irregularidades en el Manejo de Fondos y Propiedad Pública",
+   "tipo": "titulo"
+  },
+  "145-2025": {
+   "nombre": "Ley sobre Controversias y Estados Provisionales de Derecho",
+   "tipo": "titulo"
+  },
+  "82-2025": {
+   "nombre": "Ley contra el hostigamiento e intimidación o «bullying» del Gobierno de Puerto Rico",
+   "tipo": "titulo"
+  },
+  "8-2025": {
+   "nombre": "Ley para el Uso de la Telemedicina y la Telesalud en Puerto Rico",
+   "tipo": "titulo"
+  },
+  "7-2025": {
+   "nombre": "Carta de Derechos y Responsabilidades del Paciente",
+   "tipo": "titulo"
+  },
+  "3-2025": {
+   "nombre": "Ley Orgánica del Departamento de Salud",
+   "tipo": "titulo"
+  }
+ }
+}

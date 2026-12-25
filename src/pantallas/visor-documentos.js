@@ -21,13 +21,39 @@
     function show() {
       docClose();
       var es = lang === "es", o = document.createElement("div"), ttl = es ? d.title_es : d.title_en;
-      o.className = "docv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", ttl);
+      o.className = "docv auto"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", ttl);
       o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + (d.date ? esc(fmtDate(d.date)) + ' · ' : '') + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a><a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a><button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-body"><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div><div class="docv-sel" role="region" aria-live="polite" hidden></div></div>';
       document.body.appendChild(o);
+      docHead(o);
       o.querySelector("[data-docx]").focus();
       document.addEventListener("keydown", docKey, true);
       docRender(d, o, at);
     }
+  }
+  // El encabezado se esconde al bajar un poco y vuelve al subir un poco más, sin tener que llegar al principio.
+  // Va encima del documento (no cambia su alto), así que la lectura no brinca.
+  var HEAD_DOWN = 24, HEAD_UP = 60;
+  function docHead(o) {
+    var h = o.querySelector(".docv-h"), box = o.querySelector(".docv-p"), last = 0, run = 0, sh = 0;
+    function size() { o.style.setProperty("--docv-hh", h.offsetHeight + "px"); }
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(h);
+    box.addEventListener("scroll", function () {
+      // Sin contar el rebote de iOS más allá de los bordes
+      var y = Math.max(0, Math.min(box.scrollTop, box.scrollHeight - box.clientHeight)), dy = y - last;
+      last = y;
+      if (y <= HEAD_DOWN) { run = 0; o.classList.remove("up"); return; }
+      // Una página recién dibujada cambió de alto y el navegador ajustó la posición: no es un gesto
+      if (box.scrollHeight !== sh) { sh = box.scrollHeight; return; }
+      if (!dy) return;
+      run = (run > 0) === (dy > 0) ? run + dy : dy;
+      if (run > HEAD_DOWN) o.classList.add("up");
+      else if (run < -HEAD_UP) o.classList.remove("up");
+    }, { passive: true });
+    // Con el teclado (Tab) nunca se enfoca un botón escondido
+    h.addEventListener("focusin", function () { run = 0; o.classList.remove("up"); });
+    // Salto a un pasaje citado: queda debajo del encabezado, que sigue a la vista
+    o._jump = function (y) { box.scrollTop = Math.max(0, y - h.offsetHeight); last = box.scrollTop; run = 0; sh = box.scrollHeight; };
   }
   // Dibuja el PDF con PDF.js (vendor/pdfjs): funciona igual en Safari, Chrome de Android y la app.
   var PDFJS = null;
@@ -128,7 +154,7 @@
       if (at && at.page && slots[at.page - 1]) {
         var tw = slots[at.page - 1]; draw(tw);
         [[at.row, "docv-hl row"], [at.box, "docv-hl"]].forEach(function (x) { var b = x[0]; if (!b) return; var hl = document.createElement("div"); hl.className = x[1]; hl.style.cssText = "left:" + b[0] / 100 + "%;top:" + b[1] / 100 + "%;width:" + b[2] / 100 + "%;height:" + b[3] / 100 + "%"; tw.appendChild(hl); });
-        setTimeout(function () { var y = tw.offsetTop + (at.box ? at.box[1] / 10000 * tw.offsetHeight : 0) - 80; box.scrollTop = Math.max(0, y); }, 60);
+        setTimeout(function () { var y = tw.offsetTop + (at.box ? at.box[1] / 10000 * tw.offsetHeight : 0) - 80; o._jump(y); }, 60);
       }
       if (ocr) { DOCSEL = { d: d, o: o }; document.addEventListener("selectionchange", selChange); }
     }).catch(function () {

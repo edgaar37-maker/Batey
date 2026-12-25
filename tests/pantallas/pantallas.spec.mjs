@@ -37,10 +37,18 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".ej-card .ej-nm")).toContainText("Hernández Rivera");
     // Sin R2 (las pruebas no tienen red), la foto cae en las iniciales
     await expect(page.locator(".ej-card .ej-ph .ini")).toBeVisible();
-    await expect(page.locator(".ej-feed .nov-it").first()).toBeVisible();
-    await expect(page.locator("#ejCom")).toContainText("Committee on");
-    await page.locator(".ej-card .ej-id").click();
-    await expect(page).toHaveURL(/#gobierno\/comisionado\/2025\/pablo-jose-hernandez-rivera$/);
+    // Lo mismo con el comisionado (25 dic. 2026): sus medidas en la pestaña, filtradas por la cifra; las comisiones, aparte
+    await expect(page.locator("#ejRF #rcFlSec .sen-fl li").first()).toBeVisible();
+    await expect(page.locator("#ejRF #rcR")).toHaveValue("autor");
+    await expect(page.locator("#ejRF #rcComSec")).toBeHidden();
+    await page.locator('#ejCard [data-ejrc="coautor"]').click();
+    await expect(page.locator("#ejRF #rcR")).toHaveValue("coautor");
+    await page.locator('#ejCard [data-ejrc="com"]').first().click();
+    await expect(page.locator("#ejRF #rcComSec")).toContainText("Committee on");
+    await expect(page.locator("#ejRF #rcFlSec")).toBeHidden();
+    await expect(page.locator(".rcf:not([hidden])")).toHaveCount(0);
+    await page.locator('.ej-ex [data-rc]').first().click();
+    await expect(page).toHaveURL(/#gobierno\/comisionado\/\d{4}\//);
     await page.goBack();
     await expect(page).toHaveURL(/#gobierno\/ejecutivo\/comisionado$/);
     await expect(page.locator('.ej [data-ejsub="rc"]')).toHaveAttribute("aria-selected", "true");

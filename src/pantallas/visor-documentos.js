@@ -30,9 +30,9 @@
       docRender(d, o, at);
     }
   }
-  // El encabezado se esconde al bajar un poco y vuelve al subir un poco más, sin tener que llegar al principio.
+  // El encabezado se esconde al bajar un poco y vuelve al subir unos 3 pasos de rueda (100–120 px cada uno), sin tener que llegar al principio.
   // Va encima del documento (no cambia su alto), así que la lectura no brinca.
-  var HEAD_DOWN = 24, HEAD_UP = 60;
+  var HEAD_DOWN = 24, HEAD_UP = 250;
   function docHead(o) {
     var h = o.querySelector(".docv-h"), box = o.querySelector(".docv-p"), last = 0, run = 0, sh = 0;
     function size() { o.style.setProperty("--docv-hh", h.offsetHeight + "px"); }

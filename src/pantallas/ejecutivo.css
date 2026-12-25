@@ -44,13 +44,6 @@
 .ej-also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: -10px; font-size: 12.5px; color: var(--muted); }
 .ej-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 28px; align-items: start; }
 .ej-cols.one { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
-.ej-feed { min-width: 0; }
-.ej-feed h3 { margin: 0 0 6px; font: 500 22px var(--f-serif); color: var(--ink); letter-spacing: 0; text-transform: none; }
-.ej-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 4px 0 6px; }
-.ej-chips button { all: unset; cursor: pointer; white-space: nowrap; padding: 5px 12px; border: 1px solid var(--rule2); border-radius: 999px; font-size: 13px; color: var(--ink2); }
-.ej-chips button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
-.ej-chips button[aria-pressed="true"] { background: var(--solid); color: var(--solid-fg); border-color: var(--solid); }
-.ej-en { font-weight: 500; }
 .ej .note { margin: 8px 0 0; padding: 0; font-size: 12px; color: var(--muted); }
 .ej-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .ej h4 { margin: 0 0 10px; font: 500 18px/1.2 var(--f-serif); color: var(--ink); letter-spacing: 0; text-transform: none; }
@@ -60,7 +53,7 @@
 .ej-tiles b { font: 500 20px var(--f-serif); color: var(--ink); }
 .ej-tiles span { font-size: 12px; color: var(--muted); line-height: 1.25; }
 .ej-sub { margin: 14px 0 2px; font: 600 10.5px var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.ej-pend, .ej-com { list-style: none; margin: 0; padding: 0; }
+.ej-pend { list-style: none; margin: 0; padding: 0; }
 .ej-pend li { display: flex; flex-direction: column; gap: 2px; padding: 9px 0; border-top: 1px solid var(--rule); }
 .ej-box > .ej-pend:first-of-type li:first-child { border-top: 0; }
 .ej-pend b { font-size: 14px; font-weight: 600; }
@@ -68,10 +61,6 @@
 .ej-pend span, .ej-pend small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 .ej-pend a { font-size: 13.5px; color: var(--link); }
 .ej-lnk { all: unset; cursor: pointer; display: block; margin-top: 8px; font-size: 13.5px; color: var(--link); }
-.ej-com { display: flex; flex-direction: column; gap: 10px; }
-.ej-com li { display: flex; flex-direction: column; gap: 2px; }
-.ej-com b { font-size: 14px; font-weight: 600; }
-.ej-com span { font-size: 12.5px; color: var(--muted); padding-left: 10px; border-left: 2px solid var(--rule); }
 .ej-ex { padding-top: 10px; border-top: 1px solid var(--rule); }
 .ej-exl { display: flex; flex-wrap: wrap; gap: 6px; }
 .ej-exl button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 3px; border: 1px solid var(--rule); border-radius: 999px; font-size: 12.5px; color: var(--ink2); white-space: nowrap; }
@@ -103,3 +92,5 @@
 .ej-st button[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--tc); }
 .ej-st button[aria-pressed="true"] span { color: var(--ink); font-weight: 600; }
 .ej-st button[aria-pressed] { padding-bottom: 10px; }
+/* Comisionado residente: medidas o comisiones, una a la vez (las escogen las cifras de la tarjeta) */
+.ej-rf[data-sec="fl"] > #rcFlSec, .ej-rf[data-sec="com"] > #rcComSec { display: flex; }

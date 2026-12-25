@@ -198,3 +198,48 @@ test.describe("Pestañas Senado y Cámara", () => {
   });
 });
 
+
+test.describe("Lo más reciente", () => {
+  const items = [
+    { f: "2026-12-01", t: "ley", n: "Ley 2-2025", d: "Título de prueba", ley: "2-2025", u: "https://sutra.oslpr.org/x" },
+    { f: "2026-12-01", t: "oe", n: "OE-2026-001", d: "Orden de prueba", gov: "gonzalez", u: "https://docs.pr.gov/x.pdf" },
+    { f: "2026-11-30", t: "rg", n: "Reglamento 9827", d: "Reglamento de prueba", q: "9827", u: "https://example.org/x.pdf" },
+    { f: "2026-11-30", t: "cal", ch: "senate", k: "Vista", n: "Evento", u: "https://senado.pr.gov/calendariolegislativo?id=733" }
+  ];
+
+  test("Cada noticia se abre debajo de su tarjeta, una a la vez, sin salir de Resumen", async ({ page, errores }) => {
+    await page.route("**/data/novedades.json", (ruta) => ruta.fulfill({ json: { items } }));
+    await abrir(page, "#gobierno");
+    const nov = page.locator("#novedades"), una = (t) => nov.locator(".nov-e-" + t);
+    // Ley: lo mismo que en la pestaña Leyes, con su autoría y sus tres votaciones
+    await una("ley").locator("[data-novi]").click();
+    await expect(una("ley").locator(".lvote")).toHaveCount(3);
+    await expect(una("ley").locator(".nov-x")).toContainText("P. de la C. 268");
+    await expect(una("ley").locator("[data-novi]")).toHaveAttribute("aria-expanded", "true");
+    // Al abrir otra se cierra la anterior
+    await una("rg").locator("[data-novi]").click();
+    await expect(una("rg").locator(".regl li")).toHaveCount(1);
+    await expect(nov.locator(".nov-e.open")).toHaveCount(1);
+    await una("cal").locator("[data-novi]").click();
+    await expect(una("cal").locator(".calev")).toBeVisible();
+    // Sin respuesta de la base: lo dice y deja el documento oficial
+    await una("oe").locator("[data-novi]").click();
+    await expect(una("oe").locator(".nov-x")).toContainText("No se pudo cargar");
+    await expect(una("oe").locator(".nov-x a")).toHaveAttribute("href", "https://docs.pr.gov/x.pdf");
+    // Tocarla otra vez la cierra; en todo momento se sigue en Resumen
+    await una("oe").locator("[data-novi]").click();
+    await expect(nov.locator(".nov-e.open")).toHaveCount(0);
+    await expect(page).toHaveURL(/#gobierno$/);
+    await expect(page.locator('[data-gtab="res"]')).toHaveAttribute("aria-selected", "true");
+    // Lo abierto sigue abierto al volver de otra pestaña; un autor abre su ficha encima y al volver todo está igual
+    await una("ley").locator("[data-novi]").click();
+    await page.locator('[data-gtab="ley"]').click();
+    await page.locator('[data-gtab="res"]').click();
+    await expect(una("ley").locator(".lvote")).toHaveCount(3);
+    await una("ley").locator(".lvote .vgrp summary").first().click();
+    await una("ley").locator("[data-lawleg]").first().click();
+    await expect(page.locator(".sen:not([hidden])")).toBeVisible();
+    await page.goBack();
+    await expect(una("ley").locator(".lvote")).toHaveCount(3);
+  });
+});

@@ -13,6 +13,8 @@ const FIJOS = JSON.parse(readFileSync(new URL("./datos-fijos/supabase.json", imp
 const BUSQ = JSON.parse(readFileSync(new URL("./datos-fijos/busqueda.json", import.meta.url), "utf8"));
 const PDF = readFileSync(new URL("./datos-fijos/documento.pdf", import.meta.url));
 const json = (cuerpo) => ({ status: 200, contentType: "application/json", body: JSON.stringify(cuerpo) });
+// Copia nueva de las leyes fijas, para la prueba que necesita cambiarles algo
+export const leyesFijas = () => structuredClone(FIJOS.leyes);
 const sinLey = ({ _ley, ...r }) => r;
 
 // Supabase falso: responde con la copia fija (datos-fijos/supabase.json) solo las consultas

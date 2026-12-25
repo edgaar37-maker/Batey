@@ -7,7 +7,7 @@
     Object.assign(UI.es, { gfEyebrow: "Gobernación · {t}", gfFunc: "Dirige la Rama Ejecutiva. Hace cumplir las leyes; nombra a los secretarios, jueces y otros funcionarios (muchos con el consentimiento del Senado); aprueba o veta los proyectos que aprueba la Asamblea Legislativa y puede convocarla a sesión extraordinaria; es comandante en jefe de la milicia; puede indultar y conmutar penas; y al empezar cada sesión ordinaria presenta su mensaje sobre la situación del país y el informe de ingresos y gastos propuestos.", gfFuncSrc: "Fuente: Constitución de Puerto Rico, Art. IV", gfRoleM: "Gobernador de Puerto Rico", gfRoleF: "Gobernadora de Puerto Rico", gfRole: "Cargo", gfPeriod: "Periodo", gfNow: "en funciones", gfOther: "Otro periodo",
       gfPhotoF: "Foto: biografía oficial en fortaleza.pr.gov", gfPhotoN: "Foto: perfil del exgobernante en nga.org (Asociación Nacional de Gobernadores)", gfAddr: "Dirección postal", gfCtSrc: "Fuente: fortaleza.pr.gov (Contáctenos), consultado el {d}", gfCtWho: "Oficina de la Gobernación (Servicios al Ciudadano)",
       gfProfF: "Biografía oficial", gfProfN: "Perfil en nga.org",
-      gfEOH: "Órdenes ejecutivas", gfEOSum: "<b>{n}</b> órdenes ejecutivas firmadas entre el {a} y el {b}, según el registro del Departamento de Estado.", gfEOSum0: "No hay órdenes ejecutivas cargadas de este periodo.", gfStatus: "Estado de cada orden", gfAll: "Todas",
+      gfEOH: "Órdenes ejecutivas", eo_none: "Sin estatus en el registro", gfEOSum: "<b>{n}</b> órdenes ejecutivas firmadas entre el {a} y el {b}, según el registro del Departamento de Estado.", gfEOSum0: "No hay órdenes ejecutivas cargadas de este periodo.", gfStatus: "Estado de cada orden", gfAll: "Todas",
       gfLawH: "Leyes firmadas", gfLawSum: "<b>{n}</b> leyes firmadas del cuatrienio 2025–2029, según SUTRA.", gfVetoH: "Vetos", gfVetoSum: "<b>{n}</b> medidas vetadas del cuatrienio 2025–2029, según SUTRA.", gfVetoSum1: "<b>1</b> medida vetada del cuatrienio 2025–2029, según SUTRA.", gfVetoNote: "Fuente: el evento de veto en la ficha de cada medida en SUTRA (medidas que presentó un senador o un representante). El veto expreso trae su PDF oficial; el veto de bolsillo (la medida no se firmó a tiempo) no tiene documento.", gfVetoNoPdf: "Sin documento", gfVetoFut: "SUTRA publica esta fecha, que aún no llega: se muestra tal cual la fuente.", gfNotLoaded: "Las leyes firmadas y los vetos de este periodo aún no están cargados. Se añadirán con su fuente oficial (SUTRA), nunca sin ella.",
       gfApH: "Nombramientos", gfApSum: "<b>{n}</b> nombramientos enviados a la Asamblea Legislativa en el cuatrienio 2025–2029, según SUTRA.", gfApQ: "Buscar por nombre, cargo o número", gfApNote: "Fuente: la ficha de cada nombramiento en SUTRA (Oficina de Servicios Legislativos). El estado sale del último evento decisivo del trámite (confirmado, rechazado, retirado o expirado), tal como lo escribe SUTRA; si no hay ninguno, está en trámite. Nombre y cargo salen del título oficial; si el título no los separa, se muestra completo.", gfApFiled: "Nominado el {d}", gfApLast: "Último trámite: {e}, {d}", gfApVote: "{c}: a favor {y}, en contra {n}, abstenidos {a}, ausentes {x}", gfApSen: "Senado", gfApHouse: "Cámara", gfApDocs: "Documentos del trámite ({n})", ap_in_process: "En trámite", ap_confirmed: "Confirmado", ap_rejected: "Rechazado", ap_withdrawn: "Retirado", ap_expired: "Expirado",
       gfLawQ: "Buscar ley, medida o título", gfEOQ: "Buscar orden por número o título", gfAuthors: "Autoría de la medida", gfLoading: "Cargando…", gfJump: "Ir a otra sección",
@@ -15,7 +15,7 @@
     Object.assign(UI.en, { gfEyebrow: "Governorship · {t}", gfFunc: "Heads the Executive Branch. Enforces the laws; appoints cabinet secretaries, judges and other officials (many with the consent of the Senate); signs or vetoes the bills passed by the Legislative Assembly and may call it into special session; is commander-in-chief of the militia; may grant pardons and commute sentences; and at the start of each regular session delivers a message on the state of the country and a report on proposed revenues and spending.", gfFuncSrc: "Source: Constitution of Puerto Rico, Art. IV", gfRoleM: "Governor of Puerto Rico", gfRoleF: "Governor of Puerto Rico", gfRole: "Office", gfPeriod: "Term", gfNow: "in office", gfOther: "Other term",
       gfPhotoF: "Photo: official biography at fortaleza.pr.gov", gfPhotoN: "Photo: former governor's profile at nga.org (National Governors Association)", gfAddr: "Mailing address", gfCtSrc: "Source: fortaleza.pr.gov (Contáctenos), checked {d}", gfCtWho: "Governor's Office (Citizen Services)",
       gfProfF: "Official biography", gfProfN: "Profile at nga.org",
-      gfEOH: "Executive orders", gfEOSum: "<b>{n}</b> executive orders signed between {a} and {b}, according to the Department of State registry.", gfEOSum0: "No executive orders are loaded for this term.", gfStatus: "Status of each order", gfAll: "All",
+      gfEOH: "Executive orders", eo_none: "No status in the registry", gfEOSum: "<b>{n}</b> executive orders signed between {a} and {b}, according to the Department of State registry.", gfEOSum0: "No executive orders are loaded for this term.", gfStatus: "Status of each order", gfAll: "All",
       gfLawH: "Signed laws", gfLawSum: "<b>{n}</b> laws signed in the 2025–2029 term, according to SUTRA.", gfVetoH: "Vetoes", gfVetoSum: "<b>{n}</b> measures vetoed in the 2025–2029 term, according to SUTRA.", gfVetoSum1: "<b>1</b> measure vetoed in the 2025–2029 term, according to SUTRA.", gfVetoNote: "Source: the veto event on each measure's page in SUTRA (measures filed by a senator or a representative). An express veto comes with its official PDF; a pocket veto (the measure was not signed in time) has no document.", gfVetoNoPdf: "No document", gfVetoFut: "SUTRA lists this date, which has not arrived yet: shown exactly as in the source.", gfNotLoaded: "Signed laws and vetoes for this term are not loaded yet. They will be added with their official source (SUTRA), never without it.",
       gfApH: "Appointments", gfApSum: "<b>{n}</b> appointments sent to the Legislative Assembly in the 2025–2029 term, according to SUTRA.", gfApQ: "Search by name, office or number", gfApNote: "Source: each appointment's page in SUTRA (Office of Legislative Services). The status comes from the last decisive event of the process (confirmed, rejected, withdrawn or expired), exactly as SUTRA writes it; if there is none, it is in process. Name and office come from the official title; if the title does not separate them, it is shown in full.", gfApFiled: "Nominated on {d}", gfApLast: "Latest step: {e}, {d}", gfApVote: "{c}: yes {y}, no {n}, abstained {a}, absent {x}", gfApSen: "Senate", gfApHouse: "House", gfApDocs: "Process documents ({n})", ap_in_process: "In process", ap_confirmed: "Confirmed", ap_rejected: "Rejected", ap_withdrawn: "Withdrawn", ap_expired: "Expired",
       gfLawQ: "Search law, bill or title", gfEOQ: "Search order by number or title", gfAuthors: "Bill authorship", gfLoading: "Loading…", gfJump: "Go to another section",
@@ -31,7 +31,7 @@
     var ov = null, IN = null;
     function inl() { return !!IN && el === IN.el; }
     function fresh(g, q) { return { id: g.id, laws: !!LAWS[g.id], eo: null, eoErr: false, eq: "", en: PAGE, st: "all", lw: null, lwErr: false, lq: "", ln: PAGE, q: q || "", links: null, ap: null, apErr: false, aq: "", an: PAGE, ast: "all" }; }
-    var ST = ["active", "amended", "repealed"];
+    var ST = ["active", "amended", "repealed", "none"]; // «none»: el registro de Estado no le pone estatus
     function N(n) { return n.toLocaleString("es-PR"); }
     function slug(n) { return fold(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
     function person(g) { return g.name.replace(/\s*\(.*?\)\s*$/, ""); }
@@ -72,7 +72,7 @@
       var q = fold(S.eq.trim()), k = BateySupabase.eoKey(S.eq);
       // Un número exacto (p. ej., desde el enlace de otra orden) muestra solo esa orden
       if (k && S.eo.some(function (x) { return BateySupabase.eoKey(x.number) === k; })) return S.eo.filter(function (x) { return BateySupabase.eoKey(x.number) === k; });
-      return S.eo.filter(function (x) { return (S.st === "all" || x.status === S.st) && (!q || fold(x.number + " " + x.title).indexOf(q) >= 0); });
+      return S.eo.filter(function (x) { return (S.st === "all" || (x.status || "none") === S.st) && (!q || fold(x.number + " " + x.title).indexOf(q) >= 0); });
     }
     // El título oficial repite «Orden ejecutiva de la gobernadora… Hon. …,»; en la ficha del gobernante
     // se muestra solo el propósito. El título completo se guarda tal cual, sale al pasar el puntero y se busca entero.
@@ -131,11 +131,13 @@
       if (!S.eo) return '<p class="note">' + esc(tt("gfLoading")) + '</p>';
       if (!S.eo.length) return '<p class="note">' + esc(tt("gfEOSum0")) + '</p>' + jumpHtml();
       var c = {}, d = S.eo.map(function (x) { return x.signed; }).filter(Boolean).sort();
-      S.eo.forEach(function (x) { c[x.status] = (c[x.status] || 0) + 1; });
+      S.eo.forEach(function (x) { var k = x.status || "none"; c[k] = (c[k] || 0) + 1; });
       var keys = ST.filter(function (k) { return c[k]; });
-      var s = '<div class="sen-vw"><aside class="sen-sum"><p class="sen-big"><b>' + N(S.eo.length) + '</b> ' + esc(tt("gfEOH").toLowerCase()) + '</p>';
+      // En la pestaña Gobernación (pedido del dueño, 25 dic. 2026) no van el título ni el párrafo de la fuente: la fuente queda en el ⓘ del total
+      var sum = tt("gfEOSum", { n: N(S.eo.length), a: fmtDate(d[0]), b: fmtDate(d[d.length - 1]) }), EOU = "https://www.estado.pr.gov/ordenes-ejecutivas", ei = citaId(EOU);
+      var s = '<div class="sen-vw"><aside class="sen-sum"><p class="sen-big"><b>' + N(S.eo.length) + '</b> ' + esc(tt("gfEOH").toLowerCase()) + (inl() ? ' ' + srcIa('data-fubox="" data-fucita="' + ei + '" data-fuhl="' + ei + '" data-fuu="' + esc(EOU) + '"', sum.replace(/<\/?b>/g, "")) : '') + '</p>';
       s += '<ul class="sen-lg gf-st" aria-label="' + esc(tt("gfStatus")) + '">' + keys.map(function (k) { return '<li><button type="button" data-gfst="' + k + '" aria-pressed="' + (S.st === k) + '"><i class="vsw gfst-' + k + '"></i><span>' + esc(tt("eo_" + k)) + '</span><b>' + N(c[k]) + '</b></button></li>'; }).join("") + '</ul>';
-      s += '<p class="note">' + tt("gfEOSum", { n: N(S.eo.length), a: esc(fmtDate(d[0])), b: esc(fmtDate(d[d.length - 1])) }) + ' <a href="https://www.estado.pr.gov/ordenes-ejecutivas" target="_blank" rel="noopener">' + esc(tt("govEOSrc")) + ' &#8599;</a></p>';
+      if (!inl()) s += '<p class="note">' + tt("gfEOSum", { n: N(S.eo.length), a: esc(fmtDate(d[0])), b: esc(fmtDate(d[d.length - 1])) }) + ' <a href="' + EOU + '" target="_blank" rel="noopener">' + esc(tt("govEOSrc")) + ' &#8599;</a></p>';
       s += jumpHtml() + '</aside><div class="sen-main"><div class="sen-f"><input class="search" type="search" id="gfEOQ" placeholder="' + esc(tt("gfEOQ")) + '" aria-label="' + esc(tt("gfEOQ")) + '" value="' + esc(S.eq) + '"></div>';
       return s + '<div id="gfEOL" class="sen-sec">' + eoList() + '</div></div></div>';
     }
@@ -204,8 +206,9 @@
     function render() {
       if (!el || !S) return;
       var g = govById[S.id];
-      var secs = '<section class="sen-sec" id="gfEOSec"><h3>' + esc(tt("gfEOH")) + '</h3><div id="gfEO">' + eoHtml() + '</div></section>' +
-        (S.laws ? '<section class="sen-sec" id="gfLawSec"><h3>' + esc(tt("gfLawH")) + '</h3><div id="gfLaw">' + lawHtml() + '</div></section><section class="sen-sec" id="gfVetoSec"><h3>' + esc(tt("gfVetoH")) + '</h3><div id="gfVeto">' + vetoHtml() + '</div></section><section class="sen-sec" id="gfApSec"><h3>' + esc(tt("gfApH")) + '</h3><div id="gfAp">' + apHtml() + '</div></section>'
+      var h = function (k) { return inl() ? '' : '<h3>' + esc(tt(k)) + '</h3>'; }; // en la pestaña, la cifra escogida ya dice qué es
+      var secs = '<section class="sen-sec" id="gfEOSec">' + h("gfEOH") + '<div id="gfEO">' + eoHtml() + '</div></section>' +
+        (S.laws ? '<section class="sen-sec" id="gfLawSec">' + h("gfLawH") + '<div id="gfLaw">' + lawHtml() + '</div></section><section class="sen-sec" id="gfVetoSec">' + h("gfVetoH") + '<div id="gfVeto">' + vetoHtml() + '</div></section><section class="sen-sec" id="gfApSec">' + h("gfApH") + '<div id="gfAp">' + apHtml() + '</div></section>'
           : '<section class="sen-sec"><h3>' + esc(tt("gfLawH")) + ' · ' + esc(tt("gfVetoH")) + '</h3><p class="note">' + esc(tt("gfNotLoaded")) + '</p></section>');
       if (inl()) { el.innerHTML = secs; return; }
       el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-gfx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("gfEyebrow", { t: termLbl(g) })) + '</p>' + roleP(tt("gfFunc"), (D.rulesSources || {}).gov, tt("gfFuncSrc")) + '</header>' +

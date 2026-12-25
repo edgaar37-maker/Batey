@@ -11,6 +11,10 @@ const FIJOS = JSON.parse(readFileSync(new URL("./datos-fijos/supabase.json", imp
 // Respuestas de la función buscar (medidas y órdenes ejecutivas) para dos búsquedas, tal como
 // las da la migración *_busqueda_texto.sql sobre los datos de las migraciones (PGlite).
 const BUSQ = JSON.parse(readFileSync(new URL("./datos-fijos/busqueda.json", import.meta.url), "utf8"));
+// Órdenes ejecutivas de la gobernadora, tal como las guarda el repositorio (data/fuentes/ordenes-ejecutivas.json)
+const ORDENES = JSON.parse(readFileSync(new URL("../../data/fuentes/ordenes-ejecutivas.json", import.meta.url), "utf8")).ordenes
+  .filter((o) => o.gobernante === "gonzalez").sort((a, b) => b.fecha.localeCompare(a.fecha) || b.numero.localeCompare(a.numero))
+  .map((o, i) => ({ id: i + 1, number: o.numero, title: o.titulo, signed_on: o.fecha, status: o.estatus, governor_id: o.gobernante, storage_path: null, file_name: null, sha256: null, bytes: null, sources: { url: o.url } }));
 const PDF = readFileSync(new URL("./datos-fijos/documento.pdf", import.meta.url));
 const json = (cuerpo) => ({ status: 200, contentType: "application/json", body: JSON.stringify(cuerpo) });
 // Copia nueva de las leyes fijas, para la prueba que necesita cambiarles algo
@@ -36,6 +40,7 @@ function supabaseFalso(url) {
       return json(url.searchParams.get("offset") === "0" ? filas : []);
     }
   }
+  if (tabla === "executive_orders" && q("governor_id")[0] === "in.(gonzalez)") return json(url.searchParams.get("offset") === "0" ? ORDENES : []);
   if (tabla === "rpc/buscar") return json(BUSQ[url.searchParams.get("q")] || []);
   if (tabla === "roll_call_votes") return json(FIJOS.votosDe[(q("people.full_name")[0] || "").replace(/^eq\./, "")] || []);
   if (tabla === "legislative_events") return json(FIJOS.calendario.eventos.filter((e) => e.starts_on >= q("starts_on")[0].replace(/^gte\./, "")));

@@ -200,34 +200,53 @@
     var box = svg.parentNode, a = svg.getAttribute("viewBox").split(" ").map(Number), B = { x: a[0], y: a[1], w: a[2], h: a[3] };
     var Z = { svg: svg, box: box, B: B, v: B, moved: false };
     HX.hz = Z;
-    // Al acercar, el marco crece (hasta ~62% de la pantalla) y la vista toma su proporción;
-    // el centro puede llegar hasta cualquier borde del hemiciclo para moverse con holgura.
+    // Al acercar, el marco crece (hasta ~62% de la pantalla, nunca menos que en reposo) y la vista toma
+    // su proporción; el centro puede llegar hasta cualquier borde del hemiciclo para moverse con holgura.
+    function rest() { box.classList.remove("zoomed"); svg.style.minHeight = ""; Z.v = B; svg.setAttribute("viewBox", B.x + " " + B.y + " " + B.w + " " + B.h); }
+    function grow() {
+      if (box.classList.contains("zoomed")) return;
+      var r = svg.getBoundingClientRect();
+      Z.h0 = r.height; Z.wMax = r.width / Math.min(r.width / B.w, r.height / B.h);
+      svg.style.minHeight = r.height + "px"; box.classList.add("zoomed");
+    }
+    // lo que se ve por dentro del borde del marco
+    function frame() { var r = svg.getBoundingClientRect(); return { left: r.left + svg.clientLeft, top: r.top + svg.clientTop, width: svg.clientWidth, height: svg.clientHeight }; }
     Z.set = function (v) {
-      var cx = v.x + v.w / 2, cy = v.y + v.h / 2, w = Math.max(B.w / 7, Math.min(B.w, v.w));
-      if (w >= B.w - .5) { box.classList.remove("zoomed"); Z.v = B; svg.setAttribute("viewBox", B.x + " " + B.y + " " + B.w + " " + B.h); return; }
-      box.classList.add("zoomed");
-      var r = svg.getBoundingClientRect(), h = w * (r.height / r.width || B.h / B.w);
-      cx = Math.min(B.x + B.w, Math.max(B.x, cx)); cy = Math.min(B.y + B.h, Math.max(B.y, cy));
+      grow();
+      var w = Math.max(B.w / 7, v.w);
+      if (w >= Z.wMax - .5) { rest(); return; }
+      var cx = v.x + v.w / 2, cy = v.y + v.h / 2, r = frame(), h = w * r.height / r.width;
+      // el marco crecido es más alto que el hemiciclo en reposo: esa diferencia también vale como margen abajo
+      var low = Math.max(0, r.height / 2 - Z.h0) * w / r.width;
+      cx = Math.min(B.x + B.w, Math.max(B.x, cx)); cy = Math.min(B.y + B.h + low, Math.max(B.y, cy));
       Z.v = { x: cx - w / 2, y: cy - h / 2, w: w, h: h };
       svg.setAttribute("viewBox", Z.v.x.toFixed(1) + " " + Z.v.y.toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1));
     };
-    Z.at = function (f, px, py) { var v = Z.v; Z.set({ x: px - (px - v.x) / f, y: py - (py - v.y) / f, w: v.w / f, h: v.h / f }); };
-    function pt(cx, cy) { var r = svg.getBoundingClientRect(), v = Z.v; return { x: v.x + (cx - r.left) / r.width * v.w, y: v.y + (cy - r.top) / r.height * v.h }; }
+    // punto del hemiciclo que está en (cx, cy) de la pantalla, y unidades del dibujo por píxel
+    function pt(cx, cy) { var m = svg.getScreenCTM().inverse(); return { x: m.a * cx + m.e, y: m.d * cy + m.f, u: m.a }; }
+    // deja el punto p bajo (cx, cy) con u unidades por píxel; se mide después de crecer el marco
+    Z.hold = function (p, cx, cy, u) {
+      grow();
+      var r = frame(); u = Math.max(B.w / 7 / r.width, u);
+      Z.set({ x: p.x - (cx - r.left) * u, y: p.y - (cy - r.top) * u, w: r.width * u, h: r.height * u });
+    };
+    Z.at = function (f, cx, cy) { var p = pt(cx, cy); Z.hold(p, cx, cy, p.u / f); };
+    function two(T) { return { x: (T[0].clientX + T[1].clientX) / 2, y: (T[0].clientY + T[1].clientY) / 2, d: Math.max(10, Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY)) }; }
     var t0 = null;
     svg.addEventListener("touchstart", function (e) {
       var T = e.touches;
-      if (T.length === 2) { e.preventDefault(); t0 = { pinch: true, d: Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY), m: pt((T[0].clientX + T[1].clientX) / 2, (T[0].clientY + T[1].clientY) / 2), v: Z.v }; Z.moved = true; }
+      if (T.length === 2) { e.preventDefault(); var q = two(T); t0 = { pinch: true, d: q.d, p: pt(q.x, q.y) }; Z.moved = true; }
       else if (T.length === 1 && box.classList.contains("zoomed")) { t0 = { x: T[0].clientX, y: T[0].clientY, v: Z.v }; Z.moved = false; }
       else t0 = null; // sin acercar, un dedo desplaza la página como siempre
     }, { passive: false });
     svg.addEventListener("touchmove", function (e) {
       if (!t0) return; var T = e.touches, r = svg.getBoundingClientRect();
-      if (t0.pinch && T.length >= 2) { e.preventDefault(); var f = Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY) / t0.d, w = t0.v.w / f; Z.set({ x: t0.m.x - (t0.m.x - t0.v.x) / f, y: t0.m.y - (t0.m.y - t0.v.y) / f, w: w, h: w * B.h / B.w }); return; }
+      if (t0.pinch && T.length >= 2) { e.preventDefault(); var q = two(T); Z.hold(t0.p, q.x, q.y, t0.p.u * t0.d / q.d); return; }
       if (!t0.pinch && T.length === 1) { var dx = T[0].clientX - t0.x, dy = T[0].clientY - t0.y; if (Math.abs(dx) + Math.abs(dy) > 6) Z.moved = true; if (Z.moved) { e.preventDefault(); Z.set({ x: t0.v.x - dx * t0.v.w / r.width, y: t0.v.y - dy * t0.v.h / r.height, w: t0.v.w, h: t0.v.h }); } }
     }, { passive: false });
     svg.addEventListener("touchend", function (e) { if (!e.touches.length) { t0 = null; setTimeout(function () { Z.moved = false; }, 0); } });
-    svg.addEventListener("wheel", function (e) { if (!e.ctrlKey && !box.classList.contains("zoomed")) return; e.preventDefault(); var p = pt(e.clientX, e.clientY); Z.at(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), p.x, p.y); }, { passive: false });
-    if (window.matchMedia && matchMedia("(hover: hover)").matches) svg.addEventListener("dblclick", function (e) { e.preventDefault(); if (box.classList.contains("zoomed")) Z.set(B); else { var p = pt(e.clientX, e.clientY); Z.at(2.5, p.x, p.y); } });
+    svg.addEventListener("wheel", function (e) { if (!e.ctrlKey && !box.classList.contains("zoomed")) return; e.preventDefault(); Z.at(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), e.clientX, e.clientY); }, { passive: false });
+    if (window.matchMedia && matchMedia("(hover: hover)").matches) svg.addEventListener("dblclick", function (e) { e.preventDefault(); if (box.classList.contains("zoomed")) rest(); else Z.at(2.5, e.clientX, e.clientY); });
     var md = null;
     svg.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0 || !box.classList.contains("zoomed")) return; md = { x: e.clientX, y: e.clientY, v: Z.v }; Z.moved = false; });
     window.addEventListener("pointermove", function (e) { if (!md) return; var r = svg.getBoundingClientRect(), dx = e.clientX - md.x, dy = e.clientY - md.y; if (Math.abs(dx) + Math.abs(dy) > 4) { Z.moved = true; box.classList.add("drag"); } if (Z.moved) Z.set({ x: md.v.x - dx * md.v.w / r.width, y: md.v.y - dy * md.v.h / r.height, w: md.v.w, h: md.v.h }); });

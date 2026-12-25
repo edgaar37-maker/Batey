@@ -23,6 +23,15 @@ test.describe("Leyes", () => {
     await expect(ley.locator(".lvote .vgrp").first()).toBeVisible();
   });
 
+  test("Órdenes de la gobernadora en Gobernación: sin título ni párrafo, la fuente en el ⓘ del total y las que no tienen estatus aparte", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/ejecutivo");
+    const eo = page.locator("#ejGF #gfEOSec");
+    await expect(eo.locator(".sen-big .srci")).toBeVisible();
+    await expect(eo.locator("h3")).toHaveCount(0);
+    await expect(eo.locator(".sen-sum > .note")).toHaveCount(0);
+    await expect(eo.locator('[data-gfst="none"] b')).toHaveText("2");
+  });
+
   test("Si la base no responde, la lista lo dice y deja reintentar", async ({ page, errores }) => {
     // La primera petición de las leyes falla; al reintentar, la base responde con la copia fija
     let fallos = 1;

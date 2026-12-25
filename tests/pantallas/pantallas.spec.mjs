@@ -25,6 +25,9 @@ test.describe("Pestañas", () => {
     // Todo lo de la gobernadora a la vista en la pestaña (pedido del dueño, 25 dic. 2026): sus secciones, una a la vez
     await expect(page.locator("#ejGF #gfEOSec")).toBeVisible();
     await expect(page.locator("#ejGF #gfLawSec")).toBeHidden();
+    // Sin título ni párrafo de la fuente en la pestaña (25 dic. 2026): la fuente va en el ⓘ del total
+    await expect(page.locator("#ejGF h3")).toHaveCount(0);
+    await expect(page.locator("#ejGF .sen-big .srci")).toBeVisible();
     await page.locator('#ejCard [data-ejsec="gfLawSec"]').click();
     await expect(page.locator("#ejGF #gfLawSec")).toBeVisible();
     await expect(page.locator("#ejGF #gfEOSec")).toBeHidden();

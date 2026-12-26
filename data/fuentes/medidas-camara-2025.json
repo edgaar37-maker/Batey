@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-25T11:00:05Z",
+ "consultado": "2026-12-26T10:50:16Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -7001,10 +7001,10 @@
    "radicada": "2026-11-03",
    "titulo": "Para ordenar a la Comisión de Pequeños y Medianos Negocios de la Cámara de Representantes de Puerto Rico, realizar una investigación exhaustiva y detallada sobre la crisis que enfrentan los comercios y comerciantes de Puerto Rico como consecuencia de los altos costos de la energía eléctrica y los más recientes aumentos en la factura de luz; determinar la cantidad de comercios que han cesado operaciones, se han acogido a la protección de la Ley de Quiebras o se encuentran en riesgo de cierre, y el efecto de ello sobre el empleo; examinar el peso del costo energético en la estructura operacional de los comercios, con particular atención a la industria de restaurantes; evaluar el efecto combinado del aumento en los costos operacionales y la merma en el poder adquisitivo de los consumidores; identificar las fuentes oficiales de datos disponibles y las deficiencias en la recopilación de información sobre la actividad comercial; y evaluar la efectividad de las medidas de alivio existentes y propuestas, con el propósito de que el Gobierno de Puerto Rico cuente con datos confiables y actualizados que le permitan atender esta crisis con la urgencia que amerita; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-11-05"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-30"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-11-05",
@@ -14306,10 +14306,10 @@
    "radicada": "2026-09-28",
    "titulo": "Para ordenar a la Comisión de Salud de la Cámara de Representantes de Puerto Rico realizar una investigación exhaustiva sobre el cumplimiento y eficacia del Programa de Repago de Préstamos Estudiantiles a Médicos o Dentistas, Veterinarios y Científicos Investigadores con Grados Doctorales Intensivos en Investigación en el Área de la Salud, establecido en la Sección 2022.06 de la Ley Núm. 60-2019, según enmendada, conocida como “Código de Incentivos de Puerto Rico”, a fin de conocer el impacto que ha tenido el programa en la comunidad médica y el fortalecimiento de los servicios de salud en Puerto Rico.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-10-05"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-28"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-05",
@@ -79719,10 +79719,10 @@
    "radicada": "2025-05-12",
    "titulo": "Para ordenar a la Comisión de lo Jurídico de la Cámara de Representantes del Gobierno de Puerto Rico realizar una investigación en torno a la eficacia de los programas de mediación como método alterno de resolución de conflictos, que identifique los retos que presenta el Negociado de Métodos Alternos para la Solución de Conflictos para fomentar la mediación como alternativa para disponer de los casos; que indague sobre los adiestramientos o cursos, si alguno, que ofrece la Oficina de Administración de Tribunales a los jueces sobre la mediación; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2025-05-15"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-27"
    },
    "etapa": "comision",
    "etapa_fecha": "2025-05-15",
@@ -79855,10 +79855,10 @@
    "radicada": "2025-05-12",
    "titulo": "Para ordenar una investigación exhaustiva sobre el estado de la educación en los Centros de Tratamiento Social adscritos al Departamento de Corrección y Rehabilitación, incluyendo los servicios provistos por el Departamento de Educación de Puerto Rico, así como la disponibilidad, pertinencia y efectividad de programas de formación técnica, vocacional y de desarrollo ocupacional.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2025-05-15"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-26"
    },
    "etapa": "comision",
    "etapa_fecha": "2025-05-15",

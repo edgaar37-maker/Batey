@@ -27,6 +27,8 @@
 .lvote { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .lvote:first-of-type { border-top: 0; padding-top: 0; }
 .lvh { margin: 0; font-size: 13px; color: var(--ink2); }
+.lau .aun { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; font-size: 13px; }
+.lau .aun small { color: var(--muted); font-size: 11.5px; margin: 0; }
 .lvote .vtbar { height: 10px; }
 .lvn { list-style: none; margin: 0; padding: 2px 10px 8px; display: flex; flex-direction: column; }
 .lvn li { display: grid; grid-template-columns: 10px 44px minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
@@ -34,13 +36,6 @@
 .lvn li span { color: var(--muted); font-size: 12px; }
 .lvn li b { font-weight: 500; }
 .lvn li .lvleg { font-size: 13px; font-weight: 500; text-align: left; justify-self: start; }
-.lau .aul { margin: 0 0 2px; font-size: 12.5px; color: var(--muted); }
-.lau .aulst { padding: 0 0 6px; }
-.lau details.vgrp .aulst { padding: 2px 10px 8px; }
-.lau .aun { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; font-size: 13px; }
-.lau .aun small { color: var(--muted); font-size: 11.5px; }
-.lau .auadm { margin: 0 0 8px; }
-.govl .lau h4 { margin: 12px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
 /* Clasificación de las leyes: filtros por naturaleza y materia, etiquetas y su explicación */
 .lcl { display: flex; flex-direction: column; gap: 10px; flex: 1 1 100%; min-width: 0; }
 .lcl[hidden] { display: none; }
@@ -70,31 +65,40 @@
 .lawlist details[open] .lw .lnm + .lt { display: block; }
 .lawlist .lgo { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .lawlist .lgo:hover { text-decoration-color: currentColor; }
-/* Ley abierta como árbol: una línea baja desde su flecha y se conecta con Coautores y Votaciones; dentro de
-   Votaciones, otra baja desde cada cuerpo hasta «A favor», «En contra»… Cada tramo dibuja su pedazo de línea. */
+/* Ley abierta (pedido del dueño, 26 dic. 2026): una línea baja desde su flecha y se conecta con Coautores y Votaciones,
+   para que se vea qué es de esa ley. Cada tramo dibuja su pedazo de línea; solo entre la ley y sus filas, no adentro. */
 .lawlist { --lt: color-mix(in srgb, var(--ink) 38%, var(--paper)); }
-.lawlist .govl details[open] > summary { position: relative; }
-.lawlist .govl details[data-li][open] > summary::after { content: ""; position: absolute; left: 7px; top: 34px; bottom: 0; border-left: 1.5px solid var(--lt); }
-.lawlist .lbody { padding: 0 2px 16px 24px; }
+.lawlist .govl > li > details[open]:has(> .lbody > .ltr) > summary { position: relative; }
+.lawlist .govl > li > details[open]:has(> .lbody > .ltr) > summary::after { content: ""; position: absolute; left: 7px; top: 34px; bottom: 0; border-left: 1.5px solid var(--lt); }
+.lawlist .lbody:has(> .ltr) { padding-bottom: 16px; }
 .lawlist .ltop, .lawlist .ltr { position: relative; }
-.lawlist .ltop::before { content: ""; position: absolute; left: -17px; top: 0; bottom: 0; border-left: 1.5px solid var(--lt); }
-.lawlist .ltop h4 { margin: 0 0 6px; padding-top: 14px; }
-.lawlist .ltop .aulst { padding: 0; } .lawlist .ltop .auadm { margin: 4px 0 0; }
-.lawlist .ltr { padding-top: 8px; }
+.lawlist .ltop::before, .lawlist .lau .ltr::after { content: ""; position: absolute; left: -17px; top: 0; bottom: 0; border-left: 1.5px solid var(--lt); }
 .lawlist .ltr::before { content: ""; position: absolute; left: -17px; top: 0; height: 29px; width: 17px; border-left: 1.5px solid var(--lt); border-bottom: 1.5px solid var(--lt); border-bottom-left-radius: 8px; }
-.lawlist .lau .ltr::after { content: ""; position: absolute; left: -17px; top: 0; bottom: 0; border-left: 1.5px solid var(--lt); }
-.lawlist .ltr > .vgrp > summary, .lawlist .vgrp0 { box-sizing: border-box; min-height: 42px; padding: 8px 14px 8px 12px; align-items: center; font-size: 14px; }
+.lawlist .lbody .ltop h4 { font-family: var(--f-sans); margin: 0 0 4px; padding-top: 14px; }
+.lawlist .ltop .aulst { padding: 0; }
+.lawlist .ltop .aulst li { border-bottom: 0; }
+.lawlist .ltr { padding-top: 8px; }
+.lawlist .ltr > .vgrp > summary, .lawlist .lbody .vgrp0 { box-sizing: border-box; min-height: 42px; padding: 8px 14px 8px 12px; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; font-size: 14px; }
 .lawlist .ltr summary b { font-weight: 600; font-size: 13.5px; }
-.lawlist .lbody .vgrp0 { margin: 0; display: flex; border: 1px dashed var(--rule); border-radius: 8px; color: var(--muted); padding-left: 34px; font-size: 14px; }
-.lawlist .lvsum { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; }
+.lawlist .ltr > .vgrp > summary::before { content: "\203A"; flex: none; width: 12px; color: var(--muted); font-size: 18px; line-height: 18px; transition: transform .15s; }
+.lawlist .ltr > .vgrp[open] > summary::before { transform: rotate(90deg); }
+.lawlist .ltr .aulst { padding: 4px 14px 8px 34px; }
+.lawlist .lbody .vgrp0 { margin: 0; border: 1px dashed var(--rule); border-radius: 8px; color: var(--muted); padding-left: 34px; }
+.lawlist .lvsum { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; color: var(--muted); font-size: 12.5px; }
+.lawlist .lvsum b { color: var(--ink2); font-variant-numeric: tabular-nums; }
 .lawlist .lvd[open] .lvsum { display: none; }
 .lawlist .lvs { padding: 0 14px 6px; }
 .lawlist .lvs .lvote { padding: 14px 0; gap: 7px; }
 .lawlist .lvh .srci { vertical-align: 1px; }
-.lawlist .lvs .vgrps { position: relative; padding-left: 22px; gap: 0; }
-.lawlist .lvs .vgrps > .vgrp { position: relative; border: 0; background: none; border-radius: 0; }
-.lawlist .lvs .vgrps > .vgrp > summary { border: 0; padding: 0; min-height: 38px; align-items: center; }
-.lawlist .lvs .vgrps > .vgrp::before { content: ""; position: absolute; left: -17px; top: 0; height: 19px; width: 14px; border-left: 1.5px solid var(--lt); border-bottom: 1.5px solid var(--lt); border-bottom-left-radius: 8px; }
-.lawlist .lvs .vgrps > .vgrp:not(:last-child)::after { content: ""; position: absolute; left: -17px; top: 0; bottom: 0; border-left: 1.5px solid var(--lt); }
-.lawlist .lvs .vgrps .lvn { padding: 0 0 8px 22px; }
+/* «A favor», «En contra»…: sin líneas ni flecha a la izquierda; una flecha pequeña después del número dice que se abre */
+.lawlist .lvs .vgrps { gap: 0; }
+.lawlist .lvs .vgrps > .vgrp { border: 0; background: none; border-radius: 0; }
+.lawlist .lvs .vgrps > .vgrp > summary { border: 0; padding: 0; min-height: 36px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.lawlist .lvs .vgrps > .vgrp > summary::before { content: none; }
+.lawlist .lvs .vgrps > .vgrp > summary::after { content: "\203A"; color: var(--muted); font-size: 16px; line-height: 16px; transition: transform .15s; }
+.lawlist .lvs .vgrps > .vgrp[open] > summary::after { transform: rotate(90deg); }
+.lawlist .lvs .vgrps .lvn { padding: 0 0 8px 18px; }
+/* En «Lo más reciente» la tarjeta ya es la ley: sin línea */
+.nov-x .lawlist .ltop::before, .nov-x .lawlist .ltr::before, .nov-x .lawlist .ltr::after { content: none; }
 @media (max-width: 600px) { .lawlist .lvs { padding: 0 12px 4px; } }
+@media (prefers-reduced-motion: reduce) { .lawlist .vgrp > summary::before, .lawlist .vgrp > summary::after { transition: none; } }

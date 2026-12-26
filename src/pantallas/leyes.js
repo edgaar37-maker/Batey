@@ -137,12 +137,14 @@
       if (docs.length) s += docsHtml({ docs: docs.filter(function (d) { return !l.pdf || d.url !== l.pdf.url; }) });
       return s;
     }
-    function fillVotes() { fillIn(box, function (el) { return view[+el.dataset.li]; }); }
-    function fillIn(root, lawOf) {
+    // Llena la autoría y las votaciones de lo que esté abierto (en Leyes, en «Lo más reciente» y en la ficha de quien gobierna)
+    var LV = {};
+    function fill(root) {
       AUT.fill(root);
-      root.querySelectorAll(".lvs[data-li]:not([data-done])").forEach(function (el) {
-        var l = lawOf(el); el.setAttribute("data-done", "");
-        if (!l || !BateySupabase.votes) { el.innerHTML = localVotes(l); return; }
+      root.querySelectorAll(".lvs[data-lv]:not([data-done])").forEach(function (el) {
+        if (el.closest(".lvd").parentNode.closest("details:not([open])")) return; // se llena al abrir la ley
+        var l = LV[el.dataset.lv]; el.setAttribute("data-done", "");
+        if (!BateySupabase.votes) { el.innerHTML = localVotes(l); return; }
         BateySupabase.votes(l.code).then(function (rows) { el.innerHTML = rows.length ? rows.map(rcHtml).join("") : localVotes(l); votSum(el, rows); }, function () { el.innerHTML = localVotes(l); });
       });
     }
@@ -154,11 +156,14 @@
         return r ? '<span>' + esc(tt(ch === "senate" ? "lawsVSen" : "lawsVHouse")) + ' <b>' + r.count.y + '–' + (r.count.n || 0) + '</b></span>' : '';
       }).join("");
     }
-    function body(l, i) {
-      var s = '<div class="ltop"><small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p></div>';
+    // Lo que se ve al abrir una ley, con la misma forma en toda la app (pedido del dueño, 26 dic. 2026): fecha y
+    // botones, Autoría, y dos filas que se abren, Coautores y Votaciones, conectadas a la ley con una línea.
+    function body(l) {
+      LV[l.code] = l;
+      var s = '<div class="ltop"><small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
       if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
-      s += AUT.slot(l.code);
-      s += '<div class="ltr last"><details class="vgrp lvd"><summary>' + esc(tt("lawsVotes")) + '<span class="lvsum"></span></summary><div class="lvs" data-li="' + i + '"><p class="note">' + esc(tt("lawsVLoading")) + '</p></div></details></div>';
+      s += '</div>' + AUT.slot(l.code);
+      s += '<div class="ltr"><details class="vgrp lvd"><summary>' + esc(tt("lawsVotes")) + '<span class="lvsum" title="' + esc(tt("lvSumT")) + '"></span></summary><div class="lvs" data-lv="' + esc(l.code) + '"><p class="note">' + esc(tt("lawsVLoading")) + '</p></div></details></div>';
       return s;
     }
     function render() {
@@ -173,12 +178,12 @@
         h += '<ul class="govl" id="lawUl">' + view.map(function (l, i) {
           var nm = lawName(l);
           return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><span class="lwh"><b>' + esc(tt("govLaw", { n: l.law })) + '</b>' + tagsHtml(l) + '</span>' +
-            (nm ? '<span class="lnm">' + (nm.ref && nm.ref !== l.law && hasLaw(nm.ref) ? goA(nm.ref, esc(nm.name)) : esc(nm.name)) + '</span>' + '<span class="lt">' + linkify(nm.what || l.title, l.law) + '</span>' : '<span class="lt">' + linkify(l.title, l.law) + '</span>') + '</span></summary><div class="lbody">' + (open[l.law] ? body(l, i) : '') + '</div></details></li>';
+            (nm ? '<span class="lnm">' + (nm.ref && nm.ref !== l.law && hasLaw(nm.ref) ? goA(nm.ref, esc(nm.name)) : esc(nm.name)) + '</span>' + '<span class="lt">' + linkify(nm.what || l.title, l.law) + '</span>' : '<span class="lt">' + linkify(l.title, l.law) + '</span>') + '</span></summary><div class="lbody">' + (open[l.law] ? body(l) : '') + '</div></details></li>';
         }).join("") + '</ul>';
         if (!view.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
         else if (view.length > 8) h += '<button type="button" class="btn sm lawup" data-lawtog>' + esc(tt("lawsHide")) + ' &uarr;</button>';
       }
-      box.innerHTML = h; fillVotes();
+      box.innerHTML = h; fill(box);
     }
     // Abre otra ley de la lista: sin filtros ni búsqueda, desplegada y a la vista
     function goLaw(n) {
@@ -198,7 +203,7 @@
     document.getElementById("lawFind").addEventListener("submit", function (e) { e.preventDefault(); q.blur(); if (q.value.trim()) shown = true; render(); });
     box.addEventListener("toggle", function (e) {
       var d = e.target; if (!d.matches || !d.matches("details[data-li]") || !d.open) return;
-      var b = d.querySelector(".lbody"); if (!b.innerHTML) { b.innerHTML = body(view[+d.dataset.li], +d.dataset.li); fillVotes(); }
+      var b = d.querySelector(".lbody"); if (!b.innerHTML) { b.innerHTML = body(view[+d.dataset.li]); fill(box); }
     }, true);
     box.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target : null; if (!t) return;
@@ -222,11 +227,11 @@
       return Promise.all([BateySupabase.gov(), clReady]).then(function (r) {
         var l = r[0].laws.filter(function (x) { return x.law === n; })[0]; if (!l) throw new Error("Ley " + n + " no está en la base");
         var nm = lawName(l);
-        return { html: '<div class="lawlist"><div class="lw">' + tagsHtml(l) + (nm ? '<span class="lnm">' + esc(nm.name) + '</span>' : '') + '<span class="lt">' + linkify(nm && nm.what || l.title, l.law) + '</span></div><div class="lbody">' + body(l, 0) + '</div></div>',
-          fill: function (el) { fillIn(el, function () { return l; }); } };
+        return { html: '<div class="lawlist"><div class="lw">' + tagsHtml(l) + (nm ? '<span class="lnm">' + esc(nm.name) + '</span>' : '') + '<span class="lt">' + linkify(nm && nm.what || l.title, l.law) + '</span></div><div class="lbody">' + body(l) + '</div></div>',
+          fill: fill };
       });
     }
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { renderCl(); render(); }, 0); });
     load(); loadCl();
-    return { one: one, tap: tap };
+    return { one: one, tap: tap, body: body, fill: fill };
   })();

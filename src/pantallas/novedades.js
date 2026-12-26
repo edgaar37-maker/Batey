@@ -128,7 +128,7 @@
         }
         var c = e.target.closest("[data-hxcal]"); if (c) { hxCal(c.dataset.hxcal); return; }
       });
-      el.addEventListener("toggle", function (e) { if (e.target.open && e.target.closest(".nov-x")) AUT.fill(e.target); }, true);
+      el.addEventListener("toggle", function (e) { if (e.target.open && e.target.closest(".nov-x")) LEYES.fill(e.target); }, true);
       el.addEventListener("change", function (e) {
         var c = e.target.closest("[data-novt]"); if (!c) return;
         S.off[c.dataset.novt] = !c.checked; try { localStorage.setItem("pr-nov-off", JSON.stringify(S.off)); } catch (x) {}

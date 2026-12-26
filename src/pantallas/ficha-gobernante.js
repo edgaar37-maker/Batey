@@ -198,7 +198,7 @@
         var d = v.pdf, k = d ? DOCV.push(d) - 1 : -1, nw = nameWhat(suave(v.title || ""), true);
         return item('<b>' + esc(v.code || "") + '</b>' + (v.kind ? '<span class="gf-tag gfv"><i class="vsw gfst-repealed"></i>' + esc(v.kind) + '</span>' : ''), esc(nw.name), esc(nw.what),
           '<small>' + esc(fmtDate(v.date)) + (v.date > BateySupabase.hoyPR() ? ' · ' + esc(tt("gfVetoFut")) : '') + '</small>' +
-          '<p class="docb">' + (d ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button><a class="btn sm" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a>' : '<small class="note">' + esc(tt("gfVetoNoPdf")) + '</small>') +
+          '<p class="docb">' + (d ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button>' : '<small class="note">' + esc(tt("gfVetoNoPdf")) + '</small>') +
           (v.ficha ? fuA(v.ficha, esc(tt("fuSrc")), "").replace("<a ", '<a class="btn sm" ') : '') + '</p>');
       }).join("")) + '<p class="note">' + esc(tt("gfVetoNote")) + '</p>';
     }
@@ -213,7 +213,7 @@
       var nw = a.nominee ? { name: a.nominee, what: a.position || "" } : nameWhat(a.title);
       var docs = a.docs.length ? '<details class="gf-au"><summary>' + esc(tt("gfApDocs", { n: N(a.docs.length) })) + '</summary><ul class="sen-l">' + a.docs.map(function (d) {
         var k = DOCV.push(d) - 1;
-        return '<li><span class="m">' + esc(fmtDate(d.date)) + '</span><span></span><p class="t">' + esc(d.title_es) + '</p><p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button><a class="btn sm" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a></p></li>';
+        return '<li><span class="m">' + esc(fmtDate(d.date)) + '</span><span></span><p class="t">' + esc(d.title_es) + '</p><p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button></p></li>';
       }).join("") + '</ul></details>' : '';
       return ['<b>' + esc(a.code) + '</b><span class="gf-tag"><i class="vsw gfap-' + a.status + '"></i>' + esc(tt("ap_" + a.status)) + '</span>', esc(nw.name), esc(nw.what),
         '<small>' + esc(tt("gfApFiled", { d: fmtDate(a.filed) })) + (a.last ? ' · ' + esc(tt("gfApLast", { e: a.last.ev, d: fmtDate(a.last.date) })) : '') + '</small>' +

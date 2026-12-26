@@ -7,7 +7,7 @@
     var es = lang === "es";
     return '<h4>' + esc(tt("docsH", { n: v.docs.length })) + '</h4><ul class="docl">' + v.docs.map(function (d) {
       var k = DOCV.push(d) - 1;
-      return '<li><div><b>' + esc(es ? d.title_es : d.title_en) + '</b><small>' + esc(fmtDate(d.date)) + ' · PDF · ' + esc(docSize(d.bytes)) + '</small></div><span class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button><a class="btn sm" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a></span></li>';
+      return '<li><div><b>' + esc(es ? d.title_es : d.title_en) + '</b><small>' + esc(fmtDate(d.date)) + ' · PDF · ' + esc(docSize(d.bytes)) + '</small></div><span class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button></span></li>';
     }).join("") + '</ul><p class="note">' + esc(tt("docNote")) + '</p>';
   }
   function docClose() { var o = document.querySelector(".docv:not(.govx)"); if (o) o.remove(); document.removeEventListener("keydown", docKey, true); document.removeEventListener("selectionchange", selChange); DOCSEL = null; }
@@ -22,7 +22,7 @@
       docClose();
       var es = lang === "es", o = document.createElement("div"), ttl = es ? d.title_es : d.title_en;
       o.className = "docv auto"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", ttl);
-      o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + (d.date ? esc(fmtDate(d.date)) + ' · ' : '') + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a><a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a><button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-body"><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div><div class="docv-sel" role="region" aria-live="polite" hidden></div></div>';
+      o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + (d.date ? esc(fmtDate(d.date)) + ' · ' : '') + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a>' + (d.original ? '<a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a>' : '') + (d.ficha ? '<a class="btn sm" href="' + esc(d.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + '<button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-body"><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div><div class="docv-sel" role="region" aria-live="polite" hidden></div></div>';
       document.body.appendChild(o);
       docHead(o);
       o.querySelector("[data-docx]").focus();

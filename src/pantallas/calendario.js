@@ -64,7 +64,7 @@
     }).join("");
   }
   function calDocsHtml(dd) {
-    return dd.length ? '<div class="caldocs"><span class="calm">' + esc(tt("calDocs")) + ':</span>' + dd.map(function (d) { return '<span><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.title_es) + ' (PDF)</a>' + (d.original ? ' · <a href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("calDocOrig")) + '</a>' : '') + '</span>'; }).join("") + '</div>' : '';
+    return dd.length ? '<div class="caldocs"><span class="calm">' + esc(tt("calDocs")) + ':</span>' + dd.map(function (d) { if (d._k == null) d._k = DOCV.push(d) - 1; return '<button type="button" class="lnk" data-docv="' + d._k + '">' + esc(d.title_es) + ' (PDF)</button>'; }).join("") + '</div>' : '';
   }
   // Un solo evento, con lo mismo que muestra el calendario de su cuerpo (y, si es una sesión, los documentos de ese día), para «Lo más reciente»
   function calOne(ch, date, url) {

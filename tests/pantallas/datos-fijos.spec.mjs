@@ -148,6 +148,10 @@ test.describe("Leyes", () => {
     const visor = page.locator(".docv");
     await expect(visor).toBeVisible();
     await expect(visor.locator("h3")).toContainText("Ley 2-2025");
+    // Las opciones del documento viven aquí; la tarjeta de la ley solo lo abre
+    await expect(visor.locator(".docv-h a[download]")).toBeVisible();
+    await expect(visor.locator(".docv-h .docb a")).toHaveText(["Descargar", /Original/, /Ficha en SUTRA/]);
+    await expect(page.locator("#lawList details[data-li] .docb a")).toHaveCount(0);
     await expect(visor.locator("canvas").first()).toBeVisible();
     await expect(visor.locator(".docv-msg")).toHaveCount(0);
     // El encabezado se esconde al bajar y vuelve al tercer paso de rueda hacia arriba, sin llegar al principio
@@ -238,6 +242,8 @@ test.describe("Lo más reciente", () => {
     await expect(una("oe").locator(".nov-x .gf-tag")).toHaveText("Activa");
     await expect(una("oe").locator(".nov-x .lwh > b")).toBeHidden();
     await expect(una("oe").locator(".nov-x .docb")).toBeVisible();
+    // Descargar y el original están en el visor, no en la tarjeta (pedido del dueño, 26 dic. 2026)
+    await expect(una("oe").locator(".nov-x .docb a")).toHaveCount(0);
     // Tocarla otra vez la cierra; en todo momento se sigue en Resumen
     await una("oe").locator("[data-novi]").click();
     await expect(nov.locator(".nov-e.open")).toHaveCount(0);

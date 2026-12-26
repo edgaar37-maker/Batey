@@ -12,9 +12,10 @@ const FIJOS = JSON.parse(readFileSync(new URL("./datos-fijos/supabase.json", imp
 // las da la migración *_busqueda_texto.sql sobre los datos de las migraciones (PGlite).
 const BUSQ = JSON.parse(readFileSync(new URL("./datos-fijos/busqueda.json", import.meta.url), "utf8"));
 // Órdenes ejecutivas de la gobernadora, tal como las guarda el repositorio (data/fuentes/ordenes-ejecutivas.json)
+const ORDENES_PDF = new Map(JSON.parse(readFileSync(new URL("../../data/fuentes/documentos-ordenes-ejecutivas.json", import.meta.url), "utf8")).documentos.map((d) => [d.numero, d]));
 const ORDENES = JSON.parse(readFileSync(new URL("../../data/fuentes/ordenes-ejecutivas.json", import.meta.url), "utf8")).ordenes
   .filter((o) => o.gobernante === "gonzalez").sort((a, b) => b.fecha.localeCompare(a.fecha) || b.numero.localeCompare(a.numero))
-  .map((o, i) => ({ id: i + 1, number: o.numero, title: o.titulo, signed_on: o.fecha, status: o.estatus, governor_id: o.gobernante, storage_path: null, file_name: null, sha256: null, bytes: null, sources: { url: o.url } }));
+  .map((o, i, _, d = ORDENES_PDF.get(o.numero) || {}) => ({ id: i + 1, number: o.numero, title: o.titulo, signed_on: o.fecha, status: o.estatus, governor_id: o.gobernante, storage_path: d.ruta || null, file_name: d.archivo || null, sha256: d.sha256 || null, bytes: d.bytes || null, sources: { url: o.url } }));
 const PDF = readFileSync(new URL("./datos-fijos/documento.pdf", import.meta.url));
 const json = (cuerpo) => ({ status: 200, contentType: "application/json", body: JSON.stringify(cuerpo) });
 // Copia nueva de las leyes fijas, para la prueba que necesita cambiarles algo

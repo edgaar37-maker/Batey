@@ -129,7 +129,7 @@
       if (r.n) s += '<div class="vgrps">' + ["y", "n", "a", "x"].map(function (k) { return g[k].length ? names(k, tt("vt_" + k), g[k], r.chamber) : ""; }).join("") + '</div>';
       else if (r.count.y != null) s += '<p class="note">' + esc(tt("lawsVNoInd")) + '</p>';
       var nota = es ? r.note_es : r.note_en; if (nota) s += '<p class="note">' + esc(nota) + '</p>';
-      if (r.doc) { var k = DOCV.push(r.doc) - 1; s += '<p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("lawsVPdf")) + '</button>' + (r.doc.original ? '<a class="btn sm" href="' + esc(r.doc.original) + '" target="_blank" rel="noopener">' + esc(tt("lawsVOrig")) + ' &#8599;</a>' : '') + '</p>'; }
+      if (r.doc) { var k = DOCV.push(r.doc) - 1; s += '<p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("lawsVPdf")) + '</button>' + '</p>'; }
       return s + '</div>';
     }
     function localVotes(l) {

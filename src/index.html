@@ -125,6 +125,9 @@ select { padding: 6px 28px 6px 10px; font-variant-numeric: tabular-nums; }
 .charttools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 0 18px; }
 .charttools .grp { display: inline-flex; gap: 6px; }
 .btn.sm { padding: 5px 11px; min-width: 36px; font-size: 14px; line-height: 1.25; }
+.btn.talk { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.talk svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.talkn { font-variant-numeric: tabular-nums; }
 .charttools .vr { font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; margin-left: 4px; }
 .charttools .wz { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink2); cursor: pointer; margin-left: auto; }
 .charttools .wz input { accent-color: var(--navy); width: 15px; height: 15px; margin: 0; }
@@ -599,13 +602,14 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   // ----- Poder Ejecutivo: botones de leyes y órdenes (la ficha de cada gobernante es GOVF, más abajo) -----
   // Gobernantes con órdenes ejecutivas cargadas (registro del Departamento de Estado desde 1996): tienen ficha
   var EO_GOVS = ["p-rossello", "calderon", "acevedo-vila", "fortuno", "garcia-padilla", "a-rossello", "pierluisi-2019", "vazquez", "pierluisi", "gonzalez"];
+  //@incluir compartido/conversacion.js
   // Índice del PDF de una ley en DOCV (se registra una sola vez por ley)
   function lawDoc(l) { if (!l.pdf) return -1; if (!l.pdf.measure && l.id) l.pdf.measure = { id: l.id, code: l.code, law_number: l.law }; if (l._k == null) l._k = DOCV.push(l.pdf) - 1; return l._k; }
   // En la tarjeta, solo abrir el documento y su conversación (pedido del dueño, 26 dic. 2026): descargar, el original y la
   // ficha en SUTRA están en el visor del PDF. Sin PDF guardado, la tarjeta deja el enlace oficial.
   function lawBtns(l) {
     var k = lawDoc(l); if (l.pdf) l.pdf.ficha = l.ficha;
-    return (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewLaw")) + '</button>' : '') + (k < 0 && l.ficha ? '<a class="btn sm" href="' + esc(l.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (l.id && window.BateyConversaciones ? '<button type="button" class="btn sm" data-btlaw="' + l.id + '">' + esc(tt("lawsTalk")) + '</button>' : '');
+    return (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewLaw")) + '</button>' : '') + (k < 0 && l.ficha ? '<a class="btn sm" href="' + esc(l.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (l.id ? TALK.btn("law", l.id) : '');
   }
   // Autores y coautores de una ley según SUTRA (pestaña «Autores» de la ficha de la medida).
   // AUT.slot(code) deja el lugar; AUT.fill(raíz) lo llena al abrir la ley. Cada senador y cada
@@ -655,7 +659,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     var k = eoDoc(x);
     return (k >= 0 ? '<button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("govViewEO")) + '</button>' : '') +
       (k < 0 && x.original ? '<a class="btn sm" href="' + esc(x.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a>' : '') +
-      (window.BateyConversaciones ? '<button type="button" class="btn sm" data-btorder="' + x.id + '">' + esc(tt("lawsTalk")) + '</button>' : '');
+      TALK.btn("order", x.id);
   }
   //@incluir pantallas/ejecutivo.js
   var GTH = { res: "", eje: "ejecutivo", sen: "senado", cam: "camara", alc: "alcaldias", ley: "leyes" };
@@ -961,6 +965,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   var TABS = { gov: "#gobierno", eco: "#estructura", batey: "#batey", user: "#cuenta" };
   function setTab(t, push) {
     if (!TABS[t]) t = "gov";
+    if (t !== "batey" && document.body.getAttribute("data-tab") === "batey") TALK.refresh(); // quizá se comentó algo
     document.body.setAttribute("data-tab", t);
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     if (push !== false) { try { history.replaceState(null, "", t === "gov" ? govHash() : TABS[t]); } catch (x) {} window.scrollTo(0, 0); }

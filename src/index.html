@@ -611,10 +611,10 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   // AUT.slot(code) deja el lugar; AUT.fill(raíz) lo llena al abrir la ley. Cada senador y cada
   // representante lleva a su ficha; las delegaciones de partido se muestran sin enlace.
   var AUT = (function () {
-    Object.assign(UI.es, { auH: "Autoría", auMain: "Presentada por", auCo: "Coautores ({n})", auLoading: "Cargando los autores…", auFail: "No se pudieron cargar los autores; están en la ficha de la medida en SUTRA.",
+    Object.assign(UI.es, { auH: "Autoría", auMain: "Presentada por", auCoH: "Coautores", auCoNone: "Sin coautores", auLoading: "Cargando los autores…", auFail: "No se pudieron cargar los autores; están en la ficha de la medida en SUTRA.",
       auNone: "SUTRA no lista autores para esta medida.", auAdm: "Medida de administración {c}: la propuso la Rama Ejecutiva, según SUTRA.", auSen: "Senado", auHouse: "Cámara",
       auGroup: "Miembros del {p}", auGroupS: "Delegación en el Senado", auGroupH: "Delegación en la Cámara", auSrc: "Fuente: pestaña «Autores» de la medida en SUTRA", auOpen: "Ver la ficha de {n}" });
-    Object.assign(UI.en, { auH: "Authorship", auMain: "Filed by", auCo: "Co-authors ({n})", auLoading: "Loading the authors…", auFail: "The authors could not be loaded; they are in the bill's SUTRA record.",
+    Object.assign(UI.en, { auH: "Authorship", auMain: "Filed by", auCoH: "Co-authors", auCoNone: "No co-authors", auLoading: "Loading the authors…", auFail: "The authors could not be loaded; they are in the bill's SUTRA record.",
       auNone: "SUTRA lists no authors for this bill.", auAdm: "Administration bill {c}: proposed by the Executive Branch, according to SUTRA.", auSen: "Senate", auHouse: "House",
       auGroup: "{p} members", auGroupS: "Senate delegation", auGroupH: "House delegation", auSrc: "Source: the bill's “Autores” tab in SUTRA", auOpen: "Open {n}'s profile" });
     function slot(code) { return '<div class="lau" data-au="' + esc(code) + '"><h4>' + esc(tt("auH")) + '</h4><p class="note">' + esc(tt("auLoading")) + '</p></div>'; }
@@ -626,15 +626,19 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       var who = m ? '<button type="button" class="lnk lvleg" data-auleg data-auch="' + esc(a.chamber) + '" data-name="' + esc(m.name) + '" title="' + esc(tt("auOpen", { n: m.name })) + '">' + esc(name) + '</button>' : '<b>' + esc(name) + '</b>';
       return '<li><i class="sw" style="background:' + pcol(party) + '"></i><span>' + esc(party) + '</span><span class="aun">' + who + (where ? '<small>' + esc(where) + '</small>' : '') + '</span></li>';
     }
+    // Autoría y Coautores de toda ley salen igual: la fuente es el ⓘ junto al título y Coautores es siempre una fila
+    // (gris y sin flecha si no hay), así cada ley abierta tiene la misma forma.
     function html(r) {
-      if (!r || !r.list.length) return '<h4>' + esc(tt("auH")) + '</h4><p class="note">' + esc(tt("auNone")) + '</p>';
-      var main = r.list.filter(function (a) { return a.role === "author"; }), co = r.list.filter(function (a) { return a.role !== "author"; });
-      var s = '<h4>' + esc(tt("auH")) + '</h4>';
-      if (r.admin) s += '<p class="note auadm">' + esc(tt("auAdm", { c: r.admin })) + '</p>';
+      var list = r && r.list || [], src = r && r.source, id = src && citaId(src);
+      var main = list.filter(function (a) { return a.role === "author"; }), co = list.filter(function (a) { return a.role !== "author"; });
+      var s = '<div class="ltop"><h4>' + esc(tt("auH")) + (src ? srcIa('data-fuo="' + id + '" data-fuu="' + esc(src) + '"', tt("auSrc")) : '') + '</h4>';
+      if (!list.length) s += '<p class="note">' + esc(tt("auNone")) + '</p>';
       if (main.length) s += '<p class="aul">' + esc(tt("auMain")) + '</p><ul class="lvn aulst">' + main.map(li).join("") + '</ul>';
-      if (co.length) s += '<details class="vgrp"><summary>' + esc(tt("auCo", { n: co.length })) + '</summary><ul class="lvn aulst">' + co.map(li).join("") + '</ul></details>';
-      if (r.source) s += '<p class="note">' + fuA(r.source, esc(tt("auSrc"))) + '</p>';
-      return s;
+      if (r && r.admin) s += '<p class="note auadm">' + esc(tt("auAdm", { c: r.admin })) + '</p>';
+      s += '</div><div class="ltr">';
+      if (co.length) s += '<details class="vgrp"><summary>' + esc(tt("auCoH")) + ' <b>' + co.length + '</b></summary><ul class="lvn aulst">' + co.map(li).join("") + '</ul></details>';
+      else s += '<p class="vgrp0">' + esc(tt("auCoNone")) + '</p>';
+      return s + '</div>';
     }
     function fill(root) {
       (root || document).querySelectorAll(".lau[data-au]:not([data-done])").forEach(function (el) {

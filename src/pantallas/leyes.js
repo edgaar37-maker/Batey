@@ -124,12 +124,11 @@
       var es = lang === "es", M = D.members[r.chamber + "-2025"], party = {}, g = { y: [], n: [], a: [], x: [] };
       (M ? M.members : []).forEach(function (m) { party[m.name] = m.party; });
       Object.keys(r.votes).sort(function (a, b) { return a.localeCompare(b, "es"); }).forEach(function (name) { var who = party[name] ? null : legOf(r.chamber, name); g[r.votes[name]].push({ name: name, party: party[name] || (who && who.party) || "\u2014" }); });
-      var s = '<div class="lvote"><p class="lvh"><b>' + esc(tt(r.chamber === "senate" ? "lawsVSen" : "lawsVHouse")) + '</b> · ' + esc(fmtDate(r.date)) + (r.outcome === "failed" ? ' · ' + esc(tt("lawsVFailed")) : '') + '</p>';
+      var s = '<div class="lvote"><p class="lvh"><b>' + esc(tt(r.chamber === "senate" ? "lawsVSen" : "lawsVHouse")) + '</b> · ' + esc(fmtDate(r.date)) + (r.outcome === "failed" ? ' · ' + esc(tt("lawsVFailed")) : '') + (r.doc ? srcIa('data-docv="' + (DOCV.push(r.doc) - 1) + '"', tt("lawsVPdf")) : '') + '</p>';
       if (r.count.y == null) s += '<p class="note">' + esc(tt("lawsVNoTot")) + '</p>'; else s += vtBar(r.count);
       if (r.n) s += '<div class="vgrps">' + ["y", "n", "a", "x"].map(function (k) { return g[k].length ? names(k, tt("vt_" + k), g[k], r.chamber) : ""; }).join("") + '</div>';
       else if (r.count.y != null) s += '<p class="note">' + esc(tt("lawsVNoInd")) + '</p>';
       var nota = es ? r.note_es : r.note_en; if (nota) s += '<p class="note">' + esc(nota) + '</p>';
-      if (r.doc) { var k = DOCV.push(r.doc) - 1; s += '<p class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("lawsVPdf")) + '</button>' + '</p>'; }
       return s + '</div>';
     }
     function localVotes(l) {
@@ -144,14 +143,22 @@
       root.querySelectorAll(".lvs[data-li]:not([data-done])").forEach(function (el) {
         var l = lawOf(el); el.setAttribute("data-done", "");
         if (!l || !BateySupabase.votes) { el.innerHTML = localVotes(l); return; }
-        BateySupabase.votes(l.code).then(function (rows) { el.innerHTML = rows.length ? rows.map(rcHtml).join("") : localVotes(l); }, function () { el.innerHTML = localVotes(l); });
+        BateySupabase.votes(l.code).then(function (rows) { el.innerHTML = rows.length ? rows.map(rcHtml).join("") : localVotes(l); votSum(el, rows); }, function () { el.innerHTML = localVotes(l); });
       });
     }
+    // Resumen en la fila «Votaciones», sin abrirla: a favor y en contra en cada cuerpo
+    function votSum(el, rows) {
+      var o = el.parentNode.querySelector(".lvsum"); if (!o) return;
+      o.innerHTML = ["senate", "house"].map(function (ch) {
+        var r = rows.filter(function (x) { return x.chamber === ch && x.count.y != null; }).pop();
+        return r ? '<span>' + esc(tt(ch === "senate" ? "lawsVSen" : "lawsVHouse")) + ' <b>' + r.count.y + '–' + (r.count.n || 0) + '</b></span>' : '';
+      }).join("");
+    }
     function body(l, i) {
-      var s = '<small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
+      var s = '<div class="ltop"><small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p></div>';
       if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
       s += AUT.slot(l.code);
-      s += '<h4>' + esc(tt("lawsVotes")) + '</h4><div class="lvs" data-li="' + i + '"><p class="note">' + esc(tt("lawsVLoading")) + '</p></div>';
+      s += '<div class="ltr last"><details class="vgrp lvd"><summary>' + esc(tt("lawsVotes")) + '<span class="lvsum"></span></summary><div class="lvs" data-li="' + i + '"><p class="note">' + esc(tt("lawsVLoading")) + '</p></div></details></div>';
       return s;
     }
     function render() {

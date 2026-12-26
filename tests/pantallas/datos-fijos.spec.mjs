@@ -140,6 +140,32 @@ test.describe("Leyes", () => {
     await expect(votos.nth(1)).toContainText("52 legisladores");
   });
 
+  test("Conversación de una ley: el globo sale siempre y el número solo si hay comentarios", async ({ page, errores }) => {
+    const id = (ley) => leyesFijas().find((l) => l.law_number === ley).id;
+    let comentarios = 3;
+    await page.route(/\/rest\/v1\/topic_feed\?/, (r) => r.fulfill({ json: [{ id: 1, comments: comentarios }, { id: 2, comments: 1 }] }));
+    await page.route(/\/rest\/v1\/topic_links\?/, (r) => r.fulfill({ json: [1, 2, 9].map((t) => ({ topic_id: t, measure_id: id("2-2025"), order_id: null })) }));
+    await abrir(page, "#gobierno/leyes");
+    const globo = (ley) => page.locator(`#lawList [data-btlaw="${id(ley)}"]`);
+    // Dos temas la citan (3 + 1 comentarios); el tercero no tiene ninguno visible
+    await page.fill("#lawQ", "2-2025");
+    await page.locator("#lawList details[data-li] summary").first().click();
+    await expect(globo("2-2025").locator("svg")).toBeVisible();
+    await expect(globo("2-2025")).toHaveText("4");
+    await expect(globo("2-2025")).toHaveAccessibleName("Conversaciones en El Batey: 4 comentarios");
+    // Al volver de El Batey el número se pone al día
+    comentarios = 4;
+    await globo("2-2025").click();
+    await expect(page.locator("body")).toHaveAttribute("data-tab", "batey");
+    await page.locator('.tabbar [data-tab="gov"]').click();
+    await expect(globo("2-2025")).toHaveText("5");
+    await page.fill("#lawQ", "3-2025");
+    await page.locator("#lawList details[data-li] summary").first().click();
+    await expect(globo("3-2025").locator("svg")).toBeVisible();
+    await expect(globo("3-2025")).toHaveText("");
+    await expect(globo("3-2025")).toHaveAccessibleName("Conversaciones en El Batey");
+  });
+
   test("Visor de la ley (PDF.js)", async ({ page, errores }) => {
     await abrir(page, "#gobierno/leyes");
     await page.fill("#lawQ", "2-2025");

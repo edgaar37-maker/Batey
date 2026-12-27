@@ -20,7 +20,16 @@ test.describe("Leyes", () => {
     // Tres votaciones finales (Cámara, Senado, Cámara), con los nombres de cada voto
     await expect(ley.locator(".lvote")).toHaveCount(3);
     await expect(ley.locator(".lvote").nth(1)).toContainText("Senado");
+    // «Votaciones» es su propio desplegable, como Coautores: cerrado muestra el resultado; el PDF va en el ⓘ de cada fecha
+    await expect(ley.locator(".lvote").first()).toBeHidden();
+    await expect(ley.locator(".lvsum")).toContainText("Senado");
+    await ley.locator(".lvd > summary").click();
+    await expect(ley.locator(".lvsum")).toBeHidden();
     await expect(ley.locator(".lvote .vgrp").first()).toBeVisible();
+    await expect(ley.locator(".lvote .lvh .srci[data-docv]")).toHaveCount(3);
+    await expect(ley.locator(".lvote .docb")).toHaveCount(0);
+    await expect(ley.locator(".lau .ltr")).toHaveCount(1);
+    await expect(ley).not.toContainText("Presentada por");
   });
 
   test("Las leyes de la gobernadora en Gobernación van como en Leyes: nombre a la vista, el resto al abrirla", async ({ page, errores }) => {
@@ -31,6 +40,9 @@ test.describe("Leyes", () => {
     await expect(ley.locator(".docb")).toBeHidden();
     await ley.locator("summary").first().click();
     await expect(ley.locator(".docb").first()).toBeVisible();
+    // Abierta es igual que en Leyes: autoría y votaciones
+    await ley.locator(".lvd > summary").click();
+    await expect(ley.locator(".lvote")).toHaveCount(2);
   });
 
   test("Órdenes de la gobernadora en Gobernación: sin título ni párrafo, la fuente en el ⓘ del total y las que no tienen estatus aparte", async ({ page, errores }) => {
@@ -88,7 +100,7 @@ test.describe("Leyes", () => {
     await expect(lista.locator(".lnm")).toHaveText("Dia de la Mujer en la Aviación");
     await lista.locator("details[data-li] summary").click();
     // Los botones de la propia ley; cada votación trae los suyos y llega después
-    await expect(lista.locator(".lbody > .docb")).toBeVisible();
+    await expect(lista.locator(".lbody > .ltop > .docb")).toBeVisible();
     await expect(lista.locator(".lcla")).toHaveCount(0);
     await cl.locator("#lclN").selectOption("");
     await expect(lista.locator("details[data-li]")).toHaveCount(3);
@@ -280,6 +292,7 @@ test.describe("Lo más reciente", () => {
     await page.locator('[data-gtab="ley"]').click();
     await page.locator('[data-gtab="res"]').click();
     await expect(una("ley").locator(".lvote")).toHaveCount(3);
+    await una("ley").locator(".lvd > summary").click();
     await una("ley").locator(".lvote .vgrp summary").first().click();
     await una("ley").locator("[data-lawleg]").first().click();
     await expect(page.locator(".sen:not([hidden])")).toBeVisible();

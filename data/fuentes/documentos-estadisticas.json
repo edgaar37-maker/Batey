@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-26",
+ "consultado": "2026-12-27",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -58655,6 +58655,16 @@
    "bytes": 1836183
   },
   {
+   "producto": "produccion-y-consumo-de-energia-electrica",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b23f47b57821eb4957f22c5_aee-meta-ultimo (1).xlsx",
+   "archivo": "aee-meta-ultimo (1).xlsx",
+   "ruta": "estadisticas/produccion-y-consumo-de-energia-electrica/aee-meta-ultimo-1-.xlsx",
+   "sha256": "8065bb1881539ec6bb1cb272a15d281c4b82fd9ddffbf80cfffd37a261bb31f3",
+   "bytes": 326784
+  },
+  {
    "producto": "produccion-y-ventas-de-cemento",
    "fecha": null,
    "tipo": "estadistica",
@@ -60166,7 +60176,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2010-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980db817810a0ae34354c5b_BLS-LAUS 2010.zip",
    "archivo": "BLS-LAUS 2010.zip",
@@ -60176,7 +60186,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2011-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980dc4da12034317d5d2e76_BLS-LAUS-2011.zip",
    "archivo": "BLS-LAUS-2011.zip",
@@ -60186,7 +60196,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2012-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980dfe9b9290608bd6bf1d8_BLS-LAUS-2012.zip",
    "archivo": "BLS-LAUS-2012.zip",
@@ -60196,7 +60206,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2013-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e1b60d9d30fae3b9e645_BLS-LAUS-2013.zip",
    "archivo": "BLS-LAUS-2013.zip",
@@ -60206,7 +60216,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2014-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e20a6cfe76f595494488_BLS-LAUS-2014.zip",
    "archivo": "BLS-LAUS-2014.zip",
@@ -60216,7 +60226,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2015-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e2668cfbbc35e1e933c2_BLS-LAUS-2015.zip",
    "archivo": "BLS-LAUS-2015.zip",
@@ -60226,7 +60236,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2016-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e3007866cd8b5aa86061_BLS-LAUS-2016.zip",
    "archivo": "BLS-LAUS-2016.zip",
@@ -60236,7 +60246,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2017-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e3238b2a0782a3fbaed5_BLS-LAUS-2017.zip",
    "archivo": "BLS-LAUS-2017.zip",
@@ -60246,7 +60256,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2018-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e35cf5f5e512afa4248d_BLS-LAUS-2018.zip",
    "archivo": "BLS-LAUS-2018.zip",
@@ -60256,7 +60266,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2019-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e3fed1bf4cc8f377c924_BLS-LAUS-2019.zip",
    "archivo": "BLS-LAUS-2019.zip",
@@ -60266,7 +60276,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2020-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e423bbb5ff547c50b728_BLS-LAUS-2020.zip",
    "archivo": "BLS-LAUS-2020.zip",
@@ -60276,7 +60286,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-12-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fd66454b847644200e42_BLS-LAUS-2021-12.pdf",
    "archivo": "BLS-LAUS-2021-12.pdf",
@@ -60286,7 +60296,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981efe992ba5b819f8c8fa9_BLS-LAUS-2022-01.pdf",
    "archivo": "BLS-LAUS-2022-01.pdf",
@@ -60296,7 +60306,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-02-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f164243be1a776614479_BLS-LAUS-2022-02.pdf",
    "archivo": "BLS-LAUS-2022-02.pdf",
@@ -60306,7 +60316,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-03-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f235d5725e83d8372cbd_BLS-LAUS-2022-03.pdf",
    "archivo": "BLS-LAUS-2022-03.pdf",
@@ -60316,7 +60326,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-04-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f339448e984f21e64095_BLS-LAUS-2022-04.pdf",
    "archivo": "BLS-LAUS-2022-04.pdf",
@@ -60326,7 +60336,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-05-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f429fda0f18fc36e0549_BLS-LAUS-2022-05.pdf",
    "archivo": "BLS-LAUS-2022-05.pdf",
@@ -60336,7 +60346,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-06-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f52d623e799a855b0b28_BLS-LAUS-2022-06.pdf",
    "archivo": "BLS-LAUS-2022-06.pdf",
@@ -60346,7 +60356,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-07-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f564697ba190140290b4_BLS-LAUS-2022-07.pdf",
    "archivo": "BLS-LAUS-2022-07.pdf",
@@ -60356,7 +60366,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-08-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f7221a8eca1c6eb48e59_BLS-LAUS-2022-08.pdf",
    "archivo": "BLS-LAUS-2022-08.pdf",
@@ -60366,7 +60376,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-09-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f77cf87d8a865095d9b4_BLS-LAUS-2022-09.pdf",
    "archivo": "BLS-LAUS-2022-09.pdf",
@@ -60376,7 +60386,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-10-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f7a56cbb12285939b52d_BLS-LAUS-2022-10.pdf",
    "archivo": "BLS-LAUS-2022-10.pdf",
@@ -60386,7 +60396,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-11-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f7f9aad4d95810f92e51_BLS-LAUS-2022-11.pdf",
    "archivo": "BLS-LAUS-2022-11.pdf",
@@ -60396,7 +60406,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2022-12-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f82ccd4751673aea3258_BLS-LAUS-2022-12.pdf",
    "archivo": "BLS-LAUS-2022-12.pdf",
@@ -60406,7 +60416,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fa356b90eba9daac3d45_BLS-LAUS-2023-01.pdf",
    "archivo": "BLS-LAUS-2023-01.pdf",
@@ -60416,7 +60426,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-02-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fa5eb6863212d6f18b17_BLS-LAUS-2023-02.pdf",
    "archivo": "BLS-LAUS-2023-02.pdf",
@@ -60426,7 +60436,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-03-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980faca5e270f3ba304d3fa_BLS-LAUS-2023-03.pdf",
    "archivo": "BLS-LAUS-2023-03.pdf",
@@ -60436,7 +60446,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-04-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fb038afd939a138fc999_BLS-LAUS-2023-04.pdf",
    "archivo": "BLS-LAUS-2023-04.pdf",
@@ -60446,7 +60456,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-05-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fb63923fe1bad912df51_BLS-LAUS-2023-05.pdf",
    "archivo": "BLS-LAUS-2023-05.pdf",
@@ -60456,7 +60466,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-06-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fbb9cd99aac48cf9152b_BLS-LAUS-2023-06.pdf",
    "archivo": "BLS-LAUS-2023-06.pdf",
@@ -60466,7 +60476,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-07-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fbf93d538b4edc7631b0_BLS-LAUS-2023-07.pdf",
    "archivo": "BLS-LAUS-2023-07.pdf",
@@ -60476,7 +60486,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-08-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fc62fc86bf4cafe38127_BLS-LAUS-2023-08.pdf",
    "archivo": "BLS-LAUS-2023-08.pdf",
@@ -60486,7 +60496,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-09-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fc8c314d86bd387ed863_BLS-LAUS-2023-09.pdf",
    "archivo": "BLS-LAUS-2023-09.pdf",
@@ -60496,7 +60506,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-10-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fdf58742795c073844d8_BLS-LAUS-2023-10.pdf",
    "archivo": "BLS-LAUS-2023-10.pdf",
@@ -60506,7 +60516,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-11-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fdaf3fab60975ab68820_BLS-LAUS-2023-11.pdf",
    "archivo": "BLS-LAUS-2023-11.pdf",
@@ -60516,7 +60526,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2023-12-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980fe4eb370b30705e70cc4_BLS-LAUS-2023-12.pdf",
    "archivo": "BLS-LAUS-2023-12.pdf",
@@ -60526,7 +60536,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-01-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f1fcf0dc87b52fbf3a11_BLS-LAUS-2024-01.pdf",
    "archivo": "BLS-LAUS-2024-01.pdf",
@@ -60536,7 +60546,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-01-02",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f27a7835b3510e35d728_BLS-LAUS-2024-02.pdf",
    "archivo": "BLS-LAUS-2024-02.pdf",
@@ -60546,7 +60556,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-03-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f30df162c53bdb83e998_BLS-LAUS-2024-03.pdf",
    "archivo": "BLS-LAUS-2024-03.pdf",
@@ -60556,7 +60566,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-04-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f384165e45f128d13ac2_BLS-LAUS-2024-04.pdf",
    "archivo": "BLS-LAUS-2024-04.pdf",
@@ -60566,7 +60576,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-05-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f409c0a8050e2985d0d5_BLS-LAUS-2024-05.pdf",
    "archivo": "BLS-LAUS-2024-05.pdf",
@@ -60576,7 +60586,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-07-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f496a6a9fe170d44d9f8_BLS-LAUS-2024-06.pdf",
    "archivo": "BLS-LAUS-2024-06.pdf",
@@ -60586,7 +60596,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-08-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f50542814520512d0af0_BLS-LAUS-2024-07.pdf",
    "archivo": "BLS-LAUS-2024-07.pdf",
@@ -60596,7 +60606,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-08-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f567c2e31a40d48f73de_BLS-LAUS-2024-08.pdf",
    "archivo": "BLS-LAUS-2024-08.pdf",
@@ -60606,7 +60616,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-09-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f55359452ff550c08450_BLS-LAUS-2024-09.pdf",
    "archivo": "BLS-LAUS-2024-09.pdf",
@@ -60616,7 +60626,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-10-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f5fe458b00fef6179b87_BLS-LAUS-2024-10.pdf",
    "archivo": "BLS-LAUS-2024-10.pdf",
@@ -60626,7 +60636,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-11-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f9833199160f7bd3a974_BLS-LAUS-2024-11.pdf",
    "archivo": "BLS-LAUS-2024-11.pdf",
@@ -60636,7 +60646,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2024-12-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980f9dc326f1b16f8d463e9_BLS-LAUS-2024-12.pdf",
    "archivo": "BLS-LAUS-2024-12.pdf",
@@ -60646,7 +60656,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-01-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e93b466064fcec7eb78e_BLS-LAUS-2025-01.pdf",
    "archivo": "BLS-LAUS-2025-01.pdf",
@@ -60656,7 +60666,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-02-28",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e96f2672244d03d22855_BLS-LAUS-2025-02.pdf",
    "archivo": "BLS-LAUS-2025-02.pdf",
@@ -60666,7 +60676,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-03-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980e9eea1a718bbe99b2aba_BLS-LAUS-2025-03.pdf",
    "archivo": "BLS-LAUS-2025-03.pdf",
@@ -60676,7 +60686,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-04-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980ea67db31284ae4f88fa1_BLS-LAUS-2025-04.pdf",
    "archivo": "BLS-LAUS-2025-04.pdf",
@@ -60686,7 +60696,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-05-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980ea2f0512f2577e5eba40_BLS-LAUS-2025-05.pdf",
    "archivo": "BLS-LAUS-2025-05.pdf",
@@ -60696,7 +60706,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-06-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980eae7f47131df105152cc_BLS-LAUS-2025-06.pdf",
    "archivo": "BLS-LAUS-2025-06.pdf",
@@ -60706,7 +60716,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-07-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980eb23b6863212d6ee44cc_BLS-LAUS-2025-07.pdf",
    "archivo": "BLS-LAUS-2025-07.pdf",
@@ -60716,7 +60726,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-08-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980eb6693c307cc2ff425a2_BLS-LAUS-2025-08.pdf",
    "archivo": "BLS-LAUS-2025-08.pdf",
@@ -60726,7 +60736,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-09-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980eb8f30c7d89ac306c5e4_BLS-LAUS-2025-09.pdf",
    "archivo": "BLS-LAUS-2025-09.pdf",
@@ -60736,7 +60746,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-11-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/697d11d2073cfaa738761eec_BLS-LAUS-2025-11.pdf",
    "archivo": "BLS-LAUS-2025-11.pdf",
@@ -60746,7 +60756,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2025-12-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/697d121d03a2456aa62a975a_BLS-LAUS-2025-12.pdf",
    "archivo": "BLS-LAUS-2025-12.pdf",
@@ -60756,7 +60766,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-01-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69d90d3ebde7dad50c1ad422_BLS-LAUS-2026-01.pdf",
    "archivo": "BLS-LAUS-2026-01.pdf",
@@ -60766,7 +60776,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-02-28",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69e92475b5fd73931bb1e217_BLS-LAUS-2026-02.pdf",
    "archivo": "BLS-LAUS-2026-02.pdf",
@@ -60776,7 +60786,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-03-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/69fb63db10cdaab6e2081464_BLS-LAUS-2026-03.pdf",
    "archivo": "BLS-LAUS-2026-03.pdf",
@@ -60786,7 +60796,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-04-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a107bede363835edac30ded_BLS-LAUS-2026-04.pdf",
    "archivo": "BLS-LAUS-2026-04.pdf",
@@ -60796,7 +60806,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-05-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a3a9982b0b2968ee1739cfa_BLS-LAUS-2026-05.pdf",
    "archivo": "BLS-LAUS-2026-05.pdf",
@@ -60806,7 +60816,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-06-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a68cbd354feca8b3acdf28e_BLS-LAUS-2026-06.pdf",
    "archivo": "BLS-LAUS-2026-06.pdf",
@@ -60816,7 +60826,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-07-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6a88a6734b544fad6830d5b1_BLS-LAUS-2026-07.pdf",
    "archivo": "BLS-LAUS-2026-07.pdf",
@@ -60826,7 +60836,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-08-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6aad4e297b411a234fcee094_BLS-LAUS-2026-08.pdf",
    "archivo": "BLS-LAUS-2026-08.pdf",
@@ -60836,7 +60846,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-09-30",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6ad7a38adc5a8aec605ec7bd_BLS-LAUS-2026-09.pdf",
    "archivo": "BLS-LAUS-2026-09.pdf",
@@ -60846,7 +60856,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2026-10-31",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b04928355669cd70766dec4_BLS-LAUS-2026-10.pdf",
    "archivo": "BLS-LAUS-2026-10.pdf",
@@ -60856,7 +60866,17 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-01-01",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b25768d1bbbd47ae0bc16e7_BLS-LAUS-2026-11.pdf",
+   "archivo": "BLS-LAUS-2026-11.pdf",
+   "ruta": "estadisticas/regional-and-state-employment-and-unemployment/bls-laus-2026-11.pdf",
+   "sha256": "68e7ea118bf76f33337992cca44be4f0f09daa2c2aaeff8140a82e7f39998aee",
+   "bytes": 2247182
+  },
+  {
+   "producto": "regional-and-state-employment-and-unemployment",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f9181b8b4934576baf15_BLS_LAUS_202101.pdf",
    "archivo": "BLS_LAUS_202101.pdf",
@@ -60866,7 +60886,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-02-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981f9523363de144fcad378_BLS_LAUS_202102.pdf",
    "archivo": "BLS_LAUS_202102.pdf",
@@ -60876,7 +60896,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-03-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fa29d8b8916216a5f293_BLS_LAUS_202103.pdf",
    "archivo": "BLS_LAUS_202103.pdf",
@@ -60886,7 +60906,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-04-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fa5b0d144cdfff3e4337_BLS_LAUS_202104.pdf",
    "archivo": "BLS_LAUS_202104.pdf",
@@ -60896,7 +60916,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-05-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fb9120b169931c224a95_BLS_LAUS_202105.pdf",
    "archivo": "BLS_LAUS_202105.pdf",
@@ -60906,7 +60926,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-06-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fbc834446899e3af0507_BLS_LAUS_202106.pdf",
    "archivo": "BLS_LAUS_202106.pdf",
@@ -60916,7 +60936,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-07-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fc79e16383137b732d45_BLS_LAUS_202107.pdf",
    "archivo": "BLS_LAUS_202107.pdf",
@@ -60926,7 +60946,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-08-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fca6097b458dabbab4d6_BLS_LAUS_202108.pdf",
    "archivo": "BLS_LAUS_202108.pdf",
@@ -60936,7 +60956,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-09-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fccce06191a119490b5d_BLS_LAUS_202109.pdf",
    "archivo": "BLS_LAUS_202109.pdf",
@@ -60946,7 +60966,7 @@
   },
   {
    "producto": "regional-and-state-employment-and-unemployment",
-   "fecha": "2021-11-01",
+   "fecha": null,
    "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6981fd42bc9ffb3059653ee2_BLS_LAUS_202111.pdf",
    "archivo": "BLS_LAUS_202111.pdf",

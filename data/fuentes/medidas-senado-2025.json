@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-24T11:06:02Z",
+ "consultado": "2026-12-27T17:00:22Z",
  "nota": "Cada medida en la que un senador del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "senadores": [
   {
@@ -61814,10 +61814,10 @@
    "radicada": "2026-01-09",
    "titulo": "Para ordenar a las comisiones de Educación, Arte y Cultura; y Seguridad Pública y Asuntos del Veterano del Senado de Puerto Rico a realizar una investigación exhaustiva sobre el establecimiento, implementación y manejo de los protocolos de seguridad por parte del Departamento de Educación de Puerto Rico en las escuelas públicas de la Isla, al amparo de la Ley Núm. 85-2018, según enmendada, conocida como “Ley de Reforma Educativa de Puerto Rico”.",
    "administracion": null,
-   "eventos": 12,
+   "eventos": 13,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-05-07"
+    "evento": "Texto de Aprobación Final en Senado",
+    "fecha": "2026-11-16"
    },
    "etapa": "aprobada_senado",
    "etapa_fecha": "2026-05-07",
@@ -83154,10 +83154,10 @@
    "radicada": "2025-08-12",
    "titulo": "Para ordenar a la Comisión de Turismo, Recursos Naturales y Ambientales del Senado de Puerto Rico a realizar una investigación exhaustiva en torno a la asignación de 36.3 millones de dólares de la Agencia Federal para el Manejo de Emergencias (FEMA) al Municipio de Arecibo para la construcción de dos rompeolas en la zona costera de la Avenida Atlántico, evaluar el estado de ejecución del proyecto y las gestiones municipales para asegurar la utilización efectiva de los recursos antes de su fecha de expiración; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 12,
+   "eventos": 14,
    "ultimo_evento": {
     "evento": "Texto de Aprobación Final en Senado",
-    "fecha": "2025-10-09"
+    "fecha": "2026-11-17"
    },
    "etapa": "aprobada_senado",
    "etapa_fecha": "2025-08-18",

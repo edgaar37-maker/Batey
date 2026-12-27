@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-26T10:50:16Z",
+ "consultado": "2026-12-27T17:01:00Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -12856,10 +12856,10 @@
    "radicada": "2026-10-06",
    "titulo": "Para ordenar a la Comisión de Salud de la Cámara de Representantes de Puerto Rico realizar una investigación sobre el riesgo de cierre o reducción sustancial de servicios de prácticas de medicina primaria por el retiro de médicos o la ausencia de sucesores; evaluar sus efectos sobre el acceso y la continuidad del cuidado de los pacientes, los factores que dificultan la continuidad de las prácticas médicas y la incorporación de médicos sucesores, y las alternativas para preservar dichas prácticas; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 6,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-10-08"
+    "evento": "Remitido a Comisión de Calendarios y Reglas Especiales de Debate de la Cámara",
+    "fecha": "2026-12-10"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-08",
@@ -13804,10 +13804,10 @@
    "radicada": "2026-09-30",
    "titulo": "Para añadir los nuevos incisos (bb), (cc), (dd) y (ee) al Artículo 3; añadir un nuevo Artículo 5- A, renumerar el actual Artículo 5-A como Artículo 5-B, enmendar los Artículos 9 y 11 de la Ley Núm. 173 de 12 de agosto de 1988, según enmendada, mejor conocida como la “Ley de la Junta Examinadora de Ingenieros, Arquitectos, Agrimensores y Arquitectos Paisajistas de Puerto Rico”; a fin de establecer todo lo relacionado respecto a los exámenes profesionales y fundamentales, estatal y nacional; disponer un método alterno de cualificación para la obtención de la licencia a los agrimensores en Puerto Rico; disponer deberes y responsabilidades de la Junta Examinadora de Ingenieros y Agrimensores; establecer cláusula transitoria; y para otros fines relacionados. Por Petición:",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-10-05"
+    "evento": "Vista Pública: Salón de Audiencias #1",
+    "fecha": "2026-12-09"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-05",

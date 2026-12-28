@@ -253,7 +253,7 @@
   function odStage(p) {
     var s = '';
     if (!p.length) {
-      s += '<p class="odhint">' + esc(tt("odHint")) + '</p><div class="odtree"><div class="odrootn">' + esc(tt("odRoot")) + '</div><div class="odbrs">';
+      s += '<div class="odtree"><div class="odrootn">' + esc(tt("odRoot")) + '</div><div class="odbrs">';
       OD_BR.forEach(function (br) {
         s += '<button type="button" class="odbr c-' + OD_CAT[br] + '" data-odgo="' + br + '" data-odk="' + br + '"><span class="odbt">' + esc(tt("odBr_" + br)) + '</span></button>';
       });

@@ -154,7 +154,7 @@
       setBox.innerHTML = '<div class="ucard"><h3>' + esc(tt("usrAcct")) + '</h3>' + acct + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrLang")) + '</h3>' + seg("ulang", [["es", "Español"], ["en", "English"]], lang) + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrTheme")) + '</h3><p>' + esc(tt("usrThemeP")) + '</p>' + seg("utema", [["system", tt("usrThemeSys")], ["light", tt("usrThemeLight")], ["dark", tt("usrThemeDark")]], get("pr-tema") || "system") + '</div>' +
-        '<div class="ucard"><h3>' + esc(tt("usrStart")) + '</h3><p>' + esc(tt("usrStartP")) + '</p>' + seg("ustart", [["gov", tt("tabGov")], ["eco", tt("tabEco")], ["batey", tt("tabBatey")]], start) + '</div>' +
+        '<div class="ucard"><h3>' + esc(tt("usrStart")) + '</h3><p>' + esc(tt("usrStartP")) + '</p>' + seg("ustart", [["gov", tt("tabGov")], ["eco", tt("tabEco")], ["econ", tt("tabEcon")], ["batey", tt("tabBatey")]], start) + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrAbout")) + '</h3><ul><li>' + esc(tt("usrAbout1")) + '</li><li>' + esc(tt("usrAbout2")) + '</li><li>' + esc(tt("usrAbout3")) + '</li></ul></div>' +
         '<div class="usave" hidden><p class="usmsg" role="status" aria-live="polite"></p><div class="urow"><button type="button" class="btn" data-udiscard>' + esc(tt("usrDiscard")) + '</button><button type="button" class="btn primary" data-usave>' + esc(tt("usrSave")) + '</button></div></div>';
       if (focus) { var f = box.querySelector("#" + focus); if (f) f.focus(); }

@@ -89,6 +89,10 @@ test.describe("Pestañas", () => {
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="ley"]').click();
     await expect(page.locator("#lawentry")).toBeVisible();
+    // El título va pegado a las pestañas, sin antetítulo ni descripción (pedido del dueño, 28 dic. 2026)
+    await expect(page.locator("#lawentry .eyebrow")).toHaveCount(0);
+    const tabs = await page.locator(".gtabs").boundingBox(), titulo = await page.locator("#lawentry h3").boundingBox();
+    expect(titulo.y - (tabs.y + tabs.height)).toBeLessThan(32);
     // Reglamentos y auditorías ya no van en Gobierno (decidido por el dueño, 10 dic. 2026): viven en el repertorio
     await expect(page.locator("#regentry")).toBeHidden();
     await expect(page.locator("#audentry")).toBeHidden();

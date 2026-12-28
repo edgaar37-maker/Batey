@@ -28,7 +28,10 @@ body[data-tab="gov"] .gterm { display: block; }
 /* Leyes solo en su pestaña */
 body:not([data-gpane="ley"]) #lawentry { display: none !important; }
 /* Leyes sin recuadro (pedido del dueño, 22 dic. 2026), como Senado, Cámara y Alcaldías */
-#lawentry.ecoentry { background: none; border: 0; border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+#lawentry.ecoentry { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+/* El título va pegado a las pestañas, sin espacio en blanco, antetítulo ni descripción (pedido del dueño, 28 dic. 2026) */
+#lawentry.lawentry { margin-top: -14px; row-gap: 12px; }
+#lawentry h3 { margin: 0; }
 /* Contenido de cada pestaña: el hemiciclo sin el botón grande; abajo, enlaces sencillos */
 .gtpane .hxbtn { background: none; color: var(--ink); padding: 0; box-shadow: none; font: 500 20px/1.2 var(--f-serif); letter-spacing: 0; text-transform: none; }
 .gtpane .hxbtn:hover { background: none; color: var(--link); transform: none; }

@@ -1,7 +1,7 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: página de cada legislador (/legisladores/M-<n>) y ficha de cada medida (/medidas/<id>)",
  "cuatrienio": "2025-2028",
- "consultado": "2026-12-27T17:01:00Z",
+ "consultado": "2026-12-28T20:52:25Z",
  "nota": "Cada medida en la que un representante del cuatrienio figura como autor o coautor según su página en SUTRA. «etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador (enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. «ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
  "representantes": [
   {
@@ -12192,10 +12192,10 @@
    "radicada": "2026-10-08",
    "titulo": "Para ordenar a la Comisión de la Región Sur de la Cámara de Representantes de Puerto Rico, realizar una investigación sobre las condiciones y el mantenimiento de infraestructura; proyectos de recuperación para los sistemas, incluyendo evaluaciones y acciones ejecutadas, en curso o planificadas, por la Autoridad de Acueductos y Alcantarillados dirigidas a atender los problemas relacionados con el servicio de agua potable en diversas comunidades del Municipio de Cayey, incluyendo los barrios de La Lapa, Sumido, Cercadillo, Pasto Viejo, Culebra Alto, Culebra Bajo, Pedro Ávila y Quebrada Arriba, así como la calidad de servicio brindado; examinar las causas de la persistencia de interrupciones, baja presión, intermitencia y roturas frecuentes de tuberías que continúan afectando a los residentes; requerir información sobre el número aproximado de salideros reportados y atendidos en dichas áreas; y para otros fines relacionados.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2026-10-13"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2026-12-29"
    },
    "etapa": "comision",
    "etapa_fecha": "2026-10-13",
@@ -77553,10 +77553,10 @@
    "radicada": "2025-05-29",
    "titulo": "Para ordenar a la Comisión de Adultos Mayores y Bienestar Social de la Cámara de Representantes de Puerto Rico realizar una investigación sobre el cumplimiento de la Ley 158-2015, según enmendada, conocida como “Ley de la Defensoría de las Personas con Impedimentos del Estado Libre Asociado de Puerto Rico”, en lo que concierne al proceso de nombramiento de las personas que han integrado el “Consejo Directivo para la Defensa de las Personas con Impedimentos” durante los últimos diez (10) años; así como la legitimidad de las acciones tomadas por ese organismo, en caso de que se identifique que alguno o varios de sus integrantes ocupan o han ocupado el cargo de forma ilícita.",
    "administracion": null,
-   "eventos": 3,
+   "eventos": 4,
    "ultimo_evento": {
-    "evento": "Referido a Comisión(es)",
-    "fecha": "2025-05-29"
+    "evento": "Reunión Ejecutiva: Oficina de la Comisión",
+    "fecha": "2027-01-03"
    },
    "etapa": "comision",
    "etapa_fecha": "2025-05-29",

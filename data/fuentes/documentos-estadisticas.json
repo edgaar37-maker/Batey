@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-27",
+ "consultado": "2026-12-28",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -16928,11 +16928,61 @@
    "producto": "gross-domestic-product-for-puerto-rico---2023",
    "fecha": null,
    "tipo": "estadistica",
-   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/695428f123daa6daaa1e02cc_Gross_Domestic_Product_for_Puerto_Rico-2023.zip",
-   "archivo": "Gross_Domestic_Product_for_Puerto_Rico-2023.zip",
-   "ruta": "estadisticas/gross-domestic-product-for-puerto-rico---2023/gross_domestic_product_for_puerto_rico-2023.zip",
-   "sha256": "ebd83d897e5a0441b7441ed2952b6ec1028ee70ee85fd8d95f24296832a2a15e",
-   "bytes": 289341
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2ac110e6f1d5394e26c984_Exports and imports of goods and services.zip",
+   "archivo": "Exports and imports of goods and services.zip",
+   "ruta": "estadisticas/gross-domestic-product-for-puerto-rico---2023/exports-and-imports-of-goods-and-services.zip",
+   "sha256": "76f428f658d6611906b5ecde3e92d2ea52498821c9af5bdaf2659aa568d96c40",
+   "bytes": 7202
+  },
+  {
+   "producto": "gross-domestic-product-for-puerto-rico---2023",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2ac138ecc53ed792d20870_GDP.zip",
+   "archivo": "GDP.zip",
+   "ruta": "estadisticas/gross-domestic-product-for-puerto-rico---2023/gdp.zip",
+   "sha256": "a6794d4c972bb6eeb7d77e2ee13244308e75b69860080d6e03bb6e952be9977d",
+   "bytes": 6369
+  },
+  {
+   "producto": "gross-domestic-product-for-puerto-rico---2023",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2ac16bc2de8ee80156bdf8_Gross domestic investment.zip",
+   "archivo": "Gross domestic investment.zip",
+   "ruta": "estadisticas/gross-domestic-product-for-puerto-rico---2023/gross-domestic-investment.zip",
+   "sha256": "e11d1daf6285262b6f6d1a757946830ed2386dc81ef4543a0319511d449aabc4",
+   "bytes": 4003
+  },
+  {
+   "producto": "gross-domestic-product-for-puerto-rico---2023",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2ac188d59ded7eb429cdec_PCE.zip",
+   "archivo": "PCE.zip",
+   "ruta": "estadisticas/gross-domestic-product-for-puerto-rico---2023/pce.zip",
+   "sha256": "704e90a09974e34c6a503aec54a6ccd661fc13c4b1ee650d9bb77c1c8797eaf7",
+   "bytes": 4960
+  },
+  {
+   "producto": "gross-domestic-product-for-puerto-rico---2023",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2ac221811096b839ea83e4_prgdp0925 (1).pdf",
+   "archivo": "prgdp0925 (1).pdf",
+   "ruta": "estadisticas/gross-domestic-product-for-puerto-rico---2023/prgdp0925-1-.pdf",
+   "sha256": "08b67300d90a8166f3e6afd80c7450ad80fbe57fd7950fcdcf854c1833dd7d4c",
+   "bytes": 275476
+  },
+  {
+   "producto": "gross-domestic-product-for-puerto-rico---2023",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2ac1b640180325b2043f1b_Private fixed investment.zip",
+   "archivo": "Private fixed investment.zip",
+   "ruta": "estadisticas/gross-domestic-product-for-puerto-rico---2023/private-fixed-investment.zip",
+   "sha256": "3dbfe2fc64f52e40e52cfbaba0854109b37208e84c10fb81f6b9ed49dd1fa4d8",
+   "bytes": 3987
   },
   {
    "producto": "guia-de-estadisticas-internacionales---volumen-i",
@@ -17933,6 +17983,16 @@
    "ruta": "estadisticas/indice-de-actividad-economica-coincidente/pr-eai-report-2026-10.zip",
    "sha256": "496180221788076aca10bd5b4303dc1dfa1efe8c32cb574647dc907f19003a28",
    "bytes": 5998046
+  },
+  {
+   "producto": "indice-de-actividad-economica-coincidente",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b326733c3feffde4a1a763b_PR-EAI-Report-2026-11.zip",
+   "archivo": "PR-EAI-Report-2026-11.zip",
+   "ruta": "estadisticas/indice-de-actividad-economica-coincidente/pr-eai-report-2026-11.zip",
+   "sha256": "1e9e0617b22e5a02b8e01025bc2844a343544ae6c9bd9d13622855f8bfc5e894",
+   "bytes": 6092685
   },
   {
    "producto": "indice-de-bienestar-de-la-ninez-y-juventud-en-puerto-rico-indice-de-bienestar-municipal-2023",
@@ -48583,6 +48643,46 @@
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-23.pdf",
    "sha256": "601735e9fcee599c7493618a73e0d30ad69fa95e0162318b6556bea90e48aac3",
    "bytes": 171210
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b325b89ecd6dfff41d8ce2c_DACO-PrecioMayoristas-2026-12-24.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-24.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-24.pdf",
+   "sha256": "674a86ff519d85ef4e7f13eb51285c64eab997a41f2d9eb6396a8ee053240028",
+   "bytes": 171148
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b32668decd6dfff41da981f_DACO-PrecioMayoristas-2026-12-25.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-25.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-25.pdf",
+   "sha256": "2392d2530b199a3725e78af43f2a3b38b45e773db55f0b3a2153f7a03a472f12",
+   "bytes": 171158
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b3266a81e75b06f4f666224_DACO-PrecioMayoristas-2026-12-26.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-26.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-26.pdf",
+   "sha256": "2125291becb28f669582b2078d82b50574c1ea41edc543aa399ae13f5b8fed81",
+   "bytes": 171003
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b3266c2771ed18935202793_DACO-PrecioMayoristas-2026-12-28.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-28.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-28.pdf",
+   "sha256": "c3d0e18798143f45a14658dcc8d86c6658e54475d67ac7b2f6630461a737adef",
+   "bytes": 171198
   },
   {
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",

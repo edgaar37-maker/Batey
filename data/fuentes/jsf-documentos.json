@@ -3,9 +3,10 @@
  "url": "https://juntasupervision.pr.gov/documentos/",
  "url_en": "https://oversightboard.pr.gov/documents/",
  "api": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/",
- "consultado": "2026-12-28T18:30:31Z",
+ "consultado": "2026-12-28T20:59:36Z",
  "nota": "Cada documento que publica la Junta en su biblioteca (en español y en inglés), cada solicitud de cambio de presupuesto, cada contrato revisado y cada revisión de ley nueva, tal como los lista su servicio público. Títulos, categorías y estatus, literales.",
  "biblioteca": [
+  {"id": "18J34PClejEUmI0x8WvhFheuvLYkpn3K9", "fecha": "2026-12-26", "url": "https://drive.google.com/file/d/18J34PClejEUmI0x8WvhFheuvLYkpn3K9/view?usp=sharing", "titulo_es": "JSAF - Carta - P3A - Financiamiento para la transición de la fase final", "categoria_es": "Prensa y Correspondencia", "tipo_es": "Cartas", "titulo_en": "FOMB - Letter - P3A - Back-End Transition Funding", "categoria_en": "Press & Correspondence", "tipo_en": "Letters", "primera_vez": "2026-12-28"},
   {"id": "1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3", "fecha": "2026-12-23", "url": "https://drive.google.com/file/d/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3/view?usp=sharing", "titulo_es": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-059", "categoria_es": "Prensa y Correspondencia", "tipo_es": "Cartas", "primera_vez": "2026-12-24"},
   {"id": "1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z", "fecha": "2026-12-23", "url": "https://drive.google.com/file/d/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z/view?usp=sharing", "titulo_es": "JSAF - Carta - OATRH & OGP - Procedimiento para las revisiones y modificaciones del Plan Uniforme de Clasificación y Remuneración de la Gobierno Central", "categoria_es": "Prensa y Correspondencia", "tipo_es": "Cartas", "titulo_en": "FOMB - Letter - OATRH & OMB - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026", "categoria_en": "Press & Correspondence", "tipo_en": "Letters", "primera_vez": "2026-12-24"},
   {"id": "1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM", "fecha": "2026-12-23", "url": "https://drive.google.com/file/d/1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM/view?usp=sharing", "titulo_en": "FOMB - Letter - Governor - Executive Order 2026-059", "categoria_en": "Press & Correspondence", "tipo_en": "Letters", "primera_vez": "2026-12-24"},

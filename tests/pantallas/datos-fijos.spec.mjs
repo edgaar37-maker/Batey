@@ -83,6 +83,39 @@ test.describe("Leyes", () => {
     await expect(ley2).toHaveAttribute("open", "");
   });
 
+  test("La lista sigue el cuatrienio escogido arriba y dice cuándo no hay leyes", async ({ page, errores }) => {
+    // Una ley de la copia fija pasa al cuatrienio 2021–2025 (firmada el último día antes del cambio de gobierno)
+    const filas = leyesFijas();
+    filas.find((l) => l.law_number === "3-2025").signed_on = "2025-01-01";
+    await page.route(/supabase\.co\/rest\/v1\/measures\?.*law_number=not\.is\.null/, (r) => r.fulfill({ json: filas }));
+    await abrir(page, "#gobierno/leyes");
+    const titulo = page.locator("#lawentry h3"), leyes = page.locator("#lawList details[data-li]");
+    const escoger = async (y) => { await page.locator("#gterm [data-tdd]").click(); await page.locator(`.tchip[data-term="${y}"]`).click(); };
+    await expect(titulo).toHaveText("Leyes del cuatrienio 2025–2029");
+    await expect(leyes).toHaveCount(2);
+    await escoger("2021");
+    await expect(titulo).toHaveText("Leyes del cuatrienio 2021–2025");
+    await expect(leyes).toHaveCount(1);
+    await expect(leyes).toContainText("Ley 3-2025");
+    // Sin leyes en la app: se dice, sin buscador ni filtros, con un botón al cuatrienio más reciente que sí tiene
+    await escoger("2017");
+    await expect(titulo).toHaveText("Leyes del cuatrienio 2017–2021");
+    await expect(page.locator("#lawList")).toContainText("Las leyes del cuatrienio 2017–2021 todavía no están en la app.");
+    await expect(leyes).toHaveCount(0);
+    await expect(page.locator("#lawFind")).toBeHidden();
+    await expect(page.locator("#lawCl")).toBeHidden();
+    await page.locator("[data-lawterm]").click();
+    await expect(page.locator("#gterm [data-tdd]")).toContainText("2025–2029");
+    await expect(leyes).toHaveCount(2);
+    await expect(page.locator("#lawFind")).toBeVisible();
+    // Abrir una ley desde la búsqueda del encabezado pone el cuatrienio de esa ley
+    await escoger("2017");
+    await page.fill("#bqQ", "Ley 2-2025");
+    await page.locator("#bqP .bq-m").first().click();
+    await expect(page.locator("#gterm [data-tdd]")).toContainText("2025–2029");
+    await expect(page.locator("#lawList details[data-li][open]")).toContainText("Ley 2-2025");
+  });
+
   test("Clasificación: filtro por naturaleza, etiquetas y la regla visible", async ({ page, errores }) => {
     await abrir(page, "#gobierno/leyes");
     const cl = page.locator("#lawCl");

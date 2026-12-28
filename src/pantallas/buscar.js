@@ -236,13 +236,13 @@
       var m = document.querySelector("#elec .emap") || document.getElementById("elec"); if (m) m.scrollIntoView({ block: "start" });
     }
     function openLaw(l) {
-      setTab("gov"); govTab("ley");
+      setTab("gov"); govTab("ley"); LEYES.toTerm(l);
       var q = document.getElementById("lawQ"); if (!q) return;
       q.value = l.law; q.dispatchEvent(new Event("input", { bubbles: true }));
       var d = document.querySelector("#lawList details[data-li]"); if (d) d.open = true;
       (d || document.getElementById("lawentry")).scrollIntoView({ block: "start" });
     }
-    function allLaws() { setTab("gov"); govTab("ley"); var q = document.getElementById("lawQ"); if (!q) return; q.value = S.q.trim(); q.dispatchEvent(new Event("input", { bubbles: true })); document.getElementById("lawentry").scrollIntoView({ block: "start" }); }
+    function allLaws() { setTab("gov"); govTab("ley"); LEYES.toTerm(); var q = document.getElementById("lawQ"); if (!q) return; q.value = S.q.trim(); q.dispatchEvent(new Event("input", { bubbles: true })); document.getElementById("lawentry").scrollIntoView({ block: "start" }); }
     function pick(b) {
       var g = b.dataset.bq, x = S.view && S.view[g] && S.view[g][+b.dataset.bi]; if (!x) return;
       hide(); inp.blur();

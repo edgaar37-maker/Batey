@@ -96,8 +96,12 @@
 @media (max-width: 380px) { .odgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .odbr, .odgrp, .odgrow, .odgrow.on > * { transition: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 .olist { display: flex; flex-direction: column; gap: 8px; }
-.olbr { margin: 10px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.olbr:first-child { margin-top: 0; }
+.olist { gap: 12px; }
+.olbx { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border: 2px solid var(--olbd); border-radius: 14px; overflow: hidden; }
+.olbx > section { margin: 0 10px; }
+.olbx.c-gob { --olbg: #B7DDE8; --olbd: #3B7C8F; } .olbx.c-leg { --olbg: #E1AEAA; --olbd: #8E4A44; } .olbx.c-jud { --olbg: #D9B3FF; --olbd: #7444A8; }
+.olbr { margin: 0; padding: 10px 14px; font: 500 20px/1.2 var(--f-serif); color: #18212E; background: var(--olbg); border-bottom: 1px solid var(--olbd); }
+@media (max-width: 760px) { .olbx > section { margin: 0 8px; } .olbr { font-size: 18px; padding: 9px 12px; } }
 .olg2 { border: 1px solid var(--rule2); border-radius: 10px; background: var(--card); overflow: hidden; }
 .olgh { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; font-weight: 600; font-size: 15px; }
 .olgh small { color: var(--muted); font-weight: 500; font-size: 12.5px; background: var(--bg); border-radius: 999px; padding: 1px 8px; }

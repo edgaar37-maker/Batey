@@ -1,6 +1,6 @@
 {
  "fuente": "Foto del alcalde publicada en el sitio oficial de su municipio (lista revisada en data/fuentes/alcaldes-sitios.json)",
- "consultado": "2026-12-10",
+ "consultado": "2026-12-28",
  "nota": "Una fila por municipio. Una foto guardada no se reemplaza: si el sitio cambia de foto, se informa para revisarla.",
  "documentos": [
   {

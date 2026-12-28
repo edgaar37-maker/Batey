@@ -246,7 +246,7 @@
   // Barra de título del recuadro: la ruta desde la rama; cada parte anterior vuelve a su nivel.
   function odTrail(p) {
     var c = ['<button type="button" data-odgo="">' + esc(tt("odRootS")) + '</button>'].concat(p.map(function (k, i) {
-      return i === p.length - 1 ? '<h4 aria-current="location">' + esc(odTitle(k)) + '</h4>' : '<button type="button" data-odgo="' + esc(p.slice(0, i + 1).join("/")) + '">' + esc(odTitle(k)) + '</button>';
+      return i === p.length - 1 ? '<h4 aria-current="location">' + esc(odTitle(k)) + '</h4>' : '<button type="button" class="c-' + (orgNodes()[k] ? orgNodes()[k].cat : OD_CAT[k]) + '" data-odgo="' + esc(p.slice(0, i + 1).join("/")) + '">' + esc(odTitle(k)) + '</button>';
     }));
     return '<nav class="odcr" aria-label="' + esc(tt("odNav")) + '">' + c.join('<span class="odsep" aria-hidden="true">›</span>') + '</nav>';
   }

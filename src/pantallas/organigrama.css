@@ -8,14 +8,16 @@
 /* Diagrama por ramas: cada nivel se abre en un recuadro centrado; la ruta de arriba vuelve atrás */
 .odrill { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .odsep { color: var(--muted); }
-.odhint { margin: 0; font-size: 13px; color: var(--muted); }
 .odtree { display: flex; flex-direction: column; align-items: center; }
 .odrootn { background: var(--ink); color: var(--paper); border-radius: 999px; padding: 9px 22px; font: 500 18px/1.2 var(--f-serif); text-align: center; outline: none; }
-.odbrs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; margin-top: 34px; align-items: stretch; }
-.odbrs::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: -17px; border-top: 2px solid var(--ink2); }
-.odtree .odrootn + .odbrs::after { content: ""; position: absolute; left: 50%; top: -34px; height: 17px; border-left: 2px solid var(--ink2); }
+.odbrs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--odg); width: 100%; margin-top: 34px; align-items: stretch; }
+/* Línea de las ramas y las tres rayas que bajan a cada recuadro: dibujadas en la fila, no en los recuadros, para que no se muevan con ellos.
+   Va del centro de la primera columna al de la última (columna = (100% - 2 espacios) / 3) y llega justo al borde de arriba de los recuadros. */
+.odbrs { --odg: 16px; --odd: 17px; }
+.odbrs::before { content: ""; position: absolute; left: calc((100% - 2 * var(--odg)) / 6 - 1px); right: calc((100% - 2 * var(--odg)) / 6 - 1px); top: calc(-1 * var(--odd)); height: var(--odd); border-top: 2px solid var(--ink2); box-sizing: border-box; pointer-events: none;
+  background: linear-gradient(var(--ink2), var(--ink2)) 0 0 / 2px 100% no-repeat, linear-gradient(var(--ink2), var(--ink2)) 50% 0 / 2px 100% no-repeat, linear-gradient(var(--ink2), var(--ink2)) 100% 0 / 2px 100% no-repeat; }
+.odtree .odrootn + .odbrs::after { content: ""; position: absolute; left: calc(50% - 1px); top: -34px; height: 17px; border-left: 2px solid var(--ink2); }
 .odbr { all: unset; box-sizing: border-box; color: var(--ink); position: relative; display: grid; place-items: center; min-height: 240px; padding: 18px; border: 1.5px solid var(--ink); border-radius: 14px; cursor: pointer; text-align: center; transition: transform .15s, box-shadow .15s; }
-.odbr::before { content: ""; position: absolute; left: 50%; top: -19px; height: 17px; border-left: 2px solid var(--ink2); }
 .odbr:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.18); }
 .odbr:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 .odbt { font: 500 30px/1.15 var(--f-serif); text-wrap: balance; }
@@ -82,7 +84,7 @@
 @keyframes odvtIn { from { opacity: 0; } }
 @media (max-width: 760px) {
   .odrootn { font-size: 16px; }
-  .odbrs { gap: 8px; margin-top: 28px; } .odbrs::before { top: -14px; } .odtree .odrootn + .odbrs::after { top: -28px; height: 14px; } .odbr::before { top: -15px; height: 14px; }
+  .odbrs { gap: 8px; --odg: 8px; --odd: 14px; margin-top: 28px; } .odtree .odrootn + .odbrs::after { top: -28px; height: 14px; }
   .odbr { min-height: 0; aspect-ratio: 3 / 4; padding: 10px 6px; border-radius: 12px; }
   .odbt { font-size: 18px; line-height: 1.2; }
   .odpb { padding: 12px; } .odph { padding: 12px 14px; } .odcr { font-size: 20px; }

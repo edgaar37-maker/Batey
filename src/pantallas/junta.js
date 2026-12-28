@@ -20,8 +20,7 @@
       jsfLaw: "aprobada el {a}; certificada el {c}", jsfLawRev: "; revisada el {d}",
       jsfSrc: "Fuente: {a}. Títulos, entidades y estatus van tal como los publica la Junta (muchos solo en inglés). Cada archivo tiene copia exacta en Borinquen; mientras se copia, abre el de la Junta.",
       jsfSrcA: "biblioteca de documentos de la Junta de Supervisión Fiscal",
-      jsfSheetSum: "{p} solicitudes de cambio de presupuesto y {c} contratos revisados por la Junta de Supervisión Fiscal.", jsfSheetP: "Cambios de presupuesto", jsfSheetC: "Contratos revisados",
-      odFed: "Federal (Ley PROMESA): sus documentos, los cambios de presupuesto y los contratos que revisa" });
+      jsfSheetSum: "{p} solicitudes de cambio de presupuesto y {c} contratos revisados por la Junta de Supervisión Fiscal.", jsfSheetP: "Cambios de presupuesto", jsfSheetC: "Contratos revisados" });
     Object.assign(UI.en, { jsfH: "Financial Oversight Board", jsfQ: "Search by title, entity or topic", jsfKL: "Document type", jsfKAll: "All types",
       jsfL_biblioteca: "Document library", jsfL_presupuesto: "Budget changes", jsfL_contratos: "Reviewed contracts", jsfL_leyes: "New law reviews",
       jsfS_biblioteca: "The Board's letters, fiscal plans, budgets, resolutions, minutes and reports, in Spanish and English.",
@@ -35,8 +34,7 @@
       jsfLaw: "approved {a}; certified {c}", jsfLawRev: "; reviewed {d}",
       jsfSrc: "Source: {a}. Titles, entities and statuses are as published by the Board. Every file has an exact copy in Borinquen; while it is being copied, the Board's file opens.",
       jsfSrcA: "Financial Oversight and Management Board document library",
-      jsfSheetSum: "{p} budget change requests and {c} contracts reviewed by the Financial Oversight Board.", jsfSheetP: "Budget changes", jsfSheetC: "Reviewed contracts",
-      odFed: "Federal (PROMESA): its documents, budget changes and the contracts it reviews" });
+      jsfSheetSum: "{p} budget change requests and {c} contracts reviewed by the Financial Oversight Board.", jsfSheetP: "Budget changes", jsfSheetC: "Reviewed contracts" });
     var PAGE = 20, SRC = ((D.rulesSources || {}).jsf || [])[0] || null;
     // Tipos de la biblioteca: [en español, en inglés], tal como los escribe la Junta en cada lista
     var TIPOS = [["Cartas", "Letters"], ["Planes Fiscales", "Fiscal Plans"], ["Presupuestos", "Budgets"], ["Resoluciones", "Board Resolutions"],
@@ -164,5 +162,5 @@
         return { html: '<ul class="regl">' + L.map(function (x) { return row(x, false); }).join("") + '</ul>' };
       });
     }
-    return { slot: slot, day: day, mount: mount, LISTAS: ["biblioteca", "presupuesto", "contratos", "leyes"] };
+    return { slot: slot, day: day, mount: mount, fileBtn: fileBtn, LISTAS: ["biblioteca", "presupuesto", "contratos", "leyes"] };
   })();

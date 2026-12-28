@@ -62,6 +62,7 @@ ENTIDADES = [
     ("gao", "U.S. Government Accountability Office (GAO)", "federal", None, None),
     ("fema", "Federal Emergency Management Agency (FEMA)", "federal", None, None),
     ("jsf", "Junta de Supervisión y Administración Financiera (Ley PROMESA)", "federal", None, None),
+    ("gpo", "U.S. Government Publishing Office (govinfo)", "federal", None, None),
     ("casablanca", "Casa Blanca (archivo de la administración)", "federal", None, None),
     ("doe", "U.S. Department of Energy", "federal", None, None),
     ("brookings", "Brookings Institution", "academico", None, None),
@@ -92,7 +93,7 @@ REGLAS = [
     (r"metro\.pr", "metro"), (r"elnuevodia\.com", "endi"), (r"primerahora\.com", "primerahora"), (r"radioisla\.tv", "radioisla"),
     (r"senado\.pr\.gov", "sen"), (r"(estado\.pr\.gov|app\.estado\.gobierno\.pr)", "estado"), (r"camara\.pr\.gov", "cam"), (r"sutra\.oslpr\.org", "osl"), (r"fortaleza\.pr\.gov", "fortaleza"), (r"ocpr\.gov(\.pr)?", "contr"),
     (r"bvirtualogp\.pr\.gov", "ogp"), (r"puertoricobonds\.pr\.gov", "aafaf"), (r"ceepur\.org", "cee"), (r"oversightboard\.pr\.gov", "jsf"), (r"juntasupervision\.pr\.gov", "jsf"),
-    (r"nga\.org", "nga"), (r"(bioguide\.congress\.gov|congress\.gov|house\.gov)", "uscongreso"), (r"gao\.gov", "gao"), (r"fema\.gov", "fema"),
+    (r"nga\.org", "nga"), (r"(bioguide\.congress\.gov|congress\.gov|house\.gov)", "uscongreso"), (r"govinfo\.gov", "gpo"), (r"gao\.gov", "gao"), (r"fema\.gov", "fema"),
     (r"whitehouse\.archives\.gov", "casablanca"), (r"energy\.gov", "doe"), (r"brookings\.edu", "brookings"), (r"aclu\.org", "aclu"),
     (r"electionspuertorico\.org", "electionspr"), (r"ballotpedia\.org", "ballotpedia"), (r"gist\.github\.com", "github-gist"),
     (r"pbs\.org", "pbs"), (r"cnn\.com", "cnn"), (r"nbcnews\.com", "nbc"),
@@ -152,7 +153,7 @@ def juntar(D):
         for l in lugares: walk(o, l)
     for k, lugares in SECCIONES.items(): walk_all(D.get(k), lugares)
     # Fuentes de las reglas electorales (alcaldías y escaños), en data.js bajo rulesSources
-    for sub, lugares in (("munis", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"]), ("regs", SECCIONES["regulations"]), ("audits", SECCIONES["audits"]), ("jsf", SECCIONES["jsf"]), ("gov", SECCIONES["governors"]), ("rc", SECCIONES["commissioners"]), ("laws", SECCIONES["houseBills"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
+    for sub, lugares in (("munis", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"]), ("regs", SECCIONES["regulations"]), ("audits", SECCIONES["audits"]), ("jsf", SECCIONES["jsf"]), ("junta", SECCIONES["jsf"]), ("econ", SECCIONES["indicators"]), ("gov", SECCIONES["governors"]), ("rc", SECCIONES["commissioners"]), ("laws", SECCIONES["houseBills"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
     # Enlaces sin título propio: perfiles y contactos oficiales, actas de votación, biografías
     for key, M in (D.get("members") or {}).items():
         cuerpo = "senador" if key.startswith("senate") else "representante"

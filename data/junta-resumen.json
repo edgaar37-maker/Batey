@@ -1,0 +1,126 @@
+{
+ "consultado": "2026-12-28",
+ "totales": {
+  "biblioteca": 10000,
+  "presupuesto": 4775,
+  "contratos": 3270,
+  "leyes": 8
+ },
+ "presupuesto": {
+  "af": "2027",
+  "total": 113,
+  "estados": {
+   "retirado": 9,
+   "parte": 9,
+   "aprobado": 50,
+   "observaciones": 42,
+   "denegado": 3
+  }
+ },
+ "contratos": {
+  "anio": "2026",
+  "total": 687,
+  "estados": {
+   "observaciones": 586,
+   "condiciones": 87,
+   "otros": 13,
+   "aprobado": 1
+  }
+ },
+ "plan": {
+  "es": {
+   "fecha": "2026-06-19",
+   "es": "JSAF - Plan Fiscal 2024 Revisado Certificado para el Gobierno de Puerto Rico",
+   "en": null,
+   "tipo_es": "Planes Fiscales",
+   "tipo_en": null,
+   "u": "https://drive.google.com/file/d/19DxpUMYOWpILW7RBIOg1VFji28HntY7r/view?usp=sharing",
+   "ruta": "jsf/biblioteca/19DxpUMYOWpILW7RBIOg1VFji28HntY7r.pdf",
+   "archivo": "JSAF - Plan Fiscal 2026 para el Gobierno de Puerto Rico - Certificado.pdf",
+   "bytes": 10266773
+  },
+  "en": {
+   "fecha": "2026-06-19",
+   "es": null,
+   "en": "FOMB - Revised Certified Fiscal Plan for the Commonwealth of Puerto Rico",
+   "tipo_es": null,
+   "tipo_en": "Fiscal Plans",
+   "u": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+   "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+   "archivo": "FOMB - Revised Certified Fiscal Plan for the Commonwealth of Puerto Rico - June 19, 2026.pdf",
+   "bytes": 13109627
+  }
+ },
+ "recientes": {
+  "es": [
+   {
+    "fecha": "2026-12-23",
+    "es": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-059",
+    "en": null,
+    "tipo_es": "Cartas",
+    "tipo_en": null,
+    "u": "https://drive.google.com/file/d/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3.pdf",
+    "archivo": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-059 - 23 de diciembre de 2026.pdf",
+    "bytes": 401441
+   },
+   {
+    "fecha": "2026-12-23",
+    "es": "JSAF - Carta - OATRH & OGP - Procedimiento para las revisiones y modificaciones del Plan Uniforme de Clasificación y Remuneración de la Gobierno Central",
+    "en": "FOMB - Letter - OATRH & OMB - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026",
+    "tipo_es": "Cartas",
+    "tipo_en": "Letters",
+    "u": "https://drive.google.com/file/d/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z.pdf",
+    "archivo": "FOMB - Letter - OATRH & OGP - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026.pdf",
+    "bytes": 363493
+   },
+   {
+    "fecha": "2026-12-23",
+    "es": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-060",
+    "en": null,
+    "tipo_es": "Cartas",
+    "tipo_en": null,
+    "u": "https://drive.google.com/file/d/1HwdqYS6MdMFPpZMfR-sOFRYS79S_Nswh/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1HwdqYS6MdMFPpZMfR-sOFRYS79S_Nswh.pdf",
+    "archivo": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-060 - 23 de diciembre de 2026.pdf",
+    "bytes": 354248
+   }
+  ],
+  "en": [
+   {
+    "fecha": "2026-12-23",
+    "es": "JSAF - Carta - OATRH & OGP - Procedimiento para las revisiones y modificaciones del Plan Uniforme de Clasificación y Remuneración de la Gobierno Central",
+    "en": "FOMB - Letter - OATRH & OMB - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026",
+    "tipo_es": "Cartas",
+    "tipo_en": "Letters",
+    "u": "https://drive.google.com/file/d/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z.pdf",
+    "archivo": "FOMB - Letter - OATRH & OGP - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026.pdf",
+    "bytes": 363493
+   },
+   {
+    "fecha": "2026-12-23",
+    "es": null,
+    "en": "FOMB - Letter - Governor - Executive Order 2026-059",
+    "tipo_es": null,
+    "tipo_en": "Letters",
+    "u": "https://drive.google.com/file/d/1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM.pdf",
+    "archivo": "FOMB - Letter - Governor - Executive Order 2026-059 - December 23, 2026.pdf",
+    "bytes": 465315
+   },
+   {
+    "fecha": "2026-12-23",
+    "es": null,
+    "en": "FOMB - Letter - Governor - Executive Order 2026-060",
+    "tipo_es": null,
+    "tipo_en": "Letters",
+    "u": "https://drive.google.com/file/d/1NtwbDxZjIYsMWvpEu37FtH2eQGc8-A_e/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1NtwbDxZjIYsMWvpEu37FtH2eQGc8-A_e.pdf",
+    "archivo": "FOMB - Letter - Governor - Executive Order 2026-060 - December 23, 2026.pdf",
+    "bytes": 424560
+   }
+  ]
+ }
+}

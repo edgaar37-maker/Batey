@@ -131,7 +131,55 @@ test.describe("Pestañas", () => {
     await expect(page.locator("[data-olall]")).toHaveText(/Colapsar todo|Collapse all/);
     await page.locator("[data-olall]").click();
     await expect(page.locator("button.olgh").first()).toBeHidden();
-    await expect(page.locator("#ecoOpen")).toBeVisible();
+    // La cronología económica pasó a la pestaña Economía
+    await expect(page.locator("#ecoOpen")).toBeHidden();
+  });
+
+  test("Economía: cada cifra escoge su gráfica, presupuesto y decisiones de la Junta", async ({ page, errores }) => {
+    await abrir(page, "#economia");
+    await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
+    await expect(page.locator("[data-ecind]")).toHaveCount(5);
+    // Ninguna cifra ni etiqueta queda cortada (en el teléfono se cortaba «Ingreso mediano del hogar»)
+    const cortadas = await page.locator("[data-ecind]").evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > b.closest(".ec-card").getBoundingClientRect().right).length);
+    expect(cortadas).toBe(0);
+    for (const k of ["medinc", "pop", "gdp", "debt", "unemp"]) {
+      await page.locator(`[data-ecind="${k}"]`).click();
+      await expect(page.locator(`[data-ecind="${k}"]`)).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#ecPlot svg .v").first()).toBeVisible();
+    }
+    await expect(page.locator(".ec-bars li")).toHaveCount(6);
+    await page.locator("[data-ecall]").click();
+    expect(await page.locator(".ec-bars li").count()).toBeGreaterThan(50);
+    await expect(page.locator("#ecJ .ec-seg")).toHaveCount(2);
+    await page.locator("#ecJ [data-jfo]").click();
+    await expect(page.locator("#jfsheet")).toBeVisible();
+    await page.locator("#jfsheet button[data-jfx]").click();
+    await expect(page.locator("#jfsheet")).toHaveCount(0);
+    await expect(page).toHaveURL(/#economia$/);
+  });
+
+  test("Junta de Supervisión Fiscal: recuadro en Estructura y su ficha", async ({ page, errores }) => {
+    await abrir(page, "#estructura");
+    await expect(page.locator(".odfed")).toHaveText(/^Junta de Supervisión Fiscal\s*›$/);
+    await page.locator(".odfed").click();
+    await expect(page).toHaveURL(/#estructura\/junta$/);
+    const f = page.locator("#jfsheet:not(.fx-ghost)");
+    await expect(f.locator(".jf-pow li")).toHaveCount(4);
+    await expect(f.locator(".jf-mem li")).toHaveCount(6);
+    await expect(f.locator(".jf-lists button")).toHaveCount(4);
+    // Una lista de documentos se abre encima; al volver, la ficha sigue ahí
+    await f.locator('[data-jsfo="jsf-contratos"]').click();
+    await expect(page).toHaveURL(/#estructura\/fuentes\/bd\/jsf-contratos$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#estructura\/junta$/);
+    await expect(f).toBeVisible();
+    await f.locator("[data-jfe]").click();
+    await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
+    await expect(page).toHaveURL(/#economia$/);
+    // El enlace directo la abre
+    await page.goto("about:blank");
+    await abrir(page, "#estructura/junta");
+    await expect(page.locator("#jfsheet")).toBeVisible();
   });
 
   test("El Batey", async ({ page, errores }) => {
@@ -150,8 +198,8 @@ test.describe("Pestañas", () => {
 
   test("El símbolo de arriba abre Cuenta desde cada pestaña y «Volver» regresa al mismo lugar", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
-    await expect(page.locator(".tabbar button")).toHaveCount(3);
-    for (const [tab, hash] of [["gov", "#gobierno/senado"], ["eco", "#estructura"], ["batey", "#batey"]]) {
+    await expect(page.locator(".tabbar button")).toHaveCount(4);
+    for (const [tab, hash] of [["gov", "#gobierno/senado"], ["eco", "#estructura"], ["econ", "#economia"], ["batey", "#batey"]]) {
       await page.evaluate((h) => { location.hash = h; }, hash);
       await expect(page.locator("body")).toHaveAttribute("data-tab", tab);
       await page.locator("#acctBtn").click();
@@ -165,7 +213,7 @@ test.describe("Pestañas", () => {
 
   test("La barra inferior cambia de pestaña", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
-    for (const [tab, hash] of [["eco", "#estructura"], ["batey", "#batey"], ["gov", "#gobierno"]]) {
+    for (const [tab, hash] of [["eco", "#estructura"], ["econ", "#economia"], ["batey", "#batey"], ["gov", "#gobierno"]]) {
       await page.locator(`.tabbar [data-tab="${tab}"]`).click();
       await expect(page.locator("body")).toHaveAttribute("data-tab", tab);
       await expect(page).toHaveURL(new RegExp(hash + "$"));
@@ -613,7 +661,7 @@ test.describe("Estructura", () => {
   });
 
   test("Gráficas y análisis", async ({ page, errores }) => {
-    await abrir(page, "#estructura");
+    await abrir(page, "#economia");
     await page.locator("#ecoOpen").click();
     await expect(page.locator("#ecowin")).toBeVisible();
     await page.locator("#ecoClose").click();

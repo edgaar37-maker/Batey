@@ -282,8 +282,8 @@
         s += '<button type="button" class="odbr c-' + OD_CAT[br] + '" data-odgo="' + br + '" data-odk="' + br + '"><span class="odbt">' + esc(tt("odBr_" + br)) + '</span></button>';
       });
       // La Junta de Supervisión Fiscal no es de ninguna rama (la creó el Congreso con PROMESA): va aparte, debajo,
-      // y abre sus bases de datos en el repertorio de fuentes (módulo JSF)
-      s += '</div><button type="button" class="odfed" data-jsfo="jsf-biblioteca"><span><b>' + esc(tt("jsfH")) + '</b><small>' + esc(tt("odFed")) + '</small></span><i aria-hidden="true">&rsaquo;</i></button>';
+      // en su propio color y solo con su nombre (pedido del dueño, 28 dic. 2026); abre su ficha (ficha-junta.js)
+      s += '</div><button type="button" class="odfed" data-jfo><span>' + esc(tt("jsfH")) + '</span><i aria-hidden="true">&rsaquo;</i></button>';
       return s + '</div>';
     }
     var key = p[p.length - 1], cat = orgNodes()[key] ? orgNodes()[key].cat : OD_CAT[key], body = "";
@@ -389,7 +389,7 @@
     orgBudPrev: "Show previous years (FY2026 and FY2025)", orgBudPrevX: "Hide previous years", orgSharedLegS: "Whole Legislative Assembly", orgSharedCrtS: "Whole General Court of Justice" });
   var OGP = { d: null, k: { c: 0, g: 1, f: 2 } };
   fetch("data/fuentes/ogp-ubicaciones.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    if (!j) return; OGP.d = j;
+    if (!j) return; OGP.d = j; ECON.refresh();
     var bx = OSH && document.querySelector("#osheet .osbox"); if (bx) { var st = bx.scrollTop; bx.innerHTML = oxInner(OSH); bx.scrollTop = st; }
   }).catch(function () {});
   function ogpDoc(k) {

@@ -832,6 +832,26 @@ await ok("se busca sin importar acentos ni mayúsculas", async () => {
 });
 await fails("nadie del público escribe reglamentos", () => as(U, "update public.regulations set status = 'repealed'"));
 
+console.log("\nLeyes de 1993 a 2024 (SUTRA)");
+const LA = leerSi("data/fuentes/leyes-1993-2024-sutra.json"), DLA = leerSi("data/fuentes/documentos-leyes-1993-2024.json");
+await ok("cada ley del listado está en la base con su título literal, su fecha, su documento y la fuente", async () => {
+  if (!LA || LA.leyes.length < 7800) throw new Error("se esperaban al menos 7,800 leyes en el archivo");
+  const docs = new Map(DLA.documentos.map((d) => [d.sutra_id, d]));
+  const r = (await as(null, `select l.sutra_id, l.law_number, l.measure_code, l.title_es, l.signed_on::text f, l.doc_path, l.doc_sha256, l.doc_bytes, l.doc_url, jsonb_array_length(l.votes) v, s.url
+    from public.past_laws l join public.sources s on s.id = l.source_id`)).rows;
+  const con = LA.leyes.filter((l) => l.firma && l.titulo), by = new Map(r.map((x) => [x.sutra_id, x]));
+  eq(r.length, con.length, "leyes");
+  const mal = con.filter((l) => { const x = by.get(l.sutra), d = docs.get(l.sutra); return !x || x.law_number !== l.ley || x.measure_code !== l.medida || x.title_es !== l.titulo || x.f !== l.firma ||
+    x.doc_path !== (d ? d.ruta : null) || x.doc_sha256 !== (d ? d.sha256 : null) || x.doc_bytes !== (d ? d.bytes : null) || x.v !== (l.votos || []).length || x.url !== LA.listado; });
+  eq(mal.map((l) => l.ley).slice(0, 5), [], "leyes que no cuadran con el archivo");
+});
+await ok("los totales de los filtros cuadran con la lista del cuatrienio", async () => {
+  const f = (await as(null, "select public.past_laws_facets('2017-01-02', '2021-01-02') f")).rows[0].f;
+  const n = (await as(null, "select count(*)::int n, count(*) filter (where nature_pending)::int p, count(*) filter (where 'enmienda' = any(nature))::int e from public.past_laws where signed_on >= '2017-01-02' and signed_on < '2021-01-02'")).rows[0];
+  eq([f.total, f.pending, f.nature.enmienda], [n.n, n.p, n.e], "totales");
+});
+await fails("nadie del público escribe leyes anteriores", () => as(U, "update public.past_laws set title_es = 'x'"));
+
 console.log("\nInformes de auditoría de la Oficina del Contralor");
 const CI = leerSi("data/fuentes/contralor-informes.json"), DCI = leerSi("data/fuentes/documentos-contralor-informes.json");
 await ok("cada informe de la búsqueda de la OCPR está en la base con su entidad, su fecha, su tipo y la fuente", async () => {

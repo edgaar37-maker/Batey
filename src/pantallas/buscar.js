@@ -8,12 +8,12 @@
     Object.assign(UI.es, { bqPh: "Buscar", bqLabel: "Buscar personas, leyes, lugares, agencias e informes", bqHint: "Personas, leyes, lugares, agencias e informes. No importan los acentos.",
       bqPeople: "Personas", bqLaws: "Leyes", bqPlaces: "Lugares", bqAgencies: "Agencias e informes", bqAll: "Ver todos ({n})", bqLess: "Ver menos", bqNone: "Nada coincide con «{q}».",
       bqClear: "Borrar la búsqueda", bqSen: "Senado", bqHouse: "Cámara", bqGov: "Gobernación", bqRc: "Comisionado residente", bqLoadingLaws: "Buscando en las leyes…", bqLawsFail: "No se pudo consultar las leyes. Intente de nuevo más tarde.",
-      bqLawsNote: "Leyes del cuatrienio 2025–2029.", bqLawsNoteDb: "Leyes, medidas y órdenes ejecutivas.", bqOrder: "Orden ejecutiva", bqDbWait: "Buscando en las medidas y órdenes ejecutivas…", bqDbFail: "No se pudo buscar en las medidas y órdenes ejecutivas.", bqLaw: "Ley {l}", bqMuni: "Municipio", bqSd: "Distrito senatorial", bqRd: "Distrito representativo {d}", bqRdMunis: "Distrito representativo",
+      bqLawsNote: "Leyes desde 1993.", bqLawsNoteDb: "Leyes, medidas y órdenes ejecutivas.", bqOrder: "Orden ejecutiva", bqDbWait: "Buscando en las medidas y órdenes ejecutivas…", bqDbFail: "No se pudo buscar en las medidas y órdenes ejecutivas.", bqLaw: "Ley {l}", bqMuni: "Municipio", bqSd: "Distrito senatorial", bqRd: "Distrito representativo {d}", bqRdMunis: "Distrito representativo",
       bqTotVotes: "Votaciones", bqTotAu: "Leyes de su autoría", bqTotFl: "Medidas presentadas", bqTot: "En {t}:", bqAgency: "Entidad del gobierno", bqReport: "Informe", bqLoadingRep: "Buscando en los informes…", bqMore: "y {n} más: escriba más palabras para afinar." });
     Object.assign(UI.en, { bqPh: "Search", bqLabel: "Search people, laws, places, agencies and reports", bqHint: "People, laws, places, agencies and reports. Accents don't matter.",
       bqPeople: "People", bqLaws: "Laws", bqPlaces: "Places", bqAgencies: "Agencies and reports", bqAll: "See all ({n})", bqLess: "See less", bqNone: "Nothing matches “{q}”.",
       bqClear: "Clear the search", bqSen: "Senate", bqHouse: "House", bqGov: "Governor", bqRc: "Resident Commissioner", bqLoadingLaws: "Searching the laws…", bqLawsFail: "The laws could not be searched. Please try again later.",
-      bqLawsNote: "Laws of the 2025–2029 term.", bqLawsNoteDb: "Laws, bills and executive orders.", bqOrder: "Executive order", bqDbWait: "Searching bills and executive orders…", bqDbFail: "Bills and executive orders could not be searched.", bqLaw: "Law {l}", bqMuni: "Municipality", bqSd: "Senate district", bqRd: "House district {d}", bqRdMunis: "House district",
+      bqLawsNote: "Laws since 1993.", bqLawsNoteDb: "Laws, bills and executive orders.", bqOrder: "Executive order", bqDbWait: "Searching bills and executive orders…", bqDbFail: "Bills and executive orders could not be searched.", bqLaw: "Law {l}", bqMuni: "Municipality", bqSd: "Senate district", bqRd: "House district {d}", bqRdMunis: "House district",
       bqTotVotes: "Votes", bqTotAu: "Laws they authored", bqTotFl: "Measures filed", bqTot: "In {t}:", bqAgency: "Government entity", bqReport: "Report", bqLoadingRep: "Searching the reports…", bqMore: "and {n} more: type more words to narrow it down." });
     var MAX = 3, CAP = 30, box, inp, pan, clr, S = { q: "", all: null, res: null }, laws = null, lawsErr = false, reps = null, repsErr = false, timer = null, IDX = null, TOT = {};
     // Texto comparable: minúsculas, sin acentos ni signos
@@ -117,6 +117,18 @@
         BateySupabase.buscar(q, CAP).then(function (rows) { DB[k] = { rows: rows }; if (dbKey(S.q) === k) run(); }, function () { DB[k] = { err: true }; if (dbKey(S.q) === k) run(); });
       }, 250);
     }
+    // Leyes de 1993 a 2024 (BateySupabase.pastLaws): por palabras o por su número exacto
+    var OLD = {}, oldTimer = null;
+    function wantOld(q) { var n = lawNum(q); return !!(window.BateySupabase && BateySupabase.pastLaws) && (n ? +n.split("-")[1] < 2025 : norm(q).replace(/ /g, "").length >= 3); }
+    function loadOld(q) {
+      var k = dbKey(q), n = lawNum(q); if (OLD[k]) return;
+      clearTimeout(oldTimer);
+      oldTimer = setTimeout(function () {
+        if (OLD[k]) return; OLD[k] = { wait: true };
+        var put = function (o) { OLD[k] = o; if (dbKey(S.q) === k) run(); };
+        BateySupabase.pastLaws(n ? { law: n, limit: CAP } : { q: q, limit: CAP }).then(put, function () { put({ err: true }); setTimeout(function () { delete OLD[k]; }, 5000); });
+      }, 250);
+    }
     // Número exacto: «Ley 60-2019», «ley núm. 60-2019», «60-2019»
     function lawNum(q) { var m = /^(?:ley\s*(?:num(?:ero)?\.?\s*|no\.?\s*)?)?(\d{1,4})\s*-\s*(\d{4})$/.exec(fold(q).trim()); return m ? (+m[1]) + "-" + m[2] : null; }
     // ---------- buscar ----------
@@ -145,9 +157,13 @@
         // Con un número de ley o de medida exacto, solo esa
         R.law = num || ex.length ? ex : rest;
       }
+      // Las de cuatrienios anteriores van después de las del actual
+      var old = wantOld(q) ? OLD[dbKey(q)] : null, oldMore = 0;
+      if (old && old.rows && old.rows.length && !ex.length) { R.law = (R.law || []).concat(old.rows); oldMore = old.total - old.rows.length; }
+      R.old = old;
       // Medidas y órdenes de la base: lo exacto antes que las leyes parecidas
       var db = wantDb(q) ? DB[dbKey(q)] : null;
-      R.db = db; R.lawMore = 0;
+      R.db = db; R.lawMore = oldMore;
       if (db && db.rows) {
         var ex2 = db.rows.filter(function (r) { return r.exact; }), rest2 = db.rows.filter(function (r) { return !r.exact; });
         var tot = {}; db.rows.forEach(function (r) { tot[r.kind] = +r.total; });
@@ -207,7 +223,7 @@
           return;
         }
         if (k === "law" && (!L || !L.length) && R.db && (R.db.wait || R.db.err)) { h += '<section class="bq-g"><h3>' + esc(tt(G[1])) + '</h3><p class="bq-n">' + esc(tt(R.db.err ? "bqDbFail" : "bqDbWait")) + '</p></section>'; any = any || !!R.db.wait; return; }
-        if (!L || !L.length) { if (k === "law" && lawNum(S.q)) { h += '<section class="bq-g"><h3>' + esc(tt(G[1])) + '</h3><p class="bq-n">' + esc(tt("bqNone", { q: S.q.trim() })) + ' ' + esc(tt("bqLawsNote")) + '</p></section>'; any = true; } return; }
+        if (!L || !L.length) { if (k === "law" && lawNum(S.q)) { h += '<section class="bq-g"><h3>' + esc(tt(G[1])) + '</h3><p class="bq-n">' + (R.old && R.old.wait ? esc(tt("bqLoadingLaws")) : R.old && R.old.err ? esc(tt("bqLawsFail")) : esc(tt("bqNone", { q: S.q.trim() })) + ' ' + esc(tt("bqLawsNote"))) + '</p></section>'; any = true; } return; }
         any = true;
         var shown = L.slice(0, open ? CAP : MAX), more = k === "law" ? R.lawMore || 0 : 0, all = L.length + more; S.view[k] = shown;
         var note = k !== "law" ? "" : R.db && R.db.rows ? "bqLawsNoteDb" : "bqLawsNote";
@@ -236,6 +252,7 @@
       var m = document.querySelector("#elec .emap") || document.getElementById("elec"); if (m) m.scrollIntoView({ block: "start" });
     }
     function openLaw(l) {
+      if (l.past) { setTab("gov"); govTab("ley"); LEYES.openPast(l.law); return; }
       setTab("gov"); govTab("ley"); LEYES.toTerm(l);
       var q = document.getElementById("lawQ"); if (!q) return;
       q.value = l.law; q.dispatchEvent(new Event("input", { bubbles: true }));
@@ -263,7 +280,7 @@
     function hide() { if (!pan.hidden) { pan.hidden = true; box.classList.remove("on"); inp.setAttribute("aria-expanded", "false"); } }
     function onInput() {
       S.q = inp.value; S.all = null; clr.hidden = !S.q; show();
-      if (S.q.trim()) { loadLaws(); loadReps(); if (wantDb(S.q)) loadDb(S.q); }
+      if (S.q.trim()) { loadLaws(); loadReps(); if (wantDb(S.q)) loadDb(S.q); if (wantOld(S.q)) loadOld(S.q); }
       clearTimeout(timer); timer = setTimeout(function () { if (S.q.trim()) run(); else { S.res = null; draw(); } }, 120);
     }
     function labels() { if (!inp) return; inp.placeholder = tt("bqPh"); inp.setAttribute("aria-label", tt("bqLabel")); clr.setAttribute("aria-label", tt("bqClear")); IDX = null; if (!pan.hidden && S.q.trim()) run(); else draw(); }

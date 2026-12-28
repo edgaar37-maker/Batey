@@ -215,6 +215,13 @@
    "relacion": null
   },
   {
+   "id": "gpo",
+   "nombre": "U.S. Government Publishing Office (govinfo)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
    "id": "casablanca",
    "nombre": "Casa Blanca (archivo de la administración)",
    "tipo": "federal",
@@ -1836,8 +1843,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-1awr0i3",
@@ -1951,6 +1957,17 @@
    ]
   },
   {
+   "id": "cita-152t9i0",
+   "url": "https://fred.stlouisfed.org/series/NYGDPMKTPCDPRI",
+   "url_citada": "https://fred.stlouisfed.org/series/NYGDPMKTPCDPRI",
+   "titulo": "FRED / Banco Mundial – Gross Domestic Product for Puerto Rico (NYGDPMKTPCDPRI)",
+   "entidad": "fred",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-ebqev4",
    "url": "https://fred.stlouisfed.org/series/SPDYNTFRTINPRI",
    "url_citada": "https://fred.stlouisfed.org/series/SPDYNTFRTINPRI",
@@ -2016,8 +2033,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-19x7nev",
@@ -2030,18 +2046,28 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-14gd759",
    "url": "https://www.gao.gov/products/GAO-21-508",
    "url_citada": "https://www.gao.gov/products/GAO-21-508",
-   "titulo": "GAO-21-508, p. 10 and footnote 13",
+   "titulo": "GAO-21-508, U.S. Territories: Public Debt Outlook (deuda de 2005 a 2017)",
    "entidad": "gao",
    "tipo": "Página web",
    "lugares": [
     "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-184zct5",
+   "url": "https://www.gao.gov/products/gao-25-107560",
+   "url_citada": "https://www.gao.gov/products/gao-25-107560",
+   "titulo": "GAO-25-107560, U.S. Territories: Public Debt and Economic Outlook (deuda de 2022)",
+   "entidad": "gao",
+   "tipo": "Página web",
+   "lugares": [
     "estructura/cronologia"
    ]
   },
@@ -2077,6 +2103,72 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-1rc89tw",
+   "url": "https://www.govinfo.gov/link/uscode/48/2121",
+   "url_citada": "https://www.govinfo.gov/link/uscode/48/2121",
+   "titulo": "PROMESA, sec. 101 (48 U.S.C. § 2121): creación, naturaleza y miembros de la Junta",
+   "entidad": "gpo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-1peb1z3",
+   "url": "https://www.govinfo.gov/link/uscode/48/2128",
+   "url_citada": "https://www.govinfo.gov/link/uscode/48/2128",
+   "titulo": "PROMESA, sec. 108 (48 U.S.C. § 2128): autonomía de la Junta",
+   "entidad": "gpo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-1q7oqge",
+   "url": "https://www.govinfo.gov/link/uscode/48/2141",
+   "url_citada": "https://www.govinfo.gov/link/uscode/48/2141",
+   "titulo": "PROMESA, sec. 201 (48 U.S.C. § 2141): aprobación de los planes fiscales",
+   "entidad": "gpo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-1pxp4rf",
+   "url": "https://www.govinfo.gov/link/uscode/48/2142",
+   "url_citada": "https://www.govinfo.gov/link/uscode/48/2142",
+   "titulo": "PROMESA, sec. 202 (48 U.S.C. § 2142): aprobación de los presupuestos",
+   "entidad": "gpo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-1rlmqx9",
+   "url": "https://www.govinfo.gov/link/uscode/48/2144",
+   "url_citada": "https://www.govinfo.gov/link/uscode/48/2144",
+   "titulo": "PROMESA, sec. 204 (48 U.S.C. § 2144): revisión de leyes y contratos",
+   "entidad": "gpo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-1nzrwwm",
+   "url": "https://www.govinfo.gov/link/uscode/48/2149",
+   "url_citada": "https://www.govinfo.gov/link/uscode/48/2149",
+   "titulo": "PROMESA, sec. 209 (48 U.S.C. § 2149): terminación de la Junta",
+   "entidad": "gpo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
    ]
   },
   {
@@ -2122,6 +2214,28 @@
    "url": "https://juntasupervision.pr.gov/documentos/",
    "url_citada": "https://juntasupervision.pr.gov/documentos/",
    "titulo": "Junta de Supervisión Fiscal: biblioteca de documentos",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-119u4hi",
+   "url": "https://oversightboard.pr.gov/newsletter-no-04-2026/",
+   "url_citada": "https://oversightboard.pr.gov/newsletter-no-04-2026/",
+   "titulo": "Junta de Supervisión Fiscal: boletín núm. 4 de 2026 (20 de julio de 2026)",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-1l9yfxa",
+   "url": "https://juntasupervision.pr.gov/sobre-nosotros/",
+   "url_citada": "https://juntasupervision.pr.gov/sobre-nosotros/",
+   "titulo": "Junta de Supervisión Fiscal: miembros de la Junta (página oficial)",
    "entidad": "jsf",
    "tipo": "Página web",
    "lugares": [
@@ -2684,8 +2798,7 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: <urlopen error timed out>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2698,8 +2811,7 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: <urlopen error timed out>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ijk8e7",
@@ -72161,8 +72273,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-10b8nt1",
@@ -72175,8 +72286,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-1vtbrjj",
@@ -72189,8 +72299,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-tjyipv",

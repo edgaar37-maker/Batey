@@ -21,7 +21,7 @@ Cloudflare) y se sirve en http://127.0.0.1:4173.
 
 ## Qué cubren
 
-- Las tres pestañas (Gobierno, Estructura, El Batey), la barra inferior y Cuenta, que se
+- Las cuatro pestañas (Gobierno, Estructura, Economía, El Batey), la barra inferior y Cuenta, que se
   abre con el símbolo de la esquina de arriba.
 - «Mi perfil» en El Batey, con una sesión de mentira: comentarios, taller y editar el perfil.
 - Gobierno: hemiciclo del Senado y cambio de cuatrienio.

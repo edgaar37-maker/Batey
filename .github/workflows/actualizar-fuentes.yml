@@ -294,6 +294,10 @@ jobs:
         continue-on-error: true
         run: node scripts/novedades.mjs
 
+      - name: "Resumen de la Junta para Economía (data/junta-resumen.json)"
+        continue-on-error: true
+        run: node scripts/junta-resumen.mjs
+
       - name: Migración con solo lo nuevo
         id: generar
         run: node scripts/generar-actualizacion.mjs >> "$GITHUB_OUTPUT"

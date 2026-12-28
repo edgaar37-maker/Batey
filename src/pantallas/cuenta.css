@@ -31,7 +31,7 @@
 @media (min-width: 900px) { .usr .usave { bottom: 84px; } }
 .batey { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
 .batey h2 { margin: 0; } .batey p { margin: 0; color: var(--ink2); max-width: 60ch; }
-@media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 420px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
+@media (min-width: 900px) { .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: 520px; border: 1px solid var(--rule2); border-radius: 16px; padding-bottom: 6px; } }
 /* cuenta: el símbolo de la esquina de arriba (su caja no ocupa alto, así que nada se mueve) y la ventana de acceso */
 .acctc { position: relative; height: 0; margin-bottom: -16px; z-index: 6; }
 .acctbtn { position: absolute; top: 12px; right: 2px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); color: var(--ink2); padding: 0; cursor: pointer; }

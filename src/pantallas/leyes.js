@@ -3,9 +3,9 @@
   var LEYES = (function () {
     // Textos de las leyes de 1993 a 2024 (tabla past_laws): sin autores ni voto de cada legislador cargados
     Object.assign(UI.es, { lpMore: "Ver {n} más", lpEv: "Votaciones", lpEvNone: "SUTRA no lista votaciones finales para esta ley.", lpEvDoc: "Documento", lpWord: "Descargar la ley (Word)", lpNoDoc: "SUTRA no tiene el documento de esta ley.",
-      lpAs: "Cada ley aparece como se aprobó, sin las enmiendas posteriores.", lpMiss: "La Ley {n} no está en SUTRA." });
+      lpAs: "Cada ley aparece como se aprobó, sin las enmiendas posteriores." });
     Object.assign(UI.en, { lpMore: "Show {n} more", lpEv: "Votes", lpEvNone: "SUTRA lists no final votes for this law.", lpEvDoc: "Document", lpWord: "Download the law (Word)", lpNoDoc: "SUTRA does not have this law's document.",
-      lpAs: "Each law appears as enacted, without later amendments.", lpMiss: "Act {n} is not in SUTRA." });
+      lpAs: "Each law appears as enacted, without later amendments." });
     var PAGE = 50, lim = PAGE; // leyes que se dibujan a la vez: con todas, un teléfono se queda pegado
     // Cuatrienios anteriores: se piden a la base por partes. P = lo pedido del cuatrienio que se ve.
     var PAST0 = 1993, P = null, pastN = null, pTimer = null;
@@ -99,7 +99,8 @@
     // De 1993 a 2024, solo si SUTRA la tiene (data/fuentes/leyes-1993-2024-numeros.json)
     function hasPast(n) { var p = n.split("-"), a = pastN && pastN[p[1]]; return !!a && +p[0] >= 1 && +p[0] <= a.max && a.faltan.indexOf(+p[0]) < 0; }
     function hasLaw(n) { return hasPast(n) || !!(all && all.some(function (x) { return x.law === n; })); }
-    function goA(n, html) { return '<a href="#gobierno/leyes" class="lgo" data-lawgo="' + esc(n) + '">' + html + '</a>'; }
+    // Casi toda ley nombra otra anterior: con la ley cerrada ese texto no es enlace (.lgp), para que tocarla la abra
+    function goA(n, html) { return '<a href="#gobierno/leyes" class="lgo' + (hasPast(n) ? ' lgp' : '') + '" data-lawgo="' + esc(n) + '">' + html + '</a>'; }
     function linkify(txt, self) {
       return esc(txt).replace(/Ley(?:\s+N[uú]m\.?)?\s+(\d+-\d{4})/gi, function (all, n) { return n !== self && hasLaw(n) ? goA(n, all) : all; });
     }

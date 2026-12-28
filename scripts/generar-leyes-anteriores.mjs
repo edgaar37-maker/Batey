@@ -3,6 +3,7 @@
 // clasificacion-leyes-1993-2024.json (scripts/clasificar_leyes.py --anteriores).
 // También escribe data/fuentes/leyes-1993-2024-numeros.json: por año, el número más alto y los que
 // faltan en SUTRA, para que la página solo enlace una ley que de verdad tiene.
+// Los errores que trae SUTRA (número repetido, archivo de otra ley, enlace roto) van en la columna notes.
 // Uso: node scripts/generar-leyes-anteriores.mjs <AAAAMMDD>   (una migración por década, para que ninguna sea enorme)
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -20,14 +21,32 @@ const accedido = L.consultado.slice(0, 10);
 
 const sinFirma = L.leyes.filter((l) => !l.firma || !l.titulo);
 const leyes = L.leyes.filter((l) => l.firma && l.titulo);
+// Errores de la fuente: no se corrigen, van en una nota visible en la ley
+const porNumero = {}, porHuella = {};
+for (const l of leyes) (porNumero[l.ley] ??= []).push(l);
+for (const d of D.documentos) (porHuella[d.sha256] ??= []).push(d);
+const deRelleno = (a) => /^documento en proceso/i.test(a || "");
+const fechaEs = (f) => new Date(f + "T12:00:00Z").toLocaleDateString("es-PR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+function notas(l) {
+  const d = docs.get(l.sutra), n = [], [num] = l.ley.split("-"), med = (/(\d+)$/.exec(l.medida || "") || [])[1];
+  if (porNumero[l.ley].length > 1) n.push(`SUTRA da el número de Ley ${l.ley} a ${porNumero[l.ley].length} medidas distintas: ${porNumero[l.ley].map((x) => x.medida).join(" y ")}.`);
+  if (d && deRelleno(d.archivo)) n.push("En el lugar del texto de esta ley, SUTRA solo tiene un aviso de «Documento en proceso».");
+  else if (d && porHuella[d.sha256].length > 1) n.push(`SUTRA publica el mismo archivo para la ${porHuella[d.sha256].map((x) => "Ley " + x.ley).join(" y la ")}: en una de las dos no es el texto que corresponde.`);
+  else if (d && med) {
+    const m = /^0*(\d+)\s*[cs]0*(\d+)/i.exec(d.archivo);
+    if (m && (m[1] !== num || !(m[2].startsWith(med) || m[2].endsWith(med)))) n.push(`El archivo que publica SUTRA se llama «${d.archivo}», un número que no coincide con el de esta ley o su medida (${l.medida}).`);
+  }
+  if (!d && l.documento) n.push(`SUTRA enlaza el documento de esta ley, pero el enlace no abría el ${fechaEs(accedido)}.`);
+  return n.join(" ") || null;
+}
 const anio = (l) => +l.ley.split("-")[1];
 const TRAMOS = [[1993, 1999], [2000, 2004], [2005, 2012], [2013, 2024]];
 TRAMOS.forEach(([a, b], i) => {
   const T = leyes.filter((l) => anio(l) >= a && anio(l) <= b);
   const filas = T.map((l) => {
-    const d = docs.get(l.sutra), c = C[l.sutra] || { n: [], pend: ["naturaleza"] }, pend = c.pend.includes("naturaleza");
+    const x = docs.get(l.sutra), d = x && !deRelleno(x.archivo) ? x : null, c = C[l.sutra] || { n: [], pend: ["naturaleza"] }, pend = c.pend.includes("naturaleza");
     return "  (" + [l.sutra, l.ley, l.medida, l.origen, l.titulo, l.firma, l.efectividad, "{" + (pend ? [] : c.n).join(",") + "}", pend, c.m ?? null,
-      d && d.ruta, d ? d.url : l.documento && l.documento.u, d && d.archivo, d && d.sha256, d && d.bytes, JSON.stringify(l.votos || []), l.nota || null,
+      d && d.ruta, d && d.url, d && d.archivo, d && d.sha256, d && d.bytes, JSON.stringify(l.votos || []), notas(l),
       fold(`${l.ley} ${l.medida || ""} ${l.titulo}`)].map((v) => q(v ?? null)).join(", ") + ")";
   });
   const out = `supabase/migrations/${dia}0101${String(i).padStart(2, "0")}_datos_leyes_${a}_${b}.sql`;

@@ -150,7 +150,9 @@ def anteriores():
     tabla = {k: v for k, v in cargar(BASES, {"bases": {}})["bases"].items() if v.get("titulo")}
     out = {}
     for l in fuente["leyes"]:
-        c = clasificar(l, tabla)
+        # Muchos títulos de los noventa empiezan sin «Para» («Enmendar la Ley…»): las reglas lo esperan
+        t = l["titulo"] if not re.match(r"[^\W\d_]+(?:ar|er|ir)\b", l["titulo"], re.I) else "Para " + l["titulo"]
+        c = clasificar({**l, "titulo": t}, tabla)
         out[l["sutra"]] = {"n": c["n"], "m": c["m"], "pend": c["pend"]}
     with open(SAL_ANT, "w", encoding="utf-8") as f:
         json.dump({"fuente": "Clasificación de Borinquen a partir del título oficial de cada ley en SUTRA; no es una categoría oficial.",

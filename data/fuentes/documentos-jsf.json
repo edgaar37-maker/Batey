@@ -1,6 +1,6 @@
 {
  "fuente": "Junta de Supervisión y Administración Financiera para Puerto Rico, biblioteca de documentos",
- "consultado": "2026-12-28T18:30:31Z",
+ "consultado": "2026-12-28T20:59:36Z",
  "nota": "Copia exacta de cada archivo de la biblioteca de la Junta (Google Drive o docs.oversightboard.pr.gov), con su huella SHA-256. «fuente» es el enlace que publica la Junta; «url», la descarga directa. «sin_copia»: enlaces que no dieron un archivo (se enlaza el original).",
  "sin_copia": [
   "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/2022-33462_3185.docx",
@@ -109794,6 +109794,17 @@
    "ruta": "jsf/biblioteca/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3.pdf",
    "sha256": "60f1229e445984eb08bd4fcf5e00537e2606a8eb3bf47077f4aa14b2f1f94af9",
    "bytes": 401441
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "18J34PClejEUmI0x8WvhFheuvLYkpn3K9",
+   "fecha": "2026-12-26",
+   "fuente": "https://drive.google.com/file/d/18J34PClejEUmI0x8WvhFheuvLYkpn3K9/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=18J34PClejEUmI0x8WvhFheuvLYkpn3K9&export=download&confirm=t",
+   "archivo": "FOMB - Letter - P3A - Back-End Transition Funding - December 26, 2026.pdf",
+   "ruta": "jsf/biblioteca/18J34PClejEUmI0x8WvhFheuvLYkpn3K9.pdf",
+   "sha256": "7f77c5614b373af7a85257b487cd9f3d5b327fd77084ebef27bad53fd761ea7d",
+   "bytes": 479106
   },
   {
    "lista": "contratos",

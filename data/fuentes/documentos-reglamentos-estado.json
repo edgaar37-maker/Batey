@@ -1,6 +1,6 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
- "consultado": "2026-12-27T17:05:31Z",
+ "consultado": "2026-12-28T20:56:19Z",
  "nota": "PDF de cada reglamento radicado desde 2025-01-01, tal como lo publica el registro oficial, con su huella SHA-256.",
  "documentos": [
   {
@@ -2477,6 +2477,39 @@
    "ruta": "reglamentos/9827.pdf",
    "sha256": "30f5940c4a42206a0a89f035c5658534b3f525c8dd30c53e262647d19e842de8",
    "bytes": 1451389
+  },
+  {
+   "reglamento": "9828",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2026-12-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9828.pdf",
+   "archivo": "9828.pdf",
+   "ruta": "reglamentos/9828.pdf",
+   "sha256": "1afbd4e269c55357aaa38d1d197de66bf0080007c7e8f4802e258e617c1ed87f",
+   "bytes": 8906052
+  },
+  {
+   "reglamento": "9829",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9829.pdf",
+   "archivo": "9829.pdf",
+   "ruta": "reglamentos/9829.pdf",
+   "sha256": "4d71a2c1bfde0526e2b89662a5cef2b11a7c7f3151c9cce40c9134c5122b2a8a",
+   "bytes": 1763501
+  },
+  {
+   "reglamento": "9830",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9830.pdf",
+   "archivo": "9830.pdf",
+   "ruta": "reglamentos/9830.pdf",
+   "sha256": "16825b219dcdbbc6019031282f242ef903f249ea69c5c9215fdd9eb758bf0e6c",
+   "bytes": 1560748
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
  "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/ReglOnLine.aspx",
- "consultado": "2026-12-27T17:05:31Z",
+ "consultado": "2026-12-28T20:56:19Z",
  "nota": "Cada reglamento radicado en el Departamento de Estado según la Ley 38-2017 (LPAU), tal como lo muestra el registro oficial: número, título, agencia, fecha de radicación, estatus y PDF. Se lee agencia por agencia con «Status: Todos».",
  "agencias": 214,
  "agencias_fallidas": [],
@@ -80146,7 +80146,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "2007-03-06",
    "radicado_texto": "06-Mar-2007",
-   "estatus": "Activo",
+   "estatus": "Enmendado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/7312.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -107628,6 +107628,39 @@
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9827.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-16"
+  },
+  {
+   "numero": "9828",
+   "titulo": "REGLAMENTONUM.17 REGLAMENTO PARA EL ARRENDAMIENTO DE BIENES DE TRANSPORTE",
+   "agencia": "Oficina del Contralor Electoral",
+   "radicado": "2026-12-23",
+   "radicado_texto": "23-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9828.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-28"
+  },
+  {
+   "numero": "9829",
+   "titulo": "REGLAMENTO PARA LA IMPLANTACIÓN DE LA LEY 167 DE 11 DE AGOSTO DE 2002, SEGÚN ENMENDADA, CONOCIDO COMO REGLAMENTO PARA LA IMPLANTACIÓN Y SOSTENIMIENTO DE LOS PROGRAMAS DE AYUDA AL EMPLEADO (PAE)",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "radicado_texto": "23-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9829.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-28"
+  },
+  {
+   "numero": "9830",
+   "titulo": "REGLAMENTO DEL PROGRAMA DE MONITOREO DE RECETAS DE MEDICAMENTOS CONTROLADOS DE LA ASSMCA",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "radicado_texto": "23-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9830.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-28"
   }
  ]
 }

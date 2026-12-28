@@ -95,7 +95,7 @@
       box.__out = out;
       out.oncancel = function () { if (scA) { scA.cancel(); gapA && gapA.cancel(); box.parentNode.style.overflow = ""; } };
       out.onfinish = function () { box.__out = null; out.cancel(); if (scA) { scA.cancel(); gapA && gapA.cancel(); box.parentNode.style.overflow = ""; } box.className = "einfo idle"; var ni = elecIdle(); box.innerHTML = ni; box.__h = ni; box.__f = box.firstChild; };
-    } else if (!idle && sel && box.classList.contains("idle") && !svg.classList.contains("zoomed") && svg.__vb && !calmNow() && box.animate) {
+    } else if (!idle && sel && box.classList.contains("idle") && (!svg.classList.contains("zoomed") || svg.__free) && svg.__vb && !calmNow() && box.animate) {
       // al escoger desde toda la isla, el recuadro aparece poco a poco mientras el mapa se acerca (y en el teléfono se abre su espacio)
       box.className = "einfo"; box.innerHTML = html; box.__h = html; box.__f = box.firstChild;
       box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ZDUR, easing: ZEASE });
@@ -105,6 +105,7 @@
     // distritos representativos escogidos: el del círculo tocado, o todos los del municipio tocado
     var hds = ELEC.hd > 0 ? [ELEC.hd] : ELEC.pin >= 0 && !region ? G.munis[ELEC.pin].h.map(function (x) { return x[0]; }) : [];
     Array.prototype.forEach.call(svg.querySelectorAll("[data-hd]"), function (b) { b.setAttribute("aria-pressed", String(hds.indexOf(+b.dataset.hd) >= 0)); });
+    Array.prototype.forEach.call(svg.querySelectorAll(".mlab text"), function (t) { t.classList.toggle("dim", !!set && !set[+t.dataset.i]); });
     // borde del municipio escogido, encima de todo (sus vecinos, dibujados después, tapaban parte del borde)
     var po = svg.querySelector(".mpin"); if (po) { if (ELEC.pin >= 0) po.setAttribute("d", G.munis[ELEC.pin].d); else po.removeAttribute("d"); }
     elecZoom(svg, zoomSet());
@@ -171,40 +172,158 @@
     Array.prototype.forEach.call(svg.querySelectorAll("pattern"), function (p) { p.setAttribute("patternTransform", (p.id === "edots" ? "" : "rotate(45) ") + "scale(" + s.toFixed(4) + ")"); });
     Array.prototype.forEach.call(svg.querySelectorAll(".bd [data-x]"), function (g) { g.setAttribute("transform", "translate(" + g.dataset.x + " " + g.dataset.y + ") scale(" + sb.toFixed(4) + ")"); });
     svg.__vb = v;
+    // los nombres se vuelven a acomodar solo cuando el aumento cambió lo suficiente; entre medio crecen con el mapa
+    if (z < LABZ ? svg.__lz : !svg.__lz || Math.abs(z / svg.__lz - 1) > .1) muLabels(svg);
+  }
+  // ---------- nombres de los municipios ----------
+  // Aparecen al acercar el mapa: cada nombre sale cuando cabe entero dentro de su municipio (en una o dos líneas) sin
+  // tapar el círculo de un distrito, así que con toda la isla a la vista el mapa queda limpio.
+  var LABZ = 1.25;
+  function muPts(mu) { if (!mu.__p) { var n = mu.d.match(/-?\d+(\.\d+)?/g).map(Number); mu.__p = []; for (var j = 0; j + 1 < n.length; j += 2) mu.__p.push([n[j], n[j + 1]]); } return mu.__p; }
+  // tramo más ancho del municipio a la altura y
+  function muChord(mu, y) {
+    var P = muPts(mu), xs = [], best = null;
+    for (var i = 0, j = P.length - 1; i < P.length; j = i++) { var a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y)) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); }
+    xs.sort(function (a, b) { return a - b; });
+    for (var k = 0; k + 1 < xs.length; k += 2) if (!best || xs[k + 1] - xs[k] > best[1] - best[0]) best = [xs[k], xs[k + 1]];
+    return best;
+  }
+  // lugar para un texto de tw × th dentro del municipio, lo más cerca posible de su centro y sin tocar los círculos
+  function muSpot(mu, tw, th, circ) {
+    var b = muBox(mu), mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, best = null, bd = 1e9, N = 16;
+    for (var q = 0; q <= N; q++) {
+      var y = b[1] + th / 2 + (b[3] - b[1] - th) * q / N, lo = -1e9, hi = 1e9;
+      for (var t = -1; t <= 1; t++) { var c = muChord(mu, y + t * th * .45); if (!c) { hi = -1e9; break; } lo = Math.max(lo, c[0]); hi = Math.min(hi, c[1]); }
+      if (hi - lo < tw) continue;
+      [Math.max(lo + tw / 2, Math.min(hi - tw / 2, mx)), (lo + hi) / 2, lo + tw / 2, hi - tw / 2].forEach(function (x) {
+        var d = Math.hypot(x - mx, y - my); if (d >= bd) return;
+        if (circ.some(function (c) { return Math.hypot(Math.max(0, Math.abs(c[0] - x) - tw / 2), Math.max(0, Math.abs(c[1] - y) - th / 2)) < c[2]; })) return;
+        bd = d; best = [x, y];
+      });
+    }
+    return best;
+  }
+  function muLabels(svg) {
+    var g = svg.querySelector(".mlab"), G = D.map, v = svg.__vb; if (!g || !v) return;
+    var z = G.w / v[2], out = "";
+    if (z < LABZ) { g.innerHTML = ""; svg.__lz = 0; return; }
+    svg.__lz = z;
+    var px = v[2] / (svg.clientWidth || 800), cx = muLabels.c || (muLabels.c = document.createElement("canvas").getContext("2d")), fam = getComputedStyle(g).fontFamily, sb = 1 / Math.sqrt(z);
+    var circ = Array.prototype.map.call(svg.querySelectorAll(".bd [data-x]"), function (b) { return [+b.dataset.x, +b.dataset.y, +b.querySelector("circle").getAttribute("r") * sb + 2 * px]; });
+    var ps = svg.querySelectorAll("path.m");
+    cx.font = "600 100px " + fam;
+    G.munis.forEach(function (mu, i) {
+      var opts = [[mu.n]], cut = -1, mid = mu.n.length / 2;
+      for (var k = 0; k < mu.n.length; k++) if (mu.n.charAt(k) === " " && (cut < 0 || Math.abs(k - mid) < Math.abs(cut - mid))) cut = k;
+      if (cut > 0) opts.push([mu.n.slice(0, cut), mu.n.slice(cut + 1)]);
+      [13, 11.5, 10].some(function (f) {
+        return opts.some(function (l) {
+          var fs = f * px, tw = Math.max.apply(null, l.map(function (t) { return cx.measureText(t).width; })) / 100 * fs + 3 * px, s = muSpot(mu, tw, l.length * fs * 1.12, circ);
+          if (!s) return false;
+          var y0 = s[1] - (l.length - 1) * fs * .56 + fs * .36;
+          out += '<text data-i="' + i + '"' + (ps[i].classList.contains("dim") ? ' class="dim"' : '') + ' font-size="' + fs.toFixed(3) + '" stroke-width="' + (2.4 * px).toFixed(3) + '">' + l.map(function (t, q) { return '<tspan x="' + s[0].toFixed(2) + '" y="' + (y0 + q * fs * 1.12).toFixed(2) + '">' + esc(t) + '</tspan>'; }).join("") + '</text>';
+          return true;
+        });
+      });
+    });
+    g.innerHTML = out;
+  }
+  // ---------- acercamiento libre: dos dedos (o Ctrl + rueda / pellizco del panel táctil en el escritorio) ----------
+  // Sirve desde el principio, sin escoger nada. Desde entonces la vista es de la persona (svg.__free): escoger un
+  // municipio no la mueve, salvo que su distrito se vea mejor más de cerca. «Ver toda la isla» la devuelve.
+  function mapMaxZ(svg) { return Math.max(5, Math.min(10, 6.5 * D.map.w / (svg.clientWidth || 800))); }
+  // alto del marco en pantalla según el aumento: crece poco a poco, para que haya dónde moverse, pero nunca más que
+  // la isla misma (si no, quedaría un hueco debajo del mapa)
+  function freeH(svg, w, z) {
+    var h0 = w * D.map.h / D.map.w, vh = window.innerHeight || 800, H = narrowMap() ? Math.min(Math.max(200, vh - 330), w) : (svg.__mh || (svg.__mh = mapRoom(svg)));
+    return Math.min(Math.max(h0, H), h0 * Math.max(1, z));
+  }
+  // estado al empezar: qué punto del mapa está bajo (x, y) de la pantalla, con cuánto aumento y qué alto
+  function freeStart(svg, x, y) {
+    if (svg.__raf) { cancelAnimationFrame(svg.__raf); svg.__raf = 0; }
+    var r = svg.getBoundingClientRect(), v = svg.__vb, z = D.map.w / v[2];
+    return { w: r.width, z: z, dh: r.height - freeH(svg, r.width, z), px: v[0] + (x - r.left) / r.width * v[2], py: v[1] + (y - r.top) / r.width * v[2] };
+  }
+  // deja ese punto bajo (x, y) con el aumento z
+  function freeTo(svg, s, x, y, z) {
+    var G = D.map; z = Math.max(1, Math.min(Math.max(mapMaxZ(svg), s.z), z));
+    var r = svg.getBoundingClientRect(), w = G.w / z, near = Math.max(0, 1 - Math.abs(Math.log(z / s.z)) / Math.log(1.6)), h = w * (freeH(svg, s.w, z) + (z > 1 ? s.dh * near : 0)) / s.w;
+    // cuánto mar se puede ver más allá de la isla: nada al empezar, y un poco más mientras más cerca
+    var mx = .5 * Math.min(1, z - 1), my = .5 * Math.max(0, Math.min(1, (z - 3) / 3));
+    function lim(a, size, full, m) { var lo = -size * m, hi = full - size * (1 - m); return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, a)); }
+    svg.__free = true; svg.__zt = null;
+    zoomApply(svg, [lim(s.px - (x - r.left) / s.w * w, w, G.w, mx), lim(s.py - (y - r.top) / s.w * w, h, G.h, my), w, h]);
+    svg.classList.toggle("zoomed", z > 1.001);
+    var rb = document.querySelector("#elec .ezout"); if (rb) rb.disabled = z <= 1.001 && !zoomSet();
+  }
+  function freeEnd(svg) {
+    if (svg.__vb[2] > D.map.w / 1.04 && !zoomSet()) { svg.__free = false; svg.__zt = null; elecZoom(svg, null); }
+    muLabels(svg);
+  }
+  function elecPinch(svg) {
+    if (!svg) return;
+    var s = null, wt = 0;
+    function two(T) { return { x: (T[0].clientX + T[1].clientX) / 2, y: (T[0].clientY + T[1].clientY) / 2, d: Math.max(10, Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY)) }; }
+    // los dedos que empezaron sobre el mapa (cada uno puede estar en un municipio distinto: targetTouches no sirve)
+    function on(e) { return Array.prototype.filter.call(e.touches, function (t) { return svg.contains(t.target); }); }
+    function start(T) { var q = T.length > 1 ? two(T) : { x: T[0].clientX, y: T[0].clientY, d: 0 }; s = freeStart(svg, q.x, q.y); s.d = q.d; }
+    svg.addEventListener("touchstart", function (e) {
+      var T = on(e); if (T.length < 2) return; // un dedo: desplaza la página o, acercado, mueve el mapa (elecPan)
+      e.preventDefault(); EDRAG = null; ELEC.pinch = true; svg.classList.remove("panning"); start(T);
+    }, { passive: false });
+    svg.addEventListener("touchmove", function (e) {
+      if (!s) return; e.preventDefault();
+      var T = on(e);
+      if (T.length > 1 && s.d) { var q = two(T); freeTo(svg, s, q.x, q.y, s.z * q.d / s.d); }
+      else if (T.length === 1 && !s.d) freeTo(svg, s, T[0].clientX, T[0].clientY, s.z);
+    }, { passive: false });
+    function end(e) {
+      if (!s) return;
+      var T = on(e); if (T.length) { start(T); return; } // al levantar un dedo, el otro sigue moviendo el mapa
+      s = null; ELEC.pinch = false; ELEC.noclick = Date.now() + 350; freeEnd(svg);
+    }
+    svg.addEventListener("touchend", end); svg.addEventListener("touchcancel", end);
+    svg.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey) return; e.preventDefault();
+      var w = freeStart(svg, e.clientX, e.clientY); freeTo(svg, w, e.clientX, e.clientY, w.z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .01));
+      clearTimeout(wt); wt = setTimeout(function () { freeEnd(svg); }, 180);
+    }, { passive: false });
   }
   // Mover el mapa acercado con el dedo o el ratón; un arrastre no cuenta como toque
+  var EDRAG = null;
   function elecPan(root) {
-    var drag = null;
     root.addEventListener("pointerdown", function (e) {
-      var svg = e.target.closest && e.target.closest(".emap.zoomed"); if (!svg || !svg.__vb || (e.pointerType === "mouse" && e.button !== 0)) return;
-      drag = { svg: svg, x: e.clientX, y: e.clientY, vb: svg.__vb.slice(), k: svg.__vb[2] / svg.getBoundingClientRect().width, id: e.pointerId, moved: false };
+      var svg = e.target.closest && e.target.closest(".emap.zoomed"); if (!svg || !svg.__vb || ELEC.pinch || (e.pointerType === "mouse" && e.button !== 0)) return;
+      EDRAG = { svg: svg, x: e.clientX, y: e.clientY, vb: svg.__vb.slice(), k: svg.__vb[2] / svg.getBoundingClientRect().width, id: e.pointerId, moved: false };
     });
     root.addEventListener("pointermove", function (e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
-      if (!drag.moved) { drag.moved = true; try { drag.svg.setPointerCapture(e.pointerId); } catch (x) {} drag.svg.classList.add("panning"); if (drag.svg.__raf) { cancelAnimationFrame(drag.svg.__raf); drag.svg.__raf = 0; } }
-      var G = D.map, v = drag.vb, x = v[0] - dx * drag.k, y = v[1] - dy * drag.k;
+      if (!EDRAG || e.pointerId !== EDRAG.id) return;
+      var dx = e.clientX - EDRAG.x, dy = e.clientY - EDRAG.y;
+      if (!EDRAG.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+      if (!EDRAG.moved) { EDRAG.moved = true; try { EDRAG.svg.setPointerCapture(e.pointerId); } catch (x) {} EDRAG.svg.classList.add("panning"); if (EDRAG.svg.__raf) { cancelAnimationFrame(EDRAG.svg.__raf); EDRAG.svg.__raf = 0; } }
+      var G = D.map, v = EDRAG.vb, x = v[0] - dx * EDRAG.k, y = v[1] - dy * EDRAG.k;
       // sin salirse de la isla: al menos un tercio del recuadro sigue sobre el mapa
       x = Math.min(Math.max(x, -v[2] * .66), G.w - v[2] * .34); y = Math.min(Math.max(y, -v[3] * .66), G.h - v[3] * .34);
-      zoomApply(drag.svg, [x, y, v[2], v[3]]);
+      zoomApply(EDRAG.svg, [x, y, v[2], v[3]]);
     });
     function end(e) {
-      if (!drag || (e && e.pointerId !== drag.id)) return;
-      if (drag.moved) { ELEC.noclick = Date.now() + 400; drag.svg.classList.remove("panning"); }
-      drag = null;
+      if (!EDRAG || (e && e.pointerId !== EDRAG.id)) return;
+      if (EDRAG.moved) { ELEC.noclick = Date.now() + 400; EDRAG.svg.classList.remove("panning"); }
+      EDRAG = null;
     }
     root.addEventListener("pointerup", end); root.addEventListener("pointercancel", end);
     // el toque que cierra un arrastre no escoge el municipio que quedó debajo
     root.addEventListener("click", function (e) { if (Date.now() < (ELEC.noclick || 0) && e.target.closest && e.target.closest(".emap")) { e.stopPropagation(); e.preventDefault(); ELEC.noclick = 0; } }, true);
   }
   function elecZoom(svg, set) {
-    var to = zoomBox(set, svg), from = svg.__vb, zoomed = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout"), was = svg.classList.contains("zoomed"), calm = calmNow();
-    if (rb) rb.disabled = !zoomed;
-    svg.classList.toggle("zoomed", zoomed);
+    var free = svg.__free && svg.__vb, from = svg.__vb, to = free ? from : zoomBox(set, svg), near = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout"), calm = calmNow();
+    var wr = svg.closest(".emapwrap"), was = !!(wr && wr.__sel), zoomed = !!set && (near || !!free);
+    if (wr) wr.__sel = zoomed;
+    if (rb) rb.disabled = !near && !zoomed;
+    svg.classList.toggle("zoomed", near);
     // con algo escogido, la leyenda se quita: debajo del mapa queda el recuadro de lo escogido. Al volver a toda la isla,
     // la leyenda se abre poco a poco mientras el mapa se aleja, sin empujar de golpe lo de abajo
-    var wr = svg.closest(".emapwrap"), mf = wr && wr.querySelector(".mapfoot");
+    var mf = wr && wr.querySelector(".mapfoot");
     if (mf && mf.__in) { mf.__in.cancel(); mf.__in = null; }
     if (mf && !was && zoomed && from && !calm && mf.animate) {
       // al acercar, la leyenda se cierra poco a poco y se quita al final
@@ -219,6 +338,7 @@
       var fa = mf.animate([{ height: "0px", opacity: 0, marginTop: "-10px" }, { height: mh + "px", opacity: 1, marginTop: "2px" }], { duration: ZDUR, easing: ZEASE });
       fa.onfinish = fa.oncancel = function () { mf.style.overflow = ""; };
     }
+    if (free) return; // la vista la puso la persona con los dedos: se queda donde está
     if (svg.__zt && svg.__zt.join() === to.join()) return;
     svg.__zt = to; if (svg.__raf) cancelAnimationFrame(svg.__raf);
     if (!from || calm) { zoomApply(svg, to); return; }
@@ -227,7 +347,7 @@
     function step(t) {
       if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ZDUR), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       zoomApply(svg, from.map(function (a, j) { return a + (to[j] - a) * e; }));
-      if (k < 1) svg.__raf = requestAnimationFrame(step); else svg.__raf = 0;
+      if (k < 1) svg.__raf = requestAnimationFrame(step); else { svg.__raf = 0; setTimeout(function () { if (svg.isConnected && !svg.__raf) muLabels(svg); }, 60); }
     }
     svg.__raf = requestAnimationFrame(step);
   }

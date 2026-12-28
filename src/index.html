@@ -778,6 +778,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       var b = e.target.closest("[data-emode]"); if (b) { ELEC.mode = b.dataset.emode; ELEC.hd = -1; ELEC.hover = -1; ELEC.pin = -1; renderElec(); return; }
       // la leyenda, los círculos y «Ver toda la isla» llevan el mapa a su lugar aunque se haya acercado con los dedos
       var emap = el.querySelector(".emap"); if (emap && e.target.closest("[data-ezout], [data-sd], [data-hd]")) emap.__free = false;
+      if (emap && e.target.closest("[data-ezout]")) emap.__zt = null; // vuelve al centro aunque solo se haya arrastrado
       if (e.target.closest("[data-ezout]")) { ELEC.sd = -1; ELEC.sd2 = -1; ELEC.hd = -1; ELEC.hover = -1; ELEC.pin = -1; elecSet(); return; }
       var hb = e.target.closest(".emap [data-hd]"); if (hb) { var hd = +hb.dataset.hd; ELEC.hd = ELEC.hd === hd ? -1 : hd; ELEC.sd = -1; ELEC.sd2 = -1; ELEC.hover = -1; ELEC.pin = -1; elecSet(); return; }
       var c = e.target.closest("[data-sd]"); if (c) { var j = +c.dataset.sd; ELEC.sd = ELEC.sd === j && ELEC.sd2 < 0 ? -1 : j; ELEC.sd2 = -1; ELEC.hd = -1; ELEC.hover = -1; ELEC.pin = -1; elecSet(); return; }

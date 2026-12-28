@@ -123,7 +123,14 @@ test.describe("Pestañas", () => {
     await expect(page.locator('[data-oview="chart"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".odbr")).toHaveCount(3);
     await page.locator('[data-oview="list"]').click();
+    // la Lista abre con las tres ramas cerradas, como el diagrama
+    await expect(page.locator("button.olbr")).toHaveCount(3);
+    await expect(page.locator("button.olgh").first()).toBeHidden();
+    await page.locator("[data-olall]").click();
     await expect(page.locator("button.olgh").first()).toBeVisible();
+    await expect(page.locator("[data-olall]")).toHaveText(/Colapsar todo|Collapse all/);
+    await page.locator("[data-olall]").click();
+    await expect(page.locator("button.olgh").first()).toBeHidden();
     await expect(page.locator("#ecoOpen")).toBeVisible();
   });
 
@@ -488,6 +495,7 @@ test.describe("Estructura", () => {
   test("Organigrama: lista y diagrama", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator('[data-oview="list"]').click();
+    await page.locator('button.olbr[data-olbt="exe"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     await page.locator('[data-oview="chart"]').click();
     await expect(page.locator('[data-oview="chart"]')).toHaveAttribute("aria-pressed", "true");
@@ -544,6 +552,7 @@ test.describe("Estructura", () => {
   test("Ficha de una entidad del organigrama", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator('[data-oview="list"]').click();
+    await page.locator('button.olbr[data-olbt="exe"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     const entidad = page.locator('section[data-olg="dep"] .olb').first();
     const nombre = (await entidad.locator("b").first().innerText()).trim();
@@ -638,6 +647,7 @@ test.describe("Estructura", () => {
   test("ⓘ de un informe en la ficha de la entidad: resalta su archivo más reciente", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator('[data-oview="list"]').click();
+    await page.locator('button.olbr[data-olbt="exe"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     await page.locator('[data-olo="salud"]').first().click();
     await page.locator("#osheet .fu-li .srci").first().click();

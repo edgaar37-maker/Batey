@@ -771,6 +771,8 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       var olo = e.target.closest("[data-olo]"); if (olo) { openSheet(olo.dataset.olo); return; }
       var otg = e.target.closest("[data-oltg]"); if (otg) { olToggle(otg, otg.dataset.oltg); return; }
       var ogt = e.target.closest("[data-olgt]"); if (ogt) { olToggle(ogt, "g_" + ogt.dataset.olgt); return; }
+      var obt = e.target.closest("[data-olbt]"); if (obt) { olToggle(obt, "b_" + obt.dataset.olbt); return; }
+      if (e.target.closest("[data-olall]")) { olAll(); return; }
       if (e.target.closest("[data-obud]")) { ORG.bud = !ORG.bud; renderElec(); return; }
       if (e.target.closest("[data-odebt]")) { ORG.debt = !ORG.debt; renderElec(); return; }
       var o = e.target.closest("[data-open]"); if (o) { select("leg", o.dataset.open); return; }

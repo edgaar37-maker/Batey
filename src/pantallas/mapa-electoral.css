@@ -49,16 +49,16 @@
 /* con algo escogido: sin leyenda (el recuadro de lo escogido queda debajo) y el mapa se mueve con el dedo o el ratón */
 .emapwrap.zoomed .mapfoot { display: none; }
 .emapwrap { scroll-margin-top: 8px; }
-/* sin acercar, un dedo desplaza la página y dos acercan el mapa */
-.emap { touch-action: pan-y; }
-.emap.zoomed { touch-action: none; cursor: grab; }
+/* sin acercar, un dedo hacia arriba o abajo desplaza la página y hacia los lados mueve el mapa; dos lo acercan */
+.emap { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.emap.zoomed { touch-action: none; }
 /* nombres de los municipios (solo con el mapa acercado): los colores del mapa son claros en los dos temas */
 .emap .mlab { pointer-events: none; font-family: var(--f-sans); font-weight: 600; }
 .emap .mlab text { fill: #18212E; stroke: rgba(255,255,255,.6); stroke-linejoin: round; paint-order: stroke; text-anchor: middle; transition: opacity .15s ease; }
 .emap .mlab text.dim { fill: var(--mlab-dim, #18212E); stroke: none; opacity: .5; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mlab-dim: #ECE8DE; } }
 :root[data-theme="dark"] { --mlab-dim: #ECE8DE; }
-.emap.zoomed.panning, .emap.zoomed.panning path.m { cursor: grabbing; }
+.emap.panning, .emap.panning path.m { cursor: grabbing; }
 .emap .bd circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
 .emap .bd text { font: 600 8px Inter, system-ui, sans-serif; fill: var(--solid); text-anchor: middle; dominant-baseline: central; }
 .elegend { display: flex; flex-wrap: wrap; gap: 6px 8px; }

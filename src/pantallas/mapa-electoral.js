@@ -249,15 +249,16 @@
     var G = D.map; z = Math.max(1, Math.min(Math.max(mapMaxZ(svg), s.z), z));
     var r = svg.getBoundingClientRect(), w = G.w / z, near = Math.max(0, 1 - Math.abs(Math.log(z / s.z)) / Math.log(1.6)), h = w * (freeH(svg, s.w, z) + (z > 1 ? s.dh * near : 0)) / s.w;
     // cuánto mar se puede ver más allá de la isla: nada al empezar, y un poco más mientras más cerca
-    var mx = .5 * Math.min(1, z - 1), my = .5 * Math.max(0, Math.min(1, (z - 3) / 3));
+    // (si ya lo había arrastrado, lo mismo que deja el arrastre, para que no salte)
+    var mx = svg.__moved ? .66 : .5 * Math.min(1, z - 1), my = svg.__moved ? .66 : .5 * Math.max(0, Math.min(1, (z - 3) / 3));
     function lim(a, size, full, m) { var lo = -size * m, hi = full - size * (1 - m); return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, a)); }
     svg.__free = true; svg.__zt = null;
     zoomApply(svg, [lim(s.px - (x - r.left) / s.w * w, w, G.w, mx), lim(s.py - (y - r.top) / s.w * w, h, G.h, my), w, h]);
     svg.classList.toggle("zoomed", z > 1.001);
-    var rb = document.querySelector("#elec .ezout"); if (rb) rb.disabled = z <= 1.001 && !zoomSet();
+    var rb = document.querySelector("#elec .ezout"); if (rb) rb.disabled = z <= 1.001 && !zoomSet() && !svg.__moved;
   }
   function freeEnd(svg) {
-    if (svg.__vb[2] > D.map.w / 1.04 && !zoomSet()) { svg.__free = false; svg.__zt = null; elecZoom(svg, null); }
+    if (svg.__vb[2] > D.map.w / 1.04 && !zoomSet()) { svg.__free = svg.__moved = false; svg.__zt = null; elecZoom(svg, null); }
     muLabels(svg);
   }
   function elecPinch(svg) {
@@ -272,7 +273,8 @@
       e.preventDefault(); EDRAG = null; ELEC.pinch = true; svg.classList.remove("panning"); start(T);
     }, { passive: false });
     svg.addEventListener("touchmove", function (e) {
-      if (!s) return; e.preventDefault();
+      if (!s) { if (EDRAG && EDRAG.moved && e.cancelable) e.preventDefault(); return; } // el dedo ya mueve el mapa: la página no se desplaza
+      e.preventDefault();
       var T = on(e);
       if (T.length > 1 && s.d) { var q = two(T); freeTo(svg, s, q.x, q.y, s.z * q.d / s.d); }
       else if (T.length === 1 && !s.d) freeTo(svg, s, T[0].clientX, T[0].clientY, s.z);
@@ -289,18 +291,25 @@
       clearTimeout(wt); wt = setTimeout(function () { freeEnd(svg); }, 180);
     }, { passive: false });
   }
-  // Mover el mapa acercado con el dedo o el ratón; un arrastre no cuenta como toque
+  // Mover el mapa con el dedo o el ratón, siempre: también con toda la isla a la vista (pedido del dueño, 28 dic. 2026).
+  // Un arrastre no cuenta como toque. En el teléfono, sin acercar, el dedo mueve el mapa solo si empieza hacia los
+  // lados; hacia arriba o abajo desplaza la página, para que nadie se quede atrapado en el mapa al bajar.
   var EDRAG = null;
   function elecPan(root) {
     root.addEventListener("pointerdown", function (e) {
-      var svg = e.target.closest && e.target.closest(".emap.zoomed"); if (!svg || !svg.__vb || ELEC.pinch || (e.pointerType === "mouse" && e.button !== 0)) return;
+      var svg = e.target.closest && e.target.closest(".emap"); if (!svg || !svg.__vb || ELEC.pinch || (e.pointerType === "mouse" && e.button !== 0)) return;
       EDRAG = { svg: svg, x: e.clientX, y: e.clientY, vb: svg.__vb.slice(), k: svg.__vb[2] / svg.getBoundingClientRect().width, id: e.pointerId, moved: false };
     });
     root.addEventListener("pointermove", function (e) {
       if (!EDRAG || e.pointerId !== EDRAG.id) return;
       var dx = e.clientX - EDRAG.x, dy = e.clientY - EDRAG.y;
       if (!EDRAG.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
-      if (!EDRAG.moved) { EDRAG.moved = true; try { EDRAG.svg.setPointerCapture(e.pointerId); } catch (x) {} EDRAG.svg.classList.add("panning"); if (EDRAG.svg.__raf) { cancelAnimationFrame(EDRAG.svg.__raf); EDRAG.svg.__raf = 0; } }
+      if (!EDRAG.moved && e.pointerType === "touch" && !EDRAG.svg.classList.contains("zoomed") && Math.abs(dy) > Math.abs(dx)) { EDRAG = null; return; }
+      if (!EDRAG.moved) {
+        // sin nada escogido, la vista pasa a ser de la persona: se queda donde la dejó hasta «Ver toda la isla»
+        EDRAG.svg.__moved = true; if (!zoomSet()) { EDRAG.svg.__free = true; EDRAG.svg.__zt = null; }
+        var rb = document.querySelector("#elec .ezout"); if (rb) rb.disabled = false;
+        EDRAG.moved = true; try { EDRAG.svg.setPointerCapture(e.pointerId); } catch (x) {} EDRAG.svg.classList.add("panning"); if (EDRAG.svg.__raf) { cancelAnimationFrame(EDRAG.svg.__raf); EDRAG.svg.__raf = 0; } }
       var G = D.map, v = EDRAG.vb, x = v[0] - dx * EDRAG.k, y = v[1] - dy * EDRAG.k;
       // sin salirse de la isla: al menos un tercio del recuadro sigue sobre el mapa
       x = Math.min(Math.max(x, -v[2] * .66), G.w - v[2] * .34); y = Math.min(Math.max(y, -v[3] * .66), G.h - v[3] * .34);
@@ -319,7 +328,8 @@
     var free = svg.__free && svg.__vb, from = svg.__vb, to = free ? from : zoomBox(set, svg), near = to[2] < D.map.w - .01, rb = document.querySelector("#elec .ezout"), calm = calmNow();
     var wr = svg.closest(".emapwrap"), was = !!(wr && wr.__sel), zoomed = !!set && (near || !!free);
     if (wr) wr.__sel = zoomed;
-    if (rb) rb.disabled = !near && !zoomed;
+    if (!free && !(svg.__zt && svg.__zt.join() === to.join())) svg.__moved = false;
+    if (rb) rb.disabled = !near && !zoomed && !svg.__moved;
     svg.classList.toggle("zoomed", near);
     // con algo escogido, la leyenda se quita: debajo del mapa queda el recuadro de lo escogido. Al volver a toda la isla,
     // la leyenda se abre poco a poco mientras el mapa se aleja, sin empujar de golpe lo de abajo

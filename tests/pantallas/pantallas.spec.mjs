@@ -267,6 +267,23 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#einfo")).toContainText("Arecibo");
   });
 
+  test("Mapa: con el ratón se arrastra con toda la isla a la vista, sin escoger nada", async ({ page, errores }, info) => {
+    test.skip(info.project.name !== "escritorio", "solo con ratón");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    const mapa = page.locator("#elec .emap"), caja = await mapa.boundingBox(), cx = caja.x + caja.width / 2, cy = caja.y + caja.height / 2;
+    await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 120, cy + 40, { steps: 6 }); await page.mouse.up();
+    const vista = await mapa.getAttribute("viewBox");
+    expect(vista).toMatch(/^-\d+\.\d\d -\d+\.\d\d 640/);
+    await expect(mapa.locator(".mpin")).not.toHaveAttribute("d", /./);
+    // pasar el cursor por otros municipios no lo devuelve
+    await page.mouse.move(cx - 100, cy, { steps: 4 });
+    expect(await mapa.getAttribute("viewBox")).toBe(vista);
+    await page.locator("#elec [data-ezout]").click();
+    await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+    await expect(page.locator("#elec [data-ezout]")).toBeHidden();
+  });
+
   test("Mapa: un municipio en dos distritos escoge los dos", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, "#gobierno");
@@ -296,6 +313,27 @@ test.describe("Toques en el teléfono", () => {
     await expect(mapa.locator(".mpin")).toHaveAttribute("d", /^M/);
     await expect(page.locator("#einfo")).toContainText("Arecibo");
     await expect(mapa).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+  });
+
+  test("Mapa: con toda la isla a la vista, un dedo hacia los lados lo mueve y hacia arriba baja la página", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    const mapa = page.locator("#elec .emap"), cdp = await page.context().newCDPSession(page);
+    const caja = await mapa.boundingBox(), cx = caja.x + caja.width / 2, cy = caja.y + caja.height / 2;
+    const dedo = async (dx, dy) => {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: cx, y: cy }] });
+      for (let k = 1; k <= 10; k++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: cx + dx * k / 10, y: cy + dy * k / 10 }] });
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    };
+    await dedo(-80, 0);
+    await expect(mapa).toHaveAttribute("viewBox", /^1\d\d\.\d\d 0\.00 640/);
+    await expect(page.locator("#einfo")).toHaveClass(/idle/);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.locator("#elec [data-ezout]").click();
+    await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+    await dedo(0, -120);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(50);
+    await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
   });
 
   test("Mapa: dos dedos lo acercan sin escoger nada, salen los nombres y un toque escoge el municipio", async ({ page, errores }) => {

@@ -89,6 +89,10 @@ test.describe("Pestañas", () => {
     await expect(page.locator("#elec .emap")).toHaveCount(0);
     await page.locator('[data-gtab="ley"]').click();
     await expect(page.locator("#lawentry")).toBeVisible();
+    // El título va pegado a las pestañas, sin antetítulo ni descripción (pedido del dueño, 28 dic. 2026)
+    await expect(page.locator("#lawentry .eyebrow")).toHaveCount(0);
+    const tabs = await page.locator(".gtabs").boundingBox(), titulo = await page.locator("#lawentry h3").boundingBox();
+    expect(titulo.y - (tabs.y + tabs.height)).toBeLessThan(32);
     // Reglamentos y auditorías ya no van en Gobierno (decidido por el dueño, 10 dic. 2026): viven en el repertorio
     await expect(page.locator("#regentry")).toBeHidden();
     await expect(page.locator("#audentry")).toBeHidden();
@@ -119,7 +123,14 @@ test.describe("Pestañas", () => {
     await expect(page.locator('[data-oview="chart"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".odbr")).toHaveCount(3);
     await page.locator('[data-oview="list"]').click();
+    // la Lista abre con las tres ramas cerradas, como el diagrama
+    await expect(page.locator("button.olbr")).toHaveCount(3);
+    await expect(page.locator("button.olgh").first()).toBeHidden();
+    await page.locator("[data-olall]").click();
     await expect(page.locator("button.olgh").first()).toBeVisible();
+    await expect(page.locator("[data-olall]")).toHaveText(/Colapsar todo|Collapse all/);
+    await page.locator("[data-olall]").click();
+    await expect(page.locator("button.olgh").first()).toBeHidden();
     // La cronología económica pasó a la pestaña Economía
     await expect(page.locator("#ecoOpen")).toBeHidden();
   });
@@ -532,6 +543,7 @@ test.describe("Estructura", () => {
   test("Organigrama: lista y diagrama", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator('[data-oview="list"]').click();
+    await page.locator('button.olbr[data-olbt="exe"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     await page.locator('[data-oview="chart"]').click();
     await expect(page.locator('[data-oview="chart"]')).toHaveAttribute("aria-pressed", "true");
@@ -588,6 +600,7 @@ test.describe("Estructura", () => {
   test("Ficha de una entidad del organigrama", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator('[data-oview="list"]').click();
+    await page.locator('button.olbr[data-olbt="exe"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     const entidad = page.locator('section[data-olg="dep"] .olb').first();
     const nombre = (await entidad.locator("b").first().innerText()).trim();
@@ -682,6 +695,7 @@ test.describe("Estructura", () => {
   test("ⓘ de un informe en la ficha de la entidad: resalta su archivo más reciente", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator('[data-oview="list"]').click();
+    await page.locator('button.olbr[data-olbt="exe"]').click();
     await page.locator('button.olgh[data-olgt="dep"]').click();
     await page.locator('[data-olo="salud"]').first().click();
     await page.locator("#osheet .fu-li .srci").first().click();

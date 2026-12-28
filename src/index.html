@@ -472,7 +472,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 
   <!-- Leyes del cuatrienio: todas en lista colapsada; el buscador la filtra. Cada ley lleva a su documento y a sus conversaciones en El Batey -->
   <section class="ecoentry lawentry tab-gov" id="lawentry">
-    <div><p class="eyebrow" data-i18n="lawsEyebrow">Laws</p><h3 data-i18n="lawsTitle">Laws of the 2025–2028 term</h3><p class="note" data-i18n="lawsSub">Search by number, bill or title. Each law has its official document and its conversations in El Batey.</p></div>
+    <h3 data-i18n="lawsTitle">Laws of the 2025–2028 term</h3>
     <form class="lawfind" id="lawFind" role="search"><label class="sr" for="lawQ" data-i18n="govFind">Search by number, bill or title</label><input id="lawQ" class="search" type="search" autocomplete="off"><button class="btn primary" type="submit" data-i18n="lawsGo">Search</button></form>
     <div class="lawlist" id="lawList" aria-live="polite"></div>
     <p class="orgsrc"><button type="button" class="btn sm" data-fubox="" data-fucita="gobierno" data-i18n="orgSrcAll">Sources for this page</button></p>
@@ -772,6 +772,8 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       var olo = e.target.closest("[data-olo]"); if (olo) { openSheet(olo.dataset.olo); return; }
       var otg = e.target.closest("[data-oltg]"); if (otg) { olToggle(otg, otg.dataset.oltg); return; }
       var ogt = e.target.closest("[data-olgt]"); if (ogt) { olToggle(ogt, "g_" + ogt.dataset.olgt); return; }
+      var obt = e.target.closest("[data-olbt]"); if (obt) { olToggle(obt, "b_" + obt.dataset.olbt); return; }
+      if (e.target.closest("[data-olall]")) { olAll(); return; }
       if (e.target.closest("[data-obud]")) { ORG.bud = !ORG.bud; renderElec(); return; }
       if (e.target.closest("[data-odebt]")) { ORG.debt = !ORG.debt; renderElec(); return; }
       var o = e.target.closest("[data-open]"); if (o) { select("leg", o.dataset.open); return; }
@@ -786,9 +788,12 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
       var m = e.target.closest("path.m"); if (m) { var mu = D.map.munis[+m.dataset.i], mas = areasOf(mu); ELEC.hd = -1; if ((ELEC.mode === "sen" || isOld()) && mas.length) { ELEC.sd = sdIdx(mas[0]); ELEC.sd2 = mas.length > 1 ? sdIdx(mas[1]) : -1; } /* municipio en dos distritos: los dos quedan escogidos y a la vista */ ELEC.hover = +m.dataset.i; ELEC.pin = ELEC.pin === +m.dataset.i ? -1 : +m.dataset.i; if (emap && emap.__free && ELEC.pin >= 0 && zoomBox(zoomSet(), emap)[2] < emap.__vb[2]) emap.__free = false; elecSet(); }
     });
   }
-  function applyStatic() {
+  function applyTexts() {
     document.documentElement.lang = lang;
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) { el.textContent = tt(el.getAttribute("data-i18n")); });
+  }
+  function applyStatic() {
+    applyTexts();
     document.getElementById("q").placeholder = tt("ph");
     document.getElementById("svg").setAttribute("aria-label", tt("svgLabel"));
     document.getElementById("nav").setAttribute("aria-label", tt("navLabel"));
@@ -983,6 +988,8 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   // #batey/perfil/<id>: perfil público dentro de El Batey (lo abre data/batey-conversaciones.js)
   var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : null);
   var startTab = null; try { startTab = localStorage.getItem("pr-tab-inicio"); } catch (x) {}
+  // Los textos fijos salen ya en el idioma escogido, sin esperar a Supabase (la barra de abajo se veía en inglés)
+  applyTexts();
   setTab(hashTab || startTab || "gov", false);
   document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
   window.addEventListener("hashchange", function () { var g = gtFromHash(); if (g && g !== ELEC.gtab && document.getElementById("elec").firstChild) govTab(g, true); });

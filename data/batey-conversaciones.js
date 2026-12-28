@@ -155,6 +155,7 @@
     ".bt-pick button:hover, .bt-pick button:focus-visible { background: var(--bg); }",
     ".bt-pick b { font-weight: 600; color: var(--ink); } .bt-pick span { color: var(--muted); }",
     ".bt-picked { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; background: var(--c-E4EBF4, #E4EBF4); border-radius: 6px; padding: 6px 10px; }",
+    ".bt-pe h2 { font-size: 24px; } .bt-pe small { color: var(--muted); } .bt-ck { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); cursor: pointer; } .bt-form .bt-ck input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }",
     ".bt-lbl { font-size: 12.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 4px; }",
     ".bt-sec { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -4px !important; }",
     ".bt-modbar { display: flex; justify-content: flex-end; }",
@@ -214,7 +215,8 @@
       qWrite: "Escriba lo que piensa sobre este pasaje; la cita acompaña su texto.", errQShort: "Escriba su propio texto (al menos {n} caracteres); la cita no se publica sola.",
       qReady: "Pasaje listo para adjuntar. Elija una conversación sobre esta ley o abra una nueva y escriba su comentario: la cita va dentro de él, nunca sola.", qDrop: "Descartar la cita",
       qNote: "Una cita por comentario, debajo de su texto. Se muestra la imagen del documento oficial.", qGone: "La cita no se pudo mostrar; abra el documento oficial.",
-      fTopics: "Temas", fNews: "Novedades",
+      fTopics: "Temas", fNews: "Novedades", fMine: "Mi perfil",
+      peName: "Nombre visible", peBio: "Presentación (opcional)", peBioHint: "Hasta 280 caracteres. Hable de sus intereses, no de datos personales.", pePueblo: "Mi pueblo", pePuebloHint: "Se sugiere al abrir un tema sobre su pueblo.", peNoPueblo: "Sin pueblo escogido", peShow: "Mostrar mi pueblo en el perfil", peNote: "Su perfil es público: muestra su nombre, su presentación y lo que publica en El Batey. Su correo nunca se muestra.", peSaving: "Guardando…",
       newsLede: "Lo más reciente que entró a Borinquen, por su fecha oficial: leyes firmadas, órdenes ejecutivas, votaciones, vetos y temas nuevos. Cada entrada trae su documento oficial.",
       nLaw: "Ley firmada", nOrder: "Orden ejecutiva", nViewOrder: "Ver la orden", nVote: "Votación", nVeto: "Veto", nTopic: "Tema nuevo",
       nVoteT: "{c}: {r}", senate: "Senado", house: "Cámara", passed: "aprobada", failed: "derrotada",
@@ -281,7 +283,8 @@
       qWrite: "Write what you think about this passage; the quote goes with your text.", errQShort: "Write your own text (at least {n} characters); a quote is never posted on its own.",
       qReady: "Passage ready to attach. Pick a conversation about this law or start a new one and write your comment: the quote goes inside it, never on its own.", qDrop: "Discard the quote",
       qNote: "One quote per comment, below your text. It shows the image of the official document.", qGone: "The quote could not be shown; open the official document.",
-      fTopics: "Topics", fNews: "What's new",
+      fTopics: "Topics", fNews: "What's new", fMine: "My profile",
+      peName: "Display name", peBio: "Introduction (optional)", peBioHint: "Up to 280 characters. Talk about your interests, not personal data.", pePueblo: "My town", pePuebloHint: "Suggested when you start a topic about your town.", peNoPueblo: "No town selected", peShow: "Show my town on my profile", peNote: "Your profile is public: it shows your name, your introduction and what you post in El Batey. Your email is never shown.", peSaving: "Saving…",
       newsLede: "The latest that came into Borinquen, by official date: signed laws, executive orders, roll calls, vetoes and new topics. Each entry carries its official document.",
       nLaw: "Signed law", nOrder: "Executive order", nViewOrder: "View the order", nVote: "Roll call", nVeto: "Veto", nTopic: "New topic",
       nVoteT: "{c}: {r}", senate: "Senate", house: "House", passed: "passed", failed: "failed",
@@ -344,20 +347,21 @@
 
   // ------------------------------------------------------------------
   // Estado. Hay dos instancias: El Batey (MINE = false) y el perfil propio
-  // en la pestaña Cuenta (MINE = true), cada una con su estado y su nodo.
+  // («Mi perfil», dentro de El Batey; MINE = true), cada una con su estado y su nodo.
   // ------------------------------------------------------------------
+  var MINE_HASH = "#batey/mi-perfil";
   function instance(MINE) {
   var el, S = {
     view: "feed",            // feed | topic | law | new | log | profile
     pueblo: store("bt-pueblo") || "",
     q: "", limit: 30, feed: [], links: {},
     quote: null, qs: [], ws: null, wsForm: null,
-    fTab: store("bt-ftab") === "news" ? "news" : "topics", news: null, newsLimit: 30, docs: [],
+    fTab: !MINE && root.location.hash === MINE_HASH ? "mine" : store("bt-ftab") === "news" ? "news" : "topics", news: null, newsLimit: 30, docs: [],
     topic: null, comments: [], mine: {}, prev: {},
     law: null, lawTopics: [],
     measures: null, draft: null, tieOpen: false,
     log: [], loading: false, error: null,
-    prof: null, profTab: "comments", profLimit: 30, copied: false,
+    prof: null, profTab: "comments", profLimit: 30, copied: false, pe: null,
     replyTo: null, reportFor: null, modFor: null, sent: null, delFor: null, stack: []
   };
 
@@ -624,7 +628,7 @@
   // Vistas
   // ------------------------------------------------------------------
   function feedSeg() {
-    return '<div class="bt-seg seg" role="group">' + [["topics", "fTopics"], ["news", "fNews"]].map(function (k) {
+    return '<div class="bt-seg seg" role="group">' + [["topics", "fTopics"], ["news", "fNews"], ["mine", "fMine"]].map(function (k) {
       return '<button type="button" data-act="ftab" data-tab="' + k[0] + '" aria-pressed="' + (S.fTab === k[0]) + '"' + (S.fTab === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
     }).join("") + "</div>";
   }
@@ -671,6 +675,7 @@
     return head() + feedSeg() + '<p class="bt-note">' + esc(t("newsLede")) + "</p>" + body + foot();
   }
   function viewFeed() {
+    if (S.fTab === "mine") return head() + feedSeg(); // debajo va el nodo del perfil propio (#miPerfil)
     if (S.fTab === "news") return viewNews();
     var tools = '<div class="bt-tools">' +
       (S.feed.length > 6 ? '<label class="sr" for="btFind">' + esc(t("findTopics")) + '</label><input id="btFind" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findTopics")) + '" value="' + esc(S.q) + '">' : "") +
@@ -976,6 +981,32 @@
     if ((by[0] || []).length) h += '<p class="bt-sec">' + esc(t("wsLoose")) + "</p>" + by[0].map(wsPassage).join("");
     return h + "</div>";
   }
+  // Editar el perfil público: lo escrito se guarda en S.pe hasta pulsar «Guardar»
+  function startEdit() {
+    var st = auth().state(), pr = st.profile || {};
+    S.pe = { name: pr.name || "", bio: pr.bio || "", muni: store("bt-pueblo") || pr.pueblo || "", show: !!pr.pueblo };
+  }
+  function editForm() {
+    var d = S.pe;
+    return '<form class="bt-form bt-pe" data-form="profile" novalidate><h2 id="miT">' + esc(t("editMine")) + '</h2><p class="bt-note">' + esc(t("peNote")) + "</p>" +
+      '<label class="bt-lbl" for="peName">' + esc(t("peName")) + '<input id="peName" name="name" autocomplete="nickname" maxlength="60" value="' + esc(d.name) + '"></label>' +
+      '<label class="bt-lbl" for="peBio">' + esc(t("peBio")) + '<textarea id="peBio" name="bio" rows="3" maxlength="280">' + esc(d.bio) + "</textarea><small>" + esc(t("peBioHint")) + "</small></label>" +
+      '<label class="bt-lbl" for="peMuni">' + esc(t("pePueblo")) + '<select id="peMuni" name="muni"><option value="">' + esc(t("peNoPueblo")) + "</option>" +
+      munis().map(function (m) { return "<option" + (m === d.muni ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select><small>" + esc(t("pePuebloHint")) + "</small></label>" +
+      '<label class="bt-ck"><input type="checkbox" id="peShow" name="show"' + (d.show && d.muni ? " checked" : "") + (d.muni ? "" : " disabled") + "><span>" + esc(t("peShow")) + "</span></label>" +
+      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("wsSave")) + '</button><button type="button" class="bt-link" data-act="pecancel">' + esc(t("cancel")) + '</button></div><p class="bt-err" role="alert" hidden></p></form>';
+  }
+  function submitProfile(f) {
+    var d = S.pe, b = f.querySelector("[type=submit]"); b.disabled = true; b.textContent = t("peSaving");
+    auth().updateProfile({ name: d.name, bio: d.bio, pueblo: d.show ? d.muni : "" }).then(function () {
+      store("bt-pueblo", d.muni); S.pe = null;
+      return loadProfile(S.prof.id).then(render, function (e) { S.error = errMsg(e); render(); });
+    }, function (e) {
+      var U = root.PR_I18N.ui[lang()], g = el.querySelector(".bt-pe"); if (!g) return;
+      b = g.querySelector("[type=submit]"); b.disabled = false; b.textContent = t("wsSave");
+      showErr(g, U["acctE_" + (e && e.code)] || U.acctE_other);
+    });
+  }
   function viewProfile() {
     var bb = MINE ? "" : backBar();
     if (S.error) return bb + failBox();
@@ -995,6 +1026,7 @@
     if (tab !== "taller" && list.length) body = (tab === "topics" ? '<ul class="bt-tl">' + list.map(function (x) { return topicCard(x, S.links[x.id], mine ? delAsk("t", x.id) + delConfirm("t", x.id) : ""); }).join("") + "</ul>"
       : '<ul class="bt-hist">' + list.map(function (c) { return histComment(c, mine); }).join("") + "</ul>") +
       (total > list.length ? '<button type="button" class="btn bt-more" data-act="pmore">' + esc(t("more", { n: nfmt(Math.min(30, total - list.length)) })) + "</button>" : "");
+    if (own && S.pe) return editForm();
     return bb + '<section class="bt-prof" data-decor="">' + decor(p) +
       '<header class="bt-pcard"><span class="bt-av" aria-hidden="true">' + esc(ini) + '</span><h2 id="' + (MINE ? "miT" : "bateyT") + '">' + esc(name) + "</h2>" +
       (meta ? '<p class="bt-pmeta">' + esc(meta) + "</p>" : "<span></span>") +
@@ -1025,16 +1057,18 @@
       : V[S.view] ? V[S.view]() : viewFeed();
     hydrateQuotes();
     syncHash();
+    if (!MINE) { var mn = doc.getElementById("miPerfil"); if (mn) { mn.hidden = !onMine(); if (!mn.hidden) mine.start(); } }
     if (keep && el.querySelector("#btBody")) { el.querySelector("#btBody").value = keep[0]; if (el.querySelector("#btSrc")) el.querySelector("#btSrc").value = keep[1] || ""; }
     if (fid && el.querySelector("#" + fid)) { var i = el.querySelector("#" + fid); i.focus(); try { if (pos != null) i.setSelectionRange(pos, pos); } catch (x) {} }
   }
-  // El perfil tiene enlace propio: #batey/perfil/<id>
+  // El perfil tiene enlace propio: #batey/perfil/<id>; el propio, #batey/mi-perfil
+  function onMine() { return S.view === "feed" && S.fTab === "mine"; }
   function profHash() { var m = /^#batey\/perfil\/([0-9a-f-]{36})$/i.exec(root.location.hash || ""); return m ? m[1] : null; }
   var hashSet = false; // solo se quita el enlace del perfil que puso este módulo
   function syncHash() {
     if (MINE || doc.body.getAttribute("data-tab") !== "batey") return;
-    var want = S.view === "profile" && S.prof ? "#batey/perfil/" + S.prof.id : hashSet && profHash() ? "#batey" : null;
-    hashSet = S.view === "profile" && !!S.prof;
+    var want = S.view === "profile" && S.prof ? "#batey/perfil/" + S.prof.id : onMine() ? MINE_HASH : hashSet && (profHash() || root.location.hash === MINE_HASH) ? "#batey" : null;
+    hashSet = (S.view === "profile" && !!S.prof) || onMine();
     if (want && root.location.hash !== want) { try { root.history.replaceState(null, "", want); } catch (x) {} }
   }
   // Guarda lo escrito en el formulario de tema/enlace antes de redibujar
@@ -1182,7 +1216,9 @@
     });
   }
   function needAuth() { if (me()) return false; var A = auth(); if (A && A.signIn) A.signIn(); return true; }
-  // Desde el perfil propio (Cuenta), lo que abre temas, leyes u otros perfiles va a El Batey
+  // «Mi perfil»: la tercera sección de El Batey
+  function showMine() { S.stack = []; S.view = "feed"; S.fTab = "mine"; S.error = null; toTab("batey"); render(); root.scrollTo(0, 0); }
+  // Desde el perfil propio, lo que abre temas, leyes u otros perfiles va a la vista principal de El Batey
   var TO_BATEY = { topic: 1, law: 1, order: 1, profile: 1, wscite: 1, wstopic: 1, "new": 1, log: 1 };
   function toTab(name) { var tb = doc.querySelector('.tabbar [data-tab="' + name + '"]'); if (tb) tb.click(); }
   function act(a, id, target) {
@@ -1192,15 +1228,15 @@
       toTab("batey"); main.S.stack = []; main.S.view = "feed";
       return main.act(a, id, target);
     }
-    if (!MINE && a === "profile" && me() && target.dataset.uid === me().id) { toTab("user"); return; }
+    if (!MINE && a === "profile" && me() && target.dataset.uid === me().id) return showMine();
     switch (a) {
       case "signin": var A = auth(); if (A && A.signIn) A.signIn(); return;
       case "back": return back();
-      case "retry": S.error = null; return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "order" && S.order ? run(loadOrder(S.order.id)) : S.view === "log" ? run(loadLog()) : S.fTab === "news" ? run(loadNews()) : run(loadFeed());
+      case "retry": S.error = null; if (S.view === "profile" && (S.prof || me())) return run(S.profTab === "taller" && S.prof ? loadWorkshop() : loadProfile(S.prof ? S.prof.id : me().id)); return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "order" && S.order ? run(loadOrder(S.order.id)) : S.view === "log" ? run(loadLog()) : S.fTab === "news" ? run(loadNews()) : run(loadFeed());
       case "more": S.limit += 30; return render();
       case "qdrop": S.quote = null; return render();
       case "qopen": var qq = S.qs[id], DD = root.BorinquenDocs; if (qq && DD && DD.open) DD.open(qq.doc, { page: qq.page, box: qq.box }); return;
-      case "ftab": S.fTab = target.dataset.tab; store("bt-ftab", S.fTab); S.error = null; render(); return S.fTab === "news" ? (S.news ? null : run(loadNews())) : S.feed.length ? null : run(loadFeed());
+      case "ftab": S.fTab = target.dataset.tab; S.error = null; if (S.fTab === "mine") return render(); store("bt-ftab", S.fTab); render(); return S.fTab === "news" ? (S.news ? null : run(loadNews())) : S.feed.length ? null : run(loadFeed());
       case "nmore": S.newsLimit += 30; return run(loadNews());
       case "ndoc": var dv = S.docs[id], O = root.BorinquenDocs; if (dv && O && O.open) O.open(dv); else if (dv) root.open(dv.original || dv.url, "_blank", "noopener"); return;
       case "log": return go("log", loadLog());
@@ -1227,7 +1263,8 @@
         var wl = wps[0] && wps[0].measure ? { id: wps[0].measure.id, code: wps[0].measure.code, law_number: wps[0].measure.law_number, title_es: "" } : null;
         return newDraft(wl, null, { title: wi.title.slice(0, 140), summary: (wi.notes || "").slice(0, 600) });
       case "pmore": S.profLimit += 30; return loadProfile(S.prof.id).then(render, function (e) { S.error = errMsg(e); render(); });
-      case "pedit": toTab("user"); root.dispatchEvent(new CustomEvent("cuenta:ajustes")); return;
+      case "pedit": if (!MINE) { showMine(); return mine.act("pedit"); } if (!S.prof || !me()) return; startEdit(); render(); root.scrollTo(0, 0); var pn = el.querySelector("#peName"); if (pn) pn.focus({ preventScroll: true }); return;
+      case "pecancel": S.pe = null; return render();
       case "plink":
         var url = root.location.origin + root.location.pathname + "#batey/perfil/" + S.prof.id;
         var done = function () { S.copied = true; render(); setTimeout(function () { S.copied = false; if (S.view === "profile") render(); }, 2500); };
@@ -1274,7 +1311,7 @@
     return rest(kind === "t" ? "rpc/delete_my_topic" : "rpc/delete_my_comment", { method: "POST", body: { p_id: id } }).then(function () {
       S.delFor = null;
       if (kind === "t") forget(id);
-      // La otra vista (El Batey o Cuenta) también se pone al día
+      // La otra vista (El Batey o «Mi perfil») también se pone al día
       try { root.dispatchEvent(new CustomEvent("batey:borrado", { detail: { src: S, kind: kind, id: id } })); } catch (x) {}
       if (S.view === "topic" && S.topic && !(kind === "t" && S.topic.id === id)) return loadTopic(S.topic.id);
       if (kind === "t" && S.view === "topic") return back();
@@ -1290,6 +1327,7 @@
   // ------------------------------------------------------------------
   // Arranque
   // ------------------------------------------------------------------
+  var mineStart = null;
   function mount(node) {
     addCss(); el = node; el.classList.add("bt");
     root.addEventListener("batey:borrado", function (e) {
@@ -1308,6 +1346,11 @@
       if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); act("topic", +c.dataset.id, c); }
     });
     el.addEventListener("input", function (e) {
+      if (S.pe && e.target.form && e.target.form.dataset.form === "profile") {
+        var pn = e.target.name; S.pe[pn] = pn === "show" ? e.target.checked : e.target.value;
+        if (pn === "muni") { if (!S.pe.muni) S.pe.show = false; render(); }
+        return;
+      }
       if (e.target.id === "btFind") { S.q = e.target.value; S.limit = 30; return render(); }
       if (e.target.id === "btLawQ") { S.draft.lawq = e.target.value; return render(); }
       if (e.target.id === "btOrdQ") { S.draft.orderq = e.target.value; return findOrders(e.target.value); }
@@ -1328,6 +1371,7 @@
       else if (f.dataset.form === "lawpost") submitLawPost(f);
       else if (f.dataset.form === "tie") submitTie(f);
       else if (f.dataset.form === "idea") submitIdea(f);
+      else if (f.dataset.form === "profile") submitProfile(f);
       else submitReason(f);
     });
     if (root.MutationObserver) new MutationObserver(render).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -1335,13 +1379,13 @@
     render();
     root.addEventListener("batey:taller", function () { if (S.ws) loadWorkshop().then(render, render); });
     if (MINE) {
-      // Perfil propio: se carga al abrir la pestaña Cuenta y se renueva al entrar o salir
-      var mineStart = function () {
+      // Perfil propio: se carga al abrir «Mi perfil» y se renueva al entrar o salir
+      mineStart = function () {
         var u = me();
-        if (doc.body.getAttribute("data-tab") !== "user" || !u) return;
+        if (doc.body.getAttribute("data-tab") !== "batey" || el.hidden || !u || S.loading) return;
         if (!S.prof || S.prof.id !== u.id) { S.view = "profile"; S.profTab = "comments"; S.ws = null; S.prof = null; run(loadProfile(u.id)); }
       };
-      root.addEventListener("batey:auth", function () { var u = me(); if (!u || (S.prof && S.prof.id !== u.id)) { S.prof = null; S.ws = null; } mineStart(); render(); });
+      root.addEventListener("batey:auth", function () { var u = me(); if (!u || (S.prof && S.prof.id !== u.id)) { S.prof = null; S.ws = null; S.pe = null; } mineStart(); render(); });
       if (root.MutationObserver) new MutationObserver(mineStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
       return mineStart();
     }
@@ -1351,14 +1395,17 @@
       if (started || doc.body.getAttribute("data-tab") !== "batey") return; started = true;
       var uid = profHash();
       if (uid && S.view === "feed") { S.stack = [{ view: "feed" }]; S.view = "profile"; S.prof = null; return run(loadProfile(uid)); }
-      if (S.view === "feed") run(S.fTab === "news" ? loadNews() : loadFeed());
+      if (S.view === "feed" && S.fTab !== "mine") run(S.fTab === "news" ? loadNews() : loadFeed());
     }
+    // Al volver a la pestaña, la dirección dice otra vez qué perfil está abierto
+    if (root.MutationObserver) new MutationObserver(syncHash).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
+    root.addEventListener("hashchange", function () { if (root.location.hash === MINE_HASH && !onMine()) showMine(); });
     root.addEventListener("hashchange", function () { var uid = profHash(); if (uid && !(S.view === "profile" && S.prof && S.prof.id === uid)) { started = true; openProfile(uid); } });
     if (root.MutationObserver) new MutationObserver(maybeStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
     maybeStart();
   }
   return {
-    S: S, mount: mount, act: act,
+    S: S, mount: mount, act: act, showMine: showMine, start: function () { if (mineStart) mineStart(); },
     // Desde la lista de leyes de Gobierno: muestra los temas que citan la ley
     openLaw: function (measureId) { S.stack = []; S.view = "feed"; return openLaw(measureId); },
     // Desde las órdenes ejecutivas del gobernante: temas que citan la orden
@@ -1376,8 +1423,9 @@
   var mine = instance(true);
   root.BateyConversaciones = {
     openLaw: main.openLaw, openOrder: main.openOrder, openTopic: main.openTopic,
-    // Perfil público: el propio se muestra en la pestaña Cuenta
-    openProfile: function (uid) { var A = root.BateyAuth, u = A && A.user ? A.user() : null; if (u && u.id === uid) { var tb = doc.querySelector('.tabbar [data-tab="user"]'); if (tb) tb.click(); return Promise.resolve(); } return main.openProfile(uid); },
+    // Perfil público: el propio se muestra en «Mi perfil»
+    openMine: main.showMine,
+    openProfile: function (uid) { var A = root.BateyAuth, u = A && A.user ? A.user() : null; if (u && u.id === uid) { main.showMine(); return Promise.resolve(); } return main.openProfile(uid); },
     // Desde el visor de PDF: guardar un pasaje en el taller, o dejarlo listo para citarlo en una conversación de esa ley
     save: main.save,
     cite: main.cite,

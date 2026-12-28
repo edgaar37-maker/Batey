@@ -21,7 +21,9 @@ Cloudflare) y se sirve en http://127.0.0.1:4173.
 
 ## Qué cubren
 
-- Las cuatro pestañas (Gobierno, Estructura, El Batey, Cuenta) y la barra inferior.
+- Las tres pestañas (Gobierno, Estructura, El Batey), la barra inferior y Cuenta, que se
+  abre con el símbolo de la esquina de arriba.
+- «Mi perfil» en El Batey, con una sesión de mentira: comentarios, taller y editar el perfil.
 - Gobierno: hemiciclo del Senado y cambio de cuatrienio.
 - Fichas: senador (actual y pasado), representante, gobernante, exgobernante,
   comisionado residente, y «Volver».
@@ -29,7 +31,7 @@ Cloudflare) y se sirve en http://127.0.0.1:4173.
   entidad, gráficas y análisis.
 - Búsqueda del encabezado: una tarjeta por persona, sin acentos y con errores de
   tecleo, un lugar, una agencia y (con la copia fija) una ley por su número.
-- Idioma (inglés/español, desde Cuenta › Ajustes) y modo oscuro del sistema.
+- Idioma (inglés/español, desde Cuenta) y modo oscuro del sistema.
 - Con la copia fija: lista y búsqueda de leyes, una ley con sus votaciones, el visor
   de PDF, las votaciones de un senador y el calendario del Senado y de la Cámara.
 

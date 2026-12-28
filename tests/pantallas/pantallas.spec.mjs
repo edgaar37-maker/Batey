@@ -133,11 +133,28 @@ test.describe("Pestañas", () => {
     await abrir(page, "#cuenta");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "user");
     await expect(page.locator("#cuenta")).toBeVisible();
+    await page.locator("[data-uclose]").click();
+    await expect(page.locator("body")).toHaveAttribute("data-tab", "gov");
+  });
+
+  test("El símbolo de arriba abre Cuenta desde cada pestaña y «Volver» regresa al mismo lugar", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    await expect(page.locator(".tabbar button")).toHaveCount(3);
+    for (const [tab, hash] of [["gov", "#gobierno/senado"], ["eco", "#estructura"], ["batey", "#batey"]]) {
+      await page.evaluate((h) => { location.hash = h; }, hash);
+      await expect(page.locator("body")).toHaveAttribute("data-tab", tab);
+      await page.locator("#acctBtn").click();
+      await expect(page).toHaveURL(/#cuenta$/);
+      await expect(page.locator("#cuenta h2")).toHaveText("Cuenta");
+      await page.locator("[data-uclose]").click();
+      await expect(page.locator("body")).toHaveAttribute("data-tab", tab);
+      await expect(page).toHaveURL(new RegExp(hash + "$"));
+    }
   });
 
   test("La barra inferior cambia de pestaña", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
-    for (const [tab, hash] of [["eco", "#estructura"], ["batey", "#batey"], ["user", "#cuenta"], ["gov", "#gobierno"]]) {
+    for (const [tab, hash] of [["eco", "#estructura"], ["batey", "#batey"], ["gov", "#gobierno"]]) {
       await page.locator(`.tabbar [data-tab="${tab}"]`).click();
       await expect(page.locator("body")).toHaveAttribute("data-tab", tab);
       await expect(page).toHaveURL(new RegExp(hash + "$"));
@@ -589,10 +606,9 @@ test.describe("Estructura", () => {
 test.describe("Idioma y apariencia", () => {
   test("Cambiar a inglés y volver a español", async ({ page, errores }) => {
     await abrir(page, "#gobierno");
-    // El idioma ya no está en el encabezado: se escoge en Cuenta › Ajustes
+    // El idioma ya no está en el encabezado: se escoge en Cuenta
     await expect(page.locator(".masthead .lang")).toBeHidden();
-    await page.locator('.tabbar [data-tab="user"]').click();
-    await page.locator("[data-uset]").click();
+    await page.locator("#acctBtn").click();
     await page.locator('[data-ulang="en"]').click();
     await expect(page.locator('.tabbar [data-tab="gov"]')).toContainText("Government");
     await page.locator('[data-ulang="es"]').click();
@@ -711,4 +727,67 @@ test.describe("Acercar el hemiciclo", () => {
       });
     }
   }
+});
+
+// «Mi perfil» vive dentro de El Batey: comentarios, temas, Mi taller y la edición del perfil público
+test.describe("Mi perfil en El Batey", () => {
+  const UID = "11111111-2222-4333-8444-555555555555";
+  // Sesión y base de datos de mentira, solo para esta prueba
+  async function conSesion(page) {
+    const perfil = { display_name: "Persona de Prueba", created_at: "2026-11-26T12:00:00Z", bio: "Vecina.", municipality: null }, cambios = [];
+    await page.addInitScript((id) => {
+      localStorage.setItem("batey-sesion", JSON.stringify({ access_token: "x", refresh_token: "y", expires_at: 4102444800, user: { id, email: "prueba@example.com" } }));
+    }, UID);
+    await page.route("**/rest/v1/**", (ruta) => {
+      const q = ruta.request(), t = new URL(q.url()).pathname.replace("/rest/v1/", "");
+      const da = (x) => ruta.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(x) });
+      if (t === "profiles" && q.method() === "PATCH") { cambios.push(q.postDataJSON()); Object.assign(perfil, q.postDataJSON()); return da([perfil]); }
+      if (t === "profiles") return da([perfil]);
+      if (t === "public_profiles") return da([{ id: UID, ...perfil, topics: 0, comments: 1 }]);
+      if (t === "profile_comments") return da([{ id: 1, topic_id: 7, parent_id: null, body: "Un comentario de prueba", source_url: null, source_tier: 0, useful_count: 0, created_at: "2026-11-30T12:00:00Z", topic_title: "Tema de prueba", topic_municipality: null, topic_status: "visible" }]);
+      if (["topic_feed", "staff_roles", "workshop_ideas", "workshop_passages"].includes(t)) return da([]);
+      return ruta.fulfill({ status: 503, contentType: "application/json", body: "{}" });
+    });
+    return cambios;
+  }
+
+  test("Sin sesión invita a entrar", async ({ page, errores }) => {
+    await abrir(page, "#batey");
+    await expect(page.locator("#miPerfil")).toBeHidden();
+    await page.locator('#batey [data-tab="mine"]').click();
+    await expect(page).toHaveURL(/#batey\/mi-perfil$/);
+    await expect(page.locator('#miPerfil [data-act="signin"]')).toBeVisible();
+    await page.locator('#batey [data-tab="topics"]').click();
+    await expect(page.locator("#miPerfil")).toBeHidden();
+    await expect(page).toHaveURL(/#batey$/);
+  });
+
+  test("Con sesión: comentarios, taller y editar el perfil", async ({ page, errores }) => {
+    const cambios = await conSesion(page);
+    await abrir(page, "#gobierno");
+    await expect(page.locator("#acctBtn b")).toHaveText("P");
+    await page.locator("#acctBtn").click();
+    await expect(page.locator("#usrName")).toHaveValue("Persona de Prueba");
+    await page.locator('[data-uact="profile"]').click();
+    await expect(page).toHaveURL(/#batey\/mi-perfil$/);
+    const mio = page.locator("#miPerfil");
+    await expect(mio).toContainText("Un comentario de prueba");
+    await mio.locator('[data-tab="taller"]').click();
+    await expect(mio.locator('[data-act="wsnew"]')).toBeVisible();
+    await mio.locator('[data-act="pedit"]').click();
+    await mio.locator("#peBio").fill("Vecina de Ponce.");
+    await mio.locator("#peMuni").selectOption("Ponce");
+    await expect(mio.locator("#peBio")).toHaveValue("Vecina de Ponce.");
+    await mio.locator("#peShow").check();
+    await mio.locator('[type="submit"]').click();
+    await expect(mio.locator(".bt-bio")).toHaveText("Vecina de Ponce.");
+    expect(cambios).toEqual([{ display_name: "Persona de Prueba", bio: "Vecina de Ponce.", municipality: "Ponce" }]);
+  });
+
+  test("El enlace directo abre «Mi perfil»", async ({ page, errores }) => {
+    await conSesion(page);
+    await abrir(page, "#batey/mi-perfil");
+    await expect(page.locator("#miPerfil")).toContainText("Persona de Prueba");
+    await expect(page).toHaveURL(/#batey\/mi-perfil$/);
+  });
 });

@@ -281,6 +281,42 @@ test.describe("Toques en el teléfono", () => {
     await expect(mapa).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
   });
 
+  test("Mapa: dos dedos lo acercan sin escoger nada, salen los nombres y un toque escoge el municipio", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    const mapa = page.locator("#elec .emap"), nombres = mapa.locator(".mlab text"), cdp = await page.context().newCDPSession(page);
+    const ancho = async () => +(await mapa.getAttribute("viewBox")).split(" ")[2];
+    const pellizco = async (x, y, d0, d1) => {
+      const dedos = (d) => [{ x: x - d, y, id: 1 }, { x: x + d, y, id: 2 }];
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: dedos(d0).slice(0, 1) });
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: dedos(d0) });
+      for (let k = 1; k <= 8; k++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: dedos(d0 + (d1 - d0) * k / 8) });
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    };
+    await mapa.scrollIntoViewIfNeeded();
+    await expect(nombres).toHaveCount(0);
+    const caja = await mapa.boundingBox(), cx = caja.x + caja.width / 2, cy = caja.y + caja.height / 2;
+    await pellizco(cx, cy, 15, 75);
+    expect(await ancho()).toBeLessThan(640 / 4);
+    await expect(page.locator("#einfo")).toHaveClass(/idle/);
+    await expect(page.locator("#elec .elegend")).toBeVisible();
+    await expect(nombres.filter({ hasText: "Orocovis" })).toHaveCount(1);
+    // más cerca, todos los municipios tienen su nombre
+    await pellizco(cx, cy, 15, 75);
+    await expect(nombres).toHaveCount(78);
+    // escoger no mueve la vista que se acercó con los dedos
+    await page.waitForTimeout(400);
+    const vista = await mapa.getAttribute("viewBox");
+    await page.touchscreen.tap(cx, cy);
+    await expect(mapa.locator(".mpin")).toHaveAttribute("d", /^M/);
+    await expect(page.locator("#einfo")).not.toHaveClass(/idle/);
+    expect(await mapa.getAttribute("viewBox")).toBe(vista);
+    await page.locator("#elec [data-ezout]").click();
+    await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+    await expect(nombres).toHaveCount(0);
+    await expect(page.locator("#elec [data-ezout]")).toBeHidden();
+  });
+
   test("Gobernante: las funciones del cargo se recogen al bajar sin cambiar el recorrido de la ficha", async ({ page, errores }) => {
     await abrir(page, "#gobierno/gobernacion/2025/jenniffer-gonzalez-colon");
     const b = ficha(page).locator(".sen-b"), rol = ficha(page).locator(".sen-role");

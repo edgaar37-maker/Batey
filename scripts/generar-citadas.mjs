@@ -4,6 +4,7 @@
 // la copia de cada documento oficial → source_files (solo con huella).
 // Uso: node scripts/generar-citadas.mjs [migración.sql]
 import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +15,9 @@ const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : typeof
   : Array.isArray(v) ? "array[" + v.map(q).join(", ") + "]::text[]" : "'" + String(v).replace(/'/g, "''") + "'";
 const rows = (a, f) => a.map((x) => "  (" + f(x).map(q).join(", ") + ")").join(",\n");
 const SRC = { title: "Borinquen – fuentes que cita la app (data/data.js)", url: "https://github.com/edgaar37-maker/Batey/blob/main/data/fuentes/fuentes-citadas.json" };
+// Fuentes que la app dejó de citar (estaban en el inventario de main y ya no): salen del repertorio, salvo que tengan copia
+const antes = JSON.parse(execFileSync("git", ["show", "origin/main:data/fuentes/fuentes-citadas.json"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 })).fuentes;
+const ahora = new Set(C.fuentes.map((f) => f.id)), quitar = antes.filter((f) => !ahora.has(f.id));
 const copias = C.fuentes.filter((f) => f.sha256);
 const sql = `-- =====================================================================
 -- Borinquen · Fuentes que cita la app (datos del repertorio conjunto)
@@ -46,6 +50,11 @@ from (values
 ${rows(copias, (f) => [f.id, f.url, f.ruta, f.url.split("/").pop(), f.sha256, f.bytes, f.formato, f.copiado])}
 ) v (product_id, original_url, storage_path, file_name, sha256, bytes, format, copied_at)
 on conflict (product_id, original_url) do nothing;
+` : ""}${quitar.length ? `
+-- Ya no se citan en la app
+delete from public.source_products p where p.origin = 'citada' and p.category = 'Fuente citada'
+  and not exists (select 1 from public.source_files f where f.product_id = p.id)
+  and p.id in (${quitar.map((f) => q(f.id)).join(", ")});
 ` : ""}`;
 writeFileSync(resolve(root, OUT), sql);
-console.log(`${OUT}: ${C.entidades.length} entidades, ${C.fuentes.length} fuentes, ${copias.length} copias`);
+console.log(`${OUT}: ${C.entidades.length} entidades, ${C.fuentes.length} fuentes, ${copias.length} copias, ${quitar.length} retiradas`);

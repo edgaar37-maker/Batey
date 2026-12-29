@@ -1,0 +1,23 @@
+ok estadisticas/apendice-estadistico-del-informe-economico-al-gobernador/2020.zip
+ok estadisticas/apendice-estadistico-del-informe-economico-al-gobernador/2025.zip
+ok estadisticas/indice-de-actividad-economica-coincidente/pr-eai-report-2026-11.zip
+ok estadisticas/ingresos-netos-al-fondo-general/dh-ingresonetofondogeneral-2026-07.pdf
+ok estadisticas/ingresos-netos-al-fondo-general/dh-ingresonetofondogeneral-2026-10.pdf
+ERROR jp-ingreso-producto-2025 HTTP Error 404: Not Found
+ERROR jp-balanza-2025 HTTP Error 404: Not Found
+ok hac-2014-24 110448 03592f80a018
+ok hac-af2026 141541 7e9911c8e10e
+ok dtrh-empleo 1216071 a955143c3298
+ok acs-pov-2021-22 2286774 efdd4140ab4b
+ok acs-inc-2021-22 1389492 4cacfe8c64d3
+ok acs-pov-2022-23 1173419 82e8d4ef1d76
+ok acs-inc-2022-23 1330108 3c787b7467dd
+ok acs-inc-2023-24 1477850 5de1b0d5ec46
+ok acs-pov-2023-24 1647939 4956b60b2e0d
+ok acs-inc-2024-25 1500276 df2ac534cb92
+ok acs-pov-2024-25 1499390 f22ec28c61c9
+ok popest-pr-2020s 362258 9e62a58380d0
+ok popest-tablas 361785 edc839ec3dbd
+ok popest-2025.csv 53555 92188e29cb0a
+ok popest-2020.csv 81740 6e1289c0041f
+ok bls-desempleo 11316 b871d19e8243

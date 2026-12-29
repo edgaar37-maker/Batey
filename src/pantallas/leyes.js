@@ -120,7 +120,7 @@
         NATS.filter(function (k) { return cn[k]; }).map(function (k) { return opt(k, tt("nat_" + k), cn[k], fNat); }).join("") + (np ? opt("pend", tt("clPend"), np, fNat) : "") + '</select></label>' +
         '<label class="lcf"><span class="lcll">' + esc(tt("clM")) + '</span><select class="lsel" id="lclM">' + opt("", tt("clAll"), null, fMat) +
         Object.keys(cm).sort(function (a, b) { return a - b; }).map(function (k) { return opt(k, matName(k), cm[k], fMat); }).join("") + '</select></label>' +
-        '<button type="button" class="lcli" data-lchow aria-expanded="false" aria-controls="lclHow">ⓘ ' + esc(tt("clHow")) + '</button></div>' + howHtml();
+        '<button type="button" class="lcli" data-lchow aria-expanded="false" aria-controls="lclHow">ⓘ <span>' + esc(tt("clHow")) + '</span></button></div>' + howHtml();
       clBox.innerHTML = h; clBox.hidden = false;
     }
     function howHtml() {
@@ -249,7 +249,7 @@
       var f = fold(q.value.trim());
       view = P ? P.rows : laws.filter(function (l) { return (!f || fold(l.law + " " + l.code + " " + l.title).indexOf(f) >= 0) && clPass(l); });
       var cnt = P ? P.total || 0 : view.length, tot = P ? P.f && P.f.total : laws.length, vis = P ? view : view.slice(0, lim);
-      var lbl = (f || fNat || fMat) && tot != null ? tt("lawsCountQ", { m: N(cnt), n: N(tot) }) : tt("lawsCount", { n: N(cnt) });
+      var lbl = (f || fNat || fMat) && tot != null ? tt("lawsCountQ", { m: N(cnt), n: N(tot), t: span(term) }) : tt("lawsCount", { n: N(cnt), t: span(term) });
       var h = '<button type="button" class="lawtog" data-lawtog aria-expanded="' + shown + '" aria-controls="lawUl"><span>' + esc(lbl) + '</span><b>' + esc(tt(shown ? "lawsHide" : "lawsShow")) + '</b></button>';
       if (shown) {
         if (P) h += '<p class="note">' + esc(tt("lpAs")) + '</p>';

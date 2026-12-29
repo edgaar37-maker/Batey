@@ -108,6 +108,17 @@ test.describe("Leyes", () => {
     await expect(page.locator("#lawList details[data-li][open]")).toContainText("Ley 2-2025");
   });
 
+  test("Al pasar de Leyes a En trámite, lo de arriba y el comienzo de la lista no se mueven", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/leyes");
+    await expect(page.locator("#lclN")).toBeVisible();
+    await expect(page.locator("#lawList [data-lawtog]").first()).toContainText("3 leyes del cuatrienio 2025–2029");
+    const lugar = async (s) => { const c = await page.locator(s).first().boundingBox(); return [c.x, c.y, c.width].map(Math.round); };
+    const antes = [await lugar("#lawSw"), await lugar("#lawQ"), (await lugar("#lawUl > li"))[1]];
+    await page.locator('#lawSw [data-lsub="tram"]').click();
+    await expect(page.locator("#tramUl > li").first()).toBeVisible();
+    expect([await lugar("#lawSw"), await lugar("#tramQ"), (await lugar("#tramUl > li"))[1]]).toEqual(antes);
+  });
+
   test("«En trámite»: proyectos de ley, filtro por etapa, búsqueda, uno abierto y vuelta a Leyes", async ({ page, errores }) => {
     // La base fija no tiene la función: se leen los archivos de medidas del repositorio
     await abrir(page, "#gobierno/leyes");

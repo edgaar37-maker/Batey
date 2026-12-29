@@ -125,7 +125,8 @@
     function index(D0) {
       var A = {}, P = {}, byNode = {}, boxByNode = {};
       D0.agencies.forEach(function (a) { A[a.id] = a; });
-      D0.products.forEach(function (p) { p.rel = []; p.files = []; p.filesOk = !!D0.files; p.ag = p.agency_id ? A[p.agency_id] : null; p.prop = p.proposed_agency_id ? A[p.proposed_agency_id] : null; P[p.id] = p; });
+      var link = function (p) { p.rel = []; p.files = []; p.filesOk = !!D0.files; p.ag = p.agency_id ? A[p.agency_id] : null; p.prop = p.proposed_agency_id ? A[p.proposed_agency_id] : null; P[p.id] = p; };
+      D0.products.forEach(link);
       D0.releases.forEach(function (r) { if (P[r.product_id]) P[r.product_id].rel.push(r); });
       (D0.files || []).forEach(function (f) { if (P[f.product_id]) P[f.product_id].files.push(f); });
       D0.products.forEach(function (p) {
@@ -134,12 +135,31 @@
         var n = p.ag && p.ag.org_node; if (!n) return;
         if (p.placement === "structure") (byNode[n] = byNode[n] || []).push(p); else (boxByNode[n] = boxByNode[n] || []).push(p);
       });
-      return { A: A, P: P, list: D0.products, byNode: byNode, boxByNode: boxByNode, from: D0.from };
+      return { A: A, P: P, list: D0.products, byNode: byNode, boxByNode: boxByNode, from: D0.from, medN: D0.medN || 0,
+        // Las medidas de SUTRA llegan después (med): no llevan calendario ni estatus
+        add: function (L) { this.medN = 0; this.list = this.list.concat(L.filter(function (p) { return !P[p.id]; }).map(function (p) { link(p); p.st = estado(p); var n = p.ag && p.ag.org_node; if (n) (boxByNode[n] = boxByNode[n] || []).push(p); return p; })); } };
     }
     function load() {
       if (!RP) RP = (window.BateySupabase && BateySupabase.repertorio ? BateySupabase.repertorio() : Promise.reject(new Error("sin datos"))).then(function (D0) { R = index(D0); return R; }, function (e) { RP = null; throw e; });
       return RP;
     }
+    // Las páginas de medidas en SUTRA (R.medN, la mayoría de las fuentes) no se bajan hasta que hacen falta (29 dic. 2026):
+    // al abrir su sección, buscar, llegar a una fuente que no está entre las demás o filtrar por una sección que puede citarlas
+    var MP = null;
+    function med() {
+      if (!R.medN) return Promise.resolve(R);
+      if (!MP) MP = BateySupabase.repMedidas().then(function (L) { R.add(L); return R; }).catch(function (e) { MP = null; throw e; });
+      return MP;
+    }
+    function medWait() {
+      if (!R || !R.medN || !S || S.db) return false;
+      if (S.id) return !R.P[S.id];
+      if (S.ag) return false;
+      if (S.node) return !!R.A.osl && R.A.osl.org_node === S.node;
+      return citaToks().some(function (c) { return !R.P[c]; });
+    }
+    // Cuántas medidas faltan por bajar en la lista que se ve (todas son del tema «Leyes»)
+    function medLeft(id) { return id === "osl" && !filtered() && (H.tema === "all" || H.tema === "leyes") ? R.medN : 0; }
     function freqTxt(f) { return UI[lang]["f_" + f] ? tt("f_" + f) : ""; }
     function next(p) { var t = today(); for (var i = 0; i < p.rel.length; i++) if (p.rel[i].scheduled_on >= t) return p.rel[i]; return null; }
     function dot(c) { return '<i class="fu-dot fu-' + (c || "na") + '" title="' + esc(tt("fu_" + c)) + '"></i>'; }
@@ -284,6 +304,7 @@
         var k = esMed(p) ? "fuU_med" : !esCol(p) ? null : /^leyes-/.test(p.id) ? "fuU_leyes" : /^votaciones-/.test(p.id) ? "fuU_votos" : /^ordenes-/.test(p.id) ? "fuU_ord" : /^nombramientos-/.test(p.id) ? "fuU_nom" : /^vetos-/.test(p.id) ? "fuU_veto" : null;
         if (k) C[k] = (C[k] || 0) + (k === "fuU_med" ? 1 : p.files_on_site || 0); else rest++;
       });
+      if (medLeft(e.id)) C.fuU_med = (C.fuU_med || 0) + medLeft(e.id);
       ["fuU_leyes", "fuU_ord", "fuU_votos", "fuU_med", "fuU_nom", "fuU_veto", "fuU_doc"].forEach(function (k) { if (C[k]) { U.push(n1(k, C[k])); w += C[k]; } });
       if (rest) U.push(n1("fuU_src", rest));
       if (e.db.length && !known && !U.length) U.push(e.db.map(function (k) { return tt("fuDb_" + k); }).join(" · "));
@@ -293,6 +314,7 @@
       var E = {}, G = {};
       function ent(id) { return E[id] = E[id] || { id: id, a: R.A[id] || null, l: [], db: [] }; }
       R.list.forEach(function (p) { if (inTema(p)) ent(p.agency_id || "sin").l.push(p); });
+      if (medLeft("osl")) ent("osl");
       if (!filtered()) DBS.forEach(function (k) { if (H.tema === "all" || dbTema(k) === H.tema) ent(dbEnt(k)).db.push(k); });
       Object.keys(E).forEach(function (id) { var e = E[id], g = id === "jsf" ? "jsf" : branch(e.a); e.r = resumen(e); (G[g] = G[g] || []).push(e); });
       return G;
@@ -342,9 +364,9 @@
       return fold0 ? '<details class="fu-fold"' + (H.more[key] ? ' open' : '') + '><summary>' + h + '</summary>' + body + '</details>' : '<section class="fu-sc"><h4>' + h + '</h4>' + body + '</section>';
     }
     function agHtml() {
-      var id = S.ag, a = R.A[id], node = a && a.org_node && orgNodes()[a.org_node], L = agList(id), D1 = agDbs(id), g = id === "sin" ? "sin" : branch(a), by = function (f) { return L.filter(f).sort(sortP); };
+      var id = S.ag, a = R.A[id], node = a && a.org_node && orgNodes()[a.org_node], L = agList(id), D1 = agDbs(id), left = medLeft(id), g = id === "sin" ? "sin" : branch(a), by = function (f) { return L.filter(f).sort(sortP); };
       if (id !== "sin" && !a) return '<p class="note">' + esc(tt("fuNotFound")) + '</p>';
-      var s = '<h3 class="fu-agt">' + esc(agName(id)) + '</h3><p class="fu-meta">' + [id === "sin" || id === "jsf" ? "" : (GC[g] ? '<span class="fu-rb ' + GC[g] + '">' + esc(tt("fuG_" + g)) + '</span>' : esc(tt("fuG_" + g))), L.length ? esc(n1("fuU_src", L.length)) : "", node ? '<button type="button" class="linkb" data-fuorg="' + esc(node.id) + '">' + esc(tt("fuAgOpen")) + '</button>' : ''].filter(Boolean).join(" · ") + '</p>';
+      var s = '<h3 class="fu-agt">' + esc(agName(id)) + '</h3><p class="fu-meta">' + [id === "sin" || id === "jsf" ? "" : (GC[g] ? '<span class="fu-rb ' + GC[g] + '">' + esc(tt("fuG_" + g)) + '</span>' : esc(tt("fuG_" + g))), L.length + left ? esc(n1("fuU_src", L.length + left)) : "", node ? '<button type="button" class="linkb" data-fuorg="' + esc(node.id) + '">' + esc(tt("fuAgOpen")) + '</button>' : ''].filter(Boolean).join(" · ") + '</p>';
       if (H.tema !== "all") s += '<p class="fu-meta">' + esc(tt("fuTon", { t: temaTxt(H.tema) })) + ' · <button type="button" class="linkb" data-futm="all">' + esc(tt("fuToff")) + '</button></p>';
       if (id === "sin") s += '<p class="note">' + esc(tt("fuNoAgNote")) + '</p>';
       if (a && a.note) s += '<p class="note">' + esc(a.note) + '</p>';
@@ -352,9 +374,9 @@
       var inst = function (p) { return p.origin !== "citada"; }, cur = function (p) { return inst(p) && p.placement === "structure"; };
       var ok = by(function (p) { return cur(p) && p.st.c === "verde"; }), late = by(function (p) { return cur(p) && (p.st.c === "amarillo" || p.st.c === "rojo"); }), arch = by(function (p) { return inst(p) && ok.indexOf(p) < 0 && late.indexOf(p) < 0; }), cit = by(function (p) { return !inst(p) && !esCol(p) && !esMed(p); });
       var col = L.filter(esCol).sort(function (x, y) { return x.id < y.id ? 1 : -1; }), med = L.filter(esMed).sort(function (x, y) { return x.title.localeCompare(y.title, "es", { numeric: true }); }), alone = !ok.length && !late.length && !D1.length && !col.length;
-      s += sec("col", col, false, 12) + sec("ok", ok) + sec("late", late) + sec("arch", arch, !alone, 20) + sec("med", med, true, 20) + sec("cit", cit, !alone || !!arch.length, 20);
+      s += sec("col", col, false, 12) + sec("ok", ok) + sec("late", late) + sec("arch", arch, !alone, 20) + (left ? '<details class="fu-fold" data-fumed><summary>' + esc(tt("fuS_med")) + ' · ' + N(left) + '</summary><p class="note" role="status">' + esc(tt("fuLoading")) + '</p></details>' : sec("med", med, true, 20)) + sec("cit", cit, !alone || !!arch.length, 20);
       if (ok.length || late.length) s += '<details class="fu-rule"><summary>' + esc(tt("fuRule")) + '</summary><p class="note">' + esc(tt("fuRuleTxt")) + '</p></details>';
-      if (!L.length && !D1.length) s += '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
+      if (!L.length && !D1.length && !left) s += '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
       return s;
     }
     // ----- Buscador: entidades e informes en la página; leyes, medidas, órdenes, reglamentos, auditorías y Junta en la base -----
@@ -390,9 +412,12 @@
       var my = QS; my.busy++;
       Promise.resolve().then(function () { return ask(k, my.q, lim); }).then(function (r) { if (k === "bd") { my.L.orden = r.orden; my.L.medida = r.medida; } else my.L[k] = r; }, function () { my.err = true; }).then(function () { my.busy--; if (S && QS === my) paintL(); });
     }
+    // Los títulos de las medidas también se buscan en la página: al empezar a buscar se bajan y la lista se completa
+    function medSearch() { if (R && R.medN && H.q.trim()) med().then(function () { if (S && searching()) paintL(); }, function () {}); }
     function typed(v) {
       H.q = v; clearTimeout(QT);
       if (S.ag || S.cita || S.node) { S.ag = S.cita = S.node = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} var r0 = el.querySelector(".fu-duo"); if (r0) r0.classList.remove("ag", "ct"); var fb = el.querySelector(".fu-cfl"); if (fb) fb.remove(); }
+      medSearch();
       var q = v.trim(); if (q !== QS.q) { QS = { q: null, L: {}, err: false, busy: q.replace(/\s/g, "").length >= 3 ? 1 : 0 }; QT = setTimeout(function () { run(q); if (S) paintL(); }, 350); }
       paintL();
     }
@@ -423,7 +448,7 @@
       var gm = H.more["q/gr"] || 12;
       O.slice(0, gm).forEach(function (id) { var L = P[id].sort(sortP), key = "q/a/" + id, m = H.more[key] || 3; s += '<section class="fu-sc"><h4>' + esc(agName(id)) + ' · ' + esc(n1("fuU_src", L.length)) + '</h4><ul class="fu-l">' + L.slice(0, m).map(prow).join("") + '</ul>' + moreHtml(key, L.length, Math.min(m, L.length), PAGE) + '</section>'; });
       s += moreHtml("q/gr", O.length, Math.min(gm, O.length), 50);
-      if (QS.busy) s += '<p class="note" role="status">' + esc(tt("fuSrchLoad")) + '</p>';
+      if (QS.busy || (R.medN && MP)) s += '<p class="note" role="status">' + esc(tt("fuSrchLoad")) + '</p>';
       else if (QS.err) s += '<p class="note" role="status">' + esc(tt("fuSrchFail")) + '</p>';
       return s || '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
     }
@@ -448,6 +473,7 @@
       var alt = function () { if (x.u) window.open(x.u, "_blank", "noopener"); };
       if (x.oe) { BateySupabase.order(x.oe).then(function (o) { if (o && o.doc) docOpen(o.doc); else alt(); }, alt); return; }
       if (x.id && R.P[x.id]) { open(x.id, null, false); return; }
+      if (x.id && R.medN) { var my = S; med().then(function () { if (S !== my) return; if (R.P[x.id]) open(x.id, null, false); else alt(); }, function () { if (S === my) alt(); }); return; }
       if (x.doc && typeof docOpen === "function") docOpen(x.doc); else alt();
     }
     function homeClick(t) {
@@ -556,7 +582,7 @@
       var fp = R && S.id && R.P[S.id];
       if (fp && !fp.filesOk && !fp.filesP) fp.filesP = BateySupabase.repFiles(fp.id).then(function (f) { fp.files = ordFiles(f); fp.filesOk = true; if (S && S.id === fp.id) render(); }, function () { fp.filesP = null; fp.filesErr = true; if (S && S.id === fp.id) render(); });
       dbPark();
-      var body = S.db ? dbHtml(S.db) : !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>' + (S.url ? '<p class="docb"><a class="btn sm" href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '')) : homeHtml();
+      var body = S.db ? dbHtml(S.db) : !R || medWait() ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>' + (S.url ? '<p class="docb"><a class="btn sm" href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '')) : homeHtml();
       var hs = history.state, wide = !S.db && !S.id;
       el.innerHTML = '<header class="fu-h"><button type="button" class="btn sm" data-fux>&larr; <span>' + esc(hs && hs.fu && hs.b || tt("fuBack")) + '</span></button></header><div class="sen-in' + (wide ? ' fu-wide' : '') + '">' + body + '</div>';
       if (S.db) dbMount();
@@ -568,7 +594,7 @@
     var HL_MS = 2600;
     function hlReduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
     function hlTargets() {
-      if (!R) return null;
+      if (!R || medWait()) return null;
       if (!S.id) {
         var ids = (S.hl.ids || []).concat(citaToks().filter(function (c) { return R.P[c]; }));
         return ids.length ? [].filter.call(el.querySelectorAll("#fuL2 .fu-row[data-fuo]"), function (b) { return ids.indexOf(b.dataset.fuo) >= 0; }) : [];
@@ -627,6 +653,11 @@
         if (t.closest("[data-funode]")) { S.node = null; S.cita = null; S.hl = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} render(); return; }
         var g = t.closest("[data-fuorg]"); if (g) { var id = g.dataset.fuorg; quit(); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} if (typeof openSheet === "function") openSheet(id); }
       });
+      // Abrir «Medidas: su página en SUTRA» es lo que las baja («toggle» no sube por el documento: se oye en la captura)
+      el.addEventListener("toggle", function (e) {
+        var d = e.target; if (!d.matches || !d.matches("details[data-fumed]") || !d.open) return;
+        med().then(function () { if (S && d.isConnected) { if (d.open) H.more["osl/med"] = H.more["osl/med"] || 20; paintA(); } }, function () { var n = d.querySelector(".note"); if (n) n.textContent = tt("fuFail"); });
+      }, true);
       el.addEventListener("input", function (e) { if (e.target.id === "fuQh") { typed(e.target.value); return; } });
       el.addEventListener("change", function (e) { if (e.target.id === "fuTs") setTema(e.target.value); });
     }
@@ -659,7 +690,7 @@
       render();
       var my = S;
       var y = fromHash && prev ? Y[hashOf()] || 0 : 0;
-      load().then(function () { if (S === my) { render(); if (y) window.scrollTo(0, y); } }, function () { if (S === my) { my.err = true; render(); } });
+      load().then(function () { return S === my && medWait() ? med() : R; }).then(function () { if (S === my) { render(); if (y) window.scrollTo(0, y); } }, function () { if (S === my) { my.err = true; render(); } });
       window.scrollTo(0, y);
       var bk = el.querySelector("[data-fux]"); if (bk && !prev) bk.focus({ preventScroll: true });
       return true;

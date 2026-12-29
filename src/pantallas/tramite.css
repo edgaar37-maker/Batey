@@ -1,9 +1,14 @@
 /* Proyectos de ley en trámite: «Leyes | En trámite» en la pestaña Leyes */
 .lawentry.tram > #lawT, .lawentry.tram > #lawFind, .lawentry.tram > #lawCl, .lawentry.tram > #lawList, .lawentry:not(.tram) > .tram-n { display: none; }
+/* Lo de arriba no se mueve al pasar de «Leyes» a «En trámite» (pedido del dueño, 29 dic. 2026): el selector y el buscador
+   están en el mismo sitio y la barra de etapas mide lo mismo que los filtros de las leyes con su barra de conteo */
 #lawSw { flex: none; }
+#tramCl { min-height: 90px; }
+#tramList { margin-top: -6px; }
+@media (max-width: 900px) { #tramCl { min-height: 106px; } }
 #lawSw[hidden] { display: none; }
 #lawSw .tab[aria-pressed="true"] { background: var(--navy); color: #fff; }
-.trbar { display: flex; margin: 4px 0 8px; }
+.trbar { display: flex; margin: 4px 0 7px; }
 .trbar button { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; flex: 1 1 0; min-width: 0; position: relative; padding: 4px 1px 6px; border: 0; background: none; color: var(--ink2); font: 500 12.5px/1.25 var(--f-sans); text-align: center; cursor: pointer; }
 .trbar button + button::before { content: ""; position: absolute; top: 17px; right: 50%; width: 100%; height: 2px; background: var(--rule2); }
 .trbar i { position: relative; z-index: 1; display: block; flex: none; box-sizing: border-box; width: 28px; height: 28px; margin: 0 auto 7px; border: 1.5px solid var(--rule2); border-radius: 50%; background: var(--paper); color: var(--ink); font: 600 13px/25px var(--f-sans); }

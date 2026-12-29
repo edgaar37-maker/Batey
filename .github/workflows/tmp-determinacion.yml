@@ -12,12 +12,6 @@ jobs:
     steps:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa >/dev/null
       - run: |
-          curl -sSL -A "Mozilla/5.0" -o d.pdf https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf
-          ls -l d.pdf; sha256sum d.pdf; pdfinfo d.pdf | grep -E "Pages|Title|Creat"
-          pdftotext -layout d.pdf d.txt; sed -n '290,486p' d.txt
-          pdfimages -list d.pdf | head -30
-          c() { curl -sSL -m 40 -A "Mozilla/5.0" "$@"; }
-          for u in https://www.ceepur.org/redistribucionelectoral/ https://www.ceepur.org/redistribucionelectoral/index.html https://www.ceepur.org/redistribucionelectoral/docs/ https://www.ceepur.org/redistribucionelectoral/mapas.html; do echo "== $u"; c -o p.html -w "%{http_code} %{size_download}\n" "$u" || true; grep -oiE '(href|src)="[^"]+"' p.html | sort -u | head -150; done
-          for n in REPRESENTANTES_Distritos REPRESENTANTES_Precintos REPRESENTANTES_Municipios REPRESENTANTES_POR_DISTRITO Representantes_Distritos REPRESENTANTES_DISTRITO_Precintos; do u=https://elecciones2024.ceepur.org/Escrutinio_General_123/data/$n.xml; echo "== $u"; c -o x.xml -w "%{http_code} %{size_download}\n" $u || true; head -c 600 x.xml; echo; done
-          echo "== portada resultados"; c https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html | head -c 3000; echo
-          for j in $(c https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html | grep -oE 'src="[^"]+\.js[^"]*"' | cut -d'"' -f2); do c "https://elecciones2024.ceepur.org/Escrutinio_General_123/$j" | grep -oE '[A-Za-z_0-9/]+\.xml' | sort -u | head -60; done
+          for n in I II III IV V VI VII VIII; do u=https://www.ceepur.org/redistribucionelectoral/docs/DesgloseSectoresDS$n.pdf; curl -sSL -A "Mozilla/5.0" -o $n.pdf $u; echo "== DS$n $(stat -c %s $n.pdf) $(sha256sum $n.pdf | cut -c1-64)"; pdfinfo $n.pdf | grep Pages; pdftotext -layout $n.pdf $n.txt; wc -c $n.txt; head -25 $n.txt; done
+          echo "== ENCABEZADOS"; grep -HniE "distrito|municipio" *.txt | sed -E 's/ +/ /g' | sort -u | head -700
+          for d in 18 19; do curl -sSL -A "Mozilla/5.0" -o d$d.pdf "https://www.ceepur.org/redistribucionelectoral/DR-map/Distrito%20Representativo%20$d.pdf"; echo "== MAPA $d"; pdftotext -layout d$d.pdf - | grep -v '^ *$' | head -60; done

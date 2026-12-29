@@ -196,13 +196,16 @@ def get(nombre, url):
 
 def repetidas(medidas, otras):
     """SUTRA a veces da el mismo número a dos medidas (P. del S. 701: ficha 158117, y 163292 desde el 17 dic. 2026).
-    La app identifica cada medida por su número: la primera ficha lo conserva y las demás llevan el suyo al lado."""
-    primera = {}
+    La app identifica cada medida por su número: la primera ficha lo conserva y las demás llevan el suyo al lado.
+    Devuelve si cambió algún número."""
+    primera, cambio = {}, False
     for m in [*medidas, *otras]:
         primera[m["codigo_sutra"]] = min(m["sutra"], primera.get(m["codigo_sutra"], m["sutra"]))
     for m in medidas:
         cod = codigo(m["codigo_sutra"])[0]
-        m["medida"] = cod if m["sutra"] == primera[m["codigo_sutra"]] else f"{cod} (ficha {m['sutra']})"
+        cod = cod if m["sutra"] == primera[m["codigo_sutra"]] else f"{cod} (ficha {m['sutra']})"
+        cambio, m["medida"] = cambio or m["medida"] != cod, cod
+    return cambio
 
 
 def directorio(faltan):
@@ -329,9 +332,9 @@ def main():
     medidas = sorted((m for s, m in ya.items() if s in vigentes),
                      key=lambda m: (m["radicada"] or "", m["codigo_sutra"]), reverse=True)
     otro = FUENTES / ("medidas-camara-2025.json" if CAMARA == "senate" else "medidas-senado-2025.json")
-    repetidas(medidas, json.loads(otro.read_text(encoding="utf-8"))["medidas"] if otro.exists() else [])
+    renombro = repetidas(medidas, json.loads(otro.read_text(encoding="utf-8"))["medidas"] if otro.exists() else [])
     senadores = [listas[n] for n in P[CAMARA] if n in listas]
-    cambio = (resumen["nuevas"] or resumen["cambiadas"] or len(medidas) != len(previo["medidas"])
+    cambio = (renombro or resumen["nuevas"] or resumen["cambiadas"] or len(medidas) != len(previo["medidas"])
               or senadores != previo[LEG])
     if cambio or not OUT.exists():
         ahora = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")

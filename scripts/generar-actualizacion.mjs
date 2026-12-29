@@ -154,6 +154,16 @@ if (dvt?.documentos.length) {
   resumen.push(`- **PDF oficial de ${n(dvt.documentos.length, "veto", "vetos")}**, verificado con su huella SHA-256: ${dvt.documentos.map((d) => `[${d.medida}](${d.url})`).join(", ")}`);
 }
 
+// --- 3d-2. Informes de comisión y entirillados nuevos de los proyectos en trámite (scripts/sutra_informes.py) ---
+const dif = nuevosDocs("data/fuentes/documentos-informes-2025.json");
+if (dif?.documentos.length) {
+  const out = join(TMP, "informes.sql");
+  node("scripts/generar-documentos.mjs", recortado("documentos-informes.json", dif), out);
+  partes.push(`-- ${dif.documentos.length} informes de comisión y entirillados (copia exacta en R2 al fusionar; documentos.yml la verifica)\n` + sqlDe(out));
+  const L = [...new Map(dif.documentos.map((d) => [d.medida, d.ficha]))];
+  resumen.push(`- **${n(dif.documentos.length, "informe de comisión o entirillado nuevo", "informes de comisión y entirillados nuevos")}** de las medidas ${L.slice(0, 30).map(([m, f]) => `[${m}](${f})`).join(", ")}${L.length > 30 ? ` y ${L.length - 30} más` : ""}`);
+}
+
 // --- 3e. Nombramientos del gobernante nuevos o con trámite cambiado y PDF nuevos de su trámite (SUTRA) ---
 {
   const NF = "data/fuentes/nombramientos-2025.json", nm = actual(NF), nmAntes = base(NF);

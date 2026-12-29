@@ -61,7 +61,9 @@ def main():
                 med[m["sutra"]] = m
     prev = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {"documentos": [], "leidas": {}}
     docs, leidas = list(prev["documentos"]), dict(prev["leidas"])
-    urls = {d["url"] for d in docs}
+    propios = {d["url"]: d for d in docs}
+    antes = json.dumps(docs)
+    urls = set(propios)
     for p in FUENTES.glob("documentos-*.json"):
         if p != OUT:
             urls |= {d.get("url") for d in json.loads(p.read_text("utf-8")).get("documentos", [])}
@@ -77,8 +79,10 @@ def main():
         except Exception as e:
             return sid, None, [f"{med[sid]['medida']}: {e}"]
         hall, fallas, vistos = [], [], set()
-        for d in S.docs_de(t):
+        for d in S.docs_de(t, 400):
             url = S.BASE + d["ruta"]
+            if url in propios:  # ya guardado: solo se pone al día el nombre literal del evento
+                propios[url]["evento"] = A.espacios(d["evento"])
             if not clase(d["evento"]) or url in urls or url in vistos:
                 continue
             vistos.add(url)
@@ -107,7 +111,7 @@ def main():
                 while ruta in rutas:
                     ruta, k = f"{raiz}-{k}.{ext.lower()}", k + 1
                 rutas.add(ruta); urls.add(url)
-                nuevos.append({"medida": m["medida"], "sutra_id": sid, "ficha": m["ficha_medida"], "fecha": f"{yy}-{mm}-{dd}", "evento": d["evento"],
+                nuevos.append({"medida": m["medida"], "sutra_id": sid, "ficha": m["ficha_medida"], "fecha": f"{yy}-{mm}-{dd}", "evento": A.espacios(d["evento"]),
                                "tipo": "committee_report", "clase": clase(d["evento"]),
                                "titulo_en": {"entirillado": "Marked-up text with amendments", "negativo": "Negative committee report"}.get(clase(d["evento"]), "Committee report"),
                                "camara": None, "votos": None, "url": url, "archivo": nombre, "ruta": ruta, "sha256": h, "bytes": n})
@@ -119,7 +123,7 @@ def main():
         if d["sutra_id"] in med:
             d["medida"] = med[d["sutra_id"]]["medida"]
     docs.sort(key=lambda d: (d["fecha"], d["sutra_id"], d["ruta"]), reverse=True)
-    if nuevos or leidas != prev["leidas"] or not OUT.exists():
+    if json.dumps(docs) != antes or leidas != prev["leidas"] or not OUT.exists():
         J = lambda x: json.dumps(x, ensure_ascii=False)
         cab = {"fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico: trámites de la ficha de cada medida (/medidas/<id>)",
                "consultado": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if nuevos or not OUT.exists() else prev["consultado"],

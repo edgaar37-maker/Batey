@@ -150,6 +150,23 @@ test.describe("Leyes", () => {
     await filas.first().locator("summary").first().click();
     await expect(filas.first().locator(".trnot")).toContainText("todavía no es ley");
     await expect(filas.first().locator(".trk li.d")).toHaveCount(3);
+    // Informes de comisión y entirillados: una fila con su total; PDF en el visor, Word para descargar
+    const INF = JSON.parse(readFileSync(new URL("../../data/fuentes/documentos-informes-2025.json", import.meta.url), "utf8")).documentos;
+    const con = INF.find((d) => /\.docx?$/.test(d.ruta) && INF.some((x) => x.sutra_id === d.sutra_id && /\.pdf$/.test(x.ruta))), suyos = INF.filter((d) => d.sutra_id === con.sutra_id);
+    await page.fill("#tramQ", con.medida);
+    const fila = page.locator(`#tramList details[data-tr="${con.medida}"]`);
+    await fila.locator("summary").first().click();
+    await expect(fila.locator("[data-trinf] summary")).toHaveText(`Informes de comisión ${suyos.length}`);
+    await fila.locator("[data-trinf] summary").click();
+    await expect(fila.locator(".trinf li")).toHaveCount(suyos.length);
+    await expect(fila.locator("[data-trword]")).toHaveCount(suyos.filter((d) => !/\.pdf$/.test(d.ruta)).length);
+    // El número que SUTRA repite: las dos medidas, la segunda con su nota
+    await page.fill("#tramQ", "P. del S. 701");
+    await expect(filas).toHaveCount(2);
+    const dup = page.locator('#tramList details[data-tr="P. del S. 701 (ficha 163292)"]');
+    await dup.locator("summary").first().click();
+    await expect(dup).toContainText("un número que ya tenía otra");
+    await expect(dup).toContainText("Sin informes de comisión");
     await page.fill("#tramQ", "zzzzqq");
     await expect(page.locator("#tramList")).toContainText("Ningún proyecto en trámite coincide.");
     await page.locator('#lawSw [data-lsub=""]').click();

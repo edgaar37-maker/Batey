@@ -1102,5 +1102,13 @@ await ok("filtra por paso y busca sin acentos ni puntos", async () => {
   eq((await tram(null, "zzzzqq")).total, 0, "sin resultados");
 });
 
+await ok("un número que SUTRA repite no esconde a la otra medida (P. del S. 701)", async () => {
+  const r = (await tram(null, "P. del S. 701")).rows.map((x) => [x.code, x.sutra, x.step]).sort();
+  eq(r, [["P. del S. 701", 158117, "negativo"], ["P. del S. 701 (ficha 163292)", 163292, "radicada"]], "las dos fichas");
+  const n = (await owner("select count(distinct sutra_id)::int n from public.measures where sutra_id is not null")).rows[0].n;
+  const F = new Set(["senado", "camara"].flatMap((c) => JSON.parse(readFileSync(join(root, `data/fuentes/medidas-${c}-2025.json`), "utf8")).medidas.filter((m) => m.camara_origen).map((m) => m.sutra)));
+  eq([...F].length <= n, true, "cada ficha del archivo tiene su fila");
+});
+
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);
 process.exit(failed ? 1 : 0);

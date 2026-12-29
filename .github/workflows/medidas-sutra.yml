@@ -48,7 +48,7 @@ jobs:
       - name: PDF de cada veto expreso
         run: python3 scripts/sutra_vetos.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Informes de comisión y entirillados de los proyectos en trámite
-        run: python3 scripts/sutra_informes.py --minutos 60 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/sutra_informes.py --minutos 60 --turno 0/1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Subir el resultado a la rama
         if: github.ref_name != 'main'
         run: |

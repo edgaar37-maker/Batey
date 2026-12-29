@@ -699,6 +699,44 @@
     return facetCache[k];
   }
 
+  // Proyectos de ley en trámite (función tramite de la base): los que todavía no son ley y siguen vivos según SUTRA,
+  // los más avanzados primero. o = { step: paso o "", q, limit, offset } → { all, total, steps: {paso: n}, rows }.
+  // Si la base no responde (o aún no tiene la función), se leen los dos archivos de medidas y se filtra aquí con la misma regla.
+  var TRAM_STEPS = ["fortaleza", "ambos", "conferencia", "devuelto", "cuerpo", "comision", "radicada"], tramFile = null;
+  function tramStep(stage, last) {
+    if (stage === "gobernador") return /^Enviado /i.test(last || "") ? "fortaleza" : "devuelto";
+    if (stage === "aprobada_ambos") return /^(Se accede a Conferenciar|Se solicita Comité de Conferencia)/i.test(last || "") ? "conferencia" : "ambos";
+    if (stage === "aprobada_senado" || stage === "aprobada_camara") return "cuerpo";
+    return stage === "comision" || stage === "radicada" ? stage : null;
+  }
+  function tramite(o, fetchImpl) {
+    o = o || {}; fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var lim = o.limit || 50, off = o.offset || 0;
+    function fromFile() {
+      if (!tramFile) tramFile = Promise.all(["senado", "camara"].map(function (c) {
+        return fetchImpl("data/fuentes/medidas-" + c + "-2025.json").then(function (r) { if (!r.ok) throw new Error("medidas " + r.status); return r.json(); });
+      })).then(function (F) {
+        var by = {};
+        F.forEach(function (f) { f.medidas.forEach(function (m) {
+          if (!/^Proyecto (del Senado|de la Cámara)$/.test(m.tipo) || m.ley) return;
+          var e = m.ultimo_evento || {}, s = tramStep(m.etapa, e.evento); if (!s) return;
+          by[m.sutra] = { id: null, sutra: m.sutra, code: m.medida, title: m.titulo, filed: m.radicada, stage: m.etapa, step: s, last: e.evento, lastOn: e.fecha, source: m.ficha_medida, find: regFold(m.medida + " " + m.titulo) };
+        }); });
+        return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) {
+          return TRAM_STEPS.indexOf(a.step) - TRAM_STEPS.indexOf(b.step) || (a.lastOn === b.lastOn ? b.sutra - a.sutra : (a.lastOn || "") < (b.lastOn || "") ? 1 : -1);
+        });
+      }).catch(function (e) { tramFile = null; throw e; });
+      return tramFile.then(function (L) {
+        var w = regFold(o.q).split(" ").filter(Boolean), steps = {};
+        var f = L.filter(function (m) { return w.every(function (x) { return m.find.indexOf(x) >= 0; }); });
+        f.forEach(function (m) { steps[m.step] = (steps[m.step] || 0) + 1; });
+        if (o.step) f = f.filter(function (m) { return m.step === o.step; });
+        return { all: L.length, total: f.length, steps: steps, rows: f.slice(off, off + lim) };
+      });
+    }
+    return get("rpc/tramite?" + (o.step ? "paso=" + o.step + "&" : "") + "q=" + encodeURIComponent(o.q || "") + "&lim=" + lim + "&desde=" + off, fetchImpl).then(function (r) { if (!r || !r.rows) throw new Error("tramite"); return r; }).catch(fromFile);
+  }
+
   // Informes de auditoría de la Oficina del Contralor (búsqueda oficial de informes de la OCPR; tabla audit_reports).
   // o = { q: texto (número, entidad o título; sin importar acentos), kind: tipo literal de la OCPR o "all",
   //       org: id de la entidad del organigrama, limit, offset }. Devuelve { rows, total, from }.
@@ -844,6 +882,6 @@
     return (buscarCache[k] = get("rpc/buscar?q=" + encodeURIComponent(q) + "&n=" + (n || 10), fetchImpl).catch(function (e) { delete buscarCache[k]; throw e; }));
   }
 
-  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
+  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

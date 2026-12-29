@@ -7,7 +7,7 @@ contra data/data.js). Se cruza cada distrito con cada municipio y se guarda qué
 2020 se comprueba además con la lista oficial de bloques (Block Assignment Files). Escribe
 data/fuentes/distritos-censo.json. Corre en distritos-censo.yml (la nube no alcanza www2.census.gov; GitHub sí).
 """
-import csv, hashlib, io, json, pathlib, re, sys, tempfile, urllib.request, zipfile
+import csv, hashlib, io, json, pathlib, re, sys, tempfile, urllib.error, urllib.request, zipfile
 import shapefile
 from shapely.geometry import shape
 
@@ -23,7 +23,16 @@ PLANES = {
 
 def bajar(u):
     r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-    d = urllib.request.urlopen(r, timeout=120).read()
+    try:
+        d = urllib.request.urlopen(r, timeout=120).read()
+    except urllib.error.HTTPError as e:
+        for n in (1, 2, 3):  # qué hay de verdad en esas carpetas
+            c = u.rsplit("/", n)[0] + "/"
+            try:
+                print(c, re.findall(r'href="([^"?/][^"]*)"', urllib.request.urlopen(c, timeout=60).read().decode())[:80])
+            except OSError as x:
+                print(c, x)
+        raise SystemExit(f"{u}: {e}")
     return d, {"url": u, "bytes": len(d), "sha256": hashlib.sha256(d).hexdigest()}
 
 

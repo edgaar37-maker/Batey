@@ -110,3 +110,22 @@
 .jf-lists button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .jf-lists b { font: 500 22px var(--f-serif); }
 .jf-lists span { font-size: 12.5px; color: var(--ink2); }
+/* Puestos de la Junta (nivel «junta» del diagrama de Estructura) */
+.odpanel.c-jf .odph { background: var(--jf); }
+.jp-fic { margin: 0 0 14px; }
+.jp-in { margin: 0 0 16px; font: 400 17px/1.45 var(--f-serif); color: var(--ink2); max-width: 70ch; }
+.jps-g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.jp { box-sizing: border-box; padding: 14px 16px; min-width: 0; }
+.jp.odent { background: var(--jf); border-radius: 8px; } .jp.odent:hover { box-shadow: none; }
+.jp.off { border: 1.5px dashed var(--muted); border-radius: 8px; color: var(--ink); }
+.jps { display: flex; align-items: center; gap: 8px; margin: 0 0 2px; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.jps .srci { margin-left: auto; }
+.jpt { white-space: nowrap; padding: 1px 8px; border: 1px solid currentColor; border-radius: 999px; }
+.jpn { display: block; font: 500 21px/1.25 var(--f-serif); color: var(--ink); } .jp .ohlink { all: unset; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .jp .ohlink:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.jp.off .jpn { color: var(--muted); }
+.jp dl { margin: 8px 0 0; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.4; }
+.jp dl div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; }
+.jp dt { color: var(--ink2); } .jp dd { margin: 0; color: var(--ink); }
+.jp-nt { margin-top: 16px; font-size: 13px; line-height: 1.45; color: var(--ink2); } .jp-nt p { margin: 0 0 8px; max-width: 80ch; }
+.srcpop small + small { margin-top: 8px; } .srcpop small a { color: var(--link); text-underline-offset: 3px; } .srcpop .lnk { text-align: left; }
+@media (max-width: 380px) { .jps-g { grid-template-columns: minmax(0, 1fr); } }

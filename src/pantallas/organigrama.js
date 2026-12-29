@@ -240,6 +240,7 @@
   function odN(n) { return n === 1 ? tt("odN1") : tt("odN", { n: fmtN(n) }); }
   function odValid(p) {
     if (!p.length) return [];
+    if (p[0] === "junta") return ["junta"];
     if (OD_BR.indexOf(p[0]) < 0) return [];
     if (p[0] !== "exe") return [p[0]];
     if (p.length < 2 || OD_G.indexOf(p[1]) < 0) return ["exe"];
@@ -248,7 +249,7 @@
   }
   function odFromHash() { var m = /^#estructura\/diagrama(?:\/(.*))?$/.exec(location.hash); return m ? odValid((m[1] || "").split("/").filter(Boolean).map(decodeURIComponent)) : null; }
   function odHash(p) { return "#estructura/diagrama" + (p.length ? "/" + p.join("/") : ""); }
-  function odTitle(k) { return orgNodes()[k] ? oname(orgNodes()[k]) : tt(OD_BR.indexOf(k) >= 0 ? "odBr_" + k : "odG_" + k); }
+  function odTitle(k) { return k === "junta" ? tt("jsfH") : orgNodes()[k] ? oname(orgNodes()[k]) : tt(OD_BR.indexOf(k) >= 0 ? "odBr_" + k : "odG_" + k); }
   // Una entidad: tocarla abre su ficha (data-olo, la misma hoja de la lista). Si tiene adscritas, tocarla expande
   // el recuadro hasta mostrarlas (data-odgo, que se atiende antes que data-olo); su ficha se abre desde ese nivel.
   function odEnt(n, path, big) {
@@ -282,12 +283,14 @@
         s += '<button type="button" class="odbr c-' + OD_CAT[br] + '" data-odgo="' + br + '" data-odk="' + br + '"><span class="odbt">' + esc(tt("odBr_" + br)) + '</span></button>';
       });
       // La Junta de Supervisión Fiscal no es de ninguna rama (la creó el Congreso con PROMESA): va aparte, debajo,
-      // en su propio color y solo con su nombre (pedido del dueño, 28 dic. 2026); abre su ficha (ficha-junta.js)
-      s += '</div><button type="button" class="odfed" data-jfo><span>' + esc(tt("jsfH")) + '</span><i aria-hidden="true">&rsaquo;</i></button>';
+      // en su propio color y solo con su nombre (pedido del dueño, 28 dic. 2026). Se expande como una rama y muestra
+      // sus puestos (pedido del dueño, 29 dic. 2026; JFIC.seats en ficha-junta.js); su ficha se abre desde ahí
+      s += '</div><button type="button" class="odfed" data-odgo="junta" data-odk="junta"><span>' + esc(tt("jsfH")) + '</span><i aria-hidden="true">&rsaquo;</i></button>';
       return s + '</div>';
     }
-    var key = p[p.length - 1], cat = orgNodes()[key] ? orgNodes()[key].cat : OD_CAT[key], body = "";
-    if (p.length === 1 && p[0] === "exe") {
+    var key = p[p.length - 1], cat = key === "junta" ? "jf" : orgNodes()[key] ? orgNodes()[key].cat : OD_CAT[key], body = "";
+    if (key === "junta") body = JFIC.seats();
+    else if (p.length === 1 && p[0] === "exe") {
       body += '<div class="odhead">' + odEnt(orgNodes().gob, p, true) + '</div><div class="odgrid odgs4 odlink">';
       OD_G.forEach(function (g) {
         var l = odList("exe", g), c = odCount(l);

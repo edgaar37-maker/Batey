@@ -48,6 +48,8 @@
   window.addEventListener("scroll", function () { var p = document.querySelector(".srcpop"); if (p && Date.now() - p._t > 400) p.remove(); }, true);
   // Funciones de un cargo (encabezado de la ficha), con su ⓘ al repertorio y la fila de cada fuente resaltada
   function roleP(txt, src, tip) { var ids = src && src.length ? fuIds(src, "u") : ""; return '<p class="sen-role">' + esc(txt) + (ids ? ' ' + srcIa('data-fubox="" data-fucita="' + ids + '" data-fuhl="' + ids + '"', tip) : '') + '</p>'; }
+  // Alcaldes y Legislatura Municipal: descripción corta con su ⓘ a la Ley 97-2026, que fijó el texto vigente de los arts. 1.020 y 1.022 del Código Municipal (ya copiada en el repertorio)
+  function myRole() { return esc(tt("myRole")) + ' ' + srcIa('data-fuo="leyes-2025-texto" data-fuu="https://sutra.oslpr.org/SutraFilesGen/159052/Ley 97-2026.pdf"', tt("myRoleSrc")); }
   // Como en la ventana del Senado y la Cámara: al bajar por la ficha, las funciones se recogen para dar espacio.
   // Lo que se recoge arriba se suma abajo (--rk), así el recorrido de la ficha no cambia: antes, al recogerse,
   // la ficha crecía, el final quedaba más arriba y el teléfono (sobre todo con el rebote del final) la devolvía,

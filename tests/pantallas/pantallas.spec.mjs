@@ -254,6 +254,11 @@ test.describe("Gobierno", () => {
   test("Pestaña Alcaldías: mapa de los 78 municipios dentro de la pestaña", async ({ page, errores }) => {
     await abrir(page, "#gobierno/alcaldias");
     await expect(page.locator("#gtfull .hx .mybar")).toContainText("PPD");
+    // Descripción corta y siempre a la vista, con su ⓘ al Código Municipal (pedido del dueño, 29 dic. 2026)
+    const rol = page.locator("#gtfull .hx .hxrole");
+    await expect(rol).toContainText("Legislatura Municipal, de hasta 16 miembros (17 en San Juan)");
+    expect((await rol.innerText()).trim().length).toBeLessThan(230);
+    await expect(rol.locator('.srci[data-fuo="leyes-2025-texto"]')).toBeVisible();
     await expect(page.locator("#gtfull .hxmap path.hxm")).toHaveCount(78);
     await expect(page.locator("#gtfull .hxlab text").first()).toBeVisible();
     // «Lista» junto al mapa: los 78 alcaldes con su buscador

@@ -45,6 +45,10 @@ jobs:
         run: python3 scripts/sutra_medidas_senado.py ${{ steps.modo.outputs.args }} | tee -a "$GITHUB_STEP_SUMMARY"
       - name: PDF de cada veto expreso
         run: python3 scripts/sutra_vetos.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Contar informes y entirillados (solo imprime)
+        if: github.ref_name != 'main'
+        continue-on-error: true
+        run: python3 scripts/sutra_informes_conteo.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Subir el resultado a la rama
         if: github.ref_name != 'main'
         run: |

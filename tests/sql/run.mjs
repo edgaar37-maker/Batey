@@ -936,7 +936,7 @@ await ok("el público lee entidades, productos y el calendario oficial", async (
   const r = (await as(null, `select (select count(*)::int from public.source_agencies where kind in ('pr', 'federal', 'municipal', 'privado')) a,
     (select count(*)::int from public.source_products where origin = 'instituto') p,
     (select count(*)::int from public.source_releases) c, (select count(*)::int from public.source_products where placement = 'structure') e`)).rows[0];
-  eq(r, { a: 115, p: 814, c: 288, e: 102 }, "conteos");
+  eq(r, { a: 117, p: 814, c: 288, e: 102 }, "conteos");
 });
 await ok("cada fuente que cita la app está en el repertorio con su entidad; las noticias no se copian", async () => {
   const r = (await as(null, `select count(*)::int n, count(*) filter (where p.agency_id is null)::int sin_entidad,
@@ -946,10 +946,10 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
     from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   // + la ficha de cada medida de la Cámara y de cada nombramiento en SUTRA (3 dic. 2026), y el Registro de Reglamentos del Departamento de Estado (4 dic. 2026)
   // + las fuentes de las funciones del gobernante y del comisionado residente (10 dic. 2026)
-  eq(r, { n: 6508, sin_entidad: 0, org: 86, noticias_copiadas: 0, ogp: true }, "citadas");
+  eq(r, { n: 6499, sin_entidad: 0, org: 86, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  eq(c, { n: 36, mal: 0 }, "copias de documentos citados");
+  eq(c, { n: 40, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
   const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,
@@ -1090,6 +1090,12 @@ await ok("solo proyectos vivos y sin número de ley, los más avanzados primero 
 await ok("filtra por paso y busca sin acentos ni puntos", async () => {
   const c = await tram("conferencia"); eq(c.total, c.steps.conferencia, "total del paso");
   if (!c.rows.length || !c.rows.every((r) => r.step === "conferencia")) throw new Error("paso equivocado");
+  const v = await tram("ambos,conferencia"); eq(v.total, v.steps.ambos + v.steps.conferencia, "dos pasos a la vez");
+  if (!v.rows.every((r) => r.step === "ambos" || r.step === "conferencia")) throw new Error("paso ajeno");
+  const k = await tram("comision,sin_accion,negativo");
+  for (const p of ["comision", "sin_accion", "negativo"]) if (!(k.steps[p] > 0)) throw new Error("sin proyectos en «" + p + "»");
+  eq(k.total, k.steps.comision + k.steps.sin_accion + k.steps.negativo, "los tres grupos de comisión");
+  eq((await owner("select count(*)::int n from public.measures where (stage = 'comision') <> (committee_action is not null) and sutra_id is not null and kind_es like 'Proyecto%'")).rows[0].n, 0, "lo que hizo la comisión solo en las que siguen en ella");
   const r = await tram(null, c.rows[0].code.toLowerCase().replace(/\./g, ""));
   if (!r.rows.some((x) => x.code === c.rows[0].code)) throw new Error("no lo encontró por su número");
   if (!(await tram(null, "educacion")).rows.some((x) => /educaci[óo]n/i.test(x.title))) throw new Error("no encontró «educación»");

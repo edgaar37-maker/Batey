@@ -168,6 +168,28 @@ def etapa(eventos, ley):
     return k, hitos[k]
 
 
+def comision(eventos, et):
+    """Qué hizo la comisión con una medida que sigue en ella, según los eventos literales de SUTRA:
+      negativo    la comisión no recomendó aprobarla, y después no hubo otro informe ni se le devolvió
+      atendida    hubo vista pública, reunión ejecutiva, inspección ocular, informe o sustitutivo, o se le devolvió
+      sin_accion  nada de lo anterior
+    Una vista cancelada no cuenta. None si la medida no está en comisión."""
+    if et != "comision":
+        return None
+    r = "sin_accion"
+    for e in sorted(eventos, key=lambda e: e["fecha"]):  # orden estable: a igual fecha, el de SUTRA
+        f = A.fold(e["evento"])
+        if "cancelada" in f:
+            continue
+        if re.match(r"comision(es)? no recomienda", f):
+            r = "negativo"
+        elif re.search(r"informe\b.*\brendid[oa]|proyecto sustitutivo|informe final|devuelt[oa] a la comision|se retira .*informe|se devuelve a comision", f):
+            r = "atendida"
+        elif r == "sin_accion" and re.match(r"vista publica|reunion ejecutiva|inspeccion ocular|comision concurre|informe de minoria", f):
+            r = "atendida"
+    return r
+
+
 def get(nombre, url):
     return (HTML / nombre).read_text(encoding="utf-8") if HTML else A.intentar(lambda: S.get(url))
 
@@ -264,7 +286,7 @@ def main():
                 "eventos": len(r["eventos"]),
                 # El de fecha más reciente (a igual fecha, el que SUTRA pone después)
                 "ultimo_evento": max(reversed(r["eventos"]), key=lambda e: e["fecha"]) if r["eventos"] else None,
-                "etapa": et, "etapa_fecha": et_f, "ley": x["ley"],
+                "etapa": et, "etapa_fecha": et_f, "comision": comision(r["eventos"], et), "ley": x["ley"],
                 "veto": r["veto"] and {**r["veto"], "documento": r["veto"]["documento"] and S.BASE + r["veto"]["documento"]},
                 "autores": x["autores"]}, None
         except Exception as e:
@@ -308,6 +330,8 @@ def main():
                     "«etapa» se deriva de los eventos que publica SUTRA: radicada, comision (referida a comisión), "
                     "aprobada_senado / aprobada_camara (votación final en ese cuerpo), aprobada_ambos, gobernador "
                     "(enviada al gobernador o la gobernadora), vetada, derrotada, retirada, firmada (resolución conjunta firmada) o ley; «etapa_fecha» es la fecha del evento. "
+                    "«comision», solo en las que siguen en comisión: negativo (la comisión no recomendó aprobarla), atendida (hubo vista pública, "
+                    "reunión ejecutiva, inspección ocular o informe) o sin_accion. "
                     "«ultimo_evento» es el último evento tal como lo escribe SUTRA. «veto»: el evento de veto (Veto Expreso o "
                     "Veto de Bolsillo), su fecha y el PDF que SUTRA publica (el veto de bolsillo no tiene). Los autores siguen las mismas reglas "
                     "que autores-leyes-2025.json. Fechas ISO convertidas del formato MM/DD/AAAA de SUTRA.",
@@ -317,6 +341,8 @@ def main():
     (FUENTES / ".actualizacion" / RESUMEN).write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Medidas {'del Senado' if CAMARA == 'senate' else 'de la Cámara'}: {len(resumen[LEG])} de {len(P[CAMARA])} {LEG}; {len(medidas)} medidas; "
           f"{len(resumen['leidas'])} fichas leídas, {len(resumen['nuevas'])} nuevas, {len(resumen['cambiadas'])} con cambios")
+    # Todos los nombres de evento que usa SUTRA, para revisar etapa() y comision()
+    print("Eventos leídos: " + "; ".join(f"{k} ({n})" for k, n in resumen["eventos"].items()))
     for f in resumen["fallas"][:50]:
         print(f"  · no se pudo leer {f}")
     if len(resumen["fallas"]) > 50:

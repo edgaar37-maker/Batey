@@ -635,7 +635,7 @@
     function ln(l, val, strong) { return '<div><span class="dim">' + l + ':</span> <b>' + val + '</b></div>'; }
     var h = '<div><b>' + (m.fy ? tt("fy") : "") + yr + '</b></div>', others = "", any = v != null;
     if (v != null) h += ln(m.label, m.fmt(v) + " " + m.word);
-    CTX.forEach(function (k) { if (k === mk) return; var x = valueAt(k, yr); if (x != null) { any = true; others += ln(METRICS[k].label, METRICS[k].fmt(x)); } });
+    CTX.forEach(function (k) { if (k === mk || !METRICS[k]) return; var x = valueAt(k, yr); if (x != null) { any = true; others += ln(METRICS[k].label, METRICS[k].fmt(x)); } });
     if (v == null) h += '<div class="dim">' + (any ? tt("noMetric") : tt("noData")) + '</div>';
     h += others;
     showTip(h, p.cx, p.cy);

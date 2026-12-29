@@ -24,6 +24,22 @@
     });
   }
 
+  // Tras un rato sin uso o con muchos pedidos a la vez, la base puede pasarse de su límite de 3 s y responder 500 a todo por
+  // unos segundos (visto el 29 dic. 2026: «Fuentes» salió del respaldo JSON, sin las colecciones de la app). Se intenta otra vez.
+  var RETRY_MS = 900;
+  function again(fn) {
+    return fn().catch(function () { return new Promise(function (ok) { setTimeout(ok, RETRY_MS); }).then(fn); });
+  }
+  // Solo el total de una consulta (Content-Range)
+  function count(path, fetchImpl) {
+    return again(function () {
+      return fetchImpl(CONFIG.url + "/rest/v1/" + path + "&limit=1", { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } }).then(function (r) {
+        var n = r.ok ? rowsTotal(r) : null; if (n == null) throw new Error("Supabase " + r.status + " en " + path.split("?")[0]);
+        return n;
+      });
+    });
+  }
+
   var SEAT = { district: "d", at_large: "al", added: "al" };
   var SEN_VOTE = { yes: "y", no: "n", abstain: "a" };
   var HOUSE_VOTE = { yes: "y", no: "n", abstain: "a", absent: "ab" };
@@ -482,17 +498,19 @@
   // Supabase entrega a lo sumo 1,000 filas por pedido: las tablas grandes se piden por páginas (orden único). La primera
   // trae el total y las demás se piden a la vez: una tras otra, el repertorio tardaba de 2.5 a 5.6 s (29 dic. 2026).
   function getAll(path, fetchImpl) {
-    var page = function (off) { return get(path + "&limit=1000&offset=" + off, fetchImpl); };
+    var page = function (off) { return again(function () { return get(path + "&limit=1000&offset=" + off, fetchImpl); }); };
     // Sin el total, una tras otra hasta la que venga incompleta
     var rest = function (out) { return page(out.length).then(function (r) { out = out.concat(r); return r.length === 1000 ? rest(out) : out; }); };
-    return fetchImpl(CONFIG.url + "/rest/v1/" + path + "&limit=1000&offset=0", { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } }).then(function (r) {
-      if (!r.ok) throw new Error("Supabase " + r.status + " en " + path.split("?")[0]);
-      return r.json().then(function (first) {
-        if (first.length < 1000) return first;
-        var total = rowsTotal(r); if (total == null) return rest(first);
-        var P = []; for (var off = 1000; off < total; off += 1000) P.push(page(off));
-        return Promise.all(P).then(function (L) { return first.concat.apply(first, L); });
+    return again(function () {
+      return fetchImpl(CONFIG.url + "/rest/v1/" + path + "&limit=1000&offset=0", { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } }).then(function (r) {
+        if (!r.ok) throw new Error("Supabase " + r.status + " en " + path.split("?")[0]);
+        return r.json().then(function (first) { return { first: first, total: rowsTotal(r) }; });
       });
+    }).then(function (x) {
+      if (x.first.length < 1000) return x.first;
+      if (x.total == null) return rest(x.first);
+      var P = []; for (var off = 1000; off < x.total; off += 1000) P.push(page(off));
+      return Promise.all(P).then(function (L) { return x.first.concat.apply(x.first, L); });
     });
   }
   function rowsTotal(r) { var m = r.headers && r.headers.get && /\/(\d+)$/.exec(r.headers.get("Content-Range") || ""); return m ? +m[1] : null; }
@@ -547,11 +565,10 @@
       });
     };
     repCache = Promise.all([
-      get("source_agencies?select=id,name,kind,org_node,relation,note&order=id", fetchImpl),
+      again(function () { return get("source_agencies?select=id,name,kind,org_node,relation,note&order=id", fetchImpl); }),
       getAll("source_products?select=" + REP_SEL + "&or=(agency_id.is.null,agency_id.neq.osl,url.is.null,url.not.like." + MED_URL + ")&order=title,id", fetchImpl),
       getAll("source_releases?select=product_id,series,scheduled_on,period_label,sources(title,url,accessed_on,notes)&order=scheduled_on,product_id,series", fetchImpl),
-      fetchImpl(CONFIG.url + "/rest/v1/source_products?select=id&" + MED_Q + "&limit=1", { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } })
-        .then(function (r) { var n = r.ok ? rowsTotal(r) : null; if (n == null) throw new Error("medidas del repertorio"); return n; })
+      count("source_products?select=id&" + MED_Q, fetchImpl)
     ]).then(function (res) {
       if (!res[1].length) throw new Error("repertorio vacío");
       // Los archivos (miles) se piden al abrir la ficha de cada informe: repFiles(id).
@@ -935,9 +952,7 @@
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
     var T = { reglamentos: "regulations?", auditorias: "audit_reports?", "jsf-biblioteca": "oversight_documents?list=eq.biblioteca&", "jsf-presupuesto": "oversight_documents?list=eq.presupuesto&", "jsf-contratos": "oversight_documents?list=eq.contratos&", "jsf-leyes": "oversight_documents?list=eq.leyes&" }, out = {};
     return (basesP = Promise.all(Object.keys(T).map(function (k) {
-      return fetchImpl(CONFIG.url + "/rest/v1/" + T[k] + "removed_on=is.null&select=id&limit=1", { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } }).then(function (r) {
-        var m = r.ok && /\/(\d+)$/.exec(r.headers.get("Content-Range") || ""); if (m) out[k] = +m[1]; else basesP = null;
-      }, function () { basesP = null; });
+      return count(T[k] + "removed_on=is.null&select=id", fetchImpl).then(function (n) { out[k] = n; }, function () { basesP = null; });
     })).then(function () { return out; }));
   }
   // Una orden ejecutiva por su número (p. ej., «OE-2025-042»), con su documento

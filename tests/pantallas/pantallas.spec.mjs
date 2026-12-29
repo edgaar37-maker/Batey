@@ -455,6 +455,9 @@ test.describe("Toques en el teléfono", () => {
     const b = ficha(page).locator(".sen-b"), rol = ficha(page).locator(".sen-role");
     await expect(rol).toBeVisible();
     const medir = () => b.evaluate((el) => ({ rango: el.scrollHeight - el.clientHeight, top: el.scrollTop, rol: el.parentNode.querySelector(".sen-role").getBoundingClientRect().height }));
+    // las secciones (órdenes, leyes, nombramientos) llegan solas y cambian el alto: se mide cuando ya no cambia
+    let previo = -1, igual = 0;
+    await expect.poll(async () => { const { rango } = await medir(); igual = rango === previo ? igual + 1 : 0; previo = rango; return igual; }, { intervals: [150] }).toBeGreaterThanOrEqual(5);
     const r0 = await medir();
     expect(r0.rol).toBeGreaterThan(40);
     // al bajar poco a poco el rol se recoge, y el final de la ficha queda donde mismo (antes se movía y el rol se abría y cerraba solo)

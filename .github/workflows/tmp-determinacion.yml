@@ -12,6 +12,6 @@ jobs:
     steps:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa >/dev/null
       - run: |
-          for n in I II III IV V VI VII VIII; do u=https://www.ceepur.org/redistribucionelectoral/docs/DesgloseSectoresDS$n.pdf; curl -sSL -A "Mozilla/5.0" -o $n.pdf $u; echo "== DS$n $(stat -c %s $n.pdf) $(sha256sum $n.pdf | cut -c1-64)"; pdfinfo $n.pdf | grep Pages; pdftotext -layout $n.pdf $n.txt; wc -c $n.txt; head -25 $n.txt; done
-          echo "== ENCABEZADOS"; grep -HniE "distrito|municipio" *.txt | sed -E 's/ +/ /g' | sort -u | head -700
-          for d in 18 19; do curl -sSL -A "Mozilla/5.0" -o d$d.pdf "https://www.ceepur.org/redistribucionelectoral/DR-map/Distrito%20Representativo%20$d.pdf"; echo "== MAPA $d"; pdftotext -layout d$d.pdf - | grep -v '^ *$' | head -60; done
+          for n in I II III IV V VI VII VIII; do curl -sSL -A "Mozilla/5.0" -o $n.pdf https://www.ceepur.org/redistribucionelectoral/docs/DesgloseSectoresDS$n.pdf; pdftotext -layout $n.pdf $n.txt; echo "== DS$n"; grep -A2 -E "^ *PRECINTO" $n.txt | grep -oE "[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ ]+ +[01][0-9][0-9]" | sort -u; grep -nE "\b04[0-3]\b" $n.txt | head -8; done
+          for d in $(seq -w 1 40); do curl -sSL -A "Mozilla/5.0" -o d.pdf "https://www.ceepur.org/redistribucionelectoral/DR-map/Distrito%20Representativo%20$d.pdf"; echo "== MAPA $d $(sha256sum d.pdf | cut -c1-64) $(stat -c %s d.pdf)"; pdftotext -layout d.pdf - | grep -oE "[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü. ]+[A-Za-zñáéíóúü] [01][0-9][0-9]\b" | sed 's/^ *//' | sort -u | paste -sd'|'; done
+          sed -n '/MAYAG/,+12p' IV.txt | head -60

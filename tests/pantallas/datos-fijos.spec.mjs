@@ -2,6 +2,7 @@
 // votaciones, las votaciones de un senador y el calendario. Supabase responde con una copia
 // fija (datos-fijos/supabase.json) y el reloj queda en la fecha de esa copia.
 import { test, expect, abrir, ficha, leyesFijas } from "./ayuda.mjs";
+import { readFileSync } from "node:fs";
 
 test.use({ datosFijos: true });
 
@@ -153,6 +154,7 @@ test.describe("Leyes", () => {
     // Informes de comisión y entirillados: una fila con su total; PDF en el visor, Word para descargar
     const INF = JSON.parse(readFileSync(new URL("../../data/fuentes/documentos-informes-2025.json", import.meta.url), "utf8")).documentos;
     const con = INF.find((d) => /\.docx?$/.test(d.ruta) && INF.some((x) => x.sutra_id === d.sutra_id && /\.pdf$/.test(x.ruta))), suyos = INF.filter((d) => d.sutra_id === con.sutra_id);
+    await pasos.nth(3).click(); // sin filtro
     await page.fill("#tramQ", con.medida);
     const fila = page.locator(`#tramList details[data-tr="${con.medida}"]`);
     await fila.locator("summary").first().click();

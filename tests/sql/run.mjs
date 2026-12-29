@@ -989,8 +989,8 @@ await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio c
     from public.source_files f join public.source_products p on p.id = f.product_id where p.category = 'Documento de la app'`)).rows[0];
   // + la colección de vetos expresos (56 PDF al crearla), los PDF de las sesiones del Senado (60) y la Cámara (12), los del trámite de los nombramientos (1,856)
   // y los de los reglamentos radicados desde 2025 (216 al crear la colección, 4 dic. 2026) y los informes del Contralor publicados desde 2025 (142),
-  // y el texto de las leyes de 1993 a 2024 (7,815: una colección por cuatrienio)
-  eq(r, { n: 3893 + 56 + 72 + 1856 + 216 + 142 + 7815, colecciones: 25, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
+  // y el texto de las leyes de 1993 a 2024 (7,815: una colección por cuatrienio) y los informes de comisión y entirillados (2,572)
+  eq(r, { n: 3893 + 56 + 72 + 1856 + 216 + 142 + 7815 + 2572, colecciones: 26, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>
@@ -1103,7 +1103,7 @@ await ok("filtra por paso y busca sin acentos ni puntos", async () => {
 });
 
 await ok("un número que SUTRA repite no esconde a la otra medida (P. del S. 701)", async () => {
-  const r = (await tram(null, "P. del S. 701")).rows.map((x) => [x.code, x.sutra, x.step]).sort();
+  const r = (await tram(null, "P. del S. 701")).rows.filter((x) => /^P\. del S\. 701\b/.test(x.code)).map((x) => [x.code, x.sutra, x.step]).sort();
   eq(r, [["P. del S. 701", 158117, "negativo"], ["P. del S. 701 (ficha 163292)", 163292, "radicada"]], "las dos fichas");
   const n = (await owner("select count(distinct sutra_id)::int n from public.measures where sutra_id is not null")).rows[0].n;
   const F = new Set(["senado", "camara"].flatMap((c) => JSON.parse(readFileSync(join(root, `data/fuentes/medidas-${c}-2025.json`), "utf8")).medidas.filter((m) => m.camara_origen).map((m) => m.sutra)));

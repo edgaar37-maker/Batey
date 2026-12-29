@@ -87,7 +87,7 @@
       root.querySelectorAll("[data-trinf]:not([data-done])").forEach(function (el) {
         var r = rows.filter(function (x) { return x.code === el.dataset.trinf; })[0]; if (!r) return;
         el.setAttribute("data-done", "");
-        BateySupabase.reports(r).then(function (L) { el.innerHTML = reports(L); }, function () { el.innerHTML = '<p class="vgrp0">' + esc(tt("trInfFail")) + '</p>'; });
+        BateySupabase.billReports(r).then(function (L) { el.innerHTML = reports(L); }, function () { el.innerHTML = '<p class="vgrp0">' + esc(tt("trInfFail")) + '</p>'; });
       });
     }
     function render() {

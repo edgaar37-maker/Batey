@@ -685,7 +685,7 @@
       if (!el || !S) return;
       var ok = R && !medWait(); if (ok && !S.set) settle();
       dbPark(el);
-      el.innerHTML = '<header class="fu-h"><button type="button" class="btn sm" data-fux>&larr; <span>' + esc(tt("fuBack")) + '</span></button><h2 id="fuT">' + esc(tt("fuHome")) + '</h2></header><div class="sen-in fu-wide">' + (ok && !MQ.matches ? locHtml() : '') + (ok ? homeHtml() : '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>') + '</div>';
+      el.innerHTML = '<header class="fu-h">' + LOGO() + '<button type="button" class="btn sm" data-fux>&larr; <span>' + esc(tt("fuBack")) + '</span></button><h2 id="fuT">' + esc(tt("fuHome")) + '</h2></header><div class="sen-in fu-wide">' + (ok && !MQ.matches ? locHtml() : '') + (ok ? homeHtml() : '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>') + '</div>';
       dbMount(); where();
       if (S.hl) { var my = S; setTimeout(function () { if (S === my) hlRun(); }, 30); }
     }

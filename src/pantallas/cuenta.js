@@ -150,7 +150,7 @@
       function seg(name, opts, c) { return '<div class="useg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + name + '="' + o[0] + '" aria-pressed="' + (o[0] === c) + '">' + esc(o[1]) + '</button>'; }).join("") + '</div>'; }
       var focus = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : null;
       btn.setAttribute("aria-label", tt("usrOpen")); btn.title = tt("usrOpen");
-      head.innerHTML = '<h2 id="usrT">' + esc(tt("tabUser")) + '</h2><button type="button" class="btn uback" data-uclose>← ' + esc(tt("usrBack")) + '</button>';
+      head.innerHTML = LOGO() + '<button type="button" class="btn uback" data-uclose>← ' + esc(tt("usrBack")) + '</button><h2 id="usrT">' + esc(tt("tabUser")) + '</h2>';
       setBox.innerHTML = '<div class="ucard"><h3>' + esc(tt("usrAcct")) + '</h3>' + acct + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrLang")) + '</h3>' + seg("ulang", [["es", "Español"], ["en", "English"]], lang) + '</div>' +
         '<div class="ucard"><h3>' + esc(tt("usrTheme")) + '</h3><p>' + esc(tt("usrThemeP")) + '</p>' + seg("utema", [["system", tt("usrThemeSys")], ["light", tt("usrThemeLight")], ["dark", tt("usrThemeDark")]], get("pr-tema") || "system") + '</div>' +

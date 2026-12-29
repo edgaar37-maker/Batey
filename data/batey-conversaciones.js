@@ -607,9 +607,9 @@
     return '<button type="button" class="' + (cls || "bt-au") + '" data-act="profile" data-uid="' + esc(uid) + '" aria-label="' + esc(t("viewProfile", { a: name })) + '">' + esc(name) + "</button>";
   }
   function head() {
-    return '<header class="bt-head bt-top"><h2 id="bateyT">' + esc(t("title")) + '</h2><p class="bt-sub">' + esc(t("subtitle")) + "</p></header>";
+    return '<header class="bt-head bt-top">' + LOGO() + '<span class="lgo-n" aria-hidden="true">Borinquen</span><h2 id="bateyT" class="sr">' + esc(t("title")) + '</h2><p class="bt-sub">' + esc(t("subtitle")) + "</p></header>";
   }
-  function backBar() { return '<div class="bt-bar"><button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>"; }
+  function backBar() { return '<div class="bt-bar">' + LOGO() + '<button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>"; }
   function foot() {
     return '<footer class="bt-foot"><details><summary>' + esc(t("howTitle")) + "</summary><p>" + esc(t("how")) + '</p></details><button type="button" class="bt-link" data-act="log">' + esc(t("logBtn")) + "</button></footer>";
   }

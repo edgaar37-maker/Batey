@@ -224,7 +224,7 @@
       if (!el || !S) return;
       var m = find(S.term, S.name, S.ch); if (!m) { close(); return; }
       S.name = m.name;
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-senx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(T("senEyebrow", { t: termLbl(S.term) })) + '</p></header>' +
+      el.innerHTML = '<header class="sen-h">' + LOGO() + '<button type="button" class="btn sm" data-senx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(T("senEyebrow", { t: termLbl(S.term) })) + '</p></header>' +
         '<div class="sen-b"><div class="sen-in">' + card(S.term, m) + '<section class="sen-sec"><h3>' + esc(T("senVH")) + '</h3><div id="senV">' + votesHtml() + '</div></section>' +
         '<section class="sen-sec" id="senAuSec"><h3>' + esc(tt("senAuH")) + '</h3><div id="senAu">' + auHtml() + '</div></section>' +
         // Medidas presentadas por cada senador y representante (scripts/sutra_medidas_senado.py)

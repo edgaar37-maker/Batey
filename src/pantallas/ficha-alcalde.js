@@ -70,7 +70,7 @@
     function render() {
       if (!el || !S) return;
       var m = S.m, r = rows()[m];
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-afx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("afEyebrow")) + '</p></header>' +
+      el.innerHTML = '<header class="sen-h">' + LOGO() + '<button type="button" class="btn sm" data-afx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("afEyebrow")) + '</p></header>' +
         '<div class="sen-b"><div class="sen-in">' + card(m, r) +
         '<section class="sen-sec" id="afFunSec"><h3>' + esc(tt("afFunH")) + '</h3>' + funHtml(m) + '</section>' +
         (r.e ? '<section class="sen-sec" id="afElSec"><h3>' + esc(tt("afElH")) + '</h3>' + elHtml(m, r) + '</section>' : '') +

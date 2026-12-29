@@ -138,6 +138,13 @@
    "relacion": null
   },
   {
+   "id": "cpi",
+   "nombre": "Centro de Periodismo Investigativo",
+   "tipo": "medio",
+   "nodo": null,
+   "relacion": null
+  },
+  {
    "id": "primerahora",
    "nombre": "Primera Hora",
    "tipo": "medio",
@@ -1522,6 +1529,50 @@
    ]
   },
   {
+   "id": "cita-10yw7lc",
+   "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/01/18/president-biden-announces-key-appointments-to-boards-and-commissions-32/",
+   "url_citada": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/01/18/president-biden-announces-key-appointments-to-boards-and-commissions-32/",
+   "titulo": "Casa Blanca (Biden): nombramiento de Juan A. Sabater a la Junta (18 de enero de 2024)",
+   "entidad": "casablanca",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-6an7ge",
+   "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/09/06/president-biden-announces-key-appointments-to-boards-and-commissions-39/",
+   "url_citada": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/09/06/president-biden-announces-key-appointments-to-boards-and-commissions-39/",
+   "titulo": "Casa Blanca (Biden): nombramientos de Biggs, McKenzie y Nixon a la Junta (6 de septiembre de 2024)",
+   "entidad": "casablanca",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-cq9u8x",
+   "url": "https://obamawhitehouse.archives.gov/the-press-office/2016/08/31/president-obama-announces-appointment-seven-individuals-financial",
+   "url_citada": "https://obamawhitehouse.archives.gov/the-press-office/2016/08/31/president-obama-announces-appointment-seven-individuals-financial",
+   "titulo": "Casa Blanca (Obama): nombramiento de los siete miembros de la Junta (31 de agosto de 2016)",
+   "entidad": "casablanca",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-183gezz",
+   "url": "https://trumpwhitehouse.archives.gov/presidential-actions/president-donald-j-trump-announces-intent-appoint-individuals-key-administration-posts-120820",
+   "url_citada": "https://trumpwhitehouse.archives.gov/presidential-actions/president-donald-j-trump-announces-intent-appoint-individuals-key-administration-posts-120820",
+   "titulo": "Casa Blanca (Trump): nombramientos de Biggs, Rosa y Nixon a la Junta (8 de diciembre de 2020)",
+   "entidad": "casablanca",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
    "id": "cita-prlwos",
    "url": "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-largest-fema-infrastructure-grants-awarded-puerto-rico",
    "url_citada": "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-largest-fema-infrastructure-grants-awarded-puerto-rico",
@@ -1710,6 +1761,32 @@
    "sha256": "254c73e4445da95acde815580f22fa8f689f7ababd5868f64e90dd37a02c124b",
    "bytes": 15046858,
    "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-16l4frw",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/baf/BlockAssign_ST72_PR.zip",
+   "url_citada": "https://www2.census.gov/geo/docs/maps-data/data/baf/BlockAssign_ST72_PR.zip",
+   "titulo": "Negociado del Censo – Bloques censales de cada distrito legislativo de Puerto Rico, edición de 2010 (distritos de las elecciones de 2004 y 2008)",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/census/cita-16l4frw-blockassign_st72_pr.zip",
+   "formato": "zip"
+  },
+  {
+   "id": "cita-4s3ijw",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/baf2020/BlockAssign_ST72_PR.zip",
+   "url_citada": "https://www2.census.gov/geo/docs/maps-data/data/baf2020/BlockAssign_ST72_PR.zip",
+   "titulo": "Negociado del Censo – Bloques censales de cada distrito legislativo de Puerto Rico, edición de 2020 (distritos de las elecciones de 2012, 2016 y 2020)",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/census/cita-4s3ijw-blockassign_st72_pr.zip",
+   "formato": "zip"
   },
   {
    "id": "cita-p1u0ma",
@@ -1905,6 +1982,17 @@
    ]
   },
   {
+   "id": "cita-9050m6",
+   "url": "https://periodismoinvestigativo.com/en/2025/08/trump-fiscal-control-board-puerto-rico-prepa/",
+   "url_citada": "https://periodismoinvestigativo.com/en/2025/08/trump-fiscal-control-board-puerto-rico-prepa/",
+   "titulo": "Centro de Periodismo Investigativo (noticia): los puestos de la Junta y quién propone a cada miembro (agosto de 2025)",
+   "entidad": "cpi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
    "id": "cita-1z122q7",
    "url": "https://www.congress.gov/crs-product/IN11858",
    "url_citada": "https://www.congress.gov/crs-product/IN11858",
@@ -1915,8 +2003,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/crs/cita-1z122q7-in11858",
-   "formato": "html",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "html"
   },
   {
    "id": "cita-ha5lib",
@@ -1929,8 +2016,20 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/crs/cita-ha5lib-r49489",
-   "formato": "html",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "html"
+  },
+  {
+   "id": "cita-ovp085",
+   "url": "https://www.everycrsreport.com/reports/IN12598.html",
+   "url_citada": "https://www.everycrsreport.com/reports/IN12598.html",
+   "titulo": "Congressional Research Service, IN12598: despidos de miembros de la Junta y quién propuso a cada uno",
+   "entidad": "crs",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/jsf"
+   ],
+   "ruta": "citadas/crs/cita-ovp085-in12598.html",
+   "formato": "html"
   },
   {
    "id": "cita-1id1vfl",
@@ -1968,6 +2067,17 @@
    "tipo": "Noticia",
    "lugares": [
     "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1cp66qy",
+   "url": "https://www.elnuevodia.com/english/news/story/trump-reappoints-skeel-and-arthur-gonzalez-to-the-board",
+   "url_citada": "https://www.elnuevodia.com/english/news/story/trump-reappoints-skeel-and-arthur-gonzalez-to-the-board",
+   "titulo": "El Nuevo Día (noticia): Trump vuelve a nombrar a Skeel y a Arthur Gonzalez a la Junta (7 de enero de 2021)",
+   "entidad": "endi",
+   "tipo": "Noticia",
+   "lugares": [
+    "estructura/jsf"
    ]
   },
   {
@@ -2050,8 +2160,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-1awr0i3",
@@ -2241,8 +2350,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-19x7nev",
@@ -2255,8 +2363,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-14gd759",
@@ -2341,6 +2448,17 @@
    "url": "https://www.govinfo.gov/link/uscode/48/2121",
    "url_citada": "https://www.govinfo.gov/link/uscode/48/2121",
    "titulo": "PROMESA, sec. 101 (48 U.S.C. § 2121): creación, naturaleza y miembros de la Junta",
+   "entidad": "gpo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-1rw7h7u",
+   "url": "https://www.govinfo.gov/link/uscode/48/2123",
+   "url_citada": "https://www.govinfo.gov/link/uscode/48/2123",
+   "titulo": "PROMESA, sec. 103 (48 U.S.C. § 2123): dirección ejecutiva y personal de la Junta",
    "entidad": "gpo",
    "tipo": "Página web",
    "lugares": [
@@ -2478,6 +2596,17 @@
    "url": "https://juntasupervision.pr.gov/sobre-nosotros/",
    "url_citada": "https://juntasupervision.pr.gov/sobre-nosotros/",
    "titulo": "Junta de Supervisión Fiscal: miembros de la Junta (página oficial)",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/jsf"
+   ]
+  },
+  {
+   "id": "cita-wqg2se",
+   "url": "https://oversightboard.pr.gov/fomb-media-release-fomb-appointments/",
+   "url_citada": "https://oversightboard.pr.gov/fomb-media-release-fomb-appointments/",
+   "titulo": "Junta de Supervisión Fiscal: nombramientos de Gonzalez, Rosa y Ubiñas (26 de junio de 2024)",
    "entidad": "jsf",
    "tipo": "Página web",
    "lugares": [
@@ -2672,8 +2801,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/ogp/cita-wqk3pw-const.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ord07p",
@@ -2686,8 +2814,7 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-j2ok5e",
@@ -2700,8 +2827,7 @@
     "gobierno/alcaldias"
    ],
    "ruta": "citadas/ogp/cita-j2ok5e-107-2020.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2714,8 +2840,7 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1phbviq",
@@ -2728,8 +2853,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/ogp/cita-1phbviq-58-2020.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ijk8e7",
@@ -35495,9 +35619,9 @@
    ]
   },
   {
-   "id": "cita-19a7lpv",
-   "url": "https://sutra.oslpr.org/medidas/163292",
-   "url_citada": "https://sutra.oslpr.org/medidas/163292",
+   "id": "cita-1yfg987",
+   "url": "https://sutra.oslpr.org/medidas/158117",
+   "url_citada": "https://sutra.oslpr.org/medidas/158117",
    "titulo": "Ficha de la medida en SUTRA: P. del S. 701",
    "entidad": "osl",
    "tipo": "Página web",
@@ -35506,10 +35630,10 @@
    ]
   },
   {
-   "id": "cita-1yfg987",
-   "url": "https://sutra.oslpr.org/medidas/158117",
-   "url_citada": "https://sutra.oslpr.org/medidas/158117",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 701",
+   "id": "cita-19a7lpv",
+   "url": "https://sutra.oslpr.org/medidas/163292",
+   "url_citada": "https://sutra.oslpr.org/medidas/163292",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 701 (ficha 163292)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -72281,8 +72405,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-10b8nt1",
@@ -72295,8 +72418,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-1vtbrjj",
@@ -72309,8 +72431,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-10tcdol",

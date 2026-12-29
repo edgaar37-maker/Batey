@@ -120,7 +120,7 @@
     function per(v) { if (typeof v === "number" && v > 20000 && v < 80000) { var d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5); return d.toISOString().slice(0, 10); } return String(v == null ? "" : v); }
     function colName(i) { var s = ""; i++; while (i > 0) { var r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; }
     function sheetView(m, H, bytes) {
-      var names = Object.keys(H), at = m.at || {}, cur = at.sheet && H[at.sheet] ? at.sheet : names[0];
+      var names = Object.keys(H), at = m.at || {}, cur = names.filter(function (n) { return n.trim() === String(at.sheet || "").trim(); })[0] || names[0], cur0 = cur;
       docClose();
       var o = document.createElement("div"), file = m.name.split("/").pop();
       o.className = "docv zv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", m.title);
@@ -130,12 +130,21 @@
         var R = H[cur] || [], cab = (R[0] || []).map(function (c) { return String(c == null ? "" : c).trim(); }), ci = at.col ? cab.indexOf(at.col) : -1, ri = -1;
         var want = String(at.row || "");
         if (ci >= 0 && want) for (var i = 1; i < R.length; i++) { var k0 = per((R[i] || [])[0]); if (k0 === want || (want.length >= 7 && k0.slice(0, want.length) === want)) { ri = i; break; } }
+        // Hoja con títulos arriba (tablas del Apéndice Estadístico): el encabezado es la primera fila que trae esa
+        // columna y, debajo, la fila es la primera con ese rótulo
+        var hd = 0, sq = function (c) { return String(c == null ? "" : c).replace(/\s+/g, " ").trim(); };
+        if (at.col && ri < 0 && cur === cur0) {
+          for (var h1 = 0; h1 < R.length && ri < 0; h1++) {
+            var c1 = (R[h1] || []).findIndex(function (c) { return sq(c) === at.col; }); if (c1 < 1) continue;
+            for (var i1 = h1 + 1; i1 < R.length; i1++) if (sq((R[i1] || [])[0]) === want && R[i1][c1] != null) { ri = i1; ci = c1; hd = h1; break; }
+          }
+        }
         var maxC = R.reduce(function (a, r) { return Math.max(a, r ? r.length : 0); }, 0), cols = [], r0 = 1, r1 = Math.min(R.length - 1, 200), part = false;
-        if (ri > 0) { r0 = Math.max(1, ri - 20); r1 = Math.min(R.length - 1, ri + 20); }
+        if (ri > 0) { r0 = Math.max(hd + 1, ri - 20); r1 = Math.min(R.length - 1, ri + 20); }
         if (ci >= 0) { cols.push(0); for (var c = Math.max(1, ci - 6); c <= Math.min(maxC - 1, ci + 6); c++) cols.push(c); }
         else for (var c2 = 0; c2 < Math.min(maxC, 40); c2++) cols.push(c2);
         part = r0 > 1 || r1 < R.length - 1 || cols.length < maxC;
-        var th = '<tr class="zvhd"><th class="zvn"></th>' + cols.map(function (c) { return '<th' + (c === ci ? ' class="zvhit"' : c === 0 ? ' class="zvk"' : '') + '><small>' + colName(c) + '</small>' + esc(String(R[0] && R[0][c] != null ? R[0][c] : "")) + '</th>'; }).join("") + '</tr>';
+        var th = '<tr class="zvhd"><th class="zvn"></th>' + cols.map(function (c) { return '<th' + (c === ci ? ' class="zvhit"' : c === 0 ? ' class="zvk"' : '') + '><small>' + colName(c) + '</small>' + esc(String(R[hd] && R[hd][c] != null ? R[hd][c] : "")) + '</th>'; }).join("") + '</tr>';
         var tb = "";
         for (var r = r0; r <= r1; r++) {
           var row = R[r] || [];
@@ -145,7 +154,7 @@
         }
         o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(m.title) + '</h3><small>' + esc(tt("zvFrom", { z: m.zipFile || "" })) + ' · ' + esc(file) + (m.h ? ' · SHA-256 ' + esc(m.h.slice(0, 12)) : '') + '</small></div><div class="docb"><button type="button" class="btn sm pri" data-zvdl>' + esc(tt("zvDl")) + '</button>' + (m.original ? '<a class="btn sm" href="' + esc(m.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a>' : '') + '<button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div>' +
           '<div class="zv-b">' + (names.length > 1 ? '<p class="zv-tabs">' + esc(tt("zvSheet")) + ': ' + names.map(function (n) { return '<button type="button" class="btn sm' + (n === cur ? ' pri' : '') + '" data-zvs="' + esc(n) + '">' + esc(n) + '</button>'; }).join(" ") + '</p>' : '') +
-          (at.col && cur === (at.sheet || cur) ? '<p class="zv-at">' + (ri > 0 ? '<b>' + esc(tt("zvCell", { c: at.col, r: at.row })) + '</b>' : esc(tt("zvNoCell"))) + '</p>' : '') +
+          (at.col && cur === cur0 ? '<p class="zv-at">' + (ri > 0 ? '<b>' + esc(tt("zvCell", { c: at.col, r: at.row })) + '</b>' : esc(tt("zvNoCell"))) + '</p>' : '') +
           '<div class="zv-t"><table>' + th + tb + '</table></div><p class="note">' + esc(tt(part ? "zvPart" : "zvAll", { a: r0 + 1, b: r1 + 1, n: R.length })) + '</p></div>';
         var h = o.querySelector("#zvhit"); if (h) setTimeout(function () { h.scrollIntoView({ block: "center", inline: "center" }); }, 30);
       }

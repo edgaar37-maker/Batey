@@ -138,15 +138,20 @@ test.describe("Pestañas", () => {
   test("Economía: cada cifra escoge su gráfica, presupuesto y decisiones de la Junta", async ({ page, errores }) => {
     await abrir(page, "#economia");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
-    await expect(page.locator("[data-ecind]")).toHaveCount(5);
+    await expect(page.locator("[data-ecind]")).toHaveCount(12);
     // Ninguna cifra ni etiqueta queda cortada (en el teléfono se cortaba «Ingreso mediano del hogar»)
     const cortadas = await page.locator("[data-ecind]").evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > b.closest(".ec-card").getBoundingClientRect().right).length);
     expect(cortadas).toBe(0);
-    for (const k of ["medinc", "pop", "gdp", "debt", "unemp"]) {
+    for (const k of ["gdp", "gnp", "act", "part", "cpi", "medinc", "pov", "rev", "fed", "debt", "pop", "unemp"]) {
       await page.locator(`[data-ecind="${k}"]`).click();
       await expect(page.locator(`[data-ecind="${k}"]`)).toHaveAttribute("aria-pressed", "true");
       await expect(page.locator("#ecPlot svg .v").first()).toBeVisible();
+      await expect(page.locator(".ec-now .srci")).toHaveCount(1);
     }
+    // Todas las cifras de la serie, cada una con el botón de su documento
+    await page.locator(".ec-tab summary").click();
+    await expect(page.locator(".ec-tab tr").nth(1)).toContainText("2025");
+    expect(await page.locator(".ec-tab td .srci").count()).toBe(await page.locator(".ec-tab tr").count() - 1);
     await expect(page.locator(".ec-bars li")).toHaveCount(6);
     await page.locator("[data-ecall]").click();
     expect(await page.locator(".ec-bars li").count()).toBeGreaterThan(50);

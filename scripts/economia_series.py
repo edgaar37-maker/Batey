@@ -21,6 +21,12 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 DOCS = json.load(open("data/fuentes/documentos-estadisticas.json", encoding="utf-8"))["documentos"]
 APE = "apendice-estadistico-del-informe-economico-al-gobernador"
 
+def copia(u, h):
+    """Ruta en R2 de la copia de un documento citado, solo si su huella es la misma que se acaba de leer."""
+    with open("data/fuentes/documentos-citados.json", encoding="utf-8") as f: L = json.load(f)["documentos"]
+    return next((d["ruta"] for d in L if d["url"] == u and d["sha256"] == h), None)
+
+
 def baja(u, datos=None):
     for i in range(4):
         try:
@@ -107,7 +113,7 @@ def censo(k):
     out, antes = [], None
     for u, a in CENSO[k]:
         b = baja(u); h = hashlib.sha256(b).hexdigest(); P = paginas(b)
-        def punto(anio, v, n): return {"a": anio, "v": v, "e": None, "producto": cita_id(u), "url": u, "ruta": None, "sha256": h, "pagina": n, "lugar": "Fila Puerto Rico" + (f", en dólares de {anio}" if k == "medinc" else "")}
+        def punto(anio, v, n): return {"a": anio, "v": v, "e": None, "producto": cita_id(u), "url": u, "ruta": copia(u, h), "sha256": h, "pagina": n, "lugar": "Fila Puerto Rico" + (f", en dólares de {anio}" if k == "medinc" else "")}
         hit = None
         for n, p in enumerate(P, 1):
             for l in p.split("\n"):
@@ -131,7 +137,7 @@ def poblacion():
         b = baja(u); h = hashlib.sha256(b).hexdigest()
         r = next(x for x in csv.DictReader(io.StringIO(b.decode("latin-1").lstrip("\ufeffï»¿"))) if x["NAME"] == "Puerto Rico")
         for a in range(ini, fin + 1):
-            out.append({"a": a, "v": int(r[f"POPESTIMATE{a}"]), "e": None, "producto": cita_id(u), "url": u, "ruta": None, "sha256": h, "pagina": None, "lugar": f"Fila Puerto Rico, columna POPESTIMATE{a}"})
+            out.append({"a": a, "v": int(r[f"POPESTIMATE{a}"]), "e": None, "producto": cita_id(u), "url": u, "ruta": copia(u, h), "sha256": h, "pagina": None, "lugar": f"Fila Puerto Rico, columna POPESTIMATE{a}"})
     return out
 
 def desempleo():

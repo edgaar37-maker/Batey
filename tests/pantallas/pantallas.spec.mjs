@@ -165,6 +165,12 @@ test.describe("Pestañas", () => {
       await expect(page.locator("#ecPlot svg .v").first()).toBeVisible();
       await expect(page.locator(".ec-now .srci")).toHaveCount(1);
     }
+    // La cifra en millones lo dice en su recuadro; el ingreso son dólares por hogar. El nombre completo va como título
+    for (const [k, corta, titulo] of [["gdp", /^\$[\d,]+\sM$/, "Producto Interno Bruto (PIB)"], ["debt", /^\$[\d,]+\sM$/, "Deuda pública"], ["medinc", /^\$[\d,]+$/, "Ingreso mediano del hogar"]]) {
+      await page.locator(`[data-ecind="${k}"]`).click();
+      await expect(page.locator(`[data-ecind="${k}"] b`)).toHaveText(corta);
+      await expect(page.locator(".ec-cap h3")).toHaveText(titulo);
+    }
     // Todas las cifras de la serie, cada una con el botón de su documento
     await page.locator(".ec-tab summary").click();
     await expect(page.locator(".ec-tab tr").nth(1)).toContainText("2025");

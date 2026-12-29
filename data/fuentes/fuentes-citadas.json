@@ -54,6 +54,20 @@
    "relacion": null
   },
   {
+   "id": "nara",
+   "nombre": "Archivos Nacionales de EE. UU. (Biblioteca Presidencial Truman)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "nepr",
+   "nombre": "Negociado de Energía de Puerto Rico",
+   "tipo": "pr",
+   "nodo": null,
+   "relacion": null
+  },
+  {
    "id": "fred",
    "nombre": "Banco de la Reserva Federal de St. Louis (FRED)",
    "tipo": "federal",
@@ -438,18 +452,6 @@
    ]
   },
   {
-   "id": "cita-1fq6dbu",
-   "url": "https://www.aclu.org/news/free-speech/after-power-protest-ousts-governor-puerto-rico-has-new-leader-now",
-   "url_citada": "https://www.aclu.org/news/free-speech/after-power-protest-ousts-governor-puerto-rico-has-new-leader-now",
-   "titulo": "ACLU – After the power of protest ousts a governor",
-   "entidad": "aclu",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-xrgq6m",
    "url": "https://www.arroyopr.gov/alcalde",
    "url_citada": "https://www.arroyopr.gov/alcalde",
@@ -516,11 +518,11 @@
    ]
   },
   {
-   "id": "cita-fdya8i",
-   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PR",
-   "url_citada": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PR",
-   "titulo": "World Bank – Population, total",
-   "entidad": "bancomundial",
+   "id": "cita-71q9jx",
+   "url": "https://data.bls.gov/timeseries/LAUST720000000000006",
+   "url_citada": "https://data.bls.gov/timeseries/LAUST720000000000006",
+   "titulo": "Negociado de Estadísticas del Trabajo federal (BLS) – Fuerza laboral de Puerto Rico (LAUST720000000000006)",
+   "entidad": "bls",
    "tipo": "Página web",
    "lugares": [
     "estructura/cronologia"
@@ -532,17 +534,6 @@
    "url_citada": "https://data.bls.gov/timeseries/LAUST720000000000003",
    "titulo": "Negociado de Estadísticas del Trabajo federal (BLS) – Tasa de desempleo de Puerto Rico (LAUST720000000000003)",
    "entidad": "bls",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-1i89ncz",
-   "url": "https://www.brookings.edu/articles/puerto-ricos-bankruptcy-where-do-things-stand-today",
-   "url_citada": "https://www.brookings.edu/articles/puerto-ricos-bankruptcy-where-do-things-stand-today",
-   "titulo": "Brookings – Where do things stand today (about 80% debt cut)",
-   "entidad": "brookings",
    "tipo": "Página web",
    "lugares": [
     "estructura/cronologia"
@@ -1473,6 +1464,29 @@
    ]
   },
   {
+   "id": "cita-1ty0vim",
+   "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/data/GOBERNADOR_Resumen.xml",
+   "url_citada": "https://elecciones2024.ceepur.org/Escrutinio_General_123/data/GOBERNADOR_Resumen.xml",
+   "titulo": "CEE – Escrutinio general 2024: gobernador (XML oficial)",
+   "entidad": "cee",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-vcfwzf",
+   "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/data/PLEBISCITO_Resumen.xml",
+   "url_citada": "https://elecciones2024.ceepur.org/Escrutinio_General_123/data/PLEBISCITO_Resumen.xml",
+   "titulo": "CEE – Escrutinio general 2024: plebiscito (XML oficial)",
+   "entidad": "cee",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-185a2ep",
    "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/data/ALCALDES_Municipios.xml",
    "url_citada": "https://elecciones2024.ceepur.org/Escrutinio_General_123/data/ALCALDES_Municipios.xml",
@@ -1676,51 +1690,6 @@
    "copiado": "2026-12-29"
   },
   {
-   "id": "cita-f4zknl",
-   "url": "https://census.gov/library/stories/2025/05/puerto-rico-community-survey.html",
-   "url_citada": "https://census.gov/library/stories/2025/05/puerto-rico-community-survey.html",
-   "titulo": "U.S. Census Bureau – Puerto Rico Community Survey (2019-2023 5-year: $25,096)",
-   "entidad": "census",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-18rfqz5",
-   "url": "https://censusdepth.com/trends/states/puerto-rico/income",
-   "url_citada": "https://censusdepth.com/trends/states/puerto-rico/income",
-   "titulo": "Census Depth – ACS 5-year series for Puerto Rico",
-   "entidad": "censusdepth",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-l5bmnv",
-   "url": "https://centropr.hunter.cuny.edu/reports/pervasive-poverty-in-puerto-rico/",
-   "url_citada": "https://centropr.hunter.cuny.edu/reports/pervasive-poverty-in-puerto-rico/",
-   "titulo": "Hunter College Centro – Pervasive Poverty in Puerto Rico (2017-2021 5-year: $21,967)",
-   "entidad": "centropr",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-8rmu1g",
-   "url": "https://amp.cnn.com/cnn/2019/07/27/us/puerto-rico-governor-scandal-timeline",
-   "url_citada": "https://amp.cnn.com/cnn/2019/07/27/us/puerto-rico-governor-scandal-timeline",
-   "titulo": "CNN – Puerto Rico governor scandal timeline",
-   "entidad": "cnn",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-a8lng4",
    "url": "https://iapconsulta.ocpr.gov.pr/",
    "url_citada": "https://iapconsulta.ocpr.gov.pr/",
@@ -1754,20 +1723,18 @@
    ]
   },
   {
-   "id": "cita-b3t5cl",
-   "url": "https://www.everycrsreport.com/reports/IN11858.html",
-   "url_citada": "https://www.everycrsreport.com/reports/IN11858.html",
+   "id": "cita-1z122q7",
+   "url": "https://www.congress.gov/crs-product/IN11858",
+   "url_citada": "https://www.congress.gov/crs-product/IN11858",
    "titulo": "CRS – Adjustment of Puerto Rico's Public Debts",
    "entidad": "crs",
    "tipo": "Documento",
    "lugares": [
     "estructura/cronologia"
    ],
-   "ruta": "citadas/crs/cita-b3t5cl-in11858.html",
+   "ruta": "citadas/crs/cita-1z122q7-in11858",
    "formato": "html",
-   "sha256": "b4e789864711fcc03599f88c956114919adc36f41f88f12df872f81b92db5b2a",
-   "bytes": 55367,
-   "copiado": "2026-12-03"
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-16zktau",
@@ -1989,6 +1956,42 @@
    ]
   },
   {
+   "id": "cita-lsqnim",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2017/OE-2017-008.pdf",
+   "url_citada": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2017/OE-2017-008.pdf",
+   "titulo": "Departamento de Estado – OE-2017-008, firmada por Ricardo Rosselló Nevares",
+   "entidad": "estado",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-rk0ms3",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2019/OE-2019-041.prn",
+   "url_citada": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2019/OE-2019-041.prn",
+   "titulo": "Departamento de Estado – OE-2019-041, firmada por Wanda Vázquez Garced",
+   "entidad": "estado",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-zacwdd",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2025/OE 2025-004.pdf",
+   "url_citada": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2025/OE 2025-004.pdf",
+   "titulo": "Departamento de Estado – OE-2025-004, firmada por Jenniffer González Colón",
+   "entidad": "estado",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-1p1rq9k",
    "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/ReglOnLine.aspx",
    "url_citada": "http://app.estado.gobierno.pr/ReglamentosOnLine/ReglOnLine.aspx",
@@ -2114,83 +2117,6 @@
    ]
   },
   {
-   "id": "cita-yhbciv",
-   "url": "https://fred.stlouisfed.org/series/LAUST720000000000006A",
-   "url_citada": "https://fred.stlouisfed.org/series/LAUST720000000000006A",
-   "titulo": "FRED / BLS – Civilian labor force in Puerto Rico (LAUST720000000000006A)",
-   "entidad": "fred",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-11sx4cm",
-   "url": "https://fred.stlouisfed.org/series/LAUST720000000000003A",
-   "url_citada": "https://fred.stlouisfed.org/series/LAUST720000000000003A",
-   "titulo": "FRED / BLS – Unemployment rate in Puerto Rico (LAUST720000000000003A)",
-   "entidad": "fred",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-152t9i0",
-   "url": "https://fred.stlouisfed.org/series/NYGDPMKTPCDPRI",
-   "url_citada": "https://fred.stlouisfed.org/series/NYGDPMKTPCDPRI",
-   "titulo": "FRED / Banco Mundial – Gross Domestic Product for Puerto Rico (NYGDPMKTPCDPRI)",
-   "entidad": "fred",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-ebqev4",
-   "url": "https://fred.stlouisfed.org/series/SPDYNTFRTINPRI",
-   "url_citada": "https://fred.stlouisfed.org/series/SPDYNTFRTINPRI",
-   "titulo": "FRED / World Bank – Fertility rate, total (births per woman)",
-   "entidad": "fred",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-y8i5rk",
-   "url": "https://fred.stlouisfed.org/series/NYGDPPCAPCDPRI",
-   "url_citada": "https://fred.stlouisfed.org/series/NYGDPPCAPCDPRI",
-   "titulo": "FRED / World Bank – GDP per capita, current U.S. dollars",
-   "entidad": "fred",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-ycx7gx",
-   "url": "https://fred.stlouisfed.org/series/SPDYNLE00INPRI",
-   "url_citada": "https://fred.stlouisfed.org/series/SPDYNLE00INPRI",
-   "titulo": "FRED / World Bank – Life expectancy at birth, total",
-   "entidad": "fred",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-17trbk7",
-   "url": "https://fred.stlouisfed.org/series/SPPOP65UPTOZSPRI",
-   "url_citada": "https://fred.stlouisfed.org/series/SPPOP65UPTOZSPRI",
-   "titulo": "FRED / World Bank – Population ages 65 and above (% of total)",
-   "entidad": "fred",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-12irgqi",
    "url": "https://www.gao.gov/products/GAO-18-387",
    "url_citada": "https://www.gao.gov/products/GAO-18-387",
@@ -2256,22 +2182,11 @@
    "id": "cita-12innhk",
    "url": "https://www.gao.gov/products/gao-25-108629",
    "url_citada": "https://www.gao.gov/products/gao-25-108629",
-   "titulo": "GAO-25-108629 (summarizing GAO-18-387)",
+   "titulo": "GAO-25-108629, Puerto Rico: Fiscal Conditions Have Improved but Risks Remain (deuda como parte del PNB, 2022)",
    "entidad": "gao",
    "tipo": "Página web",
    "lugares": [
     "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-1hktdls",
-   "url": "https://github.com/datasets/population",
-   "url_citada": "https://github.com/datasets/population",
-   "titulo": "World Bank – Population, total (SP.POP.TOTL), via the open datasets/population copy",
-   "entidad": "github-datasets",
-   "tipo": "Página web",
-   "lugares": [
     "estructura/cronologia"
    ]
   },
@@ -2285,6 +2200,38 @@
    "lugares": [
     "gobierno/alcaldias"
    ]
+  },
+  {
+   "id": "cita-1qlazln",
+   "url": "https://www.govinfo.gov/content/pkg/STATUTE-61/pdf/STATUTE-61-Pg770.pdf",
+   "url_citada": "https://www.govinfo.gov/content/pkg/STATUTE-61/pdf/STATUTE-61-Pg770.pdf",
+   "titulo": "Ley Pública 362 de 1947 (61 Stat. 770), govinfo",
+   "entidad": "gpo",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/gpo/cita-1qlazln-statute-61-pg770.pdf",
+   "formato": "pdf",
+   "sha256": "e4e8788e92e8fbd4f9e9a259cea7c83f225921d84f0d05bee6950446b9208123",
+   "bytes": 373496,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-1iephwp",
+   "url": "https://www.govinfo.gov/content/pkg/STATUTE-66/pdf/STATUTE-66-Pg327.pdf",
+   "url_citada": "https://www.govinfo.gov/content/pkg/STATUTE-66/pdf/STATUTE-66-Pg327.pdf",
+   "titulo": "Ley Pública 447 de 1952 (66 Stat. 327), govinfo",
+   "entidad": "gpo",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/gpo/cita-1iephwp-statute-66-pg327.pdf",
+   "formato": "pdf",
+   "sha256": "79eaea1f0afd097ae2e942de2fd0b4e4d456c7b886dbf7002f5ea4e22e345fad",
+   "bytes": 506639,
+   "copiado": "2026-12-29"
   },
   {
    "id": "cita-1rc89tw",
@@ -2835,15 +2782,55 @@
    ]
   },
   {
-   "id": "cita-x6s4vz",
-   "url": "https://www.nbcnews.com/news/latino/biden-approves-disaster-declaration-hurricane-ravaged-puerto-rico-rcna48752",
-   "url_citada": "https://www.nbcnews.com/news/latino/biden-approves-disaster-declaration-hurricane-ravaged-puerto-rico-rcna48752",
-   "titulo": "NBC News",
-   "entidad": "nbc",
-   "tipo": "Noticia",
+   "id": "cita-10tynuu",
+   "url": "https://www.trumanlibrary.gov/library/public-papers/166/letter-governor-pinero-puerto-rico-upon-signing-bill-providing-elected",
+   "url_citada": "https://www.trumanlibrary.gov/library/public-papers/166/letter-governor-pinero-puerto-rico-upon-signing-bill-providing-elected",
+   "titulo": "Biblioteca Presidencial Truman – Carta al firmar la ley del gobernador electivo, 5 ago. 1947",
+   "entidad": "nara",
+   "tipo": "Página web",
    "lugares": [
     "estructura/cronologia"
    ]
+  },
+  {
+   "id": "cita-woyllp",
+   "url": "https://www.trumanlibrary.gov/print/pdf/node/140769",
+   "url_citada": "https://www.trumanlibrary.gov/print/pdf/node/140769",
+   "titulo": "Biblioteca Presidencial Truman – Inauguración del gobernador Muñoz Marín, 2 ene. 1949 (foto)",
+   "entidad": "nara",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1weqe9b",
+   "url": "https://www.trumanlibrary.gov/photograph-records/99-848",
+   "url_citada": "https://www.trumanlibrary.gov/photograph-records/99-848",
+   "titulo": "Biblioteca Presidencial Truman – Primer gobernador electo de Puerto Rico (foto, 5 jul. 1949)",
+   "entidad": "nara",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-1qocyu2",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/01/20250107-IN20250001-Resolucion-y-Orden.pdf",
+   "url_citada": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/01/20250107-IN20250001-Resolucion-y-Orden.pdf",
+   "titulo": "Negociado de Energía – Resolución y Orden sobre el apagón del 31 dic. 2024 (IN-2025-0001)",
+   "entidad": "nepr",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/nepr/cita-1qocyu2-20250107-in20250001-resolucion-y-orden.pdf",
+   "formato": "pdf",
+   "sha256": "832d31385ba3270c0f0d65ba84caed4e2c8286527e3f82f17a9f6eb508c6c200",
+   "bytes": 957518,
+   "copiado": "2026-12-29"
   },
   {
    "id": "cita-9gpj1l",
@@ -2980,7 +2967,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2994,7 +2981,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -70941,42 +70928,6 @@
    ]
   },
   {
-   "id": "cita-1o48yo5",
-   "url": "https://www.pbs.org/newshour/nation/puerto-ricos-new-governor-takes-office-amid-anger-following-major-blackout",
-   "url_citada": "https://www.pbs.org/newshour/nation/puerto-ricos-new-governor-takes-office-amid-anger-following-major-blackout",
-   "titulo": "PBS/AP – New governor takes office amid anger following major blackout",
-   "entidad": "pbs",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-f6dt4b",
-   "url": "https://www.pbs.org/newshour/nation/puerto-rico-gov-rossello-to-resign-aug-2-amid-online-chat-scandal",
-   "url_citada": "https://www.pbs.org/newshour/nation/puerto-rico-gov-rossello-to-resign-aug-2-amid-online-chat-scandal",
-   "titulo": "PBS/AP – Rosselló to resign Aug. 2",
-   "entidad": "pbs",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-uxf7i1",
-   "url": "https://www.pbs.org/newshour/politics/wanda-vazquez-sworn-in-as-puerto-ricos-governor-after-court-ruling",
-   "url_citada": "https://www.pbs.org/newshour/politics/wanda-vazquez-sworn-in-as-puerto-ricos-governor-after-court-ruling",
-   "titulo": "PBS/AP – Vázquez sworn in after court ruling",
-   "entidad": "pbs",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-1y8oj83",
    "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/secretario-de-agricultura-pasara-a-presidir-el-banco-de-desarrollo-economico/",
    "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/secretario-de-agricultura-pasara-a-presidir-el-banco-de-desarrollo-economico/",
@@ -72488,17 +72439,6 @@
    "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
   },
   {
-   "id": "cita-tjyipv",
-   "url": "https://www.topuertorico.org/censo/age.shtml",
-   "url_citada": "https://www.topuertorico.org/censo/age.shtml",
-   "titulo": "1990 Census of Puerto Rico, Summary Population and Housing Characteristics (Table 1, Age: 1990)",
-   "entidad": "topuertorico",
-   "tipo": "Página web",
-   "lugares": [
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-10tcdol",
    "url": "https://poderjudicial.pr/Documentos/OrdenAdministrativa/2025/OAJP-2025-137.pdf",
    "url_citada": "https://poderjudicial.pr/Documentos/OrdenAdministrativa/2025/OAJP-2025-137.pdf",
@@ -72540,6 +72480,23 @@
    "sha256": "f0e650b07a9e869e14c4d17fb2f3ea6a7e066455bf4dd8b468c7a9aa863feb0a",
    "bytes": 307011,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1t75nep",
+   "url": "https://dts.poderjudicial.pr/ts/2019/2019tspr138.pdf",
+   "url_citada": "https://dts.poderjudicial.pr/ts/2019/2019tspr138.pdf",
+   "titulo": "Tribunal Supremo de Puerto Rico – Senado v. Pierluisi, 2019 TSPR 138",
+   "entidad": "tsupremo",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/tsupremo/cita-1t75nep-2019tspr138.pdf",
+   "formato": "pdf",
+   "sha256": "33f67b4ae5e8f8d64eb2c696ceb259f03bc8807011d2ec060d1dffba7decb320",
+   "bytes": 782183,
+   "copiado": "2026-12-29"
   },
   {
    "id": "cita-82pptx",
@@ -73070,18 +73027,6 @@
    ]
   },
   {
-   "id": "cita-1ppgctm",
-   "url": "https://en.wikipedia.org/wiki/Governor_of_Puerto_Rico",
-   "url_citada": "https://en.wikipedia.org/wiki/Governor_of_Puerto_Rico",
-   "titulo": "Wikipedia – Governor of Puerto Rico",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
    "id": "cita-z597dr",
    "url": "https://en.wikipedia.org/wiki/House_of_Representatives_of_Puerto_Rico",
    "url_citada": "https://en.wikipedia.org/wiki/House_of_Representatives_of_Puerto_Rico",
@@ -73090,18 +73035,6 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-18srqn4",
-   "url": "https://en.wikipedia.org/wiki/List_of_governors_of_Puerto_Rico",
-   "url_citada": "https://en.wikipedia.org/wiki/List_of_governors_of_Puerto_Rico",
-   "titulo": "Wikipedia – List of governors of Puerto Rico",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
    ]
   },
   {
@@ -73146,18 +73079,6 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-rtx872",
-   "url": "https://en.wikipedia.org/wiki/Telegramgate",
-   "url_citada": "https://en.wikipedia.org/wiki/Telegramgate",
-   "titulo": "Wikipedia – Telegramgate",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
    ]
   },
   {

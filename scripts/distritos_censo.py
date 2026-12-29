@@ -10,7 +10,6 @@ data/fuentes/distritos-censo.json. Corre en distritos-censo.yml (la nube no alca
 import csv, hashlib, io, json, pathlib, re, sys, tempfile, urllib.request, zipfile
 import shapefile
 from shapely.geometry import shape
-from shapely.ops import transform
 
 B = "https://www2.census.gov/geo/"
 T = B + "tiger/"
@@ -39,8 +38,7 @@ def formas(d):
                 return next((str(v).strip() for k, v in a.items() if re.fullmatch(p + r"(00|10|20)?", k)), "")
             if g("STATEFP") != "72":
                 continue
-            # metros aproximados a la latitud de Puerto Rico: basta para comparar áreas
-            geo = transform(lambda x, y, z=None: (x * 105600, y * 110700), shape(r.shape.__geo_interface__)).buffer(0)
+            geo = shape(r.shape.__geo_interface__).buffer(0)  # en grados: basta para comparar partes de un mismo municipio
             yield (g("COUNTYFP") or g("SLDLST") or g("SLDUST")), g("NAME") or g("NAMELSAD"), geo
 
 

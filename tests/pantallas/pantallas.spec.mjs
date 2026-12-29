@@ -99,15 +99,18 @@ test.describe("Pestañas", () => {
   });
 
   test("Repertorio: bases de datos con buscador", async ({ page, errores }) => {
-    await abrir(page, "#estructura/fuentes");
-    await expect(page.locator("[data-fudb]")).toHaveCount(6);
+    // Cada base va dentro de la entidad que la produce (29 dic. 2026)
+    await abrir(page, "#estructura/fuentes/entidad/estado");
     await page.locator('[data-fudb="reglamentos"]').click();
     await expect(page).toHaveURL(/#estructura\/fuentes\/bd\/reglamentos$/);
     await expect(page.locator("#fuDbM #regentry #regQ")).toBeVisible();
-    await page.locator('button[data-fudb=""]').click();
+    await page.locator("[data-fux]").click();
+    await expect(page).toHaveURL(/entidad\/estado$/);
+    await abrir(page, "#estructura/fuentes/entidad/contr");
     await page.locator('[data-fudb="auditorias"]').click();
     await expect(page.locator("#fuDbM #audentry #audQ")).toBeVisible();
-    await page.locator('button[data-fudb=""]').click();
+    await abrir(page, "#estructura/fuentes/entidad/jsf");
+    await expect(page.locator("[data-fudb]")).toHaveCount(4);
     await page.locator('[data-fudb="jsf-presupuesto"]').click();
     await expect(page.locator("#fuDbM .regsum")).toContainText("registros");
     await expect(page.locator("#fuDbM .regl > li").first()).toBeVisible();
@@ -556,10 +559,48 @@ test.describe("Fichas", () => {
 });
 
 test.describe("Estructura", () => {
-  test("Repertorio de fuentes", async ({ page, errores }) => {
+  // Pantalla «Fuentes» (escogida por el dueño, 29 dic. 2026): símbolo arriba, por quién la produjo, buscador y temas
+  test("Fuentes: del símbolo de arriba al informe y de vuelta", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    const libro = await page.locator("#fuTop").boundingBox(), cuenta = await page.locator("#acctBtn").boundingBox(), lupa = await page.locator(".bq").boundingBox();
+    expect(libro.x + libro.width).toBeLessThanOrEqual(cuenta.x + 1);
+    expect(lupa.x + lupa.width).toBeLessThanOrEqual(libro.x + 1);
+    await page.locator("#fuTop").click();
+    const f = ficha(page), atras = f.locator("[data-fux]");
+    await expect(f.locator("#fuT")).toHaveText("Fuentes");
+    await expect(f.locator('[data-fugr="leg"]')).toHaveAttribute("aria-expanded", "true");
+    await f.locator('[data-fugr="exe"]').click();
+    await f.locator('[data-fuall="exe"]').click();
+    await f.locator('.fu-tree [data-fuag="salud"]').click();
+    await expect(page).toHaveURL(/#estructura\/fuentes\/entidad\/salud$/);
+    await expect(f.locator(".fu-agt")).toHaveText("Departamento de Salud");
+    await f.locator('#fuA [data-fuo="informe-semanal-de-enfermedades-arbovirales"]').click();
+    await expect(f.locator(".fu-files > li").first()).toContainText("Último archivo añadido");
+    await expect(atras).toContainText("Departamento de Salud");
+    await atras.click();
+    await expect(f.locator(".fu-agt")).toHaveText("Departamento de Salud");
+    await expect(atras).toContainText("Fuentes");
+    await atras.click();
+    await expect(f.locator('[data-fugr="leg"]')).toBeVisible();
+    await atras.click();
+    await expect(f).toHaveCount(0);
+    await expect(page).toHaveURL(/#gobierno/);
+  });
+
+  test("Fuentes: buscador y filtro por tema", async ({ page, errores }) => {
     await abrir(page, "#estructura/fuentes");
-    await expect(ficha(page)).toContainText("Caja de fuentes");
-    await expect(ficha(page).locator("#fuQ")).toBeVisible();
+    const f = ficha(page);
+    await f.locator("#fuTs").selectOption("reglas");
+    await expect(f.locator('[data-fuag="contr"]')).toBeVisible();
+    await expect(f.locator('[data-fuag="sen"]')).toHaveCount(0);
+    await f.locator('[data-futm="all"]').first().click();
+    await f.locator("#fuQh").fill("arbovirales");
+    await expect(f.locator('.fu-left [data-fuo="informe-semanal-de-enfermedades-arbovirales"]')).toBeVisible();
+    // Sin base de datos, se avisa que faltan listas
+    await expect(f.locator(".fu-left [role=status]")).toContainText("no respondieron");
+    await f.locator("#fuQh").fill("departamento de salud");
+    await f.locator('.fu-left [data-fuag="salud"]').first().click();
+    await expect(f.locator(".fu-agt")).toHaveText("Departamento de Salud");
   });
 
   test("Organigrama: lista y diagrama", async ({ page, errores }) => {

@@ -47,15 +47,55 @@
 }
 @media (prefers-reduced-motion: reduce) { .fu-hl { animation: none; } }
 .oldotw { white-space: nowrap; }
-/* Bases de datos (#estructura/fuentes/bd/<base>): lista de bases en la caja y su buscador */
-.fu-dbs { margin: 4px 0 18px; }
-.fu-dbs h3 { margin: 0 0 2px; }
-.fu-dbl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-.fu-dbb { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; width: 100%; height: 100%; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); line-height: 1.3; }
-.fu-dbb b { font-weight: 600; font-size: 14.5px; }
-.fu-dbb small { grid-column: 1; color: var(--ink2); font-size: 12.5px; }
-.fu-dbb span { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--ink2); font-size: 20px; }
-.fu-dbb:hover, .fu-dbb:focus-visible { box-shadow: inset 0 0 0 1px var(--rule2); background: var(--card); }
+/* Pantalla «Fuentes»: quién la produjo → informe → documento. Dos columnas en computadora */
+.fu .sen-in.fu-wide { max-width: 1080px; }
+.fu .sen-in.fu-wide > h2, .fu .sen-sec > h2 { margin: 0; font: 500 30px/1.15 var(--f-serif); color: var(--ink); }
+.fu .sen-in.fu-wide { gap: 14px; }
+.fu [data-fux] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fu-topb { display: flex; flex-direction: column; gap: 10px; }
+.fu-topb .search { width: 100%; box-sizing: border-box; font-size: 16px; }
+select.chip { -webkit-appearance: none; appearance: none; padding-right: 26px; max-width: 100%; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 5px 5px; background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-repeat: no-repeat; cursor: pointer; }
+select.chip[data-on] { border-style: solid; border-color: var(--navy); color: var(--ink); font-weight: 600; }
+select.chip option { background: var(--paper); color: var(--ink); }
+.fu-duo { display: flex; flex-direction: column; gap: 14px; }
+.fu-duo:not(.ag) .fu-right, .fu-duo.ag .fu-topb, .fu-duo.ag .fu-left { display: none; }
+.sen-in.fu-wide:has(.fu-duo.ag) > h2 { display: none; }
+.fu-tree { border-top: 1px solid var(--rule2); }
+.fu-gr { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; padding: 13px 2px; border-bottom: 1px solid var(--rule); }
+.fu-gr b { font: 500 19px/1.2 var(--f-serif); color: var(--ink); } .fu-gr small { color: var(--muted); font-size: 13px; text-align: right; }
+.fu-gr i, .fu-en i { font-style: normal; color: var(--muted); font-size: 18px; line-height: 1; } .fu-gr i { transition: transform .2s; justify-self: center; } .fu-gr[aria-expanded="true"] i { transform: rotate(90deg); }
+.fu-es { list-style: none; margin: 0; padding: 0; } .fu-es li { border-bottom: 1px solid var(--rule); }
+.fu-en { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; padding: 9px 8px 9px 24px; }
+.fu-en b { font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--ink); } .fu-en small { grid-column: 1; color: var(--muted); font-size: 13px; line-height: 1.35; } .fu-en i { grid-column: 2; grid-row: 1 / span 2; }
+.fu-gr:hover, .fu-en:hover { background: var(--paper); } .fu-gr[aria-current], .fu-en[aria-current] { background: var(--fu-hl); border-radius: 8px; }
+.fu-gr:focus-visible, .fu-en:focus-visible, .fu-mb:focus-visible, .fu .linkb:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.fu-mb, .fu .linkb { all: unset; cursor: pointer; color: var(--link); font: 500 13.5px/1.4 var(--f-sans); } .fu-mb { padding: 9px 2px; } .fu-tree .fu-mb { display: block; box-sizing: border-box; width: 100%; padding-left: 24px; border-bottom: 1px solid var(--rule); }
+.fu-mb:hover { text-decoration: underline; } .fu .linkb { text-decoration: underline; text-underline-offset: 2px; }
+.fu-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.fu-right > p { margin: 0; } .fu-agt { margin: 0; font: 500 28px/1.15 var(--f-serif); letter-spacing: 0; text-transform: none; color: var(--ink); } .fu-agt + .fu-meta { margin-top: -6px !important; }
+.fu-meta { color: var(--muted); font-size: 13.5px; }
+.fu-left > .fu-sc + .fu-sc { margin-top: 18px; }
+.fu-sc h4, .fu-fold > summary { margin: 0; font: 600 11.5px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.fu-fold > summary { cursor: pointer; padding: 6px 0; }
+.fu-sc .fu-l, .fu-fold .fu-l { gap: 0; } .fu-sc .fu-l > li, .fu-fold .fu-l > li { border-bottom: 1px solid var(--rule); }
+.fu-sc .fu-row, .fu-fold .fu-row { padding: 10px 2px; border-radius: 0; } .fu-sc .fu-t, .fu-fold .fu-t { font: 500 17px/1.3 var(--f-serif); overflow-wrap: anywhere; } .fu-sc .fu-row small, .fu-fold .fu-row small { font-size: 13px; }
+.fu-sc .fu-row .fu-dot, .fu-fold .fu-row .fu-dot { margin-top: 7px; }
+.fu-row.nd { grid-template-columns: minmax(0, 1fr); } .fu-row.nd small { grid-column: 1; }
+.fu-row[data-fuhit] small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fu mark { background: var(--fu-hl); color: inherit; border-radius: 3px; }
+@media (min-width: 960px) {
+  .sen-in.fu-wide:has(.fu-duo.ag) > h2 { display: block; }
+  .fu-duo:not(.q) { display: grid; grid-template-columns: 400px minmax(0, 1fr); column-gap: 44px; align-items: start; }
+  .fu-duo.ag .fu-topb { display: flex; } .fu-duo .fu-topb { grid-column: 1 / -1; }
+  .fu-duo.ag .fu-left { display: block; } .fu-duo:not(.q) .fu-right { display: flex; border-left: 1px solid var(--rule); padding-left: 40px; min-height: 60vh; position: sticky; top: 0; max-height: calc(100dvh - 100px); overflow: auto; overscroll-behavior: contain; }
+}
+/* Ficha de un informe: el documento más reciente arriba, la procedencia plegada */
+.fu-stf > h3 { margin: 6px 0 4px; font: 600 11.5px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.fu-files > li > b { font: 500 17px/1.3 var(--f-serif); overflow-wrap: anywhere; } .fu-files > li > small { overflow-wrap: anywhere; }
+.fu-files > li.fu-new { border: 1px solid var(--rule2); border-radius: 12px; background: var(--paper); padding: 14px 16px; margin-bottom: 8px; } .fu-files > li.fu-new + li { border-top: 0; }
+.fu-new > em { font-style: normal; font-size: 13px; color: var(--muted); } .fu-new > b { font-size: 20px !important; }
+.fu-about { border-top: 1px solid var(--rule2); padding-top: 4px; } .fu-about > summary { cursor: pointer; padding: 8px 0; font: 500 18px/1.3 var(--f-serif); color: var(--ink); }
+/* Bases de datos (#estructura/fuentes/bd/<base>): el buscador de cada una */
 .fudb { margin-top: 6px; display: flex; flex-direction: column; gap: 10px; }
 .fudb > div:first-child h3 { margin-top: 0; }
 /* REGL y AUD traen su propio título (de cuando vivían en Gobierno): aquí lo da la vista de la base */

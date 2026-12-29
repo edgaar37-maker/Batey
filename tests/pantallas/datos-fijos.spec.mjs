@@ -477,21 +477,22 @@ test.describe("Fuentes: medidas de SUTRA", () => {
   test("Se cuentan sin bajarlas y salen todas al abrir su sección", async ({ page, errores }) => {
     const pedidos = await base(page);
     await abrir(page, "#estructura/fuentes/entidad/osl");
-    const a = page.locator("#fuA");
-    await expect(a.locator(".fu-meta").first()).toContainText("2,051 fuentes");
+    const a = page.locator("#fuL2 .fu-es > li", { has: page.locator('[data-fuag="osl"]') });
+    await expect(a.locator(".fu-en small")).toHaveText("2,050 medidas · 1 fuente");
     await expect(a.locator("details[data-fumed] summary")).toContainText("2,050");
     expect(pedidos).toEqual([]);
     await a.locator("details[data-fumed] summary").click();
     await expect(a.locator("details[open] .fu-row")).toHaveCount(20);
     await expect(a.locator("details[open] summary")).toContainText("2,050");
-    await expect(a.locator(".fu-meta").first()).toContainText("2,051 fuentes");
+    await expect(a.locator(".fu-en small")).toHaveText("2,050 medidas · 1 fuente");
     expect(pedidos.sort((x, y) => x - y)).toEqual([0, 1000, 2000]);
   });
 
   test("Un enlace directo a una medida y el buscador las encuentran", async ({ page, errores }) => {
     await base(page);
     await abrir(page, "#estructura/fuentes/cita-m2049");
-    await expect(page.locator("#fuT")).toHaveText("P. del S. 2049 en SUTRA");
+    await expect(page.locator('#fuL2 [data-fuo="cita-m2049"]')).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator('.fu-ficha[data-fp="cita-m2049"]')).toBeInViewport();
     await page.goto("about:blank");
     await abrir(page, "#estructura/fuentes?cita=gobierno/legisladores");
     await expect(page.locator("#fuL2 .fu-row").first()).toBeVisible();

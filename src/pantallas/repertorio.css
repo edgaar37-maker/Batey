@@ -52,7 +52,7 @@ html.fu-on #acctBtn { display: grid !important; } html.fu-on body[data-tab="user
 @media (prefers-reduced-motion: reduce) { .fu-hl { animation: none; } }
 .oldotw { white-space: nowrap; }
 /* Pantalla «Fuentes»: quién la produjo → informe → documento. Dos columnas en computadora */
-.fu .sen-in.fu-wide { max-width: 1080px; }
+.fu .sen-in.fu-wide { max-width: 860px; }
 .fu .sen-in.fu-wide > h2, .fu .sen-sec > h2 { margin: 0; font: 500 30px/1.15 var(--f-serif); color: var(--ink); }
 .fu .sen-in.fu-wide { gap: 14px; }
 .fu [data-fux] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -62,13 +62,34 @@ select.chip { -webkit-appearance: none; appearance: none; padding-right: 26px; m
 select.chip[data-on] { border-style: solid; border-color: var(--navy); color: var(--ink); font-weight: 600; }
 select.chip option { background: var(--paper); color: var(--ink); }
 .fu-duo { display: flex; flex-direction: column; gap: 14px; }
-.fu-duo:not(.ag) .fu-right, .fu-duo.ag .fu-topb, .fu-duo.ag .fu-left { display: none; }
-.sen-in.fu-wide:has(.fu-duo.ag) > h2 { display: none; }
+/* Todo se abre debajo de su fila. El hilo de la izquierda (.fu-th) colapsa esa rama al tocarlo */
+.fu-in { position: relative; padding: 2px 0 10px 18px; animation: fuIn .22s ease-out; } @keyframes fuIn { from { opacity: 0; } }
+.fu-inb { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 8px; } .fu-inb p { margin: 0; }
+.fu-th { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; left: -8px; top: 0; bottom: 6px; width: 24px; z-index: 1; -webkit-tap-highlight-color: transparent; }
+.fu-th::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; border-radius: 2px; background: var(--fu-hilo, var(--rule2)); transition: width .12s, left .12s; }
+@media (hover: hover) { .fu-th:hover::before { width: 5px; left: 9.5px; background: var(--accent); } }
+.fu-th:focus-visible::before, .fu-th:active::before { width: 5px; left: 9.5px; background: var(--accent); }
+.fu-bx { --fu-hilo: var(--olbd); } .fu-gb { position: relative; border-top: 1px solid var(--olbd); }
+.fu-gb > .fu-th { left: -4px; bottom: 0; width: 14px; } .fu-gb > .fu-th::before { opacity: 0; left: 4px; } .fu-gb > .fu-th:hover::before, .fu-gb > .fu-th:active::before { opacity: 1; left: 4px; }
+.fu-es > li > .fu-in, .fu-bx > .fu-in { margin: 0 12px 0 14px; }
+.fu-en[aria-expanded="true"] i, .fu-row[aria-expanded="true"] > i { transform: rotate(90deg); } .fu-en i, .fu-row > i { transition: transform .2s; }
+.fu-row > i { font-style: normal; color: var(--muted); font-size: 18px; line-height: 1; grid-column: 3; grid-row: 1; align-self: center; } #fuentes .fu-row { grid-template-columns: 14px minmax(0, 1fr) auto; } #fuentes .fu-row .fu-dot { grid-column: 1; grid-row: 1 / span 3; align-self: start; } #fuentes .fu-row .fu-t { grid-column: 2; grid-row: 1; } #fuentes .fu-row.nd .fu-t { grid-column: 1; } #fuentes .fu-row.nd { grid-template-columns: minmax(0, 1fr) auto; } #fuentes .fu-row.nd > i { grid-column: 2; }
+/* Dónde está: barra fija arriba, solo mientras se lee algo abierto; no ocupa sitio en la página */
+.fu-loc { position: sticky; top: 0; height: 0; margin: 0 0 -14px; z-index: 7; }
+.fu-loc > div { margin: 0 -16px; padding: calc(7px + env(safe-area-inset-top, 0px)) 16px 7px; background: var(--bg); border-bottom: 1px solid var(--rule2); box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+.fu-loc p { margin: 0; display: flex; align-items: center; gap: 6px; min-width: 0; line-height: 1.35; } .fu-loc p + p { margin-top: 3px; } .fu-loc i { font-style: normal; color: var(--muted); flex: none; }
+.fu-loc button { all: unset; cursor: pointer; font: 500 13px/1.45 var(--f-sans); color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1 auto; } .fu-loc p + p button:last-child { color: var(--ink); font-weight: 600; } .fu-loc button.fu-rb { padding: 0 9px; color: #18212E; background: var(--olbg); border: 1px solid var(--olbd); border-radius: 999px; } .fu-loc button.fu-rb.fu-bn { color: var(--ink); }
+.fu-loc button:hover { text-decoration: underline; } .fu-loc button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+/* El documento, dentro de la página */
+.fu-doc { margin: 8px 0 6px; } .docv.in { position: relative; inset: auto; z-index: 0; height: min(76dvh, 900px); border: 1px solid var(--rule2); border-radius: 10px; overflow: hidden; } .docv.in .docv-p { overscroll-behavior: auto; }
+.docv.in .docv-h { padding: 8px 12px; } .docv.in .docv-h h3, .docv.in .docv-h .eyebrow { display: none; } .docv.in:has(.docv-msg a) { height: auto; } .docv.zv.in { height: auto; max-height: min(76dvh, 900px); } .docv.zv.in .zv-b { overflow: auto; }
+@media (max-width: 640px) { .fu-doc { margin-left: -10px; margin-right: -8px; } .docv.in .docv-p { padding-left: 6px; padding-right: 6px; } }
+@media (prefers-reduced-motion: reduce) { .fu-in { animation: none; } }
 .fu-tree { border-top: 1px solid var(--rule2); }
 .fu-gr { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; padding: 13px 2px; border-bottom: 1px solid var(--rule); }
 .fu-gr b { font: 500 19px/1.2 var(--f-serif); color: var(--ink); } .fu-gr small { color: var(--muted); font-size: 13px; text-align: right; }
 .fu-gr i, .fu-en i { font-style: normal; color: var(--muted); font-size: 18px; line-height: 1; } .fu-gr i { transition: transform .2s; justify-self: center; } .fu-gr[aria-expanded="true"] i { transform: rotate(90deg); }
-.fu-es { list-style: none; margin: 0; padding: 0; } .fu-es li { border-bottom: 1px solid var(--rule); }
+.fu-es { list-style: none; margin: 0; padding: 0; } .fu-es > li { border-bottom: 1px solid var(--rule); }
 .fu-en { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; padding: 9px 8px 9px 24px; }
 .fu-en b { font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--ink); } .fu-en small { grid-column: 1; color: var(--muted); font-size: 13px; line-height: 1.35; } .fu-en i { grid-column: 2; grid-row: 1 / span 2; }
 .fu-gr:hover, .fu-en:hover { background: var(--paper); } .fu-gr[aria-current], .fu-en[aria-current] { background: var(--fu-hl); border-radius: 8px; }
@@ -77,34 +98,25 @@ select.chip option { background: var(--paper); color: var(--ink); }
 /* las tres ramas, con el color que llevan en Estructura (--olbg, --olbd en organigrama.css) */
 .fu-bx { border: 3px solid var(--olbd); border-radius: 12px; overflow: hidden; margin-top: 10px; background: color-mix(in srgb, var(--olbg) 14%, var(--card)); }
 .fu-bx > .fu-gr { background: var(--olbg); padding: 12px 12px 12px 8px; border-bottom: 0; } .fu-bx > .fu-gr b, .fu-bx > .fu-gr i { color: #18212E; } .fu-bx > .fu-gr small { color: #3A4454; }
-.fu-bx > .fu-gr:hover { background: var(--olbg); filter: brightness(.97); } .fu-bx > .fu-es { border-top: 1px solid var(--olbd); } .fu-bx .fu-es li:last-child { border-bottom: 0; }
+.fu-bx > .fu-gr:hover { background: var(--olbg); filter: brightness(.97); } .fu-bx .fu-es > li:last-child { border-bottom: 0; }
 .fu-bx .fu-en { padding-left: 14px; padding-right: 12px; } .fu-bx .fu-en[aria-current] { border-radius: 0; } .fu-tree .fu-bx .fu-mb { padding-left: 14px; border-bottom: 0; border-top: 1px solid var(--rule); }
 .fu-tree:has(> .fu-bx) { border-top: 0; } .fu-bx + .fu-gr { margin-top: 8px; }
 /* Lo que pide un ⓘ: la misma lista, solo con esas fuentes y abierta */
 .fu-cfl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--paper); } .fu-cfl span { flex: 1 1 200px; font: 500 17px/1.3 var(--f-serif); color: var(--ink); }
 .fu-bn { --olbg: var(--card); --olbd: var(--rule2); border-width: 1px; } .fu-bn > .fu-gr b { color: var(--ink) !important; } .fu-bn > .fu-gr small { color: var(--muted) !important; }
-.fu-bx > div.fu-gr { cursor: default; grid-template-columns: minmax(0, 1fr) auto; padding-left: 14px; } .fu-bx .fu-ci { padding: 0 14px 6px; } .fu-bx .fu-ci .fu-mb { padding-left: 0; }
-.fu-ci .fu-l > li:last-child { border-bottom: 0; } .fu-duo.ct .fu-bx .fu-en { padding-bottom: 8px; }
+.fu-tree .fu-bx .fu-in .fu-mb { padding-left: 2px; border-top: 0; }
 .fu-rb { background: var(--olbg); color: #18212E; border: 1px solid var(--olbd); border-radius: 999px; padding: 1px 9px; font-weight: 500; }
 .fu-mb:hover { text-decoration: underline; } .fu .linkb { text-decoration: underline; text-underline-offset: 2px; }
-.fu-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.fu-right > p { margin: 0; } .fu-agt { margin: 0; font: 500 28px/1.15 var(--f-serif); letter-spacing: 0; text-transform: none; color: var(--ink); } .fu-agt + .fu-meta { margin-top: -6px !important; }
 .fu-meta { color: var(--muted); font-size: 13.5px; }
 .fu-left > .fu-sc + .fu-sc { margin-top: 18px; }
 .fu-sc h4, .fu-fold > summary { margin: 0; font: 600 11.5px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .fu-fold > summary { cursor: pointer; padding: 6px 0; }
-.fu-sc .fu-l, .fu-fold .fu-l { gap: 0; } .fu-sc .fu-l > li, .fu-fold .fu-l > li { border-bottom: 1px solid var(--rule); }
-.fu-sc .fu-row, .fu-fold .fu-row { padding: 10px 2px; border-radius: 0; } .fu-sc .fu-t, .fu-fold .fu-t { font: 500 17px/1.3 var(--f-serif); overflow-wrap: anywhere; } .fu-sc .fu-row small, .fu-fold .fu-row small { font-size: 13px; }
+.fu-sc .fu-l, .fu-fold .fu-l, .fu-ls .fu-l { gap: 0; } .fu-sc .fu-l > li, .fu-fold .fu-l > li, .fu-ls .fu-l > li { border-bottom: 1px solid var(--rule); }
+.fu-sc .fu-row, .fu-fold .fu-row, .fu-ls .fu-row { padding: 10px 2px; border-radius: 0; } .fu-sc .fu-t, .fu-fold .fu-t, .fu-ls .fu-t { font: 500 17px/1.3 var(--f-serif); overflow-wrap: anywhere; } .fu-sc .fu-row small, .fu-fold .fu-row small { font-size: 13px; }
 .fu-sc .fu-row .fu-dot, .fu-fold .fu-row .fu-dot { margin-top: 7px; }
 .fu-row.nd { grid-template-columns: minmax(0, 1fr); } .fu-row.nd small { grid-column: 1; }
 .fu-row[data-fuhit] small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .fu mark { background: var(--fu-hl); color: inherit; border-radius: 3px; }
-@media (min-width: 960px) {
-  .sen-in.fu-wide:has(.fu-duo.ag) > h2 { display: block; }
-  .fu-duo:not(.q) { display: grid; grid-template-columns: 400px minmax(0, 1fr); column-gap: 44px; align-items: start; }
-  .fu-duo.ag .fu-topb { display: flex; } .fu-duo .fu-topb { grid-column: 1 / -1; }
-  .fu-duo.ag .fu-left { display: block; } .fu-duo:not(.q) .fu-right { display: flex; border-left: 1px solid var(--rule); padding-left: 40px; min-height: 60vh; position: sticky; top: 12px; max-height: calc(100dvh - 110px); overflow: auto; overscroll-behavior: contain; }
-}
 /* Ficha de un informe: el documento más reciente arriba, la procedencia plegada */
 .fu-stf > h3 { margin: 6px 0 4px; font: 600 11.5px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .fu-files > li > b { font: 500 17px/1.3 var(--f-serif); overflow-wrap: anywhere; } .fu-files > li > small { overflow-wrap: anywhere; }
@@ -115,4 +127,4 @@ select.chip option { background: var(--paper); color: var(--ink); }
 .fudb { margin-top: 6px; display: flex; flex-direction: column; gap: 10px; }
 .fudb > div:first-child h3 { margin-top: 0; }
 /* REGL y AUD traen su propio título (de cuando vivían en Gobierno): aquí lo da la vista de la base */
-#fuDbM .fudb > div:first-child > .eyebrow, #fuDbM .fudb > div:first-child > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fu-dbm .fudb > div:first-child > .eyebrow, .fu-dbm .fudb > div:first-child > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

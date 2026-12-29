@@ -121,11 +121,11 @@
     function colName(i) { var s = ""; i++; while (i > 0) { var r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; }
     function sheetView(m, H, bytes) {
       var names = Object.keys(H), at = m.at || {}, cur = names.filter(function (n) { return n.trim() === String(at.sheet || "").trim(); })[0] || names[0], cur0 = cur;
-      docClose();
+      var host = docHost(); if (!host) docClose();
       var o = document.createElement("div"), file = m.name.split("/").pop();
-      o.className = "docv zv"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", m.title);
-      document.body.appendChild(o);
-      document.addEventListener("keydown", docKey, true);
+      o.className = "docv zv" + (host ? " in" : ""); o.setAttribute("role", host ? "region" : "dialog"); if (!host) o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", m.title);
+      (host || document.body).appendChild(o);
+      if (!host) document.addEventListener("keydown", docKey, true);
       function draw() {
         var R = H[cur] || [], cab = (R[0] || []).map(function (c) { return String(c == null ? "" : c).trim(); }), ci = at.col ? cab.indexOf(at.col) : -1, ri = -1;
         var want = String(at.row || "");
@@ -161,10 +161,9 @@
       o.addEventListener("click", function (e) {
         var s = e.target.closest("[data-zvs]"); if (s) { cur = s.dataset.zvs; draw(); return; }
         if (e.target.closest("[data-zvdl]")) { save(bytes, file); return; }
-        if (e.target.closest("[data-docx]")) docClose();
       });
       draw();
-      var x = o.querySelector("[data-docx]"); if (x) x.focus();
+      var x = o.querySelector("[data-docx]"); if (x) x.focus({ preventScroll: true }); if (host) docGlide(o);
     }
     // Lista de archivos de un ZIP (ficha del informe en el repertorio)
     function listHtml(ms, key) {

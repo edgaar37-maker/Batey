@@ -683,7 +683,7 @@
         var cr = /\/(\d+)$/.exec(r.headers.get("Content-Range") || "");
         return r.json().then(function (rows) { return { rows: rows.map(regObj), total: cr ? +cr[1] : rows.length, from: "db" }; });
       })
-      .catch(function () { return regFromJson(o, fetchImpl); });
+      .catch(function (e) { if (o.soloBase) throw e; return regFromJson(o, fetchImpl); });
   }
 
   // Leyes de los cuatrienios anteriores (1993 a 2024, SUTRA; tabla past_laws). Son miles: se piden por partes.
@@ -834,7 +834,7 @@
         var cr = /\/(\d+)$/.exec(r.headers.get("Content-Range") || "");
         return r.json().then(function (rows) { return { rows: rows.map(audObj), total: cr ? +cr[1] : rows.length, from: "db" }; });
       })
-      .catch(function () { return audFromJson(o, fetchImpl); });
+      .catch(function (e) { if (o.soloBase) throw e; return audFromJson(o, fetchImpl); });
   }
 
   // Documentos de la Junta de Supervisión Fiscal (biblioteca oficial; tablas oversight_documents y oversight_files).
@@ -914,7 +914,7 @@
           });
         });
       })
-      .catch(function () { return jsfFromJson(o, fetchImpl); });
+      .catch(function (e) { if (o.soloBase) throw e; return jsfFromJson(o, fetchImpl); });
   }
 
   // Búsqueda del encabezado: medidas sin número de ley y órdenes ejecutivas (función buscar, en español y sin acentos)
@@ -926,6 +926,23 @@
     return (buscarCache[k] = get("rpc/buscar?q=" + encodeURIComponent(q) + "&n=" + (n || 10), fetchImpl).catch(function (e) { delete buscarCache[k]; throw e; }));
   }
 
-  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
+  // Cuántos registros tiene hoy cada base del repertorio (pantalla «Fuentes»). Solo el total; si una no responde, va sin número.
+  var basesP = null;
+  function basesN(fetchImpl) {
+    if (basesP) return basesP;
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var T = { reglamentos: "regulations?", auditorias: "audit_reports?", "jsf-biblioteca": "oversight_documents?list=eq.biblioteca&", "jsf-presupuesto": "oversight_documents?list=eq.presupuesto&", "jsf-contratos": "oversight_documents?list=eq.contratos&", "jsf-leyes": "oversight_documents?list=eq.leyes&" }, out = {};
+    return (basesP = Promise.all(Object.keys(T).map(function (k) {
+      return fetchImpl(CONFIG.url + "/rest/v1/" + T[k] + "removed_on=is.null&select=id&limit=1", { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } }).then(function (r) {
+        var m = r.ok && /\/(\d+)$/.exec(r.headers.get("Content-Range") || ""); if (m) out[k] = +m[1]; else basesP = null;
+      }, function () { basesP = null; });
+    })).then(function () { return out; }));
+  }
+  // Una orden ejecutiva por su número (p. ej., «OE-2025-042»), con su documento
+  function order(num, fetchImpl) {
+    return get("executive_orders?select=" + ORDER_SEL + "&number=eq." + encodeURIComponent(num) + "&limit=1", fetchImpl || (root.fetch && root.fetch.bind(root))).then(function (r) { return r[0] ? orderObj(r[0]) : null; });
+  }
+
+  root.BateySupabase = { basesN: basesN, order: order, buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

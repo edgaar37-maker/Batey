@@ -1,7 +1,7 @@
   // ----- Repertorio de fuentes (Estructura): de dónde sale cada dato, por la entidad que lo PRODUCE -----
   // En la ficha de cada entidad del organigrama: sus productos actuales (en el calendario oficial del
   // Instituto o con una frecuencia fija y datos de 2016 en adelante) con un color de estado y la fecha
-  // del próximo informe; los atrasados, plegados. Lo demás va a la «caja de fuentes» (#estructura/fuentes),
+  // del próximo informe; los atrasados, plegados. Lo demás va a la pantalla «Fuentes» (#estructura/fuentes),
   // ligado a la entidad que lo creó. Cada producto tiene su ficha visual (#estructura/fuentes/<id>):
   // entidad → producto → archivos → fechas, y el original solo con «Ver original».
   //@incluir pantallas/empleados.js
@@ -60,17 +60,26 @@
       fuDb_auditorias: "Comptroller reports", fuDbA_auditorias: "Office of the Comptroller",
       "fuDb_jsf-biblioteca": "Document library", "fuDb_jsf-presupuesto": "Budget changes", "fuDb_jsf-contratos": "Reviewed contracts", "fuDb_jsf-leyes": "New law reviews",
       fuDbA_jsf: "Financial Oversight Board" });
+    Object.assign(UI.es, { fuHome: "Fuentes", fuQA: "Buscar en todas las fuentes", fuPick: "Escoja una entidad para ver lo que produce.", fuEnt1: "1 entidad", fuEnt: "{n} entidades", fuAlpha: "Ver las {n}, en orden alfabético", fuAgOpen: "Ver en Estructura",
+      fuG_leg: "Rama Legislativa", fuG_exe: "Rama Ejecutiva", fuG_jud: "Rama Judicial", fuG_jsf: "Junta de Supervisión Fiscal", fuG_fed: "Gobierno federal", fuG_mun: "Municipios", fuG_otras: "Prensa y otras", fuG_sin: "Sin entidad identificada",
+      fuTl: "Tema", fuT_all: "Todas", fuT_leyes: "Leyes", fuT_votos: "Votos", fuT_ordenes: "Órdenes y nombramientos", fuT_reglas: "Reglamentos y auditorías", fuT_func: "Funcionarios y elecciones", fuT_crono: "Cronología", fuT_mas: "Más temas", fuTon: "Tema: {t}", fuToff: "Ver todas",
+      "fuT_Economía y Finanzas": "Economía", fuT_Salud: "Salud",
+      fuS_ok: "Al día", fuS_late: "Atrasados", fuS_arch: "Archivo", fuS_col: "Documentos", fuS_med: "Medidas: su página en SUTRA", fuS_cit: "Citadas en la app",
+      fuU_src: "{n} fuentes", fuU_src1: "1 fuente", fuU_doc: "{n} documentos", fuU_doc1: "1 documento", fuU_leyes: "{n} leyes", fuU_med: "{n} medidas", fuU_votos: "{n} votaciones finales", fuU_ord: "{n} órdenes ejecutivas", fuU_nom: "{n} documentos de nombramientos", fuU_veto: "{n} vetos", fuU_reg: "{n} reglamentos", fuU_aud: "{n} informes de auditoría",
+      fuDocs: "Documentos", fuNewest: "Más reciente", fuAdded: "Último archivo añadido", fuAbout: "Sobre este informe", fuSrchEnt: "Entidades", fuSrchLoad: "Buscando en leyes, órdenes, reglamentos e informes…", fuSrchFail: "Algunas listas no respondieron; los resultados pueden estar incompletos.", fuSrch50: "Se muestran 50 de {n}. Añada otra palabra para acercarse.", fuLaw1: "Ley {n}", fuRegN: "Reglamento {n}", fuNoDoc: "El documento no se pudo abrir." });
+    Object.assign(UI.en, { fuHome: "Sources", fuQA: "Search all sources", fuPick: "Pick an entity to see what it produces.", fuEnt1: "1 entity", fuEnt: "{n} entities", fuAlpha: "Show all {n}, in alphabetical order", fuAgOpen: "See in Structure",
+      fuG_leg: "Legislative Branch", fuG_exe: "Executive Branch", fuG_jud: "Judicial Branch", fuG_jsf: "Financial Oversight Board", fuG_fed: "Federal government", fuG_mun: "Municipalities", fuG_otras: "Press and others", fuG_sin: "No entity identified",
+      fuTl: "Topic", fuT_all: "All", fuT_leyes: "Laws", fuT_votos: "Votes", fuT_ordenes: "Orders and appointments", fuT_reglas: "Regulations and audits", fuT_func: "Officials and elections", fuT_crono: "Timeline", fuT_mas: "More topics", fuTon: "Topic: {t}", fuToff: "Show all",
+      "fuT_Economía y Finanzas": "Economy", fuT_Salud: "Health", "fuT_Violencia y Justicia": "Violence and Justice", "fuT_Demografía y Población": "Demographics", "fuT_Educación": "Education", "fuT_Ambiente y Energía": "Environment and Energy", fuT_Trabajo: "Labor", fuT_Otros: "Other", "fuT_Transportación": "Transportation", "fuT_Protección Social": "Social Protection", "fuT_Turismo y Cultura": "Tourism and Culture", "fuT_Tecnología y Telecomunicaciones": "Technology and Telecom", fuT_Agricultura: "Agriculture", "fuT_Vivienda y Construcción": "Housing and Construction", "fuT_Geografía": "Geography",
+      fuS_ok: "Up to date", fuS_late: "Behind schedule", fuS_arch: "Archive", fuS_col: "Documents", fuS_med: "Bills: their page in SUTRA", fuS_cit: "Cited in the app",
+      fuU_src: "{n} sources", fuU_src1: "1 source", fuU_doc: "{n} documents", fuU_doc1: "1 document", fuU_leyes: "{n} laws", fuU_med: "{n} bills", fuU_votos: "{n} final votes", fuU_ord: "{n} executive orders", fuU_nom: "{n} appointment documents", fuU_veto: "{n} vetoes", fuU_reg: "{n} regulations", fuU_aud: "{n} audit reports",
+      fuDocs: "Documents", fuNewest: "Most recent", fuAdded: "Latest file added", fuAbout: "About this report", fuSrchEnt: "Entities", fuSrchLoad: "Searching laws, orders, regulations and reports…", fuSrchFail: "Some lists did not respond; results may be incomplete.", fuSrch50: "Showing 50 of {n}. Add another word to narrow it down.", fuLaw1: "Law {n}", fuRegN: "Regulation {n}", fuNoDoc: "The document could not be opened." });
     var DBS = ["reglamentos", "auditorias", "jsf-biblioteca", "jsf-presupuesto", "jsf-contratos", "jsf-leyes"], DBN = { reglamentos: "regentry", auditorias: "audentry" }, JDB = {};
     function dbAg(k) { return tt("fuDbA_" + (/^jsf-/.test(k) ? "jsf" : k)); }
-    function dbsHtml() {
-      return '<section class="fu-dbs"><h3>' + esc(tt("fuDbH")) + '</h3><p class="note">' + esc(tt("fuDbIntro")) + '</p><ul class="fu-dbl">' + DBS.map(function (k) {
-        return '<li><button type="button" class="fu-dbb" data-fudb="' + k + '"><b>' + esc(tt("fuDb_" + k)) + '</b><small>' + esc(dbAg(k)) + '</small><span aria-hidden="true">&rsaquo;</span></button></li>';
-      }).join("") + '</ul></section>';
-    }
-    function dbHtml(k) {
-      return '<section class="sen-sec"><p class="docb"><button type="button" class="btn sm" data-fudb="">&larr; ' + esc(tt("fuDbAll")) + '</button></p>' +
-        '<p class="eyebrow">' + esc(dbAg(k)) + '</p><h2 id="fuT">' + esc(tt("fuDb_" + k)) + '</h2><div id="fuDbM"></div></section>';
-    }
+    // Cada base va dentro de la entidad que la produce (pantalla «Fuentes», 29 dic. 2026)
+    var DBE = { reglamentos: "estado", auditorias: "contr" }, DBU = { reglamentos: "fuU_reg", auditorias: "fuU_aud" };
+    function dbEnt(k) { return DBE[k] || "jsf"; }
+    function dbHtml(k) { return '<section class="sen-sec"><p class="eyebrow">' + esc(dbAg(k)) + '</p><h2 id="fuT">' + esc(tt("fuDb_" + k)) + '</h2><div id="fuDbM"></div></section>'; }
     // Las secciones de REGL y AUD (y el buscador de cada lista de la Junta) se crean una vez y se mueven: así no pierden lo buscado
     function dbNode(k) {
       if (DBN[k]) return document.getElementById(DBN[k]);
@@ -121,7 +130,7 @@
       (D0.files || []).forEach(function (f) { if (P[f.product_id]) P[f.product_id].files.push(f); });
       D0.products.forEach(function (p) {
         p.rel.sort(function (a, b) { return a.scheduled_on < b.scheduled_on ? -1 : 1; });
-        p.st = estado(p);
+        p.st = estado(p); if (p.filesOk) p.files = ordFiles(p.files);
         var n = p.ag && p.ag.org_node; if (!n) return;
         if (p.placement === "structure") (byNode[n] = byNode[n] || []).push(p); else (boxByNode[n] = boxByNode[n] || []).push(p);
       });
@@ -154,9 +163,18 @@
       return '<li class="fu-li"><button type="button" class="fu-row" data-fuv="' + esc(p.id) + '" title="' + esc(tt("fuViewT")) + '">' + dot(p.st.c) + '<span class="fu-t">' + esc(p.title) + '</span><small>' + esc(lineTxt(p)) + '</small>' + by + '</button>' + srcIa('data-fuo="' + esc(p.id) + '"', tt("fuSrcT")) + '</li>';
     }
     // Ver el informe: el archivo más reciente copiado en R2 (PDF en el visor); si no hay PDF, su ficha
+    // Un archivo sin fecha que llegó después que el fechado más reciente va primero (si no, quedaría al final y
+    // se llamaría «más reciente» a uno anterior): se rotula por lo que consta, «Último archivo añadido»
+    function ordFiles(fs) {
+      var d = fs.filter(function (f) { return f.period_end; })[0]; if (!d || !d.copied_at) return fs;
+      var up = fs.filter(function (f) { return !f.period_end && f.copied_at && f.copied_at.slice(0, 10) > d.copied_at.slice(0, 10); });
+      if (!up.length) return fs;
+      up.sort(function (a, b) { return b.copied_at.slice(0, 10).localeCompare(a.copied_at.slice(0, 10)) || (b.file_name || "").localeCompare(a.file_name || "", "es", { numeric: true }); });
+      return up.concat(fs.filter(function (f) { return up.indexOf(f) < 0; }));
+    }
     function filesOf(p) {
       if (p.filesOk) return Promise.resolve(p.files);
-      if (!p.filesP) p.filesP = BateySupabase.repFiles(p.id).then(function (f) { p.files = f; p.filesOk = true; return f; }, function (e) { p.filesP = null; throw e; });
+      if (!p.filesP) p.filesP = BateySupabase.repFiles(p.id).then(function (f) { p.files = ordFiles(f); p.filesOk = true; return p.files; }, function (e) { p.filesP = null; throw e; });
       return p.filesP;
     }
     function view(id, btn) {
@@ -164,7 +182,7 @@
       if (btn) btn.setAttribute("aria-busy", "true");
       filesOf(p).then(function (fs) {
         if (btn) btn.removeAttribute("aria-busy");
-        var top = fs.filter(function (f) { return f.storage_path; }), per = top.length ? top[0].period_end : null;
+        var top = fs.filter(function (f) { return f.storage_path; }), fd = top.filter(function (x) { return x.period_end; })[0], per = fd ? fd.period_end : null;
         var f = top.filter(function (x) { return x.period_end === per && /\.pdf$/i.test(x.storage_path); })[0];
         if (!f || typeof docOpen !== "function") { open(id, null, false); return; }
         docOpen({ url: BateySupabase.config.docs + "/" + f.storage_path.split("/").map(encodeURIComponent).join("/"), original: f.original_url, title_es: p.title, title_en: p.title,
@@ -252,10 +270,223 @@
       }).join("");
     }
     function N(n) { return n.toLocaleString("es-PR"); }
+    // ---------- Pantalla «Fuentes» (escogida por el dueño el 29 dic. 2026): quién produjo la fuente → informe → documento ----------
+    // Las entidades van por rama, como la Lista de Estructura; arriba, un buscador de todo y filtros por tema.
+    // En computadora, dos columnas: las entidades y, al lado, la escogida. #estructura/fuentes/entidad/<id> («sin» = sin entidad)
+    function newH() { return { q: "", tema: "all", open: { leg: 1 }, all: {}, more: {} }; }
+    var H = newH(), Y = {}, BASES = {}, BNP = null, QS = { q: "", L: {}, err: false, busy: 0 }, QT = null, HITS = [], FEW = 8, SECN = 6;
+    var GR = ["leg", "exe", "jud", "jsf", "fed", "mun", "otras", "sin"], TOP = ["leyes", "votos", "Economía y Finanzas", "Salud"];
+    var esMed = function (p) { return p.agency_id === "osl" && /sutra\.oslpr\.org\/medidas\/\d+/.test(p.url || ""); };
+    var esCol = function (p) { return p.category === "Documento de la app"; };
+    function branch(a) {
+      if (!a) return "sin";
+      if (a.id === "jsf") return "jsf";
+      if (a.kind === "pr") { if (a.org_node === "sup") return "jud"; var O = orgNodes(), n = O[a.org_node]; if (n && n.par) n = O[n.par] || n; return n && (n.sec === "leg" || n.sec === "jud") ? n.sec : "exe"; }
+      return a.kind === "federal" ? "fed" : a.kind === "municipal" ? "mun" : "otras";
+    }
+    // Temas de una fuente: el del inventario del Instituto o, si la cita la app, el de las pantallas donde se cita
+    function temas(p) {
+      if (p.temas) return p.temas;
+      var c = (p.cited_in || []).join(" "), T = [];
+      if (p.origin !== "citada") T.push(p.category || "Otros");
+      else if (esMed(p) || /gobierno\/leyes/.test(c) || /^(leyes-|vetos-|medidas-)/.test(p.id)) T.push("leyes");
+      else {
+        if (/^nombramientos-|^ordenes-/.test(p.id) || /gobierno\/ordenes/.test(c)) T.push("ordenes");
+        if (/gobierno\/(votaciones|eventos)/.test(c)) T.push("votos");
+        if (/gobierno\/(reglamentos|auditorias)/.test(c)) T.push("reglas");
+        if (/estructura\/jsf/.test(c)) T.push("Economía y Finanzas");
+        if (/estructura\/cronologia/.test(c)) T.push("crono");
+        if (!T.length) T.push("func");
+      }
+      return (p.temas = T);
+    }
+    function dbTema(k) { return k === "reglamentos" || k === "auditorias" ? "reglas" : k === "jsf-leyes" ? "leyes" : "Economía y Finanzas"; }
+    function temaTxt(t) { return UI[lang]["fuT_" + t] ? tt("fuT_" + t) : t; }
+    function inTema(p) { return H.tema === "all" || temas(p).indexOf(H.tema) >= 0; }
+    function agName(id) { return id === "sin" ? tt("fuG_sin") : id === "jsf" ? tt("fuG_jsf") : R && R.A[id] ? R.A[id].name : tt("fuBack"); }
+    function n1(k, n) { return tt(n === 1 && UI[lang][k + "1"] ? k + "1" : k, { n: N(n) }); }
+    function agList(id) { return R.list.filter(function (p) { return (p.agency_id || "sin") === id && inTema(p); }); }
+    function agDbs(id) { return DBS.filter(function (k) { return dbEnt(k) === id && (H.tema === "all" || dbTema(k) === H.tema); }); }
+    // Lo que tiene una entidad, en pocas palabras, y su peso (para poner primero las que más tienen)
+    function resumen(e) {
+      var U = [], w = 0, rest = 0, C = {}, known = 0;
+      e.db.forEach(function (k) { if (BASES[k] == null) return; known++; if (DBU[k]) U.push(n1(DBU[k], BASES[k])); else C.fuU_doc = (C.fuU_doc || 0) + BASES[k]; w += BASES[k]; });
+      e.l.forEach(function (p) {
+        var k = esMed(p) ? "fuU_med" : !esCol(p) ? null : /^leyes-/.test(p.id) ? "fuU_leyes" : /^votaciones-/.test(p.id) ? "fuU_votos" : /^ordenes-/.test(p.id) ? "fuU_ord" : /^nombramientos-/.test(p.id) ? "fuU_nom" : /^vetos-/.test(p.id) ? "fuU_veto" : null;
+        if (k) C[k] = (C[k] || 0) + (k === "fuU_med" ? 1 : p.files_on_site || 0); else rest++;
+      });
+      ["fuU_leyes", "fuU_ord", "fuU_votos", "fuU_med", "fuU_nom", "fuU_veto", "fuU_doc"].forEach(function (k) { if (C[k]) { U.push(n1(k, C[k])); w += C[k]; } });
+      if (rest) U.push(n1("fuU_src", rest));
+      if (e.db.length && !known && !U.length) U.push(e.db.map(function (k) { return tt("fuDb_" + k); }).join(" · "));
+      return { t: U.slice(0, 3).join(" · "), w: w + rest + (e.db.length ? 1e3 : 0) };
+    }
+    function tree() {
+      var E = {}, G = {};
+      function ent(id) { return E[id] = E[id] || { id: id, a: R.A[id] || null, l: [], db: [] }; }
+      R.list.forEach(function (p) { if (inTema(p)) ent(p.agency_id || "sin").l.push(p); });
+      DBS.forEach(function (k) { if (H.tema === "all" || dbTema(k) === H.tema) ent(dbEnt(k)).db.push(k); });
+      Object.keys(E).forEach(function (id) { var e = E[id], g = id === "jsf" ? "jsf" : branch(e.a); e.r = resumen(e); (G[g] = G[g] || []).push(e); });
+      return G;
+    }
+    function treeHtml() {
+      var G = tree(), K = GR.filter(function (g) { return G[g]; });
+      if (!K.length) return '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
+      return '<div class="fu-tree">' + K.map(function (g) {
+        var L = G[g], name = tt("fuG_" + g);
+        // La Junta y lo que no tiene entidad no se despliegan: abren su lista
+        if (g === "jsf" || g === "sin") return '<button type="button" class="fu-gr" data-fuag="' + g + '"' + (S.ag === g ? ' aria-current="true"' : '') + '><i aria-hidden="true">&rsaquo;</i><b>' + esc(name) + '</b><small>' + esc(L[0].r.t.split(" · ")[0]) + '</small></button>';
+        var on = H.open[g] || K.length === 1, s = '<button type="button" class="fu-gr" data-fugr="' + g + '" aria-expanded="' + !!on + '"><i aria-hidden="true">&rsaquo;</i><b>' + esc(name) + '</b><small>' + esc(n1("fuEnt", L.length)) + '</small></button>';
+        if (!on) return s;
+        var az = function (a, b) { return a.a.name.localeCompare(b.a.name, "es"); }, all = H.all[g], V = L.slice().sort(function (a, b) { return b.r.w - a.r.w || az(a, b); });
+        if (all) V.sort(az); else if (V.length > FEW + 1) { var sel = V.filter(function (e) { return e.id === S.ag; }); V = V.slice(0, FEW); if (sel.length && V.indexOf(sel[0]) < 0) V.push(sel[0]); }
+        return s + '<ul class="fu-es">' + V.map(function (e) {
+          return '<li><button type="button" class="fu-en" data-fuag="' + esc(e.id) + '"' + (S.ag === e.id ? ' aria-current="true"' : '') + '><b>' + esc(e.a.name) + '</b><small>' + esc(e.r.t) + '</small><i aria-hidden="true">&rsaquo;</i></button></li>';
+        }).join("") + '</ul>' + (!all && L.length > FEW + 1 ? '<button type="button" class="fu-mb" data-fuall="' + g + '">' + esc(tt("fuAlpha", { n: N(L.length) })) + '</button>' : '');
+      }).join("") + '</div>';
+    }
+    function prow(p) {
+      var n = esCol(p) || p.origin !== "citada" ? p.files_on_site : 0, col = esCol(p);
+      return '<li><button type="button" class="fu-row' + (p.st.c && !col ? '' : ' nd') + '" data-fuo="' + esc(p.id) + '">' + (p.st.c && !col ? dot(p.st.c) : '') + '<span class="fu-t">' + esc(p.title) + '</span><small>' + esc([col ? "" : lineTxt(p), n ? n1("fuU_doc", n) : ""].filter(Boolean).join(" · ")) + '</small>' +
+        (p.prop ? '<small class="fu-by">' + esc(tt("fuProp", { a: p.prop.name })) + '</small>' : '') + '</button></li>';
+    }
+    function moreHtml(k, total, shown, step) { return total > shown ? '<button type="button" class="fu-mb" data-fumr="' + esc(k) + '" data-n="' + (shown + step) + '">' + esc(tt("fuMore", { n: N(Math.min(step, total - shown)) })) + '</button>' : ''; }
+    // Una sección de la entidad: abierta con sus primeras filas, o plegada (archivo, medidas)
+    function sec(k, L, fold0, few) {
+      if (!L.length) return "";
+      var key = S.ag + "/" + k, m = H.more[key] || few || SECN, h = esc(tt("fuS_" + k)) + ' · ' + N(L.length);
+      // Una sola fila más no merece un botón
+      if (L.length === m + 1) m++;
+      var body = '<ul class="fu-l">' + L.slice(0, m).map(prow).join("") + '</ul>' + moreHtml(key, L.length, Math.min(m, L.length), PAGE);
+      return fold0 ? '<details class="fu-fold"' + (H.more[key] ? ' open' : '') + '><summary>' + h + '</summary>' + body + '</details>' : '<section class="fu-sc"><h4>' + h + '</h4>' + body + '</section>';
+    }
+    function agHtml() {
+      var id = S.ag, a = R.A[id], node = a && a.org_node && orgNodes()[a.org_node], L = agList(id), D1 = agDbs(id), g = id === "sin" ? "sin" : branch(a), by = function (f) { return L.filter(f).sort(sortP); };
+      if (id !== "sin" && !a) return '<p class="note">' + esc(tt("fuNotFound")) + '</p>';
+      var s = '<h3 class="fu-agt">' + esc(agName(id)) + '</h3><p class="fu-meta">' + [id === "sin" || id === "jsf" ? "" : esc(tt("fuG_" + g)), L.length ? esc(n1("fuU_src", L.length)) : "", node ? '<button type="button" class="linkb" data-fuorg="' + esc(node.id) + '">' + esc(tt("fuAgOpen")) + '</button>' : ''].filter(Boolean).join(" · ") + '</p>';
+      if (H.tema !== "all") s += '<p class="fu-meta">' + esc(tt("fuTon", { t: temaTxt(H.tema) })) + ' · <button type="button" class="linkb" data-futm="all">' + esc(tt("fuToff")) + '</button></p>';
+      if (id === "sin") s += '<p class="note">' + esc(tt("fuNoAgNote")) + '</p>';
+      if (a && a.note) s += '<p class="note">' + esc(a.note) + '</p>';
+      if (D1.length) s += '<section class="fu-sc"><h4>' + esc(tt("fuDbH")) + '</h4><ul class="fu-l">' + D1.map(function (k) { return '<li><button type="button" class="fu-row nd" data-fudb="' + k + '"><span class="fu-t">' + esc(tt("fuDb_" + k)) + '</span>' + (BASES[k] != null ? '<small>' + esc(n1(DBU[k] || "fuU_doc", BASES[k])) + '</small>' : '') + '</button></li>'; }).join("") + '</ul></section>';
+      var inst = function (p) { return p.origin !== "citada"; }, cur = function (p) { return inst(p) && p.placement === "structure"; };
+      var ok = by(function (p) { return cur(p) && p.st.c === "verde"; }), late = by(function (p) { return cur(p) && (p.st.c === "amarillo" || p.st.c === "rojo"); }), arch = by(function (p) { return inst(p) && ok.indexOf(p) < 0 && late.indexOf(p) < 0; }), cit = by(function (p) { return !inst(p) && !esCol(p) && !esMed(p); });
+      var col = L.filter(esCol).sort(function (x, y) { return x.id < y.id ? 1 : -1; }), med = L.filter(esMed).sort(function (x, y) { return x.title.localeCompare(y.title, "es", { numeric: true }); }), alone = !ok.length && !late.length && !D1.length && !col.length;
+      s += sec("col", col, false, 12) + sec("ok", ok) + sec("late", late) + sec("arch", arch, !alone, 20) + sec("med", med, true, 20) + sec("cit", cit, !alone || !!arch.length, 20);
+      if (ok.length || late.length) s += '<details class="fu-rule"><summary>' + esc(tt("fuRule")) + '</summary><p class="note">' + esc(tt("fuRuleTxt")) + '</p></details>';
+      if (!L.length && !D1.length) s += '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
+      return s;
+    }
+    // ----- Buscador: entidades e informes en la página; leyes, medidas, órdenes, reglamentos, auditorías y Junta en la base -----
+    var Q = {
+      leyes: { ag: "osl", u: "fuU_leyes" }, orden: { ag: "fortaleza", u: "fuU_ord" }, medida: { ag: "osl", u: "fuU_med" }, reg: { ag: "estado", u: "fuU_reg" }, aud: { ag: "contr", u: "fuU_aud" }, jsf: { ag: "jsf", u: "fuU_doc" }
+    };
+    function soft(s) { return typeof NOV !== "undefined" && NOV.suave ? NOV.suave(s || "") : s || ""; }
+    function lawRow(l) { var x = window.LEYN && LEYN.name(l); return { b: tt("fuLaw1", { n: l.law }), t: x ? [x.name, x.what].filter(Boolean).join(". ") : soft(l.title), d: l.signed, doc: l.pdf, u: l.word && l.word.url || l.ficha }; }
+    // Cada lista pide k filas; las que no responden se avisan y no detienen a las demás
+    function ask(k, q, lim) {
+      var B = window.BateySupabase, o = { q: q, limit: lim, soloBase: true };
+      if (k === "leyes") {
+        var w = fold(q).split(/[\s-]+/).filter(Boolean);
+        return Promise.all([B.gov(), B.pastLaws(o)]).then(function (r) {
+          var L = r[0].laws.filter(function (l) { var x = fold("ley " + l.law + " " + (l.code || "") + " " + l.title); return w.every(function (y) { return x.indexOf(y) >= 0; }); });
+          return { n: L.length + r[1].total, rows: L.concat(r[1].rows).slice(0, lim).map(lawRow) };
+        });
+      }
+      if (k === "bd") return B.buscar(q, 50).then(function (r) {
+        var f = function (kd, row) { var x = r.filter(function (y) { return y.kind === kd; }); return { n: x.length ? +x[0].total : 0, max: 50, rows: x.map(row) }; };
+        return { orden: f("order", function (x) { return { b: x.code, t: soft(x.title), d: x.on_date, oe: x.code, u: x.source_url }; }), medida: f("measure", function (x) { return { b: x.code, t: soft(x.title), d: x.on_date, id: x.source_url && citaId(x.source_url), u: x.source_url }; }) };
+      });
+      if (k === "reg") return B.regulations(o).then(function (r) { return { n: r.total, rows: r.rows.map(function (x) { return { b: tt("fuRegN", { n: x.number }), t: soft(x.title), s: x.agency, d: x.filed, doc: x.doc, u: x.pdf }; }) }; });
+      if (k === "aud") return B.audits(o).then(function (r) { return { n: r.total, rows: r.rows.map(function (x) { return { b: x.number, t: soft(x.title), d: x.published, doc: x.doc, u: x.pdf }; }) }; });
+      return B.jsf(o).then(function (r) { return { n: r.total, rows: r.rows.map(function (x) { var f = x.files[0] || {}, t = (lang === "es" ? x.title_es || x.title_en : x.title_en || x.title_es) || [tt("fuDb_jsf-" + x.list), x.entity].filter(Boolean).join(" · "); return { b: t, t: "", d: x.date, doc: f.url && /\.pdf$/i.test(f.path) ? { url: f.url, original: f.original, title_es: t, title_en: t, date: x.date, file: f.name, bytes: f.bytes } : null, u: f.url || f.original }; }) }; });
+    }
+    function run(q) {
+      QS = { q: q, L: {}, err: false, busy: 0, lim: {} };
+      if (!window.BateySupabase || q.replace(/\s/g, "").length < 3) return;
+      ["leyes", "bd", "reg", "aud", "jsf"].forEach(function (k) { fetchL(k, 3); });
+    }
+    function fetchL(k, lim) {
+      var my = QS; my.busy++;
+      Promise.resolve().then(function () { return ask(k, my.q, lim); }).then(function (r) { if (k === "bd") { my.L.orden = r.orden; my.L.medida = r.medida; } else my.L[k] = r; }, function () { my.err = true; }).then(function () { my.busy--; if (S && QS === my) paintL(); });
+    }
+    function typed(v) {
+      H.q = v; clearTimeout(QT);
+      if (S.ag) { S.ag = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} var r0 = el.querySelector(".fu-duo"); if (r0) r0.classList.remove("ag"); }
+      var q = v.trim(); if (q !== QS.q) { QS = { q: null, L: {}, err: false, busy: q.replace(/\s/g, "").length >= 3 ? 1 : 0 }; QT = setTimeout(function () { run(q); if (S) paintL(); }, 350); }
+      paintL();
+    }
+    function mark(t) {
+      var w = fold(H.q).split(" ").filter(function (x) { return x.length > 2; }), f = fold(t), out = "", i = 0;
+      if (f.length !== t.length || !w.length) return esc(t);
+      while (i < t.length) { var m = w.filter(function (x) { return f.substr(i, x.length) === x; })[0]; if (m) { out += '<mark>' + esc(t.substr(i, m.length)) + '</mark>'; i += m.length; } else out += esc(t.charAt(i++)); }
+      return out;
+    }
+    function hitRow(x) {
+      var k = HITS.push(x) - 1;
+      return '<li><button type="button" class="fu-row nd" data-fuhit="' + k + '"><span class="fu-t">' + mark(x.b) + '</span><small>' + [x.t ? mark(x.t) : "", x.s ? esc(x.s) : "", x.d ? esc(fmtDate(x.d)) : ""].filter(Boolean).join(" · ") + '</small></button></li>';
+    }
+    function searchHtml() {
+      var w = fold(H.q).split(" ").filter(Boolean), hit = function (t) { t = fold(t); return w.every(function (x) { return t.indexOf(x) >= 0; }); }, s = "", G = tree();
+      HITS = [];
+      var E = []; GR.forEach(function (g) { (G[g] || []).forEach(function (e) { if (hit(agName(e.id))) E.push(e); }); });
+      E.sort(function (a, b) { return b.r.w - a.r.w; });
+      if (E.length) { var em = H.more["q/ent"] || 4; s += '<section class="fu-sc"><h4>' + esc(tt("fuSrchEnt")) + ' · ' + N(E.length) + '</h4><ul class="fu-l">' + E.slice(0, em).map(function (e) { return '<li><button type="button" class="fu-row nd" data-fuag="' + esc(e.id) + '"><span class="fu-t">' + mark(agName(e.id)) + '</span><small>' + esc(e.r.t) + '</small></button></li>'; }).join("") + '</ul>' + moreHtml("q/ent", E.length, Math.min(em, E.length), 50) + '</section>'; }
+      Object.keys(Q).forEach(function (k) {
+        var r = QS.L[k]; if (!r || !r.n || !r.rows.length) return;
+        var m = Math.min(H.more["q/" + k] || 3, r.rows.length), tot = r.max ? Math.min(r.max, r.n) : r.n;
+        s += '<section class="fu-sc"><h4>' + esc(agName(Q[k].ag)) + ' · ' + esc(n1(Q[k].u, r.n)) + '</h4><ul class="fu-l">' + r.rows.slice(0, m).map(hitRow).join("") + '</ul>' + (tot > m ? moreHtml("q/" + k, tot, m, 50) : r.max && r.n > r.max ? '<p class="note">' + esc(tt("fuSrch50", { n: N(r.n) })) + '</p>' : '') + '</section>';
+      });
+      // Informes, colecciones y fuentes citadas, por entidad
+      var P = {}, O = []; R.list.forEach(function (p) { if (!inTema(p) || !hit(p.title)) return; var id = p.agency_id || "sin"; if (!P[id]) { P[id] = []; O.push(id); } P[id].push(p); });
+      O.sort(function (a, b) { return P[b].length - P[a].length || agName(a).localeCompare(agName(b), "es"); });
+      var gm = H.more["q/gr"] || 12;
+      O.slice(0, gm).forEach(function (id) { var L = P[id].sort(sortP), key = "q/a/" + id, m = H.more[key] || 3; s += '<section class="fu-sc"><h4>' + esc(agName(id)) + ' · ' + esc(n1("fuU_src", L.length)) + '</h4><ul class="fu-l">' + L.slice(0, m).map(prow).join("") + '</ul>' + moreHtml(key, L.length, Math.min(m, L.length), PAGE) + '</section>'; });
+      s += moreHtml("q/gr", O.length, Math.min(gm, O.length), 50);
+      if (QS.busy) s += '<p class="note" role="status">' + esc(tt("fuSrchLoad")) + '</p>';
+      else if (QS.err) s += '<p class="note" role="status">' + esc(tt("fuSrchFail")) + '</p>';
+      return s || '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
+    }
+    function searching() { return !S.ag && !!H.q.trim(); }
+    function chipsHtml() {
+      var rest = {}; R.list.forEach(function (p) { temas(p).forEach(function (t) { if (TOP.indexOf(t) < 0) rest[t] = 1; }); });
+      var more = Object.keys(rest).sort(function (a, b) { return temaTxt(a).localeCompare(temaTxt(b), lang); }), inMore = more.indexOf(H.tema) >= 0;
+      return ["all"].concat(TOP).map(function (t) { return '<button type="button" class="chip" data-futm="' + esc(t) + '" aria-pressed="' + (H.tema === t) + '">' + esc(temaTxt(t)) + '</button>'; }).join("") +
+        '<select id="fuTs" class="chip" aria-label="' + esc(tt("fuT_mas")) + '"' + (inMore ? ' data-on' : '') + '><option value="">' + esc(tt("fuT_mas")) + '</option>' + more.map(function (t) { return '<option value="' + esc(t) + '"' + (t === H.tema ? ' selected' : '') + '>' + esc(temaTxt(t)) + '</option>'; }).join("") + '</select>';
+    }
+    function homeHtml() {
+      if (!BNP && window.BateySupabase && BateySupabase.basesN) BNP = BateySupabase.basesN().then(function (r) { BASES = r; if (Object.keys(r).length < DBS.length) BNP = null; if (S && el && !S.id && !S.db && !S.cita && !S.node && Object.keys(r).length) { paintL(); paintA(); } }, function () { BNP = null; });
+      if (!QS.q && H.q.trim() && !QS.busy) run(H.q.trim());
+      return '<h2 id="fuT">' + esc(tt("fuHome")) + '</h2><div class="fu-duo' + (S.ag ? ' ag' : searching() ? ' q' : '') + '"><div class="fu-topb"><input class="search" type="search" id="fuQh" autocomplete="off" placeholder="' + esc(tt("fuQA")) + '" aria-label="' + esc(tt("fuQA")) + '" value="' + esc(S.ag ? "" : H.q) + '">' +
+        '<div class="fu-chips" id="fuTc" role="group" aria-label="' + esc(tt("fuTl")) + '">' + chipsHtml() + '</div></div>' +
+        '<div class="fu-left" id="fuL2" aria-live="polite">' + (searching() ? searchHtml() : treeHtml()) + '</div><div class="fu-right" id="fuA">' + (S.ag ? agHtml() : '<p class="note">' + esc(tt("fuPick")) + '</p>') + '</div></div>';
+    }
+    function paintL() { var l = el.querySelector("#fuL2"); if (!l) return; l.innerHTML = searching() ? searchHtml() : treeHtml(); el.querySelector(".fu-duo").classList.toggle("q", searching()); }
+    function paintA() { var a = el.querySelector("#fuA"); if (a && S.ag) a.innerHTML = agHtml(); }
+    function setTema(t) { H.tema = t || "all"; if (H.tema !== "all") H.open = GR.reduce(function (o, g) { o[g] = 1; return o; }, {}); else H.open = { leg: 1 }; H.all = {}; var c = el.querySelector("#fuTc"); if (c) c.innerHTML = chipsHtml(); paintL(); paintA(); }
+    function hitOpen(x) {
+      var alt = function () { if (x.u) window.open(x.u, "_blank", "noopener"); };
+      if (x.oe) { BateySupabase.order(x.oe).then(function (o) { if (o && o.doc) docOpen(o.doc); else alt(); }, alt); return; }
+      if (x.id && R.P[x.id]) { open(x.id, null, false); return; }
+      if (x.doc && typeof docOpen === "function") docOpen(x.doc); else alt();
+    }
+    function homeClick(t) {
+      var b;
+      if ((b = t.closest("[data-fudb]"))) { var k = b.dataset.fudb; if (DBS.indexOf(k) >= 0) go(function () { S.db = k; S.id = null; }); return true; }
+      if ((b = t.closest("[data-fubox]"))) { open(null, null, false, null, b.dataset.fucita || null); return true; }
+      if ((b = t.closest("[data-fuag]"))) { var id = b.dataset.fuag; var sy = b.closest(".fu-tree") && matchMedia("(min-width: 960px)").matches ? el.querySelector(".sen-b").scrollTop : 0; if (S.ag !== id) { go(function () { S.ag = id; }); el.querySelector(".sen-b").scrollTop = sy; } return true; }
+      if ((b = t.closest("[data-fugr]"))) { H.open[b.dataset.fugr] = !H.open[b.dataset.fugr]; paintL(); var n = el.querySelector('[data-fugr="' + b.dataset.fugr + '"]'); if (n) n.focus({ preventScroll: true }); return true; }
+      if ((b = t.closest("[data-fuall]"))) { H.all[b.dataset.fuall] = 1; paintL(); return true; }
+      if ((b = t.closest("[data-futm]"))) { setTema(b.dataset.futm); return true; }
+      if ((b = t.closest("[data-fumr]"))) {
+        var key = b.dataset.fumr, m = +b.dataset.n; H.more[key] = m;
+        if (S.ag) paintA(); else { paintL(); var q = key.slice(2); if (Q[q] && q !== "orden" && q !== "medida" && QS.L[q] && QS.L[q].rows.length < Math.min(m, QS.L[q].n)) fetchL(q, m); }
+        return true;
+      }
+      if ((b = t.closest("[data-fuhit]"))) { hitOpen(HITS[+b.dataset.fuhit]); return true; }
+      return false;
+    }
     function boxHtml() {
       var nd = S.node && orgNodes()[S.node];
       return '<section class="sen-sec"><h2 id="fuT">' + esc(S.cita ? citaTitle() : tt("fuTitle")) + (nd ? ' · ' + esc(oname(nd)) : '') + '</h2><p class="note">' + esc(tt("fuBoxIntro")) + '</p>' +
-        (nd || S.cita ? '' : dbsHtml()) +
         '<div class="sen-f"><input class="search" type="search" id="fuQ" placeholder="' + esc(tt("fuQ")) + '" aria-label="' + esc(tt("fuQ")) + '" value="' + esc(S.q || "") + '"></div>' +
         '<div class="fu-chips" role="group">' + [["all", "fuAll"], ["now", "fuNow"], ["arch", "fuArch"], ["cita", "fuCited"]].map(function (c) { return '<button type="button" class="chip" data-fuf="' + c[0] + '" aria-pressed="' + (S.f === c[0]) + '">' + esc(tt(c[1])) + '</button>'; }).join("") +
         (nd || S.cita ? '<button type="button" class="chip" data-funode="" aria-pressed="false">' + esc(tt("fuAllAg")) + '</button>' : '') + '</div>' +
@@ -274,7 +505,8 @@
       }
       return '<ul class="fu-files">' + p.files.slice(0, lim).map(function (f, i) {
         var u = fileUrl(f), pdf = u && /\.pdf$/i.test(f.storage_path);
-        return '<li data-fui="' + i + '"><b>' + esc(f.file_name || f.original_url.split("/").pop()) + '</b>' + (f.period_end ? ' <small>' + esc(tt("fuHist")) + ': ' + esc(fmtDate(f.period_start || f.period_end)) + (f.period_start && f.period_end && f.period_start !== f.period_end ? tt("rangeTo") + esc(fmtDate(f.period_end)) : '') + '</small>' : '') +
+        var fn = f.file_name || f.original_url.split("/").pop(), first = i === 0 && p.files.length > 1 && (f.period_end || f.copied_at && p.files.some(function (x) { return x.copied_at && x.copied_at.slice(0, 10) < f.copied_at.slice(0, 10); }));
+        return '<li data-fui="' + i + '"' + (first ? ' class="fu-new"' : '') + '>' + (first ? '<em>' + esc(tt(f.period_end ? "fuNewest" : "fuAdded")) + '</em>' : '') + (f.period_end ? '<b>' + esc(fmtDate(f.period_start || f.period_end)) + (f.period_start && f.period_end && f.period_start !== f.period_end ? tt("rangeTo") + esc(fmtDate(f.period_end)) : '') + '</b><small>' + esc(fn) + '</small>' : '<b>' + esc(fn) + '</b>') +
           (f.note && /^Inconsistencia/.test(f.note) ? '<small class="fu-warn">' + esc(f.note) + '</small>' : '') +
           (f.copied_at ? '<small>' + esc(tt("fuCopied", { d: fmtDate(f.copied_at.slice(0, 10)), h: f.sha256.slice(0, 12) })) + '</small>' : '') +
           '<span class="docb">' + (pdf ? '<button type="button" class="btn sm pri" data-fudv="' + i + '">' + esc(tt("fuView")) + '</button>' : '') + (u ? '<a class="btn sm" href="' + esc(u) + '" download="' + esc(f.file_name || f.storage_path.split("/").pop()) + '" target="_blank" rel="noopener">' + esc(tt("fuDl")) + '</a>' : '') + '<a class="btn sm" href="' + esc(f.original_url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></span>' +
@@ -308,7 +540,11 @@
         st.m === "frecuencia" ? tt("fuWhy_frecuencia", { u: perTxt(p, st.u), f: freqTxt(p.frequency) }) : st.m === "al-dia" ? tt("fuWhy_al-dia", { u: perTxt(p, st.u) }) : tt("fuWhy_" + st.m);
       s += '<p class="note">' + esc(why) + '</p>';
       if (S.cite) s += '<ol class="fu-chain fu-cite"><li><span>' + esc(tt("fuStepCite")) + '</span><dl class="hxdl">' + (S.cite.p ? '<dt>' + esc(tt("fuPage")) + '</dt><dd>' + esc(S.cite.p) + '</dd>' : '') + (S.cite.t ? '<dt>' + esc(tt("fuTable")) + '</dt><dd>' + esc(S.cite.t) + '</dd>' : '') + (S.cite.f ? '<dt>' + esc(tt("fuDate")) + '</dt><dd>' + esc(/^\d{4}-\d{2}/.test(S.cite.f) ? fmtDate(S.cite.f) : S.cite.f) + '</dd>' : '') + '</dl></li></ol>';
-      s += '<ol class="fu-chain">';
+      // Primero los documentos (el más reciente arriba); la procedencia va plegada debajo
+      var fh = filesHtml(p);
+      s += '<div class="fu-stf"><h3>' + esc(tt("fuDocs")) + (p.files_on_site ? ' · ' + N(p.files_on_site) : '') + '</h3>' + (!p.filesOk || fh ? fh : '<p class="note">' + esc(tt("fuCopyNone")) + '</p>') +
+        (p.url ? '<p class="docb"><a class="btn sm" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '') + '</div>';
+      s += '<details class="fu-about"' + (p.filesOk && !fh ? ' open' : '') + '><summary>' + esc(tt("fuAbout")) + '</summary><ol class="fu-chain">';
       // 1. Entidad
       s += '<li><span>' + esc(tt("fuStepAg")) + '</span>';
       if (a) {
@@ -329,11 +565,7 @@
         (p.last_upload ? '<dt>' + esc(tt("fuUpl")) + '</dt><dd>' + esc(fmtDate(p.last_upload)) + '</dd>' : '') +
         '<dt>' + esc(tt("fuLaw")) + '</dt><dd>' + (p.law_citation ? (p.law_url ? '<a href="' + esc(p.law_url) + '" target="_blank" rel="noopener">' + esc(p.law_citation) + (p.law_locator ? ', ' + esc(p.law_locator) : '') + ' &#8599;</a>' : esc(p.law_citation)) : '<span class="note">' + esc(tt("fuLawNone")) + '</span>') + '</dd></dl></li>';
       // 3. Archivos
-      s += '<li class="fu-stf"><span>' + esc(tt("fuStepFi")) + '</span><dl class="hxdl"><dt>' + esc(tt("fuFiles")) + '</dt><dd>' + N(p.files_on_site || 0) + (p.formats ? ' <small>(' + esc(p.formats) + ')</small>' : '') + '</dd></dl>';
-      var fh = filesHtml(p);
-      if (!p.filesOk || fh) s += fh;
-      else s += '<p class="note"><b>' + esc(tt("fuCopy")) + ':</b> ' + esc(tt("fuCopyNone")) + '</p>';
-      s += '<p class="docb">' + (p.url ? '<a class="btn sm" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a>' : '') + '</p>';
+      s += '<li><span>' + esc(tt("fuStepFi")) + '</span><dl class="hxdl"><dt>' + esc(tt("fuFiles")) + '</dt><dd>' + N(p.files_on_site || 0) + (p.formats ? ' <small>(' + esc(p.formats) + ')</small>' : '') + '</dd></dl>';
       if (p.external_urls && p.external_urls.length) s += '<p class="note">' + esc(tt("fuExt")) + ': ' + p.external_urls.filter(function (u, i, a) { return a.indexOf(u) === i; }).map(function (u, i, a) { var h = function (x) { return x.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]; }, k = a.filter(function (x) { return h(x) === h(u); }); return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(h(u) + (k.length > 1 ? " (" + (k.indexOf(u) + 1) + ")" : "")) + ' &#8599;</a>'; }).join(" · ") + '</p>';
       s += '</li>';
       // 4. Calendario oficial
@@ -342,17 +574,18 @@
       var fut = p.rel.filter(function (r) { return r.scheduled_on >= t; }), pas = p.rel.filter(function (r) { return r.scheduled_on < t; });
       if (p.rel.length) s += (fut.length ? '<ul class="fu-cal">' + fut.map(calLi).join("") + '</ul>' : '') + (pas.length ? '<details class="fu-late"><summary>' + esc(tt("fuCalPastN", { n: pas.length })) + '</summary><ul class="fu-cal past">' + pas.map(calLi).join("") + '</ul></details>' : '') + (p.rel[p.rel.length - 1].scheduled_on < t ? '<p class="note">' + esc(tt("fuNoCal")) + '</p>' : '') + (p.rel[0].sources ? '<p class="note">' + esc(tt("fuSrc")) + ': ' + srcLine(p.rel[0].sources) + '</p>' : '');
       else s += '<p class="note">' + esc(tt("fuCalNone")) + '</p>';
-      s += '</li></ol>';
+      s += '</li></ol></details>';
       if (p.sources) s += '<p class="note">' + esc(tt("fuSrc")) + ': ' + srcLine(p.sources) + '</p>';
       return '<section class="sen-sec fu-ficha">' + s + '</section>';
     }
     function render() {
       if (!el || !S) return;
       var fp = R && S.id && R.P[S.id];
-      if (fp && !fp.filesOk && !fp.filesP) fp.filesP = BateySupabase.repFiles(fp.id).then(function (f) { fp.files = f; fp.filesOk = true; if (S && S.id === fp.id) render(); }, function () { fp.filesP = null; fp.filesErr = true; if (S && S.id === fp.id) render(); });
+      if (fp && !fp.filesOk && !fp.filesP) fp.filesP = BateySupabase.repFiles(fp.id).then(function (f) { fp.files = ordFiles(f); fp.filesOk = true; if (S && S.id === fp.id) render(); }, function () { fp.filesP = null; fp.filesErr = true; if (S && S.id === fp.id) render(); });
       dbPark();
-      var body = S.db ? dbHtml(S.db) : !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>' + (S.url ? '<p class="docb"><a class="btn sm" href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '')) : boxHtml();
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-fux>&larr; ' + esc(tt("fuBack")) + '</button><p class="eyebrow">' + esc(tt("fuEyebrow")) + '</p></header><div class="sen-b"><div class="sen-in">' + body + '</div></div>';
+      var body = S.db ? dbHtml(S.db) : !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>' + (S.url ? '<p class="docb"><a class="btn sm" href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '')) : S.node || S.cita ? boxHtml() : homeHtml();
+      var hs = history.state, wide = !S.db && !S.id && !S.node && !S.cita;
+      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-fux>&larr; <span>' + esc(hs && hs.fu && hs.b || tt("fuBack")) + '</span></button></header><div class="sen-b"><div class="sen-in' + (wide ? ' fu-wide' : '') + '">' + body + '</div></div>';
       if (S.db) dbMount();
       if (S.hl) { var my = S; setTimeout(function () { if (S === my) hlRun(); }, 30); }
     }
@@ -393,7 +626,12 @@
       var my = S;
       setTimeout(function () { T.forEach(function (t) { t.classList.remove("fu-hl"); }); if (S === my && Date.now() >= my.hlUntil) my.hl = null; }, left);
     }
-    function hashOf() { if (S.db) return "#estructura/fuentes/bd/" + S.db; return "#estructura/fuentes" + (S.id ? "/" + encodeURIComponent(S.id) : "") + (!S.id && S.node ? "?entidad=" + encodeURIComponent(S.node) : !S.id && S.cita ? "?cita=" + encodeURIComponent(S.cita) : ""); }
+    // Dentro de la pantalla: cada paso guarda en el historial el nombre del anterior (lo dice el botón de volver) y su lugar
+    function lbl() { return S.id || S.db || S.cita || S.node ? tt("fuBack") : S.ag ? agName(S.ag) : tt("fuHome"); }
+    function push(b) { try { history.pushState(b ? { fu: 1, b: b } : { fu: 1 }, "", hashOf()); } catch (x) {} }
+    function keepY() { var sb = el && el.querySelector(".sen-b"); if (S && sb) Y[hashOf()] = sb.scrollTop; }
+    function go(fn) { keepY(); var b = lbl(); fn(); S.hl = null; push(b); render(); var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0; }
+    function hashOf() { if (S.db) return "#estructura/fuentes/bd/" + S.db; if (S.ag && !S.id) return "#estructura/fuentes/entidad/" + S.ag; return "#estructura/fuentes" + (S.id ? "/" + encodeURIComponent(S.id) : "") + (!S.id && S.node ? "?entidad=" + encodeURIComponent(S.node) : !S.id && S.cita ? "?cita=" + encodeURIComponent(S.cita) : ""); }
     function ensureEl() {
       if (el) return;
       el = document.createElement("div"); el.className = "sen fu"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "fuT"); el.hidden = true;
@@ -403,8 +641,7 @@
         if (t.closest("[data-fux]")) { close(true); return; }
         // Una entidad en una base de datos (data-regorg) abre su ficha en Estructura (REGL la abre; aquí se cierra el repertorio)
         if (t.closest("[data-regorg]")) { close(false); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} return; }
-        var db = t.closest("[data-fudb]");
-        if (db) { S.db = DBS.indexOf(db.dataset.fudb) >= 0 ? db.dataset.fudb : null; S.hl = null; try { history.pushState({ fu: 1 }, "", hashOf()); } catch (x) {} render(); var sbd = el.querySelector(".sen-b"); if (sbd) sbd.scrollTop = 0; return; }
+        if (homeClick(t)) return;
         var dv = t.closest("[data-fudv]"), fp = S && S.id && R && R.P[S.id];
         if (dv && fp && fp.files) { viewFile(fp, fp.files[+dv.dataset.fudv]); return; }
         var zo = t.closest("[data-zvo]");
@@ -420,28 +657,33 @@
         var m = t.closest("[data-fumore]"); if (m) { S.more[m.dataset.fumore] = (S.more[m.dataset.fumore] || PAGE) + PAGE; var l2 = el.querySelector("#fuL"); if (l2) l2.innerHTML = boxList(); return; }
         var g = t.closest("[data-fuorg]"); if (g) { var id = g.dataset.fuorg; close(false); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} if (typeof openSheet === "function") openSheet(id); }
       });
-      el.addEventListener("input", function (e) { if (e.target.id === "fuQ") { S.q = e.target.value; S.more = {}; var l = el.querySelector("#fuL"); if (l) l.innerHTML = boxList(); } });
+      el.addEventListener("input", function (e) { if (e.target.id === "fuQh") { typed(e.target.value); return; } if (e.target.id === "fuQ") { S.q = e.target.value; S.more = {}; var l = el.querySelector("#fuL"); if (l) l.innerHTML = boxList(); } });
+      el.addEventListener("change", function (e) { if (e.target.id === "fuTs") setTema(e.target.value); });
       el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
     }
     // id = producto (o null para la caja); node = filtra la caja por entidad; cite = {p, t, f} desde una gráfica
     // hl = {ids: [...]} o {url}: lo que se resalta al llegar (ver hlRun)
-    function open(id, node, fromHash, cite, cita, hl, db) {
+    function open(id, node, fromHash, cite, cita, hl, db, ag) {
       ensureEl();
-      var prev = S;
-      S = { db: db || null, id: id || null, node: node || null, cita: cita || null, f: node ? "arch" : "all", q: "", more: {}, cite: cite || null, err: false, hl: hl || (cite || (cita && !id) ? {} : null), url: hl && hl.url || null };
-      if (!fromHash) { try { history.pushState({ fu: 1 }, "", hashOf()); } catch (x) {} }
+      var prev = S, b = null;
+      if (prev && !fromHash) { keepY(); b = lbl(); }
+      S = { ag: ag || null, db: db || null, id: id || null, node: node || null, cita: cita || null, f: node ? "arch" : "all", q: "", more: {}, cite: cite || null, err: false, hl: hl || (cite || (cita && !id) ? {} : null), url: hl && hl.url || null };
+      if (!fromHash) push(b);
       el.hidden = false; document.documentElement.classList.add("sen-lock");
       render();
       var my = S;
-      load().then(function () { if (S === my) render(); }, function () { if (S === my) { my.err = true; render(); } });
-      var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
+      var y = fromHash && prev ? Y[hashOf()] || 0 : 0;
+      load().then(function () { if (S === my) { render(); if (y) el.querySelector(".sen-b").scrollTop = y; } }, function () { if (S === my) { my.err = true; render(); } });
+      var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = y;
       var bk = el.querySelector("[data-fux]"); if (bk && !prev) bk.focus({ preventScroll: true });
       if (!prev) FX.open(el);
       return true;
     }
     function close(user) {
       if (!el || el.hidden) return;
-      FX.close(el);
+      // Un paso atrás dentro de la misma pantalla
+      if (user && history.state && history.state.fu && history.state.b) { history.back(); return; }
+      FX.close(el); H = newH(); Y = {};
       dbPark(); el.hidden = true; el.innerHTML = ""; S = null;
       if (!document.querySelector(".sen:not(.fu):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#estructura\/fuentes/.test(location.hash)) return;
@@ -452,22 +694,26 @@
       var mm = /^#estructura\/fuentes(?:\/([^?]+))?(?:\?(.*))?$/.exec(location.hash);
       if (!mm) { if (S) close(false); return false; }
       var Q = {}; (mm[2] || "").split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) Q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
-      var id = mm[1] ? decodeURIComponent(mm[1]) : null, db = id && /^bd\//.test(id) ? id.slice(3) : null;
-      if (db) { if (DBS.indexOf(db) < 0) db = null; id = null; if (!S || S.db !== db) { if (S) { S.db = db; S.id = null; render(); } else open(null, null, true, null, null, null, db); } return true; }
+      var id = mm[1] ? decodeURIComponent(mm[1]) : null, db = id && /^bd\//.test(id) ? id.slice(3) : null, ag = id && /^entidad\//.test(id) ? id.slice(8) : null;
+      if (ag) { if (!S || S.ag !== ag || S.id || S.db) open(null, null, true, null, null, null, null, ag); return true; }
+      if (db) { if (DBS.indexOf(db) < 0) db = null; id = null; if (!S || S.db !== db) { open(null, null, true, null, null, null, db); } return true; }
       var cite = Q.p || Q.t || Q.f ? { p: Q.p, t: Q.t, f: Q.f } : null;
-      if (!S || S.db || S.id !== id || S.node !== (Q.entidad || null) || S.cita !== (Q.cita || null)) open(id, Q.entidad || null, true, cite, Q.cita || null);
+      if (!S || S.db || S.ag || S.id !== id || S.node !== (Q.entidad || null) || S.cita !== (Q.cita || null)) open(id, Q.entidad || null, true, cite, Q.cita || null);
       return true;
     }
     window.addEventListener("hashchange", fromHash);
-    document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { Object.keys(JDB).forEach(function (k) { JDB[k].api.relabel(); }); render(); document.querySelectorAll(".ofu[data-done]").forEach(function (e) { if (R) e.innerHTML = panelHtml(e.dataset.fu); }); }, 0); });
+    document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { Object.keys(JDB).forEach(function (k) { JDB[k].api.relabel(); }); render(); topBtn(); document.querySelectorAll(".ofu[data-done]").forEach(function (e) { if (R) e.innerHTML = panelHtml(e.dataset.fu); }); }, 0); });
     // Desde la ficha de una entidad (o cualquier enlace «Fuente» de una gráfica: data-fuo="<producto>")
     document.addEventListener("click", function (e) {
       if (!e.target.closest || (el && el.contains(e.target))) return;
       var v = e.target.closest("[data-fuv]"); if (v) { e.preventDefault(); e.stopPropagation(); view(v.dataset.fuv, v); return; }
       var o = e.target.closest("[data-fuo]"), b = e.target.closest("[data-fubox]");
       if (o) { e.preventDefault(); e.stopPropagation(); open(o.dataset.fuo, null, false, o.dataset.fup || o.dataset.fut || o.dataset.fuf ? { p: o.dataset.fup, t: o.dataset.fut, f: o.dataset.fuf } : null, null, { url: o.dataset.fuu || null }); }
-      else if (b) { e.preventDefault(); e.stopPropagation(); open(null, b.dataset.fubox || null, false, null, b.dataset.fucita || null, { ids: (b.dataset.fuhl || "").split(",").filter(Boolean) }); }
+      else if (b) { e.preventDefault(); e.stopPropagation(); open(null, b.dataset.fubox || null, false, null, b.dataset.fucita || null, b.dataset.fucita ? { ids: (b.dataset.fuhl || "").split(",").filter(Boolean) } : null); }
     }, true);
+    // Símbolo de la esquina de arriba, junto al de la cuenta (escogido por el dueño, 29 dic. 2026)
+    function topBtn() { var b = document.getElementById("fuTop"); if (b) { b.setAttribute("aria-label", tt("fuHome")); b.title = tt("fuHome"); } }
+    topBtn();
     // Todos los informes del repertorio (para la búsqueda del encabezado)
     function lista() { return load().then(function (r) { return r.list; }); }
     function openDb(k) { return open(null, null, false, null, null, null, k); }

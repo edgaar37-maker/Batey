@@ -41,8 +41,8 @@
   .bq input { width: 40px; height: 40px; padding: 0; font-size: 16px; color: transparent; cursor: pointer; }
   .bq input::placeholder { color: transparent; }
   .bq > svg { left: 11px; stroke: var(--ink2); }
-  .bq:focus-within, .bq:has(input:not(:placeholder-shown)) { position: absolute; z-index: 5; left: 2px; right: 52px; top: 50%; transform: translateY(-50%); }
+  .bq:focus-within, .bq:has(input:not(:placeholder-shown)) { position: absolute; z-index: 5; left: 2px; right: 96px; top: 50%; transform: translateY(-50%); }
   .bq:focus-within input, .bq:has(input:not(:placeholder-shown)) input { width: 100%; padding: 0 38px; color: var(--ink); cursor: text; }
   .bq:focus-within input::placeholder { color: var(--muted); }
-  .bq-p { right: -50px; width: calc(100vw - 32px); max-height: calc(100dvh - 190px); }
+  .bq-p { right: -94px; width: calc(100vw - 32px); max-height: calc(100dvh - 190px); }
 }

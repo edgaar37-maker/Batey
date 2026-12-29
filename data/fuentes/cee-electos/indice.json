@@ -1,0 +1,135 @@
+{
+ "electos-2020": {
+  "url": "https://www.ceepur.org/Elecciones/docs/CandidatosElectos2020.pdf",
+  "bytes": 4994941,
+  "sha256": "a28a77338206971325dd4845efaae9a006a20090b98e998f9e254723ddf2c7a6"
+ },
+ "electos-2012": {
+  "url": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/LISTADO%20DE%20CANDIDATOS%20ELECTOS%20-OFICIAL.pdf",
+  "bytes": 56488,
+  "sha256": "61ba05d06ffee2fd8881321942ef516eb9f7b11c347369b71ea6650519f36632"
+ },
+ "informe-2016-parte1": {
+  "url": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe%20Estadistico%20EG2016%20-%20Parte1.pdf",
+  "bytes": 18357570,
+  "sha256": "df91e28e1879ef9be28ecf69c8ce755c9d599b605f05f6aa280689347d70a0fd"
+ },
+ "informe-2016-parte2": {
+  "url": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe%20Estadistico%20EG2016%20-%20Parte2.pdf",
+  "bytes": 19771614,
+  "sha256": "d31b57007d4f878753917ccbc61208e1a2a8da1659e095cac743f3641f0576e4"
+ },
+ "web-eventos": {
+  "url": "https://www.ceepur.org/eventoscee/",
+  "bytes": 31374
+ },
+ "web-2016": {
+  "url": "http://elecciones2016.ceepur.org/",
+  "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>"
+ },
+ "web-2012": {
+  "url": "http://168.62.166.179/eg2012/main/homepage.xml",
+  "error": "<urlopen error timed out>"
+ },
+ "web-2008": {
+  "url": "http://168.62.166.179/Informe%20Estadistico/ElecGen2008/index.html",
+  "error": "<urlopen error timed out>"
+ },
+ "web-2004": {
+  "url": "http://168.62.166.179/Informe%20Estadistico/ElecGen2004/index.html",
+  "error": "<urlopen error timed out>"
+ },
+ "web-catano-2026": {
+  "url": "https://catano2026.ceepur.org/Noche_del_Evento_128/index.html",
+  "bytes": 983
+ },
+ "web-catano-2026-datos": {
+  "url": "https://catano2026.ceepur.org/Noche_del_Evento_128/data/ALCALDE_Resumen.xml",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "censo-2020": {
+  "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+  "bytes": 15046858,
+  "sha256": "254c73e4445da95acde815580f22fa8f689f7ababd5868f64e90dd37a02c124b",
+  "municipios": {
+   "Adjuntas": 18020,
+   "Aguada": 38136,
+   "Aguadilla": 55101,
+   "Aguas Buenas": 24223,
+   "Aibonito": 24637,
+   "Añasco": 25596,
+   "Arecibo": 87754,
+   "Arroyo": 15843,
+   "Barceloneta": 22657,
+   "Barranquitas": 28983,
+   "Bayamón": 185187,
+   "Cabo Rojo": 47158,
+   "Caguas": 127244,
+   "Camuy": 32827,
+   "Canóvanas": 42337,
+   "Carolina": 154815,
+   "Cataño": 23155,
+   "Cayey": 41652,
+   "Ceiba": 11307,
+   "Ciales": 16984,
+   "Cidra": 39970,
+   "Coamo": 34668,
+   "Comerío": 18883,
+   "Corozal": 34571,
+   "Culebra": 1792,
+   "Dorado": 35879,
+   "Fajardo": 32124,
+   "Florida": 11692,
+   "Guánica": 13787,
+   "Guayama": 36614,
+   "Guayanilla": 17784,
+   "Guaynabo": 89780,
+   "Gurabo": 40622,
+   "Hatillo": 38486,
+   "Hormigueros": 15654,
+   "Humacao": 50896,
+   "Isabela": 42943,
+   "Jayuya": 14779,
+   "Juana Díaz": 46538,
+   "Juncos": 37012,
+   "Lajas": 23334,
+   "Lares": 28105,
+   "Las Marías": 8874,
+   "Las Piedras": 35180,
+   "Loíza": 23693,
+   "Luquillo": 17781,
+   "Manatí": 39492,
+   "Maricao": 4755,
+   "Maunabo": 10589,
+   "Mayagüez": 73077,
+   "Moca": 37460,
+   "Morovis": 28727,
+   "Naguabo": 23386,
+   "Naranjito": 29241,
+   "Orocovis": 21434,
+   "Patillas": 15985,
+   "Peñuelas": 20399,
+   "Ponce": 137491,
+   "Quebradillas": 23638,
+   "Rincón": 15187,
+   "Río Grande": 47060,
+   "Sabana Grande": 22729,
+   "Salinas": 25789,
+   "San Germán": 31879,
+   "San Juan": 342259,
+   "San Lorenzo": 37693,
+   "San Sebastián": 39345,
+   "Santa Isabel": 20281,
+   "Toa Alta": 66852,
+   "Toa Baja": 75293,
+   "Trujillo Alto": 67740,
+   "Utuado": 28287,
+   "Vega Alta": 35395,
+   "Vega Baja": 54414,
+   "Vieques": 8249,
+   "Villalba": 22093,
+   "Yabucoa": 30426,
+   "Yauco": 34172
+  }
+ }
+}

@@ -1,0 +1,1818 @@
+2   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   3
+
+
+
+
+                                                   Informe             Estadístico
+                                                   Elecciones Generales, 8 de noviembre de 2016
+4   C O M I S I Ó N     E S TATA L                 D E      E L E C C I O N E S                /     E S C R U T I N I O                    G E N E R A L           Y   R E C U E N T O
+
+
+
+
+                                                                                                                         Comisión Estatal de Elecciones de Puerto Rico
+                                                                                                                                                         PO Box 195552
+                                                                                                                                               San Juan, PR 00919-5552
+
+                                                                                                                                      Cuadro Telefónico 787-777-8682
+
+                                                                                                                                                              www.ceepur.org
+
+
+
+
+                      Comisionados Electorales
+
+                      LCDO. GUILLERMO SAN ANTONIO ACHA   PLAN. NORMA E. BURGOS ANDÚJAR   SR. ROBERTO I. APONTE BERRÍOS        DR. JOSÉ F. CÓRDOVA ITURREGUI
+                         COMISIONADO ELECTORAL              COMISIONADA ELECTORAL         COMISIONADO ELECTORAL                COMISIONADO ELECTORAL
+                      PARTIDO POPULAR DEMOCRÁTICO         PARTIDO NUEVO PROGRESISTA       PARTIDO INDEPENDENTISTA           PARTIDO DEL PUEBLO TRABAJADOR
+                                                                                             PUERTORRIQUEÑO
+IN FO R M E    E STA D Í ST I CO   EL ECC I O NES           G E NE RALE S ,                   8    DE       NOVIE MB RE                    DE       201 6                 5i
+
+
+
+
+              Mensaje de la Presidenta
+                                         San Juan de Puerto Rico
+
+
+                                         Saludos
+
+                                         Como Presidenta de la Comisión Estatal de Elecciones, al momento de celebrarse la elección General del martes, 8 de noviembre
+                                         de 2016, valido y hago público el presente Informe Estadístico. Este Informe divulga los resultados oficiales para cada puesto
+                                         electivo, así también presenta gráficas, mapas, información demográfica y otros datos generales e históricos relacionados al
+                                         proceso electoral, antes mencionado. La información que aquí presentamos servirá para que ésta y futuras generaciones puedan
+                                         evaluar los resultados de esta elección en comparación con procesos electorales previos.
+
+                                         Las Elecciones Generales del 2016 marcaron un hito en el proceso eleccionario de Puerto Rico. Esta fue la primera elección
+                                         donde se automatizó el proceso de escrutinio manual. Cuando se evaluen los datos aquí detallados, debe hacerse con la
+                                         conciencia de que el proceso de contar los votos fue mecanizado. La modernización del proceso electoral proveyó de nuevas
+                                         y mejores herramientas a todo Puerto Rico para que tanto el elector, como los medios de comunicación, tuviesen la certeza de
+                                         que el sufragio emitido fue contado en tiempo récord y con garantía de pureza. Aquí no hubo espacio para interpretaciones. El
+                                         concepto de un individuo un voto quedó protegido y la mecanización del proceso electoral fue exitoso y vino para quedarse.
+
+                                         Ese es el legado que dejamos y nos enorgullece grandemente que fue bajo nuestra presidencia que comenzó la transformación
+                                         histórica de la Comisión Estatal de Elecciones. Confío que esta herramienta de trabajo que hoy tiene en sus manos sea de
+                                         utilidad y que por sobretodo continuemos protegiendo uno de los derechos fundamentales de la democracia, el sufragio.
+
+
+
+                                         Liza M. García Vélez
+                                         Presidenta
+                                         Comisión Estatal de Elecciones
+ii 6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /     E S C R U T I N I O          G E N E R A L          Y   R E C U E N T O
+
+                                                                      Contenido                                                           Página
+
+                                                                      Cumplimiento Normativo                                                 iv
+                                                                      Certificación                                                           1
+                                                                      Oficiales de la CEE y de los Partidos Políticos                         2
+                                                                      Insignias Utilizadas en las Elecciones Generales                        4
+                                                                      Modelos de las Papeletas                                                6
+                                                                              Papeleta de muestra Estatal                                     7
+                                                                              Papeleta de muestra Legislativa                                 8
+                                                                              Papeleta de muestra Municipal                                   9
+                                                                              Papeleta de muestra Comisionado Residente Federal              10
+                                                                      Resultados por Papeletas                                               11
+                                                                              Resumen Papeleta Estatal                                       12
+                                                                              Resumen Papeleta Legislativa y Municipal                       13
+                                                                      Candidatos Electos                                                     14
+                                                                              Candidatos Estatales Electos                                   15		
+
+
+
+                                            Índice
+                                                                              CandidatoLegistalitovo Independiente Electo                    15
+                                                                              Candidatos Legislativos Electos                                15
+                                                                              Candidatos Municipales Electos                                 20
+                                                                      Votos para los Partidos Políticos                                      39		
+                                                                              Papeleta Estatal por Distrito Senatorial y Precinto            40
+                                                                              Papeleta Estatal por Distrito Representativo                   44
+                                                                              Papeleta Estatal por Municipio                                 45
+                                                                              Papeleta Legislativa por Distrito Senatorial y Precinto        47
+                                                                              Papeleta Municipal por Distrito Senatorial y Precinto          51
+                                                                              Comparación de Votos por Papeletas                             55
+                                                                      Mapas de Resultados por Partidos Políticos                             59
+                                                                              Resultados para Gobernador por Precintos                       60
+                                                                              Resultados para Gobernador por Municipio                       61
+                                                                              Resultados para Comisionado Residente por Precintos            62
+                                                                              Resultados para Comisionado Residente por Municipio            63
+                                                                              Resultados Senadores por Distrito                              64
+                                                                              Resultados Representantes por Distrito                         65
+                                                                              Resultados de Alcaldes                                         66
+                                                                      Votos para Candidatos a Gobernador                                     68
+                                                                              Distribución Porcentual por Distrito Senatorial                69
+                                                                              Distribución Porcentual por Municipio                          72
+                                                                              Relación de votos íntegros y otros                             74
+     IN FO R M E           E STA D Í ST I CO              EL ECC I O NES                G E NE RALE S ,         8   DE      NOVIE MB RE                DE     201 6               iii
+                                                                                                                                                                                   7
+
+       Votos bajo Insignias de los Partidos Políticos                                               y Precintos de acuerdo a la redistribución electoral del Censo 2010 y
+       en comparación con votos para Gobernador                                 78                  distribución de los electores hábiles para elecciones generales 2016    183
+Votos para Candidatos a Comisionado Residente                                   83                  Perfil de los electores hábiles                                         186
+       Distribución Porcentual de votos                                                             Perfil de los electores que votaron                                     186
+       para Candidatos a Comisionado Residente                                  84                  Perfil de los electores que no votaron                                  186
+       Distribución de votos íntegros y otros                                                       Participación de electores ingresados por determinación del Tribunal    187
+       para Candidatos a Comisionado Residente                                  88           Estadísticas Adicionales                                                       189
+       Votos Bajo insignia de partidos en comparación                                               Distritos Representativos decididos por menos de 500 votos              190
+       con votos para Gobernador                                                 92                 Alcaldías decididas por menos de 500 Votos                              190
+Votos para Candidatos a Legisladores por Distrito                                97                 Distribución de municipios por partido y diferencia de votos            190
+       Candidatos a Representantes por Distrito                                  98                 Municipios cuyo control cambió de partido                               190
+       Candidatos a Senadores por Distrito                                      106                 Distribución de las alcaldías y la población del municipio              191
+Votos para Candidatos a Representantes por Acumulación                          111          Resultados Históricos                                                          193
+       Candidatos a Representante por Acumulación del PPD                       112                 Votos para el candidato a gobernador por partido político
+       Candidatos a Representante por Acumulación del PNP                       116                 y candidatura independiente 1968 al 2016                                194
+       Candidato a Representante por Acumulación del PIP                        120                 Totales del voto para el candidato a gobernador por partido político
+       Candidata a Representante por Acumulación del PPT                        121                 y candidatura independiente 1968 al 2016                                195
+Votos para Candidatos a Senadores por Acumulación                               123                 Porciento del voto para el candidato a gobernador por partido
+       Candidatos a Senador por Acumulación del PPD                             124                 político y candidatura independiente 1968 al 2016                       196
+       Candidatos a Senador por Acumulación del PNP                             128                 Cantidad de Legisladores por partidos electos
+       Candidato a Senador por Acumulación del PIP                              132                 en la Cámara de Representantes                                          197
+       Candidata a Senadora por Acumulación del PPT                             133          Cantidad de Legisladores por partidos electos
+       Candidato Independiente                                                  134                 en el Senado                                                            197
+Votos para Candidatos a Cargos Municipales                                      135                 Resumen de las estadísticas de votos
+       Candidatos a Alcaldes                                                    136                 (Candidaturas, papeletas en blanco, y nulas del 1972 al 2016)           198
+       Candidatos a Legisladores Municipales                                    144                 Tendencia general de los votos para gobernador
+Votados de Más y Votados de Menos                                               165                 por distrito senatorial del 1972 al 2016                                199
+       Votados de Más y Votados de Menos Papeleta Estatal                       166                 Distribución comparativa de votos a gobernador
+       Votados de Más y Votados de Menos Papeleta Legislativa                   168                  por partido y municipio del 2004 al 2016                               203
+       Votados de Más y Votados de Menos Papeleta Municipal                     172          Mapas de los Distritos Senatoriales                                            207
+Participación Electoral                                                         175		               Distrito Senatorial I – San Juan                                        208
+       Gráfica de electores inscritos y participación electoral – 1900 a 2016   176                 Distrito Senatorial II – Bayamón                                        208
+       Gráfica de porcientos de participación electoral – 1900 al 2016          177                 Distrito Senatorial III – Arecibo                                       209
+       Gráfica de participación electoral por edad y sexo en el 2016            178                 Distrito Senatorial IV – Mayagüez                                       209
+       Porcentajes de participación y no participación en el 2016               179                 Distrito Senatorial V – Ponce                                           210
+Datos sobre los Electores                                                       181                 Distrito Senatorial VI – Guayama                                        211
+       Población de Puerto Rico por municipio según el Censo 2010               182                 Distrito Senatorial VII – Humacao                                       211
+       Configuración de los Distritos Senatoriales, Distritos Representativos                       Distrito Senatorial VIII – Carolina                                     212
+8iv   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /     E S C R U T I N I O          G E N E R A L         Y    R E C U E N T O
+
+                                                                         El Informe Estadístico de las Elecciones Generales del 8 de noviembre de 2016,
+                                                                     se publica a tenor con la Carta Normativa Núm. 2011-01 del Instituto de Estadísticas
+                                                                     de Puerto Rico, según las disposiciones de la Ley Núm. 209 del 28 de agosto de 2003,
+                                                                     según enmendada.
+                                                                         1. Datos de inscripción en el inventario de estadísticas de Puerto Rico:
+                                                                     		 a) Agencia: Comisión Estatal de Elecciones (CEE)
+                                                                     		 b) Categoría: Resultados de eventos electorales
+                                                                     		 c) Título: Informe Estadístico - Elecciones Generales de 8 de noviembre de 2016.
+
+                                                                       2. Personas y oficina de contacto:
+                                                                     		 a) Certificado por: Ángel L. Rosa Barrios, Secretario
+                                                                     			 Comisión Estatal de Elecciones
+                                                                     			 P.O. Box 195552
+
+
+
+Cumplimiento Normativo
+                                                                     			 San Juan, P.R. 00919-5552
+                                                                     			
+                                                                     			 550 Ave. Arterial B
+                                                                     			 Hato Rey, P.R. 00919
+
+                                                                     			 Tel. (787) 777-8682; (787) 294-1190
+                                                                     			 Fax: (787) 294-1183
+                                                                     			 secretaria@cee.pr.gov
+
+                                                                     		 b) Preparado por:
+                                                                     			 • Lcdo. César R. Vázquez Díaz, Asesor
+                                                                     					lcdovazquezdiaz@yahoo.com
+                                                                     			 • Manuel Álvarez Rivera (PPD)
+                                                                     					electionspuertorico@yahoo.com
+                                                                     			 • José A. “Tony” González Díaz (PNP)
+                                                                     					tonygonzalez3057@yahoo.com			
+                                                                     			 • Yvonne Rivera Picorelli (PIP)
+                                                                     					yvonne_rivera007@yahoo.com
+     IN FO R M E         E STA D Í ST I CO            EL ECC I O NES             G E NE RALE S ,       8   DE     NOVIE MB RE              DE     201 6              9v
+
+			 • Sr. Iván M. García Ledesma (Oficina de Planificación)                           El informe está disponible en los siguientes formatos y costos:
+					igarcia@cee.pr.gov                                                               			 • Impreso, encuadernado cartulina ($31.50)
+			 • Sr. Arnaldo Alicea (Artista Gráfico)                                            			 • (PDF) “portable document format” grabado en CD ó DVD ($3.25)
+					arnaldoalicea@gmail.com                                                          			 • Portal Web (gratis)
+		 c) Biblioteca Centro de Estudios Electorales                                       		 El costo se puede pagar a través de los siguientes métodos:
+				          centroestudios@cee.pr.gov                                               			 • Efectivo
+                                                                                      			 • Tarjeta de débito (que no tenga logo de VISA o Master Card)
+   3. Fecha de publicación: agosto del 2017                                           			 • Cheque certificado o giro a nombre del;
+                                                                                      				 Secretario de Hacienda de Puerto Rico
+  4. Fechas estimadas de publicación de próximos informes:
+		 Este informe se publicará luego de cada elección general (cada cuatro años)          6. Fuentes de información:
+                                                                                      		 a) Junta Constitucional de Revisión de los Distritos Electorales Senatoriales
+                                                                                      			 y Representativos:
+   5. Medios para obtener copia de este informe:
+                                                                                      			 • Redistribución Electoral de los precintos que componen los distritos
+                                                                                      				 representativos y senatoriales a base del censo del 2010.
+		 a) Portal de Internet:
+                                                                                      			 • Acuerdos de la CEE.
+				www.ceepur.org
+                                                                                      		 b) Comisión Estatal de Elecciones de Puerto Rico
+		 b) Solicitud por correo electrónico:
+                                                                                      			 • Oficina de Planificación de la Comisión Estatal de Elecciones.
+				secretaria@cee.pr.gov
+                                                                                      			 • Distribución de las unidades y los colegios electorales.
+		 c) Llamar a los teléfonos:                                                         			 • Mapas de los distritos senatoriales, los distritos representativos,
+				 (787) 777-8682; (787) 294-1190                                                   				 los precintos electores y los municipios.
+		 d) Solicitud por Fax:                                                              			 • Desglose de los barrios y sectores que componen cada unidad 			
+				(787) 294-1183                                                                    				electoral.
+		 e) Solicitud por correo ordinario a:                                               		 c) United States Census 2010
+				 PO Box 195552                                                                    			 • Población total y población mayor de 18 años por municipio al 			
+				 San Juan, PR 00919-5552                                                          				 momento del censo.
+		 f) Visitar las oficinas de la CEE entre las horas de 8:00 AM y 4:30 PM:            		 d) Registro General Electoral al cierre del lunes, 19 de septiembre de 2016.
+				Secretaría                                                                        			 • Número de electores activados por orden judicial del Tribunal Federal
+				 550 Ave. Arterial B                                                                          para el Distrito de Puerto Rico en el caso Colón Marrero v. García
+				 Hato Rey, PR 00919                                                                           Vélez, Civil Núm. 12-1749 CCC, inactivados anteriormente por no
+                                                                                                  haber votado en las elecciones generales de 2008 y 2012.
+                                                                                      				 * Número de electores hábiles que votaron y que no votaron			
+                                                                                      				 * Perfil de los electores por edad y sexo.
+1vi0     C O M I S I Ó N         E S TATA L            D E     E L E C C I O N E S     /   E S C R U T I N I O             G E N E R A L             Y    R E C U E N T O
+
+			 g) Escrutinio general y recuento luego de la elección:                           8. Datos generales de las Elecciones Generales del martes, 8 de noviembre de 2016.
+				 • Cantidad de votos para los candidatos de partidos políticos a los             		 a)     Total Electores Activos                             2,867,557
+           cargos electivos.                                                         		 b)     Centros de Votación                                     1,441
+				 • Cantidad de votos para los candidatos independientes a los cargos             		 c)     Unidades Electorales                                    1,501
+                                                                                     		 d)     Colegios regulares                                      5,296
+           electivos.
+                                                                                     		 e)     Colegios Añadidos a Mano                                1,462
+				 • Cantidad de votos íntegros y mixtos para los partidos políticos.              		f)      Colegios de Junta Administrativa de Voto Ausente (JAVA) 110
+				 • Cantidad de votos por candidatura, en blanco y nulos.                         		 g)     Precintos		                                               110
+				 • Cantidad de votos de más (overvote)                                           		 h)     Municipios		                                               78
+					 Cantidad de votos de menos (undervote)                                         		 i)     Distritos Senatoriales                                      8
+				 • Cantidad de electores según las depuración de las listas                      		 j)     Distritos Representativos                                  40
+           electorales.
+				 • Por cientos de participación en la elección general, incluidos los
+           electores reactivados por orden judicial.
+
+			 h) Oficina del Secretario de la CEE
+				 • Certificación de los candidatos que resultaron electos.
+				 • Oficiales de la CEE y de los partidos políticos.
+				 • Insignias de los partidos.                                                    		 k) Cantidad de Puestos a Elegir
+				 • Nombres completos y oficiales de los candidatos                               				• Gobernador                                                     1
+                                                                                     				• Comisionado Residente                                          1
+				             (Nota: los nombres en las papeletas pueden ser diferentes por       				 • Senadores de Distrito                                        16
+                 preferencias personales de los candidatos)                          				 • Representantes de Distrito                                   40
+                                                                                     				 • Senadores por Acumulación                                    11
+                                                                                     				 • Representantes por Acumulación                               11
+			 i) Actualización de las listas electorales efectuada en febrero de 2017.
+                                                                                     				• Alcaldes                                                      78
+				 • Perfil de los electorales que votaron y no votaron.                           				 • Legisladores Municipales                                 Depende de la población del Municipio
+                                                                                     		 l) Junta Administrativa Voto Ausente (JAVA)
+			 j) Resultados de elecciones generales anteriores:                                				 • Cantidad de Hospitales                                       68
+				 • Tendencias de votos y por cientos                                             				 • Votos de hospitalizados                                   1,979
+					                                                                                				 • Cantidad de Instituciones penales                            37
+  7. Marco Legal                                                                     				 • Voto de Confinados                                        8,228
+		 Ley Electoral de Puerto Rico                                                      				• Voto Ausente                                               2,410
+                                                                                     				• Voto Adelantado                                            3,978
+		(Ley Núm. 78 de 1 de junio de 2011, según enmendada)
+                                                                                     				• Voto Domicilio                                            10,341
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,     8   DE      NOVIE MB RE                   DE      201 6               1
+
+
+
+
+                                                                                   COMISIÓN ESTATAL DE ELECCIONES
+                                                                                       SAN JUAN, PUERTO RICO
+
+
+
+                                                                                  CERTIFICACIÓN
+
+
+                                  Certificación
+                                                                              Yo, Ángel L. Rosa Barrios, Secretario de la Comisión
+                                                                     Estatal de Elecciones, quien por disposición del Artículo 3.013 de la
+                                                                     LeyElectoral de Puerto Rico, según enmendado, soy el funcionario
+                                                                     autorizado a expedir certificación de carácter institucional por la
+                                                                     presente CERTIFICO que:
+
+                                                                             Este es el Informe Estadístico Oficial de las Elecciones
+                                                                     Generales celebradas en Puerto Rico el 8 de noviembre de 2016 y
+                                                                     que el mismo presenta el contenido de las Actas Certificadas en el
+                                                                     escrutinio general, así como los recuentos llevados a cabo.
+
+                                                                             Para que así conste, firmo y sello la presente en San Juan,
+                                                                     Puerto Rico, a 30 de agosto de 2017.
+
+
+
+
+                                                                                            Ángel L. Rosa Barrios
+                                                                                                 Secretario
+2   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+
+
+      OFICIALES DE LA CEE Y DE LOS PARTIDOS POLÍTICOS
+                  ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+          IN FO R M E         E STA D Í ST I CO             EL ECC I O NES               G E NE RALE S ,                 8       DE       NOVIE MB RE                 DE       201 6                 3
+
+
+
+
+Oficiales de la CEE:                                        Partido Popular Democrático:                                         Partido Independentista Puertorriqueño:
+  •   Liza M. García Vélez, Presidenta                        •   Guillermo San Antonio Acha, Comisionado Electoral                   •   Roberto I. Aponte Berríos, Comisionado Electoral
+  •   Hugo J. Díaz Jordan, Primer Vicepresidente              •   Miguel Ríos Torres, Comisionado Alterno                             •   Edgardo Cordero Marcano, Comisionado Alterno
+  •   María D. Santiago Rodríguez, Segunda Vicepresidenta     •   Nelson Rodríguez Vargas, Supervisor de Piso en el Escrutinio        •   Yvonne Rivera Picorelli, Supervisora de Piso en el Escrutinio
+  •   Carlos Avilés Vázquez, Tercer Vicepresidente            •   Carlos I. Nieves Ortega, Asesor Técnico                             •   Yvonne Rivera Picorelli, Asesora Técnico
+  •   Walter Vélez Martínez, Secretario
+  •   Mariel Torres López, Primera Subsecretaria
+  •   José F. Crespo Lugo, Segundo Subsecretario
+                                                            Partido Nuevo Progresista:                                           Partido del Pueblo Trabajador:
+  •   Leonel Barreto Barreto, Ayudante Ejecutivo
+                                                              •   Norma Burgos Andújar, Comisionada Electoral                         •   José F. Córdova Iturregui, Comisionado Electoral
+  •   Aníbal Zambrana Quiñones, Director de la OSIPE
+                                                              •   Juan Guzmán Escobar, Comisionado Alterno                            •   Nicole Diaz González, Comisionada Alterno
+  •   Nicolás Gautier Vega, Asesor Técnico
+                                                              •   Ramón Bauzá Escobales, Supervisor de Piso en el Escrutinio          •   (No hubo), Supervisor de Piso en el Escrutinio
+                                                              •   Eduardo Nieves Cartagena, Asesor Técnico                            •   Albert Narváez Rodríguez, Asesor Técnico
+4   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+
+
+                       INSIGNIAS DE LOS PARTIDOS POLÍTICOS
+                      ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+IN FO R M E        E STA D Í ST I CO     EL ECC I O NES            G E NE RALE S ,         8   DE      NOVIE MB RE     DE     201 6              5
+
+
+
+
+PARTIDO POPULAR DEMOCRÁTICO            PARTIDO NUEVO PROGRESISTA        PARTIDO INDEPENDENTISTA PUERTORRIQUEÑO   PARTIDO DEL PUEBLO TRABAJADOR
+6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+
+
+                                   PAPELETAS DE MUESTRAS
+                  ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   7
+
+
+
+                            PAP E L E TA DE MU E ST RA E STATAL
+8   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+
+                             PAP E L E TA DE MU E ST RA LE G IS LAT IVA
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   9
+
+
+
+                            PAP E L E TA DE MU E ST RA MU NICIPAL
+1 0   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+
+        PA P EL E TA D E MU E ST R A F E DE R AL PARA CO MIS IO NADO RE S IDE NT E
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   1 1
+
+
+
+
+                           RESULTADOS POR PAPELETAS
+          ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+11 2
+   2   CO
+       C O M         Ó N
+                S II Ó
+           M II S      N   E S
+                           E ST AT
+                               TA TA
+                                   A L
+                                     L     D E
+                                           D E    E L
+                                                  E L E
+                                                      E C
+                                                        CC     O N
+                                                          C II O     S
+                                                                   E S
+                                                                 N E          //   E S C
+                                                                                   E S C R U T
+                                                                                         R U T II N
+                                                                                                  N II O
+                                                                                                       O      G       R A
+                                                                                                                    E R
+                                                                                                                  N E
+                                                                                                                E N
+                                                                                                              G E       A L
+                                                                                                                          L   Y
+                                                                                                                              Y   R E
+                                                                                                                                  R           TO
+                                                                                                                                            N T
+                                                                                                                                          E N
+                                                                                                                                        U E
+                                                                                                                                      C U
+                                                                                                                                    E C         O
+
+
+                                           R E S U ME N PAP E L ETA E STATAL
+
+
+
+
+                               NOTA: Al igual que en la divulgación de resultados del escrutinio de Elecciones
+                               Generales 2016, y de conformidad con la decisión del Tribunal Supremo de Puerto
+                               Rico en el caso de Suárez Cáceres v. Comisión Estatal de Elecciones, 100JTS 2009,
+                               los votos por nominación directa no se tomaron en consideración para determinar los
+                               por cientos obtenidos por los candidatos a puestos electivos.
+I N F O R M EI NE FS O
+                     TARD
+                        M Í ES TEI C
+                                   S O
+                                     T A EDL Í ESCTCI ICOON EESL E
+                                                                 GC  CE
+                                                                   E N I O
+                                                                         RAN LE ES S ,G 8        AO
+                                                                                        E NDEE R N L VE ISE M2 B0 R1 E6 D E   201 6   11 33
+
+
+                        R E S U ME N PA P E L E TA L E G IS LAT IVA Y MU NICIPAL
+
+
+        L E G I S L AT I VA                                                    MU N I CI PA L
+
+
+
+
+                                   NOTA: Al igual que en la divulgación de resultados del escrutinio de Elecciones
+                                   Generales 2016, y de conformidad con la decisión del Tribunal Supremo de Puerto
+                                   Rico en el caso de Suárez Cáceres v. Comisión Estatal de Elecciones, citado, los
+                                   votos por nominación directa no se tomaron en consideración para determinar los
+                                   porcientos obtenidos por los candidatos a puestos electivos.
+1 4   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+
+
+                                       CANDIDATOS ELECTOS
+               ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+      I N F O R M EI NE F
+                        STO AR DMÍ E
+                                   S T EI CS O
+                                             T AEDL ÍESCTC I I CO O
+                                                                  N EES L G
+                                                                          EECN
+                                                                             C EI R
+                                                                                  O AN LEESS , G 8E N
+                                                                                                    DEE R NAOLVEI SE M2B0R1 E6 D E                    201 6   1 5
+
+
+
+
+NOTA (*) : Declarado(s) electo(s) según lo dispuesto por la Sección 7 del Artículo III de la Constitución del Estado Libre Asociado de Puerto Rico,
+          referente a la representación de los partidos de minoría en la Asamblea Legislativa.
+1 6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+I N F O R M EI NE F
+                  STO AR DMÍ E
+                             S T EI CS O
+                                       T AEDL ÍESCTC I I CO O
+                                                            N EES L G
+                                                                    EECN
+                                                                       C EI R
+                                                                            O AN LEESS , G 8E N
+                                                                                              DEE R NAOLVEI SE M2B0R1 E6 D E   201 6   1 7
+1 8   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+I N F O R M EI N
+               EF OARDMÍ E
+                 ST      S T IE CS O
+                                   T AEDL ÍE SC TC II C
+                                                      OON E ES L G
+                                                                 EEC NC EI R
+                                                                           O AN LEESS , G 8E N
+                                                                                             DEE RNAOLVEI SE M2B0R1 E6 D E   201 6   1 9
+2 0   C O M I S I Ó N     E S TATA L                D E   E L E C C I O N E S   /   E S C R U T I N I O     G E N E R A L             Y   R E C U E N T O
+                                                                                                    Continuación Legisladores Aguadilla
+
+                                                                                                    Davis González Pumarejo                  PNP     12,484
+                                                                                                    Edwin Matos Cardona                      PNP     12,478
+                                                                                                    Mirelys Cruz Cortés                      PNP     12,472
+                                                                                                    Ana Nilsa Méndez Barreto                 PNP     12,454
+                                                                                                    Evelyn Hernández Talavera                PNP     12,449
+                                                                                                    Julianna María Aldarondo Vargas          PNP     12,429
+                  Noralys Lamboy López                      PNP       5,595                         Alberto Luis Torres Torres               PNP     12,428
+                  Enrique Puig Colón                        PNP       5,537                         José R. Barradas Mejías                  PNP     12,428
+                  Arcelio González Vélez                    PNP       5,517                         Isabel Gómez Ortiz                       PNP     12,426
+                  Deborah Antongiorgi Santiago              PNP       5,499                         David Morales Feliciano                  PNP     12,369
+                  Verónica López Callejo                    PNP       5,498                         Melvin Barreto Ruiz                      PNP     12,198
+                  Aida Mirta Rivera Irizarry                PNP       5,488
+                  Leonides Torre Avilés                     PNP       5,486                         Milton Morales Pérez                     PPD      6,601
+                  Illis S. Rivera Rodríguez                 PNP       5,466                         Miriam Torres Ramos                      PPD      6,450
+                  Oscar Lionel Orengo Torres                PNP       5,448
+                                                                                                    Eliezer Ríos Santiago                    PIP       673
+                  Javier Lamboy Hernández                   PPD       3,631
+                  Cristina María Santiago Riutort           PPD       3,579
+
+                  Carlos Antonio Sanabria Plaza             PIP         296
+
+
+
+                                                                                                    Kelvin Luis Ortiz Vergara                PNP      6,895
+                                                                                                    Aida M. Urbina Rivas                     PNP      6,857
+                                                                                                    Rafael Medina López                      PNP      6,840
+                                                                                                    María Quiles Torres                      PNP      6,836
+                  Wilbert Nieves Chaparro                   PNP       9,232                         José B. Canino Laporte                   PNP      6,825
+                  Hilda Rosa García                         PNP       9,190                         Aurea E. Rivera Colón                    PNP      6,801
+                  María Del C. Román Santiago               PNP       9,134                         Miguel Resto Mejías                      PNP      6,787
+                  Diana Galloza Ramírez                     PNP       9,102                         Rubén Alfonso Pérez Hernández            PNP      6,785
+                  Berenith Román Valle                      PNP       9,054                         Ángel Luis Merced Rosario                PNP      6,765
+                  Enrique Santiago Chaparro                 PNP       9,017                         José Manuel Sánchez Pérez                PNP      6,735
+                  Wesley Vega López                         PNP       9,017                         Edward Alvarado Rivera                   PNP      6,716
+                  Christian Joel Pérez Cardona              PNP       9,011
+                  Luis A. Negrón Feliciano                  PNP       9,007                         Nayda Rodríguez Hernández                PPD      3,544
+                  Osvaldo Sánchez Galloza                   PNP       9,001                         Rafael Ángel Cardona Carvajal            PPD      3,541
+                  Arcelia Figueroa Varela                   PNP       8,987
+                  Aurelio López Hernández                   PNP       8,920                         Roberto Velázquez Nieves                 PIP      1,023
+                  Gaddiel Feliciano Rivera                  PNP       8,882
+
+                  Miguel A Ruíz Acevedo                     PPD       8,128
+                  Christian Cortés Feliciano                PPD       8,102
+
+                  Héctor E. González Moret                  PIP         766
+                                                                                                    Carmen María Ayala Rosado                PNP      6,658
+                                                                                                    Santos Solivan Rolón                     PNP      6,653
+                                                                                                    Gerardo Zayas Martínez                   PNP      6,643
+                                                                                                    Wilfredo Tristani Rodríguez              PNP      6,626
+                                                                                                    Noel (Caculito) Morales Rivera           PNP      6,621
+                                                                                                    Miguel (Tato) Bisbal                     PNP      6,615
+                                                                                                    Humberto (Berty) Cruz Fuentes            PNP      6,568
+                 Rafael A. Fernández Nadal                 PNP      12,529                          Marta V. González Rodríguez              PNP      6,541
+                 Mirta Sotomayor González                  PNP      12,501                          Edgardo (Egui) Medina Rolón              PNP      6,422
+  I N F O R M EI NE F
+                    STO AR DMÍ E
+                               S T EI CS O
+                                         T AEDL ÍESCTC I I CO O
+                                                              N EES L G
+                                                                      EECN
+                                                                         C EI R
+                                                                              O AN LEESS , G 8E N
+                                                                                                DEE R NAOLVEI SE M2B0R1 E6 D E     201 6           2 1
+Continuación Legisladores Aibonito
+
+                            Carlos R. Colón Miranda              PNP   6,300
+                            Ricardo Rolón Morales                PNP   6,277
+
+                            Tomas (Tommy) Alvarado Colón         PPD   3,754
+                            José A Veguilla Cartagena            PPD   3,604
+
+                            Michelle Martínez Rivera             PIP     552
+                                                                                               Américo Guzmán Caraballo           PPD      4,287
+                                                                                               Manuel Ortiz Cruz                  PPD      4,271
+                                                                                               José A. Bilbraut Montañez (Aeto)   PPD      4,266
+                                                                                               José Cheo Cora                     PPD      4,261
+                                                                                               Norka I. Hernández Quirindongo     PPD      4,257
+                                                                                               Ángel L. Ramos González            PPD      4,247
+                                                                                               Cesar (Panchito) Díaz              PPD      4,235
+                            Waleska Aviles Medina                PPD   6,551                   José A. Díaz Peña                  PPD      4,234
+                            Reinaldo Irizarry Ruiz               PPD   6,547                   Víctor Juan (Tito) Bilbraut Cora   PPD      4,192
+                            Maridan Hernández Lamberty           PPD   6,479
+                            Gerardo (Gery) Vega                  PPD   6,476                   Eduardo (Edwin) Sánchez            PNP      3,664
+                            Pedro Nieves Sánchez                 PPD   6,475                   Armando Sánchez Nazario            PNP      3,631
+                            Wilson Ramos Rodríguez               PPD   6,465
+                            Pablo Israel Guash Vega              PPD   6,448                   Verónica Cora                      PIP       291
+                            María A. Ortiz Sánchez               PPD   6,441
+                            Milagros Vélez Alvarez               PPD   6,432
+                            Americo Sánchez                      PPD   6,424
+                            Elsa N Pérez Román                   PPD   6,367
+
+                            David (Kimby) Cruz                   PNP   5,848
+                            Francisco Ruiz (Jr. Pistola)         PNP   5,846
+
+                            Daizabeth M. Fred García             PIP     344
+
+
+
+
+                                                                                               Néstor Vargas Feliciano            PPD      5,759
+                            Cynthia Marie Garrastegui Martínez   PNP   23,134                  Joséline Rivera Rosario            PPD      5,759
+                            David Azzaro González                PNP   22,993                  Amadis Cruz (Sin Impedimentos)     PPD      5,706
+                            Brenda Pérez Soto                    PNP   22,974                  Baltazar Sánchez Serrano           PPD      5,701
+                            Héctor ‘Gaby’ González López         PNP   22,952                  Felix Hiram Ramírez Torres         PPD      5,700
+                            Sol Amparo Rivera López              PNP   22,929                  Milagros Batista Cordero           PPD      5,698
+                            Jorge M. Jiménez Martínez            PNP   22,916                  María Miranda                      PPD      5,664
+                            Wilson Benito Marrero Pérez          PNP   22,888                  Felix (Popo) Vargas                PPD      5,664
+                            Héctor Martínez Centeno              PNP   22,868                  Miguel (Papoli) Ramos              PPD      5,655
+                            Elsyres Santiago López               PNP   22,851                  Raúl Javier Rodríguez Vidal        PPD      5,614
+                            Wilfredo Ríos Rosario                PNP   22,849                  Emma Cancel Marquéz                PPD      5,442
+                            Edgar Ortiz Ahorrio                  PNP   22,794
+                            Carmelo Suárez Rivera                PNP   22,736                  Luis Felipe Cabrera Cancel         PNP      4,578
+                            Tamara Ivette Silva Llanera          PNP   22,563                  Juan Portalatín Rosario            PNP      4,465
+                            Orlando J. Colón Soto                PPD    9,354                  Adalberto Luis Rodríguez Galarza   PIP       269
+                            María González Colón                 PPD    9,342
+
+                            Apolinar Cintrón Pérez               PIP    1,347
+2 2   C O M I S I Ó N     E S TATA L                 D E   E L E C C I O N E S   /   E S C R U T I N I O     G E N E R A L                   Y   R E C U E N T O
+
+
+
+
+                                                                                                     Evelyn Alicea González                         PPD      9,032
+                  María I. Torres González                   PNP       7,851                         Wilmer Morales Aymat                           PPD      8,922
+                  Jacinto Santos Colón                       PNP       7,837                         Josue Fas Ramírez                              PPD      8,907
+                  Juan Carlos Torres Cintrón                 PNP       7,833                         Roberto Franqui Palermo                        PPD      8,872
+                  José Martín González Santos                PNP       7,812
+                  Alberto Luis Rosario Rivera                PNP       7,806                         Ermes Morales Matos                            PPD      8,858
+                  Jovita Flores Palos                        PNP       7,800                         Efraín (Frau) Negrón Cruz                      PPD      8,799
+                  Miguel Ángel Santini Colón                 PNP       7,800                         Damaris Toro Maldonado                         PPD      8,774
+                  José L. Alvarado Arroyo                    PNP       7,799                         Grelaine Rodríguez Feliciano                   PPD      8,769
+                  Rafael Rodríguez Santiago                  PNP       7,799                         Monserrate (Chispa) Aponte Ramírez             PPD      8,767
+                  Valeria Marie González Oliveras            PNP       7,798                         Gil G. Jusino Mendez                           PPD      8,765
+                  Viviana López Martínez                     PNP       7,735                         Kebin Andres Maldonado Martiz                  PPD      8,742
+                                                                                                     Alex G. Piñeiro Andujar                        PPD      8,740
+                  Kelvin Martín Meléndez Cruz                PPD       4,958
+                                                                                                     Heriberto José Vargas Zapata                   PPD      8,696
+                  Héctor Luis Santiago Torres                PPD       4,954
+
+                  Arnaldo Berríos López                      PIP        429                          Agustin Silva Montalvo                         PNP      7,753
+                                                                                                     María M. González Bracero                      PNP      7,673
+
+                                                                                                     Jaime Creitoff Vargas                          PIP      1,127
+
+
+
+
+                                                                                                     José Ramón Torres Torres                       PPD     31,901
+                                                                                                     Sylvia Rodríguez De Corrujo                    PPD     31,702
+                  Magaly Rivera Rivera                       PNP      48,325                         Vilma S. Muñoz Díaz                            PPD     31,548
+                  Ángel D. Figueroa Cruz                     PNP      48,150                         Rafael A. Carballo Collazo                     PPD     31,341
+                  Ángel Jesús Vélez Vargas                   PNP      47,936
+                  Ana I. Colón Rivera                        PNP      47,903                         Víctoria Cintron De Azize                      PPD     31,323
+                  Manuel J. Camacho Córdova                  PNP      47,850                         Alberto R. Costa BerRíos                       PPD     31,240
+                  Lilybeth Martínez Cosme                    PNP      47,833                         Felix Guzmán Alejandro                         PPD     31,153
+                  Rolando Meléndez Martínez                  PNP      47,818                         Antonio Cruz Gorritz                           PPD     31,123
+                  Magali Nieves Montalvo                     PNP      47,817                         Ismael González Rivera                         PPD     31,107
+                  Carmen J. Ingles Lucret                    PNP      47,801                         Esteban Ramírez Del Valle                      PPD     31,081
+                  José A. Lugo Vega                          PNP      47,727                         Juan (Juaniquillo) Velázquez Villares          PPD     31,055
+                  Elba Pintado Meléndez                      PNP      47,689                         Mario E. Manrique González                     PPD     30,958
+                  Jowen Santos Hilerio                       PNP      47,645
+                                                                                                     Juan Manuel Aguayo Leal                        PPD     30,659
+                  Carlos Yamil Rivera Vázquez                PNP      47,270
+
+                  Juan Ramón (Chiki) Torres Rivera           PPD      20,117                         José Ramón Camino Landron                      PNP     17,068
+                  Erica Cristina Colón Ortega                PPD      19,972                         Evelin Puig Román                              PNP     17,054
+
+                  Annabelle Rivera Santiago                  PIP       3,378                         Jason Luis Domenech Miller                     PIP      2,229
+I N F O R M EI NE F
+                  STO AR DMÍ E
+                             S T EI CS O
+                                       T AEDL ÍESCTC I I CO O
+                                                            N EES L G
+                                                                    EECN
+                                                                       C EI R
+                                                                            O AN LEESS , G 8E N
+                                                                                              DEE R NAOLVEI SE M2B0R1 E6 D E    201 6            2 3
+
+
+
+
+                 Manuel A. Hermina Cajigas         PNP      8,580                            Carmelo Rivera Rivera             PPD      38,080
+                 Gabriel (Gaby) Hernández          PNP      8,566                            María E Rodríguez Rohena          PPD      37,765
+                 Mildred Caceres Ramos             PNP      8,540                            Mirta Andrades Ruiz               PPD      37,758
+                 Tomas Fernando Delgado Irizarry   PNP      8,504                            Ivette Pagán Montalvo             PPD      37,752
+                 Elliot M. Cordero Hernández       PNP      8,498                            Reinaldo L. Castellanos           PPD      37,739
+                 José A. Morell Pérez              PNP      8,490                            Danilo Carmona Castro             PPD      37,679
+                 Antonio { Tony } Román Nieves     PNP      8,485                            Ángel F. Viera                    PPD      37,678
+                 María Jiménez Mendez              PNP      8,471                            Maribel López Vázquez             PPD      37,649
+                 José A. Martínez López            PNP      8,456                            Luis M. Mangual Ocasio            PPD      37,606
+                 Wilson Juan Rosales Concepción    PNP      8,442                            Aníbal Carrión López              PPD      37,561
+                 Pedro Morales Riollano            PNP      8,435                            Aidyn Alers Talavera              PPD      37,408
+                                                                                             José E Rivera Verdejo             PPD      37,360
+                 Juan A. Sonera Méndez             PPD      6,151                            Lissette Rosario Guzmán           PPD      37,009
+                 Melanie Tua González              PPD      6,046
+                                                                                             Milagros López Campos (Milly)     PNP      19,367
+                 Raisa Isabel Barreto Canals       PIP       526                             Héctor Pio Falú                   PNP      19,002
+
+                                                                                             María I. Vargas Cáceres           PIP       2,384
+
+
+
+
+                 Carmen Vargas Maldonado           PNP      7,906
+                 Nydia Pagán Hernández             PNP      7,891
+                 Onel Febo Rivera                  PNP      7,882                            Jorge Malave Santiago             PNP       7,009
+                 Miguel A. Ayala Betancourt        PNP      7,869                            Luis Aponte López                 PNP       6,992
+                 Edna Cardona Ferrer               PNP      7,855                            Mildred M Morales Rosa            PNP       6,974
+                 Alicia Salicrup Rivera            PNP      7,850                            Rafael A Diez De Andino Rivera    PNP       6,958
+                 María Ángela Mulero Pastrana      PNP      7,848                            David Negrón Santos               PNP       6,952
+                 Salvador Benítez Nieves           PNP      7,835                            Delia Fiore Vega                  PNP       6,951
+                 Manuel A. Sanjurjo Carrión        PNP      7,825                            Bermarie Morales Rosa             PNP       6,947
+                 Juan Pizarro Sánchez              PNP      7,825                            Francisco Rivera Sánchez          PNP       6,932
+                 Juan F. Rosa Delgado              PNP      7,797                            Félix Alberto Matías Rodríguez    PNP       6,927
+                 Miguel Ángel Jiménez Carrión      PNP      7,779                            Ruben Medina Cabassa              PNP       6,917
+                 Charles Anthony Pérez Rodríguez   PNP      7,741                            Irma Rivera Aviles                PNP       6,878
+
+                 Roberto Albandoz Calzada          PPD      6,834                            José A. Rosario Rodríguez         PPD       3,765
+                 Lilliam Díaz Carrasquillo         PPD      6,828                            Zaida Inés Sánchez Canino         PPD       3,758
+
+                 Elizabeth Walker Salamán          PIP       592                             Natalia Candelario Velázquez      PIP        342
+2 4   C O M I S I Ó N     E S TATA L               D E   E L E C C I O N E S   /   E S C R U T I N I O     G E N E R A L             Y      R E C U E N T O
+
+
+
+
+                  Lyda Marta Rivera Rivera                 PPD      11,935                         Ramón Enrique Martes Negrón (Monchito)      PNP      5,207
+                  Carmen S Reillo Rivera                   PPD      11,765                         Alexander Burgos Otero                      PNP      5,196
+                  Eva Luz Leon Colón                       PPD      11,724                         Nirma Yari Sánchez Olivo                    PNP      5,169
+                  Awilda Rodríguez Sánchez                 PPD      11,713                         Ángel L. (Alí) Domínguez Cristóbal          PNP      5,150
+                  Fernando Aponte Ramírez                  PPD      11,702                         Ana M. Santiago Rivera                      PNP      5,144
+                  Miguel Torres Colón                      PPD      11,699                         Ángel R. Rivera Stella                      PNP      5,138
+                  Héctor Luis Sánchez Haddock              PPD      11,688                         Irma M. Miranda Pagán                       PNP      5,138
+                  Teodoro Santiago Leon                    PPD      11,651                         Lydia De Jesús Oliveras                     PNP      5,130
+                  Luis A Rivera Torres                     PPD      11,649                         Israel Chevere Marrero                      PNP      5,114
+                  Domingo Meléndez Lozada                  PPD      11,617
+                  Fidel Vázquez Rodríguez                  PPD      11,613                         Juan Ramón Luquis Rivera                    PPD      4,808
+                  Artemio Almeda Cruz                      PPD      11,557                         Edwin A Aviles Vega                         PPD      4,788
+                  José Luis Arocho Rivera                  PPD      11,450
+                                                                                                   Lourdes Raquel La Luz Ayala                 PIP       196
+                  Maribel Ramos Vázquez                    PNP      4,636
+                  Félix Burgos Guzmán                      PNP      4,615
+
+                  Rosalia Rodríguez Mendoza                PIP        977
+
+
+
+
+                                                                                                   Delvis José Pagán Clavijo                   PNP      10,018
+                                                                                                   Aníbal Báez Rivera                          PNP       9,968
+                                                                                                   Ariel Maldonado BerRíos                     PNP       9,965
+                                                                                                   Talía Méndez Hernández                      PNP       9,922
+                  Víctor Martes Soto                       PNP      2,804                          Jannira Colón Cruz                          PNP       9,899
+                  Giselle Cordero Cordero                  PNP      2,785                          Lourdes L. Vázquez Santiago                 PNP       9,890
+                  Joel Felix Peña                          PNP      2,776                          Carmen Iris Montalvan Ruiz                  PNP       9,869
+                  Víctor A. Meléndez Ayala                 PNP      2,761                          Praxedes Pedraza Santiago                   PNP       9,868
+                  Víctor Meléndez Class                    PNP      2,756                          Armando Sánchez González                    PNP       9,848
+                  Francisco Bruno Orellano                 PNP      2,742                          Rafael A. Ramos Nuñez                       PNP       9,830
+                  María De Los A Salgado Serrano           PNP      2,732                          Aníbal Vázquez Carrión                      PNP       9,810
+                  Ignacio Reinosa Laureano                 PNP      2,677                          Héctor M. Cintron Molina                    PNP       9,802
+                  Migdalia Centeno Robles                  PNP      2,671                          Nicolas Y. Ortiz Concepción                 PNP       9,720
+
+                  César Rivera Tiburcio                    PPD      1,717                          Juan Rolon Ortiz                            PPD       5,583
+                  Ángel García Hernández (Unca)            PPD      1,713                          Heyda D. Torres Rivera                      PPD       5,563
+
+                  Idalmis García Corchado                  PIP        151                          Javier Rodríguez Cotto                      PIP       1,069
+I N F O R M EI NE F
+                  STO AR DMÍ E
+                             S T EI CS O
+                                       T AEDL ÍESCTC I I CO O
+                                                            N EES L G
+                                                                    EECN
+                                                                       C EI R
+                                                                            O AN LEESS , G 8E N
+                                                                                              DEE R NAOLVEI SE M2B0R1 E6 D E    201 6           2 5
+
+
+
+
+                  Damaris Figueroa Santiago         PPD      8,588                           José D. Díaz Rivera               PPD      8,590
+                  Luis Ramón Torres Borges          PPD      8,526                           Zaida Mabel Rivera González       PPD      8,585
+                  Carmen L. Colón Padilla           PPD      8,525                           Norma Matos Pérez                 PPD      8,551
+                  Edwin J. Echevarría Ortiz         PPD      8,508                           Noel Ortiz Mediavilla             PPD      8,545
+                  Lourdes L. Arce Jiménez           PPD      8,489                           Héctor Luis González Rivera       PPD      8,530
+                  Francisco Cruz Burgos             PPD      8,483                           José Eugenio Marrero              PPD      8,529
+                  Aitza Loren Martínez Martínez     PPD      8,477                           Sandra J. Fuentes Silva           PPD      8,528
+                  Teresa Santiago Torres            PPD      8,474                           Ileana García Rodríguez           PPD      8,521
+                  Gabriel Franco Marrero            PPD      8,469                           Jorge David Delgado Ortiz         PPD      8,497
+                  Raquel Rodríguez Rivera           PPD      8,464                           Roberto Santos Miranda            PPD      8,467
+                  Carmen J. Kookie Colón Colón      PPD      8,457                           Iris Judith Vázquez Nieves        PPD      8,420
+                  Carlos Aníbal Reyes Rivera        PPD      8,457
+                  Gilberto Luis Rodríguez Padilla   PPD      8,352                           Héctor Reyes                      PNP      7,694
+                                                                                             Rosa (Bruny) Berríos              PNP      7,688
+                  Miguel Dávila                     PNP      6,455
+                  Merlyn Jacet Rivera Zayas         PNP      6,420                           Rosalina Vega Rivera              PIP       421
+
+                  Pedro José Cruz Segarra           PIP       335
+
+
+
+
+                                                                                             Néstor H. González Peña           PPD       575
+                                                                                             José (Toño) Munet                 PPD       565
+                  Rafael A. Rodríguez Santiago      PPD      5,063                           Rubén Vargas Padín                PPD       544
+                  Juan B. Padilla Cosme             PPD      5,039                           Sylvia Vázquez Feliciano          PPD       529
+                  Cynthia B. García Rivera          PPD      5,022
+                  Carmen M. Tañón González          PPD      5,019                           Misael Feliciano Monell           PNP       489
+                  Carlos Eduardo Lugo Rodríguez     PPD      5,014
+                  Mary Carmen Rodríguez Alejandro   PPD      5,011
+                  Juan De Jesús Rosario             PPD      5,009
+                  José A. Rodríguez Otero           PPD      5,004
+                  Elba Emilia Martínez Meléndez     PPD      4,997
+                  Dalila Santana Díaz               PPD      4,994
+                  José Antonio Flores González      PPD      4,939
+
+                  Randy Reyes Pimentel              PNP      4,079
+                  Sol Edwin Berríos Febo            PNP      4,070                           Miguel Ángel Concepción Báez      PPD      7,599
+                                                                                             Ramón Hernández Morales           PPD      7,513
+                  Lisandra Agosto Rodríguez         PIP       191
+2 6      C O M I S I Ó N             E S TATA L                     D E   E L E C C I O N E S   /     E S C R U T I N I O                G E N E R A L                 Y   R E C U E N T O
+
+  Continuación Legisladores Dorado                                                                  Continuación Legisladores Florida
+
+                             Héctor J. López Salgado                        PPD       7,507                                     Miguel Ángel Vega Rivera                     PNP       2,939
+                             Daisy Ríos Isern                               PPD       7,501                                     Ivette Romero Cordero                        PNP       2,916
+                             Milagros Borrero Pacheco                       PPD       7,480                                     Enrique Rodríguez Santiago                   PNP       2,913
+                             Gloria C. Pérez Reyes                          PPD       7,477                                     Manolín Rodríguez Santiago                   PNP       2,906
+                             Carlos Alberto López Román                     PPD       7,460                                     José Juan Ruiz Vázquez                       PNP       2,886
+                             Adrián Edgardo Huertas López                   PPD       7,455
+                             Freyda V. Miranda Ríos                         PPD       7,445                                     Julito Gómez Portalatín                      PPD       2,595
+                             José E. Cartagena Rodríguez                    PPD       7,417                                     Aslin Zamaris Barreto Usino                  PPD       2,540
+                             Joan Manuel Rodríguez Bloise                   PPD       7,331
+                                                                                                                                Luciano Colón Declet                         PIP        241
+                             Noel Matta Rodríguez                           PNP       6,766
+                             Adalberto Maldonado (El Bejuco)                PNP       6,755
+
+                             Elizabeth Martínez Fonalledas                  PIP        627
+
+
+
+                                                                                                                                Carmen M. Vargas Nazario                     PNP       4,882
+                                                                                                                                Anthony Pérez Arce                           PNP       4,876
+                                                                                                                                Walter Rosado Rodríguez                      PNP       4,876
+                                                                                                                                Francisco J Medina Ayala                     PNP       4,874
+                             Luis Eugenio Matta Donatiu                     PNP       7,143                                     Rafael L. Balaguer Santiago                  PNP       4,856
+                             Nilda Vázquez                                  PNP       7,138                                     Sylvia E. López Quiles                       PNP       4,847
+                             María I. (Chavela) Cintrón Rodríguez           PNP       7,109                                     Sandra Berenguer Berrocales                  PNP       4,835
+                             Víctor Torres Santiago                         PNP       7,085                                     Wilfredo Báez Guzmán                         PNP       4,832
+                             Evelyn Carrión Bonano                          PNP       7,080                                     Carlos Martín Del Valle Meléndez             PNP       4,828
+                             Billy Boy Flores Piña                          PNP       7,050
+                             Julio Febo Febo                                PNP       7,046                                     María De Los Ángeles Ortiz Rodríguez         PPD       3,428
+                             Héctor M. Montañez Ramos                       PNP       7,044                                     Martín Vargas (Jr.)                          PPD       3,425
+                             Wilfredo Lugo Fabre                            PNP       7,024
+                             Edgardo Pimentel Vázquez                       PNP       7,002                                     Marta Maribel Claudio Montalvo               PIP        254
+                             Ana Delia Monge Cruz                           PNP       6,910
+
+                             Fabián Velázquez López                         PPD       3,075
+                             William La Santa Morales                       PPD       3,058
+
+                             Ivonne Vanesa Colón Rodríguez                  PIP        494
+
+                                                                                                                                José Daniel González Ramos                   PPD       7,721
+                                                                                                                                Fernando (Nandy) Vives Gual                  PPD       7,712
+                                                                                                                                Jannice S. Pérez Figueroa                    PPD       7,649
+                                                                                                                                Víctor C. Rodríguez Cintrón                  PPD       7,627
+                                                                                                                                Francisca M. (Paquita) Pomales Suárez        PPD       7,586
+                                                                                                                                Enid M. González Rivera                      PPD       7,571
+                             Raúl Nogueras Terrón                           PNP       2,960                                     Carlos M. Enchautegui Rivera                 PPD       7,570
+                             Ángel Nino Cedeño                              PNP       2,955                                     Everida Tirado Santiago                      PPD       7,560
+                             Aryam Limarys Lourido Vidal                    PNP       2,951                                     José E. Martínez Rivera                      PPD       7,545
+                             Blanca Iris Perales Marrero                    PNP       2,943                                     Félix C. Lara Alvarado                       PPD       7,536
+ I N F O R M EI NE F
+                   STO AR DMÍ E
+                              S T EI CS O
+                                        T AEDL ÍESCTC I I CO O
+                                                             N EES L G
+                                                                     EECN
+                                                                        C EI R
+                                                                             O AN LEESS , G 8E N
+                                                                                               DEE R NAOLVEI SE M2B0R1 E6 D E                201 6            2 7
+
+Continuación Legisladores Guayama                                            Continuación Legisladores Guynabo
+                          Carlos Acosta Meléndez              PPD   7,511                               Carlos Juan Alvarez González        PNP      23,288
+                          Félix A. Ortiz Collazo              PPD   7,510                               Roberto Lefranc Fortuño             PNP      23,076
+
+                          Jeffrey Quiñones González           PNP   7,446                               Ángel O’Neill Pérez                 PPD       9,389
+                          Francisco (Paquito) Cintrón Bou     PNP   7,423                               Héctor M Landrau Clemente           PPD       9,371
+                          Samuel Alexis Saldaña Báez          PNP   7,357
+                                                                                                        Alexandra Rodríguez Burgos          PIP       2,128
+                          Jaime Mora Arroyo                   PIP     596
+
+
+
+
+                                                                                                        Linette M. Rodríguez Benítez        PNP      9,425
+                          Lynnette Pagán López                PPD   4,655                               Pedro J. (Peyo) Sánchez             PNP      9,423
+                          Walter Díaz Rivera                  PPD   4,633                               María E. Rodríguez Ortiz            PNP      9,417
+                          Edna E. Figueroa Muñoz              PPD   4,609                               Ramón García Caraballo              PNP      9,388
+                          Asdrubal Pascual Rodríguez          PPD   4,597                               Carlos Rivera Mercado               PNP      9,341
+                          Amaury Segarra Torres               PPD   4,585                               José Manuel Carrasquillo Figueroa   PNP      9,338
+                          Adan Joel Feliciano Padilla         PPD   4,577                               Raquel Martínez Carrillo            PNP      9,326
+                          Pedro A. Blasini González           PPD   4,567                               Víctor Vázquez Cruz                 PNP      9,322
+                          Luis N. Torres Muñiz                PPD   4,555                               John Corales Cabrera                PNP      9,320
+                          Marisol Luciano Correa              PPD   4,548                               Francisco Bezares Torres            PNP      9,296
+                          Nelson Luis Santiago Serrano        PPD   4,506                               José Raúl Castro Benjamín           PNP      9,286
+                          Ronald Orlando Olivieri Pérez       PPD   4,458                               Enrique Guadalupe Riger             PNP      9,280
+                                                                                                        Guillermo Díaz Molina               PNP      9,170
+                          Francisco Quirós Orengo             PNP   4,244
+                          Raúl Rivera Rodríguez               PNP   4,211                               Daisy Pérez Montañez                PPD      5,455
+                                                                                                        Yaridsa Collazo Perdomo             PPD      5,387
+                          Hilda Marrero Alonso                PIP     438
+                                                                                                        María S. Resto Castro               PIP        952
+
+
+
+
+                           Natalia Rosado Lebrón              PNP   23,615
+                           Lilliana Alejandra Vega González   PNP   23,608                              Luis G. Hernández Álvarez           PPD       9,554
+                           Antonio O’Neill Cancel             PNP   23,531                              Pedro L. Ruiz Soto                  PPD       9,531
+                           Carmen Báez Pagán                  PNP   23,524                              Brunilda Soto López                 PPD       9,506
+                           Javier Capestany Figueroa          PNP   23,437                              Javier Arroyo Pagán                 PPD       9,498
+                           Carlos M. Santos Otero             PNP   23,381                              Juan González Rodríguez             PPD       9,483
+                           Miguel Negrón Rivera               PNP   23,380                              Luis A. Colón Toledo                PPD       9,474
+                           Luis A. Rodríguez Díaz             PNP   23,365                              Wilfredo Gerena González            PPD       9,470
+                           Carlos H. Martínez Pérez           PNP   23,355                              Orlando Candelaria Torres           PPD       9,462
+                           Guillermo Urbina Machuca           PNP   23,334                              María (Margarita) Navedo Rivera     PPD       9,446
+                           Luis Carlos Maldonado Padilla      PNP   23,329                              Alberto Santiago Soto               PPD       9,431
+2 8       C O M I S I Ó N               E S TATA L                  D E         E L E C C I O N E S   /     E S C R U T I N I O               G E N E R A L             Y   R E C U E N T O
+
+  Continuación Legisladores Hatillo                                                                       Continuación Legisladores Humacao
+                               Juana Rodríguez Cruz                               PPD       9,417                                   Miguel Rodríguez Vega                      PPD     10,461
+                               Antonio Medina Matias                              PPD       9,284                                   Héctor Elías Sepúlveda Ramos               PPD     10,328
+                               Ángel R. Vales Medina                              PPD       8,435
+                                                                                                                                    Nydia María Vega Cintrón                   PNP      8,330
+                               Alberto J. Torrado Delgado                         PNP       6,173                                   Alejandro Martínez Burgos                  PNP      8,229
+                               José Ramón Nieves Moya                             PNP       6,145
+                                                                                                                                    William Márquez Mulero                     PIP       681
+                               José A. (Freddy Bizcochito) Candelaria Curbelo     PPT       1,155
+
+
+
+
+                                                                                                                                     José A Ponce Abreu                        PPD      10,432
+                                                                                                                                     Brenda Liz Bonilla Irizarry               PPD      10,359
+                               Rosanna Ramos Martell                              PPD       4,399                                    Jaime (Jimmy) Vélez Quiñones              PPD      10,354
+                               Ricardo Maurosa Bonilla                            PPD       4,398                                    Norma Iris Medina Siberio                 PPD      10,341
+                               Israel Peña Mercado                                PPD       4,382                                    Damaris Montalvo Melon                    PPD      10,319
+                               Wilma E. Sánchez Cruz                              PPD       4,366                                    William López Santiago                    PPD      10,293
+                               Ivelisse Duránd Vélez                              PPD       4,348                                    Eduardo José Medina Ramos                 PPD      10,291
+                               Madelyn Bonilla Alicea                             PPD       4,324                                    Juan Eduardo Vega Quiñones                PPD      10,276
+                               Israel Rivera                                      PPD       4,317                                    José Oscar Medina Ramos                   PPD      10,264
+                               Maida Jiménez Rodríguez                            PPD       4,281                                    Javier Arce López                         PPD      10,259
+                               Edward Cancel Rodríguez                            PPD       4,181                                    José R Torres Mena                        PPD      10,252
+                                                                                                                                     Waldemar Crespo Rivera                    PPD      10,250
+                               Primitivo Irizarry Flores                          PNP       2,355                                    Gabriel Enrique Corchado Mendez           PPD      10,129
+                               Nicolás Toro Pérez                                 PNP       2,246
+                                                                                                                                     Julisa A. Corchado Juarbe                 PNP       7,233
+                               Ángel Luis Morot Ramos                             PIP        475                                     Eddie Nelson Tavarez Santiago             PNP       7,107
+
+                                                                                                                                     Pablo Galarza Saavedra                    PIP        521
+
+
+
+
+                               Olga Del Moral Sánchez                             PPD      10,738
+                               Julio César Burgos Gutiérrez                       PPD      10,620
+                               Willie A. Rosario Arroyo                           PPD      10,612                                    Jose Alberto Gonzalez Gilbes              PPD      4,268
+                               Grace Napolitano Matta                             PPD      10,576                                    Carlos Juan Torres Acosta                 PPD      4,184
+                               Daniel Santiago Rojas                              PPD      10,571                                    Francisco (Frankie) Pagan Torres          PPD      4,171
+                               Roberto Díaz Díaz                                  PPD      10,570                                    Francisco G. Aponte Hernandez             PPD      4,165
+                               Zayra Enid Delgado Almódovar                       PPD      10,566                                    Jerry Louis Medina Arroyo                 PPD      4,137
+                               Narciso Javier Rodríguez Velázquez                 PPD      10,536                                    Nitza Magaly Colon Carrion                PPD      4,130
+                               Ángel Gabriel Rodríguez Medina                     PPD      10,521                                    Juan (El Negro) Rivera Soto               PPD      4,126
+                               José Cheo González Hernández                       PPD      10,507                                    Wilfredo Gonzalez Gonzalez                PPD      4,112
+                               Víctor M. Velázquez Casillas                       PPD      10,472                                    Wilfredo Rivera Rossy                     PPD      4,042
+   I N F O R M EI NE F
+                     STO AR DMÍ E
+                                S T EI CS O
+                                          T AEDL ÍESCTC I I CO O
+                                                               N EES L G
+                                                                       EECN
+                                                                          C EI R
+                                                                               O AN LEESS , G 8E N
+                                                                                                 DEE R NAOLVEI SE M2B0R1 E6 D E              201 6            2 9
+
+Continuación Legisladores Jayuya                                              Continuación Legisladores Juncos
+                            Edgardo Rosado Alejandro           PNP   5,570                               Edgardo Rosado Alejandro           PNP      5,570
+                            Joeshua Miguel Rodríguez Berríos   PNP   5,559                               Joeshua Miguel Rodríguez Berríos   PNP      5,559
+
+                            María Luz De Belén Méndez Flores   PIP    504                                María Luz De Belén Méndez Flores   PIP        504
+
+
+
+
+                            Ramón (Ramy) Vega Santiago         PPD   10,254                               Daniel Nelson Montalvo            PPD      5,174
+                            Maribel Cruz Soto                  PPD   10,164                               Marta Valentín Martínez           PPD      5,165
+                            Wilfredo Garriga González          PPD   10,156                               Robin Rivera Nazario              PPD      5,150
+                            Magda T. Colón Correa              PPD   10,155                               Miriam Ayala Valle                PPD      5,136
+                            Homero Ramos García                PPD   10,147                               William Ruiz Vélez                PPD      5,129
+                            Fernando Alvarado Torres           PPD   10,117                               Brunilda Rodríguez Recio          PPD      5,127
+                            Julio C. García González           PPD   10,110                               Miguel A. Rodríguez Báez          PPD      5,116
+                            Teresa Cruz Cruz                   PPD   10,107                               Waldo David Ortiz                 PPD      5,112
+                            Nydia Meléndez Maldonado           PPD   10,094                               Martína (Marta) Perea Zapata      PPD      5,097
+                            Jorge Rodríguez Rodríguez          PPD   10,093                               Linda D. Camacho Morales          PPD      5,064
+                            José A. De La Torre Sánchez        PPD   10,084                               Elaine Henríquez Rivera           PPD      5,041
+                            Alex Torres Luzunaris              PPD   10,030
+                            Altagracia Roche González          PPD    9,965                               Edwin (Nuny) Ruiz Zapata          PNP      4,063
+                                                                                                          Iris Pérez Báez                   PNP      3,997
+                            Isaac Santiago Echevarría          PNP    7,111
+                            María Del Carme Pérez Díaz         PNP    7,044                               Wilson W. Sánchez Casiano         PIP        456
+
+                            Aníbal Díaz Hernández              PIP     695
+
+
+
+
+                                                                                                         Carlos Roberto Pagán Crespo        PNP      7,407
+                                                                                                         Norma Pérez Colón                  PNP      7,390
+                            Ismael Mojica González             PPD    7,949                              María Nieves Pagán                 PNP      7,382
+                            Misael (Maiky) Rivera              PPD    7,934                              Ramón A. Marrero Paoli             PNP      7,370
+                            Yadara Lebrón López                PPD    7,917                              Juan Manuel Mejias Rodríguez       PNP      7,368
+                            Elsie Alejandro Oyola              PPD    7,909                              José Luis Castro López             PNP      7,352
+                                                                                                         Edgar De Jesús Colón Alicea        PNP      7,350
+                            Carlos J. Rodríguez Beltran        PPD    7,904
+                                                                                                         Orlando Romero Exclusa             PNP      7,340
+                            Eli Samuel Morales Morales         PPD    7,903
+                                                                                                         Joel Ramos Paoli                   PNP      7,339
+                            Carlos Luis Milian López           PPD    7,902                              Alfredo Arce González              PNP      7,336
+                            María D. Marquéz Masa              PPD    7,898                              Luz E. Colón Beltrán               PNP       7,301
+                            Emmanuel Mojica Mojica             PPD    7,896
+                            Luz Mercedes Pereira González      PPD    7,877                              Norberto Quiles Vélez              PPD      6,627
+                            José Oscar Reyes Mojica            PPD    7,872                              Maritza Durán Cruz                 PPD      6,584
+                            Juanita Torres Peña                PPD    7,869
+                            Ana H Sánchez Hernández            PPD    7,767                              Rubén Lucena Cruz                  PIP       369
+3 0   C O M I S I Ó N    E S TATA L                D E   E L E C C I O N E S   /   E S C R U T I N I O     G E N E R A L             Y   R E C U E N T O
+
+
+
+
+                                                                                                   Joel A. Osorio Chiclana                  PPD      4,638
+                  Waldemar Guilloty Ramos                  PNP       2,914
+                                                                                                   Luis (Gury) Laureano                     PPD      4,594
+                  Radamés Martínez Barbosa                 PNP       2,911
+                                                                                                   Rafael Rivera Rivera                     PPD      4,589
+                  Vidal Torres Droz                        PNP       2,911
+                                                                                                   Denisse Lanzo Cortijo                    PPD      4,580
+                  Annelie Carlo Rivera                     PNP       2,905
+                                                                                                   Sylmarie Fuentes Faura                   PPD      4,567
+                  Rosa Iris Castro Gracía                  PNP       2,896
+                                                                                                   Betzaida López López                     PPD      4,552
+                  Marcos Dominicci Quiñones                PNP       2,894
+                                                                                                   Irma Delgado Arroyo                      PPD      4,544
+                  Monserrate Valentín Pérez                PNP       2,893
+                                                                                                   Sonia E Pérez Ortega                     PPD      4,528
+                  Roberto Santiago Acevedo                 PNP       2,892
+                                                                                                   Raymond Lorenzo Cruz Hernández           PPD      4,526
+                  José Luis Cuevas Vélez                   PNP       2,874
+                                                                                                   Dwight Colón Fuentes                     PPD      4,515
+                                                                                                   Yolanda Pizarro Quiñones                 PPD      4,487
+                  Otoniel Sánchez                          PPD       2,680
+                  José (Tito) Campos                       PPD       2,675
+                                                                                                   José Gabriel Santos López                PNP      4,355
+                                                                                                   Miguel Alexis Villarán Quiñones          PNP      4,311
+                  Orlando Crespo Hendriecks                PIP        116
+                                                                                                   Cesar Augusto Díaz Osorio                PIP       215
+
+
+
+
+                  Maribel Hernández Hernández              PNP       8,213                         Vicente Díaz Salgado                     PPD      4,038
+                  Joel Díaz Rivera                         PNP       8,151                         Liduvina Feliciano Parrilla              PPD      4,003
+                  Myrna Aponte Alvarez                     PNP       8,147                         Luis A Morales Montañez                  PPD      3,994
+                  Manuel Cay Burgos                        PNP       8,132                         Ana Teresa Nieves Rodríguez              PPD      3,990
+                  Liz Sheila Cruz Rivera                   PNP       8,123                         Ramón S Concepción Rivera                PPD      3,984
+                  Sharon Rodríguez Cruz                    PNP       8,102                         Joaquin González Pérez                   PPD      3,977
+                  Yamille Colón Rivera                     PNP       8,096                         Francisco Pizarro Meléndez               PPD      3,974
+                  Amee Rodríguez Ríos                      PNP       8,057                         Cindy Fernández De Jesús                 PPD      3,969
+                  Luis Márquez Ruíz                        PNP       8,042                         Pedro Reyes Cruz                         PPD      3,967
+                  Raxel Cruz Ramos                         PNP       8,032                         Santos Franco Martínez                   PPD      3,956
+                  Alex Il López Millán                     PNP       7,927                         Roberto Colón Baerga                     PPD      3,860
+
+                  Samuel (Sammy) Del Valle Ortiz           PPD       5,677                         Vicente E. (Gardo) Febo Díaz             PNP      3,168
+                  Hilda M. Gerena Casillas                 PPD       5,651                         Rosa (Rosita) García Cales               PNP      3,091
+
+                  María Del Carmen Cáceres Ortiz           PIP        460                          Vilma Skerrett Laureano                  PIP       291
+I N F O R M EI NE F
+                  STO AR DMÍ E
+                             S T EI CS O
+                                       T AEDL ÍESCTC I I CO O
+                                                            N EES L G
+                                                                    EECN
+                                                                       C EI R
+                                                                            O AN LEESS , G 8E N
+                                                                                              DEE R NAOLVEI SE M2B0R1 E6 D E          201 6            3 1
+
+
+
+
+                  María C. Robles Torres (Mery)    PNP      11,696                           Miguel Ángel (Miguelito) Ortiz Lebrón   PPD       2,873
+                  Ramón (Papo) Rosario             PNP      11,682                           Ramón (Raymond) Pinto González          PPD       2,867
+                  Glorimar Falconi                 PNP      11,631                           Rosanna Rivera Colón                    PPD       2,866
+                  Cándida (Candy) Sánchez          PNP      11,620                           Milagros (Millie) Lebrón Lebrón         PPD       2,857
+                  Jerry Z. Nieves Rosario          PNP      11,594                           Aida (Aidita) Rivera Rosario            PPD       2,850
+                  Juan Alejandro Amador Trinidad   PNP      11,590                           Norma Patrón                            PPD       2,849
+                  Vito Castro                      PNP      11,573                           Joann Figueroa Lafuente                 PPD       2,848
+                  Heriberto López González         PNP      11,563                           Zenaida Velázquez Salinas               PPD       2,840
+                  Israel (Malavé) Malavé           PNP      11,540
+                  Ángel L. Alvarez (Pury)          PNP      11,524                           Ángel Omar Lafuente Amaro               PNP       2,861
+                  Juan Francisco Ramírez Cacho     PNP      11,522                           Rolando León Rivera                     PNP       2,813
+                  Gregorio (Goyo) Dávila           PNP      11,487                           Steven Rodríguez Figueroa               PNP       2,782
+                  Carlos Efraín Rivera Arroyo      PNP      11,260
+                                                                                             Carmen Amaro Morales                    PIP        239
+                  Bienvenido (Beny) Collazo        PPD       3,637
+                  Ramón (Monchito) Armaiz          PPD       3,631
+
+                  Blanca Febles Valentín           PIP        576
+
+
+
+
+                                                                                             Pura Beatriz Vincenty Pagán             PPD      15,920
+                                                                                             Alfredo Irizarry Martell                PPD      15,809
+                                                                                             Jocelyne Mary Rodríguez Negrón          PPD      15,780
+                                                                                             Carmen A. Vega Olivencia                PPD      15,746
+                  Ferdinand Pérez Rodríguez        PNP       1,735                           Francisco Bisbal Ramos                  PPD      15,733
+                  Emanuel Pérez Canchany           PNP       1,721                           Manuel Pérez Sotomayor                  PPD      15,723
+                  Griska Dolores Seda Ruiz         PNP       1,712                           Néstor J. Cortina Alicea                PPD      15,714
+                  Elsie Martínez Lugo              PNP       1,711                           Augusto López Serrano                   PPD      15,713
+                  Maricela Martínez Lugo           PNP       1,711                           Lissette Rodríguez Mateo                PPD      15,699
+                  Sonia Galarza Rivera             PNP       1,706                           Nelson Valle Campos                     PPD      15,699
+                  Gualberto Santana Montañez       PNP       1,706                           Demetrio Madera Ruíz                    PPD      15,685
+                  Luis A. Rosado                   PNP       1,702                           Elsie González                          PPD      15,599
+                  Luz Eneida Vélez García          PNP       1,690                           Lyselle Ramírez Coriano                 PPD      15,308
+
+                  Tirsa Víctoria Enriquez Vega     PPD       1,452                           Israel Forestier Fradera                PNP      10,351
+                  José Antonio Pérez Milán         PPD       1,438                           María Gaud Vélez                        PNP      10,338
+
+                  Melanie Oms Castillo             PIP          33                           René Martínez Morales                   PIP       1,739
+3 2   C O M I S I Ó N     E S TATA L                D E   E L E C C I O N E S   /   E S C R U T I N I O      G E N E R A L                 Y   R E C U E N T O
+
+
+
+
+                  Alvin D. Lugo Soto                        PNP      9,188
+                  Gloria M. Bosques Medina                  PNP      9,169                          Martín Acosta                                PNP       6,527
+                  Miriam Luz Medina Morales                 PNP      9,151                          Ángelica Travieso                            PNP       6,507
+                  Madeline Hernández Villanueva             PNP      9,145                          Lydia Ramos Escudero                         PNP       6,502
+                  Sylvia Santiago Acevedo                   PNP      9,135                          Johanna Pérez Maldonado                      PNP       6,495
+                  Sandra E. Hernández Vera                  PNP      9,131                          Luis A. (Tony) Velázquez                     PNP       6,464
+                  Felix Ariel Hernández Méndez              PNP      9,115                          Zuleika Díaz Reyes (Zully)                   PNP       6,459
+                  Orlando Velázquez Conty                   PNP      9,105                          Carlos (Pirulo) Gómez García                 PNP       6,456
+                  Lorenzo Hernández Morales                 PNP      9,104                          Anabel Nobles Osorio                         PNP       6,442
+                  Etienne Yamil Vega Hernández              PNP      9,086                          Luis Fernando Rosado                         PNP       6,438
+                  Jorge A. Pérez Díaz                       PNP      9,050                          Gilberto Hernández Huertas (Gilbert)         PNP       6,411
+                  Rufino Hernández Vega                     PNP      9,039                          Betzaida Martínez Figueroa (Betty)           PNP       6,343
+                  Gilines Vega Segui                        PNP      8,711
+                                                                                                    Néstor (Nestitor) Méndez Torres              PPD       2,456
+                  David Velázquez Aviles                    PPD      7,508                          Ángel Miguel García Prado                    PPD       2,350
+                  Ivan González Cordero                     PPD      7,324
+                                                                                                    Maríana Del Pilar Quiñones Fuentes           PIP        302
+                  Ángel (Bebo) Ortiz Barreto                PPT       498
+
+
+
+
+                  Migdalia Rivera Maldonado                 PPD      7,084                          José Ángel López                              PNP      8,241
+                  Ada E. Martínez Oliveras                  PPD      7,030                          Jesús M. Rodríguez Rivera                     PNP      8,237
+                  Ariel (Jimmy) Soto Irizarry               PPD      6,999                          Irmary Fuentes Negrón                         PNP      8,221
+                  Eliezer Wichiro Negrón Fontán             PPD      6,991                          Pedro Javier Ortiz Morales                    PNP      8,216
+                  Vanellies Santiago Rivera                 PPD      6,966                          Melvin Cruz Cuadrado                          PNP      8,199
+                  Lubriel Vega Collazo                      PPD      6,963                          Francisco Santiago Pérez                      PNP      8,197
+                  Mónica Maldonado Torres                   PPD      6,960                          Lilly Bell Olivo Rivera                       PNP      8,194
+                  Martín Rosado Sepulveda                   PPD      6,953                          Ángel Javier Pacheco Santiago                 PNP      8,194
+                  Antonia Torres Cabrera                    PPD      6,911                          Ángel Manuel Marrero Calderón                 PNP      8,185
+                  Lizzie Vanessa Morales González           PPD      6,890                          Román Rivera (Guareto)                        PNP      8,175
+                                                                                                    Kelvin Joel Serrano Saez                      PNP      8,120
+                  Widalys Guzmán Rodríguez                  PNP      6,889
+                  Raúl M. Burgos Amezaga                    PNP      6,869                          Miguel Ángel Morales Figueroa                 PPD      6,070
+                  Efrén Marrero Del Rio                     PNP      6,841                          Lenny Marie Oyola Matos                       PPD      6,050
+
+                  Orlando Ramos Meléndez                    PIP       353                           María E. Negrón Santiago                      PIP        488
+I N F O R M EI NE F
+                  STO AR DMÍ E
+                             S T EI CS O
+                                       T AEDL ÍESCTC I I CO O
+                                                            N EES L G
+                                                                    EECN
+                                                                       C EI R
+                                                                            O AN LEESS , G 8E N
+                                                                                              DEE R NAOLVEI SE M2B0R1 E6 D E         201 6            3 3
+
+
+
+
+                  Irmarie Padilla Hernández        PNP      7,153                            Richard Santos Caliz                   PPD      4,938
+                  Shayra Rosario Rodríguez         PNP      7,149                            Ovidio Quiñones Torres                 PPD      4,845
+                  Antonio G. Meléndez Vargas       PNP      7,143                            Geraline M. García Pietri              PPD      4,835
+                  Alberto Hernández Rojas          PNP      7,142                            Bienvenido Ramos Ramos                 PPD      4,807
+                  Luis José Jiménez Torres         PNP      7,142                            José Antonio Feliciano Rodríguez       PPD      4,788
+                  Cristian G. Maldonado González   PNP      7,133                            José Elid Segarra Maldonado            PPD      4,780
+                  Ricardo Ocasio Rivera            PNP      7,132                            Miguel A. Sepulveda Echevarría         PPD      4,768
+                  Francisco Alvarado Hernández     PNP      7,129                            Tanya Marie DeJesús                    PPD      4,765
+                  Jesús M. Martínez Hernández      PNP      7,128                            José A. Santos Rodríguez               PPD      4,738
+                  Rubén N. Ortiz Ortiz             PNP      7,124                            Héctor L. Matos Negrón                 PPD      4,716
+                  Carlos J. Meléndez Zayas         PNP      7,096                            José I. Pérez Pérez                    PPD      4,601
+
+                  Leslie Ramos Rodríguez           PPD      5,088                            Joséan González Febres                 PNP      4,337
+                  Sendic O. Torres Meléndez        PPD      5,086                            Amnerys D. Alvarado Pacheco            PNP      4,121
+
+                  Dalma Cartagena Colón            PIP        342                            Lucas S. Cruz Ocasio                   PIP        680
+
+
+
+
+                                                                                             Vanessa Torres Torres                  PNP      26,561
+                                                                                             Antonio Quilichini Teissonniere        PNP      26,522
+                                                                                             Lucía De Los Ángeles Velázquez Pagán   PNP      26,505
+                                                                                             Víctor S. Reyes Cabeza                 PNP      26,473
+                  Hiram Bernier Defendini          PPD      4,551                            Rafael Mateu Cintrón                   PNP      26,462
+                  José Antonio Tirado Neris        PPD      4,550                            Gloryvee Berenguer García              PNP      26,449
+                  José (Chepo) Rivera              PPD      4,515                            Gaddiel Morales Olivera                PNP      26,258
+                  Ángeles Solis Soto               PPD      4,505                            Jorge L. Bayona Negrón                 PNP      26,197
+                  José Rene Pagán Morales          PPD      4,496                            Erasto Rodríguez Martínez              PNP      26,165
+                  Nydia Rodríguez Rivera           PPD      4,459                            Norberto Rodríguez Alicea              PNP      26,161
+                  Valeriano Rivera Lebrón          PPD      4,428                            Heriberto Vega Rivera                  PNP      26,129
+                  Adalberto Jr López               PPD      4,428                            Felix Juan Maldonado Rodríguez         PNP      26,070
+                  Miguel Ángel Rodríguez Rivera    PPD      4,342                            Emmanuel Gerard Piñeiro Castro         PNP      25,774
+
+                  Iris Margari Cabán Rodríguez     PNP      3,671                            Luis M. Irizarry Pabon                 PPD      22,426
+                  César Joaquin Santiago Ortiz     PNP      3,663                            María E. (Cuchita) Vicens              PPD      22,030
+
+                  Sergio Westerband Semidey        PIP        315                            Justiniano Díaz Maldonado              PIP       2,829
+3 4   C O M I S I Ó N     E S TATA L                D E   E L E C C I O N E S   /   E S C R U T I N I O      G E N E R A L             Y   R E C U E N T O
+
+
+
+
+                  Luz Molinari García                       PPD       6,068                         Lydia A. Cordero García                   PPD      8,410
+                  Primitivo Vera Valle                      PPD       6,067                         Minerva Ortiz Figueroa                    PPD      8,405
+                  Olga Nieves Hernández                     PPD       6,067                         Carmen D. Carattini Diana                 PPD      8,404
+                  Sergio Nieves Valle                       PPD       6,059                         Yamir Pérez Pizarro                       PPD      8,400
+                  Héctor Luis Rojas Cuevas                  PPD       6,040                         Pablo Asencio Trinidad                    PPD      8,400
+                  Migdalia Mercado Sánchez                  PPD       5,996                         Ana M. Millan Pérez                       PPD      8,392
+                  María E Mercado Tañón                     PPD       5,990                         Héctor M Ortiz Cruz                       PPD      8,378
+                  José A Juan Guzmán                        PPD       5,979                         Carlos E. Ortiz Flores                    PPD      8,360
+                  Víctor Pérez Cabrera                      PPD       5,968                         Ruth Ruthie Figueroa Camacho              PPD      8,349
+                  Alejandro Vera Cruz                       PPD       5,951                         Luz Virginia García Cruz                  PPD      8,314
+                  Geovanni Pérez Pérez                      PPD       5,841                         Manuel Cruz Rivera                        PPD      8,302
+                                                                                                    María Ivette Rodríguez Cotto              PPD      8,281
+                  Haydee Lasalle López                      PNP       5,171                         Juan Emilio Gutiérrez Caraballo           PPD      8,215
+                  Maximino (Auta) Vera Valle                PNP       5,168
+                                                                                                    Eilleen Ramos Rivera                      PNP      7,401
+                  Héctor Vélez De Jesús                     PIP        482                          Mayra Del Rosar Pérez Bulerín             PNP      7,379
+
+                                                                                                    Cecilio Walker Rivera                     PIP       675
+
+
+
+
+                                                                                                    Marcos Gilberto Valentín Flores           PPD      6,023
+                                                                                                    Grisel Montalvo Montalvo                  PPD      5,828
+                  María E. Vargas Vargas                    PPD       3,606                         Aníbal Calixto Carrera Torres             PPD      5,823
+                  Daisy González Saltares                   PPD       3,568                         Carmen C. Negrón García                   PPD      5,823
+                  Raúl Feliciano Muñoz                      PPD       3,554                         Héctor Rivera Cordero                     PPD      5,797
+                  Héctor Vega Amaez                         PPD       3,553                         Luis Antonio Vélez Montalvo               PPD      5,789
+                  Encarnación Bonet De Jesús                PPD       3,547                         Miguel A. Guzmán Figueroa                 PPD      5,777
+                  William Perea Ruiz                        PPD       3,533                         Fabián Arce Vega                          PPD      5,765
+                  Juan Ruiz Soto                            PPD       3,532                         Iris Gloria Ortiz Torres                  PPD      5,756
+                  Nelson Rivera Ruiz                        PPD       3,524                         Juan R. Santiago Ortiz                    PPD      5,740
+                  Julio César Ramos Acevedo                 PPD       3,481                         Wilfrido Bonilla Ruiz                     PPD      5,677
+
+                  Roberto (Jr.) Feliciano Lorenzo           PNP       2,617                         Omayra Milagros Martínez Vázquez          PNP      4,347
+                  Wanda I. Colón Caro                       PNP       2,595                         Diana Irizarry Negrón                     PNP      4,344
+
+                  Omar Bonet Tirado                         PIP        223                          Grisel Cruz López                         PIP        489
+I N F O R M EI NE F
+                  STO AR DMÍ E
+                             S T EI CS O
+                                       T AEDL ÍESCTC I I CO O
+                                                            N EES L G
+                                                                    EECN
+                                                                       C EI R
+                                                                            O AN LEESS , G 8E N
+                                                                                              DEE R NAOLVEI SE M2B0R1 E6 D E              201 6            3 5
+
+
+
+
+                                                                                             Marco Rigau                                 PPD      62,956
+                  Jacqueline Vázquez Suarez       PPD        6,485
+                                                                                             Tamara Sosa Pascual                         PPD      62,052
+                  Roberto Quiñones Rivera         PPD        6,413
+                                                                                             Aixa María Morell Perelló                   PPD      61,924
+                  Elvin E. Negrón Rodríguez       PPD        6,413
+                                                                                             Claribel Martínez Marmolejos                PPD      61,808
+                  Lisandra Alvarado López         PPD        6,410
+                                                                                             José Enrique Rosario                        PPD      61,615
+                  Edgar Antonio González Moreno   PPD        6,402
+                                                                                             Carlos Enmanuel Ávila Pacheco               PPD      61,546
+                  José Joe Vázquez Alvarado       PPD        6,385
+                                                                                             Ángel Ortiz Guzmán                          PPD      61,463
+                  Lesvia Rivera Ofray             PPD        6,373
+                                                                                             Jimmy Daniel Zorrilla Mercado               PPD      61,329
+                  Mildred Correa Padilla          PPD        6,372
+                                                                                             Aníbal Rodríguez Santos                     PPD      61,279
+                  Juan M. Mangual Guerrido        PPD        6,366
+                                                                                             José Gerardo Maeso González                 PPD      60,974
+                  Norin Dalia Martínez Padilla    PPD        6,322
+                                                                                             Hiram Javier Díaz Belardo                   PPD      60,906
+                  Evelyn Alvarado Merced          PPD        6,313
+                                                                                             Antonia (Toñita) Pons                       PPD      60,798
+                                                                                             Rolance Gerard Chavier Roper                PPD      60,763
+                  Juan Carlos Rodríguez Ortiz     PNP        4,183
+                                                                                             Ángel Casto Pérez Vega                      PPD      60,687
+                  Carlos Colón                    PNP        4,176
+                                                                                             Ada Clemente González                       PNP      60,317
+                  Litzy Alvarado Antonetty        PIP         460
+                                                                                             Camille Andrea García Villafañe             PNP      60,291
+
+                                                                                             Ana María Álvarez Rodríguez                 PIP       8,881
+
+
+
+
+                                                                                             José Hill Román Abreu                       PPD       9,186
+                                                                                             Víctor M. Bonilla Sánchez                   PPD       9,171
+                  Luis E. Mora Antongiorgi        PPD        6,876                           Nancy Velázquez Arroyo                      PPD       9,139
+                  Alcides Ramos Vélez             PPD        6,835                           David Claudio De Jesús                      PPD       9,117
+                  Víctoria Acevedo Rivera         PPD        6,721                           María Del C. (Marihita) Figueroa Carballo   PPD       9,104
+                  Lizbeth Colón Díaz              PPD        6,715                           Anid Del Valle Capeles                      PPD       9,086
+                  Rafael Jiménez Ojeda            PPD        6,714                           Carmen García Cuevas                        PPD       9,083
+                  Iraida Quiñones Gandulla        PPD        6,707                           Nuria Milagros Gómez Machin                 PPD       9,083
+                  Israel Justiniano Torres        PPD        6,706                           Erick J. Vázquez González                   PPD       9,082
+                  Petra Pérez Rodríguez           PPD        6,696                           Ivelis Sánchez Fernández                    PPD       9,056
+                  María Del C. Rivera Almodovar   PPD        6,677                           Bárbara Lina Santiago Muñoz                 PPD       9,051
+                  Fredy Sánchez Saez              PPD        6,668                           Yoban Figueroa Santa                        PPD       9,035
+                  Isalí (Sally) Torres Martínez   PPD        6,547                           Margarita R. Alvarado Iglesias              PPD       8,859
+
+                  Hernán Horta Cruz               PNP        5,613                           Jaime Alverio Ramos                         PNP       7,342
+                  Adalberto Villa Flores          PNP        5,612                           Judith Delgado Colón                        PNP       7,259
+
+                  Julia Rita Rodríguez Sánchez    PIP         780                            Carlos M. Rosado Dávila                     PIP         561
+3 6   C O M I S I Ó N     E S TATA L                 D E   E L E C C I O N E S   /   E S C R U T I N I O      G E N E R A L          Y   R E C U E N T O
+
+
+
+
+                  Norma Iris Serrano Serrano                 PNP      10,649                         Samuel Medina Pérez                   PPD      12,344
+                  Gladys A. Peña Ríos                        PNP      10,643                         Marieli Ferrao Ayala                  PPD      12,282
+                  Isabel (Isabelita) Carril                  PNP      10,607                         Harry González González               PPD      12,262
+                  Iván Román Quiles                          PNP      10,583                         Eddie Ortiz Guzmán                    PPD      12,230
+                  Evelyn Rosa Lugo                           PNP      10,569                         Alberto Arroyo Andino                 PPD      12,186
+                  Carlos Alberto Chaparro Avilés             PNP      10,533                         Juan B. Pérez Acevedo                 PPD      12,179
+                  Benjamín Ramos Román                       PNP      10,532                         Juan R. Mojica Andino                 PPD      12,179
+                  Camilo Ortiz Maldonado                     PNP      10,530                         Vicenta Mojica Morales                PPD      12,178
+                  Jean Carlos Rivera Álvarez                 PNP      10,516                         Luis Alfredo Colón Morales            PPD      12,134
+                  Moisés Cancel Soto                         PNP      10,512                         Israel Cordero Molina                 PPD      12,127
+                  Rafael Omar Cruz Acevedo                   PNP      10,474                         Julio C. Rodríguez Malave             PPD      12,114
+                  Brian Alberto González Tomassini           PNP      10,437                         Eduviges Rivera Acevedo               PPD      12,102
+                  José Iván Viruet Ramos                     PNP      10,212                         Orlando Bezares Díaz                  PPD      12,001
+
+                  Héctor Ivan Díaz Sánchez                   PPD       5,744                         Angie Sánchez Almonte                 PNP      11,733
+                  Amador González Pérez                      PPD       5,741                         José E. “Piro” Rivera Vázquez         PNP      11,693
+
+                  Saraí Vázquez Durán                        PPT        759                          Zorimar Otero Santiago                PIP       1,046
+
+
+
+
+                                                                                                     Luis F. Negrón Meléndez                PNP     18,875
+                                                                                                     Holvin Enrique Avilés Carmona          PNP     18,716
+                  Moisés Marrero Reyes                       PNP       4,454                         Myrna I. Carlo Padilla                 PNP     18,687
+                  Carlos J. Pérez García                     PNP       4,407                         Dicky Colón González                   PNP     18,683
+                  Nilda I. Tejero Ortiz                      PNP       4,406                         Nery Landrua Rivas                     PNP     18,679
+                  Zulma Velázquez Bones                      PNP       4,405                         James Ramos Santiago                   PNP     18,644
+                  Marcelino Burgos Salamo                    PNP       4,404                         Javier Omar Escalera Flores            PNP     18,628
+                  Pedro Juan Rodríguez Rosado                PNP       4,369                         Bárbara Judith Carmona Rivera          PNP     18,579
+                  José Ángel Colón García                    PNP       4,368                         Nereida Rivera Ruiz                    PNP     18,575
+                  Eudes K. De Jesús Colón                    PNP       4,334                         Luis Felipe Román Marín                PNP     18,481
+                  Hugo Guzmán                                PNP       4,329                         Yaritza Santos Rivera                  PNP     18,382
+                  José Antonio Rosario Bones                 PNP       4,328                         Rubén Hiram Rodríguez Arroyo           PNP     18,374
+                                                                                                     Elliott Carmona González               PNP     18,342
+                  Justo (Justito) Torres                     PPD       4,222
+                  Richard Machado León                       PPD       4,027                         Ernesto J. Centeno Lozada              PPD      8,118
+                  Leichelie Guzmán Reyes                     PPD       3,990                         Carmen A Sánchez Ramos                 PPD      8,031
+
+                  Reina Ivette De Jesús De Jesús             PIP        247                          Nylmarie Santiago Salgado              PIP      1,606
+I N F O R M EI NE F
+                  STO AR DMÍ E
+                             S T EI CS O
+                                       T AEDL ÍESCTC I I CO O
+                                                            N EES L G
+                                                                    EECN
+                                                                       C EI R
+                                                                            O AN LEESS , G 8E N
+                                                                                              DEE R NAOLVEI SE M2B0R1 E6 D E       201 6            3 7
+
+
+
+
+                  María De L Zayas Aleman            PPD    14,983                           Carlos M. Malavé Irizarry            PNP      6,723
+                  Marta Ivette Sosa Maldonado        PPD    14,662                           Agnes Santana                        PNP      6,712
+                  Alejandrina Burgos Hernández       PPD    14,628                           Carlos (Negrito) Molina              PNP      6,627
+                  Víctor M Morales Aquino            PPD    14,592                           José R. Arroyo De Gracia             PNP      6,620
+                  Antonio Alameda Martínez           PPD    14,562                           Herminia Collazo Rivera              PNP      6,620
+                  Myrtelina Cosme Rivera             PPD    14,561                           José Ramón Rey Aulet                 PNP      6,617
+                  Frank Carlos Alicea Quiñones       PPD    14,519                           Josué (Cabo) Pantoja                 PNP      6,604
+                  Elías Ramírez Díaz                 PPD    14,494                           Carlos Rivera González               PNP      6,588
+                  Benjamín Cortés Álvarez            PPD    14,479                           Edwin Nieves                         PNP      6,575
+                  Luis Gallo De Jesús                PPD    14,461                           Fidel Cruzado Vega                   PNP      6,567
+                  Juan Vicente Gómez Machin          PPD    14,424
+                  Israel Rodríguez Camacho           PPD    14,382                           Carlos Candelaria Sánchez            PPD      6,520
+                  Samuel Rivera Nieves               PPD    14,292                           Miguel A. (Toño) Arroyo              PPD      6,507
+                                                                                             Geovany (El Gemelo) Guardiola        PPD      6,502
+                  Ruth E. Soiza Ruiz                 PNP     8,853
+                  Benito Márquez Betancourt          PNP     8,770                           Gamaliel Cardona Santana             PIP        552
+
+                  Luis Alberto Cruz Batista          PIP     1,683
+
+
+
+
+                                                                                             Rafael E. Martínez Santos            PPD      13,661
+                                                                                             Aida Luz (Idin) Martínez Santos      PPD      13,651
+                  Osvaldo Viera Cruz                 PPD     6,836                           Danielle Alexan Maldonado Meléndez   PPD      13,590
+                  José J. Ríos González              PPD     6,827                           Yadira I. Jiménez Fuentes            PPD      13,576
+                  Yulixa Adelaida Paredes Albarran   PPD     6,821                           Jorge Avilés Colón                   PPD      13,554
+                  Nilsa Montalvo Rivera              PPD     6,804                           Eliecer Otero Flores                 PPD      13,551
+                  Ramón Luis Rivera Rivera           PPD     6,793                           Ángel R. Grau Quiles                 PPD      13,518
+                  Nancy Afanador Romero              PPD     6,790                           Rene Román Valderrama                PPD      13,514
+                  Lisandra Salazar Serrano           PPD     6,787                           Samuel Hernández Sepúlveda           PPD      13,491
+                                                                                             Alberto Emanuel Arroyo Rivera        PPD      13,479
+                  Javier Molina Pagán                PNP     6,862                           Teddy Nieves Castro                  PPD      13,472
+                  José E. Valentín Acevedo           PNP     6,781                           Jean Carlo Manu Meléndez Rodríguez   PPD      13,430
+                  Dennis Rivera González             PNP     6,780                           Víctor M. López López                PPD      13,320
+                  Zoila González Ruiz                PNP     6,778
+                  Anixa Campos Cuevas                PNP     6,767                           Minerva Figueroa Vázquez             PNP       7,494
+                  José F. (Paco) Collazo Rivera      PNP     6,757                           Ángel Abdiel Rodríguez Nazario       PNP       7,490
+
+                  Wilson Viruet Ríos                 PIP      304                            Miguel A. Ojeda Trinidad             PIP        877
+3 8   C O M I S I Ó N     E S TATA L                 D E   E L E C C I O N E S   /   E S C R U T I N I O     G E N E R A L             Y   R E C U E N T O
+
+
+
+
+                  Gypsy Isaac Córdova García                 PPD       1,899                         Félix Beltrán                           PPD       8,990
+                  Leonardo Cruz Osorio                       PPD       1,876                         Grace G. Colón Jiménez                  PPD       8,925
+                  James Kenny Soto Martínez                  PPD       1,850                         Víctor A. Sepúlveda Lozada              PPD       8,916
+                  Wilfredo Sánchez González                  PPD       1,850                         Marisol Casanova Lozada                 PPD       8,914
+                  Justina Osorio Benítez                     PPD       1,849                         Iris Judith Ramos Morán                 PPD       8,908
+                  Aureo Ortiz Torrens                        PPD       1,833                         Santos Jr. Tirado                       PPD       8,908
+                  Candita Vázquez Páez                       PPD       1,832                         Ana Annie Sepúlveda Berríos             PPD       8,898
+                  Gilberto García Ortiz                      PPD       1,816                         Carmen L. Ramos                         PPD       8,878
+                  Mario Brache Castro                        PPD       1,801                         Domingo Andújar Vélez                   PPD       8,865
+                                                                                                     María Del C. Gastón Román               PPD       8,862
+                  Francisco Peterson Montijo                 PNP       1,365                         Luis A. Ortiz Torres                    PPD       8,793
+                  Juanita Cepeda Ávila                       PNP       1,351
+                                                                                                     Sonia A González Hernández              PNP       7,263
+                  Elda Lud Guadalupe Carrasquillo            PPT        208                          Wanda Álvarez De Jesús                  PNP       7,229
+
+                                                                                                     Juan Ramón Luna Laboy                   PIP        348
+
+
+
+
+                                                                                                     Emmanuel Caraballo Quirós                PNP      9,776
+                                                                                                     Walter José Pérez Martínez               PNP      9,316
+                  Eduardo Ortiz Laboy                        PPD       7,027
+                                                                                                     Nilda Vega Santiago                      PNP      9,267
+                  Jesús A. (Chui) Hernández Arroyo           PPD       7,019
+                                                                                                     José L. Banchs Cedeño                    PNP      9,264
+                  Ángeles S. Bonilla Ortiz                   PPD       6,998
+                                                                                                     Noemí Alvarez Quiñones                   PNP      9,260
+                  Nilsa I. Cintrón Santiago                  PPD       6,993
+                                                                                                     Néstor Amil Calder Rodríguez             PNP      9,246
+                  Brunymar Santos Colón                      PPD       6,984
+                                                                                                     Israel Burgos Vélez                      PNP      9,220
+                  Jaime E. (Jimmy) López Alvarado            PPD       6,977
+                                                                                                     Carlos Alberto Romero Delgado            PNP      9,204
+                  Antonio (Tony) Cruz Roche                  PPD       6,969
+                                                                                                     Ana Lucía Rodríguez Pietri               PNP      9,204
+                  José A. González Bonilla                   PPD       6,968
+                                                                                                     Rafael Santiago Quiñones                 PNP      9,192
+                  Pablo David Asencio Caraballo              PPD       6,965
+                                                                                                     Rafael Malavé Ramos                      PNP      9,175
+                                                                                                     Antonio Vega Velázquez                   PNP      9,150
+                  Adrían Rodríguez López                     PNP       6,984
+                                                                                                     José Manuel Morciglio Rodríguez          PNP      8,981
+                  Jesús (Chu) Morales Negrón                 PNP       6,964
+                  Keyla Enid Torres Santos                   PNP       6,949
+                                                                                                     Omar Pacheco Vélez                       PPD      5,807
+                  Edgardo Rentas Santiago                    PNP       6,939
+                                                                                                     María Del C. Vega Lugo                   PPD      5,749
+                  Johana Laboy Gómez                         PIP        223
+                                                                                                     Roberto Pérez Hernández                  PIP       955
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   3 9
+
+
+
+
+                VOTOS PARA LOS PARTIDOS POLÍTICOS
+              ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+4 0   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                                 VOTOS PARA LOS PARTIDOS POLÍTICOS
+                        PAPELETA ESTATAL POR DISTRITO SENATORIAL Y PRECINTO
+   IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   4 1
+
+
+
+continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA ESTATAL POR DISTRITO SENATORIAL Y PRECINTO
+4 2   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA ESTATAL POR DISTRITO SENATORIAL Y PRECINTO
+   IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   4 3
+
+
+continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA ESTATAL POR DISTRITO SENATORIAL Y PRECINTO
+4 4   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                                 VOTOS PARA LOS PARTIDOS POLÍTICOS
+                            PAPELETA ESTATAL POR DISTRITO REPRESENTATIVO
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   4 5
+
+                            VOTOS PARA LOS PARTIDOS POLÍTICOS
+                                  PAPELETA ESTATAL POR MUNICIPIO
+4 6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA ESTATAL POR MUNICIPIO
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   4 7
+
+
+                             VOTOS PARA LOS PARTIDOS POLÍTICOS
+                PAPELETA LEGISLATIVA POR DISTRITO SENATORIAL Y PRECINTO
+4 8   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+ continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA LEGISLATIVA POR DISTRITO SENATORIAL Y PRECINTO
+  IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   4 9
+
+
+continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA LEGISLATIVA POR DISTRITO SENATORIAL Y PRECINTO
+5 0   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+ continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA LEGISLATIVA POR DISTRITO SENATORIAL Y PRECINTO
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   5 1
+
+                             VOTOS PARA LOS PARTIDOS POLÍTICOS
+                 PAPELETA MUNICIPAL POR DISTRITO SENATORIAL Y PRECINTO
+5 2   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+ continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA MUNICIPAL POR DISTRITO SENATORIAL Y PRECINTO
+  IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   5 3
+
+
+continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA MUNICIPAL POR DISTRITO SENATORIAL Y PRECINTO
+5 4   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+ continuación; VOTOS PARA LOS PARTIDOS POLÍTICOS / PAPELETA MUNICIPAL POR DISTRITO SENATORIAL Y PRECINTO
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   5 5
+
+
+                             COMPARACIÓN DE VOTOS POR PAPELETAS
+5 6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                               continuación; COMPARACIÓN DE VOTOS POR PAPELETAS
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   5 7
+
+                          continuación; COMPARACIÓN DE VOTOS POR PAPELETAS
+5 8   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                               continuación; COMPARACIÓN DE VOTOS POR PAPELETAS
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   5 9
+
+
+
+
+    MAPA DE RESULTADOS POR PARTIDOS POLÍTICOS
+              ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+60
+6 0   CO
+      C OM
+         M II SS II Ó
+                    ÓNN   EE SS TT A    A LL
+                                   A TT A      D EE
+                                               D      EE LL EE C
+                                                               CC     ON
+                                                                 C II O N EE SS   //   EE SS C
+                                                                                             CR U TT II N
+                                                                                               RU            O
+                                                                                                        N II O             RA
+                                                                                                                      N EE R
+                                                                                                                 G EE N
+                                                                                                                 G           A LL   Y
+                                                                                                                                    Y   R EE C
+                                                                                                                                        R    CUU EE N
+                                                                                                                                                    N TT O
+                                                                                                                                                         O
+
+
+
+
+                                          RESULTADOS GOBERNADOR POR PRECINTO
+   NF
+II N  OR
+     FO RM
+         MEE E
+             ESST
+                TAAD
+                   D ÍÍ S
+                        STT II C
+                               COO E
+                                   E LL E
+                                        ECCC
+                                           C II O
+                                                ONNE
+                                                   ES  GE
+                                                     S G EN
+                                                          NEER
+                                                             RAA LL E
+                                                                    ESS ,, 88 D
+                                                                              DEE N
+                                                                                  NO V II E
+                                                                                    OV    EMMB
+                                                                                             BRRE
+                                                                                                E D
+                                                                                                  DEE 22 0
+                                                                                                         0 11 6
+                                                                                                              6   6 11
+                                                                                                                  6
+
+
+
+
+                              RESULTADOS GOBERNADOR POR MUNICIPIO
+6 2   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+
+
+                          RESULTADOS COMISIONADO RESIDENTE POR PRECINTO
+I N F O R M EI N
+               EFST
+                  O ARDMÍ E
+                          S T IE CS O
+                                    T AEDL ÍE SCTC II CO O
+                                                         N EES L G
+                                                                 EEC NC EI R
+                                                                           O AN LEESS , G 8E N
+                                                                                             DEE RNAOLVEI SE M2B0R1 E6 D E   201 6   6 3
+
+
+
+
+                          RESULTADOS COMISIONADO RESIDENTE POR MUNICIPIO
+64
+6 4   CO
+      C OM          ÓN
+         M II SS II Ó N   E
+                          E SS TT A    A LL
+                                  A TT A      D
+                                              DEE   E    EC
+                                                    E LL E CC    ON
+                                                            C II O NE
+                                                                    E SS   //   E    CR
+                                                                                E SS C RU
+                                                                                        U TT II N    O
+                                                                                                N II O   G
+                                                                                                         GE NE
+                                                                                                           EN  RA
+                                                                                                              ER A LL   Y
+                                                                                                                        Y   R
+                                                                                                                            REEC
+                                                                                                                               CUUE
+                                                                                                                                  ENN TT O
+                                                                                                                                         O
+
+
+
+
+                                              RESULTADOS SENADORES POR DISTRITO
+I N F O R M EI NE FS T
+                     O AR DMÍ ES T EI C
+                                      SOT AEDL ÍESCTCI I COON EESL E
+                                                                   G E
+                                                                     CNC EI R
+                                                                            OAN LEESS ,G 8E ND EE R NAOL VE I SE M2 B0R1 E6 D E   201 6   6
+                                                                                                                                          6 55
+
+
+
+
+                                   RESULTADOS REPRESENTANTES POR DISTRITO
+6 6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+                                              RESULTADOS ALCALDES
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   6 7
+
+
+
+
+              VOTOS PARA CANDIDATO A GOBERNADOR
+              ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+6 8   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                             DISTRIBUCIÓN PORCENTUAL DEL VOTO PARA
+                                              Candidatos a Gobernador
+                                            P O R D ISTRITO S EN ATOR I A L
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   6 9
+continuación; DISTRIBUCIÓN PORCENTUAL DEL VOTO PARA / CANDIDATO A GOBERNADOR POR DISTRITO SENATORIAL
+7 0   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+      continuación; DISTRIBUCIÓN PORCENTUAL DEL VOTO PARA / CANDIDATO A GOBERNADOR POR DISTRITO SENATORIAL
+       IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   7 1
+continuación; DISTRIBUCIÓN PORCENTUAL DEL VOTO PARA / CANDIDATO A GOBERNADOR POR DISTRITO SENATORIAL
+7 2   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                           DISTRIBUCIÓN PORCENTUAL POR MUNICIPIO DEL
+                                 VOTO PARA CANDIDATOS A GOBERNADOR
+  continuación;
+IN FO R         DISTRIBUCIÓN
+         M E E STA D           PORCENTUAL
+                       Í ST I CO EL       POR
+                                    ECC I O   MUNICIPIO
+                                            NES G E NE RDEL
+                                                         A L/ E S
+                                                              VOTO, 8PARA CANDIDATOS
+                                                                       DE NOV  I E M BA GOBERNADOR
+                                                                                      RE DE  201 6   7 3
+7 4   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                                RELACIÓN DE VOTOS ÍNTEGROS Y OTROS
+                                      PARA CANDIDATOS A GOBERNADOR
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   7 5
+
+
+        continuación; RELACIÓN DE VOTO ÍNTEGRO Y OTROS / PARA CANDIDATOS A GOBERNADOR
+7 6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+             continuación; RELACIÓN DE VOTO ÍNTEGRO Y OTROS / PARA CANDIDATOS A GOBERNADOR
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   7 7
+
+
+        continuación; RELACIÓN DE VOTO ÍNTEGRO Y OTROS / PARA CANDIDATOS A GOBERNADOR
+7 8   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                                     VOTOS BAJO INSIGNIA DE PARTIDOS
+                   EN COMPARACIÓN CON VOTOS PARA CANDIDATOS A GOBERNADOR
+  IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   7 9
+
+continuación; VOTOS BAJO INSIGNIA DE PARTIDOS / EN COMPARACIÓN CON VOTOS PARA CANDIDATOS A GOBERNADOR
+8 0   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+
+ continuación; VOTOS BAJO INSIGNIA DE PARTIDOS / EN COMPARACIÓN CON VOTOS PARA CANDIDATOS A GOBERNADOR
+  IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   8 1
+
+continuación; VOTOS BAJO INSIGNIA DE PARTIDOS / EN COMPARACIÓN CON VOTOS PARA CANDIDATOS A GOBERNADOR
+8 2   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   8 3
+
+
+
+
+VOTOS PARA CANDIDATOS A COMISIONADO RESIDENTE
+              ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+8 4   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                                 DISTRIBUCIÓN PORCENTUAL DE VOTOS
+                              PARA CANDIDATOS A COMISIONADO RESIDENTE
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   8 5
+
+       continuación; DISTRIBUCIÓN PORCENTUAL DE VOTOS / PARA CANDIDATOS A COMISIONADO RESIDENTE
+8 6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+            continuación; DISTRIBUCIÓN PORCENTUAL DE VOTOS / PARA CANDIDATOS A COMISIONADO RESIDENTE
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   8 7
+       continuación; DISTRIBUCIÓN PORCENTUAL DE VOTOS / PARA CANDIDATOS A COMISIONADO RESIDENTE
+8 8   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                             DISTRIBUCIÓN DE VOTOS ÍNTEGROS Y OTROS
+                              PARA CANDIDATOS A COMISIONADO RESIDENTE
+   IN FO R M E   E STA D Í ST I CO   EL ECC I O NES     G E NE RALE S ,   8   DE   NOVIE MB RE      DE   201 6      8 9
+
+continuación; DISTRIBUCIÓN DE VOTOS ÍNTEGROS Y OTROS/ EN COMPARACIÓN CON VOTOS PARA CANDIDATOS A COMISIONADO RESIDENTE
+9 0   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+continuación; DISTRIBUCIÓN DE VOTOS ÍNTEGROS Y OTROS/ EN COMPARACIÓN CON VOTOS PARA CANDIDATOS A COMISIONADO RESIDENTE
+ IN FO R M E    E STA D Í ST I CO   EL ECC I O NES      G E NE RALE S ,    8   DE   NOVIE MB RE      DE   201 6          9 1
+
+continuación; DISTRIBUCIÓN DE VOTOS ÍNTEGROS Y OTROS/ en comparación con votos para candidatos a Comisionado Residente
+9 2   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+              VOTOS BAJO INSIGNIA DE PARTIDOS EN COMPARACIÓN CON VOTOS
+                              PARA CANDIDATOS A COMISIONADO RESIDENTE
+ IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE    DE   201 6         9 3
+
+continuación;VOTOS BAJO INSIGNIA DE PARTIDOS EN COMPARACIÓN CON VOTOS/ PARA CANDIDATOS A COMISIONADO RESIDENTE
+9 4   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+  continuación;VOTOS BAJO INSIGNIA DE PARTIDOS EN COMPARACIÓN CON VOTOS/ PARA CANDIDATOS A COMISIONADO RESIDENTE
+ IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE    DE   201 6     9 5
+
+continuación;VOTOS BAJO INSIGNIA DE PARTIDOS EN COMPARACIÓN CON VOTOS/ PARA CANDIDATOS A COMISIONADO RESIDENTE
+9 6   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+ IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   9 7
+
+
+
+
+VOTOS PARA CANDIDATOS A LEGISLADORES POR DISTRITO
+               ELECCIONES GENERALES / MARTES, 8 DE NOVIEMBRE DE 2016
+9 8   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                                           VOTOS PARA CANDIDATOS A
+                                       REPRESENTANTES POR DISTRITO
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   9 9
+
+                    continuación; VOTOS PARA CANDIDATOS A / REPRESENTANTES POR DISTRITO
+100   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                        continuación; VOTOS PARA CANDIDATOS A / REPRESENTANTES POR DISTRITO
+IN FO R M E   E STA D Í ST I CO   EL ECC I O NES   G E NE RALE S ,   8   DE   NOVIE MB RE   DE   201 6   1 0 1
+
+                    continuación; VOTOS PARA CANDIDATOS A / REPRESENTANTES POR DISTRITO
+102   C O M I S I Ó N   E S TATA L   D E   E L E C C I O N E S   /   E S C R U T I N I O   G E N E R A L   Y   R E C U E N T O
+
+                         continuación; VOTOS PARA CANDIDATOS A / REPRESENTANTES POR DISTRITO
+

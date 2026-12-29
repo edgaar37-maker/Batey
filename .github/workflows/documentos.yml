@@ -14,6 +14,10 @@ on:
       - "scripts/sincronizar-documentos.mjs"
   workflow_dispatch:
     inputs:
+      solo_subir:
+        description: "Solo subir lo nuevo, sin comprobar 1/30 de las copias (lo usa la revisión rápida)"
+        type: boolean
+        default: false
       borrar_supabase:
         description: "Borrar de Supabase Storage las copias que ya están verificadas en R2"
         type: boolean
@@ -42,6 +46,7 @@ jobs:
       - name: Subir copias verificadas a R2
         run: node scripts/sincronizar-documentos.mjs
       - name: Comprobar en R2 contra su huella 1/30 de las copias (otra parte cada día)
+        if: ${{ !inputs.solo_subir }}
         run: node scripts/sincronizar-documentos.mjs --verificar-r2 --turno $(( $(date -u +%s) / 86400 % 30 ))/30
       - name: Borrar las copias viejas de Supabase Storage
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.borrar_supabase }}

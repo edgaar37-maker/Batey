@@ -140,10 +140,10 @@ def poblacion():
             out.append({"a": a, "v": int(r[f"POPESTIMATE{a}"]), "e": None, "producto": cita_id(u), "url": u, "ruta": copia(u, h), "sha256": h, "pagina": None, "lugar": f"Fila Puerto Rico, columna POPESTIMATE{a}"})
     return out
 
-def desempleo():
-    pub, out = "https://data.bls.gov/timeseries/LAUST720000000000003", {}
+def bls(serie):
+    pub, out = "https://data.bls.gov/timeseries/" + serie, {}
     for i in range(1976, date.today().year + 1, 10):
-        r = json.loads(baja(f"https://api.bls.gov/publicAPI/v2/timeseries/data/LAUST720000000000003?startyear={i}&endyear={i + 9}&annualaverage=true"))
+        r = json.loads(baja(f"https://api.bls.gov/publicAPI/v2/timeseries/data/{serie}?startyear={i}&endyear={i + 9}&annualaverage=true"))
         S = r.get("Results", {}).get("series", [{}])[0].get("data", [])
         if r["status"] != "REQUEST_SUCCEEDED": sys.exit(f"BLS: {r}")
         M = {}
@@ -151,7 +151,7 @@ def desempleo():
             if x["value"] != "-": M.setdefault(int(x["year"]), {})[x["period"]] = float(x["value"])
         for a, m in M.items():
             # Con el promedio anual del BLS; sin él (la versión pública a veces no lo da), no se calcula
-            if "M13" in m: out[a] = {"a": a, "v": m["M13"], "e": None, "producto": cita_id(pub), "url": pub, "ruta": None, "sha256": None, "pagina": None, "lugar": f"Serie LAUST720000000000003, promedio anual de {a}"}
+            if "M13" in m: out[a] = {"a": a, "v": m["M13"], "e": None, "producto": cita_id(pub), "url": pub, "ruta": None, "sha256": None, "pagina": None, "lugar": f"Serie {serie}, promedio anual de {a}"}
         print("BLS", i, len(M), "años;", sum("M13" in m for m in M.values()), "con promedio", r.get("message"))
     return [out[a] for a in sorted(out)]
 
@@ -162,7 +162,8 @@ S = {
  "gdp": ("Producto interno bruto", "millones de dólares", "fiscal", "Junta de Planificación", ape("1", "Producto interno bruto")),
  "gnp": ("Producto nacional bruto", "millones de dólares", "fiscal", "Junta de Planificación", ape("1", "Producto bruto")),
  "act": ("Índice de Actividad Económica", "índice, enero de 1980 = 100", "fiscal", "Departamento de Desarrollo Económico y Comercio", de_hoja("indice-de-actividad-economica-coincidente", r"\.zip$", r"Data.*\.xlsx$", "EAI01", "Average")),
- "unemp": ("Desempleo", "por ciento", "natural", "Negociado de Estadísticas del Trabajo federal (BLS)", desempleo()),
+ "unemp": ("Desempleo", "por ciento", "natural", "Negociado de Estadísticas del Trabajo federal (BLS)", bls("LAUST720000000000003")),
+ "lf": ("Fuerza laboral (cronología)", "personas", "natural", "Negociado de Estadísticas del Trabajo federal (BLS)", bls("LAUST720000000000006")),
  "part": ("Participación laboral", "por ciento", "natural", "Departamento del Trabajo y Recursos Humanos", participacion()),
  "cpi": ("Inflación", "por ciento", "fiscal", "Junta de Planificación, con el índice de precios del Departamento del Trabajo y Recursos Humanos", ape("1", "Tasa de inflación")),
  "medinc": ("Ingreso mediano del hogar", "dólares", "natural", "Negociado del Censo federal", censo("medinc")),

@@ -574,16 +574,11 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   function mil(v) { return v === 0 ? "0" : T(v / 1e6) + "M"; }
   var METRICS = {
     pop: { group: "people", ind: "pop", fmt: num, axis: mil },
-    age65: { group: "people", ind: "age65", fmt: function (v) { return v.toFixed(1) + "%"; }, axis: function (v) { return T(v) + "%"; } },
     medage: { group: "people", ind: "medage", fmt: function (v) { return v.toFixed(1); }, axis: function (v) { return T(v); } },
-    fert: { group: "people", ind: "fert", fmt: function (v) { return v.toFixed(2); }, axis: function (v) { return T(v); } },
-    life: { group: "people", ind: "life", fmt: function (v) { return v.toFixed(1); }, axis: function (v) { return T(v); }, yMin: 60, yMax: 84 },
-    gdppc: { group: "economy", ind: "gdppc", fmt: function (v) { return "$" + num(v); }, axis: function (v) { return v === 0 ? "$0" : "$" + T(v / 1000) + "k"; } },
     medinc: { group: "economy", ind: "medinc", fmt: function (v) { return "$" + num(v); }, axis: function (v) { return v === 0 ? "$0" : "$" + T(v / 1000) + "k"; } },
     unemp: { group: "economy", ind: "unemp", fmt: function (v) { return v.toFixed(1) + "%"; }, axis: function (v) { return T(v) + "%"; } },
     lf: { group: "economy", ind: "lf", fmt: num, axis: mil },
-    gdp: { group: "economy", key: "gdp_cy_b", fmt: function (v) { return "$" + v.toFixed(0) + BN(); }, axis: function (v) { return "$" + T(v) + BN(); }, fy: false },
-    gdpRatio: { group: "debt", key: "debt_to_gdp", fmt: function (v) { return v.toFixed(1) + "%"; }, axis: function (v) { return T(v) + "%"; }, fy: true },
+    gdp: { group: "economy", ind: "gdp", fmt: function (v) { return money(v * 1000); }, axis: function (v) { return "$" + T(v / 1000) + BN(); }, fy: true },
     gnpRatio: { group: "debt", key: "debt_to_gnp_gao", fmt: function (v) { return v.toFixed(0) + "%"; }, axis: function (v) { return T(v) + "%"; }, fy: true },
     debt: { group: "debt", key: "debt_b", fmt: function (v) { return "$" + v.toFixed(1) + BN(); }, axis: function (v) { return "$" + T(v) + BN(); }, fy: true }
   };
@@ -591,7 +586,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   Object.keys(METRICS).forEach(function (k) { var m = METRICS[k]; Object.defineProperty(m, "label", { get: function () { return tt("m_" + k); } }); Object.defineProperty(m, "note", { get: function () { return tt("n_" + k); } }); Object.defineProperty(m, "word", { get: function () { return tt("w_" + k); } }); if (m.ind) m.sparse = !!D.indicators.series[m.ind].sparse; });
   var PRESETS = [["p0", 1947, 2026], ["p1", 1960, 2026], ["p2", 2005, 2022], ["p3", 2017, 2026], ["p4", 2019, 2020]];
 
-  var state = { metric: "pop", from: 2000, to: 2026, sel: { kind: "", id: "" }, hidden: {}, q: "" };
+  var state = { metric: "pop", from: 2000, to: 2026, sel: { kind: "", id: "" }, hidden: { legislature: true }, q: "" };
   var view = { a: 2000, b: 2027 }, anim = null;
 
   //@incluir compartido/transicion.js

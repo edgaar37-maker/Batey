@@ -31,6 +31,10 @@ for (const [kind, [id, nombre]] of Object.entries(KIND)) {
   if (kind === "c") D.org.total.forEach((v, i) => pon(null, i, v, U.total, "del total"));
   for (const n of D.org.nodes) if (n.bud && n.bud[kind]) n.bud[kind].forEach((v, i) => pon(n.id, i, v, (U.nodos[n.id] || {})[kind], n.bk || n.es));
 }
+// La cronología completa (graficas.js) lee las mismas series: se copian a data/data.js con los ids de su fuente
+for (const k of ["pop", "medinc", "unemp", "lf", "gdp"]) if (E.series[k]) D.indicators.series[k] = { points: E.series[k].puntos.map((p) => [p.a, p.v]), sparse: false, cita: [...new Set(E.series[k].puntos.map((p) => p.producto))].join(",") };
+writeFileSync(join(root, "data/data.js"), js.slice(0, js.indexOf("{")) + JSON.stringify(D) + js.slice(js.lastIndexOf("}") + 1));
+
 const filas = (L) => L.map((f) => "  (" + f.map(q).join(", ") + ")").join(",\n");
 writeFileSync(resolve(root, process.argv[2]), `-- =====================================================================
 -- Borinquen · Datos de la pestaña Economía

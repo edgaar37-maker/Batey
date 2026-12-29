@@ -39,6 +39,8 @@ ENTIDADES = [
     ("tsupremo", "Poder Judicial de Puerto Rico (Tribunal Supremo)", "pr", "sup", "propia"),
     ("crs", "Congressional Research Service (Biblioteca del Congreso)", "federal", None, None),
     ("bls", "Negociado de Estadísticas del Trabajo federal (BLS)", "federal", None, None),
+    ("nara", "Archivos Nacionales de EE. UU. (Biblioteca Presidencial Truman)", "federal", None, None),
+    ("nepr", "Negociado de Energía de Puerto Rico", "pr", None, None),
     ("fred", "Banco de la Reserva Federal de St. Louis (FRED)", "federal", None, None),
     ("bancomundial", "Banco Mundial", "internacional", None, None),
     ("centropr", "Centro de Estudios Puertorriqueños (Hunter College, CUNY)", "academico", None, None),
@@ -88,7 +90,7 @@ ENTIDADES = [
 REGLAS = [
     (r"docs\.pr\.gov/files/OGP/", "ogp"), (r"docs\.pr\.gov/files/AAFAF/", "aafaf"), (r"docs\.pr\.gov/files/JR/", "jretiro"),
     (r"estadisticas\.pr\.gov", "inst"), (r"poderjudicial\.pr", "tsupremo"), (r"everycrsreport\.com", "crs"),
-    (r"data\.bls\.gov/timeseries", "bls"), (r"fred\.stlouisfed\.org", "fred"), (r"data\.worldbank\.org", "bancomundial"), (r"census\.gov", "census"),
+    (r"data\.bls\.gov/timeseries", "bls"), (r"trumanlibrary\.gov", "nara"), (r"energia\.pr\.gov", "nepr"), (r"fred\.stlouisfed\.org", "fred"), (r"data\.worldbank\.org", "bancomundial"), (r"census\.gov", "census"),
     (r"centropr\.hunter\.cuny\.edu", "centropr"), (r"wikipedia\.org", "wikipedia"), (r"topuertorico\.org", "topuertorico"),
     (r"censusdepth\.com", "censusdepth"), (r"github\.com/datasets", "github-datasets"), (r"noticel\.com", "noticel"),
     (r"metro\.pr", "metro"), (r"elnuevodia\.com", "endi"), (r"primerahora\.com", "primerahora"), (r"radioisla\.tv", "radioisla"),
@@ -104,7 +106,7 @@ REGLAS = [
     (r"justia\.com", "justia"), (r"law\.cornell\.edu", "cornell-lii"), (r"d1tvxue8o4w0fl\.cloudfront\.net/statute/laws-of-puerto-rico", "leyespr-cloudfront"),
 ]
 MEDIOS = {e[0] for e in ENTIDADES if e[2] == "medio"}
-OFICIAL = {"ogp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso"}
+OFICIAL = {"ogp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr"}
 DOC = re.compile(r"\.(pdf|xlsx?|csv|zip)$", re.I)
 
 def cita_id(url):

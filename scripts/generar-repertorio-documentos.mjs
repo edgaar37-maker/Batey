@@ -52,7 +52,7 @@ function file(p, d, fecha, nota) {
 
 const INV = ["documentos-leyes-2025.json", "documentos-leyes-1993-2024.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
   "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json",
-  "documentos-vetos-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json", "documentos-contralor-informes.json"].filter(usa);
+  "documentos-vetos-2025.json", "documentos-informes-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json", "documentos-contralor-informes.json"].filter(usa);
 INV.forEach(fechas);
 const docs = (f) => usa(f) ? leer(f).documentos : [];
 for (const d of docs("documentos-leyes-2025.json"))
@@ -80,6 +80,9 @@ for (const d of docs("documentos-medidas-2025.json")) {
 for (const d of docs("documentos-vetos-2025.json"))
   file(prod("vetos-2025", "Vetos expresos del cuatrienio 2025–2029 (PDF)", "Documento", "fortaleza", ["gobierno/gobernantes"],
     "Mensaje de veto expreso de cada medida, tal como lo publica SUTRA en los trámites de la medida."), d, d.fecha, `${d.medida} · ${d.evento}`);
+for (const d of docs("documentos-informes-2025.json"))
+  file(prod("informes-comision-2025", "Informes de comisión y entirillados de los proyectos de ley 2025–2029 (PDF y Word)", "Documento", "osl", ["gobierno/leyes"],
+    "Los rinde cada comisión del Senado o de la Cámara; los publica SUTRA en los trámites de la medida."), d, d.fecha, `${d.medida} · ${d.evento}`);
 for (const [f, c] of [["documentos-calendario-senado.json", "sen"], ["documentos-calendario-camara.json", "cam"]])
   for (const d of docs(f))
     file(prod(`sesiones-${c === "sen" ? "senado" : "camara"}`, `Documentos de las sesiones ${c === "sen" ? "del Senado" : "de la Cámara"} (PDF)`, "Documento", c,

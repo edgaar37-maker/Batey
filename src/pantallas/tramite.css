@@ -25,7 +25,12 @@
 .trk li.d { color: var(--ink); }
 .trk li.d::before { background: var(--link); border-color: var(--link); }
 .trk li.d + li.d::after { background: var(--link); }
-#tramList .lau:last-child .ltr::after { content: none; }
+.trinf { padding: 0 14px 8px 34px; }
+.trinf .docl li { flex-wrap: nowrap; }
+.trinf .docl li > div { flex: 1 1 auto; }
+.trinf .docl .btn { flex: none; }
+.trinf .note { padding: 0; margin: 8px 0 4px; }
+.trinf .docl li:last-child { border-bottom: 0; }
 /* La línea de la flecha a la autoría, igual que en una ley abierta */
 #tramList .govl > li > details[open] > summary { position: relative; }
 #tramList .govl > li > details[open] > summary::after { content: ""; position: absolute; left: 7px; top: 34px; bottom: 0; border-left: 1.5px solid var(--lt); }

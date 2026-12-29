@@ -8,14 +8,14 @@
     Object.assign(UI.es, { afEyebrow: "Alcaldías · 2025–2029", afRole: "Alcaldía de {m}", afTerm: "Cuatrienio", afMuni: "Municipio",
       afAddr: "Dirección postal", afFax: "Fax", afCtWho: "Casa alcaldía", afCtSrc: "Fuente: Directorio de Municipios de PR.gov (página actualizada el {d})", afCtNone: "El Directorio de Municipios de PR.gov no publica este dato.",
       afWeb: "Sitio oficial del municipio", afPhoto: "Foto: sitio oficial del Municipio de {m}",
-      afJump: "Ir a otra sección", afFunH: "Funciones del cargo", afLeg: "Legislatura municipal: {n} miembros (Censo 2020: {p} habitantes).", afMunis: "Cómo funciona el gobierno municipal",
+      afJump: "Ir a otra sección", afFunH: "Funciones del cargo", myRole: "Cada cuatro años, cada municipio elige a su alcalde, que administra los servicios locales, y a su Legislatura Municipal, de hasta 16 miembros (17 en San Juan), que aprueba el presupuesto y las ordenanzas.", myRoleSrc: "Fuente: Código Municipal de Puerto Rico (Ley 107-2020), arts. 1.020 y 1.022, como los enmendó la Ley 97-2026", afLeg: "Legislatura municipal: hasta {n} miembros (Censo 2020: {p} habitantes).", afMunis: "Cómo funciona el gobierno municipal",
       afElH: "Elección de 2024", afElSum: "Resultado oficial de la candidatura a la alcaldía de {m} en las elecciones generales del 5 de noviembre de 2024.", afElWin: "Ganó", afElCand: "Candidatura", afElVotes: "Votos", afElPct: "%", afElTot: "Total de votos a candidatos",
       afElSrc: "Fuente: Comisión Estatal de Elecciones, escrutinio general (datos del {d}). El porciento es sobre el total de votos a candidatos, como lo calcula la CEE.", afElNow: "Hoy ocupa el cargo:",
       afAudH: "Auditorías del Contralor", afNoAud: "La Oficina del Contralor no tiene informes publicados sobre este municipio." });
     Object.assign(UI.en, { afEyebrow: "Mayors · 2025–2029", afRole: "Mayor of {m}", afTerm: "Term", afMuni: "Municipality",
       afAddr: "Mailing address", afFax: "Fax", afCtWho: "City hall", afCtSrc: "Source: PR.gov Municipal Directory (page updated {d})", afCtNone: "The PR.gov Municipal Directory does not publish this.",
       afWeb: "Municipality's official website", afPhoto: "Photo: official website of the Municipality of {m}",
-      afJump: "Go to another section", afFunH: "What the office does", afLeg: "Municipal legislature: {n} members (2020 Census: {p} residents).", afMunis: "How municipal government works",
+      afJump: "Go to another section", afFunH: "What the office does", myRole: "Every four years, each municipality elects its mayor, who runs local services, and its Municipal Legislature, of up to 16 members (17 in San Juan), which approves the budget and ordinances.", myRoleSrc: "Source: Municipal Code of Puerto Rico (Law 107-2020), arts. 1.020 and 1.022, as amended by Law 97-2026", afLeg: "Municipal legislature: up to {n} members (2020 Census: {p} residents).", afMunis: "How municipal government works",
       afElH: "2024 election", afElSum: "Official result of the race for mayor of {m} in the general election of November 5, 2024.", afElWin: "Won", afElCand: "Candidate", afElVotes: "Votes", afElPct: "%", afElTot: "Total votes for candidates",
       afElSrc: "Source: State Elections Commission, general canvass (data as of {d}). Percentages are of all votes for candidates, as the CEE computes them.", afElNow: "Currently in office:",
       afAudH: "Comptroller audits", afNoAud: "The Office of the Comptroller has no published reports on this municipality." });
@@ -25,7 +25,6 @@
     function slug(n) { return fold(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
     function find(s) { var k = slug(s); return Object.keys(rows()).filter(function (m) { return slug(m) === k; })[0] || null; }
     function hashOf(m) { return "#gobierno/alcaldias/" + slug(m); }
-    function legSz(p) { return p >= 40000 ? 16 : p > 20000 ? 14 : 12; }
     function ini(r) { return '<span class="ini" style="background:' + pcol(r.p) + '">' + esc(r.m.replace(/\(.*?\)/g, " ").split(/\s+/).filter(function (w) { return /^[A-ZÁÉÍÓÚÑ]/.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join("")) + '</span>'; }
     function photo(m, r) {
       var f = r.foto;
@@ -55,7 +54,7 @@
     }
     function funHtml(m) {
       var pp = D.mayors.pop && D.mayors.pop[m], src = (D.rulesSources && D.rulesSources.munis) || [];
-      return '<p>' + esc(tt("roleMy")) + '</p>' + (pp ? '<p class="note">' + esc(tt("afLeg", { n: legSz(pp), p: fmtN(pp) })) + '</p>' : '') +
+      return '<p>' + myRole() + '</p>' + (pp ? '<p class="note">' + esc(tt("afLeg", { n: legSize(pp, m), p: fmtN(pp) })) + '</p>' : '') +
         (src.length ? '<p class="orgsrc">' + fuBtn(fuIds(src, "u"), src.length) + '</p>' : '');
     }
     function elHtml(m, r) {

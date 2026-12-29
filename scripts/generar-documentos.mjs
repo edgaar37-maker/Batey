@@ -16,6 +16,8 @@ const man = JSON.parse(readFileSync(resolve(root, SRC), "utf8"));
 const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
 const fmt = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("es-PR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+// Título de la fuente: hasta 300 caracteres (los nombres de varias comisiones juntas pueden pasarse); el completo queda en title_es
+const corto = (s) => s.length <= 300 ? s : s.slice(0, 299) + "…";
 const docs = man.documentos;
 const urls = [...new Set(docs.map((d) => d.url))];
 if (urls.length !== docs.length) throw new Error("Hay URLs repetidas en el inventario");
@@ -35,7 +37,7 @@ select v.kind::public.source_kind, v.title, v.publisher, v.url, v.published_on::
 from (values
 ${docs.map((d) => "  (" + [
   "official",
-  d.tipo === "session_record" ? `Acta del Senado, ${fmt(d.fecha)}` : `${d.medida}: ${d.evento} (SUTRA, ${fmt(d.fecha)})`,
+  d.tipo === "session_record" ? `Acta del Senado, ${fmt(d.fecha)}` : corto(`${d.medida}: ${d.evento} (SUTRA, ${fmt(d.fecha)})`),
   d.tipo === "session_record" ? "Senado de Puerto Rico" : "Oficina de Servicios Legislativos — SUTRA",
   d.url, d.fecha, man.consultado].map(q).join(", ") + ")").join(",\n")}
 ) v (kind, title, publisher, url, published_on, accessed_on)

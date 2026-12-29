@@ -39,21 +39,22 @@
     });
     return (G.__hd = out);
   }
-  function legSize(p) { return p >= 40000 ? 16 : p > 20000 ? 14 : 12; }
+  // Máximo de miembros de la Legislatura Municipal (art. 1.020 del Código Municipal, como lo enmendó la Ley 97-2026)
+  function legSize(p, n) { return n === "San Juan" ? 17 : n === "Culebra" ? 5 : p >= 40000 ? 16 : p >= 20000 ? 14 : 12; }
   function mayorLine(name, withName) {
     var MY = D.mayors, r = MY && MY.rows[name], h = "";
     if (withName) h += '<p class="mname"><b>' + esc(name) + '</b></p>';
     if (!r) return h;
     h += '<p class="mayor"><i class="sw" style="background:' + pcol(r.p) + '"></i><span class="ml">' + esc(tt("mayorLbl")) + '</span> <b>' + esc(r.m) + '</b> <small>' + esc(r.p) + '</small> ' + fuA(MY.src[0].u, "&#8599;", esc(tt("mayorSrc"))) + '' + (r.note ? '<small class="mnote">' + esc(r.note[lang] || r.note.en) + '</small>' : '') + '</p>';
     var pp = MY.pop && MY.pop[name];
-    if (pp) h += '<p class="mleg"><span class="ml">' + esc(tt("mlLbl")) + '</span> <b>' + esc(tt("mlN", { n: legSize(pp) })) + '</b> <small>' + esc(tt("mlPop", { p: fmtN(pp) })) + '</small> <button type="button" class="lnk" data-munis>' + esc(tt("mlHow")) + ' &rarr;</button></p>';
+    if (pp) h += '<p class="mleg"><span class="ml">' + esc(tt("mlLbl")) + '</span> <b>' + esc(tt("mlN", { n: legSize(pp, name) })) + '</b> <small>' + esc(tt("mlPop", { p: fmtN(pp) })) + '</small> <button type="button" class="lnk" data-munis>' + esc(tt("mlHow")) + ' &rarr;</button></p>';
     return h;
   }
   // Ficha de un municipio: alcalde, senadores y representantes, cada grupo con su rótulo
   function muniInfo(i) {
     var mu = D.map.munis[i], MY = D.mayors, r = !isOld() && MY && MY.rows[mu.n], pp = MY && MY.pop && MY.pop[mu.n], h = '<div class="mcard">';
     h += '<h4 class="mc-name">' + esc(mu.n) + '</h4>';
-    if (pp) h += '<p class="mc-sub">' + esc(tt("mlPop", { p: fmtN(pp) })) + '<br>' + esc(tt("mlLbl")) + ' ' + esc(tt("mlN", { n: legSize(pp) })) + '</p>';
+    if (pp) h += '<p class="mc-sub">' + esc(tt("mlPop", { p: fmtN(pp) })) + '<br>' + esc(tt("mlLbl")) + ' ' + esc(tt("mlN", { n: legSize(pp, mu.n) })) + '</p>';
     function sec(title, items, note) { return items.length ? '<div class="mc-sec"><h5>' + esc(title) + '</h5><ul>' + items.join("") + '</ul>' + (note ? '<p class="mc-note">' + esc(note) + '</p>' : '') + '</div>' : ''; }
     if (r) h += sec(tt("mcMayor"), ['<li><i class="sw" style="background:' + pcol(r.p) + '"></i><span>' + ALCF.link(mu.n, esc(r.m)) + '</span> <small>' + esc(r.p) + '</small> ' + fuA(MY.src[0].u, "&#8599;", esc(tt("mayorSrc"))) + '</li>'], r.note ? (r.note[lang] || r.note.en) : "");
     var areas = areasOf(mu);
@@ -373,12 +374,12 @@
     return '<div class="seatbars">' + one("senate", tt("elecSenate"), 27, 16) + one("house", tt("elecHouse"), 51, 40) + '</div>';
   }
   function munisPanel() {
-    var MY = D.mayors, pop = MY.pop || {}, names = Object.keys(pop), cnt = { 16: [], 14: [], 12: [] }, tot = 0, rules = "";
-    names.forEach(function (n) { var s = legSize(pop[n]); cnt[s].push(n); tot += s; });
+    var MY = D.mayors, pop = MY.pop || {}, names = Object.keys(pop), cnt = { 17: [], 16: [], 14: [], 12: [], 5: [] }, tot = 0, rules = "";
+    names.forEach(function (n) { var s = legSize(pop[n], n); cnt[s].push(n); tot += s; });
     [1, 2, 3, 4, 5, 6].forEach(function (k) { rules += '<div class="rule"><span class="n">' + k + '</span><div><h4>' + esc(tt("mu" + k + "h")) + '</h4><p>' + esc(tt("mu" + k + "p")) + '</p></div></div>'; });
     var pc = {}; Object.keys(MY.rows).forEach(function (m) { pc[MY.rows[m].p] = (pc[MY.rows[m].p] || 0) + 1; });
-    var right = '<h3>' + esc(tt("muSizeH")) + '</h3><div class="msize">' + [16, 14, 12].map(function (s) {
-      return '<div><div class="byh"><span>' + esc(tt("muSizeRow", { s: s, r: tt("muRange" + s) })) + '</span><b>' + cnt[s].length + '</b></div><span class="mbar"><i style="width:' + (cnt[s].length / names.length * 100).toFixed(1) + '%"></i></span><small>' + esc(cnt[s].sort(function (a, b) { return a.localeCompare(b, "es"); }).join(", ")) + '</small></div>';
+    var right = '<h3>' + esc(tt("muSizeH")) + '</h3><div class="msize">' + [17, 16, 14, 12, 5].map(function (s) {
+      return '<div><div class="byh"><span>' + esc(s === 17 || s === 5 ? tt("mlN", { n: s }) : tt("muSizeRow", { s: s, r: tt("muRange" + s) })) + '</span><b>' + cnt[s].length + '</b></div><span class="mbar"><i style="width:' + (cnt[s].length / names.length * 100).toFixed(1) + '%"></i></span><small>' + esc(cnt[s].sort(function (a, b) { return a.localeCompare(b, "es"); }).join(", ")) + '</small></div>';
     }).join("") + '</div><p class="note">' + esc(tt("muSizeNote", { t: fmtN(tot) })) + '</p>';
     right += '<h3>' + esc(tt("muNowH")) + '</h3><p class="igseats">' + Object.keys(pc).sort(function (a, b) { return pc[b] - pc[a]; }).map(function (p) { return '<span><i class="sw" style="background:' + pcol(p) + '"></i>' + esc(p) + ' <b>' + pc[p] + '</b></span>'; }).join("") + '</p>';
     var src = D.rulesSources.munis.concat(MY.popsrc ? [MY.popsrc] : []);

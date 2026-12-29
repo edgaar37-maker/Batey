@@ -73,23 +73,23 @@ select.chip option { background: var(--paper); color: var(--ink); }
 .fu-gb > .fu-th { left: -4px; bottom: 0; width: 14px; } .fu-gb > .fu-th::before { opacity: 0; left: 4px; } .fu-gb > .fu-th:hover::before, .fu-gb > .fu-th:active::before { opacity: 1; left: 4px; }
 .fu-es > li > .fu-in, .fu-bx > .fu-in { margin: 0 12px 0 14px; }
 .fu-en[aria-expanded="true"] i, .fu-row[aria-expanded="true"] > i { transform: rotate(90deg); } .fu-en i, .fu-row > i { transition: transform .2s; }
-.fu-row > i { font-style: normal; color: var(--muted); font-size: 18px; line-height: 1; grid-column: 3; grid-row: 1; align-self: center; } #fuentes .fu-row { grid-template-columns: 14px minmax(0, 1fr) auto; } #fuentes .fu-row.nd { grid-template-columns: minmax(0, 1fr) auto; } #fuentes .fu-row.nd > i { grid-column: 2; }
+.fu-row > i { font-style: normal; color: var(--muted); font-size: 18px; line-height: 1; grid-column: 3; grid-row: 1; align-self: center; } #fuentes .fu-row { grid-template-columns: 14px minmax(0, 1fr) auto; } #fuentes .fu-row .fu-dot { grid-column: 1; grid-row: 1 / span 3; align-self: start; } #fuentes .fu-row .fu-t { grid-column: 2; grid-row: 1; } #fuentes .fu-row.nd .fu-t { grid-column: 1; } #fuentes .fu-row.nd { grid-template-columns: minmax(0, 1fr) auto; } #fuentes .fu-row.nd > i { grid-column: 2; }
 /* Dónde está: barra fija arriba, solo mientras se lee algo abierto; no ocupa sitio en la página */
 .fu-loc { position: sticky; top: 0; height: 0; margin: 0 0 -14px; z-index: 7; }
 .fu-loc > div { margin: 0 -16px; padding: calc(7px + env(safe-area-inset-top, 0px)) 16px 7px; background: var(--bg); border-bottom: 1px solid var(--rule2); box-shadow: 0 3px 10px rgba(0,0,0,.08); }
 .fu-loc p { margin: 0; display: flex; align-items: center; gap: 6px; min-width: 0; line-height: 1.35; } .fu-loc p + p { margin-top: 3px; } .fu-loc i { font-style: normal; color: var(--muted); flex: none; }
-.fu-loc button { all: unset; cursor: pointer; font: 500 13px/1.45 var(--f-sans); color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1 auto; } .fu-loc p + p button:last-child { color: var(--ink); font-weight: 600; } .fu-loc button.fu-rb { padding: 0 9px; color: #18212E; } .fu-loc button.fu-rb.fu-bn { color: var(--ink); }
+.fu-loc button { all: unset; cursor: pointer; font: 500 13px/1.45 var(--f-sans); color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1 auto; } .fu-loc p + p button:last-child { color: var(--ink); font-weight: 600; } .fu-loc button.fu-rb { padding: 0 9px; color: #18212E; background: var(--olbg); border: 1px solid var(--olbd); border-radius: 999px; } .fu-loc button.fu-rb.fu-bn { color: var(--ink); }
 .fu-loc button:hover { text-decoration: underline; } .fu-loc button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
 /* El documento, dentro de la página */
 .fu-doc { margin: 8px 0 6px; } .docv.in { position: relative; inset: auto; z-index: 0; height: min(76dvh, 900px); border: 1px solid var(--rule2); border-radius: 10px; overflow: hidden; } .docv.in .docv-p { overscroll-behavior: auto; }
-.docv.in .docv-h { padding: 8px 12px; } .docv.in .docv-h h3 { font-size: 17px; } .docv.in .docv-h .eyebrow { display: none; } .docv.zv.in { height: auto; max-height: min(76dvh, 900px); } .docv.zv.in .zv-b { overflow: auto; }
+.docv.in .docv-h { padding: 8px 12px; } .docv.in .docv-h h3, .docv.in .docv-h .eyebrow { display: none; } .docv.in:has(.docv-msg a) { height: auto; } .docv.zv.in { height: auto; max-height: min(76dvh, 900px); } .docv.zv.in .zv-b { overflow: auto; }
 @media (max-width: 640px) { .fu-doc { margin-left: -10px; margin-right: -8px; } .docv.in .docv-p { padding-left: 6px; padding-right: 6px; } }
 @media (prefers-reduced-motion: reduce) { .fu-in { animation: none; } }
 .fu-tree { border-top: 1px solid var(--rule2); }
 .fu-gr { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; padding: 13px 2px; border-bottom: 1px solid var(--rule); }
 .fu-gr b { font: 500 19px/1.2 var(--f-serif); color: var(--ink); } .fu-gr small { color: var(--muted); font-size: 13px; text-align: right; }
 .fu-gr i, .fu-en i { font-style: normal; color: var(--muted); font-size: 18px; line-height: 1; } .fu-gr i { transition: transform .2s; justify-self: center; } .fu-gr[aria-expanded="true"] i { transform: rotate(90deg); }
-.fu-es { list-style: none; margin: 0; padding: 0; } .fu-es li { border-bottom: 1px solid var(--rule); }
+.fu-es { list-style: none; margin: 0; padding: 0; } .fu-es > li { border-bottom: 1px solid var(--rule); }
 .fu-en { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; padding: 9px 8px 9px 24px; }
 .fu-en b { font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--ink); } .fu-en small { grid-column: 1; color: var(--muted); font-size: 13px; line-height: 1.35; } .fu-en i { grid-column: 2; grid-row: 1 / span 2; }
 .fu-gr:hover, .fu-en:hover { background: var(--paper); } .fu-gr[aria-current], .fu-en[aria-current] { background: var(--fu-hl); border-radius: 8px; }
@@ -98,7 +98,7 @@ select.chip option { background: var(--paper); color: var(--ink); }
 /* las tres ramas, con el color que llevan en Estructura (--olbg, --olbd en organigrama.css) */
 .fu-bx { border: 3px solid var(--olbd); border-radius: 12px; overflow: hidden; margin-top: 10px; background: color-mix(in srgb, var(--olbg) 14%, var(--card)); }
 .fu-bx > .fu-gr { background: var(--olbg); padding: 12px 12px 12px 8px; border-bottom: 0; } .fu-bx > .fu-gr b, .fu-bx > .fu-gr i { color: #18212E; } .fu-bx > .fu-gr small { color: #3A4454; }
-.fu-bx > .fu-gr:hover { background: var(--olbg); filter: brightness(.97); } .fu-bx .fu-es li:last-child { border-bottom: 0; }
+.fu-bx > .fu-gr:hover { background: var(--olbg); filter: brightness(.97); } .fu-bx .fu-es > li:last-child { border-bottom: 0; }
 .fu-bx .fu-en { padding-left: 14px; padding-right: 12px; } .fu-bx .fu-en[aria-current] { border-radius: 0; } .fu-tree .fu-bx .fu-mb { padding-left: 14px; border-bottom: 0; border-top: 1px solid var(--rule); }
 .fu-tree:has(> .fu-bx) { border-top: 0; } .fu-bx + .fu-gr { margin-top: 8px; }
 /* Lo que pide un ⓘ: la misma lista, solo con esas fuentes y abierta */

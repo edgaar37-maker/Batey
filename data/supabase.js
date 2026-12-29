@@ -338,14 +338,9 @@
   function rollCalls(chamber, from, to, fetchImpl) {
     var k = chamber + "|" + from + "|" + to;
     if (rcCache[k]) return rcCache[k];
-    var all = [];
-    function page(off) {
-      return get("roll_calls?select=id,voted_on,outcome,yes_count,no_count,abstain_count,absent_count,note_es,note_en,sources(url),roll_call_votes(count)," +
+    rcCache[k] = getAll("roll_calls?select=id,voted_on,outcome,yes_count,no_count,abstain_count,absent_count,note_es,note_en,sources(url),roll_call_votes(count)," +
         "measures(code,law_number,title_es,title_en,status_es,status_en),measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))" +
-        "&chamber=eq." + chamber + "&voted_on=gte." + from + "&voted_on=lt." + to + "&order=voted_on.desc,id.desc&limit=1000&offset=" + off, fetchImpl)
-        .then(function (r) { all = all.concat(r); return r.length === 1000 ? page(off + 1000) : all; });
-    }
-    rcCache[k] = page(0).catch(function (e) { delete rcCache[k]; throw e; });
+        "&chamber=eq." + chamber + "&voted_on=gte." + from + "&voted_on=lt." + to + "&order=voted_on.desc,id.desc", fetchImpl).catch(function (e) { delete rcCache[k]; throw e; });
     return rcCache[k];
   }
   function memberVotes(name, chamber, from, to, fetchImpl) {
@@ -389,12 +384,8 @@
     var k = govIds.slice().sort().join(",");
     if (ordersCache[k]) return ordersCache[k];
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
-    var all = [];
-    function page(off) {
-      return get("executive_orders?select=" + ORDER_SEL + "&governor_id=in.(" + govIds.map(encodeURIComponent).join(",") + ")&order=signed_on.desc,number.desc&limit=1000&offset=" + off, fetchImpl)
-        .then(function (r) { all = all.concat(r); return r.length === 1000 ? page(off + 1000) : all.map(orderObj); });
-    }
-    ordersCache[k] = page(0).catch(function (e) { delete ordersCache[k]; throw e; });
+    ordersCache[k] = getAll("executive_orders?select=" + ORDER_SEL + "&governor_id=in.(" + govIds.map(encodeURIComponent).join(",") + ")&order=signed_on.desc,number.desc", fetchImpl)
+      .then(function (r) { return r.map(orderObj); }).catch(function (e) { delete ordersCache[k]; throw e; });
     return ordersCache[k];
   }
 
@@ -449,13 +440,10 @@
   function orderLinks(fetchImpl) {
     if (linksCache) return linksCache;
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
-    function pages(q, off, acc) {
-      return get("executive_orders?select=" + q + "&order=signed_on,number&limit=1000&offset=" + off, fetchImpl)
-        .then(function (r) { acc = acc.concat(r); return r.length === 1000 ? pages(q, off + 1000, acc) : acc; });
-    }
+    function pages(q) { return getAll("executive_orders?select=" + q + "&order=signed_on,number", fetchImpl); }
     linksCache = Promise.all([
-      pages("number,title,signed_on,governor_id&title=imatch." + encodeURIComponent(LINK_RE), 0, []),
-      pages("number,signed_on,governor_id", 0, [])
+      pages("number,title,signed_on,governor_id&title=imatch." + encodeURIComponent(LINK_RE)),
+      pages("number,signed_on,governor_id")
     ]).then(function (res) { return buildOrderLinks(res[0], res[1]); }).catch(function (e) { linksCache = null; throw e; });
     return linksCache;
   }
@@ -491,14 +479,23 @@
   // (p. ej., antes de que la migración llegue a main), del inventario publicado con la página,
   // data/fuentes/repertorio-fuentes.json, que es exactamente lo que carga la migración.
   var repCache = null;
-  // Supabase entrega a lo sumo 1,000 filas por pedido: las tablas grandes se piden por páginas (orden único)
+  // Supabase entrega a lo sumo 1,000 filas por pedido: las tablas grandes se piden por páginas (orden único). La primera
+  // trae el total y las demás se piden a la vez: una tras otra, el repertorio tardaba de 2.5 a 5.6 s (29 dic. 2026).
   function getAll(path, fetchImpl) {
-    var out = [];
-    var page = function (off) {
-      return get(path + "&limit=1000&offset=" + off, fetchImpl).then(function (r) { out = out.concat(r); return r.length === 1000 ? page(off + 1000) : out; });
-    };
-    return page(0);
+    var page = function (off) { return get(path + "&limit=1000&offset=" + off, fetchImpl); };
+    // Sin el total, una tras otra hasta la que venga incompleta
+    var rest = function (out) { return page(out.length).then(function (r) { out = out.concat(r); return r.length === 1000 ? rest(out) : out; }); };
+    return fetchImpl(CONFIG.url + "/rest/v1/" + path + "&limit=1000&offset=0", { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } }).then(function (r) {
+      if (!r.ok) throw new Error("Supabase " + r.status + " en " + path.split("?")[0]);
+      return r.json().then(function (first) {
+        if (first.length < 1000) return first;
+        var total = rowsTotal(r); if (total == null) return rest(first);
+        var P = []; for (var off = 1000; off < total; off += 1000) P.push(page(off));
+        return Promise.all(P).then(function (L) { return first.concat.apply(first, L); });
+      });
+    });
   }
+  function rowsTotal(r) { var m = r.headers && r.headers.get && /\/(\d+)$/.exec(r.headers.get("Content-Range") || ""); return m ? +m[1] : null; }
   var REP_SEL = "id,title,category,product_type,agency_id,agency_listed,agency_note,proposed_agency_id,proposed_rule,frequency,frequency_from_calendar," +
     "last_period,last_upload,files_on_site,formats,url,external_urls,placement,law_citation,law_locator,law_url,origin,cited_in,sources(title,url,accessed_on,notes)";
   function repFromJson(R) {
@@ -551,28 +548,33 @@
     };
     repCache = Promise.all([
       get("source_agencies?select=id,name,kind,org_node,relation,note&order=id", fetchImpl),
-      getAll("source_products?select=" + REP_SEL + "&order=title,id", fetchImpl),
+      getAll("source_products?select=" + REP_SEL + "&or=(agency_id.is.null,agency_id.neq.osl,url.is.null,url.not.like." + MED_URL + ")&order=title,id", fetchImpl),
       getAll("source_releases?select=product_id,series,scheduled_on,period_label,sources(title,url,accessed_on,notes)&order=scheduled_on,product_id,series", fetchImpl),
+      fetchImpl(CONFIG.url + "/rest/v1/source_products?select=id&" + MED_Q + "&limit=1", { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } })
+        .then(function (r) { var n = r.ok ? rowsTotal(r) : null; if (n == null) throw new Error("medidas del repertorio"); return n; })
     ]).then(function (res) {
       if (!res[1].length) throw new Error("repertorio vacío");
       // Los archivos (miles) se piden al abrir la ficha de cada informe: repFiles(id).
-      return { agencies: res[0], products: res[1], releases: res[2], files: null, from: "db" };
+      return { agencies: res[0], products: res[1], releases: res[2], files: null, from: "db", medN: res[3] };
     }).catch(function () { return json(); }).catch(function (e) { repCache = null; throw e; });
     return repCache;
+  }
+
+  // Las páginas de medidas en SUTRA (unas 6,000 de las 7,300 fuentes) van plegadas en «Fuentes»: el repertorio solo
+  // trae cuántas son (medN) y se piden aquí cuando alguien las abre, las busca o llega a una por un ⓘ.
+  var MED_URL = "*sutra.oslpr.org/medidas/*", MED_Q = "agency_id=eq.osl&url=like." + MED_URL, medRepCache = null;
+  function repMedidas(fetchImpl) {
+    if (medRepCache) return medRepCache;
+    medRepCache = getAll("source_products?select=" + REP_SEL + "&" + MED_Q + "&order=title,id", fetchImpl || (root.fetch && root.fetch.bind(root)))
+      .catch(function (e) { medRepCache = null; throw e; });
+    return medRepCache;
   }
 
   // Archivos copiados de un informe. Supabase entrega a lo sumo 1,000 filas por pedido: se pide por páginas.
   var FILE_SEL = "product_id,original_url,storage_path,file_name,sha256,bytes,format,period_start,period_end,published_on,copied_at,note";
   function repFiles(id, fetchImpl) {
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
-    var out = [];
-    var page = function (off) {
-      return get("source_files?select=" + FILE_SEL + "&product_id=eq." + encodeURIComponent(id) + "&order=period_end.desc.nullslast,file_name&limit=1000&offset=" + off, fetchImpl).then(function (r) {
-        out = out.concat(r);
-        return r.length === 1000 ? page(off + 1000) : out;
-      });
-    };
-    return page(0);
+    return getAll("source_files?select=" + FILE_SEL + "&product_id=eq." + encodeURIComponent(id) + "&order=period_end.desc.nullslast,file_name,original_url", fetchImpl);
   }
 
   // Datos extraídos de los informes con las recetas de extracción (solo los publicados): de la base;
@@ -943,6 +945,6 @@
     return get("executive_orders?select=" + ORDER_SEL + "&number=eq." + encodeURIComponent(num) + "&limit=1", fetchImpl || (root.fetch && root.fetch.bind(root))).then(function (r) { return r[0] ? orderObj(r[0]) : null; });
   }
 
-  root.BateySupabase = { basesN: basesN, order: order, buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
+  root.BateySupabase = { basesN: basesN, order: order, buscar: buscar, appointments: appointments, repFiles: repFiles, repMedidas: repMedidas, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

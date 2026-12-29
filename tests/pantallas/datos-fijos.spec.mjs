@@ -454,3 +454,52 @@ test.describe("Lo más reciente", () => {
     await expect(oe.locator(".nov-x a")).toHaveAttribute("href", "https://docs.pr.gov/x.pdf");
   });
 });
+
+// El repertorio no baja las ~6,000 páginas de medidas en SUTRA hasta que hacen falta (29 dic. 2026)
+test.describe("Fuentes: medidas de SUTRA", () => {
+  const med = (n) => ({ id: "cita-m" + n, title: `P. del S. ${n} en SUTRA`, category: "Fuente citada", product_type: "Página web", agency_id: "osl", url: "https://sutra.oslpr.org/medidas/" + n, external_urls: [], placement: "archive", files_on_site: 0, origin: "citada", cited_in: ["gobierno/legisladores"], sources: null });
+  const MED = Array.from({ length: 2050 }, (_, i) => med(i + 1));
+  const otra = { ...med(0), id: "informe-x", title: "Informe de prueba", url: "https://www.oslpr.org/informe" };
+  // Responde como Supabase: a lo sumo 1,000 filas y el total en Content-Range. Devuelve los pedidos de medidas.
+  async function base(page) {
+    const pedidos = [];
+    await page.route(/\/rest\/v1\/source_(agencies|products|releases|files)\?/, (r) => {
+      const u = new URL(r.request().url()), q = (k) => u.searchParams.get(k) || "", t = u.pathname.split("/").pop();
+      const esMed = q("url").startsWith("like.");
+      const F = t === "source_agencies" ? [{ id: "osl", name: "Oficina de Servicios Legislativos", kind: "pr", org_node: null, relation: "propia", note: null }] : t !== "source_products" ? [] : esMed ? MED : [otra];
+      if (esMed && q("limit") !== "1") pedidos.push(+q("offset"));
+      const o = +q("offset"), n = Math.min(1000, +q("limit") || 1000);
+      return r.fulfill({ json: F.slice(o, o + n), headers: { "Content-Range": `${o}-${o}/${F.length}`, "Access-Control-Expose-Headers": "Content-Range", "Access-Control-Allow-Origin": "*" } });
+    });
+    return pedidos;
+  }
+
+  test("Se cuentan sin bajarlas y salen todas al abrir su sección", async ({ page, errores }) => {
+    const pedidos = await base(page);
+    await abrir(page, "#estructura/fuentes/entidad/osl");
+    const a = page.locator("#fuL2 .fu-es > li", { has: page.locator('[data-fuag="osl"]') });
+    await expect(a.locator(".fu-en small")).toHaveText("2,050 medidas · 1 fuente");
+    await expect(a.locator("details[data-fumed] summary")).toContainText("2,050");
+    expect(pedidos).toEqual([]);
+    await a.locator("details[data-fumed] summary").click();
+    await expect(a.locator("details[open] .fu-row")).toHaveCount(20);
+    await expect(a.locator("details[open] summary")).toContainText("2,050");
+    await expect(a.locator(".fu-en small")).toHaveText("2,050 medidas · 1 fuente");
+    expect(pedidos.sort((x, y) => x - y)).toEqual([0, 1000, 2000]);
+  });
+
+  test("Un enlace directo a una medida y el buscador las encuentran", async ({ page, errores }) => {
+    await base(page);
+    await abrir(page, "#estructura/fuentes/cita-m2049");
+    await expect(page.locator('#fuL2 [data-fuo="cita-m2049"]')).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator('.fu-ficha[data-fp="cita-m2049"]')).toBeInViewport();
+    await page.goto("about:blank");
+    await abrir(page, "#estructura/fuentes?cita=gobierno/legisladores");
+    await expect(page.locator("#fuL2 .fu-row").first()).toBeVisible();
+    await expect(page.locator("#fuL2 .fu-gr small")).toContainText("2,051");
+    await page.goto("about:blank");
+    await abrir(page, "#estructura/fuentes");
+    await page.locator("#fuQh").fill("P. del S. 1777");
+    await expect(page.locator('#fuL2 [data-fuo="cita-m1777"]')).toBeVisible();
+  });
+});

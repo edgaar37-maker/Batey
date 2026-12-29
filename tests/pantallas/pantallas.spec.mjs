@@ -103,17 +103,17 @@ test.describe("Pestañas", () => {
     await abrir(page, "#estructura/fuentes/entidad/estado");
     await page.locator('[data-fudb="reglamentos"]').click();
     await expect(page).toHaveURL(/#estructura\/fuentes\/bd\/reglamentos$/);
-    await expect(page.locator("#fuDbM #regentry #regQ")).toBeVisible();
-    await page.locator("[data-fux]").click();
+    await expect(page.locator(".fu-dbm #regentry #regQ")).toBeVisible();
+    await page.locator('[data-fudb="reglamentos"]').click();
     await expect(page).toHaveURL(/entidad\/estado$/);
     await abrir(page, "#estructura/fuentes/entidad/contr");
     await page.locator('[data-fudb="auditorias"]').click();
-    await expect(page.locator("#fuDbM #audentry #audQ")).toBeVisible();
+    await expect(page.locator(".fu-dbm #audentry #audQ")).toBeVisible();
     await abrir(page, "#estructura/fuentes/entidad/jsf");
     await expect(page.locator("[data-fudb]")).toHaveCount(4);
     await page.locator('[data-fudb="jsf-presupuesto"]').click();
-    await expect(page.locator("#fuDbM .regsum")).toContainText("registros");
-    await expect(page.locator("#fuDbM .regl > li").first()).toBeVisible();
+    await expect(page.locator(".fu-dbm .regsum")).toContainText("registros");
+    await expect(page.locator(".fu-dbm .regl > li").first()).toBeVisible();
   });
 
   test("Estructura", async ({ page, errores }) => {
@@ -641,18 +641,44 @@ test.describe("Estructura", () => {
     await f.locator('[data-fuall="exe"]').click();
     await f.locator('.fu-tree [data-fuag="salud"]').click();
     await expect(page).toHaveURL(/#estructura\/fuentes\/entidad\/salud$/);
-    await expect(f.locator(".fu-agt")).toHaveText("Departamento de Salud");
-    await f.locator('#fuA [data-fuo="informe-semanal-de-enfermedades-arbovirales"]').click();
+    // Todo se abre debajo de su fila, en la misma página (pedido del dueño, 29 dic. 2026)
+    const inf = f.locator('[data-fuo="informe-semanal-de-enfermedades-arbovirales"]');
+    await inf.click();
     await expect(f.locator(".fu-files > li").first()).toContainText("Último archivo añadido");
-    await expect(atras).toContainText("Departamento de Salud");
-    await atras.click();
-    await expect(f.locator(".fu-agt")).toHaveText("Departamento de Salud");
-    await expect(atras).toContainText("Fuentes");
-    await atras.click();
-    await expect(f.locator('[data-fugr="leg"]')).toBeVisible();
+    await expect(f.locator('[data-fugr="leg"]')).toBeAttached();
     await atras.click();
     await expect(f).toHaveCount(0);
     await expect(page).toHaveURL(/#gobierno/);
+    // Al volver con el librito, lo que estaba abierto sigue abierto
+    await page.locator("#fuTop").click();
+    await expect(inf).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("Fuentes: lo abierto se queda abierto, el documento va en la página y el hilo colapsa su rama", async ({ page, errores }) => {
+    await abrir(page, "#estructura/fuentes/entidad/salud");
+    const f = fuentes(page), salud = f.locator('.fu-in[data-k="e/salud"]'), donde = f.locator(".fu-loc");
+    await f.locator('[data-fuo="informe-semanal-de-enfermedades-arbovirales"]').click();
+    await f.locator(".fu-ficha [data-fudv]").first().click();
+    // El documento se ve debajo de su fila, sin otra ventana
+    await expect(f.locator(".fu-files > li").first().locator(".docv.in")).toBeVisible();
+    await expect(page.locator("[role=dialog]:visible")).toHaveCount(0);
+    // Dónde está: rama, entidad e informe a la vista
+    await expect(donde).toContainText("Rama Ejecutiva");
+    await expect(donde).toContainText("Departamento de Salud");
+    await expect(donde).toContainText("Informe Semanal de Enfermedades Arbovirales");
+    // Otra entidad no cierra la primera ni su documento
+    await f.locator('[data-fuag="educacion"], [data-fuag="estado"]').first().click();
+    await expect(f.locator('.fu-in[data-k^="e/"]:not([data-k*=">"])')).toHaveCount(2);
+    await expect(salud.locator(".docv.in")).toHaveCount(1);
+    await salud.locator(".docv.in [data-docx]").click();
+    await expect(f.locator(".docv")).toHaveCount(0);
+    // El hilo del informe colapsa solo el informe; el de la entidad, la entidad
+    await salud.locator('.fu-in[data-k*=">p/"] > .fu-th').click({ position: { x: 12, y: 60 } });
+    await expect(salud.locator(".fu-ficha")).toHaveCount(0);
+    await expect(salud).toBeVisible();
+    await salud.locator("> .fu-th").click({ position: { x: 12, y: 60 } });
+    await expect(salud).toHaveCount(0);
+    await expect(f.locator('[data-fuag="salud"]')).toBeInViewport();
   });
 
   test("Fuentes: buscador y filtro por tema", async ({ page, errores }) => {
@@ -668,7 +694,7 @@ test.describe("Estructura", () => {
     await expect(f.locator(".fu-left [role=status]")).toContainText("no respondieron");
     await f.locator("#fuQh").fill("departamento de salud");
     await f.locator('.fu-left [data-fuag="salud"]').first().click();
-    await expect(f.locator(".fu-agt")).toHaveText("Departamento de Salud");
+    await expect(f.locator('.fu-in[data-k="q>e/salud"]')).toContainText("Informe Semanal de Enfermedades Arbovirales");
   });
 
   // Todas las fuentes en el mismo lugar (pedido del dueño, 29 dic. 2026): un ⓘ abre la página «Fuentes», no otra ventana
@@ -854,7 +880,7 @@ test.describe("Estructura", () => {
       a.dataset.fuo = "cita-1qrgk44"; a.dataset.fuu = window.PR_DATA.org.pdf; document.body.appendChild(a);
     });
     await page.locator("#prueba-fu").click();
-    await expect(fuentes(page).locator("#fuT")).toContainText("Estructura del Gobierno");
+    await expect(fuentes(page).locator('[data-fuo="cita-1qrgk44"]')).toHaveAttribute("aria-expanded", "true");
     await expect(fuentes(page).locator(".fu-files > li").first()).toHaveClass(/fu-hl/);
   });
 

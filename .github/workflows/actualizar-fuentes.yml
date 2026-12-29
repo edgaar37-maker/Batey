@@ -186,6 +186,12 @@ jobs:
         continue-on-error: true
         run: python3 scripts/sutra_vetos.py 2>&1 | tee data/fuentes/.actualizacion/vetos.txt; exit ${PIPESTATUS[0]}
 
+      - name: "SUTRA: informes de comisión y entirillados nuevos de los proyectos en trámite"
+        if: steps.modo.outputs.liviana != '1'
+        id: informes
+        continue-on-error: true
+        run: python3 scripts/sutra_informes.py --minutos 15 ${{ steps.modo.outputs.leyes }} 2>&1 | tee data/fuentes/.actualizacion/informes.txt; exit ${PIPESTATUS[0]}
+
       - name: "SUTRA: nombramientos del gobernador (trámite, votos y PDF)"
         id: nombramientos
         continue-on-error: true
@@ -480,6 +486,7 @@ jobs:
           MEDIDAS: ${{ steps.medidas.outcome }}
           MEDIDAS_CAMARA: ${{ steps.medidas_camara.outcome }}
           VETOS: ${{ steps.vetos.outcome }}
+          INFORMES: ${{ steps.informes.outcome }}
           NOMBRAMIENTOS: ${{ steps.nombramientos.outcome }}
           OCR: ${{ steps.ocr.outcome }}
           ORDENES: ${{ steps.ordenes.outcome }}
@@ -506,6 +513,7 @@ jobs:
           [ "$MEDIDAS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer las medidas de los senadores (se conservan las que ya estaban)."
           [ "$MEDIDAS_CAMARA" = "failure" ] && fallas="$fallas\n- SUTRA no respondió al leer las medidas de los representantes (se conservan las que ya estaban)."
           [ "$VETOS" = "failure" ] && fallas="$fallas\n- No se pudo bajar el PDF de algún veto nuevo de SUTRA (se intenta de nuevo mañana)."
+          [ "$INFORMES" = "failure" ] && fallas="$fallas\n- SUTRA no entregó muchos informes de comisión o entirillados de los proyectos en trámite (se intenta de nuevo mañana)."
           [ "$NOMBRAMIENTOS" = "failure" ] && fallas="$fallas\n- SUTRA no respondió con los nombramientos o cambió el formato de su ficha (se conservan los que ya estaban)."
           [ "$OCR" = "failure" ] && fallas="$fallas\n- No se pudo leer con OCR el PDF de alguna ley nueva."
           [ "$ORDENES" = "failure" ] && fallas="$fallas\n- El Departamento de Estado (estado.pr.gov / docs.pr.gov) no respondió o su listado vino incompleto (no se cambió nada de las órdenes)."

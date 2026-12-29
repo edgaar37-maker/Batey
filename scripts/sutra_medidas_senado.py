@@ -194,6 +194,17 @@ def get(nombre, url):
     return (HTML / nombre).read_text(encoding="utf-8") if HTML else A.intentar(lambda: S.get(url))
 
 
+def repetidas(medidas, otras):
+    """SUTRA a veces da el mismo número a dos medidas (P. del S. 701: ficha 158117, y 163292 desde el 17 dic. 2026).
+    La app identifica cada medida por su número: la primera ficha lo conserva y las demás llevan el suyo al lado."""
+    primera = {}
+    for m in [*medidas, *otras]:
+        primera[m["codigo_sutra"]] = min(m["sutra"], primera.get(m["codigo_sutra"], m["sutra"]))
+    for m in medidas:
+        cod = codigo(m["codigo_sutra"])[0]
+        m["medida"] = cod if m["sutra"] == primera[m["codigo_sutra"]] else f"{cod} (ficha {m['sutra']})"
+
+
 def directorio(faltan):
     """M-<n> de los legisladores que faltan, del directorio de SUTRA (cuatrienio actual), por nombre
     exacto (sin acentos ni espacios dobles). Nunca adivina: un nombre que no aparece igual queda fuera."""
@@ -317,6 +328,8 @@ def main():
     vigentes = {s for l in listas.values() for s in l["medidas"]}
     medidas = sorted((m for s, m in ya.items() if s in vigentes),
                      key=lambda m: (m["radicada"] or "", m["codigo_sutra"]), reverse=True)
+    otro = FUENTES / ("medidas-camara-2025.json" if CAMARA == "senate" else "medidas-senado-2025.json")
+    repetidas(medidas, json.loads(otro.read_text(encoding="utf-8"))["medidas"] if otro.exists() else [])
     senadores = [listas[n] for n in P[CAMARA] if n in listas]
     cambio = (resumen["nuevas"] or resumen["cambiadas"] or len(medidas) != len(previo["medidas"])
               or senadores != previo[LEG])

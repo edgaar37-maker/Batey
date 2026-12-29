@@ -19,33 +19,17 @@
   "bytes": 19771614,
   "sha256": "d31b57007d4f878753917ccbc61208e1a2a8da1659e095cac743f3641f0576e4"
  },
- "web-eventos": {
-  "url": "https://www.ceepur.org/eventoscee/",
-  "bytes": 31374
+ "legisladores-por-partido-1968-2016": {
+  "url": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe%20Estadistico%20EG2016%20-%20Parte2.pdf",
+  "pagina_pdf": 95,
+  "bytes": 19771614,
+  "sha256": "d31b57007d4f878753917ccbc61208e1a2a8da1659e095cac743f3641f0576e4"
  },
- "web-2016": {
-  "url": "http://elecciones2016.ceepur.org/",
-  "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>"
- },
- "web-2012": {
-  "url": "http://168.62.166.179/eg2012/main/homepage.xml",
-  "error": "<urlopen error timed out>"
- },
- "web-2008": {
-  "url": "http://168.62.166.179/Informe%20Estadistico/ElecGen2008/index.html",
-  "error": "<urlopen error timed out>"
- },
- "web-2004": {
-  "url": "http://168.62.166.179/Informe%20Estadistico/ElecGen2004/index.html",
-  "error": "<urlopen error timed out>"
- },
- "web-catano-2026": {
-  "url": "https://catano2026.ceepur.org/Noche_del_Evento_128/index.html",
-  "bytes": 983
- },
- "web-catano-2026-datos": {
-  "url": "https://catano2026.ceepur.org/Noche_del_Evento_128/data/ALCALDE_Resumen.xml",
-  "error": "HTTP Error 404: Not Found"
+ "proclama-catano-2026": {
+  "url": "https://ceepur.org/eleccionespecialcatano2026/docs/PROCLAMA-ELECCON-ESPECIAL-ALCALDE-DE-CATA%C3%91O.pdf",
+  "pagina_pdf": 1,
+  "bytes": 633302,
+  "sha256": "e073c85cbee1061da84e4a0d711023c37d36358b6f7629f7e5538bd98485137a"
  },
  "censo-2020": {
   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",

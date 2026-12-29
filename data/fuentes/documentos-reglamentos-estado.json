@@ -1,6 +1,6 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
- "consultado": "2026-12-29T02:53:48Z",
+ "consultado": "2026-12-29T18:19:03Z",
  "nota": "PDF de cada reglamento radicado desde 2025-01-01, tal como lo publica el registro oficial, con su huella SHA-256.",
  "documentos": [
   {
@@ -2510,6 +2510,39 @@
    "ruta": "reglamentos/9830.pdf",
    "sha256": "16825b219dcdbbc6019031282f242ef903f249ea69c5c9215fdd9eb758bf0e6c",
    "bytes": 1560748
+  },
+  {
+   "reglamento": "9831",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9831.pdf",
+   "archivo": "9831.pdf",
+   "ruta": "reglamentos/9831.pdf",
+   "sha256": "fcebc6d92b3194a0a899e9de8232a73a2d5fe4f62ea136efb91b90f2a21a2af7",
+   "bytes": 972572
+  },
+  {
+   "reglamento": "9832",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9832.pdf",
+   "archivo": "9832.pdf",
+   "ruta": "reglamentos/9832.pdf",
+   "sha256": "3960670cad4dfc1a5da40a067a2cddacc91f78b6009bf74a975e07bb09bbbd13",
+   "bytes": 1957942
+  },
+  {
+   "reglamento": "9833",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "idioma": "es",
+   "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9833.pdf",
+   "archivo": "9833.pdf",
+   "ruta": "reglamentos/9833.pdf",
+   "sha256": "873cf20fc0fc252d9ba3fba41cf0dfa4561fe1dcd2c3948bd97f7dd39818a833",
+   "bytes": 783469
   }
  ]
 }

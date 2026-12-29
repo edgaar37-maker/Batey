@@ -535,7 +535,7 @@
     requestAnimationFrame(f);
   }
   function frame() { draw(); renderList(); }
-  function fullRender(skipDetail) { W = Math.max(320, wrap.clientWidth - 12); draw(); renderLegend(); renderList(); if (skipDetail !== true) renderDetail(); }
+  function fullRender(skipDetail) { if (!wrap) return; W = Math.max(320, wrap.clientWidth - 12); draw(); renderLegend(); renderList(); if (skipDetail !== true) renderDetail(); }
   function syncControls() {
     document.getElementById("selFrom").value = state.from; document.getElementById("selTo").value = state.to;
     document.getElementById("viewRange").textContent = state.from + " \u2013 " + state.to;

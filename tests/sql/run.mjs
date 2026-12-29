@@ -198,7 +198,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && f !== "documentos-contralor-informes.json" && f !== "documentos-jsf.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && f !== "documentos-contralor-informes.json" && f !== "documentos-jsf.json" && f !== "documentos-leyes-1993-2024.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -832,6 +832,32 @@ await ok("se busca sin importar acentos ni mayúsculas", async () => {
 });
 await fails("nadie del público escribe reglamentos", () => as(U, "update public.regulations set status = 'repealed'"));
 
+console.log("\nLeyes de 1993 a 2024 (SUTRA)");
+const LA = leerSi("data/fuentes/leyes-1993-2024-sutra.json"), DLA = leerSi("data/fuentes/documentos-leyes-1993-2024.json");
+await ok("cada ley del listado está en la base con su título literal, su fecha, su documento y la fuente", async () => {
+  if (!LA || LA.leyes.length < 7800) throw new Error("se esperaban al menos 7,800 leyes en el archivo");
+  // «Documento en proceso»: aviso que SUTRA pone en lugar del texto; la ley queda sin documento y con nota
+  const docs = new Map(DLA.documentos.filter((d) => !/^documento en proceso/i.test(d.archivo)).map((d) => [d.sutra_id, d]));
+  const r = (await as(null, `select l.sutra_id, l.law_number, l.measure_code, l.title_es, l.signed_on::text f, l.doc_path, l.doc_sha256, l.doc_bytes, l.doc_url, jsonb_array_length(l.votes) v, s.url
+    from public.past_laws l join public.sources s on s.id = l.source_id`)).rows;
+  const con = LA.leyes.filter((l) => l.firma && l.titulo), by = new Map(r.map((x) => [x.sutra_id, x]));
+  eq(r.length, con.length, "leyes");
+  const mal = con.filter((l) => { const x = by.get(l.sutra), d = docs.get(l.sutra); return !x || x.law_number !== l.ley || x.measure_code !== l.medida || x.title_es !== l.titulo || x.f !== l.firma ||
+    x.doc_path !== (d ? d.ruta : null) || x.doc_sha256 !== (d ? d.sha256 : null) || x.doc_bytes !== (d ? d.bytes : null) || x.v !== (l.votos || []).length || x.url !== LA.listado; });
+  eq(mal.map((l) => l.ley).slice(0, 5), [], "leyes que no cuadran con el archivo");
+});
+await ok("los totales de los filtros cuadran con la lista del cuatrienio", async () => {
+  const f = (await as(null, "select public.past_laws_facets('2017-01-02', '2021-01-02') f")).rows[0].f;
+  const n = (await as(null, "select count(*)::int n, count(*) filter (where nature_pending)::int p, count(*) filter (where 'enmienda' = any(nature))::int e from public.past_laws where signed_on >= '2017-01-02' and signed_on < '2021-01-02'")).rows[0];
+  eq([f.total, f.pending, f.nature.enmienda], [n.n, n.p, n.e], "totales");
+});
+await ok("los errores de SUTRA llevan una nota visible", async () => {
+  const r = Object.fromEntries((await as(null, "select sutra_id, notes from public.past_laws where sutra_id in (100428, 129049)")).rows.map((x) => [x.sutra_id, x.notes || ""]));
+  if (!/a 2 medidas distintas/.test(r[100428]) || !/Documento en proceso/.test(r[129049])) throw new Error("faltan notas: " + JSON.stringify(r));
+  eq((await as(null, "select count(*)::int n from public.past_laws where doc_path is null and notes is null")).rows[0].n, 14, "leyes sin documento ni enlace en SUTRA (la 140-1997, repetida, ya lleva nota)");
+});
+await fails("nadie del público escribe leyes anteriores", () => as(U, "update public.past_laws set title_es = 'x'"));
+
 console.log("\nInformes de auditoría de la Oficina del Contralor");
 const CI = leerSi("data/fuentes/contralor-informes.json"), DCI = leerSi("data/fuentes/documentos-contralor-informes.json");
 await ok("cada informe de la búsqueda de la OCPR está en la base con su entidad, su fecha, su tipo y la fuente", async () => {
@@ -962,8 +988,9 @@ await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio c
       bool_and(case when p.id like 'votaciones-senado%' then p.agency_id = 'sen' when p.id like 'votaciones-camara%' then p.agency_id = 'cam' else true end) camaras
     from public.source_files f join public.source_products p on p.id = f.product_id where p.category = 'Documento de la app'`)).rows[0];
   // + la colección de vetos expresos (56 PDF al crearla), los PDF de las sesiones del Senado (60) y la Cámara (12), los del trámite de los nombramientos (1,856)
-  // y los de los reglamentos radicados desde 2025 (216 al crear la colección, 4 dic. 2026) y los informes del Contralor publicados desde 2025 (142)
-  eq(r, { n: 3893 + 56 + 72 + 1856 + 216 + 142, colecciones: 17, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
+  // y los de los reglamentos radicados desde 2025 (216 al crear la colección, 4 dic. 2026) y los informes del Contralor publicados desde 2025 (142),
+  // y el texto de las leyes de 1993 a 2024 (7,815: una colección por cuatrienio)
+  eq(r, { n: 3893 + 56 + 72 + 1856 + 216 + 142 + 7815, colecciones: 25, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

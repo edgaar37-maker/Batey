@@ -83,6 +83,67 @@ test.describe("Leyes", () => {
     await expect(ley2).toHaveAttribute("open", "");
   });
 
+  test("La lista sigue el cuatrienio escogido arriba y dice cuándo no hay leyes", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/leyes");
+    const titulo = page.locator("#lawentry h3"), leyes = page.locator("#lawList details[data-li]");
+    const escoger = async (y) => { await page.locator("#gterm [data-tdd]").click(); await page.locator(`.tchip[data-term="${y}"]`).click(); };
+    await expect(titulo).toHaveText("Leyes del cuatrienio 2025–2029");
+    await expect(leyes).toHaveCount(3);
+    // Sin leyes en la app (antes de 1993): se dice, sin buscador ni filtros, con un botón al más reciente que sí tiene
+    await escoger("1989");
+    await expect(titulo).toHaveText("Leyes del cuatrienio 1989–1993");
+    await expect(page.locator("#lawList")).toContainText("Las leyes del cuatrienio 1989–1993 todavía no están en la app.");
+    await expect(leyes).toHaveCount(0);
+    await expect(page.locator("#lawFind")).toBeHidden();
+    await expect(page.locator("#lawCl")).toBeHidden();
+    await page.locator("[data-lawterm]").click();
+    await expect(page.locator("#gterm [data-tdd]")).toContainText("2025–2029");
+    await expect(page.locator("#lawFind")).toBeVisible();
+    // Abrir una ley desde la búsqueda del encabezado pone el cuatrienio de esa ley
+    await escoger("2017");
+    await page.fill("#bqQ", "Ley 2-2025");
+    await page.locator("#bqP .bq-m").first().click();
+    await expect(page.locator("#gterm [data-tdd]")).toContainText("2025–2029");
+    await expect(page.locator("#lawList details[data-li][open]")).toContainText("Ley 2-2025");
+  });
+
+  test("Leyes de un cuatrienio anterior: 50 a la vez, búsqueda, filtros, votaciones y Word", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/leyes");
+    const leyes = page.locator("#lawList details[data-li]");
+    await page.locator("#gterm [data-tdd]").click();
+    await page.locator('.tchip[data-term="2017"]').click();
+    await expect(page.locator("#lawentry h3")).toHaveText("Leyes del cuatrienio 2017–2021");
+    await expect(leyes).toHaveCount(50);
+    await expect(page.locator("[data-lawtog]").first()).toContainText("60 leyes");
+    await page.locator("[data-lawmore]").click();
+    await expect(leyes).toHaveCount(60);
+    await expect(page.locator("[data-lawmore]")).toHaveCount(0);
+    // Abierta: Word para descargar y las votaciones con el texto de SUTRA; sin documento, lo dice
+    await leyes.nth(0).locator("summary").first().click();
+    await expect(leyes.nth(0).locator("a[download]")).toHaveAttribute("href", /leyes\/2019\/060-1060\.doc$/);
+    await leyes.nth(0).locator(".lvd > summary").click();
+    await expect(leyes.nth(0).locator(".lpev")).toContainText("Aprobado por Cámara en Votación Final, 46-00-00");
+    await leyes.nth(1).locator("summary").first().click();
+    await expect(leyes.nth(1)).toContainText("SUTRA no tiene el documento de esta ley.");
+    // Un PDF se abre en el visor
+    await leyes.nth(2).locator("summary").first().click();
+    await expect(leyes.nth(2).locator("[data-docv]")).toBeVisible();
+    await page.locator("#lclM").selectOption("3");
+    await expect(leyes).toHaveCount(2);
+    await page.locator("#lclM").selectOption("");
+    await page.fill("#lawQ", "ley 7-2019");
+    await expect(leyes).toHaveCount(1);
+    await expect(leyes).toContainText("Ley 7-2019");
+  });
+
+  test("La búsqueda del encabezado encuentra una ley anterior y la abre en su cuatrienio", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/leyes");
+    await page.fill("#bqQ", "Ley 12-2019");
+    await page.locator("#bqP .bq-m").first().click();
+    await expect(page.locator("#gterm [data-tdd]")).toContainText("2017–2021");
+    await expect(page.locator("#lawList details[data-li][open]")).toContainText("Ley 12-2019");
+  });
+
   test("Clasificación: filtro por naturaleza, etiquetas y la regla visible", async ({ page, errores }) => {
     await abrir(page, "#gobierno/leyes");
     const cl = page.locator("#lawCl");

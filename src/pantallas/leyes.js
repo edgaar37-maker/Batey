@@ -1,12 +1,61 @@
   // Leyes del cuatrienio en la pestaña Gobierno: lista que se abre y se cierra con un toque (empieza abierta, pedido del dueño el 22 dic. 2026);
   // el buscador la filtra. Cada ley se abre con su PDF, sus documentos y las votaciones cargadas, como en las ventanas de cada cuerpo.
   var LEYES = (function () {
-    var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), laws = null, failed = false, shown = true, view = [];
+    // Textos de las leyes de 1993 a 2024 (tabla past_laws): sin autores ni voto de cada legislador cargados
+    Object.assign(UI.es, { lpMore: "Ver {n} más", lpEv: "Votaciones", lpEvNone: "SUTRA no lista votaciones finales para esta ley.", lpEvDoc: "Documento", lpWord: "Descargar la ley (Word)", lpNoDoc: "SUTRA no tiene el documento de esta ley.",
+      lpAs: "Cada ley aparece como se aprobó, sin las enmiendas posteriores." });
+    Object.assign(UI.en, { lpMore: "Show {n} more", lpEv: "Votes", lpEvNone: "SUTRA lists no final votes for this law.", lpEvDoc: "Document", lpWord: "Download the law (Word)", lpNoDoc: "SUTRA does not have this law's document.",
+      lpAs: "Each law appears as enacted, without later amendments." });
+    var PAGE = 50, lim = PAGE; // leyes que se dibujan a la vez: con todas, un teléfono se queda pegado
+    // Cuatrienios anteriores: se piden a la base por partes. P = lo pedido del cuatrienio que se ve.
+    var PAST0 = 1993, P = null, pastN = null, pTimer = null;
+    var box = document.getElementById("lawList"), q = document.getElementById("lawQ"), all = null, laws = null, term = null, failed = false, shown = true, view = [];
+    // La lista sigue el cuatrienio escogido junto al título «Gobierno» (pedido del dueño, 28 dic. 2026): «all» son todas las
+    // leyes de la base y «laws», las firmadas en ese cuatrienio (del 2 de enero de un año al 1 de enero de cuatro años después).
+    function inTerm(l, y) { return l.signed >= y + "-01-02" && l.signed < (+y + 4) + "-01-02"; }
+    function span(y) { return y + "\u2013" + (+y + 4); }
+    function isPast(y) { return +y >= PAST0 && +y < 2025; }
+    // Cuatrienio de una ley de 1993 a 2024 por el año de su número
+    function pastTerm(n) { var y = +n.split("-")[1]; return String(y - (y - PAST0) % 4); }
+    function setTerm() { lim = PAGE; term = ELEC.term; P = isPast(term) ? { rows: [], total: null, f: null, wait: true, fail: false, seq: 0 } : null; setLaws(); }
+    function setLaws() { if (term == null) return setTerm(); laws = all && all.filter(function (l) { return inTerm(l, term); }); }
+    // Cuatrienios que tienen leyes en la app, del más reciente al más antiguo
+    function withLaws() { return termYears().filter(function (y) { return isPast(y) || (all || []).some(function (l) { return inTerm(l, y); }); }); }
+    // Lo llama renderElec(): si cambió el cuatrienio, la lista empieza sin los filtros del anterior
+    function sync() { if (term === ELEC.term) return; fNat = ""; fMat = ""; if (term && (isPast(term) || isPast(ELEC.term))) q.value = ""; setTerm(); renderCl(); render(); if (P) ask(); }
+    // Pide a la base las leyes del cuatrienio con la búsqueda y los filtros puestos (more: las siguientes). «open» abre la primera.
+    function ask(more, open) {
+      var p = P, me = ++p.seq, from = term + "-01-02", to = (+term + 4) + "-01-02", num = /^\s*(?:ley\s+)?(\d{1,4}-\d{4})\s*$/i.exec(q.value);
+      p.wait = true; p.fail = false; if (!more) { p.rows = []; p.total = null; }
+      render();
+      if (!p.f) BateySupabase.pastFacets(from, to).then(function (f) { p.f = f; if (P === p) { renderCl(); render(); } }, function () {});
+      return BateySupabase.pastLaws({ from: num ? null : from, to: num ? null : to, q: num ? "" : q.value, law: num && num[1].replace(/^0+/, ""), nature: fNat, subject: fMat, limit: PAGE, offset: p.rows.length }).then(function (r) {
+        if (P !== p || p.seq !== me) return;
+        p.wait = false; p.rows = p.rows.concat(r.rows); p.total = r.total; render();
+        var d = open && box.querySelector("details[data-li]");
+        if (d) { d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" }); }
+      }, function () { if (P === p && p.seq === me) { p.wait = false; p.fail = true; render(); } });
+    }
+    // Al escribir se espera un momento, para no preguntar por cada letra
+    function askSoon() { clearTimeout(pTimer); pTimer = setTimeout(function () { if (P) ask(); }, 300); }
+    // Abre una ley de otro cuatrienio en la lista: su cuatrienio arriba y la búsqueda con su número
+    function openPast(n) {
+      var y = pastTerm(n);
+      if (y !== ELEC.term) toYear(y);
+      fNat = ""; fMat = ""; q.value = n; shown = true; renderCl(); return ask(false, true);
+    }
+    function toYear(y) { ELEC.term = y; ELEC.sd = -1; ELEC.sd2 = -1; ELEC.hd = -1; ELEC.hover = -1; ELEC.pin = -1; renderElec(); }
+    // Pone arriba el cuatrienio de una ley, para abrirla en la lista; sin ley, el más reciente si el escogido no tiene leyes
+    function toTerm(l) {
+      if (!l && isPast(ELEC.term)) { toYear("2025"); return; } // «Ver todos» de la búsqueda del encabezado: el cuatrienio actual
+      var y = l ? termYears().filter(function (t) { return inTerm(l, t); })[0] : all && !laws.length ? withLaws()[0] : null;
+      if (y && y !== ELEC.term) toYear(y);
+    }
     var es = function () { return lang === "es"; }, N = function (n) { return n.toLocaleString("es-PR"); };
     // Clasificación por naturaleza y materia (data/fuentes/clasificacion-leyes.json, de scripts/clasificar_leyes.py).
     // Solo se muestra lo que pasó las reglas o se revisó a mano; lo demás queda «Por revisar».
     var clReady = null, CL = null, LPRA = null, BASES = {}, NOMS = {}, fNat = "", fMat = "", NATS = ["enmienda", "nueva", "derogacion", "organica", "presupuesto", "contributiva", "conmemorativa"];
-    function cl(l) { return CL && CL[l.law] || null; }
+    function cl(l) { return l.cl || CL && CL[l.law] || null; }
     function natOk(c) { return c && c.pend.indexOf("naturaleza") < 0 ? c.n : []; }
     function matOf(c) { return c && c.m ? c.m : null; }
     function matName(n) { var t = LPRA && LPRA.titulos[n]; return t ? (es() ? t.es : t.en) : ""; }
@@ -46,9 +95,12 @@
     }
     // La ficha de quien gobierna muestra sus leyes con el mismo nombre y las mismas etiquetas
     window.LEYN = { name: lawName, tags: tagsHtml };
-    // Enlace a otra ley que está en la lista (solo las de este cuatrienio: las demás no están en la app)
-    function hasLaw(n) { return !!(laws && laws.some(function (x) { return x.law === n; })); }
-    function goA(n, html) { return '<a href="#gobierno/leyes" class="lgo" data-lawgo="' + esc(n) + '">' + html + '</a>'; }
+    // Enlace a otra ley que está en la lista (solo las que están en la app)
+    // De 1993 a 2024, solo si SUTRA la tiene (data/fuentes/leyes-1993-2024-numeros.json)
+    function hasPast(n) { var p = n.split("-"), a = pastN && pastN[p[1]]; return !!a && +p[0] >= 1 && +p[0] <= a.max && a.faltan.indexOf(+p[0]) < 0; }
+    function hasLaw(n) { return hasPast(n) || !!(all && all.some(function (x) { return x.law === n; })); }
+    // Casi toda ley nombra otra anterior: con la ley cerrada ese texto no es enlace (.lgp), para que tocarla la abra
+    function goA(n, html) { return '<a href="#gobierno/leyes" class="lgo' + (hasPast(n) ? ' lgp' : '') + '" data-lawgo="' + esc(n) + '">' + html + '</a>'; }
     function linkify(txt, self) {
       return esc(txt).replace(/Ley(?:\s+N[uú]m\.?)?\s+(\d+-\d{4})/gi, function (all, n) { return n !== self && hasLaw(n) ? goA(n, all) : all; });
     }
@@ -56,9 +108,10 @@
     var clBox = document.createElement("div"); clBox.className = "lcl"; clBox.id = "lawCl"; clBox.hidden = true;
     document.getElementById("lawFind").insertAdjacentElement("afterend", clBox);
     function renderCl() {
-      if (!CL || !laws) { clBox.hidden = true; return; }
+      if (!CL || (P ? !P.f : !laws || !laws.length)) { clBox.hidden = true; return; }
       var cn = {}, cm = {}, np = 0;
-      laws.forEach(function (l) { var c = cl(l); if (!c) return; natOk(c).forEach(function (k) { cn[k] = (cn[k] || 0) + 1; }); if (matOf(c)) cm[c.m] = (cm[c.m] || 0) + 1; if (c.pend.indexOf("naturaleza") >= 0) np++; });
+      if (P) { cn = P.f.nature; cm = P.f.subject; np = P.f.pending; }
+      else laws.forEach(function (l) { var c = cl(l); if (!c) return; natOk(c).forEach(function (k) { cn[k] = (cn[k] || 0) + 1; }); if (matOf(c)) cm[c.m] = (cm[c.m] || 0) + 1; if (c.pend.indexOf("naturaleza") >= 0) np++; });
       // Naturaleza y materia: dos listas desplegables en una fila, las dos con «Todas» de entrada (pedido del dueño, 22 dic. 2026)
       var opt = function (v, lbl, n, sel) { return '<option value="' + v + '"' + (sel === v ? " selected" : "") + '>' + esc(lbl) + (n != null ? ' (' + N(n) + ')' : '') + '</option>'; };
       var h = '<div class="lclrow"><label class="lcf"><span class="lcll">' + esc(tt("clN")) + '</span><select class="lsel" id="lclN">' + opt("", tt("clAll"), null, fNat) +
@@ -76,7 +129,7 @@
     clBox.addEventListener("click", function (e) {
       if (e.target.closest("[data-lchow]")) showHow();
     });
-    clBox.addEventListener("change", function (e) { if (e.target.id === "lclM") { fMat = e.target.value; shown = true; render(); } else if (e.target.id === "lclN") { fNat = e.target.value; shown = true; render(); } });
+    clBox.addEventListener("change", function (e) { if (e.target.id === "lclM") fMat = e.target.value; else if (e.target.id === "lclN") fNat = e.target.value; else return; shown = true; lim = PAGE; if (P) ask(); else render(); });
     function loadCl() {
       var j = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }, nom, cla;
       // Nombres revisados a mano para las leyes cuyo título no trae uno entre comillas (o trae uno que no es el de una ley)
@@ -159,6 +212,7 @@
     // Lo que se ve al abrir una ley, con la misma forma en toda la app (pedido del dueño, 26 dic. 2026): fecha y
     // botones, Autoría, y dos filas que se abren, Coautores y Votaciones, conectadas a la ley con una línea.
     function body(l) {
+      if (l.past) return pastBody(l);
       LV[l.code] = l;
       var s = '<div class="ltop"><small>' + esc(tt("lawsSigned", { d: fmtDate(l.signed) })) + ' · ' + esc(l.code) + '</small><p class="docb">' + lawBtns(l) + '</p>';
       if (!l.pdf) s += '<p class="note">' + esc(tt("lawsNoPdf")) + '</p>';
@@ -166,20 +220,43 @@
       s += '<div class="ltr"><details class="vgrp lvd"><summary>' + esc(tt("lawsVotes")) + '<span class="lvsum" title="' + esc(tt("lvSumT")) + '"></span></summary><div class="lvs" data-lv="' + esc(l.code) + '"><p class="note">' + esc(tt("lawsVLoading")) + '</p></div></details></div>';
       return s;
     }
+    // Ley de 1993 a 2024: fecha y botones, y sus votaciones finales con el texto literal de SUTRA y su documento oficial
+    function pastBody(l) {
+      var s = '<div class="ltop"><small>' + esc([tt("lawsSigned", { d: fmtDate(l.signed) }), l.code].filter(Boolean).join(" · ")) + '</small><p class="docb">' +
+        (l.word ? '<a class="btn sm" href="' + esc(l.word.url) + '" download="' + esc(l.word.file) + '">' + esc(tt("lpWord")) + '</a>' : '') +
+        lawBtns(l) + '</p>';
+      if (!l.pdf && !l.word) s += '<p class="note">' + esc(tt("lpNoDoc")) + '</p>';
+      if (l.note) s += '<p class="note">' + esc(l.note) + '</p>';
+      return s + '</div><div class="ltr"><details class="vgrp lvd"><summary>' + esc(tt("lpEv")) + '</summary><div class="lvs">' + (l.votes.length ? '<ul class="lpev">' + l.votes.map(function (v) {
+        return '<li><b>' + esc(fmtDate(v.f)) + '</b> ' + esc(v.t) + (v.u ? ' <a href="' + esc(v.u) + '" target="_blank" rel="noopener">' + esc(tt("lpEvDoc")) + ' &#8599;</a>' : '') + '</li>';
+      }).join("") + '</ul>' : '<p class="note">' + esc(tt("lpEvNone")) + '</p>') + '</div></details></div>';
+    }
     function render() {
-      if (failed) { box.innerHTML = '<p class="note">' + esc(tt("govFail")) + ' <button type="button" class="btn sm" data-lawretry>' + esc(tt("lawsRetry")) + '</button></p>'; return; }
-      if (!laws) { box.innerHTML = '<p class="note">' + esc(tt("lawsLoading")) + '</p>'; return; }
-      var open = {}; box.querySelectorAll("details[data-li][open]").forEach(function (d) { open[view[+d.dataset.li].law] = 1; });
+      document.getElementById("lawT").textContent = tt("lawsTitle", { t: span(ELEC.term) });
+      document.getElementById("lawFind").hidden = !P && !!(laws && !laws.length && !failed);
+      if (P ? P.fail : failed) { box.innerHTML = '<p class="note">' + esc(tt("govFail")) + ' <button type="button" class="btn sm" data-lawretry>' + esc(tt("lawsRetry")) + '</button></p>'; return; }
+      if (P ? P.wait && !P.rows.length : !laws) { box.innerHTML = '<p class="note">' + esc(tt("lawsLoading")) + '</p>'; return; }
+      // Cuatrienio sin leyes en la app: se dice, con un botón a los que sí tienen
+      if (!P && !laws.length) {
+        var W = withLaws();
+        box.innerHTML = '<div class="lawnone"><p><b>' + esc(tt("lawsTermNone", { t: span(term) })) + '</b></p>' + (W.length ? '<p>' + esc(tt("lawsTermHave", { t: W.map(span).join(", ") })) + '</p><p>' +
+          '<button type="button" class="btn sm" data-lawterm>' + esc(tt("lawsTermGo", { t: span(W[0]) })) + '</button></p>' : '') + '</div>';
+        return;
+      }
+      var open = {}; box.querySelectorAll("details[data-li][open]").forEach(function (d) { var o = view[+d.dataset.li]; if (o) open[o.law] = 1; });
       var f = fold(q.value.trim());
-      view = laws.filter(function (l) { return (!f || fold(l.law + " " + l.code + " " + l.title).indexOf(f) >= 0) && clPass(l); });
-      var lbl = f || fNat || fMat ? tt("lawsCountQ", { m: N(view.length), n: N(laws.length) }) : tt("lawsCount", { n: N(laws.length) });
+      view = P ? P.rows : laws.filter(function (l) { return (!f || fold(l.law + " " + l.code + " " + l.title).indexOf(f) >= 0) && clPass(l); });
+      var cnt = P ? P.total || 0 : view.length, tot = P ? P.f && P.f.total : laws.length, vis = P ? view : view.slice(0, lim);
+      var lbl = (f || fNat || fMat) && tot != null ? tt("lawsCountQ", { m: N(cnt), n: N(tot) }) : tt("lawsCount", { n: N(cnt) });
       var h = '<button type="button" class="lawtog" data-lawtog aria-expanded="' + shown + '" aria-controls="lawUl"><span>' + esc(lbl) + '</span><b>' + esc(tt(shown ? "lawsHide" : "lawsShow")) + '</b></button>';
       if (shown) {
-        h += '<ul class="govl" id="lawUl">' + view.map(function (l, i) {
+        if (P) h += '<p class="note">' + esc(tt("lpAs")) + '</p>';
+        h += '<ul class="govl" id="lawUl">' + vis.map(function (l, i) {
           var nm = lawName(l);
           return '<li><details data-li="' + i + '"' + (open[l.law] ? ' open' : '') + '><summary><span class="lw"><span class="lwh"><b>' + esc(tt("govLaw", { n: l.law })) + '</b>' + tagsHtml(l) + '</span>' +
             (nm ? '<span class="lnm">' + (nm.ref && nm.ref !== l.law && hasLaw(nm.ref) ? goA(nm.ref, esc(nm.name)) : esc(nm.name)) + '</span>' + '<span class="lt">' + linkify(nm.what || l.title, l.law) + '</span>' : '<span class="lt">' + linkify(l.title, l.law) + '</span>') + '</span></summary><div class="lbody">' + (open[l.law] ? body(l) : '') + '</div></details></li>';
         }).join("") + '</ul>';
+        if (cnt > vis.length) h += '<button type="button" class="btn sm lawmore" data-lawmore' + (P && P.wait ? ' disabled' : '') + '>' + esc(P && P.wait ? tt("lawsLoading") : tt("lpMore", { n: N(Math.min(PAGE, cnt - vis.length)) })) + '</button>';
         if (!view.length) h += '<p class="note">' + esc(tt("govNone")) + '</p>';
         else if (view.length > 8) h += '<button type="button" class="btn sm lawup" data-lawtog>' + esc(tt("lawsHide")) + ' &uarr;</button>';
       }
@@ -187,27 +264,32 @@
     }
     // Abre otra ley de la lista: sin filtros ni búsqueda, desplegada y a la vista
     function goLaw(n) {
+      if (hasPast(n)) return openPast(n);
+      toTerm((all || []).filter(function (x) { return x.law === n; })[0]);
       fNat = ""; fMat = ""; q.value = ""; shown = true; renderCl(); render();
       var k = -1; view.forEach(function (x, i) { if (x.law === n) k = i; });
+      if (k >= lim) { lim = k + 1; render(); }
       var d = k >= 0 && box.querySelector('details[data-li="' + k + '"]'); if (!d) return;
       d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" });
     }
     function load() {
       if (!window.BateySupabase) { failed = true; render(); return; }
       render();
-      BateySupabase.gov().then(function (G) { laws = G.laws; failed = false; renderCl(); render(); }, function () { failed = true; render(); });
+      BateySupabase.gov().then(function (G) { all = G.laws; failed = false; setLaws(); renderCl(); render(); }, function () { failed = true; render(); });
       // los votos pueden llegar de Supabase después: se vuelve a dibujar lo abierto
       if (window.BATEY_READY && BATEY_READY.then) BATEY_READY.then(function () { if (laws && shown) render(); }, function () {});
     }
-    q.addEventListener("input", function () { if (q.value.trim()) shown = true; render(); });
-    document.getElementById("lawFind").addEventListener("submit", function (e) { e.preventDefault(); q.blur(); if (q.value.trim()) shown = true; render(); });
+    q.addEventListener("input", function () { if (q.value.trim()) shown = true; lim = PAGE; if (P) askSoon(); else render(); });
+    document.getElementById("lawFind").addEventListener("submit", function (e) { e.preventDefault(); q.blur(); if (q.value.trim()) shown = true; if (P) { clearTimeout(pTimer); ask(); } else render(); });
     box.addEventListener("toggle", function (e) {
       var d = e.target; if (!d.matches || !d.matches("details[data-li]") || !d.open) return;
       var b = d.querySelector(".lbody"); if (!b.innerHTML) { b.innerHTML = body(view[+d.dataset.li]); fill(box); }
     }, true);
     box.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target : null; if (!t) return;
-      if (t.closest("[data-lawretry]")) { failed = false; load(); return; }
+      if (t.closest("[data-lawmore]")) { var n0 = view.length; if (P) ask(true); else { n0 = lim; lim += PAGE; render(); var nx = box.querySelector('details[data-li="' + n0 + '"] > summary'); if (nx) nx.focus({ preventScroll: true }); } return; }
+      if (t.closest("[data-lawretry]")) { if (P) { ask(); return; } failed = false; load(); return; }
+      if (t.closest("[data-lawterm]")) { toTerm(); var tb = document.querySelector("#gterm [data-tdd]"); if (tb) tb.focus({ preventScroll: true }); return; }
       if (tap(e)) return;
       var tg = t.closest("[data-lawtog]");
       if (tg) { var up = tg.classList.contains("lawup"); shown = !shown; render(); if (up) document.getElementById("lawentry").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
@@ -233,5 +315,6 @@
     }
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { renderCl(); render(); }, 0); });
     load(); loadCl();
-    return { one: one, tap: tap, body: body, fill: fill };
+    fetch("data/fuentes/leyes-1993-2024-numeros.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { pastN = j.anios; if (laws || P) render(); } }, function () {});
+    return { sync: sync, toTerm: toTerm, openPast: openPast, one: one, tap: tap, body: body, fill: fill };
   })();

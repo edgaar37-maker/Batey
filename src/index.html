@@ -472,7 +472,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
 
   <!-- Leyes del cuatrienio: todas en lista colapsada; el buscador la filtra. Cada ley lleva a su documento y a sus conversaciones en El Batey -->
   <section class="ecoentry lawentry tab-gov" id="lawentry">
-    <h3 data-i18n="lawsTitle">Laws of the 2025–2028 term</h3>
+    <h3 id="lawT">Laws of the 2025–2029 term</h3>
     <form class="lawfind" id="lawFind" role="search"><label class="sr" for="lawQ" data-i18n="govFind">Search by number, bill or title</label><input id="lawQ" class="search" type="search" autocomplete="off"><button class="btn primary" type="submit" data-i18n="lawsGo">Search</button></form>
     <div class="lawlist" id="lawList" aria-live="polite"></div>
     <p class="orgsrc"><button type="button" class="btn sm" data-fubox="" data-fucita="gobierno" data-i18n="orgSrcAll">Sources for this page</button></p>
@@ -723,6 +723,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     if (HX && HX.inline) closeHx(true, true);
     if (hk && !HX) govInline();
     if (ELEC.term === CAL_TERM) calLoad();
+    LEYES.sync(); // la lista de Leyes sigue el cuatrienio escogido
   }
   function initElec() {
     var el = document.getElementById("elec");

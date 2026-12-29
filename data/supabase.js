@@ -663,6 +663,42 @@
       .catch(function () { return regFromJson(o, fetchImpl); });
   }
 
+  // Leyes de los cuatrienios anteriores (1993 a 2024, SUTRA; tabla past_laws). Son miles: se piden por partes.
+  // o = { from, to: fechas de firma [from, to), q: texto (número, medida o título; sin importar acentos), law: número exacto,
+  //       nature: naturaleza o "pend", subject: título de las LPRA, limit, offset }. Devuelve { rows, total }.
+  var PAST_SEL = "sutra_id,law_number,measure_code,title_es,signed_on,nature,nature_pending,subject,doc_path,doc_url,doc_file,doc_bytes,votes,notes";
+  var PAST_FICHA = "https://sutra.oslpr.org/prontuarios/leyes-aprobadas/";
+  function pastObj(r) {
+    var ficha = PAST_FICHA + r.sutra_id, d = r.doc_path && { type: "law", title_es: "Ley firmada", title_en: "Signed law", date: r.signed_on, file: r.doc_file, bytes: r.doc_bytes, path: r.doc_path,
+      url: CONFIG.docs + "/" + r.doc_path.split("/").map(encodeURIComponent).join("/"), original: r.doc_url };
+    var pdf = d && /\.pdf$/.test(r.doc_path) ? d : null;
+    return { past: true, sutra: r.sutra_id, code: r.measure_code || "", law: r.law_number, title: r.title_es, signed: r.signed_on, ficha: ficha, pdf: pdf, word: pdf ? null : d,
+      cl: { n: r.nature || [], m: r.subject, pend: r.nature_pending ? ["naturaleza"] : [] }, votes: r.votes || [], note: r.notes };
+  }
+  function pastLaws(o, fetchImpl) {
+    o = o || {}; fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var p = ["select=" + PAST_SEL, "order=signed_on.desc,law_seq.desc,sutra_id.desc", "limit=" + (o.limit || 50), "offset=" + (o.offset || 0)];
+    if (o.from) p.push("signed_on=gte." + o.from);
+    if (o.to) p.push("signed_on=lt." + o.to);
+    if (o.law) p.push("law_number=eq." + encodeURIComponent(o.law));
+    if (o.nature === "pend") p.push("nature_pending=is.true"); else if (o.nature) p.push("nature=cs.{" + encodeURIComponent(o.nature) + "}");
+    if (o.subject) p.push("subject=eq." + encodeURIComponent(o.subject));
+    var w = regFold(o.q).split(" ").filter(Boolean);
+    if (w.length) p.push("and=(" + w.map(function (x) { return "search.ilike.*" + encodeURIComponent(x) + "*"; }).join(",") + ")");
+    return fetchImpl(CONFIG.url + "/rest/v1/past_laws?" + p.join("&"), { headers: { apikey: CONFIG.key, Accept: "application/json", Prefer: "count=exact" } }).then(function (r) {
+      if (!r.ok) throw new Error("Supabase " + r.status + " en past_laws");
+      var cr = /\/(\d+)$/.exec(r.headers.get("Content-Range") || "");
+      return r.json().then(function (rows) { return { rows: rows.map(pastObj), total: cr ? +cr[1] : rows.length }; });
+    });
+  }
+  // Totales de un cuatrienio por naturaleza y materia, para los filtros: { total, pending, nature: {k: n}, subject: {t: n} }
+  var facetCache = {};
+  function pastFacets(from, to, fetchImpl) {
+    var k = from + to; fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    if (!facetCache[k]) facetCache[k] = get("rpc/past_laws_facets?desde=" + from + "&hasta=" + to, fetchImpl).catch(function (e) { delete facetCache[k]; throw e; });
+    return facetCache[k];
+  }
+
   // Informes de auditoría de la Oficina del Contralor (búsqueda oficial de informes de la OCPR; tabla audit_reports).
   // o = { q: texto (número, entidad o título; sin importar acentos), kind: tipo literal de la OCPR o "all",
   //       org: id de la entidad del organigrama, limit, offset }. Devuelve { rows, total, from }.
@@ -808,6 +844,6 @@
     return (buscarCache[k] = get("rpc/buscar?q=" + encodeURIComponent(q) + "&n=" + (n || 10), fetchImpl).catch(function (e) { delete buscarCache[k]; throw e; }));
   }
 
-  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
+  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

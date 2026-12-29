@@ -26,7 +26,7 @@ function fechas(f) {
   let t = null;
   for (const l of out.split("\n")) {
     if (l.startsWith("committer-time ")) t = +l.slice(15);
-    else if (l.startsWith("\t")) { const m = /"sha256": "([0-9a-f]{64})"/.exec(l); if (m && t) desde[m[1]] = new Date(t * 1000).toISOString().slice(0, 10); }
+    else if (l.startsWith("\t")) { const m = /"sha256": ?"([0-9a-f]{64})"/.exec(l); if (m && t) desde[m[1]] = new Date(t * 1000).toISOString().slice(0, 10); }
   }
 }
 const q = (v) => v == null ? "null" : typeof v === "number" ? String(v) : Array.isArray(v) ? "array[" + v.map(q).join(", ") + "]::text[]" : "'" + String(v).replace(/'/g, "''") + "'";
@@ -50,7 +50,7 @@ function file(p, d, fecha, nota) {
   F.push([p.id, d.url, d.ruta, d.archivo, d.sha256, d.bytes, (d.ruta.split(".").pop() || "").toLowerCase(), fecha || null, desde[d.sha256], nota]);
 }
 
-const INV = ["documentos-leyes-2025.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
+const INV = ["documentos-leyes-2025.json", "documentos-leyes-1993-2024.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
   "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json",
   "documentos-vetos-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json", "documentos-contralor-informes.json"].filter(usa);
 INV.forEach(fechas);
@@ -58,6 +58,15 @@ const docs = (f) => usa(f) ? leer(f).documentos : [];
 for (const d of docs("documentos-leyes-2025.json"))
   file(prod("leyes-2025-texto", "Leyes firmadas del cuatrienio 2025–2029: texto oficial (PDF)", "Documento", "osl", ["gobierno/leyes"],
     "Texto de cada ley firmada, tal como lo publica SUTRA."), d, d.fecha, `Ley ${d.ley} · ${d.medida}`);
+if (usa("documentos-leyes-1993-2024.json")) {
+  const cuatrienio = new Map(leer("leyes-1993-2024-sutra.json").leyes.map((l) => [l.sutra, l.cuatrienio]));
+  for (const d of docs("documentos-leyes-1993-2024.json")) {
+    if (/^documento en proceso/i.test(d.archivo)) continue; // aviso de SUTRA en lugar del texto de la ley
+    const a = cuatrienio.get(d.sutra_id);
+    file(prod(`leyes-${a}-texto`, `Leyes firmadas del cuatrienio ${a}–${a + 4}: texto oficial (PDF y Word)`, "Documento", "osl", ["gobierno/leyes"],
+      "Texto de cada ley firmada, tal como lo publica SUTRA."), d, d.fecha, `Ley ${d.ley} · ${d.medida}`);
+  }
+}
 for (const d of docs("documentos-votos-2025.json")) {
   const c = d.camara === "senate" ? "sen" : "cam";
   file(prod(`votaciones-${c === "sen" ? "senado" : "camara"}-2025`, `Votaciones finales ${c === "sen" ? "del Senado" : "de la Cámara"} 2025–2029 (PDF)`, "Documento", c,

@@ -29,6 +29,8 @@ Uso:
   python3 scripts/clasificar_leyes.py
   python3 scripts/clasificar_leyes.py --haiku
   python3 scripts/clasificar_leyes.py --aprobar 64-2025
+  python3 scripts/clasificar_leyes.py --anteriores   # leyes de 1993 a 2024: solo las reglas, sin Haiku
+                                                     # → data/fuentes/clasificacion-leyes-1993-2024.json
 """
 import argparse, json, os, re, sys, unicodedata
 from datetime import datetime, timezone
@@ -38,6 +40,8 @@ TITULOS = "data/fuentes/lpra-titulos.json"
 BASES = "data/fuentes/leyes-base-lpra.json"
 REVISADA = "data/fuentes/clasificacion-revisada.json"
 SAL = "data/fuentes/clasificacion-leyes.json"
+ANTERIORES = "data/fuentes/leyes-1993-2024-sutra.json"
+SAL_ANT = "data/fuentes/clasificacion-leyes-1993-2024.json"
 ORDEN = ["enmienda", "nueva", "derogacion", "organica", "presupuesto", "contributiva", "conmemorativa"]
 
 def fold(s):
@@ -140,11 +144,29 @@ def cargar(ruta, defecto):
         with open(ruta, encoding="utf-8") as f: return json.load(f)
     except FileNotFoundError: return defecto
 
+def anteriores():
+    """Leyes de los cuatrienios anteriores, con las mismas reglas. La clave es el id de SUTRA: un número de ley puede repetirse."""
+    fuente = cargar(ANTERIORES, None)
+    tabla = {k: v for k, v in cargar(BASES, {"bases": {}})["bases"].items() if v.get("titulo")}
+    out = {}
+    for l in fuente["leyes"]:
+        # Muchos títulos de los noventa empiezan sin «Para» («Enmendar la Ley…»): las reglas lo esperan
+        t = l["titulo"] if not re.match(r"[^\W\d_]+(?:ar|er|ir)\b", l["titulo"], re.I) else "Para " + l["titulo"]
+        c = clasificar({**l, "titulo": t}, tabla)
+        out[l["sutra"]] = {"n": c["n"], "m": c["m"], "pend": c["pend"]}
+    with open(SAL_ANT, "w", encoding="utf-8") as f:
+        json.dump({"fuente": "Clasificación de Borinquen a partir del título oficial de cada ley en SUTRA; no es una categoría oficial.",
+                   "regla": "scripts/clasificar_leyes.py --anteriores", "generado": fuente.get("consultado"), "leyes": out}, f, ensure_ascii=False, separators=(",", ":")); f.write("\n")
+    n = len(out)
+    print(f"{n} leyes · naturaleza lista {sum('naturaleza' not in c['pend'] for c in out.values())} · materia lista {sum(c['m'] is not None for c in out.values())}")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--haiku", action="store_true", help="propone (sin publicar) naturaleza y materia de las pendientes")
     ap.add_argument("--aprobar", help="leyes (coma) cuya propuesta de Haiku se publica tras revisarla a mano")
+    ap.add_argument("--anteriores", action="store_true", help="clasifica las leyes de 1993 a 2024 (solo las reglas)")
     a = ap.parse_args()
+    if a.anteriores: return anteriores()
     fuente = cargar(LEYES, None)
     titulos = cargar(TITULOS, {})["titulos"]
     tabla = {k: v for k, v in cargar(BASES, {"bases": {}})["bases"].items() if v.get("titulo")}

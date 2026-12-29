@@ -1,4 +1,8 @@
 .lawentry { margin-top: 18px; }
+.lawfind[hidden] { display: none; }
+.lawnone { padding: 18px 0; border-top: 1px solid var(--rule); }
+.lawnone p { margin: 0 0 8px; font-size: 14.5px; color: var(--ink2); }
+.lawnone p b { color: var(--ink); font: 600 17px/1.4 var(--f-serif); }
 .lawfind { display: flex; gap: 8px; flex: 1 1 280px; max-width: 460px; }
 .lawfind .search { flex: 1; min-width: 0; font-size: 15px; padding: 9px 12px; }
 .lawlist { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -102,3 +106,10 @@
 .nov-x .lawlist .ltop::before, .nov-x .lawlist .ltr::before, .nov-x .lawlist .ltr::after { content: none; }
 @media (max-width: 600px) { .lawlist .lvs { padding: 0 12px 4px; } }
 @media (prefers-reduced-motion: reduce) { .lawlist .vgrp > summary::before, .lawlist .vgrp > summary::after { transition: none; } }
+/* Leyes de 1993 a 2024: votaciones finales con el texto de SUTRA, y «Ver 50 más» al final de la lista */
+.lawlist .lpev { list-style: none; margin: 0; padding: 0 0 4px 22px; font-size: 13.5px; line-height: 1.45; color: var(--ink2); }
+.lawlist .lpev li { padding: 7px 0; }
+.lawlist .lpev b { font-weight: 600; color: var(--ink); margin-right: 4px; }
+.lawlist .lpev a { white-space: nowrap; }
+.lawmore { align-self: center; min-height: 44px; padding: 0 22px; }
+.lawlist details[data-li]:not([open]) > summary .lgp { color: inherit; text-decoration: none; pointer-events: none; }

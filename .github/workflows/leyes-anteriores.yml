@@ -1,0 +1,41 @@
+name: Leyes anteriores (SUTRA, 1993-2024)
+
+# Lee de SUTRA las leyes de los cuatrienios 1993 a 2021 y el documento oficial de cada una
+# (scripts/sutra_leyes_anteriores.py) y sube data/fuentes/leyes-1993-2024-sutra.json y
+# documentos-leyes-1993-2024.json como commit a la misma rama, para revisarlo en la PR.
+# Corre a mano (Actions → Run workflow; en main no sube nada) o cuando una rama que no es main
+# cambia este programa. Es incremental: otra corrida solo busca lo que falta.
+# GitHub sí alcanza sutra.oslpr.org; la nube de Claude no.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths:
+      - scripts/sutra_leyes_anteriores.py
+      - .github/workflows/leyes-anteriores.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leyes-anteriores-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leyes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leyes, fichas y documentos
+        run: |
+          set -o pipefail
+          python3 -u scripts/sutra_leyes_anteriores.py --minutos 300 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Subir el resultado a la rama
+        if: always() && github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/leyes-1993-2024-sutra.json data/fuentes/documentos-leyes-1993-2024.json
+          git commit -m "Leyes de 1993 a 2024 y el documento oficial de cada una (SUTRA)" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

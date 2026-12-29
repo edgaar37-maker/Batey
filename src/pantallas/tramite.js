@@ -80,7 +80,9 @@
       if (!L.length) return '<p class="vgrp0">' + esc(tt("trInfNone")) + '</p>';
       return '<details class="vgrp"><summary>' + esc(tt("trInf")) + ' <b>' + L.length + '</b></summary><div class="trinf"><ul class="docl">' + L.map(function (d) {
         var w = !/\.pdf$/i.test(d.path), k = DOCV.push(d) - 1;
-        return '<li><div><b>' + esc(lang === "es" ? d.title_es : d.title_en) + '</b><small>' + esc(fmtDate(d.date)) + ' · ' + (w ? 'Word' : 'PDF') + ' · ' + esc(docSize(d.bytes)) + '</small></div><button type="button" class="btn sm" ' + (w ? 'data-trword' : 'data-docv') + '="' + k + '">' + esc(tt(w ? "docDl" : "docView")) + '</button></li>';
+        // El nombre literal de SUTRA empieza por la comisión: lo que es va arriba y la comisión, debajo
+        var n = /^(Comisi.*?) ((?:\d+\S* (?:Informe|Entirillado)|Entirillado|Informe|Comisi\S+ (?:no recomienda|concurre)).*)$/.exec(d.title_es) || [0, "", d.title_es];
+        return '<li><div><b>' + esc(lang === "es" ? n[2] : d.title_en) + '</b><small>' + (n[1] ? esc(n[1]) + '<br>' : '') + esc(fmtDate(d.date)) + ' · ' + (w ? 'Word' : 'PDF') + ' · ' + esc(docSize(d.bytes)) + '</small></div><button type="button" class="btn sm" ' + (w ? 'data-trword' : 'data-docv') + '="' + k + '">' + esc(tt(w ? "docDl" : "docView")) + '</button></li>';
       }).join("") + '</ul>' + (L.some(function (d) { return /entirillado/i.test(d.title_es); }) ? '<p class="note">' + esc(tt("trInfEnt")) + '</p>' : '') + '</div></details>';
     }
     function fillInf(root) {

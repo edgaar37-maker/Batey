@@ -81,7 +81,7 @@ def main():
         hall, fallas, vistos = [], [], set()
         for d in S.docs_de(t, 400):
             url = S.BASE + d["ruta"]
-            if url in propios:  # ya guardado: solo se pone al día el nombre literal del evento
+            if url in propios and clase(d["evento"]):  # ya guardado: solo se pone al día el nombre literal del evento
                 propios[url]["evento"] = A.espacios(d["evento"])
             if not clase(d["evento"]) or url in urls or url in vistos:
                 continue

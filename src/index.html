@@ -580,7 +580,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     lf: { group: "economy", ind: "lf", fmt: num, axis: mil },
     gdp: { group: "economy", ind: "gdp", fmt: function (v) { return money(v * 1000); }, axis: function (v) { return "$" + T(v / 1000) + BN(); }, fy: true },
     gnpRatio: { group: "debt", key: "debt_to_gnp_gao", fmt: function (v) { return v.toFixed(0) + "%"; }, axis: function (v) { return T(v) + "%"; }, fy: true },
-    debt: { group: "debt", key: "debt_b", fmt: function (v) { return "$" + v.toFixed(1) + BN(); }, axis: function (v) { return "$" + T(v) + BN(); }, fy: true }
+    debt: { group: "debt", key: "debt_b", fmt: function (v) { return money(v * 1e6); }, axis: function (v) { return "$" + T(v) + BN(); }, fy: true }
   };
   var GROUPS = ["people", "economy", "debt"];
   // Una cifra sin su serie en data/data.js no se ofrece; nunca impide que arranque la página
@@ -963,7 +963,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!anim) fullRender(); });
 
     applyStatic(); buildControls(); view.a = AXIS_MIN; view.b = AXIS_MAX + 1; fullRender();
-    setTimeout(function () { setRange(1960, 2026); }, 450);
+    setTimeout(function () { setRange(2005, 2026); }, 450);
   }
   //@incluir pantallas/cuenta.js
   //@incluir pantallas/leyes.js

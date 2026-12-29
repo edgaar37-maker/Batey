@@ -135,6 +135,20 @@ test.describe("Pestañas", () => {
     await expect(page.locator("#ecoOpen")).toBeHidden();
   });
 
+  test("Cronología: solo fuentes oficiales y sin las series retiradas", async ({ page }) => {
+    await abrir(page, "#economia");
+    // nga.org: única excepción (perfil de los exgobernadores, aprobado por el dueño)
+    const malas = await page.evaluate(() => {
+      const D = window.PR_DATA, ok = /(\.gov|\.pr\.gov|\.mil|ceepur\.org|poderjudicial\.pr|estadisticas\.pr|oversightboard\.pr\.gov)$/;
+      const deEventos = D.events.flatMap((e) => e.sources), deGob = D.governors.flatMap((g) => g.sources).filter((s) => !/(^|\.)nga\.org$/.test(new URL(s.url).hostname));
+      return [...deEventos, ...deGob].map((s) => s.url).filter((u) => !ok.test(new URL(u).hostname));
+    });
+    expect(malas).toEqual([]);
+    await page.locator("#ecoOpen").click();
+    await expect(page.locator("#ecowin")).toBeVisible();
+    expect(await page.locator("input[name=metric]").evaluateAll((l) => l.map((x) => x.value))).toEqual(["pop", "medage", "medinc", "unemp", "lf", "gdp", "gnpRatio", "debt"]);
+    await expect(page.locator("#metricSrc [data-fucita], #metricSrc button").first()).toBeVisible();
+  });
   test("Economía: cada cifra escoge su gráfica, presupuesto y decisiones de la Junta", async ({ page, errores }) => {
     await abrir(page, "#economia");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");

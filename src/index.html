@@ -474,7 +474,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   <!-- Leyes del cuatrienio: todas en lista colapsada; el buscador la filtra. Cada ley lleva a su documento y a sus conversaciones en El Batey -->
   <section class="ecoentry lawentry tab-gov" id="lawentry">
     <h3 id="lawT">Laws of the 2025–2029 term</h3>
-    <div id="tramT" class="tram-n" role="heading" aria-level="3"></div>
+    <div id="tramT" class="tram-n sr" role="heading" aria-level="3"></div>
     <div class="seg" id="lawSw" role="group" hidden></div>
     <form class="lawfind" id="lawFind" role="search"><label class="sr" for="lawQ" data-i18n="govFind">Search by number, bill or title</label><input id="lawQ" class="search" type="search" autocomplete="off"><button class="btn primary" type="submit" data-i18n="lawsGo">Search</button></form>
     <div class="lawlist" id="lawList" aria-live="polite"></div>
@@ -583,6 +583,8 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     debt: { group: "debt", key: "debt_b", fmt: function (v) { return money(v * 1e6); }, axis: function (v) { return "$" + T(v) + BN(); }, fy: true }
   };
   var GROUPS = ["people", "economy", "debt"];
+  // Una cifra sin su serie en data/data.js no se ofrece; nunca impide que arranque la página
+  Object.keys(METRICS).forEach(function (k) { var i = METRICS[k].ind; if (i && !D.indicators.series[i]) delete METRICS[k]; });
   Object.keys(METRICS).forEach(function (k) { var m = METRICS[k]; Object.defineProperty(m, "label", { get: function () { return tt("m_" + k); } }); Object.defineProperty(m, "note", { get: function () { return tt("n_" + k); } }); Object.defineProperty(m, "word", { get: function () { return tt("w_" + k); } }); if (m.ind) m.sparse = !!D.indicators.series[m.ind].sparse; });
   var PRESETS = [["p0", 1947, 2026], ["p1", 1960, 2026], ["p2", 2005, 2022], ["p3", 2017, 2026], ["p4", 2019, 2020]];
 

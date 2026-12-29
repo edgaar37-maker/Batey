@@ -22,7 +22,7 @@ html.fu-on, html.fu-on body { overflow: visible !important; }
 html.fu-on .wrap > :not(#fuentes):not(.acctc), html.fu-on .sen, html.fu-on .osheet, html.fu-on .hx { display: none !important; }
 html.fu-on #acctBtn { display: grid !important; } html.fu-on body[data-tab="user"] .fu-top { right: 48px; } html.fu-on .fu-top { background: var(--navy); border-color: var(--navy); color: #fff; }
 @media (max-width: 640px) { html.fu-on body[data-tab="user"] .fu-top { right: 46px; } }
-.fu-h { display: flex; min-height: 40px; align-items: center; padding: 10px 100px 0 0; margin-bottom: 14px; }
+.fu-h { display: flex; min-height: 40px; align-items: center; gap: 14px; padding: 10px 100px 0 0; margin-bottom: 14px; }
 .fu .note { padding: 0; font-size: 12.5px; }
 .fu .sen-in { max-width: 760px; }
 .fu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -53,10 +53,11 @@ html.fu-on #acctBtn { display: grid !important; } html.fu-on body[data-tab="user
 .oldotw { white-space: nowrap; }
 /* Pantalla «Fuentes»: quién la produjo → informe → documento. Dos columnas en computadora (al final de este bloque) */
 .fu .sen-in.fu-wide { max-width: 860px; }
-.fu .sen-in.fu-wide > h2, .fu .sen-sec > h2 { margin: 0; font: 500 30px/1.15 var(--f-serif); color: var(--ink); }
+.fu-h > h2, .fu .sen-sec > h2 { margin: 0; font: 500 30px/1.15 var(--f-serif); color: var(--ink); }
 .fu .sen-in.fu-wide { gap: 14px; }
-.fu [data-fux] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fu [data-fux] { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fu-topb { display: flex; flex-direction: column; gap: 10px; }
+.fu-topb .fu-chips { flex-wrap: nowrap; } .fu-topb select.chip { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; } .fu-topb #fuOs { flex: none; }
 .fu-topb .search { width: 100%; box-sizing: border-box; font-size: 16px; }
 select.chip { -webkit-appearance: none; appearance: none; padding-right: 26px; max-width: 100%; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 5px 5px; background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-repeat: no-repeat; cursor: pointer; }
 select.chip[data-on] { border-style: solid; border-color: var(--navy); color: var(--ink); font-weight: 600; }
@@ -124,9 +125,14 @@ select.chip option { background: var(--paper); color: var(--ink); }
 .fu mark { background: var(--fu-hl); color: inherit; border-radius: 3px; }
 /* Ficha de un informe: el documento más reciente arriba, la procedencia plegada */
 .fu-stf > h3 { margin: 6px 0 4px; font: 600 11.5px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.fu-files > li > b { font: 500 17px/1.3 var(--f-serif); overflow-wrap: anywhere; } .fu-files > li > small { overflow-wrap: anywhere; }
-.fu-files > li.fu-new { border: 1px solid var(--rule2); border-radius: 12px; background: var(--paper); padding: 14px 16px; margin-bottom: 8px; } .fu-files > li.fu-new + li { border-top: 0; }
-.fu-new > em { font-style: normal; font-size: 13px; color: var(--muted); } .fu-new > b { font-size: 20px !important; }
+
+.fu-files > li.fu-new { border: 1px solid var(--rule2); border-radius: 12px; background: var(--paper); padding: 4px 10px; margin-bottom: 8px; } .fu-files > li.fu-new + li { border-top: 0; }
+.fu-files > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; padding: 0; } .fu-files > li > :not(.fu-open):not(.fu-ic) { grid-column: 1 / -1; margin-bottom: 8px; }
+.fu-open { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 4px; border-radius: 8px; } .fu-open > b { font: 500 17px/1.3 var(--f-serif); color: var(--ink); overflow-wrap: anywhere; } .fu-open > small { overflow-wrap: anywhere; }
+.fu-open:hover > b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .fu-open:focus-visible, .fu-ic a:focus-visible { outline: 2px solid var(--link); outline-offset: -1px; }
+.fu-ic { display: flex; gap: 2px; } .fu-ic a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink2); } .fu-ic a:hover { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule2); color: var(--ink); }
+.fu-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fu-new em { font-style: normal; font-size: 13px; color: var(--muted); } .fu-new .fu-open > b { font-size: 20px; }
 .fu-about { border-top: 1px solid var(--rule2); padding-top: 4px; } .fu-about > summary { cursor: pointer; padding: 8px 0; font: 500 18px/1.3 var(--f-serif); color: var(--ink); }
 /* Bases de datos (#estructura/fuentes/bd/<base>): el buscador de cada una */
 .fudb { margin-top: 6px; display: flex; flex-direction: column; gap: 10px; }

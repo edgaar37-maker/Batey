@@ -654,28 +654,48 @@ test.describe("Estructura", () => {
     await expect(inf).toHaveAttribute("aria-expanded", "true");
   });
 
-  test("Fuentes: lo abierto se queda abierto, el documento va en la página y el hilo colapsa su rama", async ({ page, errores }) => {
+  test("Fuentes: «Ver» abre a pantalla completa, se vuelve al mismo punto y el hilo colapsa su rama", async ({ page, errores }) => {
+    await page.route(/\.r2\.dev\/.*\.pdf/, (r) => r.fulfill({ status: 200, contentType: "application/pdf", path: "tests/pantallas/datos-fijos/documento.pdf" }));
     await abrir(page, "#estructura/fuentes/entidad/salud");
-    const f = fuentes(page), salud = f.locator('.fu-in[data-k="e/salud"]'), donde = f.locator(".fu-loc");
+    const f = fuentes(page), salud = f.locator('.fu-in[data-k="e/salud"]'), donde = f.locator(".fu-loc"), otra = f.locator('#fuL2 [data-fuag="estado"]');
+    const ancha = page.viewportSize().width >= 960;
     await f.locator('[data-fuo="informe-semanal-de-enfermedades-arbovirales"]').click();
-    await f.locator(".fu-ficha [data-fudv]").first().click();
-    // El documento se ve debajo de su fila, sin otra ventana
-    await expect(f.locator(".fu-files > li").first().locator(".docv.in")).toBeVisible();
-    await expect(page.locator("[role=dialog]:visible")).toHaveCount(0);
+    const ver = f.locator(".fu-ficha [data-fudv]").nth(3);
+    await ver.evaluate((n) => window.scrollBy(0, n.getBoundingClientRect().top - 200));
     // Dónde está: rama, entidad e informe a la vista
     await expect(donde).toContainText("Rama Ejecutiva");
     await expect(donde).toContainText("Departamento de Salud");
     await expect(donde).toContainText("Informe Semanal de Enfermedades Arbovirales");
-    // Otra entidad no cierra la primera ni su documento
-    await f.locator('[data-fuag="educacion"], [data-fuag="estado"]').first().click();
-    await expect(f.locator('.fu-in[data-k^="e/"]:not([data-k*=">"])')).toHaveCount(2);
-    await expect(salud.locator(".docv.in")).toHaveCount(1);
-    await salud.locator(".docv.in [data-docx]").click();
-    await expect(f.locator(".docv")).toHaveCount(0);
-    // El hilo del informe colapsa solo el informe; el de la entidad, la entidad
+    const y = await page.evaluate(() => scrollY), doc = page.locator(".docv");
+    await ver.click();
+    await expect(doc).toBeVisible();
+    const c = await doc.boundingBox(), v = page.viewportSize();
+    expect([Math.round(c.x), Math.round(c.y), Math.round(c.width), Math.round(c.height)]).toEqual([0, 0, v.width, v.height]);
+    await doc.locator("[data-docx]").click();
+    await expect(doc).toHaveCount(0);
+    expect(await page.evaluate(() => scrollY)).toBe(y);
+    if (ancha) {
+      // En computadora (pedido del dueño, 29 dic. 2026): las ramas siguen a la izquierda y lo escogido va a la derecha
+      const izq = await f.locator("#fuL2").boundingBox(), der = await salud.boundingBox();
+      expect(izq.x + izq.width).toBeLessThanOrEqual(der.x);
+      expect(izq.y).toBeGreaterThanOrEqual(0);
+      await expect(f.locator('#fuL2 [data-fuag="salud"]')).toHaveAttribute("aria-current", "true");
+      await otra.click();
+      await expect(f.locator('#fuRb > [data-k="e/estado"]')).toBeVisible();
+      await expect(salud).toHaveCount(0);
+      // Al volver a la primera, lo que tenía abierto sigue abierto
+      await f.locator('#fuL2 [data-fuag="salud"]').click();
+      await expect(salud.locator(".fu-ficha")).toHaveCount(1);
+    } else {
+      // Otra entidad no cierra la primera
+      await otra.click();
+      await expect(f.locator('.fu-in[data-k^="e/"]:not([data-k*=">"])')).toHaveCount(2);
+    }
+    // El hilo del informe colapsa solo el informe; en el teléfono, el de la entidad, la entidad
     await salud.locator('.fu-in[data-k*=">p/"] > .fu-th').click({ position: { x: 12, y: 60 } });
     await expect(salud.locator(".fu-ficha")).toHaveCount(0);
     await expect(salud).toBeVisible();
+    if (ancha) return;
     await salud.locator("> .fu-th").click({ position: { x: 12, y: 60 } });
     await expect(salud).toHaveCount(0);
     await expect(f.locator('[data-fuag="salud"]')).toBeInViewport();
@@ -705,7 +725,7 @@ test.describe("Estructura", () => {
     await expect(f.locator("#fuT")).toHaveText("Fuentes");
     await expect(f.locator(".fu-cfl")).toContainText("Fuentes de Estructura");
     await expect(f.locator("#fuQh")).toBeVisible();
-    await expect(f.locator(".fu-bx.c-gob .fu-row").first()).toBeVisible();
+    await expect(f.locator(":is(.fu-bx, .fu-rp).c-gob .fu-row").first()).toBeVisible();
     await f.locator("[data-funode]").click();
     await expect(f.locator(".fu-cfl")).toHaveCount(0);
     await expect(f.locator('[data-fugr="exe"]')).toBeVisible();

@@ -10,28 +10,23 @@
       return '<li><div><b>' + esc(es ? d.title_es : d.title_en) + '</b><small>' + esc(fmtDate(d.date)) + ' · PDF · ' + esc(docSize(d.bytes)) + '</small></div><span class="docb"><button type="button" class="btn sm" data-docv="' + k + '">' + esc(tt("docView")) + '</button></span></li>';
     }).join("") + '</ul><p class="note">' + esc(tt("docNote")) + '</p>';
   }
-  // En «Fuentes» el documento va dentro de la página, debajo de su fila (.docv.in; FUE.host()): puede haber varios abiertos
-  function docHost() { return typeof FUE !== "undefined" && FUE && FUE.host ? FUE.host() : null; }
-  function docIsIn(o) { return !!o && o.classList.contains("in"); }
-  function docGlide(o) { var b = matchMedia("(prefers-reduced-motion: reduce)").matches; window.scrollTo({ top: Math.max(0, o.getBoundingClientRect().top + window.scrollY - 80), behavior: b ? "auto" : "smooth" }); }
-  function docClose() { var o = document.querySelector(".docv:not(.govx):not(.in)"); if (o) o.remove(); document.removeEventListener("keydown", docKey, true); document.removeEventListener("selectionchange", selChange); DOCSEL = null; }
+  function docClose() { var o = document.querySelector(".docv:not(.govx)"); if (o) o.remove(); document.removeEventListener("keydown", docKey, true); document.removeEventListener("selectionchange", selChange); DOCSEL = null; }
   function docKey(e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); docClose(); } }
   //@incluir pantallas/visor-zip.js
   function docOpen(d, at) {
-    var host = docHost();
-    // Si la copia aún no está en R2, se abre el original oficial (en «Fuentes», su enlace debajo de la fila)
-    if (host || d.blob) show();
+    // Si la copia aún no está en R2, se abre el original oficial
+    if (d.blob) show();
     else fetch(d.url, { method: "HEAD" }).then(function (r) { if (!r.ok) throw 0; show(); }, function () { window.open(d.original, "_blank", "noopener"); })
       .catch(function () { window.open(d.original, "_blank", "noopener"); });
     function show() {
-      if (!host) docClose();
+      docClose();
       var es = lang === "es", o = document.createElement("div"), ttl = es ? d.title_es : d.title_en;
-      o.className = "docv auto" + (host ? " in" : ""); o.setAttribute("role", host ? "region" : "dialog"); if (!host) o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", ttl);
+      o.className = "docv auto"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", ttl);
       o.innerHTML = '<div class="docv-h"><div><p class="eyebrow">' + esc(tt("docEyebrow")) + '</p><h3>' + esc(ttl) + '</h3><small>' + (d.date ? esc(fmtDate(d.date)) + ' · ' : '') + esc(d.file) + ' · <span class="docv-n"></span></small></div><div class="docb"><a class="btn sm pri" href="' + esc(docDl(d)) + '" download="' + esc(d.file) + '">' + esc(tt("docDl")) + '</a>' + (d.original ? '<a class="btn sm" href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a>' : '') + (d.ficha ? '<a class="btn sm" href="' + esc(d.ficha) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + '<button type="button" class="btn sm" data-docx>' + esc(tt("hxClose")) + ' &times;</button></div></div><div class="docv-body"><div class="docv-p" tabindex="0" aria-label="' + esc(ttl) + '"><p class="docv-msg">' + esc(tt("docLoading")) + '</p></div><div class="docv-sel" role="region" aria-live="polite" hidden></div></div>';
-      (host || document.body).appendChild(o);
+      document.body.appendChild(o);
       docHead(o);
-      o.querySelector("[data-docx]").focus({ preventScroll: true });
-      if (host) docGlide(o); else document.addEventListener("keydown", docKey, true);
+      o.querySelector("[data-docx]").focus();
+      document.addEventListener("keydown", docKey, true);
       docRender(d, o, at);
     }
   }
@@ -161,7 +156,7 @@
         [[at.row, "docv-hl row"], [at.box, "docv-hl"]].forEach(function (x) { var b = x[0]; if (!b) return; var hl = document.createElement("div"); hl.className = x[1]; hl.style.cssText = "left:" + b[0] / 100 + "%;top:" + b[1] / 100 + "%;width:" + b[2] / 100 + "%;height:" + b[3] / 100 + "%"; tw.appendChild(hl); });
         setTimeout(function () { var y = tw.offsetTop + (at.box ? at.box[1] / 10000 * tw.offsetHeight : 0) - 80; o._jump(y); }, 60);
       }
-      if (ocr) { DOCSEL = { d: d, o: o }; if (docIsIn(o)) { var me = DOCSEL; o.addEventListener("pointerdown", function () { DOCSEL = me; }, true); } document.addEventListener("selectionchange", selChange); }
+      if (ocr) { DOCSEL = { d: d, o: o }; document.addEventListener("selectionchange", selChange); }
     }).catch(function () {
       if (!o.isConnected) return;
       box.innerHTML = '<p class="docv-msg">' + esc(tt("docFail")) + ' <a href="' + esc(d.original) + '" target="_blank" rel="noopener">' + esc(tt("docOrig")) + ' &#8599;</a></p>';
@@ -247,8 +242,7 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-docv]");
     if (b) { e.preventDefault(); e.stopPropagation(); docOpen(DOCV[+b.dataset.docv]); return; }
-    var dx = e.target.closest && e.target.closest("[data-docx]");
-    if (dx) { var dv = dx.closest(".docv"); if (docIsIn(dv)) FUE.docEnd(dv); else docClose(); }
+    if (e.target.closest && e.target.closest("[data-docx]")) docClose();
     if (e.target.closest && e.target.closest("[data-docq]")) { e.preventDefault(); docCite(); }
     if (e.target.closest && e.target.closest("[data-doccp]")) { e.preventDefault(); docCopy(); }
     if (e.target.closest && e.target.closest("[data-docsv]")) { e.preventDefault(); docSave(); }

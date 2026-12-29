@@ -55,6 +55,9 @@ on conflict (product_id, original_url) do nothing;
 delete from public.source_products p where p.origin = 'citada' and p.category = 'Fuente citada'
   and not exists (select 1 from public.source_files f where f.product_id = p.id)
   and p.id in (${quitar.map((f) => q(f.id)).join(", ")});
+-- Las que tienen copia guardada se quedan (una copia no se borra), sin sección que las cite
+update public.source_products p set cited_in = '{}' where p.origin = 'citada'
+  and p.id in (${quitar.map((f) => q(f.id)).join(", ")});
 ` : ""}`;
 writeFileSync(resolve(root, OUT), sql);
 console.log(`${OUT}: ${C.entidades.length} entidades, ${C.fuentes.length} fuentes, ${copias.length} copias, ${quitar.length} retiradas`);

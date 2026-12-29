@@ -259,6 +259,10 @@ test.describe("Gobierno", () => {
     await expect(rol).toContainText("Legislatura Municipal, de hasta 16 miembros (17 en San Juan)");
     expect((await rol.innerText()).trim().length).toBeLessThan(230);
     await expect(rol.locator('.srci[data-fuo="leyes-2025-texto"]')).toBeVisible();
+    // Los tamaños son máximos (Ley 97-2026), con San Juan y Culebra aparte
+    await expect(page.locator("#gtfull .msize > div")).toHaveCount(5);
+    await expect(page.locator("#gtfull .msize > div").first()).toContainText(/hasta 17 miembros.*San Juan/s);
+    await expect(page.locator("#gtfull .msize > div").last()).toContainText(/hasta 5 miembros.*Culebra/s);
     await expect(page.locator("#gtfull .hxmap path.hxm")).toHaveCount(78);
     await expect(page.locator("#gtfull .hxlab text").first()).toBeVisible();
     // «Lista» junto al mapa: los 78 alcaldes con su buscador

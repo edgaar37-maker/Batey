@@ -8115,8 +8115,8 @@
    "propuesta": null,
    "frecuencia": "Mensual",
    "ultimo_periodo": "2026-10",
-   "ultima_subida": "2026-11-30",
-   "archivos": 204,
+   "ultima_subida": "2026-12-29",
+   "archivos": 205,
    "formatos": "pdf:22 zip:182",
    "url": "https://www.estadisticas.pr.gov/productos/indice-de-precios-al-consumidor-ipc",
    "externos": [
@@ -10756,8 +10756,8 @@
    "propuesta": null,
    "frecuencia": "Variable",
    "ultimo_periodo": "2025-12",
-   "ultima_subida": "2026-04-10",
-   "archivos": 8,
+   "ultima_subida": "2026-12-28",
+   "archivos": 9,
    "formatos": "pdf:3 zip:5",
    "url": "https://www.estadisticas.pr.gov/productos/conteo-de-personas-sin-hogar-e-inventario-de-camas",
    "externos": [
@@ -15732,8 +15732,8 @@
    "propuesta": null,
    "frecuencia": "Semanal",
    "ultimo_periodo": "2026-11",
-   "ultima_subida": "2026-12-21",
-   "archivos": 95,
+   "ultima_subida": "2026-12-29",
+   "archivos": 96,
    "formatos": "xlsx:83 zip:9",
    "url": "https://www.estadisticas.pr.gov/productos/estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data",
    "externos": [
@@ -16709,8 +16709,8 @@
    "propuesta": null,
    "frecuencia": "Sin indicar",
    "ultimo_periodo": "2026-12",
-   "ultima_subida": "2026-12-28",
-   "archivos": 932,
+   "ultima_subida": "2026-12-29",
+   "archivos": 933,
    "formatos": "pdf:908 xlsx:2 zip:1",
    "url": "https://www.estadisticas.pr.gov/productos/precios-prevalecientes-de-mayoristas-de-gasolina",
    "externos": [

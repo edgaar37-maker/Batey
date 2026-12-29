@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-28",
+ "consultado": "2026-12-29",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -5973,6 +5973,16 @@
    "ruta": "estadisticas/consulta-juvenil/consulta-juvenil-xii---2022-2023-2023-2024.pdf",
    "sha256": "4e4fd4ead7ff9670bdc69437763be5a65385c11da048bfee1ffe1a4bb7830392",
    "bytes": 1971650
+  },
+  {
+   "producto": "conteo-de-personas-sin-hogar-e-inventario-de-camas",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b327c184173ed24ad4e992c_CoC 502_Resultados junio 2026- comments (004) COX.pdf",
+   "archivo": "CoC 502_Resultados junio 2026- comments (004) COX.pdf",
+   "ruta": "estadisticas/conteo-de-personas-sin-hogar-e-inventario-de-camas/coc-502_resultados-junio-2026--comments-004-cox.pdf",
+   "sha256": "b3d7afc647a236b95a9c392bceb88769515f8d1e082f9c764afca76f6ec0a3aa",
+   "bytes": 4498360
   },
   {
    "producto": "conteo-de-personas-sin-hogar-e-inventario-de-camas",
@@ -15185,6 +15195,16 @@
    "bytes": 109082
   },
   {
+   "producto": "estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b33ad4d091fa36fdfd22a98_USDOL-reclamosSeguroDesempleo-26-12-12.xlsx",
+   "archivo": "USDOL-reclamosSeguroDesempleo-26-12-12.xlsx",
+   "ruta": "estadisticas/estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data/usdol-reclamossegurodesempleo-26-12-12.xlsx",
+   "sha256": "848916dfeb2de06dbe9b33b618f1638f2834e0cf18528b5bc8a3412a878ed1ef",
+   "bytes": 109468
+  },
+  {
    "producto": "estadisticos-relacionados-querellas-de-maltrato-hacia-las-personas-de-edad-avanzada-60-reportadas-por-la-oficina-del-procurador-de-las-personas-de-edad-avanzada",
    "fecha": null,
    "tipo": "estadistica",
@@ -18883,6 +18903,16 @@
    "ruta": "estadisticas/indice-de-precios-al-consumidor-ipc/dtrh-ipc-2026-10.zip",
    "sha256": "967edf6584abe545ecd353a1e0355390ccecf0e59e86e6e5a5bca24b040ed6d3",
    "bytes": 4592489
+  },
+  {
+   "producto": "indice-de-precios-al-consumidor-ipc",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b33bb0a49acc42a01aed572_DTRH-IPC-2026-11.zip",
+   "archivo": "DTRH-IPC-2026-11.zip",
+   "ruta": "estadisticas/indice-de-precios-al-consumidor-ipc/dtrh-ipc-2026-11.zip",
+   "sha256": "76bb28565c33417d129f01620046e2449a3a9adba14d42d4963b70f27d4aa886",
+   "bytes": 4617956
   },
   {
    "producto": "indice-de-precios-al-consumidor-ipc",
@@ -48683,6 +48713,16 @@
    "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-28.pdf",
    "sha256": "c3d0e18798143f45a14658dcc8d86c6658e54475d67ac7b2f6630461a737adef",
    "bytes": 171198
+  },
+  {
+   "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b33abbf3df2d711ab0a8326_DACO-PrecioMayoristas-2026-12-29.pdf",
+   "archivo": "DACO-PrecioMayoristas-2026-12-29.pdf",
+   "ruta": "estadisticas/precios-prevalecientes-de-mayoristas-de-gasolina/daco-preciomayoristas-2026-12-29.pdf",
+   "sha256": "b2500a0dcb37bf646b228453e3caa61fd65ec3331738b982a62dfa0e716846c8",
+   "bytes": 171187
   },
   {
    "producto": "precios-prevalecientes-de-mayoristas-de-gasolina",

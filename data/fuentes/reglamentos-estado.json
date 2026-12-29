@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico, Registro de Reglamentos («Reglamentos Registrados»)",
  "url": "http://app.estado.gobierno.pr/ReglamentosOnLine/ReglOnLine.aspx",
- "consultado": "2026-12-29T02:53:48Z",
+ "consultado": "2026-12-29T18:19:03Z",
  "nota": "Cada reglamento radicado en el Departamento de Estado según la Ley 38-2017 (LPAU), tal como lo muestra el registro oficial: número, título, agencia, fecha de radicación, estatus y PDF. Se lee agencia por agencia con «Status: Todos».",
  "agencias": 214,
  "agencias_fallidas": [],
@@ -17765,7 +17765,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1972-11-15",
    "radicado_texto": "15-Nov-1972",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/1614.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/1614ING.pdf",
    "primera_vez": "2026-12-04"
@@ -27764,7 +27764,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1979-06-25",
    "radicado_texto": "25-Jun-1979",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/2523.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/2523ING.pdf",
    "primera_vez": "2026-12-04"
@@ -28831,7 +28831,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1980-01-24",
    "radicado_texto": "24-Jan-1980",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/2620.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/2620ING.pdf",
    "primera_vez": "2026-12-04"
@@ -30514,7 +30514,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1981-06-08",
    "radicado_texto": "08-Jun-1981",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/2773.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/2773ING.pdf",
    "primera_vez": "2026-12-04"
@@ -36938,7 +36938,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1986-10-09",
    "radicado_texto": "09-Oct-1986",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/3357.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/3357ING.pdf",
    "primera_vez": "2026-12-04"
@@ -44209,7 +44209,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1989-10-06",
    "radicado_texto": "06-Oct-1989",
-   "estatus": "Enmendado",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/4032.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/4032ING.pdf",
    "primera_vez": "2026-12-04"
@@ -45342,7 +45342,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1990-02-28",
    "radicado_texto": "28-Feb-1990",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/4135.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/4135ING.pdf",
    "primera_vez": "2026-12-04"
@@ -45364,7 +45364,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1990-02-28",
    "radicado_texto": "28-Feb-1990",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/4137.pdf",
    "pdf_ingles": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/4137ING.pdf",
    "primera_vez": "2026-12-04"
@@ -56331,7 +56331,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1994-10-28",
    "radicado_texto": "28-Oct-1994",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/5136.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -56716,7 +56716,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1995-01-10",
    "radicado_texto": "1/10/1995",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/5171.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -61578,7 +61578,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "1997-04-24",
    "radicado_texto": "24-Apr-1997",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/5614.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -76835,7 +76835,7 @@
    "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
    "radicado": "2005-07-20",
    "radicado_texto": "20-Jul-2005",
-   "estatus": "Activo",
+   "estatus": "Derogado",
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/7011.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-04"
@@ -107661,6 +107661,39 @@
    "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9830.pdf",
    "pdf_ingles": null,
    "primera_vez": "2026-12-28"
+  },
+  {
+   "numero": "9831",
+   "titulo": "REGLAMENTO PARA LA ADMINISTRACIÓN DE FONDOS LEGISLATIVOS DE LA ADMINISTRACIÓN DE SERVICIOS DE SALUD MENTAL Y CONTRA LA ADICCIÓN",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "radicado_texto": "23-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9831.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-29"
+  },
+  {
+   "numero": "9832",
+   "titulo": "REGLAMENTO PARA LA EVALUACIÓN Y PROCESAMIENTO EXPEDITO DE LAS SOLICITUDES DE INFORMACION PÚBLICA BAJO LA SALUD CUSTODIA DE LA ADMINISTRACION DE SERVICIOS DE MENTAL Y CONTRA LA ADICCIÓN",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "radicado_texto": "23-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9832.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-29"
+  },
+  {
+   "numero": "9833",
+   "titulo": "REGLAMENTO PARA DEROGAR LOS REGLAMENTOS NÚM.1614,2523,2620,2773,3357,4032,4135,4137,5136,5171,5614 Y 7011 DE LA ASSMCA",
+   "agencia": "Administración de Servicios Salud Mental y Contra la Adicción",
+   "radicado": "2026-12-23",
+   "radicado_texto": "23-Dic-2026",
+   "estatus": "Activo",
+   "pdf": "http://app.estado.gobierno.pr/ReglamentosOnLine/Reglamentos/9833.pdf",
+   "pdf_ingles": null,
+   "primera_vez": "2026-12-29"
   }
  ]
 }

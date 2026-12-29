@@ -578,6 +578,8 @@ test.describe("Estructura", () => {
     const f = ficha(page), atras = f.locator("[data-fux]");
     await expect(f.locator("#fuT")).toHaveText("Fuentes");
     await expect(f.locator('[data-fugr="leg"]')).toHaveAttribute("aria-expanded", "true");
+    // Cada rama lleva el color de su franja en Estructura (pedido del dueño, 29 dic. 2026)
+    for (const [r, c] of [["leg", "rgb(225, 174, 170)"], ["exe", "rgb(183, 221, 232)"], ["jud", "rgb(217, 179, 255)"]]) await expect(f.locator(`[data-fugr="${r}"]`)).toHaveCSS("background-color", c);
     await f.locator('[data-fugr="exe"]').click();
     await f.locator('[data-fuall="exe"]').click();
     await f.locator('.fu-tree [data-fuag="salud"]').click();

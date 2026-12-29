@@ -328,6 +328,8 @@
       Object.keys(E).forEach(function (id) { var e = E[id], g = id === "jsf" ? "jsf" : branch(e.a); e.r = resumen(e); (G[g] = G[g] || []).push(e); });
       return G;
     }
+    // Cada rama lleva el color que tiene en Estructura (pedido del dueño, 29 dic. 2026); lo demás no es una rama y va sin color
+    var GC = { leg: "c-leg", exe: "c-gob", jud: "c-jud" };
     function treeHtml() {
       var G = tree(), K = GR.filter(function (g) { return G[g]; });
       if (!K.length) return '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
@@ -336,12 +338,13 @@
         // La Junta y lo que no tiene entidad no se despliegan: abren su lista
         if (g === "jsf" || g === "sin") return '<button type="button" class="fu-gr" data-fuag="' + g + '"' + (S.ag === g ? ' aria-current="true"' : '') + '><i aria-hidden="true">&rsaquo;</i><b>' + esc(name) + '</b><small>' + esc(L[0].r.t.split(" · ")[0]) + '</small></button>';
         var on = H.open[g] || K.length === 1, s = '<button type="button" class="fu-gr" data-fugr="' + g + '" aria-expanded="' + !!on + '"><i aria-hidden="true">&rsaquo;</i><b>' + esc(name) + '</b><small>' + esc(n1("fuEnt", L.length)) + '</small></button>';
-        if (!on) return s;
+        var bx = function (h) { return GC[g] ? '<div class="fu-bx ' + GC[g] + '">' + h + '</div>' : h; };
+        if (!on) return bx(s);
         var az = function (a, b) { return a.a.name.localeCompare(b.a.name, "es"); }, all = H.all[g], V = L.slice().sort(function (a, b) { return b.r.w - a.r.w || az(a, b); });
         if (all) V.sort(az); else if (V.length > FEW + 1) { var sel = V.filter(function (e) { return e.id === S.ag; }); V = V.slice(0, FEW); if (sel.length && V.indexOf(sel[0]) < 0) V.push(sel[0]); }
-        return s + '<ul class="fu-es">' + V.map(function (e) {
+        return bx(s + '<ul class="fu-es">' + V.map(function (e) {
           return '<li><button type="button" class="fu-en" data-fuag="' + esc(e.id) + '"' + (S.ag === e.id ? ' aria-current="true"' : '') + '><b>' + esc(e.a.name) + '</b><small>' + esc(e.r.t) + '</small><i aria-hidden="true">&rsaquo;</i></button></li>';
-        }).join("") + '</ul>' + (!all && L.length > FEW + 1 ? '<button type="button" class="fu-mb" data-fuall="' + g + '">' + esc(tt("fuAlpha", { n: N(L.length) })) + '</button>' : '');
+        }).join("") + '</ul>' + (!all && L.length > FEW + 1 ? '<button type="button" class="fu-mb" data-fuall="' + g + '">' + esc(tt("fuAlpha", { n: N(L.length) })) + '</button>' : ''));
       }).join("") + '</div>';
     }
     function prow(p) {
@@ -362,7 +365,7 @@
     function agHtml() {
       var id = S.ag, a = R.A[id], node = a && a.org_node && orgNodes()[a.org_node], L = agList(id), D1 = agDbs(id), g = id === "sin" ? "sin" : branch(a), by = function (f) { return L.filter(f).sort(sortP); };
       if (id !== "sin" && !a) return '<p class="note">' + esc(tt("fuNotFound")) + '</p>';
-      var s = '<h3 class="fu-agt">' + esc(agName(id)) + '</h3><p class="fu-meta">' + [id === "sin" || id === "jsf" ? "" : esc(tt("fuG_" + g)), L.length ? esc(n1("fuU_src", L.length)) : "", node ? '<button type="button" class="linkb" data-fuorg="' + esc(node.id) + '">' + esc(tt("fuAgOpen")) + '</button>' : ''].filter(Boolean).join(" · ") + '</p>';
+      var s = '<h3 class="fu-agt">' + esc(agName(id)) + '</h3><p class="fu-meta">' + [id === "sin" || id === "jsf" ? "" : (GC[g] ? '<span class="fu-rb ' + GC[g] + '">' + esc(tt("fuG_" + g)) + '</span>' : esc(tt("fuG_" + g))), L.length ? esc(n1("fuU_src", L.length)) : "", node ? '<button type="button" class="linkb" data-fuorg="' + esc(node.id) + '">' + esc(tt("fuAgOpen")) + '</button>' : ''].filter(Boolean).join(" · ") + '</p>';
       if (H.tema !== "all") s += '<p class="fu-meta">' + esc(tt("fuTon", { t: temaTxt(H.tema) })) + ' · <button type="button" class="linkb" data-futm="all">' + esc(tt("fuToff")) + '</button></p>';
       if (id === "sin") s += '<p class="note">' + esc(tt("fuNoAgNote")) + '</p>';
       if (a && a.note) s += '<p class="note">' + esc(a.note) + '</p>';

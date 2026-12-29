@@ -1075,5 +1075,26 @@ await ok("una búsqueda vacía o solo con signos no devuelve nada", async () => 
 });
 await fails("la función no escribe: el público no cambia medidas a través de ella", () => as(null, "update public.measures set title_es = 'x' where id = (select id from public.measures limit 1) returning id").then((r) => { if (!r.rows.length) throw new Error("nada cambiado"); }));
 
+console.log("\nProyectos de ley en trámite");
+const tram = async (paso, q, lim, desde) => (await as(null, "select public.tramite($1, $2, $3, $4) t", [paso, q || "", lim || 50, desde || 0])).rows[0].t;
+await ok("solo proyectos vivos y sin número de ley, los más avanzados primero y sin repetir entre páginas", async () => {
+  const n = (await owner(`select count(*)::int n from public.measures where kind_es in ('Proyecto del Senado', 'Proyecto de la Cámara') and law_number is null
+    and stage in ('radicada', 'comision', 'aprobada_senado', 'aprobada_camara', 'aprobada_ambos', 'gobernador')`)).rows[0].n;
+  const a = await tram(null), b = await tram(null, "", 50, 50);
+  eq(a.all, n, "todos"); eq(a.total, n, "sin filtro"); eq(a.rows.length, 50, "página");
+  eq(Object.values(a.steps).reduce((s, x) => s + x, 0), n, "suma de los pasos");
+  eq(a.rows[0].step, "fortaleza", "primero lo enviado a La Fortaleza");
+  if (!a.rows.filter((r) => r.step === "fortaleza").every((r) => /^Enviado /.test(r.last))) throw new Error("«fortaleza» con otro evento después");
+  eq(new Set([...a.rows, ...b.rows].map((r) => r.code)).size, 100, "filas distintas");
+});
+await ok("filtra por paso y busca sin acentos ni puntos", async () => {
+  const c = await tram("conferencia"); eq(c.total, c.steps.conferencia, "total del paso");
+  if (!c.rows.length || !c.rows.every((r) => r.step === "conferencia")) throw new Error("paso equivocado");
+  const r = await tram(null, c.rows[0].code.toLowerCase().replace(/\./g, ""));
+  if (!r.rows.some((x) => x.code === c.rows[0].code)) throw new Error("no lo encontró por su número");
+  if (!(await tram(null, "educacion")).rows.some((x) => /educaci[óo]n/i.test(x.title))) throw new Error("no encontró «educación»");
+  eq((await tram(null, "zzzzqq")).total, 0, "sin resultados");
+});
+
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);
 process.exit(failed ? 1 : 0);

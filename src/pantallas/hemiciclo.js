@@ -345,7 +345,7 @@
     } else s += '<p class="hxsub"><b>' + esc(n) + '</b></p>';
     if (r && r.note) s += '<p class="note">' + esc(r.note[lang] || r.note.en) + '</p>';
     s += '<dl class="hxdl">';
-    if (pp) s += '<dt>' + esc(tt("mlLbl").replace(/:$/, "")) + '</dt><dd>' + esc(tt("mlN", { n: legSize(pp) })) + '</dd><dt>' + esc(tt("hxPop")) + '</dt><dd>' + fmtN(pp) + '</dd>';
+    if (pp) s += '<dt>' + esc(tt("mlLbl").replace(/:$/, "")) + '</dt><dd>' + esc(tt("mlN", { n: legSize(pp, n) })) + '</dd><dt>' + esc(tt("hxPop")) + '</dt><dd>' + fmtN(pp) + '</dd>';
     function mem(m) { var i = hxItemIndex(m); return i >= 0 && H.kind !== "mayors" ? '<button type="button" class="lnk" data-hxk="' + i + '">' + esc(m.name) + '</button> <small>' + esc(m.party) + '</small>' : esc(m.name) + ' <small>' + esc(m.party) + '</small>'; }
     if (mu) {
       var SM = D.members["senate-" + ELEC.term], HM = D.members["house-" + ELEC.term];

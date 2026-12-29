@@ -1773,7 +1773,10 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/census/cita-16l4frw-blockassign_st72_pr.zip",
-   "formato": "zip"
+   "formato": "zip",
+   "sha256": "b6dd1958846afffa6739064853e1a34836eac4d421974a1b39c2162441621d5e",
+   "bytes": 1634501,
+   "copiado": "2026-12-29"
   },
   {
    "id": "cita-4s3ijw",
@@ -1786,7 +1789,10 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/census/cita-4s3ijw-blockassign_st72_pr.zip",
-   "formato": "zip"
+   "formato": "zip",
+   "sha256": "4fab108a2b9d2493c4ae4e92e216204be6287b475572010d8a37607000c171a6",
+   "bytes": 648014,
+   "copiado": "2026-12-29"
   },
   {
    "id": "cita-p1u0ma",
@@ -2003,7 +2009,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/crs/cita-1z122q7-in11858",
-   "formato": "html"
+   "formato": "html",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-ha5lib",
@@ -2016,7 +2023,8 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/crs/cita-ha5lib-r49489",
-   "formato": "html"
+   "formato": "html",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-ovp085",
@@ -2029,7 +2037,10 @@
     "estructura/jsf"
    ],
    "ruta": "citadas/crs/cita-ovp085-in12598.html",
-   "formato": "html"
+   "formato": "html",
+   "sha256": "6cce8d666a812dd14eb15f791ba46a511dc47113c4b149bb44393c56ebfded13",
+   "bytes": 26230,
+   "copiado": "2026-12-29"
   },
   {
    "id": "cita-1pxpl9j",
@@ -2042,7 +2053,8 @@
     "gobierno/comisionados"
    ],
    "ruta": "citadas/crs/cita-1pxpl9j-r40555",
-   "formato": "html"
+   "formato": "html",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-1id1vfl",
@@ -2184,7 +2196,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-1awr0i3",
@@ -2374,7 +2387,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-19x7nev",
@@ -2387,7 +2401,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-14gd759",
@@ -2825,7 +2840,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/ogp/cita-wqk3pw-const.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ord07p",
@@ -2838,7 +2854,8 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-j2ok5e",
@@ -2851,7 +2868,8 @@
     "gobierno/alcaldias"
    ],
    "ruta": "citadas/ogp/cita-j2ok5e-107-2020.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2864,7 +2882,8 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1phbviq",
@@ -2877,7 +2896,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/ogp/cita-1phbviq-58-2020.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -72429,7 +72449,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-10b8nt1",
@@ -72442,7 +72463,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-1vtbrjj",
@@ -72455,7 +72477,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-10tcdol",

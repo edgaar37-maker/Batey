@@ -84,8 +84,9 @@
   .ec .ec-plot { margin-top: 0; }
 }
 /* «$129,369 M» y «Participación» caben enteros: letra un poco menor y, en los teléfonos más angostos, tres por fila */
-@media (max-width: 410px) { .ec-inds button { padding: 5px 0 5px 5px; } .ec-inds span { font-size: 11px; } .ec-inds b { font-size: 12.8px; } }
-@media (max-width: 374px) { .ec-inds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ec-inds button { padding-left: 8px; } }
+@media (max-width: 480px) { .ec-inds button { padding: 5px 0 5px 6px; } .ec-inds span { font-size: 11px; } .ec-inds b { font-size: 12.8px; } }
+@media (max-width: 410px) { .ec-inds button { padding-left: 5px; } .ec-inds b { font-size: 12px; } }
+@media (max-width: 380px) { .ec-inds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ec-inds button { padding-left: 8px; } .ec-inds b { font-size: 12.8px; } }
 /* Un documento de la Junta: toda la fila lo abre */
 .jf-doc { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 0; border-top: 1px solid var(--rule); }
 .jf-doc span { flex: 1; min-width: 0; }

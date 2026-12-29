@@ -10,7 +10,9 @@
       trN_comision: "La comisión ya lo atendió: hubo vista pública, reunión, inspección o informe.", trN_sin_accion: "SUTRA no muestra vista pública, reunión ni informe de la comisión. Sigue pendiente; no es un rechazo.",
       trN_negativo: "La comisión no recomendó aprobarlo. No es una derrota en votación.",
       trN_devuelto: "Llegó a La Fortaleza y después se devolvió, se pidió de vuelta o se reconsideró.",
-      trP0: "Radicado", trPs: "Aprobó Senado", trPh: "Aprobó Cámara", trPf: "La Fortaleza", trDone: "completado", trPend: "pendiente" });
+      trP0: "Radicado", trPs: "Aprobó Senado", trPh: "Aprobó Cámara", trPf: "La Fortaleza", trDone: "completado", trPend: "pendiente",
+      trInf: "Informes de comisión", trInfNone: "Sin informes de comisión", trInfLoad: "Cargando los informes…", trInfFail: "No se pudieron cargar los informes; están en la ficha de SUTRA.", trInfEnt: "El entirillado es el texto del proyecto con las enmiendas marcadas.",
+      trDup: "SUTRA le dio a esta medida un número que ya tenía otra; aquí se distingue por su ficha." });
     Object.assign(UI.en, { trSw: "Laws or pending bills", trLaws: "Laws", trBills: "Pending", trTitle: "Bills, {t}", trStep: "Filter by stage", trB1: "Filed", trB2: "In committee", trB3: "One chamber", trB4: "Both chambers", trB5: "Governor",
       trNone: "No pending bill matches.", trFail: "The database did not respond.", trLoading: "Loading the bills…", trAmend: "Amendment",
       tr_fortaleza: "With the governor", tr_ambos: "Passed by both chambers", tr_conferencia: "Chambers have not agreed", tr_devuelto: "Returned or reconsidered", tr_cuerpo: "Passed by one chamber", tr_comision: "Taken up in committee", tr_sin_accion: "No committee action", tr_negativo: "Negative report", trC_comision: "Taken up", trC_sin_accion: "No action", trC_negativo: "Negative report", trSub: "What the committee did", tr_radicada: "Filed",
@@ -19,7 +21,9 @@
       trN_comision: "The committee has taken it up: a hearing, meeting, inspection or report.", trN_sin_accion: "SUTRA shows no hearing, meeting or report by the committee. It is still pending; this is not a rejection.",
       trN_negativo: "The committee did not recommend passing it. This is not a defeat in a vote.",
       trN_devuelto: "It reached the governor and was then returned, requested back or reconsidered.",
-      trP0: "Filed", trPs: "Passed Senate", trPh: "Passed House", trPf: "Governor", trDone: "done", trPend: "pending" });
+      trP0: "Filed", trPs: "Passed Senate", trPh: "Passed House", trPf: "Governor", trDone: "done", trPend: "pending",
+      trInf: "Committee reports", trInfNone: "No committee reports", trInfLoad: "Loading the reports…", trInfFail: "The reports could not be loaded; they are in the SUTRA record.", trInfEnt: "The entirillado is the bill's text with the amendments marked.",
+      trDup: "SUTRA gave this measure a number another one already had; it is told apart here by its record." });
     // El filtro es una barra con los cinco pasos hasta ser ley (escogida por el dueño, 28 dic. 2026). El paso 3 no dice qué cuerpo
     // aprobó primero: eso lo dice la etiqueta de cada proyecto. Un paso puede reunir dos situaciones del mismo punto del camino.
     var STEPS = [["radicada"], ["comision", "sin_accion", "negativo"], ["cuerpo"], ["ambos", "conferencia"], ["fortaleza", "devuelto"]], TERM = "2025", PAGE = 50;
@@ -68,7 +72,25 @@
     function body(b) {
       var n = "trN_" + b.step;
       return '<div class="ltop"><p class="trnot">' + esc(tt("trNot")) + ' ' + esc(tt(UI.es[n] ? n : "trN")) + '</p>' + track(b) + '<p class="docb">' +
-        (b.source ? '<a class="btn sm" href="' + esc(b.source) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (b.id ? TALK.btn("law", b.id) : '') + '</p></div>' + AUT.slot(b.code);
+        (b.source ? '<a class="btn sm" href="' + esc(b.source) + '" target="_blank" rel="noopener">' + esc(tt("govFicha")) + ' &#8599;</a>' : '') + (b.id ? TALK.btn("law", b.id) : '') + '</p>' + (/\(ficha \d+\)$/.test(b.code) ? '<p class="note">' + esc(tt("trDup")) + '</p>' : '') + '</div>' + AUT.slot(b.code) + '<div class="ltr" data-trinf="' + esc(b.code) + '"><p class="vgrp0">' + esc(tt("trInfLoad")) + '</p></div>';
+    }
+    // Informes de comisión y entirillados (aprobado por el dueño, 28 dic. 2026): el PDF se abre en el visor y el Word se descarga.
+    // Una fila más, igual que Coautores: gris si no hay. Se piden al abrir el proyecto.
+    function reports(L) {
+      if (!L.length) return '<p class="vgrp0">' + esc(tt("trInfNone")) + '</p>';
+      return '<details class="vgrp"><summary>' + esc(tt("trInf")) + ' <b>' + L.length + '</b></summary><div class="trinf"><ul class="docl">' + L.map(function (d) {
+        var w = !/\.pdf$/i.test(d.path), k = DOCV.push(d) - 1;
+        // El nombre literal de SUTRA empieza por la comisión: lo que es va arriba y la comisión, debajo
+        var n = /^(Comisi.*?) ((?:\d+\S* (?:Informe|Entirillado)|Entirillado|Informe|Comisi\S+ (?:no recomienda|concurre)).*)$/.exec(d.title_es) || [0, "", d.title_es];
+        return '<li><div><b>' + esc(lang === "es" ? n[2] : d.title_en) + '</b><small>' + (n[1] ? esc(n[1]) + '<br>' : '') + esc(fmtDate(d.date)) + ' · ' + (w ? 'Word' : 'PDF') + ' · ' + esc(docSize(d.bytes).replace(" ", "\u00a0")) + '</small></div><button type="button" class="btn sm" ' + (w ? 'data-trword' : 'data-docv') + '="' + k + '">' + esc(tt(w ? "docDl" : "docView")) + '</button></li>';
+      }).join("") + '</ul>' + (L.some(function (d) { return /entirillado/i.test(d.title_es); }) ? '<p class="note">' + esc(tt("trInfEnt")) + '</p>' : '') + '</div></details>';
+    }
+    function fillInf(root) {
+      root.querySelectorAll("[data-trinf]:not([data-done])").forEach(function (el) {
+        var r = rows.filter(function (x) { return x.code === el.dataset.trinf; })[0]; if (!r) return;
+        el.setAttribute("data-done", "");
+        BateySupabase.billReports(r).then(function (L) { el.innerHTML = reports(L); }, function () { el.innerHTML = '<p class="vgrp0">' + esc(tt("trInfFail")) + '</p>'; });
+      });
     }
     function render() {
       if (fail) { box.innerHTML = '<p class="note">' + esc(tt("trFail")) + ' <button type="button" class="btn sm" data-trretry>' + esc(tt("lawsRetry")) + '</button></p>'; return; }
@@ -82,7 +104,7 @@
       }).join("") + '</ul>';
       if (!rows.length) h += '<p class="note">' + esc(tt("trNone")) + '</p>';
       else if (R.total > rows.length) h += '<button type="button" class="btn sm lawmore" data-trmore' + (wait ? ' disabled' : '') + '>' + esc(wait ? tt("trLoading") : tt("lpMore", { n: N(Math.min(PAGE, R.total - rows.length)) })) + '</button>';
-      box.innerHTML = h; AUT.fill(box);
+      box.innerHTML = h; AUT.fill(box); fillInf(box);
     }
     sw.addEventListener("click", function (e) {
       var b = e.target.closest("[data-lsub]"); if (!b || (b.dataset.lsub === "tram") === on) return;
@@ -97,12 +119,16 @@
     box.addEventListener("toggle", function (e) {
       var d = e.target; if (!d.matches || !d.matches("details[data-tr]") || !d.open) return;
       var b = d.querySelector(".lbody"), r = rows.filter(function (x) { return x.code === d.dataset.tr; })[0];
-      if (r && !b.innerHTML) { b.innerHTML = body(r); AUT.fill(b); }
+      if (r && !b.innerHTML) { b.innerHTML = body(r); AUT.fill(b); fillInf(b); }
     }, true);
     box.addEventListener("click", function (e) {
-      var t = e.target, bl = t.closest("[data-btlaw]");
+      var t = e.target, bl = t.closest("[data-btlaw]"), wd = t.closest("[data-trword]");
       if (t.closest("[data-trretry]")) ask();
       else if (t.closest("[data-trmore]")) { var k = rows.length; ask(true).then(function () { var s = box.querySelectorAll("details[data-tr] > summary")[k]; if (s) s.focus({ preventScroll: true }); }); }
+      else if (wd) { // Si la copia aún no está en R2, el original oficial
+        var d = DOCV[+wd.dataset.trword];
+        fetch(d.url, { method: "HEAD" }).then(function (r) { return r.ok; }, function () { return false; }).then(function (ok) { location.href = ok ? docDl(d) : d.original; });
+      }
       else if (bl) { setTab("batey"); window.BateyConversaciones.openLaw(+bl.dataset.btlaw); }
     });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { heads(); renderCl(); if (R) render(); }, 0); });

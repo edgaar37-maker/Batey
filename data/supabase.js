@@ -761,6 +761,26 @@
     return get("rpc/tramite?" + (o.step ? "paso=" + o.step + "&" : "") + "q=" + encodeURIComponent(o.q || "") + "&lim=" + lim + "&desde=" + off, fetchImpl).then(function (r) { if (!r || !r.rows) throw new Error("tramite"); return r; }).catch(fromFile);
   }
 
+  // Informes de comisión y entirillados de un proyecto en trámite (fila de tramite()), los más recientes primero.
+  // Si la base no responde, el inventario data/fuentes/documentos-informes-2025.json.
+  var infCache = {}, infFile = null;
+  function billReports(b, fetchImpl) {
+    if (infCache[b.sutra]) return infCache[b.sutra];
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    function fromFile() {
+      if (!infFile) infFile = fetchImpl("data/fuentes/documentos-informes-2025.json").then(function (r) { if (!r.ok) throw new Error("informes " + r.status); return r.json(); }).catch(function (e) { infFile = null; throw e; });
+      return infFile.then(function (j) {
+        return j.documentos.filter(function (d) { return d.sutra_id === b.sutra; }).map(function (d) {
+          return docObj({ doc_type: d.tipo, title_es: d.evento, title_en: d.titulo_en, event_on: d.fecha, file_name: d.archivo, bytes: d.bytes, storage_path: d.ruta, sources: { url: d.url } });
+        });
+      });
+    }
+    var p = b.id ? get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url)&doc_type=eq.committee_report&measure_id=eq." + b.id + "&order=event_on.desc,id", fetchImpl)
+      .then(function (R) { return R.map(docObj); }).catch(fromFile) : fromFile();
+    infCache[b.sutra] = p.catch(function (e) { delete infCache[b.sutra]; throw e; });
+    return infCache[b.sutra];
+  }
+
   // Informes de auditoría de la Oficina del Contralor (búsqueda oficial de informes de la OCPR; tabla audit_reports).
   // o = { q: texto (número, entidad o título; sin importar acentos), kind: tipo literal de la OCPR o "all",
   //       org: id de la entidad del organigrama, limit, offset }. Devuelve { rows, total, from }.
@@ -906,6 +926,6 @@
     return (buscarCache[k] = get("rpc/buscar?q=" + encodeURIComponent(q) + "&n=" + (n || 10), fetchImpl).catch(function (e) { delete buscarCache[k]; throw e; }));
   }
 
-  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
+  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

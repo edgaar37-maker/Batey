@@ -49,8 +49,9 @@ def documentos(mid, intentos=3):
     return t, docs_de(t)
 
 
-def docs_de(t):
-    """Eventos con documento del texto de una ficha (text(html)): [{fecha, evento, ruta, detalle}]."""
+def docs_de(t, largo=110):
+    """Eventos con documento del texto de una ficha (text(html)): [{fecha, evento, ruta, detalle}].
+    largo: cuántos caracteres del final del nombre se guardan (el nombre de una comisión puede ser largo)."""
     body = t[t.rfind("Trámites"):]
     partes = re.split(r" Fecha: (\d{2}/\d{2}/\d{4})", body)
     docs = []
@@ -58,7 +59,7 @@ def docs_de(t):
     for k in range(1, len(partes), 2):
         prev, fecha, despues = partes[k - 1], partes[k], partes[k + 1] if k + 1 < len(partes) else ""
         cola = re.split(r"\.pdf|\.docx?|\b[AP]M\b|Ordinarias|Extraordinarias|Votos [^:]+: \d+|Fecha de Radicación: \S+", prev)[-1]
-        evento = re.sub(r"^.*Documentos \(\d+\) ", "", cola).strip()[-110:]
+        evento = re.sub(r"^.*Documentos \(\d+\) ", "", cola).strip()[-largo:]
         if evento.endswith("Radicado") and k == 1:
             evento = "Radicado"  # el primer evento; delante aparece el estado de la medida (p. ej. «Ley 222-2026»)
         m = re.search(r"^(.*?)\[\[DOC ([^\]]+)\]\]", despues)

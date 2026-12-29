@@ -1,0 +1,30 @@
+name: Distritos según el Censo
+
+# Lee del Censo federal los municipios de cada distrito en cuatrienios pasados (scripts/distritos_censo.py) y sube
+# data/fuentes/distritos-censo.json a la misma rama, para revisarla en la PR. A mano (Run workflow en una
+# rama que no sea main) o cuando una rama cambia el programa. Nunca escribe en main.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths: [scripts/distritos_censo.py, .github/workflows/distritos-censo.yml]
+permissions:
+  contents: write
+concurrency:
+  group: distritos-censo-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  leer:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer los distritos
+        run: python3 scripts/distritos_censo.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash -eo pipefail {0}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/distritos-censo.json && git commit -m "Distritos de cuatrienios pasados según el Censo" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

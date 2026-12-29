@@ -72,6 +72,9 @@
 .mapfoot .elegend button { padding: 1px 8px 1px 2px; gap: 4px; }
 .mfrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .mapfoot .ekey { margin: 0; }
+/* cuatrienios sin distritos oficiales cargados: qué distritos se ven */
+.eplan { margin: 0 auto; max-width: 60ch; text-align: center; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.emapwrap.zoomed .eplan { display: none; }
 .mbtns { display: flex; flex-wrap: wrap; gap: 8px; }
 .mbtns .btn { padding: 6px 12px; font-size: 12.5px; }
 .ecard.emapcard > .sidecol { align-self: stretch; }

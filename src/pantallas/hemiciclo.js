@@ -70,8 +70,8 @@
   var HX = null;
   function hxBar(cnt) { return '<div class="hxbar">' + Object.keys(cnt).map(function (p) { return '<i style="flex:' + cnt[p] + ';background:' + pcol(p) + '" title="' + esc(p + " " + cnt[p]) + '"></i>'; }).join("") + '</div><p class="igseats">' + Object.keys(cnt).map(function (p) { return '<span><i class="sw" style="background:' + pcol(p) + '"></i>' + esc(p) + ' <b>' + cnt[p] + '</b></span>'; }).join("") + '</p>'; }
   // ----- geography helpers per body -----
-  function hxMapOk(kind) { if (kind === "mayors") return true; if (!D.members[kind + "-" + ELEC.term]) return false; return kind === "senate" || !isOld(); }
-  function hxDistKeys(kind, mu) { return kind === "senate" ? areasOf(mu) : kind === "house" ? mu.h.map(function (x) { return x[0]; }) : [mu.n]; }
+  function hxMapOk(kind) { if (kind === "mayors") return true; if (!D.members[kind + "-" + ELEC.term]) return false; return true; }
+  function hxDistKeys(kind, mu) { return kind === "senate" ? areasOf(mu) : kind === "house" ? housesOf(mu).map(function (x) { return x[0]; }) : [mu.n]; }
   function hxMembersOfKey(kind, key) {
     var M = D.members[kind + "-" + ELEC.term]; if (!M) return [];
     return M.members.filter(function (m) { return m.seat === "d" && (kind === "senate" ? m.area === key : m.district === key); });
@@ -106,9 +106,9 @@
       return '<path class="hxm' + (r && r.note ? ' chg' : '') + '" data-mu="' + esc(mu.n) + '" d="' + mu.d + '" fill="' + fill + '" tabindex="0" role="button" aria-label="' + esc(lab) + '"><title>' + esc(lab) + '</title></path>';
     }).join("");
     s += '<defs>' + defs + '</defs>' + paths;
-    if (kind === "house" && G.mesh.house) s += '<path class="hxhou" d="' + G.mesh.house + '"/>';
+    if (kind === "house") s += '<path class="hxhou" d="' + meshOf("house") + '"/>';
     // en la Cámara solo se trazan los límites representativos: tres niveles de líneas se confundían
-    if (kind !== "house") s += '<path class="hxsen" d="' + G.mesh.sen + '"/>';
+    if (kind !== "house") s += '<path class="hxsen" d="' + meshOf("sen") + '"/>';
     s += '<g class="hxlab"></g></svg>';
     return s;
   }
@@ -350,11 +350,11 @@
     if (mu) {
       var SM = D.members["senate-" + ELEC.term], HM = D.members["house-" + ELEC.term];
       var sen = '<dt>' + esc(tt("hxSenD")) + '</dt><dd>' + areasOf(mu).map(function (a) { var ss = SM ? SM.members.filter(function (m) { return m.seat === "d" && m.area === a; }) : []; return '<b>' + esc(a) + '</b>' + (ss.length ? ': ' + (H.kind === "senate" ? ss.map(mem) : ss.map(function (m) { return esc(m.name) + ' <small>' + esc(m.party) + '</small>'; })).join(", ") : ''); }).join("<br>") + '</dd>';
-      var hou = isOld() && H.kind !== "mayors" ? "" : '<dt>' + esc(tt("hxHouseD")) + '</dt><dd>' + mu.h.map(function (x) { var rp = HM ? HM.members.filter(function (m) { return m.seat === "d" && m.district === x[0]; })[0] : null; return '<b>' + esc(tt("distHouse", { d: x[0] })) + '</b>' + (rp ? ': ' + (H.kind === "house" ? mem(rp) : esc(rp.name) + ' <small>' + esc(rp.party) + '</small>') : ''); }).join("<br>") + '</dd>';
+      var hou = '<dt>' + esc(tt("hxHouseD")) + '</dt><dd>' + housesOf(mu).map(function (x) { var rp = HM ? HM.members.filter(function (m) { return m.seat === "d" && m.district === x[0]; })[0] : null; return '<b>' + esc(tt("distHouse", { d: x[0] })) + '</b>' + (rp ? ': ' + (H.kind === "house" ? mem(rp) : esc(rp.name) + ' <small>' + esc(rp.party) + '</small>') : ''); }).join("<br>") + '</dd>';
       s += H.kind === "house" ? hou + sen : sen + hou;
     }
     s += '</dl>';
-    if (mu && mu.h.length > 1 && H.kind === "house") s += '<p class="note">' + esc(tt("hxSplitNote")) + '</p>';
+    if (mu && housesOf(mu).length > 1 && H.kind === "house") s += '<p class="note">' + esc(tt("hxSplitNote")) + '</p>';
     if (inMember || H.kind === "mayors") return s;
     return s;
   }

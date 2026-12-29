@@ -345,11 +345,10 @@
     return out;
   }
   var MAPCX = null;
-  function muniSegs(t, M, mu, old) {
-    var rows = [], areas = old ? (mu.so || mu.s) : mu.s, ord = D.map.order;
+  function muniSegs(t, M, mu) {
+    var rows = [], yr = t.start.slice(0, 4), areas = areasOf(mu, yr);
     if (t.chamber === "senate") areas.forEach(function (a) { M.members.forEach(function (m) { if (m.seat === "d" && m.area === a) rows.push({ m: m, w: 1, label: tt("distSen", { a: a }) }); }); });
-    else if (old) areas.forEach(function (a) { var i = ord.indexOf(a); for (var d = i * 5 + 1; d <= i * 5 + 5; d++) M.members.forEach(function (m) { if (m.seat === "d" && m.district === d) rows.push({ m: m, w: 1, label: tt("distHouse", { d: d }) }); }); });
-    else mu.h.forEach(function (x) { M.members.forEach(function (m) { if (m.seat === "d" && m.district === x[0]) rows.push({ m: m, w: x[1], label: tt("distHouse", { d: x[0] }) }); }); });
+    else housesOf(mu, yr).forEach(function (x) { M.members.forEach(function (m) { if (m.seat === "d" && m.district === x[0]) rows.push({ m: m, w: x[1], label: tt("distHouse", { d: x[0] }) }); }); });
     return rows;
   }
   function mapHtml(t, M) {
@@ -357,7 +356,7 @@
     var old = !M.map, PO = ["PNP", "PPD", "PIP", "PD", "MVC", "Ind."], defs = "", paths = "", seen = {}, atl = M.members.filter(function (m) { return m.seat === "al"; }).length, split = false;
     var rows = {};
     G.munis.forEach(function (mu, i) {
-      var r = muniSegs(t, M, mu, old), tw = 0, by = {}, keys;
+      var r = muniSegs(t, M, mu), tw = 0, by = {}, keys;
       r.forEach(function (x) { tw += x.w; by[x.m.party] = (by[x.m.party] || 0) + x.w; });
       rows[mu.n] = r;
       keys = Object.keys(by).sort(function (a, b) { var ia = PO.indexOf(a), ib = PO.indexOf(b); return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib); });
@@ -392,7 +391,7 @@
     var mu = D.map.munis[i], r = c.rows[mu.n];
     hl.setAttribute("d", mu.d); box.className = "minfo";
     box.innerHTML = '<b>' + esc(mu.n) + '</b>' + mayorLine(mu.n) + '<ul>' + r.map(function (x) {
-      return '<li><i class="sw" style="background:' + pcol(x.m.party) + '"></i>' + nameLink(x.m) + ' <small>' + esc(x.m.party + " · " + x.label) + (c.t.chamber === "house" && !c.old && x.w > 1 ? " · " + tt("mapPrecincts", { n: x.w }) : "") + '</small></li>';
+      return '<li><i class="sw" style="background:' + pcol(x.m.party) + '"></i>' + nameLink(x.m) + ' <small>' + esc(x.m.party + " · " + x.label) + (c.t.chamber === "house" && x.w > 1 ? " · " + tt("mapPrecincts", { n: x.w }) : "") + '</small></li>';
     }).join("") + '</ul>';
   }
   function howOf(t, m) {

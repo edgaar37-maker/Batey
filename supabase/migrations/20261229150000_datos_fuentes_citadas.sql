@@ -2,7 +2,7 @@
 -- Borinquen · Fuentes que cita la app (datos del repertorio conjunto)
 --
 -- ARCHIVO GENERADO por scripts/generar-citadas.mjs a partir de data/fuentes/fuentes-citadas.json
--- (6479 fuentes de estructura/organigrama, estructura/gabinete, estructura/cronologia, gobierno/gobernantes, estructura/cronologia, estructura/cronologia, gobierno/legisladores, gobierno/legisladores, gobierno/alcaldias, gobierno/votaciones, gobierno/leyes, gobierno/comisionados, gobierno/reglamentos, gobierno/auditorias, estructura/jsf; 55 documentos con copia).
+-- (6481 fuentes de estructura/organigrama, estructura/gabinete, estructura/cronologia, gobierno/gobernantes, estructura/cronologia, estructura/cronologia, gobierno/legisladores, gobierno/legisladores, gobierno/alcaldias, gobierno/votaciones, gobierno/leyes, gobierno/comisionados, gobierno/reglamentos, gobierno/auditorias, estructura/jsf; 55 documentos con copia).
 -- No editar a mano: se corrige el script y se genera una migración nueva.
 -- =====================================================================
 
@@ -191,6 +191,8 @@ from (values
   ('cita-1lna2z', 'Comisión Estatal de Elecciones – listado de candidatos electos, Elecciones Generales 2012 (oficial)', 'Documento', 'cee', 'https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/LISTADO DE CANDIDATOS ELECTOS -OFICIAL.pdf', array['gobierno/legisladores']::text[]),
   ('cita-i76qhx', 'State Elections Commission – Final determination, 2022 redistricting (senatorial districts)', 'Documento', 'cee', 'https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf', array['gobierno/legisladores']::text[]),
   ('cita-1cnhkg7', 'Negociado del Censo de EE. UU., Censo 2020: población de cada municipio (archivo PL 94-171)', 'Documento', 'census', 'https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip', array['gobierno/alcaldias']::text[]),
+  ('cita-16l4frw', 'Negociado del Censo – Bloques censales de cada distrito legislativo de Puerto Rico, edición de 2010 (distritos de las elecciones de 2004 y 2008)', 'Documento', 'census', 'https://www2.census.gov/geo/docs/maps-data/data/baf/BlockAssign_ST72_PR.zip', array['gobierno/legisladores']::text[]),
+  ('cita-4s3ijw', 'Negociado del Censo – Bloques censales de cada distrito legislativo de Puerto Rico, edición de 2020 (distritos de las elecciones de 2012, 2016 y 2020)', 'Documento', 'census', 'https://www2.census.gov/geo/docs/maps-data/data/baf2020/BlockAssign_ST72_PR.zip', array['gobierno/legisladores']::text[]),
   ('cita-p1u0ma', 'Negociado del Censo – Estimados de población por estado y Puerto Rico, 2010 a 2020', 'Documento', 'census', 'https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv', array['estructura/cronologia']::text[]),
   ('cita-16xfwpv', 'Negociado del Censo – Estimados de población por estado y Puerto Rico, 2020 a 2025', 'Documento', 'census', 'https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv', array['estructura/cronologia']::text[]),
   ('cita-fust0o', 'Negociado del Censo – Ingreso mediano del hogar por estado y Puerto Rico, 2021 y 2022', 'Documento', 'census', 'https://www.census.gov/content/dam/Census/library/publications/2023/acs/acsbr-017.pdf', array['estructura/cronologia']::text[]),

@@ -308,6 +308,41 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#tddm")).toBeHidden();
   });
 
+  test("Mapa: se ve y responde igual en todos los cuatrienios", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    const mapa = page.locator("#elec .emap"), alto = [];
+    for (const y of ["2025", "2017", "2009", "1981"]) {
+      await page.locator("#gterm [data-tdd]").click();
+      await page.locator(`.tchip[data-term="${y}"]`).click();
+      await page.locator('#elec [data-emode="sen"]').click();
+      await expect(mapa.locator(".bd [data-sd]")).toHaveCount(8);
+      await expect(page.locator("#elec .emapcard")).toHaveClass(/ewide/);
+      alto.push(Math.round((await mapa.boundingBox()).width));
+      await page.locator('#elec [data-emode="house"]').click();
+      await expect(mapa.locator(".bd [data-hd]")).toHaveCount(40);
+      // el municipio abre los mismos tres grupos, y su distrito representativo acerca el mapa
+      await mapa.locator('path.m[aria-label^="Ponce:"]').dispatchEvent("click");
+      await expect(page.locator("#einfo .mc-sec")).toHaveCount(3);
+      await expect(mapa.locator('.bd [data-hd="24"]')).toHaveAttribute("aria-pressed", "true");
+      await expect(mapa).not.toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
+      await page.locator("#elec [data-ezout]").click();
+      // solo antes de 2005 hay que decir qué distritos se ven
+      await expect(page.locator("#elec .eplan")).toHaveCount(y < "2005" ? 1 : 0);
+    }
+    expect(new Set(alto).size).toBe(1);
+    // los distritos son los de entonces: Aguas Buenas era del distrito 31 (Humacao) en 2009, y del 5 en 2017
+    for (const [y, d] of [["2009", "31"], ["2017", "5"]]) {
+      await page.locator("#gterm [data-tdd]").click();
+      await page.locator(`.tchip[data-term="${y}"]`).click();
+      await mapa.locator('path.m[aria-label^="Aguas Buenas:"]').dispatchEvent("click");
+      await expect(page.locator("#einfo")).toContainText("Distrito " + d);
+      await page.locator("#elec [data-ezout]").click();
+      await page.locator("#elec [data-ekey]").click();
+      await expect(page.locator("#ekey a")).toContainText("Negociado del Censo");
+    }
+  });
+
   test("Mapa: el círculo del distrito escoge el distrito y acerca el mapa", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, "#gobierno");

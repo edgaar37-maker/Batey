@@ -118,6 +118,8 @@ test.describe("Leyes", () => {
     await expect(filas.first()).toContainText("En La Fortaleza");
     await page.locator("[data-trmore]").click();
     await expect(filas).toHaveCount(100);
+    // Las etapas van numeradas, del principio al final del camino
+    await expect(page.locator("#tramS option")).toHaveText([/^Todas$/, /^1\. Radicado \(/, /^2\. En comisión \(/, /^3\. Aprobado por un cuerpo \(/, /^4\. Aprobado por ambos cuerpos \(/, /^4\. Falta acuerdo entre cuerpos \(/, /^5\. En La Fortaleza \(/, /^5\. Devuelto o en reconsideración \(/]);
     await page.locator("#tramS").selectOption("conferencia");
     await expect(filas.first()).toContainText("Falta acuerdo entre cuerpos");
     await filas.first().locator("summary").first().click();

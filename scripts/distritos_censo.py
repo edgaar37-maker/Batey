@@ -11,7 +11,7 @@ publica distritos legislativos de Puerto Rico. Los de 2025 en adelante salen de 
                                 la nube no alcanza www2.census.gov; GitHub sí)
   distritos_censo.py --aplicar  copia los distritos a D.map.munis[].hp en data/data.js (sin red)
 """
-import collections, hashlib, io, json, pathlib, sys, urllib.request, zipfile
+import collections, hashlib, io, json, pathlib, sys, unicodedata, urllib.request, zipfile
 
 B = "https://www2.census.gov/geo/docs/"
 MUNIS = B + "reference/codes/files/st72_pr_cou.txt"
@@ -55,14 +55,16 @@ def leer():
 
 
 def aplicar():
-    C, p = json.loads(SAL.read_text())["municipios"], pathlib.Path("data/data.js")
+    # el Censo escribe los nombres sin acentos
+    llano = lambda t: unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode()
+    C, p = {llano(n): d for n, d in json.loads(SAL.read_text())["municipios"].items()}, pathlib.Path("data/data.js")
     cab, t = p.read_text().split("{", 1)
     D, fin = json.JSONDecoder().raw_decode("{" + t)
     munis = D["map"]["munis"]
-    assert {m["n"] for m in munis} == set(C), {m["n"] for m in munis} ^ set(C)
+    assert sorted(llano(m["n"]) for m in munis) == sorted(C)
     for m in munis:
         m.pop("so", None)
-        m["hp"] = {y: [int(h) for h in d] for y, d in C[m["n"]].items()}
+        m["hp"] = {y: [int(h) for h in d] for y, d in C[llano(m["n"])].items()}
     p.write_text(cab + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ("{" + t)[fin:])
 
 

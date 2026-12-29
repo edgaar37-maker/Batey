@@ -31,6 +31,24 @@
    "bytes": 480559
   },
   {
+   "producto": "cita-14cmgvf",
+   "tipo": "citado",
+   "url": "https://serviciosenlinea.adsef.pr.gov/documents/CFSP - State Plan Rev. 2026-2027.pdf",
+   "archivo": "cita-14cmgvf-cfsp---state-plan-rev.-2026-2027.pdf",
+   "ruta": "citadas/adsef/cita-14cmgvf-cfsp---state-plan-rev.-2026-2027.pdf",
+   "sha256": "4ad89c161efb850654979cb69a8696dee54ff4032836283bf38b0682bc2de2a4",
+   "bytes": 2650477
+  },
+  {
+   "producto": "cita-1lna2z",
+   "tipo": "citado",
+   "url": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/LISTADO DE CANDIDATOS ELECTOS -OFICIAL.pdf",
+   "archivo": "cita-1lna2z-listado-de-candidatos-electos--oficial.pdf",
+   "ruta": "citadas/cee/cita-1lna2z-listado-de-candidatos-electos--oficial.pdf",
+   "sha256": "61ba05d06ffee2fd8881321942ef516eb9f7b11c347369b71ea6650519f36632",
+   "bytes": 56488
+  },
+  {
    "producto": "cita-2slm6",
    "tipo": "citado",
    "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE Proclama Elecciones Generales.pdf",
@@ -40,6 +58,24 @@
    "bytes": 2825291
   },
   {
+   "producto": "cita-70wnf5",
+   "tipo": "citado",
+   "url": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe Estadistico EG2016 - Parte2.pdf",
+   "archivo": "cita-70wnf5-informe-estadistico-eg2016---parte2.pdf",
+   "ruta": "citadas/cee/cita-70wnf5-informe-estadistico-eg2016---parte2.pdf",
+   "sha256": "d31b57007d4f878753917ccbc61208e1a2a8da1659e095cac743f3641f0576e4",
+   "bytes": 19771614
+  },
+  {
+   "producto": "cita-7wzvdf",
+   "tipo": "citado",
+   "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/papeletas/Legislativa/Modelo_057leg_JAYUYA_17.pdf",
+   "archivo": "cita-7wzvdf-modelo_057leg_jayuya_17.pdf",
+   "ruta": "citadas/cee/cita-7wzvdf-modelo_057leg_jayuya_17.pdf",
+   "sha256": "c60f56b309e169319caabb2ef14ba913ee6ef1c703d121f18c1334d6458cc65e",
+   "bytes": 1661244
+  },
+  {
    "producto": "cita-i76qhx",
    "tipo": "citado",
    "url": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
@@ -47,6 +83,15 @@
    "ruta": "citadas/cee/cita-i76qhx-determinacion-final.pdf",
    "sha256": "bbff4755d7e68fe381c1733854605e6caf79d75fcbc7c4df835663837ea349f0",
    "bytes": 9643743
+  },
+  {
+   "producto": "cita-yw38lc",
+   "tipo": "citado",
+   "url": "https://www.ceepur.org/Elecciones/docs/CandidatosElectos2020.pdf",
+   "archivo": "cita-yw38lc-candidatoselectos2020.pdf",
+   "ruta": "citadas/cee/cita-yw38lc-candidatoselectos2020.pdf",
+   "sha256": "a28a77338206971325dd4845efaae9a006a20090b98e998f9e254723ddf2c7a6",
+   "bytes": 4994941
   },
   {
    "producto": "cita-15drmho",
@@ -94,6 +139,15 @@
    "bytes": 1647939
   },
   {
+   "producto": "cita-1cnhkg7",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+   "archivo": "cita-1cnhkg7-pr2020.pl.zip",
+   "ruta": "citadas/census/cita-1cnhkg7-pr2020.pl.zip",
+   "sha256": "254c73e4445da95acde815580f22fa8f689f7ababd5868f64e90dd37a02c124b",
+   "bytes": 15046858
+  },
+  {
    "producto": "cita-3wcq67",
    "tipo": "citado",
    "url": "https://www.census.gov/content/dam/Census/library/publications/2023/acs/acsbr-016.pdf",
@@ -137,15 +191,6 @@
    "ruta": "citadas/census/cita-p1u0ma-nst-est2020-alldata.csv",
    "sha256": "6e1289c0041f42b4238dd4e4fe7975b25816a7a40de9a5b70581821e6659c75c",
    "bytes": 81740
-  },
-  {
-   "producto": "cita-16zktau",
-   "tipo": "citado",
-   "url": "https://www.everycrsreport.com/files/2026-10-20_R49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
-   "archivo": "cita-16zktau-2026-10-20_r49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
-   "ruta": "citadas/crs/cita-16zktau-2026-10-20_r49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
-   "sha256": "512afbfb868a5514eda802bff381c36a2d9bbff42c369fad52519d84c11fbfec",
-   "bytes": 309334
   },
   {
    "producto": "cita-1id1vfl",
@@ -238,6 +283,87 @@
    "bytes": 114073
   },
   {
+   "producto": "cita-179vodx",
+   "tipo": "citado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160510/PC1151 votacion.pdf",
+   "archivo": "cita-179vodx-pc1151-votacion.pdf",
+   "ruta": "citadas/osl/cita-179vodx-pc1151-votacion.pdf",
+   "sha256": "6e70048dc659551e9a07afcba136cb2d0ef9d647d5069835ae89e32ebb4351a9",
+   "bytes": 293374
+  },
+  {
+   "producto": "cita-1fy2tjp",
+   "tipo": "citado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/153232/PC0267 votacion.pdf",
+   "archivo": "cita-1fy2tjp-pc0267-votacion.pdf",
+   "ruta": "citadas/osl/cita-1fy2tjp-pc0267-votacion.pdf",
+   "sha256": "dd8e91d44967687210342b0b5f2b715997095243ef920a4c8270dbcc24825bd8",
+   "bytes": 574805
+  },
+  {
+   "producto": "cita-1latnex",
+   "tipo": "citado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/154292/PC0420 votacion.pdf",
+   "archivo": "cita-1latnex-pc0420-votacion.pdf",
+   "ruta": "citadas/osl/cita-1latnex-pc0420-votacion.pdf",
+   "sha256": "3c858a191273668f99c33149dc629b638064914613c547166c1152fe90afdada",
+   "bytes": 571041
+  },
+  {
+   "producto": "cita-6kquuo",
+   "tipo": "citado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161133/PC1251 votacion.pdf",
+   "archivo": "cita-6kquuo-pc1251-votacion.pdf",
+   "ruta": "citadas/osl/cita-6kquuo-pc1251-votacion.pdf",
+   "sha256": "706851e2379e408708e455055516fc25586a9faf85a61a93dc11178d8a44e7eb",
+   "bytes": 290766
+  },
+  {
+   "producto": "cita-f45ll9",
+   "tipo": "citado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160392/PC1115 votacion.pdf",
+   "archivo": "cita-f45ll9-pc1115-votacion.pdf",
+   "ruta": "citadas/osl/cita-f45ll9-pc1115-votacion.pdf",
+   "sha256": "53c0500c5216f35165098ade2249593133ce4086de4d1474debf39e6fe90be4c",
+   "bytes": 528321
+  },
+  {
+   "producto": "cita-l2zqi5",
+   "tipo": "citado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/154926/PC0505 votacion.pdf",
+   "archivo": "cita-l2zqi5-pc0505-votacion.pdf",
+   "ruta": "citadas/osl/cita-l2zqi5-pc0505-votacion.pdf",
+   "sha256": "4bf7a36ce033ee66f485c1c2b6934288637b0f8bcc682d8f6b60861fcfedb74f",
+   "bytes": 565434
+  },
+  {
+   "producto": "cita-ptulft",
+   "tipo": "citado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/152806/PC0164 votacion.pdf",
+   "archivo": "cita-ptulft-pc0164-votacion.pdf",
+   "ruta": "citadas/osl/cita-ptulft-pc0164-votacion.pdf",
+   "sha256": "a90f4ddbff3a30c8b2c1c2c0ab1604cdb63fb6d684da7d6075a037d7cde06def",
+   "bytes": 526107
+  },
+  {
+   "producto": "cita-t7251f",
+   "tipo": "citado",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160885/Sust. S. PS1173 y PS1183 votacion.pdf",
+   "archivo": "cita-t7251f-sust.-s.-ps1173-y-ps1183-votacion.pdf",
+   "ruta": "citadas/osl/cita-t7251f-sust.-s.-ps1173-y-ps1183-votacion.pdf",
+   "sha256": "68f2c7d3c5a963f86fc791c7a92e1fbd4a8b2d8092d0fc9121084eb0e5799695",
+   "bytes": 318222
+  },
+  {
+   "producto": "cita-1pcxn94",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/RooseveltRoads/Comunicados/2026/CP - MOU LRA y APPR - febrero 2026.pdf",
+   "archivo": "cita-1pcxn94-cp---mou-lra-y-appr---febrero-2026.pdf",
+   "ruta": "citadas/roosevelt/cita-1pcxn94-cp---mou-lra-y-appr---febrero-2026.pdf",
+   "sha256": "e143e5217daefc0b86951af98d743f07cd48057118ebdac83765f3d9aa625f24",
+   "bytes": 351490
+  },
+  {
    "producto": "cita-10ufa96",
    "tipo": "citado",
    "url": "https://senado.pr.gov/document_vault/actas_senado/act0203.25f.pdf",
@@ -265,6 +391,15 @@
    "bytes": 867034
   },
   {
+   "producto": "cita-1dwtuil",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0908.26.pdf",
+   "archivo": "cita-1dwtuil-act0908.26.pdf",
+   "ruta": "citadas/sen/cita-1dwtuil-act0908.26.pdf",
+   "sha256": "9f334e6c81bf80ed5b661d2d3a032e4ec5fda1d1fd7d4c8b1c34917c296b9752",
+   "bytes": 609523
+  },
+  {
    "producto": "cita-1ko60u1",
    "tipo": "citado",
    "url": "https://senado.pr.gov/document_vault/actas_senado/act0625.26.pdf",
@@ -272,6 +407,15 @@
    "ruta": "citadas/sen/cita-1ko60u1-act0625.26.pdf",
    "sha256": "aa21635c5f71e608786d8caa1f8e6ddf3ca1a8939e43e6221ee8aad49233e126",
    "bytes": 695166
+  },
+  {
+   "producto": "cita-4ndifn",
+   "tipo": "citado",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act1001.25f.pdf",
+   "archivo": "cita-4ndifn-act1001.25f.pdf",
+   "ruta": "citadas/sen/cita-4ndifn-act1001.25f.pdf",
+   "sha256": "152eb15ce2acc95e94cc8ac0974caa80529de140dd9bc8a4d8ff197192bc313f",
+   "bytes": 389822
   },
   {
    "producto": "cita-6o66z0",

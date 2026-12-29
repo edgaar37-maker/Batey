@@ -683,6 +683,24 @@ await ok("el Distrito 31 de la Cámara tiene un solo representante a la vez", as
     where m.body = 'house' and m.district = '31' order by m.ends_on nulls last`)).rows;
   eq(r.map((x) => x.full_name + ":" + x.e).join(" | "), "Vimarie Peña Dávila:2025-08-18 | Roberto J. López Román:null", "Distrito 31");
 });
+await ok("medidas, votaciones, autores, partidos y cuatrienio citan solo fuentes oficiales", async () => {
+  for (const t of ["parties", "terms", "measures", "measure_authors", "measure_sponsors", "roll_calls", "roll_call_votes"]) {
+    const n = (await as(null, `select count(*)::int n from public.${t} x join public.sources s on s.id = x.source_id where s.kind <> 'official'`)).rows[0].n;
+    eq(n, 0, t + " con fuente no oficial");
+  }
+});
+await ok("el voto de cada representante en las medidas de la Cámara es igual en la página y en la base", async () => {
+  const COD = { yes: "y", no: "n", abstain: "a", absent: "ab" }, hoy = new Set(PD.members["house-2025"].members.map((m) => m.name));
+  for (const v of PD.houseBills.list) {
+    const r = (await as(null, `select rc.yes_count y, rc.no_count n, rc.abstain_count a, rc.absent_count ab, json_object_agg(p.full_name, x.value) v
+      from public.roll_calls rc join public.measures m on m.id = rc.measure_id join public.roll_call_votes x on x.roll_call_id = rc.id join public.people p on p.id = x.person_id
+      where m.code = $1 and rc.chamber = 'house' and rc.voted_on = $2 group by rc.id`, [v.m, v.d])).rows;
+    eq(r.length, 1, v.m + " votaciones");
+    for (const k of ["y", "n", "a", "ab"]) eq(r[0][k], v.t[k], v.m + " " + k);
+    const db = Object.entries(r[0].v).filter(([n]) => hoy.has(n)).map(([n, x]) => n + ":" + COD[x]).sort().join("|");
+    eq(db, Object.entries(v.nv).map(([n, x]) => n + ":" + x).sort().join("|"), v.m + " votos");
+  }
+});
 await ok("la importación queda en el historial", async () => {
   const n = (await as(null, "select count(*)::int n from public.audit_log where table_name = 'roll_call_votes' and op = 'insert'")).rows[0].n;
   if (n === 0) throw new Error("sin registros");

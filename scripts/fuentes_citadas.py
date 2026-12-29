@@ -79,6 +79,12 @@ ENTIDADES = [
     ("univision", "Univision", "medio", None, None),
     ("loc", "Biblioteca del Congreso de EE. UU. (Law Library)", "federal", None, None),
     ("arroyo", "Municipio de Arroyo", "municipal", None, None),
+    ("catano", "Municipio de Cataño", "municipal", None, None),
+    ("asem", "Administración de Servicios Médicos de Puerto Rico", "pr", "asem", "propia"),
+    ("roosevelt", "Autoridad para el Redesarrollo de Roosevelt Roads", "pr", "roosevelt", "propia"),
+    ("prfaa", "Administración de Asuntos Federales de Puerto Rico", "pr", "pRFAA", "propia"),
+    ("fei", "Oficina del Panel sobre el Fiscal Especial Independiente", "pr", "fei", "propia"),
+    ("aapp", "Autoridad para las Alianzas Público Privadas", "pr", "aapp", "propia"),
     ("prits", "Puerto Rico Innovation and Technology Service (PR.gov)", "pr", None, None),
     ("lexjuris", "LexJuris de Puerto Rico", "otro", None, None),
     ("justia", "Justia", "otro", None, None),
@@ -100,13 +106,16 @@ REGLAS = [
     (r"whitehouse\.archives\.gov", "casablanca"), (r"energy\.gov", "doe"), (r"brookings\.edu", "brookings"), (r"aclu\.org", "aclu"),
     (r"electionspuertorico\.org", "electionspr"), (r"ballotpedia\.org", "ballotpedia"), (r"gist\.github\.com", "github-gist"),
     (r"pbs\.org", "pbs"), (r"cnn\.com", "cnn"), (r"nbcnews\.com", "nbc"),
+    (r"catano\.pr\.gov", "catano"), (r"(www\.rooseveltroads\.pr\.gov|docs\.pr\.gov/files/RooseveltRoads/)", "roosevelt"), (r"asem\.pr\.gov", "asem"), (r"assmca\.pr\.gov", "assmca"),
+    (r"adsef\.pr\.gov", "adsef"), (r"acueductos\.pr\.gov", "aaa"), (r"cfse\.pr\.gov", "cfse"), (r"ombudsman\.pr\.gov", "procciud"), (r"p3\.pr\.gov", "aapp"), (r"pfei\.pr\.gov", "fei"),
+    (r"prfaa\.pr\.gov", "prfaa"), (r"retiro\.pr\.gov", "jretiro"), (r"www\.upr\.edu", "upr"),
     (r"docs\.pr\.gov/files/OIG/", "oig"), (r"docs\.pr\.gov/files/ARV/", "arv"), (r"docs\.pr\.gov/files/ASES/", "ases"), (r"docs\.pr\.gov/files/ACAA/", "acaa"),
     (r"salud\.pr\.gov", "salud"), (r"cdc\.pr\.gov", "cdc"), (r"eticapr\.com", "oeg"),
     (r"univision\.com", "univision"), (r"loc\.gov", "loc"), (r"arroyopr\.gov", "arroyo"), (r"www\.pr\.gov/", "prits"), (r"lexjuris\.com", "lexjuris"),
     (r"justia\.com", "justia"), (r"law\.cornell\.edu", "cornell-lii"), (r"d1tvxue8o4w0fl\.cloudfront\.net/statute/laws-of-puerto-rico", "leyespr-cloudfront"),
 ]
 MEDIOS = {e[0] for e in ENTIDADES if e[2] == "medio"}
-OFICIAL = {"ogp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr"}
+OFICIAL = {"ogp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr", "roosevelt", "adsef"}
 DOC = re.compile(r"\.(pdf|xlsx?|csv|zip)$", re.I)
 
 def cita_id(url):

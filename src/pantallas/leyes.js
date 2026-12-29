@@ -165,10 +165,10 @@
         s += vtBar(c) + '<div class="vgrps">' + ["y", "n", "a", "x"].map(function (k) { return g[k].length ? names(k, tt("vt_" + k), g[k], "senate") : ""; }).join("") + '</div>';
         s += '<p class="note">' + fuA(v.u, esc(tt("vtActa"))) + '</p>';
       } else {
-        var MH = D.members["house-2025"], gh = { y: [], n: [], ab: [] };
+        var MH = D.members["house-2025"], gh = { y: [], n: [], a: [], ab: [] };
         if (v.nv && MH) MH.members.forEach(function (m) { var k = v.nv[m.name]; if (k && gh[k]) gh[k].push(m); });
         s += hbBar(v);
-        if (v.nv) s += '<div class="vgrps">' + ["y", "n", "ab"].map(function (k) { return gh[k].length ? names(k, tt(k === "ab" ? "hbc_ab" : "hbc_" + k), gh[k], "house") : ""; }).join("") + '</div>';
+        if (v.nv) s += '<div class="vgrps">' + ["y", "n", "a", "ab"].map(function (k) { return gh[k].length ? names(k, tt(k === "ab" ? "hbc_ab" : "hbc_" + k), gh[k], "house") : ""; }).join("") + '</div>';
         if (v.src) s += '<p class="orgsrc">' + fuBtn(fuIds(v.src, "u"), v.src.length) + '</p>';
       }
       return s + '</div>';

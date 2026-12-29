@@ -312,7 +312,8 @@
       '<span class="parties">' + ["PPD", "PNP", "PIP"].map(function (k) { return '<span><i class="sw" style="background:' + PCOL[k] + '"></i>' + k + ' · ' + tt("pd_" + k) + '</span>'; }).join("") + '</span>' +
       '<span class="shapes">' + TRACKS.map(function (t) { return '<span>' + glyphSvg(t.id) + t.label + '</span>'; }).join("") + '</span>';
     document.getElementById("metricNote").textContent = m.note;
-    document.getElementById("metricSrc").innerHTML = m.ind ? esc(tt("srcWord2")) + ": " + fuBtn(fuIds(D.indicators.series[m.ind].sources), D.indicators.series[m.ind].sources.length) : esc(tt("srcDebt"));
+    var ser = m.ind && D.indicators.series[m.ind], cita = ser ? ser.cita || fuIds(ser.sources) : fuIds(D.rulesSources.econ.filter(function (x) { return x.k === "debt"; }), "u");
+    document.getElementById("metricSrc").innerHTML = esc(tt("srcWord2")) + ": " + fuBtn(cita, cita.split(",").length);
     document.getElementById("hint").textContent = tt("hint");
   }
   function renderList() {
@@ -623,7 +624,7 @@
     tip.style.left = left + "px"; tip.style.top = Math.max(0, cy - th - 10) + "px";
   }
   function hideTip() { tip.hidden = true; var xh = document.getElementById("xh"); if (xh) xh.style.display = "none"; }
-  var CTX = ["pop", "gdppc", "unemp", "life", "gdpRatio", "debt"];
+  var CTX = ["pop", "gdp", "unemp", "medinc", "debt"];
   function waveHover(p) {
     var yr = Math.floor(yearAt(p.x)), mk = state.metric, m = METRICS[mk], xh = document.getElementById("xh"); if (!xh) return;
     var cx = xs(yr + 0.5); document.getElementById("xhl").setAttribute("x1", cx); document.getElementById("xhl").setAttribute("x2", cx);
@@ -653,6 +654,6 @@
       return '<div class="mg"><span class="mgl">' + tt("g_" + g) + '</span><div class="seg" role="radiogroup" aria-label="' + tt("g_" + g) + '">' + Object.keys(METRICS).filter(function (k) { return METRICS[k].group === g; }).map(function (k) { return '<label><input type="radio" name="metric" value="' + k + '"' + (k === state.metric ? " checked" : "") + '><span class="tab">' + METRICS[k].label + '</span></label>'; }).join("") + '</div></div>';
     }).join("");
     document.getElementById("presets").innerHTML = PRESETS.map(function (p, i) { return '<button class="btn" data-i="' + i + '" aria-pressed="false">' + tt(p[0]) + '</button>'; }).join("");
-    document.getElementById("trackChips").innerHTML = TRACKS.map(function (t) { return chip(t.id, glyphSvg(t.id) + t.label); }).join("") + chip("governors", tt("chipGov")) + chip("legislature", tt("chipLeg")) + chip("aid", tt("chipAid"));
+    document.getElementById("trackChips").innerHTML = TRACKS.map(function (t) { return chip(t.id, glyphSvg(t.id) + t.label); }).join("") + chip("governors", tt("chipGov")) + chip("aid", tt("chipAid"));
     syncControls();
   }

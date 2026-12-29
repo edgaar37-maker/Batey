@@ -1,6 +1,6 @@
 {
  "fuente": "Fuentes citadas en Borinquen (documentos oficiales o de dominio público)",
- "consultado": "2026-12-28",
+ "consultado": "2026-12-29",
  "nota": "Copia exacta de cada documento oficial que cita la app (ver fuentes-citadas.json).",
  "documentos": [
   {
@@ -47,6 +47,96 @@
    "ruta": "citadas/cee/cita-i76qhx-determinacion-final.pdf",
    "sha256": "bbff4755d7e68fe381c1733854605e6caf79d75fcbc7c4df835663837ea349f0",
    "bytes": 9643743
+  },
+  {
+   "producto": "cita-15drmho",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/library/publications/2024/demo/acsbr-022.pdf",
+   "archivo": "cita-15drmho-acsbr-022.pdf",
+   "ruta": "citadas/census/cita-15drmho-acsbr-022.pdf",
+   "sha256": "82e8d4ef1d76a1f5af3f5e9a0c9bebdfb3ce25af3fc0e0db35bd2702ae23f96f",
+   "bytes": 1173419
+  },
+  {
+   "producto": "cita-161z4jn",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/library/publications/2024/demo/acsbr-023.pdf",
+   "archivo": "cita-161z4jn-acsbr-023.pdf",
+   "ruta": "citadas/census/cita-161z4jn-acsbr-023.pdf",
+   "sha256": "3c787b7467dd3dd3b7160cf53bde335ff7bff1b67c8afa7aa310079b7f7d020d",
+   "bytes": 1330108
+  },
+  {
+   "producto": "cita-16xfwpv",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+   "archivo": "cita-16xfwpv-nst-est2025-alldata.csv",
+   "ruta": "citadas/census/cita-16xfwpv-nst-est2025-alldata.csv",
+   "sha256": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9",
+   "bytes": 53555
+  },
+  {
+   "producto": "cita-1azgr0o",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/library/publications/2025/demo/acsbr-025.pdf",
+   "archivo": "cita-1azgr0o-acsbr-025.pdf",
+   "ruta": "citadas/census/cita-1azgr0o-acsbr-025.pdf",
+   "sha256": "5de1b0d5ec469344896bdf8485d3e93206351c0f1f9e51029b8d57d2df9054b9",
+   "bytes": 1477850
+  },
+  {
+   "producto": "cita-1bcpp51",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/library/publications/2025/demo/acsbr-026.pdf",
+   "archivo": "cita-1bcpp51-acsbr-026.pdf",
+   "ruta": "citadas/census/cita-1bcpp51-acsbr-026.pdf",
+   "sha256": "4956b60b2e0d50c68349ca5a3192e04947c1054688926302f6026d94dc874498",
+   "bytes": 1647939
+  },
+  {
+   "producto": "cita-3wcq67",
+   "tipo": "citado",
+   "url": "https://www.census.gov/content/dam/Census/library/publications/2023/acs/acsbr-016.pdf",
+   "archivo": "cita-3wcq67-acsbr-016.pdf",
+   "ruta": "citadas/census/cita-3wcq67-acsbr-016.pdf",
+   "sha256": "efdd4140ab4bfd3801771525f4c784dedeaec7c4f83aaa382517aae37ea05eed",
+   "bytes": 2286774
+  },
+  {
+   "producto": "cita-f3jxpv",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-029.pdf",
+   "archivo": "cita-f3jxpv-acsbr-029.pdf",
+   "ruta": "citadas/census/cita-f3jxpv-acsbr-029.pdf",
+   "sha256": "f22ec28c61c9970c2349a66c0eff485f5e5d52c367628b41171b50bd64777634",
+   "bytes": 1499390
+  },
+  {
+   "producto": "cita-fust0o",
+   "tipo": "citado",
+   "url": "https://www.census.gov/content/dam/Census/library/publications/2023/acs/acsbr-017.pdf",
+   "archivo": "cita-fust0o-acsbr-017.pdf",
+   "ruta": "citadas/census/cita-fust0o-acsbr-017.pdf",
+   "sha256": "4cacfe8c64d32bf3a5a7729a271cbf7a526c3bea798c866e075af033f50d5d81",
+   "bytes": 1389492
+  },
+  {
+   "producto": "cita-jz13ws",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-028.pdf",
+   "archivo": "cita-jz13ws-acsbr-028.pdf",
+   "ruta": "citadas/census/cita-jz13ws-acsbr-028.pdf",
+   "sha256": "df2ac534cb923c065ddf772b6a33f2075f6a6fb67529e33d55bd6d36bfbaba31",
+   "bytes": 1500276
+  },
+  {
+   "producto": "cita-p1u0ma",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv",
+   "archivo": "cita-p1u0ma-nst-est2020-alldata.csv",
+   "ruta": "citadas/census/cita-p1u0ma-nst-est2020-alldata.csv",
+   "sha256": "6e1289c0041f42b4238dd4e4fe7975b25816a7a40de9a5b70581821e6659c75c",
+   "bytes": 81740
   },
   {
    "producto": "cita-16zktau",

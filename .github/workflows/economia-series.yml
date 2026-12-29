@@ -1,0 +1,31 @@
+name: Series de Economía
+
+# Lee cada cifra de la pestaña Economía de su documento oficial (scripts/economia_series.py) y sube
+# data/fuentes/economia-series.json a la misma rama, para revisarla en la PR. A mano (Run workflow en una
+# rama que no sea main) o cuando una rama cambia el programa. Nunca escribe en main.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths: [scripts/economia_series.py, .github/workflows/economia-series.yml]
+permissions:
+  contents: write
+concurrency:
+  group: economia-series-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  leer:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Leer las series
+        run: python3 scripts/economia_series.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash -eo pipefail {0}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/economia-series.json && git commit -m "Series de Economía leídas de los documentos oficiales" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

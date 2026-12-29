@@ -603,6 +603,29 @@
     return datosCache;
   }
 
+  // Series de la pestaña Economía (tablas economic_series y economic_values): solo fuentes oficiales, cada cifra
+  // con su documento y su lugar. Si la base no responde en 5 s, se leen de data/fuentes/economia-series.json.
+  var econCache = null;
+  function econ(fetchImpl) {
+    if (econCache) return econCache;
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var json = function () {
+      return fetchImpl("data/fuentes/economia-series.json").then(function (r) { if (!r.ok) throw new Error("series " + r.status); return r.json(); }).then(function (E) {
+        var out = [];
+        Object.keys(E.series).forEach(function (k) { E.series[k].puntos.forEach(function (p) {
+          out.push({ series_id: k, year: p.a, value_num: p.v, status: p.e, product_id: p.producto, original_url: p.url, storage_path: p.ruta, sha256: p.sha256, page: p.pagina, locator: p.lugar }); }); });
+        return out;
+      });
+    };
+    var late = new Promise(function (_, no) { setTimeout(function () { no(new Error("sin respuesta")); }, CONFIG.timeoutMs); });
+    econCache = Promise.race([getAll("economic_values?select=series_id,year,value_num,status,product_id,original_url,storage_path,sha256,page,locator&org_node=is.null&series_id=not.like.presupuesto*&order=id", fetchImpl), late])
+      .then(function (r) { if (!r.length) throw new Error("sin datos"); return r; })
+      .catch(json)
+      .then(function (L) { L.forEach(function (v) { v.value_num = Number(v.value_num); }); return L; })
+      .catch(function (e) { econCache = null; throw e; });
+    return econCache;
+  }
+
   // Reglamentos de las agencias (Registro de Reglamentos del Departamento de Estado; tabla regulations).
   // o = { q: texto (número, agencia o título; sin importar acentos), status: "active" | "amended" | "repealed" | "all",
   //       org: id de la entidad del organigrama, limit, offset }. Devuelve { rows, total, from }.
@@ -882,6 +905,6 @@
     return (buscarCache[k] = get("rpc/buscar?q=" + encodeURIComponent(q) + "&n=" + (n || 10), fetchImpl).catch(function (e) { delete buscarCache[k]; throw e; }));
   }
 
-  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
+  root.BateySupabase = { buscar: buscar, appointments: appointments, repFiles: repFiles, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

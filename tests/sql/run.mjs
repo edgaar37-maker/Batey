@@ -946,10 +946,10 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
     from public.source_products p join public.source_agencies a on a.id = p.agency_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   // + la ficha de cada medida de la Cámara y de cada nombramiento en SUTRA (3 dic. 2026), y el Registro de Reglamentos del Departamento de Estado (4 dic. 2026)
   // + las fuentes de las funciones del gobernante y del comisionado residente (10 dic. 2026)
-  eq(r, { n: 6497, sin_entidad: 0, org: 86, noticias_copiadas: 0, ogp: true }, "citadas");
+  eq(r, { n: 6508, sin_entidad: 0, org: 86, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  eq(c, { n: 26, mal: 0 }, "copias de documentos citados");
+  eq(c, { n: 36, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
   const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,
@@ -1020,6 +1020,22 @@ await fails("un dato de PDF exige página y modelo", () => owner(`insert into pu
   from public.extraction_recipes r join public.source_files f on f.product_id = r.product_id limit 1`), "check");
 await fails("nadie del público escribe datos extraídos", () => as(U, `insert into public.extracted_values (id, recipe_id, field, value_num, period, product_id, original_url, method, status, extracted_at)
   values ('eeeeeeeeee', 'x', 'campo', 1, '2026-01', 'x', 'https://x', 'tabla', 'publicado', now())`));
+
+console.log("\nPestaña Economía");
+await ok("cada serie de Economía está en la base igual que en su archivo, y cada cifra lleva su documento del repertorio", async () => {
+  const E = leerSi("data/fuentes/economia-series.json").series;
+  const r = (await as(null, "select series_id k, year a, value_num::float8 v, status e, locator l from public.economic_values where org_node is null and series_id not like 'presupuesto%' order by 1, 2")).rows;
+  eq(r, Object.keys(E).sort().flatMap((k) => E[k].puntos.map((p) => ({ k, a: p.a, v: p.v, e: p.e ?? null, l: p.lugar }))), "cifras");
+  const c = (await as(null, "select count(*) filter (where f.id is null)::int n from public.economic_values v left join public.source_files f on f.product_id = v.product_id and f.storage_path = v.storage_path and f.sha256 = v.sha256 where v.storage_path is not null")).rows[0].n;
+  eq(c, 0, "cifras cuya copia no está en el repertorio");
+});
+await ok("el presupuesto de cada entidad está en la base igual que en la página, con su documento de la OGP", async () => {
+  const js = readFileSync(join(root, "data/data.js"), "utf8"), O = JSON.parse(js.slice(js.indexOf("{"), js.lastIndexOf("}") + 1)).org;
+  const r = (await as(null, "select org_node n, year y, value_num::float8 v from public.economic_values where series_id = 'presupuesto'")).rows, by = new Map(r.map((x) => [x.n + "|" + x.y, x.v]));
+  const mal = [["null", O.total], ...O.nodes.filter((n) => n.bud?.c).map((n) => [n.id, n.bud.c])].flatMap(([id, c]) => c.map((v, i) => [id, 2025 + i, v])).filter(([id, y, v]) => v != null && by.get(id + "|" + y) !== v);
+  eq(mal, [], "presupuestos que no coinciden");
+});
+await fails("nadie del público escribe cifras de Economía", () => as(U, "update public.economic_values set value_num = 0"));
 
 console.log("\nBúsqueda del encabezado (medidas y órdenes ejecutivas)");
 const busca = (q, n) => as(null, "select * from public.buscar($1, $2)", [q, n || 10]);

@@ -753,7 +753,7 @@
         var w = regFold(o.q).split(" ").filter(Boolean), steps = {};
         var f = L.filter(function (m) { return w.every(function (x) { return m.find.indexOf(x) >= 0; }); });
         f.forEach(function (m) { steps[m.step] = (steps[m.step] || 0) + 1; });
-        if (o.step) f = f.filter(function (m) { return m.step === o.step; });
+        if (o.step) f = f.filter(function (m) { return o.step.split(",").indexOf(m.step) >= 0; });
         return { all: L.length, total: f.length, steps: steps, rows: f.slice(off, off + lim) };
       });
     }

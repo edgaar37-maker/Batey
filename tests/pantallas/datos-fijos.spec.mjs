@@ -118,9 +118,20 @@ test.describe("Leyes", () => {
     await expect(filas.first()).toContainText("En La Fortaleza");
     await page.locator("[data-trmore]").click();
     await expect(filas).toHaveCount(100);
-    // Las etapas van numeradas, del principio al final del camino
-    await expect(page.locator("#tramS option")).toHaveText([/^Todas$/, /^1\. Radicado \(/, /^2\. En comisión \(/, /^3\. Aprobado por un cuerpo \(/, /^4\. Aprobado por ambos cuerpos \(/, /^4\. Falta acuerdo entre cuerpos \(/, /^5\. En La Fortaleza \(/, /^5\. Devuelto o en reconsideración \(/]);
-    await page.locator("#tramS").selectOption("conferencia");
+    // La barra: cinco pasos numerados hasta ser ley; tocar uno filtra y tocarlo otra vez muestra todos
+    const pasos = page.locator("#tramCl [data-trstep]");
+    await expect(pasos.locator("i")).toHaveText(["1", "2", "3", "4", "5"]);
+    await expect(pasos.locator("span")).toHaveText(["Radicado", "En comisión", "Un cuerpo", "Ambos cuerpos", "La Fortaleza"]);
+    await pasos.nth(4).click();
+    await expect(pasos.nth(4)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#tramList")).toContainText("Devuelto o en reconsideración");
+    await pasos.nth(4).click();
+    await expect(page.locator('#tramCl [aria-pressed="true"]')).toHaveCount(0);
+    await expect(filas).toHaveCount(50);
+    await pasos.nth(3).click();
+    await expect(filas.first()).toContainText("Aprobado por ambos cuerpos");
+    await page.fill("#tramQ", "P. del S. 1173");
+    await expect(filas).toHaveCount(1);
     await expect(filas.first()).toContainText("Falta acuerdo entre cuerpos");
     await filas.first().locator("summary").first().click();
     await expect(filas.first().locator(".trnot")).toContainText("todavía no es ley");

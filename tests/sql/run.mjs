@@ -1090,6 +1090,8 @@ await ok("solo proyectos vivos y sin número de ley, los más avanzados primero 
 await ok("filtra por paso y busca sin acentos ni puntos", async () => {
   const c = await tram("conferencia"); eq(c.total, c.steps.conferencia, "total del paso");
   if (!c.rows.length || !c.rows.every((r) => r.step === "conferencia")) throw new Error("paso equivocado");
+  const v = await tram("ambos,conferencia"); eq(v.total, v.steps.ambos + v.steps.conferencia, "dos pasos a la vez");
+  if (!v.rows.every((r) => r.step === "ambos" || r.step === "conferencia")) throw new Error("paso ajeno");
   const r = await tram(null, c.rows[0].code.toLowerCase().replace(/\./g, ""));
   if (!r.rows.some((x) => x.code === c.rows[0].code)) throw new Error("no lo encontró por su número");
   if (!(await tram(null, "educacion")).rows.some((x) => /educaci[óo]n/i.test(x.title))) throw new Error("no encontró «educación»");

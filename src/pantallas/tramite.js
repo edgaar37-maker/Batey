@@ -2,23 +2,23 @@
   // #gobierno/leyes/tramite. Los del cuatrienio 2025–2029 que todavía no son ley y siguen vivos según SUTRA, los más
   // avanzados primero; se piden a la base de 50 en 50 (BateySupabase.tramite). Usa las clases de la lista de leyes.
   var TRAM = (function () {
-    Object.assign(UI.es, { trSw: "Leyes o proyectos en trámite", trLaws: "Leyes", trBills: "En trámite", trTitle: "Proyectos de ley, {t}", trStep: "Etapa", trAll: "Todas",
+    Object.assign(UI.es, { trSw: "Leyes o proyectos en trámite", trLaws: "Leyes", trBills: "En trámite", trTitle: "Proyectos de ley, {t}", trStep: "Filtrar por etapa", trB1: "Radicado", trB2: "En comisión", trB3: "Un cuerpo", trB4: "Ambos cuerpos", trB5: "La Fortaleza",
       trNone: "Ningún proyecto en trámite coincide.", trFail: "La base de datos no respondió.", trLoading: "Cargando los proyectos…", trAmend: "Enmienda",
       tr_fortaleza: "En La Fortaleza", tr_ambos: "Aprobado por ambos cuerpos", tr_conferencia: "Falta acuerdo entre cuerpos", tr_devuelto: "Devuelto o en reconsideración", tr_cuerpo: "Aprobado por un cuerpo", tr_comision: "En comisión", tr_radicada: "Radicado",
       tr_aprobada_senado: "Aprobado por el Senado", tr_aprobada_camara: "Aprobado por la Cámara",
       trNot: "Propuesto, todavía no es ley.", trN: "El texto puede cambiar.", trN_fortaleza: "Falta la decisión de quien gobierna.", trN_conferencia: "Los dos cuerpos lo aprobaron, pero falta que acuerden un solo texto en un Comité de Conferencia.",
       trN_devuelto: "Llegó a La Fortaleza y después se devolvió, se pidió de vuelta o se reconsideró.",
       trP0: "Radicado", trPs: "Aprobó Senado", trPh: "Aprobó Cámara", trPf: "La Fortaleza", trDone: "completado", trPend: "pendiente" });
-    Object.assign(UI.en, { trSw: "Laws or pending bills", trLaws: "Laws", trBills: "Pending", trTitle: "Bills, {t}", trStep: "Stage", trAll: "All",
+    Object.assign(UI.en, { trSw: "Laws or pending bills", trLaws: "Laws", trBills: "Pending", trTitle: "Bills, {t}", trStep: "Filter by stage", trB1: "Filed", trB2: "In committee", trB3: "One chamber", trB4: "Both chambers", trB5: "Governor",
       trNone: "No pending bill matches.", trFail: "The database did not respond.", trLoading: "Loading the bills…", trAmend: "Amendment",
       tr_fortaleza: "With the governor", tr_ambos: "Passed by both chambers", tr_conferencia: "Chambers have not agreed", tr_devuelto: "Returned or reconsidered", tr_cuerpo: "Passed by one chamber", tr_comision: "In committee", tr_radicada: "Filed",
       tr_aprobada_senado: "Passed by the Senate", tr_aprobada_camara: "Passed by the House",
       trNot: "Proposed, not yet law.", trN: "The text may change.", trN_fortaleza: "The governor's decision is pending.", trN_conferencia: "Both chambers passed it, but they still have to agree on a single text in a conference committee.",
       trN_devuelto: "It reached the governor and was then returned, requested back or reconsidered.",
       trP0: "Filed", trPs: "Passed Senate", trPh: "Passed House", trPf: "Governor", trDone: "done", trPend: "pending" });
-    // Las etapas del filtro van numeradas en el orden en que un proyecto llega a ser ley (pedido del dueño, 28 dic. 2026). Las que
-    // comparten número son dos situaciones del mismo punto del camino.
-    var STEPS = [["radicada", 1], ["comision", 2], ["cuerpo", 3], ["ambos", 4], ["conferencia", 4], ["fortaleza", 5], ["devuelto", 5]], TERM = "2025", PAGE = 50;
+    // El filtro es una barra con los cinco pasos hasta ser ley (escogida por el dueño, 28 dic. 2026). El paso 3 no dice qué cuerpo
+    // aprobó primero: eso lo dice la etiqueta de cada proyecto. Un paso puede reunir dos situaciones del mismo punto del camino.
+    var STEPS = [["radicada"], ["comision"], ["cuerpo"], ["ambos", "conferencia"], ["fortaleza", "devuelto"]], TERM = "2025", PAGE = 50;
     var sec = document.getElementById("lawentry"), sw = document.getElementById("lawSw"), h3 = document.getElementById("tramT"), form = document.getElementById("tramFind"), q = document.getElementById("tramQ"),
       flt = document.getElementById("tramCl"), box = document.getElementById("tramList");
     var step = "", R = null, rows = [], seq = 0, wait = false, fail = false, timer = null, on = false;
@@ -44,10 +44,12 @@
       }, function () { if (me === seq) { wait = false; fail = true; render(); } });
     }
     function renderCl() {
-      var had = document.activeElement && document.activeElement.id === "tramS";
-      flt.innerHTML = '<div class="lclrow"><label class="lcf"><span class="lcll">' + esc(tt("trStep")) + '</span><select class="lsel" id="tramS"><option value="">' + esc(tt("trAll")) + '</option>' +
-        STEPS.filter(function (s) { return R && (R.steps[s[0]] || s[0] === step); }).map(function (s) { var k = s[0]; return '<option value="' + k + '"' + (k === step ? " selected" : "") + '>' + s[1] + '. ' + esc(tt("tr_" + k)) + ' (' + N(R.steps[k] || 0) + ')</option>'; }).join("") + '</select></label></div>';
-      if (had) document.getElementById("tramS").focus({ preventScroll: true });
+      var f = document.activeElement, had = f && f.dataset.trstep;
+      flt.innerHTML = '<div class="trbar" role="group" aria-label="' + esc(tt("trStep")) + '">' + STEPS.map(function (ks, i) {
+        var v = ks.join(","), n = R ? N(ks.reduce(function (a, k) { return a + (R.steps[k] || 0); }, 0)) : "";
+        return '<button type="button" data-trstep="' + v + '" aria-pressed="' + (v === step) + '"><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(tt("trB" + (i + 1))) + '</span><b>' + n + '</b></button>';
+      }).join("") + '</div>';
+      if (had) flt.querySelector('[data-trstep="' + had + '"]').focus({ preventScroll: true });
     }
     function tag(b) { return tt("tr_" + (b.step === "cuerpo" ? b.stage : b.step)); }
     // Radicado → cuerpo de origen → el otro cuerpo → La Fortaleza
@@ -79,7 +81,8 @@
       ELEC.lsub = b.dataset.lsub; sync(); try { history.replaceState(null, "", govHash()); } catch (x) {}
       sw.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     });
-    flt.addEventListener("change", function (e) { if (e.target.id === "tramS") { step = e.target.value; ask(); } });
+    // Tocar un paso filtra; tocarlo otra vez vuelve a mostrar todos
+    flt.addEventListener("click", function (e) { var b = e.target.closest("[data-trstep]"); if (b) { step = b.dataset.trstep === step ? "" : b.dataset.trstep; renderCl(); ask(); } });
     q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { ask(); }, 300); });
     form.addEventListener("submit", function (e) { e.preventDefault(); q.blur(); clearTimeout(timer); ask(); });
     box.addEventListener("toggle", function (e) {

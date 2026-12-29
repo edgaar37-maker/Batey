@@ -488,6 +488,24 @@ test.describe("Fuentes: medidas de SUTRA", () => {
     expect(pedidos.sort((x, y) => x - y)).toEqual([0, 1000, 2000]);
   });
 
+  // Con la base lenta, todo falla una vez (500): se intenta de nuevo antes de pasar al respaldo JSON
+  test("Un fallo pasajero de la base no deja la lista del respaldo", async ({ page, errores }) => {
+    await base(page);
+    const vistos = new Set();
+    let respaldo = 0;
+    await page.route(/\/rest\/v1\/source_(agencies|products|releases)\?/, (r) => {
+      const u = r.request().url();
+      if (vistos.has(u)) return r.fallback();
+      vistos.add(u);
+      return r.fulfill({ status: 500, body: "{}", headers: { "Access-Control-Allow-Origin": "*" } });
+    });
+    await page.route("**/data/fuentes/repertorio-fuentes.json", (r) => { respaldo++; return r.continue(); });
+    await abrir(page, "#estructura/fuentes?cita=informe-x");
+    await expect(page.locator('[data-fuo="informe-x"]')).toBeVisible();
+    expect(vistos.size).toBe(4);
+    expect(respaldo).toBe(0);
+  });
+
   test("Un enlace directo a una medida y el buscador las encuentran", async ({ page, errores }) => {
     await base(page);
     await abrir(page, "#estructura/fuentes/cita-m2049");

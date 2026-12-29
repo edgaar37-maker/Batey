@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28",
+ "generado": "2026-12-29",
  "secciones": {
   "org": "estructura/organigrama",
   "cabinet": "estructura/gabinete",
@@ -42,6 +42,13 @@
   {
    "id": "crs",
    "nombre": "Congressional Research Service (Biblioteca del Congreso)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "bls",
+   "nombre": "Negociado de Estadísticas del Trabajo federal (BLS)",
    "tipo": "federal",
    "nodo": null,
    "relacion": null
@@ -514,6 +521,17 @@
    "url_citada": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PR",
    "titulo": "World Bank – Population, total",
    "entidad": "bancomundial",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-5ns932",
+   "url": "https://data.bls.gov/timeseries/LAUST720000000000003",
+   "url_citada": "https://data.bls.gov/timeseries/LAUST720000000000003",
+   "titulo": "Negociado de Estadísticas del Trabajo federal (BLS) – Tasa de desempleo de Puerto Rico (LAUST720000000000003)",
+   "entidad": "bls",
    "tipo": "Página web",
    "lugares": [
     "estructura/cronologia"
@@ -1498,6 +1516,166 @@
    "copiado": "2026-12-03"
   },
   {
+   "id": "cita-p1u0ma",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv",
+   "url_citada": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv",
+   "titulo": "Negociado del Censo – Estimados de población por estado y Puerto Rico, 2010 a 2020",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-p1u0ma-nst-est2020-alldata.csv",
+   "formato": "csv",
+   "sha256": "6e1289c0041f42b4238dd4e4fe7975b25816a7a40de9a5b70581821e6659c75c",
+   "bytes": 81740,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-16xfwpv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+   "url_citada": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+   "titulo": "Negociado del Censo – Estimados de población por estado y Puerto Rico, 2020 a 2025",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-16xfwpv-nst-est2025-alldata.csv",
+   "formato": "csv",
+   "sha256": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9",
+   "bytes": 53555,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-fust0o",
+   "url": "https://www.census.gov/content/dam/Census/library/publications/2023/acs/acsbr-017.pdf",
+   "url_citada": "https://www.census.gov/content/dam/Census/library/publications/2023/acs/acsbr-017.pdf",
+   "titulo": "Negociado del Censo – Ingreso mediano del hogar por estado y Puerto Rico, 2021 y 2022",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-fust0o-acsbr-017.pdf",
+   "formato": "pdf",
+   "sha256": "4cacfe8c64d32bf3a5a7729a271cbf7a526c3bea798c866e075af033f50d5d81",
+   "bytes": 1389492,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-161z4jn",
+   "url": "https://www2.census.gov/library/publications/2024/demo/acsbr-023.pdf",
+   "url_citada": "https://www2.census.gov/library/publications/2024/demo/acsbr-023.pdf",
+   "titulo": "Negociado del Censo – Ingreso mediano del hogar por estado y Puerto Rico, 2022 y 2023",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-161z4jn-acsbr-023.pdf",
+   "formato": "pdf",
+   "sha256": "3c787b7467dd3dd3b7160cf53bde335ff7bff1b67c8afa7aa310079b7f7d020d",
+   "bytes": 1330108,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-1azgr0o",
+   "url": "https://www2.census.gov/library/publications/2025/demo/acsbr-025.pdf",
+   "url_citada": "https://www2.census.gov/library/publications/2025/demo/acsbr-025.pdf",
+   "titulo": "Negociado del Censo – Ingreso mediano del hogar por estado y Puerto Rico, 2023 y 2024",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-1azgr0o-acsbr-025.pdf",
+   "formato": "pdf",
+   "sha256": "5de1b0d5ec469344896bdf8485d3e93206351c0f1f9e51029b8d57d2df9054b9",
+   "bytes": 1477850,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-jz13ws",
+   "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-028.pdf",
+   "url_citada": "https://www2.census.gov/library/publications/2026/demo/acsbr-028.pdf",
+   "titulo": "Negociado del Censo – Ingreso mediano del hogar por estado y Puerto Rico, 2024 y 2025",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-jz13ws-acsbr-028.pdf",
+   "formato": "pdf",
+   "sha256": "df2ac534cb923c065ddf772b6a33f2075f6a6fb67529e33d55bd6d36bfbaba31",
+   "bytes": 1500276,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-3wcq67",
+   "url": "https://www.census.gov/content/dam/Census/library/publications/2023/acs/acsbr-016.pdf",
+   "url_citada": "https://www.census.gov/content/dam/Census/library/publications/2023/acs/acsbr-016.pdf",
+   "titulo": "Negociado del Censo – Pobreza por estado y Puerto Rico, 2021 y 2022",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-3wcq67-acsbr-016.pdf",
+   "formato": "pdf",
+   "sha256": "efdd4140ab4bfd3801771525f4c784dedeaec7c4f83aaa382517aae37ea05eed",
+   "bytes": 2286774,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-15drmho",
+   "url": "https://www2.census.gov/library/publications/2024/demo/acsbr-022.pdf",
+   "url_citada": "https://www2.census.gov/library/publications/2024/demo/acsbr-022.pdf",
+   "titulo": "Negociado del Censo – Pobreza por estado y Puerto Rico, 2022 y 2023",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-15drmho-acsbr-022.pdf",
+   "formato": "pdf",
+   "sha256": "82e8d4ef1d76a1f5af3f5e9a0c9bebdfb3ce25af3fc0e0db35bd2702ae23f96f",
+   "bytes": 1173419,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-1bcpp51",
+   "url": "https://www2.census.gov/library/publications/2025/demo/acsbr-026.pdf",
+   "url_citada": "https://www2.census.gov/library/publications/2025/demo/acsbr-026.pdf",
+   "titulo": "Negociado del Censo – Pobreza por estado y Puerto Rico, 2023 y 2024",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-1bcpp51-acsbr-026.pdf",
+   "formato": "pdf",
+   "sha256": "4956b60b2e0d50c68349ca5a3192e04947c1054688926302f6026d94dc874498",
+   "bytes": 1647939,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-f3jxpv",
+   "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-029.pdf",
+   "url_citada": "https://www2.census.gov/library/publications/2026/demo/acsbr-029.pdf",
+   "titulo": "Negociado del Censo – Pobreza por estado y Puerto Rico, 2024 y 2025",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/census/cita-f3jxpv-acsbr-029.pdf",
+   "formato": "pdf",
+   "sha256": "f22ec28c61c9970c2349a66c0eff485f5e5d52c367628b41171b50bd64777634",
+   "bytes": 1499390,
+   "copiado": "2026-12-29"
+  },
+  {
    "id": "cita-f4zknl",
    "url": "https://census.gov/library/stories/2025/05/puerto-rico-community-survey.html",
    "url_citada": "https://census.gov/library/stories/2025/05/puerto-rico-community-survey.html",
@@ -1844,7 +2022,7 @@
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 403: Forbidden"
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-1awr0i3",
@@ -2035,7 +2213,7 @@
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 403: Forbidden"
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-19x7nev",
@@ -2049,7 +2227,7 @@
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 403: Forbidden"
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-14gd759",
@@ -2802,7 +2980,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error timed out>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2816,7 +2994,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error timed out>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -72279,7 +72457,7 @@
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 404: Not Found"
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-10b8nt1",
@@ -72293,7 +72471,7 @@
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 404: Not Found"
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-1vtbrjj",
@@ -72307,7 +72485,7 @@
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-28: HTTP Error 404: Not Found"
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-tjyipv",

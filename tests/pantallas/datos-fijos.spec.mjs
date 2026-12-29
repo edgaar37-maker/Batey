@@ -107,6 +107,33 @@ test.describe("Leyes", () => {
     await expect(page.locator("#lawList details[data-li][open]")).toContainText("Ley 2-2025");
   });
 
+  test("«En trámite»: proyectos de ley, filtro por etapa, búsqueda, uno abierto y vuelta a Leyes", async ({ page, errores }) => {
+    // La base fija no tiene la función: se leen los archivos de medidas del repositorio
+    await abrir(page, "#gobierno/leyes");
+    await page.locator('#lawSw [data-lsub="tram"]').click();
+    await expect(page).toHaveURL(/#gobierno\/leyes\/tramite$/);
+    await expect(page.locator("#lawList")).toBeHidden();
+    const filas = page.locator("#tramList details[data-tr]");
+    await expect(filas).toHaveCount(50);
+    await expect(filas.first()).toContainText("En La Fortaleza");
+    await page.locator("[data-trmore]").click();
+    await expect(filas).toHaveCount(100);
+    await page.locator("#tramS").selectOption("conferencia");
+    await expect(filas.first()).toContainText("Falta acuerdo entre cuerpos");
+    await filas.first().locator("summary").first().click();
+    await expect(filas.first().locator(".trnot")).toContainText("todavía no es ley");
+    await expect(filas.first().locator(".trk li.d")).toHaveCount(3);
+    await page.fill("#tramQ", "zzzzqq");
+    await expect(page.locator("#tramList")).toContainText("Ningún proyecto en trámite coincide.");
+    await page.locator('#lawSw [data-lsub=""]').click();
+    await expect(page.locator("#lawList")).toBeVisible();
+    await expect(page.locator("#tramList")).toBeHidden();
+    // Otro cuatrienio no tiene proyectos cargados: sin selector
+    await page.locator("#gterm [data-tdd]").click();
+    await page.locator('.tchip[data-term="2017"]').click();
+    await expect(page.locator("#lawSw")).toBeHidden();
+  });
+
   test("Leyes de un cuatrienio anterior: 50 a la vez, búsqueda, filtros, votaciones y Word", async ({ page, errores }) => {
     await abrir(page, "#gobierno/leyes");
     const leyes = page.locator("#lawList details[data-li]");

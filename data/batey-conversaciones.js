@@ -232,7 +232,7 @@
       // tema
       tie: "Amarrar una ley, una orden o un evento", tieAdd: "Amarrar", hideTopic: "Ocultar este tema", unlink: "Quitar enlace",
       // ley
-      orderTopics: "Conversaciones que citan esta orden", orderNone: "Ningún tema cita esta orden todavía.", orderNew: "Abrir un tema sobre esta orden", orderBy: "Firmada por {g}", orderOrig: "PDF oficial (Departamento de Estado)", eo_active: "Activa", eo_amended: "Enmendada", eo_repealed: "Derogada", lawTopics: "Conversaciones que citan esta ley", lawNone: "Ningún tema cita esta ley todavía.", lawNew: "Abrir un tema sobre esta ley", ficha: "Ficha oficial en SUTRA",
+      orderTopics: "Conversaciones que citan esta orden", orderNone: "Ningún tema cita esta orden todavía.", orderNew: "Abrir un tema sobre esta orden", orderBy: "Firmada por {g}", orderOrig: "PDF oficial (Departamento de Estado)", eo_active: "Activa", eo_amended: "Enmendada", eo_repealed: "Derogada", lawTopics: "Conversaciones que citan esta ley", lawNone: "Ningún tema cita esta ley todavía.", lawNew: "Abrir un tema sobre esta ley", kBill: "Medida legislativa", billTopics: "Conversaciones que citan esta medida", billNone: "Ningún tema cita esta medida todavía.", billNew: "Abrir un tema sobre esta medida", ficha: "Ficha oficial en SUTRA",
       // comentarios
       write: "Escriba su comentario", srcLbl: "Fuente (enlace, opcional pero recomendado)", srcPh: "Fuente: https://…", srcAdd: "Añadir fuente",
       send: "Publicar", sending: "Publicando…", cancel: "Cancelar", reply: "Responder", replyTo: "Respondiendo a {a}",
@@ -297,7 +297,7 @@
       evTitle: "What happened", evDate: "Date", evUrl: "Source for the event (link required)",
       create: "Start the topic", creating: "Starting…",
       tie: "Tie a law or an event", tieAdd: "Tie", hideTopic: "Hide this topic", unlink: "Remove link",
-      orderTopics: "Conversations citing this order", orderNone: "No topic cites this order yet.", orderNew: "Start a topic about this order", orderBy: "Signed by {g}", orderOrig: "Official PDF (Department of State)", eo_active: "In force", eo_amended: "Amended", eo_repealed: "Repealed", lawTopics: "Conversations citing this law", lawNone: "No topic cites this law yet.", lawNew: "Start a topic about this law", ficha: "Official SUTRA record",
+      orderTopics: "Conversations citing this order", orderNone: "No topic cites this order yet.", orderNew: "Start a topic about this order", orderBy: "Signed by {g}", orderOrig: "Official PDF (Department of State)", eo_active: "In force", eo_amended: "Amended", eo_repealed: "Repealed", lawTopics: "Conversations citing this law", lawNone: "No topic cites this law yet.", lawNew: "Start a topic about this law", kBill: "Bill", billTopics: "Conversations citing this bill", billNone: "No topic cites this bill yet.", billNew: "Start a topic about this bill", ficha: "Official SUTRA record",
       write: "Write your comment", srcLbl: "Source (link, optional but recommended)", srcPh: "Source: https://…", srcAdd: "Add a source",
       send: "Post", sending: "Posting…", cancel: "Cancel", reply: "Reply", replyTo: "Replying to {a}",
       comments: "Comments", empty: "No comments on this topic yet.", lastC: "Latest comment", op: "Original post", emptyOp: "No replies yet. You can write the first one below.",
@@ -915,12 +915,12 @@
     if (!S.law) return backBar() + loadingP();
     var m = S.law, title = (lang() === "en" && m.title_en) || m.title_es, src = m.sources && m.sources.url;
     return backBar() +
-      '<header class="bt-head"><p class="eyebrow">' + esc(t("kLaw")) + (m.law_number ? " · " + esc(m.code) : "") + '</p><h2 id="bateyT">' + esc(lawLabel(m)) + '</h2><p class="bt-lede">' + esc(title) + "</p>" +
+      '<header class="bt-head"><p class="eyebrow">' + esc(t(m.law_number ? "kLaw" : "kBill")) + (m.law_number ? " · " + esc(m.code) : "") + '</p><h2 id="bateyT">' + esc(lawLabel(m)) + '</h2><p class="bt-lede">' + esc(title) + "</p>" +
       (src ? '<p class="bt-lede"><a class="bt-link" href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(t("ficha")) + " ↗</a></p>" : "") + "</header>" +
       (S.quote ? lawComposer(m) : "") +
-      '<p class="bt-sec">' + esc(t(S.quote ? "qOrTopic" : "lawTopics")) + "</p>" +
-      (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("lawNone")) + "</p>") +
-      '<button type="button" class="btn' + (S.quote ? "" : " primary") + ' bt-new" data-act="lawnew">+ ' + esc(t("lawNew")) + "</button>" + foot();
+      '<p class="bt-sec">' + esc(t(S.quote ? "qOrTopic" : m.law_number ? "lawTopics" : "billTopics")) + "</p>" +
+      (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t(m.law_number ? "lawNone" : "billNone")) + "</p>") +
+      '<button type="button" class="btn' + (S.quote ? "" : " primary") + ' bt-new" data-act="lawnew">+ ' + esc(t(m.law_number ? "lawNew" : "billNew")) + "</button>" + foot();
   }
   function viewOrder() {
     if (S.error) return backBar() + failBox();

@@ -340,6 +340,7 @@ details.mlist li small.mn { font-style: italic; }
 .ecoentry h3 { text-transform: none; letter-spacing: 0; color: var(--ink); margin: 2px 0 4px; font-family: var(--f-serif); font-weight: 500; font-size: 22px; }
 .ecoentry .note { margin: 0; max-width: 720px; }
 /*@incluir pantallas/leyes.css*/
+/*@incluir pantallas/tramite.css*/
 .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
 .ecowin { position: fixed; inset: 0; z-index: 25; background: var(--bg, var(--bg)); display: flex; flex-direction: column; }
 .ecowin[hidden] { display: none; }
@@ -473,8 +474,13 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   <!-- Leyes del cuatrienio: todas en lista colapsada; el buscador la filtra. Cada ley lleva a su documento y a sus conversaciones en El Batey -->
   <section class="ecoentry lawentry tab-gov" id="lawentry">
     <h3 id="lawT">Laws of the 2025–2029 term</h3>
+    <div id="tramT" class="tram-n" role="heading" aria-level="3"></div>
+    <div class="seg" id="lawSw" role="group" hidden></div>
     <form class="lawfind" id="lawFind" role="search"><label class="sr" for="lawQ" data-i18n="govFind">Search by number, bill or title</label><input id="lawQ" class="search" type="search" autocomplete="off"><button class="btn primary" type="submit" data-i18n="lawsGo">Search</button></form>
     <div class="lawlist" id="lawList" aria-live="polite"></div>
+    <form class="lawfind tram-n" id="tramFind" role="search"><label class="sr" for="tramQ" data-i18n="govFind">Search by number, bill or title</label><input id="tramQ" class="search" type="search" autocomplete="off"><button class="btn primary" type="submit" data-i18n="lawsGo">Search</button></form>
+    <div class="lcl tram-n" id="tramCl"></div>
+    <div class="lawlist tram-n" id="tramList" aria-live="polite"></div>
     <p class="orgsrc"><button type="button" class="btn sm" data-fubox="" data-fucita="gobierno" data-i18n="orgSrcAll">Sources for this page</button></p>
   </section>
 
@@ -667,8 +673,8 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   }
   //@incluir pantallas/ejecutivo.js
   var GTH = { res: "", eje: "ejecutivo", sen: "senado", cam: "camara", alc: "alcaldias", ley: "leyes" };
-  function govHash() { var h = GTH[ELEC.gtab || "res"]; return "#gobierno" + (h ? "/" + h : "") + (ELEC.gtab === "eje" && ELEC.esub === "rc" ? "/comisionado" : ""); }
-  function gtFromHash() { var m = /^#gobierno\/([a-z]+)(\/comisionado)?$/.exec(location.hash); if (m && m[1] === "ejecutivo") ELEC.esub = m[2] ? "rc" : "gob"; if (!m) return location.hash === "#gobierno" ? "res" : null; var k = Object.keys(GTH).filter(function (x) { return GTH[x] === m[1]; })[0]; return k || null; }
+  function govHash() { var h = GTH[ELEC.gtab || "res"]; return "#gobierno" + (h ? "/" + h : "") + (ELEC.gtab === "eje" && ELEC.esub === "rc" ? "/comisionado" : ELEC.gtab === "ley" && ELEC.lsub === "tram" ? "/tramite" : ""); }
+  function gtFromHash() { var m = /^#gobierno\/([a-z]+)(\/comisionado|\/tramite)?$/.exec(location.hash); if (m && m[1] === "ejecutivo") ELEC.esub = m[2] ? "rc" : "gob"; if (m && m[1] === "leyes") ELEC.lsub = m[2] === "/tramite" ? "tram" : ""; if (!m) return location.hash === "#gobierno" ? "res" : null; var k = Object.keys(GTH).filter(function (x) { return GTH[x] === m[1]; })[0]; return k || null; }
   function govTabs() {
     var home = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg>';
     return '<nav class="gtabs" role="tablist" aria-label="' + esc(tt("gt_aria")) + '"><button type="button" role="tab" class="gt-home" data-gtab="res" aria-selected="' + (ELEC.gtab === "res") + '" aria-label="' + esc(tt("gt_res")) + '" title="' + esc(tt("gt_res")) + '">' + home + '</button><i class="gt-sep" aria-hidden="true"></i>' +
@@ -724,6 +730,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     if (hk && !HX) govInline();
     if (ELEC.term === CAL_TERM) calLoad();
     LEYES.sync(); // la lista de Leyes sigue el cuatrienio escogido
+    TRAM.sync();
   }
   function initElec() {
     var el = document.getElementById("elec");
@@ -963,6 +970,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   }
   //@incluir pantallas/cuenta.js
   //@incluir pantallas/leyes.js
+  //@incluir pantallas/tramite.js
   //@incluir pantallas/reglamentos.js
   //@incluir pantallas/nombramientos.js
   //@incluir pantallas/auditorias.js
@@ -993,7 +1001,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   applyTexts();
   setTab(hashTab || startTab || "gov", false);
   document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
-  window.addEventListener("hashchange", function () { var g = gtFromHash(); if (g && g !== ELEC.gtab && document.getElementById("elec").firstChild) govTab(g, true); });
+  window.addEventListener("hashchange", function () { var g = gtFromHash(); if (g && g !== ELEC.gtab && document.getElementById("elec").firstChild) govTab(g, true); else if (g === "ley") TRAM.sync(); });
   window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : null); if (k) setTab(k, false); });
   // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.
   (window.BATEY_READY || Promise.resolve()).then(init, init).then(function () { SEN.fromHash() || GOVF.fromHash() || RCF.fromHash() || ALCF.fromHash() || JFIC.fromHash() || FUE.fromHash(); });

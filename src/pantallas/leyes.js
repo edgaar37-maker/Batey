@@ -40,6 +40,7 @@
     function askSoon() { clearTimeout(pTimer); pTimer = setTimeout(function () { if (P) ask(); }, 300); }
     // Abre una ley de otro cuatrienio en la lista: su cuatrienio arriba y la búsqueda con su número
     function openPast(n) {
+      TRAM.off();
       var y = pastTerm(n);
       if (y !== ELEC.term) toYear(y);
       fNat = ""; fMat = ""; q.value = n; shown = true; renderCl(); return ask(false, true);
@@ -47,6 +48,7 @@
     function toYear(y) { ELEC.term = y; ELEC.sd = -1; ELEC.sd2 = -1; ELEC.hd = -1; ELEC.hover = -1; ELEC.pin = -1; renderElec(); }
     // Pone arriba el cuatrienio de una ley, para abrirla en la lista; sin ley, el más reciente si el escogido no tiene leyes
     function toTerm(l) {
+      TRAM.off(); // la ley se abre en «Leyes», no en «En trámite»
       if (!l && isPast(ELEC.term)) { toYear("2025"); return; } // «Ver todos» de la búsqueda del encabezado: el cuatrienio actual
       var y = l ? termYears().filter(function (t) { return inTerm(l, t); })[0] : all && !laws.length ? withLaws()[0] : null;
       if (y && y !== ELEC.term) toYear(y);

@@ -184,6 +184,24 @@ test.describe("Pestañas", () => {
     await abrir(page, "#estructura");
     await expect(page.locator(".odfed")).toHaveText(/^Junta de Supervisión Fiscal\s*›$/);
     await page.locator(".odfed").click();
+    // Se expande y muestra los puestos: persona, regla, quién nombró y quién propuso
+    await expect(page).toHaveURL(/#estructura\/diagrama\/junta$/);
+    const p = page.locator("#odrill .odpanel.c-jf");
+    await expect(p.locator(".jp")).toHaveCount(9);
+    await expect(p.locator(".jp.off")).toHaveCount(3);
+    const pre = p.locator(".jp", { hasText: "Puesto D" });
+    await expect(pre).toContainText("Arthur J. Gonzalez");
+    await expect(pre).toContainText("De una lista del líder de la minoría de la Cámara federal");
+    await expect(pre).toContainText("Joe Biden, anunciado el 26 de junio de 2024");
+    await expect(pre).toContainText("Hakeem Jeffries");
+    await pre.locator(".srci").click();
+    await expect(page.locator(".srcpop small")).toHaveCount(6);
+    await page.keyboard.press("Escape");
+    await p.locator(".jp .ohlink").click();
+    await expect(page).toHaveURL(/#gobierno\/gobernacion\//);
+    await page.goBack();
+    await expect(page).toHaveURL(/#estructura\/diagrama\/junta$/);
+    await p.locator("[data-jfo]").click();
     await expect(page).toHaveURL(/#estructura\/junta$/);
     const f = page.locator("#jfsheet:not(.fx-ghost)");
     await expect(f.locator(".jf-pow li")).toHaveCount(4);

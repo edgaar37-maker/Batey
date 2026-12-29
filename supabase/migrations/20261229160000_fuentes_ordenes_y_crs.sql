@@ -2,7 +2,7 @@
 -- Borinquen · Fuentes que cita la app (datos del repertorio conjunto)
 --
 -- ARCHIVO GENERADO por scripts/generar-citadas.mjs a partir de data/fuentes/fuentes-citadas.json
--- (6474 fuentes de estructura/organigrama, estructura/gabinete, estructura/cronologia, gobierno/gobernantes, estructura/cronologia, estructura/cronologia, gobierno/legisladores, gobierno/legisladores, gobierno/alcaldias, gobierno/votaciones, gobierno/leyes, gobierno/comisionados, gobierno/reglamentos, gobierno/auditorias, estructura/jsf; 55 documentos con copia).
+-- (6483 fuentes de estructura/organigrama, estructura/gabinete, estructura/cronologia, gobierno/gobernantes, estructura/cronologia, estructura/cronologia, gobierno/legisladores, gobierno/legisladores, gobierno/alcaldias, gobierno/votaciones, gobierno/leyes, gobierno/comisionados, gobierno/reglamentos, gobierno/auditorias, estructura/jsf; 55 documentos con copia).
 -- No editar a mano: se corrige el script y se genera una migración nueva.
 -- =====================================================================
 
@@ -29,6 +29,7 @@ insert into public.source_agencies (id, name, kind, org_node, relation) values
   ('noticel', 'NotiCel', 'medio', null, null),
   ('metro', 'Metro Puerto Rico', 'medio', null, null),
   ('endi', 'El Nuevo Día', 'medio', null, null),
+  ('cpi', 'Centro de Periodismo Investigativo', 'medio', null, null),
   ('primerahora', 'Primera Hora', 'medio', null, null),
   ('radioisla', 'Radio Isla', 'medio', null, null),
   ('sen', 'Senado de Puerto Rico', 'pr', 'sen', 'propia'),
@@ -172,6 +173,10 @@ from (values
   ('cita-1tsuknc', 'Perfil oficial de representante: Ángel R. Peña Ramírez (2025)', 'Página web', 'cam', 'https://www.camara.pr.gov/team/angel-r-pena-ramirez/', array['gobierno/legisladores']::text[]),
   ('cita-144ckao', 'Perfil oficial de senador: Axel Roque Gracia (2017)', 'Página web', 'cam', 'https://web.archive.org/web/2025/https://www.camara.pr.gov/team/axel-chino-roque-gracia/', array['gobierno/legisladores']::text[]),
   ('cita-1fco340', 'Perfil oficial de senador: Gretchen M. Hau (2021)', 'Página web', 'cam', 'https://web.archive.org/web/2025/https://www.camara.pr.gov/team/gretchen-hau/', array['gobierno/legisladores']::text[]),
+  ('cita-10yw7lc', 'Casa Blanca (Biden): nombramiento de Juan A. Sabater a la Junta (18 de enero de 2024)', 'Página web', 'casablanca', 'https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/01/18/president-biden-announces-key-appointments-to-boards-and-commissions-32/', array['estructura/jsf']::text[]),
+  ('cita-6an7ge', 'Casa Blanca (Biden): nombramientos de Biggs, McKenzie y Nixon a la Junta (6 de septiembre de 2024)', 'Página web', 'casablanca', 'https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/09/06/president-biden-announces-key-appointments-to-boards-and-commissions-39/', array['estructura/jsf']::text[]),
+  ('cita-cq9u8x', 'Casa Blanca (Obama): nombramiento de los siete miembros de la Junta (31 de agosto de 2016)', 'Página web', 'casablanca', 'https://obamawhitehouse.archives.gov/the-press-office/2016/08/31/president-obama-announces-appointment-seven-individuals-financial', array['estructura/jsf']::text[]),
+  ('cita-183gezz', 'Casa Blanca (Trump): nombramientos de Biggs, Rosa y Nixon a la Junta (8 de diciembre de 2020)', 'Página web', 'casablanca', 'https://trumpwhitehouse.archives.gov/presidential-actions/president-donald-j-trump-announces-intent-appoint-individuals-key-administration-posts-120820', array['estructura/jsf']::text[]),
   ('cita-prlwos', 'White House statement on FEMA infrastructure grants', 'Página web', 'casablanca', 'https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-largest-fema-infrastructure-grants-awarded-puerto-rico', array['estructura/cronologia']::text[]),
   ('cita-1qqwhk2', 'Municipio de Cataño: directorio oficial (alcalde Hiram Torres Montalvo)', 'Página web', 'catano', 'https://catano.pr.gov/servicios', array['gobierno/alcaldias']::text[]),
   ('cita-yjv9l5', 'Comisión de Derechos Civiles, Informe Anual 2024-2025 (2025-06-30): titular de Comisión de Derechos Civiles', 'Página web', 'cdc', 'https://cdc.pr.gov/SalaPrensa/Documents/CDC-Informe Anual-2024-2025.pdf', array['estructura/organigrama']::text[]),
@@ -201,12 +206,15 @@ from (values
   ('cita-1sl8pb7', 'Corporación del Fondo del Seguro del Estado, página oficial (consultada el 28 dic. 2026): titular de Corporación del Fondo del Seguro del Estado', 'Página web', 'cfse', 'https://www.cfse.pr.gov/en/sobre-nosotros---gobernanza-estructura-organizacional', array['estructura/organigrama']::text[]),
   ('cita-a8lng4', 'Oficina del Contralor: búsqueda de informes de auditoría', 'Página web', 'contr', 'https://iapconsulta.ocpr.gov.pr/', array['gobierno/auditorias']::text[]),
   ('cita-19tyltf', 'Oficina del Contralor: registro de contratos del gobierno', 'Página web', 'contr', 'https://consultacontratos.ocpr.gov.pr/', array['gobierno/auditorias']::text[]),
+  ('cita-9050m6', 'Centro de Periodismo Investigativo (noticia): los puestos de la Junta y quién propone a cada miembro (agosto de 2025)', 'Noticia', 'cpi', 'https://periodismoinvestigativo.com/en/2025/08/trump-fiscal-control-board-puerto-rico-prepa/', array['estructura/jsf']::text[]),
   ('cita-1z122q7', 'CRS – Adjustment of Puerto Rico''s Public Debts', 'Documento', 'crs', 'https://www.congress.gov/crs-product/IN11858', array['estructura/cronologia']::text[]),
   ('cita-ha5lib', 'Congressional Research Service – PREPA: History and Finances (R49489, Oct. 2026)', 'Documento', 'crs', 'https://www.congress.gov/crs-product/R49489', array['estructura/organigrama']::text[]),
+  ('cita-ovp085', 'Congressional Research Service, IN12598: despidos de miembros de la Junta y quién propuso a cada uno', 'Documento', 'crs', 'https://www.everycrsreport.com/reports/IN12598.html', array['estructura/jsf']::text[]),
   ('cita-1pxpl9j', 'Servicio de Investigación del Congreso (CRS): informe R40555, «Delegates to the U.S. Congress: History and Current Status»', 'Documento', 'crs', 'https://crsreports.congress.gov/product/pdf/R/R40555', array['gobierno/comisionados']::text[]),
   ('cita-1id1vfl', 'DOE situation update, Sept. 27', 'Documento', 'doe', 'https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE Situation Update_8_CLEAN.pdf', array['estructura/cronologia']::text[]),
   ('cita-1wn46h8', 'Elections Puerto Rico – elected candidates 2008', 'Página web', 'electionspr', 'https://electionspuertorico.org/2008/electos.html', array['gobierno/legisladores']::text[]),
   ('cita-zte9gt', 'El Nuevo Día (2026-06-25): titular de Administración de Terrenos', 'Noticia', 'endi', 'https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-anuncia-designacion-de-nueva-jefa-para-la-administracion-de-terrenos/', array['estructura/organigrama']::text[]),
+  ('cita-1cp66qy', 'El Nuevo Día (noticia): Trump vuelve a nombrar a Skeel y a Arthur Gonzalez a la Junta (7 de enero de 2021)', 'Noticia', 'endi', 'https://www.elnuevodia.com/english/news/story/trump-reappoints-skeel-and-arthur-gonzalez-to-the-board', array['estructura/jsf']::text[]),
   ('cita-lsqnim', 'Departamento de Estado – OE-2017-008, firmada por Ricardo Rosselló Nevares', 'Página web', 'estado', 'https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2017/OE-2017-008.pdf', array['gobierno/gobernantes', 'estructura/cronologia']::text[]),
   ('cita-rk0ms3', 'Departamento de Estado – OE-2019-041, firmada por Wanda Vázquez Garced', 'Página web', 'estado', 'https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2019/OE-2019-041.prn', array['gobierno/gobernantes', 'estructura/cronologia']::text[]),
   ('cita-zacwdd', 'Departamento de Estado – OE-2025-004, firmada por Jenniffer González Colón', 'Página web', 'estado', 'https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2025/OE 2025-004.pdf', array['gobierno/gobernantes', 'estructura/cronologia']::text[]),
@@ -240,6 +248,7 @@ from (values
   ('cita-1qlazln', 'Ley Pública 362 de 1947 (61 Stat. 770), govinfo', 'Documento', 'gpo', 'https://www.govinfo.gov/content/pkg/STATUTE-61/pdf/STATUTE-61-Pg770.pdf', array['estructura/cronologia']::text[]),
   ('cita-1iephwp', 'Ley Pública 447 de 1952 (66 Stat. 327), govinfo', 'Documento', 'gpo', 'https://www.govinfo.gov/content/pkg/STATUTE-66/pdf/STATUTE-66-Pg327.pdf', array['estructura/cronologia']::text[]),
   ('cita-1rc89tw', 'PROMESA, sec. 101 (48 U.S.C. § 2121): creación, naturaleza y miembros de la Junta', 'Página web', 'gpo', 'https://www.govinfo.gov/link/uscode/48/2121', array['estructura/jsf']::text[]),
+  ('cita-1rw7h7u', 'PROMESA, sec. 103 (48 U.S.C. § 2123): dirección ejecutiva y personal de la Junta', 'Página web', 'gpo', 'https://www.govinfo.gov/link/uscode/48/2123', array['estructura/jsf']::text[]),
   ('cita-1peb1z3', 'PROMESA, sec. 108 (48 U.S.C. § 2128): autonomía de la Junta', 'Página web', 'gpo', 'https://www.govinfo.gov/link/uscode/48/2128', array['estructura/jsf']::text[]),
   ('cita-1q7oqge', 'PROMESA, sec. 201 (48 U.S.C. § 2141): aprobación de los planes fiscales', 'Página web', 'gpo', 'https://www.govinfo.gov/link/uscode/48/2141', array['estructura/jsf']::text[]),
   ('cita-1pxp4rf', 'PROMESA, sec. 202 (48 U.S.C. § 2142): aprobación de los presupuestos', 'Página web', 'gpo', 'https://www.govinfo.gov/link/uscode/48/2142', array['estructura/jsf']::text[]),
@@ -252,6 +261,7 @@ from (values
   ('cita-1mi3ztg', 'Junta de Supervisión Fiscal: biblioteca de documentos', 'Página web', 'jsf', 'https://juntasupervision.pr.gov/documentos/', array['estructura/jsf']::text[]),
   ('cita-119u4hi', 'Junta de Supervisión Fiscal: boletín núm. 4 de 2026 (20 de julio de 2026)', 'Página web', 'jsf', 'https://oversightboard.pr.gov/newsletter-no-04-2026/', array['estructura/jsf']::text[]),
   ('cita-1l9yfxa', 'Junta de Supervisión Fiscal: miembros de la Junta (página oficial)', 'Página web', 'jsf', 'https://juntasupervision.pr.gov/sobre-nosotros/', array['estructura/jsf']::text[]),
+  ('cita-wqg2se', 'Junta de Supervisión Fiscal: nombramientos de Gonzalez, Rosa y Ubiñas (26 de junio de 2024)', 'Página web', 'jsf', 'https://oversightboard.pr.gov/fomb-media-release-fomb-appointments/', array['estructura/jsf']::text[]),
   ('cita-1k3cb4q', 'Oversight Board – Debt', 'Página web', 'jsf', 'https://oversightboard.pr.gov/debt/', array['gobierno/gobernantes', 'estructura/cronologia']::text[]),
   ('cita-1wrkir1', 'Leyes de Puerto Rico Anotadas (LPRA): los 34 títulos (edición de LexisNexis reproducida en Justia)', 'Página web', 'justia', 'https://law.justia.com/codes/puerto-rico/2018/', array['gobierno/leyes']::text[]),
   ('cita-15vx96r', 'Library of Congress: Puerto Rico and its municipal government structure (Código Municipal, Ley 107-2020)', 'Página web', 'loc', 'https://blogs.loc.gov/law/2022/12/the-commonwealth-of-puerto-rico-and-its-municipal-government-structure/', array['gobierno/alcaldias']::text[]),

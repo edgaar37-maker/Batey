@@ -334,6 +334,48 @@
    "relacion": null
   },
   {
+   "id": "catano",
+   "nombre": "Municipio de Cataño",
+   "tipo": "municipal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
+   "id": "asem",
+   "nombre": "Administración de Servicios Médicos de Puerto Rico",
+   "tipo": "pr",
+   "nodo": "asem",
+   "relacion": "propia"
+  },
+  {
+   "id": "roosevelt",
+   "nombre": "Autoridad para el Redesarrollo de Roosevelt Roads",
+   "tipo": "pr",
+   "nodo": "roosevelt",
+   "relacion": "propia"
+  },
+  {
+   "id": "prfaa",
+   "nombre": "Administración de Asuntos Federales de Puerto Rico",
+   "tipo": "pr",
+   "nodo": "pRFAA",
+   "relacion": "propia"
+  },
+  {
+   "id": "fei",
+   "nombre": "Oficina del Panel sobre el Fiscal Especial Independiente",
+   "tipo": "pr",
+   "nodo": "fei",
+   "relacion": "propia"
+  },
+  {
+   "id": "aapp",
+   "nombre": "Autoridad para las Alianzas Público Privadas",
+   "tipo": "pr",
+   "nodo": "aapp",
+   "relacion": "propia"
+  },
+  {
    "id": "prits",
    "nombre": "Puerto Rico Innovation and Technology Service (PR.gov)",
    "tipo": "pr",
@@ -381,6 +423,17 @@
   "https://www.municipiosalinas.com/alcaldesa"
  ],
  "fuentes": [
+  {
+   "id": "cita-1ts2b39",
+   "url": "https://www.acueductos.pr.gov/en-us/nuestra-aaa/mensaje-del-presidente",
+   "url_citada": "https://www.acueductos.pr.gov/en-us/nuestra-aaa/mensaje-del-presidente",
+   "titulo": "Autoridad de Acueductos y Alcantarillados, página oficial (consultada el 28 dic. 2026): titular de Autoridad de Acueductos y Alcantarillados",
+   "entidad": "aaa",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
   {
    "id": "cita-zwrz5i",
    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Debt Management Policy and Reports/GPR-FY25-Debt-Affordability-Report.pdf",
@@ -441,6 +494,17 @@
    ]
   },
   {
+   "id": "cita-c81kjb",
+   "url": "https://www.p3.pr.gov/",
+   "url_citada": "https://www.p3.pr.gov/",
+   "titulo": "Autoridad para las Alianzas Público Privadas, página oficial (consultada el 28 dic. 2026): titular de Autoridad para las Alianzas Público Privadas",
+   "entidad": "aapp",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-1jceqg0",
    "url": "https://docs.pr.gov/files/ACAA/Comunicados de Prensa/CP_ACAA ofrece estipendio de $3,150 a estudiantes universitarios en su programa de internado de verano_2026.pdf",
    "url_citada": "https://docs.pr.gov/files/ACAA/Comunicados%20de%20Prensa/CP_ACAA%20ofrece%20estipendio%20de%20$3,150%20a%20estudiantes%20universitarios%20en%20su%20programa%20de%20internado%20de%20verano_2026.pdf",
@@ -450,6 +514,22 @@
    "lugares": [
     "estructura/organigrama"
    ]
+  },
+  {
+   "id": "cita-14cmgvf",
+   "url": "https://serviciosenlinea.adsef.pr.gov/documents/CFSP - State Plan Rev. 2026-2027.pdf",
+   "url_citada": "https://serviciosenlinea.adsef.pr.gov/documents/CFSP%20-%20State%20Plan%20Rev.%202026-2027.pdf",
+   "titulo": "ADSEF, plan estatal del programa CSFP 2026-2027 (2026-06): titular de Administración de Desarrollo Socioeconómico de la Familia",
+   "entidad": "adsef",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/adsef/cita-14cmgvf-cfsp---state-plan-rev.-2026-2027.pdf",
+   "formato": "pdf",
+   "sha256": "4ad89c161efb850654979cb69a8696dee54ff4032836283bf38b0682bc2de2a4",
+   "bytes": 2650477,
+   "copiado": "2026-12-29"
   },
   {
    "id": "cita-xrgq6m",
@@ -485,6 +565,17 @@
    ]
   },
   {
+   "id": "cita-1xr194j",
+   "url": "https://www.asem.pr.gov/noticias-recientes/ponencia-ante-la-comision-de-salud-del-senado-puerto-rico-sobre-el-proyecto-687",
+   "url_citada": "https://www.asem.pr.gov/noticias-recientes/ponencia-ante-la-comision-de-salud-del-senado-puerto-rico-sobre-el-proyecto-687",
+   "titulo": "ASEM, ponencia ante el Senado (consultada el 28 dic. 2026): titular de Administración de Servicios Médicos de Puerto Rico",
+   "entidad": "asem",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-10gbcoc",
    "url": "https://docs.pr.gov/files/ASES/Publicaciones/Ordenes Administrativas/ORDEN ADMINISTRATIVA ASES-OA-2026-0002-OE.pdf",
    "url_citada": "https://docs.pr.gov/files/ASES/Publicaciones/Ordenes%20Administrativas/ORDEN%20ADMINISTRATIVA%20ASES-OA-2026-0002-OE.pdf",
@@ -496,25 +587,14 @@
    ]
   },
   {
-   "id": "cita-1loqlvj",
-   "url": "https://ballotpedia.org/Puerto_Rico_mayors",
-   "url_citada": "https://ballotpedia.org/Puerto_Rico_mayors",
-   "titulo": "Ballotpedia – Puerto Rico mayors",
-   "entidad": "ballotpedia",
+   "id": "cita-1c5qbuc",
+   "url": "https://www.assmca.pr.gov/comunicados-de-prensa/administradora-de-assmca-lamenta-los-suicidios-recientes-y-recuerda-que-nadie-tiene-que-enfrentar-su-dolor-en-soledad",
+   "url_citada": "https://www.assmca.pr.gov/comunicados-de-prensa/administradora-de-assmca-lamenta-los-suicidios-recientes-y-recuerda-que-nadie-tiene-que-enfrentar-su-dolor-en-soledad",
+   "titulo": "ASSMCA, comunicado (2026-10-27): titular de Administración de Servicios de Salud Mental y Contra la Adicción",
+   "entidad": "assmca",
    "tipo": "Página web",
    "lugares": [
-    "gobierno/alcaldias"
-   ]
-  },
-  {
-   "id": "cita-1cn9jvq",
-   "url": "https://ballotpedia.org/Puerto_Rico_gubernatorial_election,_2024",
-   "url_citada": "https://ballotpedia.org/Puerto_Rico_gubernatorial_election,_2024",
-   "titulo": "Ballotpedia, Puerto Rico gubernatorial election, 2024",
-   "entidad": "ballotpedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
+    "estructura/organigrama"
    ]
   },
   {
@@ -1453,6 +1533,17 @@
    ]
   },
   {
+   "id": "cita-1qqwhk2",
+   "url": "https://catano.pr.gov/servicios",
+   "url_citada": "https://catano.pr.gov/servicios",
+   "titulo": "Municipio de Cataño: directorio oficial (alcalde Hiram Torres Montalvo)",
+   "entidad": "catano",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
    "id": "cita-yjv9l5",
    "url": "https://cdc.pr.gov/SalaPrensa/Documents/CDC-Informe Anual-2024-2025.pdf",
    "url_citada": "https://cdc.pr.gov/SalaPrensa/Documents/CDC-Informe%20Anual-2024-2025.pdf",
@@ -1498,6 +1589,33 @@
    ]
   },
   {
+   "id": "cita-1msqu6y",
+   "url": "https://ceepur.org/eleccionespecialcatano2026/",
+   "url_citada": "https://ceepur.org/eleccionespecialcatano2026/",
+   "titulo": "CEE: elección especial para alcalde de Cataño (27 sept. 2026)",
+   "entidad": "cee",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-7wzvdf",
+   "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/papeletas/Legislativa/Modelo_057leg_JAYUYA_17.pdf",
+   "url_citada": "https://www.ceepur.org/EleccionesGenerales2024/docs/papeletas/Legislativa/Modelo_057leg_JAYUYA_17.pdf",
+   "titulo": "CEE: papeleta legislativa modelo, Elecciones Generales 2024 (instrucciones para votar)",
+   "entidad": "cee",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/cee/cita-7wzvdf-modelo_057leg_jayuya_17.pdf",
+   "formato": "pdf",
+   "sha256": "c60f56b309e169319caabb2ef14ba913ee6ef1c703d121f18c1334d6458cc65e",
+   "bytes": 1661244,
+   "copiado": "2026-12-29"
+  },
+  {
    "id": "cita-2slm6",
    "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE Proclama Elecciones Generales.pdf",
    "url_citada": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE Proclama Elecciones Generales.pdf",
@@ -1514,6 +1632,54 @@
    "copiado": "2026-12-03"
   },
   {
+   "id": "cita-70wnf5",
+   "url": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe Estadistico EG2016 - Parte2.pdf",
+   "url_citada": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe%20Estadistico%20EG2016%20-%20Parte2.pdf",
+   "titulo": "Comisión Estatal de Elecciones – Informe Estadístico, Elecciones Generales 2016, pág. 197: legisladores electos por partido (oficial)",
+   "entidad": "cee",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/cee/cita-70wnf5-informe-estadistico-eg2016---parte2.pdf",
+   "formato": "pdf",
+   "sha256": "d31b57007d4f878753917ccbc61208e1a2a8da1659e095cac743f3641f0576e4",
+   "bytes": 19771614,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-yw38lc",
+   "url": "https://www.ceepur.org/Elecciones/docs/CandidatosElectos2020.pdf",
+   "url_citada": "https://www.ceepur.org/Elecciones/docs/CandidatosElectos2020.pdf",
+   "titulo": "Comisión Estatal de Elecciones – candidatos electos por cargo, Elecciones Generales 2020 (oficial)",
+   "entidad": "cee",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/cee/cita-yw38lc-candidatoselectos2020.pdf",
+   "formato": "pdf",
+   "sha256": "a28a77338206971325dd4845efaae9a006a20090b98e998f9e254723ddf2c7a6",
+   "bytes": 4994941,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-1lna2z",
+   "url": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/LISTADO DE CANDIDATOS ELECTOS -OFICIAL.pdf",
+   "url_citada": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/LISTADO%20DE%20CANDIDATOS%20ELECTOS%20-OFICIAL.pdf",
+   "titulo": "Comisión Estatal de Elecciones – listado de candidatos electos, Elecciones Generales 2012 (oficial)",
+   "entidad": "cee",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/cee/cita-1lna2z-listado-de-candidatos-electos--oficial.pdf",
+   "formato": "pdf",
+   "sha256": "61ba05d06ffee2fd8881321942ef516eb9f7b11c347369b71ea6650519f36632",
+   "bytes": 56488,
+   "copiado": "2026-12-29"
+  },
+  {
    "id": "cita-i76qhx",
    "url": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
    "url_citada": "https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf",
@@ -1528,6 +1694,22 @@
    "sha256": "bbff4755d7e68fe381c1733854605e6caf79d75fcbc7c4df835663837ea349f0",
    "bytes": 9643743,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1cnhkg7",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+   "url_citada": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+   "titulo": "Negociado del Censo de EE. UU., Censo 2020: población de cada municipio (archivo PL 94-171)",
+   "entidad": "census",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/census/cita-1cnhkg7-pr2020.pl.zip",
+   "formato": "zip",
+   "sha256": "254c73e4445da95acde815580f22fa8f689f7ababd5868f64e90dd37a02c124b",
+   "bytes": 15046858,
+   "copiado": "2026-12-29"
   },
   {
    "id": "cita-p1u0ma",
@@ -1690,6 +1872,17 @@
    "copiado": "2026-12-29"
   },
   {
+   "id": "cita-1sl8pb7",
+   "url": "https://www.cfse.pr.gov/en/sobre-nosotros---gobernanza-estructura-organizacional",
+   "url_citada": "https://www.cfse.pr.gov/en/sobre-nosotros---gobernanza-estructura-organizacional",
+   "titulo": "Corporación del Fondo del Seguro del Estado, página oficial (consultada el 28 dic. 2026): titular de Corporación del Fondo del Seguro del Estado",
+   "entidad": "cfse",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-a8lng4",
    "url": "https://iapconsulta.ocpr.gov.pr/",
    "url_citada": "https://iapconsulta.ocpr.gov.pr/",
@@ -1712,17 +1905,6 @@
    ]
   },
   {
-   "id": "cita-1kpaixs",
-   "url": "https://www.law.cornell.edu/uscode/text/48/891",
-   "url_citada": "https://www.law.cornell.edu/uscode/text/48/891",
-   "titulo": "48 U.S.C. § 891: elección del comisionado residente (Cornell LII)",
-   "entidad": "cornell-lii",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/comisionados"
-   ]
-  },
-  {
    "id": "cita-1z122q7",
    "url": "https://www.congress.gov/crs-product/IN11858",
    "url_citada": "https://www.congress.gov/crs-product/IN11858",
@@ -1737,20 +1919,18 @@
    "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
-   "id": "cita-16zktau",
-   "url": "https://www.everycrsreport.com/files/2026-10-20_R49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
-   "url_citada": "https://www.everycrsreport.com/files/2026-10-20_R49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
+   "id": "cita-ha5lib",
+   "url": "https://www.congress.gov/crs-product/R49489",
+   "url_citada": "https://www.congress.gov/crs-product/R49489",
    "titulo": "Congressional Research Service – PREPA: History and Finances (R49489, Oct. 2026)",
    "entidad": "crs",
    "tipo": "Documento",
    "lugares": [
     "estructura/organigrama"
    ],
-   "ruta": "citadas/crs/cita-16zktau-2026-10-20_r49489_2988f610e3dc68a74ee550e63a48e5c84c7f5e34.html",
+   "ruta": "citadas/crs/cita-ha5lib-r49489",
    "formato": "html",
-   "sha256": "512afbfb868a5514eda802bff381c36a2d9bbff42c369fad52519d84c11fbfec",
-   "bytes": 309334,
-   "copiado": "2026-12-03"
+   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-1id1vfl",
@@ -1780,28 +1960,6 @@
    ]
   },
   {
-   "id": "cita-bf4k61",
-   "url": "https://www.electionspuertorico.org/referencia/system.html",
-   "url_citada": "https://www.electionspuertorico.org/referencia/system.html",
-   "titulo": "Elections in Puerto Rico (electionspuertorico.org)",
-   "entidad": "electionspr",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-aq3cvh",
-   "url": "https://www.elnuevodia.com/negocios/turismo/notas/veronica-ferraiuoli-tendra-doble-rol-bajo-la-admistracion-de-jenniffer-gonzalez/",
-   "url_citada": "https://www.elnuevodia.com/negocios/turismo/notas/veronica-ferraiuoli-tendra-doble-rol-bajo-la-admistracion-de-jenniffer-gonzalez/",
-   "titulo": "El Nuevo Día (2025-01-16): titular de Autoridad del Distrito del Centro de Convenciones de Puerto Rico",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
    "id": "cita-zte9gt",
    "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-anuncia-designacion-de-nueva-jefa-para-la-administracion-de-terrenos/",
    "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-anuncia-designacion-de-nueva-jefa-para-la-administracion-de-terrenos/",
@@ -1810,149 +1968,6 @@
    "tipo": "Noticia",
    "lugares": [
     "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-vl9u61",
-   "url": "https://www.elnuevodia.com/noticias/politica/notas/auditorias-del-contralor-electoral-815580-en-multas-relacionadas-a-campanas-del-2024/",
-   "url_citada": "https://www.elnuevodia.com/noticias/politica/notas/auditorias-del-contralor-electoral-815580-en-multas-relacionadas-a-campanas-del-2024/",
-   "titulo": "El Nuevo Día (2026-08-19): titular de Oficina del Contralor Electoral",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-1x2zj50",
-   "url": "https://www.elnuevodia.com/noticias/locales/notas/se-acerca-la-salida-del-presidente-ejecutivo-de-la-aaa-aqui-los-nombres-que-suenan-para-sustituirlo/",
-   "url_citada": "https://www.elnuevodia.com/noticias/locales/notas/se-acerca-la-salida-del-presidente-ejecutivo-de-la-aaa-aqui-los-nombres-que-suenan-para-sustituirlo/",
-   "titulo": "El Nuevo Día (2026-09-04): titular de Autoridad de Acueductos y Alcantarillados",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-1wx4rh2",
-   "url": "https://elnuevodia.com/negocios/turismo/notas/distrito-de-convenciones-se-asigna-un-nuevo-nombre-harbor-district",
-   "url_citada": "https://elnuevodia.com/negocios/turismo/notas/distrito-de-convenciones-se-asigna-un-nuevo-nombre-harbor-district",
-   "titulo": "El Nuevo Día (2026-10-22): titular de Autoridad del Distrito del Centro de Convenciones de Puerto Rico",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-18grfq7",
-   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-el-secretario-de-correccion-y-rehabilitacion/",
-   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-el-secretario-de-correccion-y-rehabilitacion/",
-   "titulo": "El Nuevo Día – Corrections Secretary resigns",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-1c989ix",
-   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-la-secretaria-de-la-familia-suzanne-roig/",
-   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/renuncia-la-secretaria-de-la-familia-suzanne-roig/",
-   "titulo": "El Nuevo Día – Family Secretary Suzanne Roig resigns",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-10lrr4e",
-   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/hiram-torres-montalvo-presenta-su-renuncia-como-secretario-del-daco/",
-   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/hiram-torres-montalvo-presenta-su-renuncia-como-secretario-del-daco/",
-   "titulo": "El Nuevo Día – Hiram Torres Montalvo presenta su renuncia como secretario del DACO (Oct. 2026)",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-1e3khft",
-   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-nombra-nuevo-subsecretario-de-la-gobernacion/",
-   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-nombra-nuevo-subsecretario-de-la-gobernacion/",
-   "titulo": "El Nuevo Día – Jenniffer González nombra nuevo subsecretario de la Gobernación (Aug. 17, 2026)",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-pf5at5",
-   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-designa-a-norma-burgos-como-nueva-secretaria-de-la-gobernacion/",
-   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-designa-a-norma-burgos-como-nueva-secretaria-de-la-gobernacion/",
-   "titulo": "El Nuevo Día – Norma Burgos named Secretary of the Governorship",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-wdf39j",
-   "url": "https://www.elnuevodia.com/noticias/legislatura/notas/camara-de-representantes-aprueba-a-viva-voz-la-reforma-de-permisos-y-provoca-comite-de-conferencia/",
-   "url_citada": "https://www.elnuevodia.com/noticias/legislatura/notas/camara-de-representantes-aprueba-a-viva-voz-la-reforma-de-permisos-y-provoca-comite-de-conferencia/",
-   "titulo": "El Nuevo Día, 12 nov. 2026",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-14uq7yf",
-   "url": "https://www.elnuevodia.com/noticias/legislatura/notas/senado-rechaza-eliminar-la-comision-de-salario-minimo-no-queremos-las-peores-condiciones-para-el-trabajador/",
-   "url_citada": "https://www.elnuevodia.com/noticias/legislatura/notas/senado-rechaza-eliminar-la-comision-de-salario-minimo-no-queremos-las-peores-condiciones-para-el-trabajador/",
-   "titulo": "El Nuevo Día, 12 nov. 2026",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-8np1m8",
-   "url": "https://www.elnuevodia.com/noticias/legislatura/notas/reforma-de-permisos-queda-pendiente-que-mas-ocurrio-en-el-ultimo-dia-de-sesion/",
-   "url_citada": "https://www.elnuevodia.com/noticias/legislatura/notas/reforma-de-permisos-queda-pendiente-que-mas-ocurrio-en-el-ultimo-dia-de-sesion/",
-   "titulo": "El Nuevo Día, 17 nov. 2026",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-1rigm46",
-   "url": "https://www.elnuevodia.com/noticias/gobierno/notas/recreacion-y-deportes-respalda-proyecto-de-ley-que-excluiria-a-atletas-trans-de-categorias-femeninas/",
-   "url_citada": "https://www.elnuevodia.com/noticias/gobierno/notas/recreacion-y-deportes-respalda-proyecto-de-ley-que-excluiria-a-atletas-trans-de-categorias-femeninas/",
-   "titulo": "El Nuevo Día, nov. 2026",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-f82tgi",
-   "url": "https://www.elnuevodia.com/noticias/politica/notas/hiram-torres-montalvo-es-el-nuevo-alcalde-de-catano/",
-   "url_citada": "https://www.elnuevodia.com/noticias/politica/notas/hiram-torres-montalvo-es-el-nuevo-alcalde-de-catano/",
-   "titulo": "El Nuevo Día: Hiram Torres Montalvo es el nuevo alcalde de Cataño",
-   "entidad": "endi",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/alcaldias"
    ]
   },
   {
@@ -2000,6 +2015,17 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/reglamentos"
+   ]
+  },
+  {
+   "id": "cita-13vhp0e",
+   "url": "https://www.pfei.pr.gov/sobre-el-fei",
+   "url_citada": "https://www.pfei.pr.gov/sobre-el-fei",
+   "titulo": "Panel sobre el FEI, página oficial (consultada el 28 dic. 2026): titular de Oficina del Panel sobre el Fiscal Especial Independiente",
+   "entidad": "fei",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
    ]
   },
   {
@@ -2117,6 +2143,83 @@
    ]
   },
   {
+   "id": "cita-1hdn2zy",
+   "url": "https://www.fortaleza.pr.gov/prensa/la-gobernadora-hace-14-nuevas-designaciones-desde-la-zona-oeste",
+   "url_citada": "https://www.fortaleza.pr.gov/prensa/la-gobernadora-hace-14-nuevas-designaciones-desde-la-zona-oeste",
+   "titulo": "La Fortaleza, comunicado (2025-03-14): titular de Corporación de la Escuela de Artes Plásticas y Diseño de Puerto Rico",
+   "entidad": "fortaleza",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-ipw73t",
+   "url": "https://www.fortaleza.pr.gov/prensa/89yhoww2",
+   "url_citada": "https://www.fortaleza.pr.gov/prensa/89yhoww2",
+   "titulo": "La Fortaleza, comunicado (2026-03-18): titular de Instituto de Cultura Puertorriqueña",
+   "entidad": "fortaleza",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1so4kp6",
+   "url": "https://www.fortaleza.pr.gov/prensa/entra-en-su-fase-final-la-restauracion-del-cano-martin-pena",
+   "url_citada": "https://www.fortaleza.pr.gov/prensa/entra-en-su-fase-final-la-restauracion-del-cano-martin-pena",
+   "titulo": "La Fortaleza, comunicado (2026-05-14): titular de Corporación del Proyecto ENLACE del Caño Martín Peña",
+   "entidad": "fortaleza",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-ip5vf5",
+   "url": "https://www.fortaleza.pr.gov/prensa/llega-a-san-lorenzo-la-celebracion-del-4-de-julio",
+   "url_citada": "https://www.fortaleza.pr.gov/prensa/llega-a-san-lorenzo-la-celebracion-del-4-de-julio",
+   "titulo": "La Fortaleza, comunicado (2026-06-11): titular de Autoridad del Distrito del Centro de Convenciones de Puerto Rico",
+   "entidad": "fortaleza",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1em3gpn",
+   "url": "https://www.fortaleza.pr.gov/prensa/gobernadora-anuncia-en-bde-legado-de-honor-un-nuevo-programa-de-financiamiento-para-la-comunidad-veterana-de-puerto-rico",
+   "url_citada": "https://www.fortaleza.pr.gov/prensa/gobernadora-anuncia-en-bde-legado-de-honor-un-nuevo-programa-de-financiamiento-para-la-comunidad-veterana-de-puerto-rico",
+   "titulo": "La Fortaleza, comunicado (2026-11): titular de Banco de Desarrollo Económico para Puerto Rico",
+   "entidad": "fortaleza",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1nyjxob",
+   "url": "https://www.fortaleza.pr.gov/prensa/gobernadora-asigna-los-fondos-para-mejoras-a-carreteras-de-dorado",
+   "url_citada": "https://www.fortaleza.pr.gov/prensa/gobernadora-asigna-los-fondos-para-mejoras-a-carreteras-de-dorado",
+   "titulo": "La Fortaleza: Aníbal José Torres, alcalde de Dorado (18 jun. 2026)",
+   "entidad": "fortaleza",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
+   "id": "cita-2ndn4u",
+   "url": "https://www.fortaleza.pr.gov/prensa/gobernadora-da-la-bienvenida-a-nueva-alcaldesa-de-gurabo",
+   "url_citada": "https://www.fortaleza.pr.gov/prensa/gobernadora-da-la-bienvenida-a-nueva-alcaldesa-de-gurabo",
+   "titulo": "La Fortaleza: nueva alcaldesa de Gurabo, Vimarie Peña Dávila, electa el 10 de agosto de 2025",
+   "entidad": "fortaleza",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
    "id": "cita-12irgqi",
    "url": "https://www.gao.gov/products/GAO-18-387",
    "url_citada": "https://www.gao.gov/products/GAO-18-387",
@@ -2191,14 +2294,14 @@
    ]
   },
   {
-   "id": "cita-13orzzp",
-   "url": "https://gist.github.com/sacundim/c6a016b37a295c804dbeca424e7582ad",
-   "url_citada": "https://gist.github.com/sacundim/c6a016b37a295c804dbeca424e7582ad",
-   "titulo": "U.S. Census Bureau, Censo 2020 (tabla municipal recopilada en GitHub Gist)",
-   "entidad": "github-gist",
+   "id": "cita-hz67z2",
+   "url": "https://www.govinfo.gov/link/uscode/48/891",
+   "url_citada": "https://www.govinfo.gov/link/uscode/48/891",
+   "titulo": "48 U.S.C. § 891: elección del comisionado residente (GovInfo)",
+   "entidad": "gpo",
    "tipo": "Página web",
    "lugares": [
-    "gobierno/alcaldias"
+    "gobierno/comisionados"
    ]
   },
   {
@@ -2322,6 +2425,17 @@
    ]
   },
   {
+   "id": "cita-b6xibv",
+   "url": "https://www.retiro.pr.gov/",
+   "url_citada": "https://www.retiro.pr.gov/",
+   "titulo": "Junta de Retiro, página oficial (consultada el 28 dic. 2026): titular de Junta de Retiro del Gobierno de Puerto Rico",
+   "entidad": "jretiro",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-9j792i",
    "url": "https://docs.pr.gov/files/JR/DOCUMENTACIÓN/Estados_Financieros/PRGERS_GASB73_FY 2024-2025.pdf",
    "url_citada": "https://docs.pr.gov/files/JR/DOCUMENTACI%C3%93N/Estados_Financieros/PRGERS_GASB73_FY%202024-2025.pdf",
@@ -2383,41 +2497,6 @@
    ]
   },
   {
-   "id": "cita-zh7t4s",
-   "url": "https://law.justia.com/constitution/puerto-rico/article-iv/section-1",
-   "url_citada": "https://law.justia.com/constitution/puerto-rico/article-iv/section-1",
-   "titulo": "Constitución de Puerto Rico, Art. IV, Sec. 1: el poder ejecutivo (Justia)",
-   "entidad": "justia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-gwna9w",
-   "url": "https://law.justia.com/constitution/puerto-rico/article-iv/section-4/",
-   "url_citada": "https://law.justia.com/constitution/puerto-rico/article-iv/section-4/",
-   "titulo": "Constitución de Puerto Rico, Art. IV, Sec. 4: deberes y facultades del gobernador (Justia)",
-   "entidad": "justia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/gobernantes",
-    "estructura/cronologia"
-   ]
-  },
-  {
-   "id": "cita-lr4whe",
-   "url": "https://law.justia.com/constitution/puerto-rico/article-iii/section-7",
-   "url_citada": "https://law.justia.com/constitution/puerto-rico/article-iii/section-7",
-   "titulo": "Constitution of Puerto Rico, Art. III §7 (Justia)",
-   "entidad": "justia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
    "id": "cita-1wrkir1",
    "url": "https://law.justia.com/codes/puerto-rico/2018/",
    "url_citada": "https://law.justia.com/codes/puerto-rico/2018/",
@@ -2426,28 +2505,6 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-hed8fr",
-   "url": "https://www.lexjuris.com/ordenanzas/Bayamon/2000-2019/RN-100-2008-2009-Reglamento-Legislatura.pdf",
-   "url_citada": "https://www.lexjuris.com/ordenanzas/Bayamon/2000-2019/RN-100-2008-2009-Reglamento-Legislatura.pdf",
-   "titulo": "Reglamento interno, Legislatura Municipal de Bayamón",
-   "entidad": "lexjuris",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/alcaldias"
-   ]
-  },
-  {
-   "id": "cita-7l51ic",
-   "url": "https://d1tvxue8o4w0fl.cloudfront.net/statute/laws-of-puerto-rico/title-twenty-one-municipalities/subtitle-6-autonomous-municipalities/chapter-207-municipal-legislative-power/4151-composition",
-   "url_citada": "https://d1tvxue8o4w0fl.cloudfront.net/statute/laws-of-puerto-rico/title-twenty-one-municipalities/subtitle-6-autonomous-municipalities/chapter-207-municipal-legislative-power/4151-composition",
-   "titulo": "P.R. Laws tit. 21 § 4151: composition by population",
-   "entidad": "leyespr-cloudfront",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/alcaldias"
    ]
   },
   {
@@ -2465,7 +2522,7 @@
    "id": "cita-13xz37t",
    "url": "https://www.metro.pr/noticias/2025/10/29/anibal-jose-torres-se-convierte-oficialmente-en-el-alcalde-de-dorado/",
    "url_citada": "https://www.metro.pr/noticias/2025/10/29/anibal-jose-torres-se-convierte-oficialmente-en-el-alcalde-de-dorado/",
-   "titulo": "Metro PR – Aníbal José Torres, alcalde de Dorado (Oct. 2025)",
+   "titulo": "Metro PR – Aníbal José Torres, alcalde de Dorado (29 oct. 2025; solo la certificación)",
    "entidad": "metro",
    "tipo": "Noticia",
    "lugares": [
@@ -2476,22 +2533,10 @@
    "id": "cita-1lpp75j",
    "url": "https://www.metro.pr/noticias/2026/09/27/catano-tiene-nuevo-alcalde/",
    "url_citada": "https://www.metro.pr/noticias/2026/09/27/catano-tiene-nuevo-alcalde/",
-   "titulo": "Metro PR – Cataño tiene nuevo alcalde (Sep. 2026)",
+   "titulo": "Metro PR – Cataño tiene nuevo alcalde (27 sept. 2026; solo la muerte de su antecesor)",
    "entidad": "metro",
    "tipo": "Noticia",
    "lugares": [
-    "gobierno/alcaldias"
-   ]
-  },
-  {
-   "id": "cita-1xnpip7",
-   "url": "https://www.metro.pr/noticias/2025/08/10/vilmarie-pena-davila-se-convierte-en-la-nueva-alcaldesa-de-gurabo/",
-   "url_citada": "https://www.metro.pr/noticias/2025/08/10/vilmarie-pena-davila-se-convierte-en-la-nueva-alcaldesa-de-gurabo/",
-   "titulo": "Metro PR – Vilmarie Peña Dávila se convierte en la nueva alcaldesa de Gurabo (Aug. 10, 2025)",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete",
     "gobierno/alcaldias"
    ]
   },
@@ -2499,275 +2544,11 @@
    "id": "cita-5ygbzz",
    "url": "https://www.metro.pr/noticias/2025/08/20/vimarie-pena-davila-comienza-oficialmente-sus-funciones-como-alcaldesa-de-gurabo/",
    "url_citada": "https://www.metro.pr/noticias/2025/08/20/vimarie-pena-davila-comienza-oficialmente-sus-funciones-como-alcaldesa-de-gurabo/",
-   "titulo": "Metro PR – Vimarie Peña Dávila, alcaldesa de Gurabo (Aug. 2025)",
+   "titulo": "Metro PR – Vimarie Peña Dávila asume la alcaldía de Gurabo (20 ago. 2025; solo la fecha en que asumió)",
    "entidad": "metro",
    "tipo": "Noticia",
    "lugares": [
     "gobierno/alcaldias"
-   ]
-  },
-  {
-   "id": "cita-euleaw",
-   "url": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
-   "url_citada": "https://www.metro.pr/noticias/2025/03/14/mas-nombramientos-nueva-directora-para-el-icp-y-rescatan-exlegislador-derrotado/",
-   "titulo": "Metro Puerto Rico (2025-03-14): titular de Corporación de la Escuela de Artes Plásticas y Diseño de Puerto Rico",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-1vscjz7",
-   "url": "https://www.metro.pr/noticias/2026/02/08/ombudsman-reclama-falta-de-respuesta-del-gobierno-a-gestiones-de-la-opc/",
-   "url_citada": "https://www.metro.pr/noticias/2026/02/08/ombudsman-reclama-falta-de-respuesta-del-gobierno-a-gestiones-de-la-opc/",
-   "titulo": "Metro Puerto Rico (2026-02-08): titular de Oficina del Procurador del Ciudadano (Ombudsman)",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-1u27rmb",
-   "url": "https://www.metro.pr/noticias/2026/02/25/administradora-de-la-cfse-afirma-que-operaciones-del-fondo-no-se-afectan-por-caso-phoenix-fund/",
-   "url_citada": "https://www.metro.pr/noticias/2026/02/25/administradora-de-la-cfse-afirma-que-operaciones-del-fondo-no-se-afectan-por-caso-phoenix-fund/",
-   "titulo": "Metro Puerto Rico (2026-02-25): titular de Corporación del Fondo del Seguro del Estado",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-81orgt",
-   "url": "https://www.metro.pr/noticias/2026/03/27/presidenta-de-la-upr-defiende-destituciones-y-afirma-que-la-inaccion-no-es-una-opcion/",
-   "url_citada": "https://www.metro.pr/noticias/2026/03/27/presidenta-de-la-upr-defiende-destituciones-y-afirma-que-la-inaccion-no-es-una-opcion/",
-   "titulo": "Metro Puerto Rico (2026-03-27): titular de Universidad de Puerto Rico",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-bhk46t",
-   "url": "https://www.metro.pr/noticias/2026/03/29/comision-para-la-seguridad-en-el-transito-reitera-su-compromiso-con-la-prevencion-de-incidentes-en-las-carreteras/",
-   "url_citada": "https://www.metro.pr/noticias/2026/03/29/comision-para-la-seguridad-en-el-transito-reitera-su-compromiso-con-la-prevencion-de-incidentes-en-las-carreteras/",
-   "titulo": "Metro Puerto Rico (2026-03-29): titular de Comisión para la Seguridad en el Tránsito",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-1u6wzi1",
-   "url": "https://www.metro.pr/noticias/2026/04/06/gobernadora-nombra-a-secretario-de-la-vivienda-procuradora-del-paciente-y-administradora-de-adsef/",
-   "url_citada": "https://www.metro.pr/noticias/2026/04/06/gobernadora-nombra-a-secretario-de-la-vivienda-procuradora-del-paciente-y-administradora-de-adsef/",
-   "titulo": "Metro Puerto Rico (2026-04-06): titular de Administración de Servicios de Salud Mental y Contra la Adicción",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-qrf0uf",
-   "url": "https://www.metro.pr/noticias/2026/05/07/gobernadora-al-presidente-de-la-junta-de-planificacion-tiene-que-alinearse/",
-   "url_citada": "https://www.metro.pr/noticias/2026/05/07/gobernadora-al-presidente-de-la-junta-de-planificacion-tiene-que-alinearse/",
-   "titulo": "Metro Puerto Rico (2026-05-07): titular de Junta de Planificación",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-bei2n6",
-   "url": "https://www.metro.pr/noticias/2026/05/08/asem-defiende-presupuesto-de-2458-millones-ante-el-senado/",
-   "url_citada": "https://www.metro.pr/noticias/2026/05/08/asem-defiende-presupuesto-de-2458-millones-ante-el-senado/",
-   "titulo": "Metro Puerto Rico (2026-05-08): titular de Administración de Servicios Médicos de Puerto Rico",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-2xehbi",
-   "url": "https://www.metro.pr/noticias/2026/05/26/inauguran-mejoras-en-el-muelle-panamericano-oeste/",
-   "url_citada": "https://www.metro.pr/noticias/2026/05/26/inauguran-mejoras-en-el-muelle-panamericano-oeste/",
-   "titulo": "Metro Puerto Rico (2026-05-26): titular de Autoridad de los Puertos",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-rwoel7",
-   "url": "https://www.metro.pr/noticias/2026/07/21/ygri-rivera-desmiente-alegada-reunion-en-la-fortaleza-y-alegada-difusion-de-informacion-falaz/",
-   "url_citada": "https://www.metro.pr/noticias/2026/07/21/ygri-rivera-desmiente-alegada-reunion-en-la-fortaleza-y-alegada-difusion-de-informacion-falaz/",
-   "titulo": "Metro Puerto Rico (2026-07-21): titular de Oficina del Panel sobre el Fiscal Especial Independiente",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-wl1x5u",
-   "url": "https://www.metro.pr/noticias/2026/07/29/marina-de-ee-uu-transfiere-tres-parcelas-adicionales-para-el-redesarrollo-de-roosevelt-roads/",
-   "url_citada": "https://www.metro.pr/noticias/2026/07/29/marina-de-ee-uu-transfiere-tres-parcelas-adicionales-para-el-redesarrollo-de-roosevelt-roads/",
-   "titulo": "Metro Puerto Rico (2026-07-29): titular de Autoridad para el Redesarrollo de los Terrenos y Facilidades de la Estación Naval Roosevelt Roads",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-yh0sc0",
-   "url": "https://www.metro.pr/noticias/2026/09/03/renuncia-la-directora-de-la-autoridad-de-energia-electrica-mary-zapata/",
-   "url_citada": "https://www.metro.pr/noticias/2026/09/03/renuncia-la-directora-de-la-autoridad-de-energia-electrica-mary-zapata/",
-   "titulo": "Metro Puerto Rico (2026-09-03): titular de Autoridad de Energía Eléctrica",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-ld6woe",
-   "url": "https://www.metro.pr/noticias/2026/10/20/asg-defiende-subasta-de-transporte-escolar-ante-reclamos-por-contratos.md",
-   "url_citada": "https://www.metro.pr/noticias/2026/10/20/asg-defiende-subasta-de-transporte-escolar-ante-reclamos-por-contratos.md",
-   "titulo": "Metro Puerto Rico (2026-10-20): titular de Administración de Servicios Generales",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-ypp23e",
-   "url": "https://metro.pr/noticias/2026/11/26/josue-colon-asegura-que-3ppo-no-participara-en-proceso-de-transicion-de-luma",
-   "url_citada": "https://metro.pr/noticias/2026/11/26/josue-colon-asegura-que-3ppo-no-participara-en-proceso-de-transicion-de-luma",
-   "titulo": "Metro Puerto Rico (2026-11-26): titular de Autoridad para las Alianzas Público Privadas (AAPP)",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-s7w84s",
-   "url": "https://www.metro.pr/noticias/2026/06/15/gobernadora-nombra-a-carlos-rios-pierluisi-para-dirigir-el-ddec-tras-la-salida-de-sebastian-negron/",
-   "url_citada": "https://www.metro.pr/noticias/2026/06/15/gobernadora-nombra-a-carlos-rios-pierluisi-para-dirigir-el-ddec-tras-la-salida-de-sebastian-negron/",
-   "titulo": "Metro Puerto Rico – Carlos Ríos Pierluisi named to lead DDEC",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-dljj0d",
-   "url": "https://www.metro.pr/noticias/2026/03/19/maite-oronoz-no-tengo-ningun-plan-de-retirarme-de-mi-posicion/",
-   "url_citada": "https://www.metro.pr/noticias/2026/03/19/maite-oronoz-no-tengo-ningun-plan-de-retirarme-de-mi-posicion/",
-   "titulo": "Metro Puerto Rico – Maite Oronoz: \"I have no plans to retire\" (Mar. 19, 2026)",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-25q1a6",
-   "url": "https://www.metro.pr/noticias/2025/01/14/quienes-son-los-miembros-del-senado-y-la-camara-de-representantes-para-el-cuatrienio-del-2025-al-2029/",
-   "url_citada": "https://www.metro.pr/noticias/2025/01/14/quienes-son-los-miembros-del-senado-y-la-camara-de-representantes-para-el-cuatrienio-del-2025-al-2029/",
-   "titulo": "Metro Puerto Rico – Miembros del Senado y la Cámara, 2025–2029",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-1qlq5dj",
-   "url": "https://www.metro.pr/noticias/2026/05/11/senado-confirma-a-luis-augusto-martinez-roman-como-secretario-de-la-vivienda/",
-   "url_citada": "https://www.metro.pr/noticias/2026/05/11/senado-confirma-a-luis-augusto-martinez-roman-como-secretario-de-la-vivienda/",
-   "titulo": "Metro Puerto Rico – Senate confirms Luis Augusto Martínez Román (Housing)",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-1apz54a",
-   "url": "https://www.metro.pr/noticias/2026/08/17/ya-nombro-la-gobernadora-jenniffer-gonzalez-al-nuevo-subsecretario-de-la-gobernacion/",
-   "url_citada": "https://www.metro.pr/noticias/2026/08/17/ya-nombro-la-gobernadora-jenniffer-gonzalez-al-nuevo-subsecretario-de-la-gobernacion/",
-   "titulo": "Metro Puerto Rico – Subsecretary of the Governorship (Aug. 17, 2026)",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-1ugxine",
-   "url": "https://www.metro.pr/noticias/2025/01/02/quienes-forman-parte-del-gabinete-gubernamental-de-jenniffer-gonzalez-colon/",
-   "url_citada": "https://www.metro.pr/noticias/2025/01/02/quienes-forman-parte-del-gabinete-gubernamental-de-jenniffer-gonzalez-colon/",
-   "titulo": "Metro Puerto Rico – Who is in Jenniffer González's cabinet (Jan. 2, 2025)",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-13426rz",
-   "url": "https://www.metro.pr/noticias/2026/06/11/camara-aprueba-medida-que-permite-emancipacion-de-menores-que-sean-padres-o-madres/",
-   "url_citada": "https://www.metro.pr/noticias/2026/06/11/camara-aprueba-medida-que-permite-emancipacion-de-menores-que-sean-padres-o-madres/",
-   "titulo": "Metro, 11 jun. 2026",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-tqjz7n",
-   "url": "https://www.metro.pr/noticias/2026/03/13/camara-aprueba-proyecto-que-busca-crear-la-ley-de-proteccion-de-los-deportes-femeninos/",
-   "url_citada": "https://www.metro.pr/noticias/2026/03/13/camara-aprueba-proyecto-que-busca-crear-la-ley-de-proteccion-de-los-deportes-femeninos/",
-   "titulo": "Metro, 13 mar. 2026",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-zfv8wb",
-   "url": "https://www.metro.pr/noticias/2026/06/23/camara-aprueba-eliminar-la-comision-de-salario-minimo/",
-   "url_citada": "https://www.metro.pr/noticias/2026/06/23/camara-aprueba-eliminar-la-comision-de-salario-minimo/",
-   "titulo": "Metro, 23 jun. 2026",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-bx8aij",
-   "url": "https://www.metro.pr/noticias/2025/10/30/gonzalez-colon-veta-medida-que-congelaba-el-impuesto-al-inventario/",
-   "url_citada": "https://www.metro.pr/noticias/2025/10/30/gonzalez-colon-veta-medida-que-congelaba-el-impuesto-al-inventario/",
-   "titulo": "Metro, 30 oct. 2025",
-   "entidad": "metro",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
    ]
   },
   {
@@ -2857,87 +2638,10 @@
    ]
   },
   {
-   "id": "cita-nc8nhh",
-   "url": "https://noticel.com/ultima-hora/20250319/gobernadora-designa-a-arnaldo-ortiz-miranda-para-administrar-los-sistemas-de-retiro/",
-   "url_citada": "https://noticel.com/ultima-hora/20250319/gobernadora-designa-a-arnaldo-ortiz-miranda-para-administrar-los-sistemas-de-retiro/",
-   "titulo": "NotiCel (2025-03-19): titular de Junta de Retiro del Gobierno de Puerto Rico",
-   "entidad": "noticel",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-g0g1vf",
-   "url": "https://noticel.com/en/noticias/20260515/comienza-el-dragado-y-la-canalizacion-del-cano-martin-pena/",
-   "url_citada": "https://noticel.com/en/noticias/20260515/comienza-el-dragado-y-la-canalizacion-del-cano-martin-pena/",
-   "titulo": "NotiCel (2026-05-15): titular de Corporación del Proyecto ENLACE del Caño Martín Peña",
-   "entidad": "noticel",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
    "id": "cita-a1fz2q",
    "url": "https://noticel.com/noticias/20260617/ati-presenta-asistente-virtual-impulsado-por-inteligencia-artificial/",
    "url_citada": "https://noticel.com/noticias/20260617/ati-presenta-asistente-virtual-impulsado-por-inteligencia-artificial/",
    "titulo": "NotiCel (2026-06-17): titular de Autoridad de Transporte Integrado de Puerto Rico",
-   "entidad": "noticel",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-10n86xq",
-   "url": "https://noticel.com/noticias/20260716/invierten-2-3-millones-para-acondicionar-estacionamientos-en-escuelas-publicas-y-cuarteles/",
-   "url_citada": "https://noticel.com/noticias/20260716/invierten-2-3-millones-para-acondicionar-estacionamientos-en-escuelas-publicas-y-cuarteles/",
-   "titulo": "NotiCel (2026-07-16): titular de Autoridad de Edificios Públicos",
-   "entidad": "noticel",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-1xhwggg",
-   "url": "https://noticel.com/en/?p=965972",
-   "url_citada": "https://noticel.com/en/?p=965972",
-   "titulo": "NotiCel – Gobernadora remueve a Rodríguez Erazo como secretaria de DACO (Dec. 2025)",
-   "entidad": "noticel",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-wtw0a2",
-   "url": "https://noticel.com/en/noticias/gobierno/20260121/sigue-achicandose-la-nomina-gubernamental/",
-   "url_citada": "https://noticel.com/en/noticias/gobierno/20260121/sigue-achicandose-la-nomina-gubernamental/",
-   "titulo": "NotiCel – Government payroll keeps shrinking (Jan. 21, 2026)",
-   "entidad": "noticel",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-csa7cl",
-   "url": "https://noticel.com/ultima-hora/20250408/camara-de-representantes-dio-luz-verde-para-la-congelacion-del-impuesto-al-inventario/",
-   "url_citada": "https://noticel.com/ultima-hora/20250408/camara-de-representantes-dio-luz-verde-para-la-congelacion-del-impuesto-al-inventario/",
-   "titulo": "NotiCel, 8 abr. 2025",
-   "entidad": "noticel",
-   "tipo": "Noticia",
-   "lugares": [
-    "gobierno/leyes"
-   ]
-  },
-  {
-   "id": "cita-1ufv7jo",
-   "url": "https://www.noticel.com/tribunales/ahora/20250206/juramentan-a-sus-puestos-los-jueces-asociados-camille-rivera-y-raul-candelario",
-   "url_citada": "https://www.noticel.com/tribunales/ahora/20250206/juramentan-a-sus-puestos-los-jueces-asociados-camille-rivera-y-raul-candelario",
-   "titulo": "NotiCel: juramentan Camille Rivera y Raúl Candelario (6 feb. 2025)",
    "entidad": "noticel",
    "tipo": "Noticia",
    "lugares": [
@@ -2956,6 +2660,22 @@
    ]
   },
   {
+   "id": "cita-wqk3pw",
+   "url": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/Derechos Civiles/CONST/CONST.pdf",
+   "url_citada": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/Derechos%20Civiles/CONST/CONST.pdf",
+   "titulo": "Constitución de Puerto Rico (OGP, texto oficial en PDF): Art. IV, Secs. 1 y 4 (págs. 10 y 11)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores",
+    "gobierno/gobernantes",
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/ogp/cita-wqk3pw-const.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
    "id": "cita-1ord07p",
    "url": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2020/0001-2025.pdf",
    "url_citada": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2020/0001-2025.pdf",
@@ -2967,7 +2687,21 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "id": "cita-j2ok5e",
+   "url": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/107-2020.pdf",
+   "url_citada": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/107-2020.pdf",
+   "titulo": "Ley 107-2020, Código Municipal de Puerto Rico (OGP, texto con enmiendas): composición de la legislatura municipal, Arts. 1.020 a 1.022",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-j2ok5e-107-2020.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2981,7 +2715,21 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "id": "cita-1phbviq",
+   "url": "https://bvirtualogp.pr.gov/ogp/BVirtual/LeyesOrganicas/pdf/58-2020.pdf",
+   "url_citada": "https://bvirtualogp.pr.gov/ogp/BVirtual/LeyesOrganicas/pdf/58-2020.pdf",
+   "titulo": "Ley 58-2020, Código Electoral de Puerto Rico (OGP, texto con enmiendas)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/legisladores"
+   ],
+   "ruta": "citadas/ogp/cita-1phbviq-58-2020.pdf",
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -3039,8 +2787,7 @@
    "entidad": "ogp",
    "tipo": "Documento",
    "lugares": [
-    "estructura/organigrama",
-    "estructura/gabinete"
+    "estructura/organigrama"
    ],
    "ruta": "citadas/ogp/cita-1qrgk44-estructura-gpr.pdf",
    "formato": "pdf",
@@ -4492,6 +4239,7 @@
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -4936,6 +4684,7 @@
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -6130,6 +5879,7 @@
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -10486,6 +10236,7 @@
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -13685,6 +13436,7 @@
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
+    "gobierno/leyes",
     "gobierno/legisladores"
    ]
   },
@@ -22870,17 +22622,6 @@
    "url": "https://sutra.oslpr.org/medidas/160857",
    "url_citada": "https://sutra.oslpr.org/medidas/160857",
    "titulo": "Ficha de la medida en SUTRA: P. del S. 1172",
-   "entidad": "osl",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-pks8r2",
-   "url": "https://sutra.oslpr.org/medidas/160885",
-   "url_citada": "https://sutra.oslpr.org/medidas/160885",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 1173",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -70928,91 +70669,154 @@
    ]
   },
   {
-   "id": "cita-1y8oj83",
-   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/secretario-de-agricultura-pasara-a-presidir-el-banco-de-desarrollo-economico/",
-   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/secretario-de-agricultura-pasara-a-presidir-el-banco-de-desarrollo-economico/",
-   "titulo": "Primera Hora (2025-10-31): titular de Banco de Desarrollo Económico para Puerto Rico",
-   "entidad": "primerahora",
-   "tipo": "Noticia",
+   "id": "cita-pks8r2",
+   "url": "https://sutra.oslpr.org/medidas/160885",
+   "url_citada": "https://sutra.oslpr.org/medidas/160885",
+   "titulo": "SUTRA: ficha de la medida, Sustitutivo P. del S. 1173 y 1183",
+   "entidad": "osl",
+   "tipo": "Página web",
    "lugares": [
-    "estructura/organigrama"
+    "gobierno/leyes",
+    "gobierno/legisladores"
    ]
   },
   {
-   "id": "cita-y7ofpk",
-   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/directora-de-prfaa-detalla-preacuerdo-para-poner-fin-al-tranque-en-el-congreso-federal/",
-   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/directora-de-prfaa-detalla-preacuerdo-para-poner-fin-al-tranque-en-el-congreso-federal/",
-   "titulo": "Primera Hora (2025-11-09): titular de Administración de Asuntos Federales de Puerto Rico",
-   "entidad": "primerahora",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/organigrama"
-   ]
-  },
-  {
-   "id": "cita-xcdsu3",
-   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/confirman-titulares-de-daco-prits-y-agricultura/",
-   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/confirman-titulares-de-daco-prits-y-agricultura/",
-   "titulo": "Primera Hora – Confirman titulares de DACO, PRITS y Agricultura",
-   "entidad": "primerahora",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-1fq0gh1",
-   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/gobernadora-designa-nueva-secretaria-del-trabajo/",
-   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/gobernadora-designa-nueva-secretaria-del-trabajo/",
-   "titulo": "Primera Hora – Governor names new Labor Secretary",
-   "entidad": "primerahora",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-1w1ys18",
-   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/renuncia-el-secretario-de-correccion-francisco-a-quinones-rivera/",
-   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/renuncia-el-secretario-de-correccion-francisco-a-quinones-rivera/",
-   "titulo": "Primera Hora – Renuncia el secretario de Corrección Francisco A. Quiñones Rivera",
-   "entidad": "primerahora",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-1enlk1q",
-   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/senado-confirma-a-secretarias-de-estado-trabajo-y-justicia/",
-   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/senado-confirma-a-secretarias-de-estado-trabajo-y-justicia/",
-   "titulo": "Primera Hora – Senado confirma a secretarias de Estado, Trabajo y Justicia",
-   "entidad": "primerahora",
-   "tipo": "Noticia",
-   "lugares": [
-    "estructura/gabinete"
-   ]
-  },
-  {
-   "id": "cita-x69r1o",
-   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/camara-aprueba-extension-de-la-ley-60-y-la-imposicion-de-una-tasa-tributaria-de-4/",
-   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/camara-aprueba-extension-de-la-ley-60-y-la-imposicion-de-una-tasa-tributaria-de-4/",
-   "titulo": "Primera Hora, 28 abr. 2025",
-   "entidad": "primerahora",
-   "tipo": "Noticia",
+   "id": "cita-f45ll9",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160392/PC1115 votacion.pdf",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/160392/PC1115 votacion.pdf",
+   "titulo": "SUTRA: votación final de la Cámara, P. de la C. 1115 (22 jun. 2026)",
+   "entidad": "osl",
+   "tipo": "Documento",
    "lugares": [
     "gobierno/leyes"
-   ]
+   ],
+   "ruta": "citadas/osl/cita-f45ll9-pc1115-votacion.pdf",
+   "formato": "pdf",
+   "sha256": "53c0500c5216f35165098ade2249593133ce4086de4d1474debf39e6fe90be4c",
+   "bytes": 528321,
+   "copiado": "2026-12-29"
   },
   {
-   "id": "cita-ugjcmu",
-   "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/camara-aprueba-proyecto-que-extiende-hasta-2032-la-quema-de-carbon-en-puerto-rico/",
-   "url_citada": "https://www.primerahora.com/noticias/gobierno-politica/notas/camara-aprueba-proyecto-que-extiende-hasta-2032-la-quema-de-carbon-en-puerto-rico/",
-   "titulo": "Primera Hora, 28 feb. 2025",
-   "entidad": "primerahora",
-   "tipo": "Noticia",
+   "id": "cita-179vodx",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160510/PC1151 votacion.pdf",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/160510/PC1151 votacion.pdf",
+   "titulo": "SUTRA: votación final de la Cámara, P. de la C. 1151 (11 jun. 2026)",
+   "entidad": "osl",
+   "tipo": "Documento",
    "lugares": [
     "gobierno/leyes"
+   ],
+   "ruta": "citadas/osl/cita-179vodx-pc1151-votacion.pdf",
+   "formato": "pdf",
+   "sha256": "6e70048dc659551e9a07afcba136cb2d0ef9d647d5069835ae89e32ebb4351a9",
+   "bytes": 293374,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-6kquuo",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/161133/PC1251 votacion.pdf",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/161133/PC1251 votacion.pdf",
+   "titulo": "SUTRA: votación final de la Cámara, P. de la C. 1251 (11 jun. 2026)",
+   "entidad": "osl",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/leyes"
+   ],
+   "ruta": "citadas/osl/cita-6kquuo-pc1251-votacion.pdf",
+   "formato": "pdf",
+   "sha256": "706851e2379e408708e455055516fc25586a9faf85a61a93dc11178d8a44e7eb",
+   "bytes": 290766,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-ptulft",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/152806/PC0164 votacion.pdf",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/152806/PC0164 votacion.pdf",
+   "titulo": "SUTRA: votación final de la Cámara, P. de la C. 164 (12 mar. 2026)",
+   "entidad": "osl",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/leyes"
+   ],
+   "ruta": "citadas/osl/cita-ptulft-pc0164-votacion.pdf",
+   "formato": "pdf",
+   "sha256": "a90f4ddbff3a30c8b2c1c2c0ab1604cdb63fb6d684da7d6075a037d7cde06def",
+   "bytes": 526107,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-1fy2tjp",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/153232/PC0267 votacion.pdf",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/153232/PC0267 votacion.pdf",
+   "titulo": "SUTRA: votación final de la Cámara, P. de la C. 267 (27 feb. 2025)",
+   "entidad": "osl",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/leyes"
+   ],
+   "ruta": "citadas/osl/cita-1fy2tjp-pc0267-votacion.pdf",
+   "formato": "pdf",
+   "sha256": "dd8e91d44967687210342b0b5f2b715997095243ef920a4c8270dbcc24825bd8",
+   "bytes": 574805,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-1latnex",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/154292/PC0420 votacion.pdf",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/154292/PC0420 votacion.pdf",
+   "titulo": "SUTRA: votación final de la Cámara, P. de la C. 420 (7 abr. 2025)",
+   "entidad": "osl",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/leyes"
+   ],
+   "ruta": "citadas/osl/cita-1latnex-pc0420-votacion.pdf",
+   "formato": "pdf",
+   "sha256": "3c858a191273668f99c33149dc629b638064914613c547166c1152fe90afdada",
+   "bytes": 571041,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-l2zqi5",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/154926/PC0505 votacion.pdf",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/154926/PC0505 votacion.pdf",
+   "titulo": "SUTRA: votación final de la Cámara, P. de la C. 505 (28 abr. 2025)",
+   "entidad": "osl",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/leyes"
+   ],
+   "ruta": "citadas/osl/cita-l2zqi5-pc0505-votacion.pdf",
+   "formato": "pdf",
+   "sha256": "4bf7a36ce033ee66f485c1c2b6934288637b0f8bcc682d8f6b60861fcfedb74f",
+   "bytes": 565434,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-t7251f",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/160885/Sust. S. PS1173 y PS1183 votacion.pdf",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/160885/Sust. S. PS1173 y PS1183 votacion.pdf",
+   "titulo": "SUTRA: votación final de la Cámara, Sustitutivo P. del S. 1173 y 1183 (12 nov. 2026)",
+   "entidad": "osl",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/leyes"
+   ],
+   "ruta": "citadas/osl/cita-t7251f-sust.-s.-ps1173-y-ps1183-votacion.pdf",
+   "formato": "pdf",
+   "sha256": "68f2c7d3c5a963f86fc791c7a92e1fbd4a8b2d8092d0fc9121084eb0e5799695",
+   "bytes": 318222,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-8t92yg",
+   "url": "https://www.prfaa.pr.gov/recent-press-releases/prfaa-executive-director-highlights-the-importance-of-maintaining-relations-with-the-white-house",
+   "url_citada": "https://www.prfaa.pr.gov/recent-press-releases/prfaa-executive-director-highlights-the-importance-of-maintaining-relations-with-the-white-house",
+   "titulo": "PRFAA, comunicado (2025-02-19): titular de Administración de Asuntos Federales de Puerto Rico",
+   "entidad": "prfaa",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
    ]
   },
   {
@@ -71885,14 +71689,41 @@
    ]
   },
   {
-   "id": "cita-97uq3h",
-   "url": "https://radioisla.tv/gobernadora-completa-sus-nombramientos-al-gabinete/",
-   "url_citada": "https://radioisla.tv/gobernadora-completa-sus-nombramientos-al-gabinete/",
-   "titulo": "Radio Isla – Governor completes her cabinet appointments",
-   "entidad": "radioisla",
-   "tipo": "Noticia",
+   "id": "cita-12j5vqw",
+   "url": "https://www.ombudsman.pr.gov/el-ombudsman",
+   "url_citada": "https://www.ombudsman.pr.gov/el-ombudsman",
+   "titulo": "Oficina del Procurador del Ciudadano, página oficial (consultada el 28 dic. 2026): titular de Oficina del Procurador del Ciudadano",
+   "entidad": "procciud",
+   "tipo": "Página web",
    "lugares": [
-    "estructura/gabinete"
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1pcxn94",
+   "url": "https://docs.pr.gov/files/RooseveltRoads/Comunicados/2026/CP - MOU LRA y APPR - febrero 2026.pdf",
+   "url_citada": "https://docs.pr.gov/files/RooseveltRoads/Comunicados/2026/CP%20-%20MOU%20LRA%20y%20APPR%20-%20febrero%202026.pdf",
+   "titulo": "Autoridad para el Redesarrollo de Roosevelt Roads, comunicado (2026-02): titular de Autoridad de los Puertos",
+   "entidad": "roosevelt",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/roosevelt/cita-1pcxn94-cp---mou-lra-y-appr---febrero-2026.pdf",
+   "formato": "pdf",
+   "sha256": "e143e5217daefc0b86951af98d743f07cd48057118ebdac83765f3d9aa625f24",
+   "bytes": 351490,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-1vvu306",
+   "url": "https://www.rooseveltroads.pr.gov/comunicados-de-prensa/u-s-navy-transfiere-tres-parcelas-adicionales-a-la-lra",
+   "url_citada": "https://www.rooseveltroads.pr.gov/comunicados-de-prensa/u-s-navy-transfiere-tres-parcelas-adicionales-a-la-lra",
+   "titulo": "Autoridad para el Redesarrollo de Roosevelt Roads, comunicado (2026-07-29): titular de Autoridad para el Redesarrollo de los Terrenos y Facilidades de la Estación Naval Roosevelt Roads",
+   "entidad": "roosevelt",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
    ]
   },
   {
@@ -72370,6 +72201,49 @@
    ]
   },
   {
+   "id": "cita-4ndifn",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act1001.25f.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act1001.25f.pdf",
+   "titulo": "Senado de Puerto Rico, acta (2025-10-01): titular de Oficina del Contralor Electoral",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/sen/cita-4ndifn-act1001.25f.pdf",
+   "formato": "pdf",
+   "sha256": "152eb15ce2acc95e94cc8ac0974caa80529de140dd9bc8a4d8ff197192bc313f",
+   "bytes": 389822,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-1dwtuil",
+   "url": "https://senado.pr.gov/document_vault/actas_senado/act0908.26.pdf",
+   "url_citada": "https://senado.pr.gov/document_vault/actas_senado/act0908.26.pdf",
+   "titulo": "Senado de Puerto Rico, acta (2026-09-08): titular de Autoridad de Energía Eléctrica",
+   "entidad": "sen",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/organigrama"
+   ],
+   "ruta": "citadas/sen/cita-1dwtuil-act0908.26.pdf",
+   "formato": "pdf",
+   "sha256": "9f334e6c81bf80ed5b661d2d3a032e4ec5fda1d1fd7d4c8b1c34917c296b9752",
+   "bytes": 609523,
+   "copiado": "2026-12-29"
+  },
+  {
+   "id": "cita-rdnrvw",
+   "url": "https://www.senado.pr.gov/senado-contina-investigacin-sobre-funcionamiento-del-sistema-financiero-erp",
+   "url_citada": "https://www.senado.pr.gov/senado-contina-investigacin-sobre-funcionamiento-del-sistema-financiero-erp",
+   "titulo": "Senado de Puerto Rico, comunicado (2026-11-12): titular de Administración de Servicios Generales",
+   "entidad": "sen",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-1yyt807",
    "url": "https://senado.pr.gov/actas",
    "url_citada": "https://senado.pr.gov/actas",
@@ -72455,10 +72329,32 @@
    "copiado": "2026-12-10"
   },
   {
+   "id": "cita-1ozez0o",
+   "url": "https://poderjudicial.pr/tribunal-supremo/composicion-del-tribunal-supremo/",
+   "url_citada": "https://poderjudicial.pr/tribunal-supremo/composicion-del-tribunal-supremo/",
+   "titulo": "Poder Judicial: composición del Tribunal Supremo (nacimiento, nombramiento y biografía de cada juez)",
+   "entidad": "tsupremo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
    "id": "cita-vhorc5",
    "url": "https://poderjudicial.pr/tribunal-supremo/decisiones-del-tribunal-supremo/decisiones-del-tribunal-supremo-2026/",
    "url_citada": "https://poderjudicial.pr/tribunal-supremo/decisiones-del-tribunal-supremo/decisiones-del-tribunal-supremo-2026/",
    "titulo": "Poder Judicial: decisiones del Tribunal Supremo 2026",
+   "entidad": "tsupremo",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-1wphl3i",
+   "url": "https://poderjudicial.pr/juramentan-a-sus-cargos-los-jueces-asociados-camille-rivera-perez-y-raul-a-candelario-lopez/",
+   "url_citada": "https://poderjudicial.pr/juramentan-a-sus-cargos-los-jueces-asociados-camille-rivera-perez-y-raul-a-candelario-lopez/",
+   "titulo": "Poder Judicial: juramentan los jueces asociados Rivera Pérez y Candelario López (6 feb. 2025)",
    "entidad": "tsupremo",
    "tipo": "Página web",
    "lugares": [
@@ -72499,14 +72395,14 @@
    "copiado": "2026-12-29"
   },
   {
-   "id": "cita-82pptx",
-   "url": "https://www.univision.com/local/puerto-rico-wste/elecciones-estados-unidos-2020/como-votar-en-cada-una-de-las-papeletas-de-puerto-rico-en-las-elecciones",
-   "url_citada": "https://www.univision.com/local/puerto-rico-wste/elecciones-estados-unidos-2020/como-votar-en-cada-una-de-las-papeletas-de-puerto-rico-en-las-elecciones",
-   "titulo": "Univision, how to vote on each ballot",
-   "entidad": "univision",
-   "tipo": "Noticia",
+   "id": "cita-1nbrj2r",
+   "url": "https://www.upr.edu/universidad-de-puerto-rico-participa-en-el-2026-executive-leadership-forum-de-los-centros-de-excelencia-academica-en-ciberseguridad/",
+   "url_citada": "https://www.upr.edu/universidad-de-puerto-rico-participa-en-el-2026-executive-leadership-forum-de-los-centros-de-excelencia-academica-en-ciberseguridad/",
+   "titulo": "Universidad de Puerto Rico, comunicado (2026-11-24): titular de Universidad de Puerto Rico",
+   "entidad": "upr",
+   "tipo": "Página web",
    "lugares": [
-    "gobierno/legisladores"
+    "estructura/organigrama"
    ]
   },
   {
@@ -72683,17 +72579,6 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/comisionados"
-   ]
-  },
-  {
-   "id": "cita-s9fttk",
-   "url": "https://en.wikipedia.org/wiki/Puerto_Rico_elections",
-   "url_citada": "https://en.wikipedia.org/wiki/Puerto_Rico_elections",
-   "titulo": "Elections in Puerto Rico (Wikipedia)",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
    ]
   },
   {
@@ -72884,61 +72769,6 @@
    ]
   },
   {
-   "id": "cita-1as69ru",
-   "url": "https://en.wikipedia.org/wiki/2016_Puerto_Rican_general_election",
-   "url_citada": "https://en.wikipedia.org/wiki/2016_Puerto_Rican_general_election",
-   "titulo": "Wikipedia – 2016 Puerto Rican general election",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-wu6zuf",
-   "url": "https://en.wikipedia.org/wiki/2020_Puerto_Rican_general_election",
-   "url_citada": "https://en.wikipedia.org/wiki/2020_Puerto_Rican_general_election",
-   "titulo": "Wikipedia – 2020 Puerto Rican general election",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-84wsjm",
-   "url": "https://en.wikipedia.org/wiki/2020_Puerto_Rico_House_of_Representatives_election",
-   "url_citada": "https://en.wikipedia.org/wiki/2020_Puerto_Rico_House_of_Representatives_election",
-   "titulo": "Wikipedia – 2020 Puerto Rico House of Representatives election",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-kqwszv",
-   "url": "https://en.wikipedia.org/wiki/2020_Puerto_Rico_Senate_election",
-   "url_citada": "https://en.wikipedia.org/wiki/2020_Puerto_Rico_Senate_election",
-   "titulo": "Wikipedia – 2020 Puerto Rico Senate election",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
-   "id": "cita-qwjuf7",
-   "url": "https://en.wikipedia.org/wiki/2024_Puerto_Rican_general_election",
-   "url_citada": "https://en.wikipedia.org/wiki/2024_Puerto_Rican_general_election",
-   "titulo": "Wikipedia – 2024 Puerto Rican general election",
-   "entidad": "wikipedia",
-   "tipo": "Página web",
-   "lugares": [
-    "gobierno/legisladores"
-   ]
-  },
-  {
    "id": "cita-1jqxf3b",
    "url": "https://en.wikipedia.org/wiki/24th_Senate_of_Puerto_Rico",
    "url_citada": "https://en.wikipedia.org/wiki/24th_Senate_of_Puerto_Rico",
@@ -73085,7 +72915,7 @@
    "id": "cita-1rqd7p5",
    "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_Puerto_Rico",
    "url_citada": "https://en.wikipedia.org/wiki/Supreme_Court_of_Puerto_Rico",
-   "titulo": "Wikipedia: Supreme Court of Puerto Rico (fechas y edades de retiro)",
+   "titulo": "Wikipedia: Supreme Court of Puerto Rico (solo las fechas de 2014 y el retiro de Oronoz, el retiro de Colón y el juramento de 2009)",
    "entidad": "wikipedia",
    "tipo": "Página web",
    "lugares": [

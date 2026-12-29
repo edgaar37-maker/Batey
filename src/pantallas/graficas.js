@@ -66,9 +66,9 @@
   function valueAt(k, yr) { pointsOf(k); var v = METRICS[k]._by[yr]; return v == null ? null : v; }
   function domain(k) { var v = pointsOf(k).map(function (p) { return p.v; }); return [Math.min.apply(null, v), Math.max.apply(null, v)]; }
   function yRange(m, dom) { return m.yMax != null ? [m.yMin || 0, m.yMax] : [0, niceMax(dom[1])]; }
-  function splitRuns(pts, sparse) {
+  function splitRuns(pts, sparse, cut) { // cut: año en que cambia la base de la fuente; nunca se une la línea
     var runs = [], cur = [];
-    pts.forEach(function (p) { if (cur.length && (sparse || p.yr !== cur[cur.length - 1].yr + 1)) { runs.push(cur); cur = []; } cur.push(p); }); if (cur.length) runs.push(cur);
+    pts.forEach(function (p) { if (cur.length && (sparse || p.yr === cut || p.yr !== cur[cur.length - 1].yr + 1)) { runs.push(cur); cur = []; } cur.push(p); }); if (cur.length) runs.push(cur);
     return runs;
   }
   function monotone(P) {
@@ -102,7 +102,7 @@
     var span = view.b - view.a, plotW = W - ML - MR, X0 = ML, X1 = W - MR;
     function ys(v) { return WAVE_BOTTOM - ((v - yMin) / (yMax - yMin)) * WAVE_H; }
     var pts = pointsOf(state.metric).map(function (r) { return { yr: r.yr, v: r.v, x: xs(r.yr + 0.5), y: ys(r.v) }; });
-    var runs = splitRuns(pts, m.sparse);
+    var cut = m.ind && D.indicators.series[m.ind].corte, runs = splitRuns(pts, m.sparse, cut);
 
     var stops = pts.map(function (p) { return [Math.max(0, Math.min(1, (p.x - X0) / plotW)), rampColor(dom[1] === dom[0] ? 1 : (p.v - dom[0]) / (dom[1] - dom[0]))]; });
     out.push('<defs><clipPath id="clipW"><rect x="' + X0 + '" y="' + (CALL_TOP - 2) + '" width="' + plotW + '" height="' + H + '"/></clipPath>' +
@@ -141,6 +141,7 @@
     // gap strips + dotted bridges
     for (var r = 0; r < runs.length - 1; r++) {
       var a = runs[r][runs[r].length - 1], b = runs[r + 1][0], gx0 = xs(a.yr + 1), gx1 = xs(b.yr);
+      if (b.yr === cut) continue;
       if (!m.sparse) out.push('<rect x="' + gx0.toFixed(1) + '" y="' + (WAVE_BOTTOM - 8) + '" width="' + Math.max(0, gx1 - gx0).toFixed(1) + '" height="8" fill="url(#hatch)"/>');
       out.push('<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" stroke="#454E5C" stroke-width="1.8" stroke-dasharray="1 6" stroke-linecap="round"/>');
       if (!m.sparse && gx1 - gx0 > 100) out.push('<text x="' + ((gx0 + gx1) / 2).toFixed(1) + '" y="' + (WAVE_BOTTOM - 38) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + tt(m.group === "debt" ? "noAudit" : "noFig") + '</text>');
@@ -268,7 +269,7 @@
   // ---------- overview navigator ----------
   function drawNav() {
     if (!nav) return;
-    var m = METRICS[state.metric], dom = domain(state.metric), yr0 = yRange(m, dom), yMin = yr0[0], yMax = yr0[1], plotW = W - ML - MR, top = 4, base = 36, h = base - top, out = [], runs = splitRuns(pointsOf(state.metric), m.sparse);
+    var m = METRICS[state.metric], dom = domain(state.metric), yr0 = yRange(m, dom), yMin = yr0[0], yMax = yr0[1], plotW = W - ML - MR, top = 4, base = 36, h = base - top, out = [], runs = splitRuns(pointsOf(state.metric), m.sparse, m.ind && D.indicators.series[m.ind].corte);
     function nx(y) { return ML + (y - AXIS_MIN) / FULLSPAN * plotW; }
     out.push('<rect x="' + ML + '" y="' + top + '" width="' + plotW + '" height="' + (base - top + 12) + '" fill="#FCFBF7"/>');
     runs.forEach(function (run) {
@@ -534,7 +535,7 @@
     requestAnimationFrame(f);
   }
   function frame() { draw(); renderList(); }
-  function fullRender(skipDetail) { W = Math.max(320, wrap.clientWidth - 12); draw(); renderLegend(); renderList(); if (skipDetail !== true) renderDetail(); }
+  function fullRender(skipDetail) { if (!wrap) return; W = Math.max(320, wrap.clientWidth - 12); draw(); renderLegend(); renderList(); if (skipDetail !== true) renderDetail(); }
   function syncControls() {
     document.getElementById("selFrom").value = state.from; document.getElementById("selTo").value = state.to;
     document.getElementById("viewRange").textContent = state.from + " \u2013 " + state.to;

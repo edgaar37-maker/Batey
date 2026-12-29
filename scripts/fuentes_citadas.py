@@ -88,7 +88,7 @@ ENTIDADES = [
 
 # URL → entidad que produce el documento (primera regla que cuadra)
 REGLAS = [
-    (r"docs\.pr\.gov/files/OGP/", "ogp"), (r"docs\.pr\.gov/files/AAFAF/", "aafaf"), (r"docs\.pr\.gov/files/JR/", "jretiro"),
+    (r"congress\.gov/crs", "crs"), (r"docs\.pr\.gov/files/Estado/", "estado"), (r"docs\.pr\.gov/files/OGP/", "ogp"), (r"docs\.pr\.gov/files/AAFAF/", "aafaf"), (r"docs\.pr\.gov/files/JR/", "jretiro"),
     (r"estadisticas\.pr\.gov", "inst"), (r"poderjudicial\.pr", "tsupremo"), (r"everycrsreport\.com", "crs"),
     (r"data\.bls\.gov/timeseries", "bls"), (r"trumanlibrary\.gov", "nara"), (r"energia\.pr\.gov", "nepr"), (r"fred\.stlouisfed\.org", "fred"), (r"data\.worldbank\.org", "bancomundial"), (r"census\.gov", "census"),
     (r"centropr\.hunter\.cuny\.edu", "centropr"), (r"wikipedia\.org", "wikipedia"), (r"topuertorico\.org", "topuertorico"),

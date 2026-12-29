@@ -624,7 +624,7 @@ test.describe("Estructura", () => {
     await page.locator("#orgchart .orgsrc .srci").click();
     const f = fuentes(page);
     await expect(f.locator("#fuT")).toHaveText("Fuentes");
-    await expect(f.locator(".fu-cfl")).toContainText("Organigrama");
+    await expect(f.locator(".fu-cfl")).toContainText("Fuentes de Estructura");
     await expect(f.locator("#fuQh")).toBeVisible();
     await expect(f.locator(".fu-bx.c-gob .fu-row").first()).toBeVisible();
     await f.locator("[data-funode]").click();
@@ -648,6 +648,8 @@ test.describe("Estructura", () => {
     await page.locator("#cuenta [data-uclose]").click();
     await expect(f.locator("#fuT")).toBeVisible();
     await page.goBack();
+    // Al salir, una copia de la ficha se encoge y desaparece (.fx-ghost): queda solo la ficha
+    await expect(page.locator(".fx-ghost")).toHaveCount(0);
     await expect(ficha(page)).toContainText("Thomas Rivera Schatz");
   });
 

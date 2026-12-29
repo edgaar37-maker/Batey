@@ -317,6 +317,8 @@ def main():
     (FUENTES / ".actualizacion" / RESUMEN).write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Medidas {'del Senado' if CAMARA == 'senate' else 'de la Cámara'}: {len(resumen[LEG])} de {len(P[CAMARA])} {LEG}; {len(medidas)} medidas; "
           f"{len(resumen['leidas'])} fichas leídas, {len(resumen['nuevas'])} nuevas, {len(resumen['cambiadas'])} con cambios")
+    # Todos los nombres de evento que usa SUTRA, para revisar etapa() y comision()
+    print("Eventos leídos: " + "; ".join(f"{k} ({n})" for k, n in resumen["eventos"].items()))
     for f in resumen["fallas"][:50]:
         print(f"  · no se pudo leer {f}")
     if len(resumen["fallas"]) > 50:

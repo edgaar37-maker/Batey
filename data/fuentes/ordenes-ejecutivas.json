@@ -1,7 +1,7 @@
 {
  "fuente": "Departamento de Estado de Puerto Rico — Órdenes Ejecutivas",
  "listado": "https://www.estado.pr.gov/ordenes-ejecutivas",
- "consultado": "2026-12-24",
+ "consultado": "2026-12-29",
  "nota": "Listado oficial completo (todas las páginas). El gobernante sale del título de la orden cuando lo nombra; si no, del período en el cargo (data/data.js, governors). Las órdenes anteriores a 1996 están en otra página del Departamento y no se incluyen.",
  "avisos": [
   "OE-2023-028-English: PDF no disponible (la descarga no es un PDF)",
@@ -47,6 +47,22 @@
   "OE-2003-44: el listado enlaza el mismo PDF que otra orden (https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2003/OE-2003-44.pdf)"
  ],
  "ordenes": [
+  {
+   "numero": "OE-2026-063",
+   "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA CREAR EL COMITÉ ASESOR PARA LA COOPERACIÓN Y EL DESARROLLO ECONÓMICO ENTRE PUERTO RICO Y UNA CUBA LIBRE, IMPARTIR DIRECTRICES PARA EL FORTALECIMIENTO DE LOS TRABAJOS DEL INSTITUTO PUERTORRIQUEÑO PARA LA ASISTENCIA MUTUA CON CUBA DEMOCRÁTICA, CREADO AL AMPARO DE LA LEY NÚM. 103-2007, SEGUN ENMENDADA, Y DISPONER LAS MEDIDAS NECESAMAS PARA EL POSICIONAMIENTO ESTRATÉGICO DE PUERTO RICO ANTE LA EVENTUAL APERTURA DEMOCRÁTICA Y ECONÓMICA DE CUBA",
+   "fecha": "2026-12-28",
+   "fecha_listado": "12/28/26",
+   "anio": "2026",
+   "estatus": "active",
+   "estatus_es": "Activa",
+   "gobernante": "gonzalez",
+   "gobernante_segun": "título",
+   "url": "https://docs.pr.gov/files/Estado/OrdenesEjecutivas/2026/OE-2026-063.pdf",
+   "archivo": "OE-2026-063.pdf",
+   "ruta": "ordenes/2026/oe-2026-063.pdf",
+   "sha256": "3273afc3ee1715b630479bf056bcb30cb6a367037be0887b02b84aef499caf1e",
+   "bytes": 5369424
+  },
   {
    "numero": "OE-2026-062",
    "titulo": "ORDEN EJECUTIVA DE LA GOBERNADORA DE PUERTO RICO, HON. JENNIFFER A. GONZÁLEZ COLÓN, PARA ENMENDAR EL BOLETÍN ADMINISTRATIVO NÚM. OE-2026-055, ÚNICAMENTE A LOS EFECTOS DE DECLARAR EL JUEVES, 24 DE DICIEMBRE DE 2026, COMO DÍA FERIADO SIN CARGO A LICENCIA ALGUNA, EN ARMONÍA CON LO DISPUESTO POR EL PRESIDENTE DE LOS ESTADOS UNIDOS DE AMÉRICA MEDIANTE EL EXECUTIVE ORDER NO. 14444",

@@ -112,6 +112,15 @@
    "bytes": 1330108
   },
   {
+   "producto": "cita-16l4frw",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/baf/BlockAssign_ST72_PR.zip",
+   "archivo": "cita-16l4frw-blockassign_st72_pr.zip",
+   "ruta": "citadas/census/cita-16l4frw-blockassign_st72_pr.zip",
+   "sha256": "b6dd1958846afffa6739064853e1a34836eac4d421974a1b39c2162441621d5e",
+   "bytes": 1634501
+  },
+  {
    "producto": "cita-16xfwpv",
    "tipo": "citado",
    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
@@ -157,6 +166,15 @@
    "bytes": 2286774
   },
   {
+   "producto": "cita-4s3ijw",
+   "tipo": "citado",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/baf2020/BlockAssign_ST72_PR.zip",
+   "archivo": "cita-4s3ijw-blockassign_st72_pr.zip",
+   "ruta": "citadas/census/cita-4s3ijw-blockassign_st72_pr.zip",
+   "sha256": "4fab108a2b9d2493c4ae4e92e216204be6287b475572010d8a37607000c171a6",
+   "bytes": 648014
+  },
+  {
    "producto": "cita-f3jxpv",
    "tipo": "citado",
    "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-029.pdf",
@@ -191,6 +209,15 @@
    "ruta": "citadas/census/cita-p1u0ma-nst-est2020-alldata.csv",
    "sha256": "6e1289c0041f42b4238dd4e4fe7975b25816a7a40de9a5b70581821e6659c75c",
    "bytes": 81740
+  },
+  {
+   "producto": "cita-ovp085",
+   "tipo": "citado",
+   "url": "https://www.everycrsreport.com/reports/IN12598.html",
+   "archivo": "cita-ovp085-in12598.html",
+   "ruta": "citadas/crs/cita-ovp085-in12598.html",
+   "sha256": "6cce8d666a812dd14eb15f791ba46a511dc47113c4b149bb44393c56ebfded13",
+   "bytes": 26230
   },
   {
    "producto": "cita-1id1vfl",

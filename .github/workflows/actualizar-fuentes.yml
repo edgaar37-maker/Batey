@@ -50,6 +50,11 @@ name: Actualizar fuentes oficiales
 # reglamentos, informes del Contralor y los calendarios del Senado y la Cámara. Solo busca lo nuevo
 # (sin --turno: no vuelve a bajar lo ya guardado) y se publica sola igual que la de la mañana. Lo lento
 # (medidas, vetos, Junta, Instituto, recetas y perfiles) queda para la mañana.
+# Revisión rápida (aprobada por el dueño el 28 dic. 2026): cada dos horas más o menos, de 8:23 a. m. a 11:23 p. m.
+# (GitHub puede atrasar la hora), corre lo mismo que la liviana menos los reglamentos y el Contralor, que
+# recorren listados enormes y cambian poco. Dura unos 2 minutos. Así una orden ejecutiva o una ley sale pocas
+# horas después de que la publica su fuente oficial. Si una fuente no responde, no avisa por correo: la
+# revisión siguiente lo intenta otra vez, y la de las 5 p. m. o la completa avisan si sigue sin responder.
 # También se puede correr a mano: pestaña Actions → «Actualizar fuentes oficiales» → Run workflow
 # (con «completo», revisa todo de una vez).
 on:
@@ -57,6 +62,8 @@ on:
     - cron: "17 10 * * *"
     # Revisión liviana de la tarde: 5:00 p. m. en Puerto Rico (21:00 UTC; no cambia la hora)
     - cron: "0 21 * * *"
+    # Revisión rápida: 8:23 y 10:23 a. m., 12:23, 2:23, 7:23, 9:23 y 11:23 p. m. en Puerto Rico
+    - cron: "23 1,3,12,14,16,18,23 * * *"
   workflow_dispatch:
     inputs:
       completo:
@@ -69,6 +76,10 @@ on:
         default: ""
       liviana:
         description: "Revisión liviana: solo lo de «Lo más reciente» (leyes, nombramientos, órdenes, reglamentos, Contralor y calendarios)"
+        type: boolean
+        default: false
+      rapida:
+        description: "Revisión rápida: solo leyes, nombramientos, órdenes ejecutivas y calendarios (unos 2 minutos)"
         type: boolean
         default: false
       reintento:
@@ -88,6 +99,7 @@ concurrency:
 
 env:
   RAMA: datos/actualizacion-automatica
+  RAMA_RAPIDA: datos/actualizacion-rapida
   GH_TOKEN: ${{ github.token }}
 
 jobs:
@@ -107,8 +119,14 @@ jobs:
         run: |
           # Número del día en Puerto Rico (UTC−4, sin cambio de hora): decide la parte fija que se revisa hoy
           dia=$(( ($(date -u +%s) - 4*3600) / 86400 ))
-          leyes="--turno $((dia % 7))/7"; ordenes="--turno $((dia % 30))/30"; turno30="--turno $(( $(date -u +%s) / 86400 % 30 ))/30"; completo=""; liviana=""; sinpdf=""
+          leyes="--turno $((dia % 7))/7"; ordenes="--turno $((dia % 30))/30"; turno30="--turno $(( $(date -u +%s) / 86400 % 30 ))/30"; completo=""; liviana=""; rapida=""; sinpdf=""
           if [ "${{ inputs.completo }}" = "true" ]; then leyes="--completo"; ordenes="--completo"; completo=1
+          # Revisión rápida (cada dos horas o a mano): la liviana sin reglamentos ni Contralor
+          elif [ "${{ github.event.schedule }}" = "23 1,3,12,14,16,18,23 * * *" ] || [ "${{ inputs.rapida }}" = "true" ]; then
+            leyes=""; ordenes=""; turno30=""; liviana=1; rapida=1; sinpdf="--sin-pdf"
+            # Rama propia: no pisa una PR de la revisión completa que esté esperando por el dueño
+            echo "RAMA=$RAMA_RAPIDA" >> "$GITHUB_ENV"
+            echo "Revisión rápida: solo lo nuevo de leyes, nombramientos, órdenes y calendarios"
           # Revisión liviana (la de las 5 p. m. o a mano): solo lo nuevo, sin volver a bajar lo guardado ni usar Haiku
           elif [ "${{ github.event.schedule }}" = "0 21 * * *" ] || [ "${{ inputs.liviana }}" = "true" ]; then
             leyes=""; ordenes=""; turno30=""; liviana=1; sinpdf="--sin-pdf"
@@ -120,7 +138,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$dsem" -ge 6 ]; then sinpdf="--sin-pdf"; echo "PDF con Claude: hoy no (fin de semana)"; fi
           {
             echo "leyes=$leyes"; echo "ordenes=$ordenes"; echo "turno30=$turno30"; echo "completo=$completo"
-            echo "liviana=$liviana"; echo "sinpdf=$sinpdf"; echo "estadisticas=--turno $((dia % 7))/7"
+            echo "liviana=$liviana"; echo "rapida=$rapida"; echo "sinpdf=$sinpdf"; echo "estadisticas=--turno $((dia % 7))/7"
           } >> "$GITHUB_OUTPUT"
           echo "Leyes: lo nuevo ${leyes:+y $leyes} · Órdenes: lo nuevo ${ordenes:+y $ordenes}"
           mkdir -p data/fuentes/.actualizacion
@@ -206,11 +224,13 @@ jobs:
           exit $st
 
       - name: "Departamento de Estado: registro de reglamentos (todas las agencias; PDF de los radicados desde 2025)"
+        if: steps.modo.outputs.rapida != '1'
         id: reglamentos
         continue-on-error: true
         run: python3 scripts/estado_reglamentos.py ${{ steps.modo.outputs.turno30 }} 2>&1 | tee data/fuentes/.actualizacion/reglamentos.txt; exit ${PIPESTATUS[0]}
 
       - name: "Oficina del Contralor: informes de auditoría (PDF de los publicados desde 2025)"
+        if: steps.modo.outputs.rapida != '1'
         id: contralor
         continue-on-error: true
         run: python3 scripts/contralor_informes.py ${{ steps.modo.outputs.turno30 }} 2>&1 | tee data/fuentes/.actualizacion/contralor-informes.txt; exit ${PIPESTATUS[0]}
@@ -367,6 +387,11 @@ jobs:
             gh pr edit "$n" --add-assignee "${{ github.repository_owner }}" || true
           fi
           echo "numero=$n" >> "$GITHUB_OUTPUT"
+          # La revisión completa y la liviana leen todo lo de la rápida: una PR suya que siga abierta sobra
+          if [ "$RAMA" != "$RAMA_RAPIDA" ]; then
+            v=$(gh pr list --head "$RAMA_RAPIDA" --state open --json number --jq '.[0].number // empty')
+            [ -z "$v" ] || gh pr close "$v" --comment "Lo de esta PR ya va en la PR #$n." || true
+          fi
 
       - name: Publicar sola la actualización rutinaria
         id: publicar
@@ -376,7 +401,9 @@ jobs:
           if [ -s data/fuentes/.actualizacion/dudas.md ]; then
             echo "Hay dudas: la PR #$n queda abierta para el dueño." | tee -a "$GITHUB_STEP_SUMMARY"
             echo "resultado=dudas" >> "$GITHUB_OUTPUT"
-            gh pr comment "$n" --body "No se publicó sola: hay algo que conviene revisar (ver «Qué revisar»). Al fusionarla, todo lo demás se publica igual." || true
+            # Con varias revisiones al día, el comentario se pone una sola vez por PR
+            ya=$(gh pr view "$n" --json comments --jq '[.comments[] | select(.body | startswith("No se publicó sola"))] | length' || echo 0)
+            [ "${ya:-0}" != "0" ] || gh pr comment "$n" --body "No se publicó sola: hay algo que conviene revisar (ver «Qué revisar»). Al fusionarla, todo lo demás se publica igual." || true
             exit 0
           fi
           # Si main cambió mientras corría la revisión (p. ej., se fusionó otra PR), la propuesta ya no
@@ -392,7 +419,7 @@ jobs:
             else
               echo "main cambió mientras corría la revisión: se relanza sobre el main nuevo." | tee -a "$GITHUB_STEP_SUMMARY"
               echo "resultado=relanzada" >> "$GITHUB_OUTPUT"
-              gh workflow run actualizar-fuentes.yml --ref main -f reintento=true -f liviana=${{ steps.modo.outputs.liviana == '1' }}
+              gh workflow run actualizar-fuentes.yml --ref main -f reintento=true -f liviana=${{ steps.modo.outputs.liviana == '1' }} -f rapida=${{ steps.modo.outputs.rapida == '1' }}
             fi
             exit 0
           fi
@@ -401,8 +428,9 @@ jobs:
             -f commit_title="Datos: actualización de las fuentes oficiales ($(TZ=America/Puerto_Rico date +%Y-%m-%d)) (#$n)"
           echo "Publicada sola: PR #$n." | tee -a "$GITHUB_STEP_SUMMARY"
           echo "resultado=publicada" >> "$GITHUB_OUTPUT"
-          # Una fusión hecha por este flujo no dispara otros flujos: se lanza a mano la copia a R2
-          gh workflow run documentos.yml --ref main
+          # Una fusión hecha por este flujo no dispara otros flujos: se lanza a mano la copia a R2 (la revisión rápida solo
+          # sube lo nuevo; comprobar 1/30 de las copias queda para las otras dos)
+          gh workflow run documentos.yml --ref main -f solo_subir=${{ steps.modo.outputs.rapida == '1' }}
 
       # Reporte diario (pedido por el dueño el 14 dic. 2026): lo que cambió hoy, agrupado por tipo y con
       # enlaces, en un issue asignado al dueño (GitHub lo envía por correo; sin costo ni minutos aparte:
@@ -426,7 +454,7 @@ jobs:
           prefijo="Reporte diario: cambios en las fuentes oficiales"
           ant=$(gh issue list --state all --search "in:title \"$prefijo\"" --json number --jq 'sort_by(.number)|last|.number // empty')
           export ANTERIOR=""
-          if [ -n "$ant" ]; then gh issue view "$ant" --json body --jq .body > /tmp/reporte-anterior.md && export ANTERIOR=/tmp/reporte-anterior.md; fi
+          if [ -n "$ant" ]; then gh issue view "$ant" --json body,comments --jq '.body, .comments[].body' > /tmp/reporte-anterior.md && export ANTERIOR=/tmp/reporte-anterior.md; fi
           hay=$(node scripts/reporte-diario.mjs | sed -n 's/^hay=//p')
           if [ "$hay" != "1" ]; then echo "Sin cambios nuevos: hoy no hay reporte."; exit 0; fi
           cat data/fuentes/.actualizacion/reporte.md >> "$GITHUB_STEP_SUMMARY"
@@ -468,6 +496,7 @@ jobs:
           PRUEBAS: ${{ steps.pruebas.outcome }}
           PR: ${{ steps.pr.outcome }}
           LIVIANA: ${{ steps.modo.outputs.liviana }}
+          RAPIDA: ${{ steps.modo.outputs.rapida }}
           CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           fallas=""
@@ -498,7 +527,7 @@ jobs:
             t2="Revisar: un documento oficial cambió en la fuente"
             m=$(gh issue list --state open --search "in:title \"$t2\"" --json number --jq '.[0].number')
             c2="$(printf "La revisión del $(TZ=America/Puerto_Rico date +%Y-%m-%d) encontró PDF oficiales distintos a la copia guardada. No se reemplazó nada: la copia guardada sigue siendo la que se verificó. Hay que mirar el documento nuevo y decidir.\n\n%s\n\nDetalle: $CORRIDA" "$cambios")"
-            if [ -n "$m" ]; then gh issue comment "$m" --body "$c2"; else gh issue create --title "$t2" --body "$c2"; fi
+            if [ -n "$m" ] && [ -n "$RAPIDA" ]; then echo "Ya avisado en el issue #$m."; elif [ -n "$m" ]; then gh issue comment "$m" --body "$c2"; else gh issue create --title "$t2" --body "$c2"; fi
           fi
           # Datos extraídos pendientes: no se muestran hasta que el dueño los apruebe
           if [ -s data/fuentes/.actualizacion/pendientes.md ]; then
@@ -509,6 +538,12 @@ jobs:
           fi
           titulo="Aviso: la revisión de las fuentes oficiales falló"
           n=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number')
+          # Revisión rápida: si solo falló una fuente, no se avisa (se vuelve a intentar en unas dos horas y
+          # avisan la de las 5 p. m. o la completa). Una falla propia (migración, pruebas, PR) sí se avisa.
+          if [ -n "$fallas" ] && [ -n "$RAPIDA" ] && [ "$GENERAR" != "failure" ] && [ "$PRUEBAS" != "failure" ] && [ "$PR" != "failure" ] && [ "$PUBLICAR" != "failure" ]; then
+            printf "Una fuente no respondió; se intenta otra vez en la próxima revisión:\n$fallas\n" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ -n "$fallas" ]; then
             cuerpo="$(printf "Revisión del $(TZ=America/Puerto_Rico date '+%Y-%m-%d %H:%M') (hora de Puerto Rico):\n$fallas\n\nDetalle: $CORRIDA\n\nSe vuelve a intentar en la próxima revisión. Este aviso se cierra solo cuando todo vuelva a responder.")"
             if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"; else gh issue create --title "$titulo" --body "$cuerpo" --assignee "${{ github.repository_owner }}" || gh issue create --title "$titulo" --body "$cuerpo"; fi

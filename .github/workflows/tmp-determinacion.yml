@@ -1,0 +1,19 @@
+name: TMP determinación 2022
+on:
+  push:
+    branches: [claude/project-thread-wujq1d]
+    paths: [.github/workflows/tmp-determinacion.yml]
+permissions:
+  contents: read
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa >/dev/null
+      - run: |
+          curl -sSL -A "Mozilla/5.0" -o d.pdf https://www.ceepur.org/redistribucionelectoral/docs/Determinacion-Final.pdf
+          ls -l d.pdf; sha256sum d.pdf; pdfinfo d.pdf | grep -E "Pages|Title|Creat"
+          pdftotext -layout d.pdf d.txt; wc d.txt
+          echo "== MAYAGUEZ"; grep -n -i -B3 -A3 "mayag" d.txt | cut -c1-220 | head -300
+          echo "== DISTRITOS"; grep -n -i "distrito representativo" d.txt | cut -c1-200 | head -200

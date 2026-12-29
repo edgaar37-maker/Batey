@@ -56,7 +56,7 @@ num = lambda s: float(s.replace(",", ""))
 
 def de_hoja(producto, zip_, xlsx, hoja, fila, anios=None, dec=1):
     """La primera fila con ese rótulo debajo de la fila de años: un punto por columna."""
-    d, b = informe(producto, zip_); nom, x = dentro(b, xlsx); R = leer_xlsx(x)[hoja]
+    d, b = informe(producto, zip_); nom, x = dentro(b, xlsx); R = next(f for h, f in leer_xlsx(x).items() if h.strip() == hoja)
     cab = next(i for i, r in enumerate(R) if sum(bool(re.fullmatch(r"20\d\d\s*[rp]?", lim(int(c) if isinstance(c, float) and c == int(c) else c))) for c in r) >= 5)
     f = next(r for r in R[cab + 1:] if r and lim(r[0]) == fila)
     out = []
@@ -149,7 +149,7 @@ def desempleo():
         print("BLS", i, len(M), "años;", sum("M13" in m for m in M.values()), "con promedio", r.get("message"))
     return [out[a] for a in sorted(out)]
 
-X25, X20 = r"\.xlsx$", r"\.xlsx$"
+X25 = X20 = r"\.xlsx$"
 def ape(hoja, fila, **k): return une(de_hoja(APE, r"/2020\.zip$", X20, hoja, fila, anios=range(2011, 2016), **k), de_hoja(APE, r"/2025\.zip$", X25, hoja, fila, **k))
 
 S = {

@@ -105,7 +105,12 @@ export async function abrir(page, hash = "") {
   await expect(page.locator("#elec")).not.toBeEmpty();
 }
 
-// Ficha a pantalla completa abierta (senador, representante, gobernante, comisionado, repertorio)
+// Ficha a pantalla completa abierta (senador, representante, gobernante, comisionado)
 export function ficha(page) {
   return page.locator(".sen:not([hidden])");
+}
+
+// Página «Fuentes» (el librito de arriba): va en el cuerpo de la app, no encima
+export function fuentes(page) {
+  return page.locator("#fuentes:not([hidden])");
 }

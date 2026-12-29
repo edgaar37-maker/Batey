@@ -1915,8 +1915,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/crs/cita-1z122q7-in11858",
-   "formato": "html",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "html"
   },
   {
    "id": "cita-ha5lib",
@@ -1929,8 +1928,20 @@
     "estructura/organigrama"
    ],
    "ruta": "citadas/crs/cita-ha5lib-r49489",
-   "formato": "html",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "html"
+  },
+  {
+   "id": "cita-1pxpl9j",
+   "url": "https://crsreports.congress.gov/product/pdf/R/R40555",
+   "url_citada": "https://crsreports.congress.gov/product/pdf/R/R40555",
+   "titulo": "Servicio de Investigación del Congreso (CRS): informe R40555, «Delegates to the U.S. Congress: History and Current Status»",
+   "entidad": "crs",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/comisionados"
+   ],
+   "ruta": "citadas/crs/cita-1pxpl9j-r40555",
+   "formato": "html"
   },
   {
    "id": "cita-1id1vfl",
@@ -2018,6 +2029,17 @@
    ]
   },
   {
+   "id": "cita-1mgvojq",
+   "url": "https://www.estado.pr.gov/ordenes-ejecutivas",
+   "url_citada": "https://www.estado.pr.gov/ordenes-ejecutivas",
+   "titulo": "Departamento de Estado: registro de órdenes ejecutivas",
+   "entidad": "estado",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes"
+   ]
+  },
+  {
    "id": "cita-13vhp0e",
    "url": "https://www.pfei.pr.gov/sobre-el-fei",
    "url_citada": "https://www.pfei.pr.gov/sobre-el-fei",
@@ -2050,8 +2072,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-1awr0i3",
@@ -2241,8 +2262,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-19x7nev",
@@ -2255,8 +2275,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 403: Forbidden"
+   "formato": "pdf"
   },
   {
    "id": "cita-14gd759",
@@ -2672,8 +2691,7 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/ogp/cita-wqk3pw-const.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ord07p",
@@ -2686,8 +2704,7 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-j2ok5e",
@@ -2700,8 +2717,7 @@
     "gobierno/alcaldias"
    ],
    "ruta": "citadas/ogp/cita-j2ok5e-107-2020.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2714,8 +2730,7 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1phbviq",
@@ -2728,8 +2743,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/ogp/cita-1phbviq-58-2020.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: <urlopen error [Errno 111] Connection refused>"
+   "formato": "pdf"
   },
   {
    "id": "cita-1ijk8e7",
@@ -35495,9 +35509,9 @@
    ]
   },
   {
-   "id": "cita-19a7lpv",
-   "url": "https://sutra.oslpr.org/medidas/163292",
-   "url_citada": "https://sutra.oslpr.org/medidas/163292",
+   "id": "cita-1yfg987",
+   "url": "https://sutra.oslpr.org/medidas/158117",
+   "url_citada": "https://sutra.oslpr.org/medidas/158117",
    "titulo": "Ficha de la medida en SUTRA: P. del S. 701",
    "entidad": "osl",
    "tipo": "Página web",
@@ -35506,10 +35520,10 @@
    ]
   },
   {
-   "id": "cita-1yfg987",
-   "url": "https://sutra.oslpr.org/medidas/158117",
-   "url_citada": "https://sutra.oslpr.org/medidas/158117",
-   "titulo": "Ficha de la medida en SUTRA: P. del S. 701",
+   "id": "cita-19a7lpv",
+   "url": "https://sutra.oslpr.org/medidas/163292",
+   "url_citada": "https://sutra.oslpr.org/medidas/163292",
+   "titulo": "Ficha de la medida en SUTRA: P. del S. 701 (ficha 163292)",
    "entidad": "osl",
    "tipo": "Página web",
    "lugares": [
@@ -72281,8 +72295,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-10b8nt1",
@@ -72295,8 +72308,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-1vtbrjj",
@@ -72309,8 +72321,7 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
-   "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-29: HTTP Error 404: Not Found"
+   "formato": "pdf"
   },
   {
    "id": "cita-10tcdol",

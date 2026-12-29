@@ -94,7 +94,7 @@ ENTIDADES = [
 
 # URL → entidad que produce el documento (primera regla que cuadra)
 REGLAS = [
-    (r"congress\.gov/crs", "crs"), (r"docs\.pr\.gov/files/Estado/", "estado"), (r"docs\.pr\.gov/files/OGP/", "ogp"), (r"docs\.pr\.gov/files/AAFAF/", "aafaf"), (r"docs\.pr\.gov/files/JR/", "jretiro"),
+    (r"congress\.gov/crs|crsreports\.congress\.gov", "crs"), (r"docs\.pr\.gov/files/Estado/", "estado"), (r"docs\.pr\.gov/files/OGP/", "ogp"), (r"docs\.pr\.gov/files/AAFAF/", "aafaf"), (r"docs\.pr\.gov/files/JR/", "jretiro"),
     (r"estadisticas\.pr\.gov", "inst"), (r"poderjudicial\.pr", "tsupremo"), (r"everycrsreport\.com", "crs"),
     (r"data\.bls\.gov/timeseries", "bls"), (r"trumanlibrary\.gov", "nara"), (r"energia\.pr\.gov", "nepr"), (r"fred\.stlouisfed\.org", "fred"), (r"data\.worldbank\.org", "bancomundial"), (r"census\.gov", "census"),
     (r"centropr\.hunter\.cuny\.edu", "centropr"), (r"wikipedia\.org", "wikipedia"), (r"topuertorico\.org", "topuertorico"),
@@ -165,7 +165,7 @@ def juntar(D):
         for l in lugares: walk(o, l)
     for k, lugares in SECCIONES.items(): walk_all(D.get(k), lugares)
     # Fuentes de las reglas electorales (alcaldías y escaños), en data.js bajo rulesSources
-    for sub, lugares in (("munis", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"]), ("regs", SECCIONES["regulations"]), ("audits", SECCIONES["audits"]), ("jsf", SECCIONES["jsf"]), ("junta", SECCIONES["jsf"]), ("econ", SECCIONES["indicators"]), ("gov", SECCIONES["governors"]), ("rc", SECCIONES["commissioners"]), ("laws", SECCIONES["houseBills"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
+    for sub, lugares in (("munis", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"]), ("regs", SECCIONES["regulations"]), ("audits", SECCIONES["audits"]), ("jsf", SECCIONES["jsf"]), ("junta", SECCIONES["jsf"]), ("econ", SECCIONES["indicators"]), ("gov", SECCIONES["governors"]), ("rc", SECCIONES["commissioners"]), ("laws", SECCIONES["houseBills"]), ("orders", SECCIONES["governors"][:1]), ("rcvote", SECCIONES["commissioners"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
     # Enlaces sin título propio: perfiles y contactos oficiales, actas de votación, biografías
     for key, M in (D.get("members") or {}).items():
         cuerpo = "senador" if key.startswith("senate") else "representante"

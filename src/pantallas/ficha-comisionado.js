@@ -34,7 +34,7 @@
     var FEM = { "gonzalez-colon": true };
     // Sin medidas en Congress.gov (su registro de autores empieza en 1973); los dos primeros, tampoco con perfil
     var OLD = { F000087: true, P000405: true, C000775: true };
-    var CRS = "https://crsreports.congress.gov/product/pdf/R/R40555";
+    var CRS = D.rulesSources.rcvote[0].u;
     var PAGE = 25, el = null, S = null, lb = null, fileP = null;
     // ov = la ficha encima de la página; IN = la misma ficha dentro de la pestaña Comisionado residente (pedido del dueño,
     // 25 dic. 2026: todo a la vista sin entrar a la ficha). Mientras la de encima está abierta, la de la pestaña espera en IN.
@@ -72,7 +72,7 @@
       var ct = r.contacto;
       if (ct && !r.end) s += office("dc", ct.dc, ct.d) + office("pr", ct.pr, ct.d);
       s += '</dl>';
-      s += '<div class="rc-vote"><b>' + esc(tt("rcVoteH")) + '.</b> ' + esc(tt("rcVote")) + ' <a href="' + CRS + '" target="_blank" rel="noopener">' + esc(tt("rcVoteSrc")) + ' &#8599;</a></div>';
+      s += '<div class="rc-vote"><b>' + esc(tt("rcVoteH")) + '.</b> ' + esc(tt("rcVote")) + ' ' + fuA(CRS, esc(tt("rcVoteSrc"))) + '</div>';
       s += '<p class="hxact"><a class="btn sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(tt(/bioguide/.test(r.url) ? "rcProfB" : "rcProf")) + ' &#8599;</a>' + (r.web && !r.end ? '<a class="btn sm" href="' + esc(r.web) + '" target="_blank" rel="noopener">' + esc(tt("rcWeb")) + ' &#8599;</a>' : '') + '</p>';
       return s + '</section>';
     }

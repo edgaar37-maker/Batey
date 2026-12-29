@@ -1,7 +1,7 @@
 // Abre cada pantalla principal y comprueba que se ve lo esencial y que no hay
 // errores de JavaScript. No compara píxeles: el objetivo es saber si algo se rompió
 // al reorganizar el código, no vigilar el diseño.
-import { test, expect, abrir, ficha } from "./ayuda.mjs";
+import { test, expect, abrir, ficha, fuentes } from "./ayuda.mjs";
 
 test.describe("Pestañas", () => {
   test("Gobierno", async ({ page, errores }) => {
@@ -575,8 +575,12 @@ test.describe("Estructura", () => {
     expect(libro.x + libro.width).toBeLessThanOrEqual(cuenta.x + 1);
     expect(lupa.x + lupa.width).toBeLessThanOrEqual(libro.x + 1);
     await page.locator("#fuTop").click();
-    const f = ficha(page), atras = f.locator("[data-fux]");
+    const f = fuentes(page), atras = f.locator("[data-fux]");
     await expect(f.locator("#fuT")).toHaveText("Fuentes");
+    // Es una página, no una ventana: la barra de abajo y los dos símbolos siguen ahí (pedido del dueño, 29 dic. 2026)
+    await expect(page.locator(".tabbar")).toBeInViewport();
+    await expect(page.locator("#acctBtn")).toBeVisible();
+    await expect(page.locator("[role=dialog]:visible")).toHaveCount(0);
     await expect(f.locator('[data-fugr="leg"]')).toHaveAttribute("aria-expanded", "true");
     // Cada rama lleva el color de su franja en Estructura (pedido del dueño, 29 dic. 2026)
     for (const [r, c] of [["leg", "rgb(225, 174, 170)"], ["exe", "rgb(183, 221, 232)"], ["jud", "rgb(217, 179, 255)"]]) await expect(f.locator(`[data-fugr="${r}"]`)).toHaveCSS("background-color", c);
@@ -600,7 +604,7 @@ test.describe("Estructura", () => {
 
   test("Fuentes: buscador y filtro por tema", async ({ page, errores }) => {
     await abrir(page, "#estructura/fuentes");
-    const f = ficha(page);
+    const f = fuentes(page);
     await f.locator("#fuTs").selectOption("reglas");
     await expect(f.locator('[data-fuag="contr"]')).toBeVisible();
     await expect(f.locator('[data-fuag="sen"]')).toHaveCount(0);
@@ -612,6 +616,39 @@ test.describe("Estructura", () => {
     await f.locator("#fuQh").fill("departamento de salud");
     await f.locator('.fu-left [data-fuag="salud"]').first().click();
     await expect(f.locator(".fu-agt")).toHaveText("Departamento de Salud");
+  });
+
+  // Todas las fuentes en el mismo lugar (pedido del dueño, 29 dic. 2026): un ⓘ abre la página «Fuentes», no otra ventana
+  test("Fuentes: un ⓘ abre la misma página, filtrada, y las pestañas de abajo salen de ella", async ({ page, errores }) => {
+    await abrir(page, "#estructura");
+    await page.locator("#orgchart .orgsrc .srci").click();
+    const f = fuentes(page);
+    await expect(f.locator("#fuT")).toHaveText("Fuentes");
+    await expect(f.locator(".fu-cfl")).toContainText("Organigrama");
+    await expect(f.locator("#fuQh")).toBeVisible();
+    await expect(f.locator(".fu-bx.c-gob .fu-row").first()).toBeVisible();
+    await f.locator("[data-funode]").click();
+    await expect(f.locator(".fu-cfl")).toHaveCount(0);
+    await expect(f.locator('[data-fugr="exe"]')).toBeVisible();
+    await page.locator('.tabbar [data-tab="econ"]').click();
+    await expect(f).toHaveCount(0);
+    await expect(page.locator("#economia")).toBeVisible();
+    await expect(page).toHaveURL(/#economia$/);
+  });
+
+  test("Fuentes: desde la ficha de un senador se vuelve a la misma ficha, y Cuenta regresa a Fuentes", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/senado/2025/thomas-rivera-schatz");
+    await expect(ficha(page)).toContainText("Thomas Rivera Schatz");
+    await ficha(page).locator("[data-fubox], [data-fuo]").first().click();
+    const f = fuentes(page);
+    await expect(f.locator("#fuT")).toBeVisible();
+    await expect(ficha(page)).toBeHidden();
+    await page.locator("#acctBtn").click();
+    await expect(f).toHaveCount(0);
+    await page.locator("#cuenta [data-uclose]").click();
+    await expect(f.locator("#fuT")).toBeVisible();
+    await page.goBack();
+    await expect(ficha(page)).toContainText("Thomas Rivera Schatz");
   });
 
   test("Organigrama: lista y diagrama", async ({ page, errores }) => {
@@ -746,10 +783,10 @@ test.describe("Estructura", () => {
   test("ⓘ del organigrama: resalta el organigrama oficial en el repertorio", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.locator("#orgchart .orgsrc .srci").click();
-    const fila = ficha(page).locator('.fu-row[data-fuo="cita-1qrgk44"]');
+    const fila = fuentes(page).locator('.fu-row[data-fuo="cita-1qrgk44"]');
     await expect(fila).toHaveClass(/fu-hl/);
     await expect(fila).toBeInViewport();
-    await expect(ficha(page).locator(".fu-hl")).toHaveCount(1);
+    await expect(fuentes(page).locator(".fu-hl")).toHaveCount(1);
     // Es breve: se quita solo
     await expect(fila).not.toHaveClass(/fu-hl/, { timeout: 5000 });
   });
@@ -762,8 +799,8 @@ test.describe("Estructura", () => {
       a.dataset.fuo = "cita-1qrgk44"; a.dataset.fuu = window.PR_DATA.org.pdf; document.body.appendChild(a);
     });
     await page.locator("#prueba-fu").click();
-    await expect(ficha(page).locator("#fuT")).toContainText("Estructura del Gobierno");
-    await expect(ficha(page).locator(".fu-files > li").first()).toHaveClass(/fu-hl/);
+    await expect(fuentes(page).locator("#fuT")).toContainText("Estructura del Gobierno");
+    await expect(fuentes(page).locator(".fu-files > li").first()).toHaveClass(/fu-hl/);
   });
 
   test("ⓘ de un informe en la ficha de la entidad: resalta su archivo más reciente", async ({ page, errores }) => {
@@ -773,7 +810,7 @@ test.describe("Estructura", () => {
     await page.locator('button.olgh[data-olgt="dep"]').click();
     await page.locator('[data-olo="salud"]').first().click();
     await page.locator("#osheet .fu-li .srci").first().click();
-    await expect(ficha(page).locator('.fu-files > li[data-fui="0"]')).toHaveClass(/fu-hl/);
+    await expect(fuentes(page).locator('.fu-files > li[data-fui="0"]')).toHaveClass(/fu-hl/);
   });
 });
 

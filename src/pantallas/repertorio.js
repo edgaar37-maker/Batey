@@ -60,14 +60,14 @@
       fuDb_auditorias: "Comptroller reports", fuDbA_auditorias: "Office of the Comptroller",
       "fuDb_jsf-biblioteca": "Document library", "fuDb_jsf-presupuesto": "Budget changes", "fuDb_jsf-contratos": "Reviewed contracts", "fuDb_jsf-leyes": "New law reviews",
       fuDbA_jsf: "Financial Oversight Board" });
-    Object.assign(UI.es, { fuHome: "Fuentes", fuQA: "Buscar en todas las fuentes", fuPick: "Escoja una entidad para ver lo que produce.", fuEnt1: "1 entidad", fuEnt: "{n} entidades", fuAlpha: "Ver las {n}, en orden alfabético", fuAgOpen: "Ver en Estructura",
+    Object.assign(UI.es, { fuHome: "Fuentes", fuAllSrc: "Ver todas las fuentes", fuQA: "Buscar en todas las fuentes", fuPick: "Escoja una entidad para ver lo que produce.", fuEnt1: "1 entidad", fuEnt: "{n} entidades", fuAlpha: "Ver las {n}, en orden alfabético", fuAgOpen: "Ver en Estructura",
       fuG_leg: "Rama Legislativa", fuG_exe: "Rama Ejecutiva", fuG_jud: "Rama Judicial", fuG_jsf: "Junta de Supervisión Fiscal", fuG_fed: "Gobierno federal", fuG_mun: "Municipios", fuG_otras: "Prensa y otras", fuG_sin: "Sin entidad identificada",
       fuTl: "Tema", fuT_all: "Todas", fuT_leyes: "Leyes", fuT_votos: "Votos", fuT_ordenes: "Órdenes y nombramientos", fuT_reglas: "Reglamentos y auditorías", fuT_func: "Funcionarios y elecciones", fuT_crono: "Cronología", fuT_mas: "Más temas", fuTon: "Tema: {t}", fuToff: "Ver todas",
       "fuT_Economía y Finanzas": "Economía", fuT_Salud: "Salud",
       fuS_ok: "Al día", fuS_late: "Atrasados", fuS_arch: "Archivo", fuS_col: "Documentos", fuS_med: "Medidas: su página en SUTRA", fuS_cit: "Citadas en la app",
       fuU_src: "{n} fuentes", fuU_src1: "1 fuente", fuU_doc: "{n} documentos", fuU_doc1: "1 documento", fuU_leyes: "{n} leyes", fuU_med: "{n} medidas", fuU_votos: "{n} votaciones finales", fuU_ord: "{n} órdenes ejecutivas", fuU_nom: "{n} documentos de nombramientos", fuU_veto: "{n} vetos", fuU_reg: "{n} reglamentos", fuU_aud: "{n} informes de auditoría",
       fuDocs: "Documentos", fuNewest: "Más reciente", fuAdded: "Último archivo añadido", fuAbout: "Sobre este informe", fuSrchEnt: "Entidades", fuSrchLoad: "Buscando en leyes, órdenes, reglamentos e informes…", fuSrchFail: "Algunas listas no respondieron; los resultados pueden estar incompletos.", fuSrch50: "Se muestran 50 de {n}. Añada otra palabra para acercarse.", fuLaw1: "Ley {n}", fuRegN: "Reglamento {n}", fuNoDoc: "El documento no se pudo abrir." });
-    Object.assign(UI.en, { fuHome: "Sources", fuQA: "Search all sources", fuPick: "Pick an entity to see what it produces.", fuEnt1: "1 entity", fuEnt: "{n} entities", fuAlpha: "Show all {n}, in alphabetical order", fuAgOpen: "See in Structure",
+    Object.assign(UI.en, { fuHome: "Sources", fuAllSrc: "See all sources", fuQA: "Search all sources", fuPick: "Pick an entity to see what it produces.", fuEnt1: "1 entity", fuEnt: "{n} entities", fuAlpha: "Show all {n}, in alphabetical order", fuAgOpen: "See in Structure",
       fuG_leg: "Legislative Branch", fuG_exe: "Executive Branch", fuG_jud: "Judicial Branch", fuG_jsf: "Financial Oversight Board", fuG_fed: "Federal government", fuG_mun: "Municipalities", fuG_otras: "Press and others", fuG_sin: "No entity identified",
       fuTl: "Topic", fuT_all: "All", fuT_leyes: "Laws", fuT_votos: "Votes", fuT_ordenes: "Orders and appointments", fuT_reglas: "Regulations and audits", fuT_func: "Officials and elections", fuT_crono: "Timeline", fuT_mas: "More topics", fuTon: "Topic: {t}", fuToff: "Show all",
       "fuT_Economía y Finanzas": "Economy", fuT_Salud: "Health", "fuT_Violencia y Justicia": "Violence and Justice", "fuT_Demografía y Población": "Demographics", "fuT_Educación": "Education", "fuT_Ambiente y Energía": "Environment and Energy", fuT_Trabajo: "Labor", fuT_Otros: "Other", "fuT_Transportación": "Transportation", "fuT_Protección Social": "Social Protection", "fuT_Turismo y Cultura": "Tourism and Culture", "fuT_Tecnología y Telecomunicaciones": "Technology and Telecom", fuT_Agricultura: "Agriculture", "fuT_Vivienda y Construcción": "Housing and Construction", "fuT_Geografía": "Geography",
@@ -235,40 +235,7 @@
     // Las fichas del organigrama se dibujan en varios lugares (lista, diagrama por ramas, hoja de cada entidad)
     new MutationObserver(function () { if (document.querySelector(".ofu[data-fu]:not([data-done])")) fill(); if (document.querySelector(".olb[data-olo]:not([data-fud]), .odmain[data-olo]:not([data-fud])")) listDots(); }).observe(document.body, { childList: true, subtree: true });
 
-    // ---------- Caja de fuentes y ficha de cada producto (pantalla propia) ----------
-    function groupOf(p) {
-      if (!p.ag) return { k: "~sin", t: tt("fuNoAg"), z: 9 };
-      var a = p.ag, z = a.kind === "pr" ? (a.org_node ? 0 : 1) : a.kind === "privado" ? 2 : a.kind === "municipal" ? 3 : a.kind === "federal" ? 4 :
-        a.kind === "internacional" || a.kind === "academico" ? 5 : a.kind === "medio" ? 6 : 7;
-      return { k: a.id, t: a.name, z: z };
-    }
-    function boxList() {
-      var q = fold(S.q || ""), L = R.list.filter(function (p) {
-        if (S.node && !(p.ag && p.ag.org_node === S.node)) return false;
-        if (S.f === "now" && p.placement !== "structure") return false;
-        if (S.f === "arch" && p.placement !== "archive") return false;
-        if (S.f === "cita" && p.origin !== "citada") return false;
-        if (S.cita && !citaHit(p)) return false;
-        return !q || fold(p.title + " " + (p.ag ? p.ag.name : "") + " " + (p.agency_listed || "") + " " + (p.category || "")).indexOf(q) >= 0;
-      });
-      if (!L.length) return '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
-      var G = {}, order = [];
-      L.forEach(function (p) { var g = groupOf(p); if (!G[g.k]) { G[g.k] = { g: g, l: [] }; order.push(g.k); } G[g.k].l.push(p); });
-      order.sort(function (a, b) { var x = G[a].g.z - G[b].g.z; return x || G[a].g.t.localeCompare(G[b].g.t, "es"); });
-      var head = { 0: "fuPR", 1: "fuPR", 2: "fuPriv", 3: "fuMun", 4: "fuFed", 5: "fuIntl", 6: "fuMedia", 7: "fuOther" }, last = null, open = !!q || !!S.node || order.length <= 3;
-      return order.map(function (k) {
-        var g = G[k], s = "", z = g.g.z;
-        if (z !== 9 && head[z] !== last) { last = head[z]; s += '<h4 class="fu-gh">' + esc(tt(last)) + '</h4>'; }
-        g.l.sort(sortP);
-        var shown = g.l.slice(0, S.more[k] || PAGE);
-        s += '<details class="fu-g"' + (open ? ' open' : '') + '><summary><b>' + esc(g.g.t) + '</b> <span>' + N(g.l.length) + '</span></summary>' + (k === "~sin" ? '<p class="note">' + esc(tt("fuNoAgNote")) + '</p>' : '') +
-          '<ul class="fu-l">' + shown.map(function (p) {
-            return '<li><button type="button" class="fu-row" data-fuo="' + esc(p.id) + '">' + dot(p.st.c) + '<span class="fu-t">' + esc(p.title) + '</span><small>' + esc(lineTxt(p)) + (p.category ? ' · ' + esc(p.category) : '') + '</small>' +
-              (p.prop ? '<small class="fu-by">' + esc(tt("fuProp", { a: p.prop.name })) + '</small>' : '') + '</button></li>';
-          }).join("") + '</ul>' + (g.l.length > shown.length ? '<button type="button" class="btn sm" data-fumore="' + esc(k) + '">' + esc(tt("fuMore", { n: N(g.l.length - shown.length) })) + '</button>' : '') + '</details>';
-        return s;
-      }).join("");
-    }
+    // ---------- La página «Fuentes» y la ficha de cada producto ----------
     function N(n) { return n.toLocaleString("es-PR"); }
     // ---------- Pantalla «Fuentes» (escogida por el dueño el 29 dic. 2026): quién produjo la fuente → informe → documento ----------
     // Las entidades van por rama, como la Lista de Estructura; arriba, un buscador de todo y filtros por tema.
@@ -302,7 +269,9 @@
     }
     function dbTema(k) { return k === "reglamentos" || k === "auditorias" ? "reglas" : k === "jsf-leyes" ? "leyes" : "Economía y Finanzas"; }
     function temaTxt(t) { return UI[lang]["fuT_" + t] ? tt("fuT_" + t) : t; }
-    function inTema(p) { return H.tema === "all" || temas(p).indexOf(H.tema) >= 0; }
+    // Lo que pide un ⓘ (?cita=) o una entidad del organigrama (?entidad=) se ve en la misma lista, filtrada (pedido del dueño, 29 dic. 2026)
+    function filtered() { return !!(S && (S.cita || S.node) && !S.ag); }
+    function inTema(p) { return (H.tema === "all" || temas(p).indexOf(H.tema) >= 0) && (!filtered() || (S.node ? !!p.ag && p.ag.org_node === S.node : citaHit(p))); }
     function agName(id) { return id === "sin" ? tt("fuG_sin") : id === "jsf" ? tt("fuG_jsf") : R && R.A[id] ? R.A[id].name : tt("fuBack"); }
     function n1(k, n) { return tt(n === 1 && UI[lang][k + "1"] ? k + "1" : k, { n: N(n) }); }
     function agList(id) { return R.list.filter(function (p) { return (p.agency_id || "sin") === id && inTema(p); }); }
@@ -324,7 +293,7 @@
       var E = {}, G = {};
       function ent(id) { return E[id] = E[id] || { id: id, a: R.A[id] || null, l: [], db: [] }; }
       R.list.forEach(function (p) { if (inTema(p)) ent(p.agency_id || "sin").l.push(p); });
-      DBS.forEach(function (k) { if (H.tema === "all" || dbTema(k) === H.tema) ent(dbEnt(k)).db.push(k); });
+      if (!filtered()) DBS.forEach(function (k) { if (H.tema === "all" || dbTema(k) === H.tema) ent(dbEnt(k)).db.push(k); });
       Object.keys(E).forEach(function (id) { var e = E[id], g = id === "jsf" ? "jsf" : branch(e.a); e.r = resumen(e); (G[g] = G[g] || []).push(e); });
       return G;
     }
@@ -336,6 +305,16 @@
       return '<div class="fu-tree">' + K.map(function (g) {
         var L = G[g], name = tt("fuG_" + g);
         // La Junta y lo que no tiene entidad no se despliegan: abren su lista
+        if (filtered()) {
+          var hd = '<div class="fu-gr"><b>' + esc(name) + '</b><small>' + esc(n1("fuU_src", L.reduce(function (n, e) { return n + e.l.length; }, 0))) + '</small></div>';
+          var bd = L.slice().sort(function (a, b) { return b.l.length - a.l.length || agName(a.id).localeCompare(agName(b.id), "es"); }).map(function (e) {
+            // Las fuentes pedidas por su nombre (las que se resaltan) van primero
+            var ids = citaToks().concat(S.hl && S.hl.ids || []), hot = function (p) { return ids.indexOf(p.id) >= 0 ? 0 : 1; }, l = e.l.slice().sort(function (a, b) { return hot(a) - hot(b) || sortP(a, b); }), nh = l.filter(function (p) { return !hot(p); }).length, key = "c/" + e.id, m = Math.max(H.more[key] || SECN, nh);
+            if (l.length === m + 1) m++;
+            return '<li>' + (g === "jsf" || g === "sin" ? '' : '<button type="button" class="fu-en" data-fuag="' + esc(e.id) + '"><b>' + esc(agName(e.id)) + '</b><i aria-hidden="true">&rsaquo;</i></button>') + '<div class="fu-sc fu-ci"><ul class="fu-l">' + l.slice(0, m).map(prow).join("") + '</ul>' + moreHtml(key, l.length, Math.min(m, l.length), PAGE) + '</div></li>';
+          }).join("");
+          return '<div class="fu-bx ' + (GC[g] || "fu-bn") + '">' + hd + '<ul class="fu-es">' + bd + '</ul></div>';
+        }
         if (g === "jsf" || g === "sin") return '<button type="button" class="fu-gr" data-fuag="' + g + '"' + (S.ag === g ? ' aria-current="true"' : '') + '><i aria-hidden="true">&rsaquo;</i><b>' + esc(name) + '</b><small>' + esc(L[0].r.t.split(" · ")[0]) + '</small></button>';
         var on = H.open[g] || K.length === 1, s = '<button type="button" class="fu-gr" data-fugr="' + g + '" aria-expanded="' + !!on + '"><i aria-hidden="true">&rsaquo;</i><b>' + esc(name) + '</b><small>' + esc(n1("fuEnt", L.length)) + '</small></button>';
         var bx = function (h) { return GC[g] ? '<div class="fu-bx ' + GC[g] + '">' + h + '</div>' : h; };
@@ -413,7 +392,7 @@
     }
     function typed(v) {
       H.q = v; clearTimeout(QT);
-      if (S.ag) { S.ag = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} var r0 = el.querySelector(".fu-duo"); if (r0) r0.classList.remove("ag"); }
+      if (S.ag || S.cita || S.node) { S.ag = S.cita = S.node = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} var r0 = el.querySelector(".fu-duo"); if (r0) r0.classList.remove("ag", "ct"); var fb = el.querySelector(".fu-cfl"); if (fb) fb.remove(); }
       var q = v.trim(); if (q !== QS.q) { QS = { q: null, L: {}, err: false, busy: q.replace(/\s/g, "").length >= 3 ? 1 : 0 }; QT = setTimeout(function () { run(q); if (S) paintL(); }, 350); }
       paintL();
     }
@@ -448,7 +427,7 @@
       else if (QS.err) s += '<p class="note" role="status">' + esc(tt("fuSrchFail")) + '</p>';
       return s || '<p class="note">' + esc(tt("fuNoHits")) + '</p>';
     }
-    function searching() { return !S.ag && !!H.q.trim(); }
+    function searching() { return !S.ag && !filtered() && !!H.q.trim(); }
     function chipsHtml() {
       var rest = {}; R.list.forEach(function (p) { temas(p).forEach(function (t) { if (TOP.indexOf(t) < 0) rest[t] = 1; }); });
       var more = Object.keys(rest).sort(function (a, b) { return temaTxt(a).localeCompare(temaTxt(b), lang); }), inMore = more.indexOf(H.tema) >= 0;
@@ -456,13 +435,13 @@
         '<select id="fuTs" class="chip" aria-label="' + esc(tt("fuT_mas")) + '"' + (inMore ? ' data-on' : '') + '><option value="">' + esc(tt("fuT_mas")) + '</option>' + more.map(function (t) { return '<option value="' + esc(t) + '"' + (t === H.tema ? ' selected' : '') + '>' + esc(temaTxt(t)) + '</option>'; }).join("") + '</select>';
     }
     function homeHtml() {
-      if (!BNP && window.BateySupabase && BateySupabase.basesN) BNP = BateySupabase.basesN().then(function (r) { BASES = r; if (Object.keys(r).length < DBS.length) BNP = null; if (S && el && !S.id && !S.db && !S.cita && !S.node && Object.keys(r).length) { paintL(); paintA(); } }, function () { BNP = null; });
+      if (!BNP && window.BateySupabase && BateySupabase.basesN) BNP = BateySupabase.basesN().then(function (r) { BASES = r; if (Object.keys(r).length < DBS.length) BNP = null; if (S && el && !S.id && !S.db && !filtered() && Object.keys(r).length) { paintL(); paintA(); } }, function () { BNP = null; });
       if (!QS.q && H.q.trim() && !QS.busy) run(H.q.trim());
-      return '<h2 id="fuT">' + esc(tt("fuHome")) + '</h2><div class="fu-duo' + (S.ag ? ' ag' : searching() ? ' q' : '') + '"><div class="fu-topb"><input class="search" type="search" id="fuQh" autocomplete="off" placeholder="' + esc(tt("fuQA")) + '" aria-label="' + esc(tt("fuQA")) + '" value="' + esc(S.ag ? "" : H.q) + '">' +
-        '<div class="fu-chips" id="fuTc" role="group" aria-label="' + esc(tt("fuTl")) + '">' + chipsHtml() + '</div></div>' +
+      return '<h2 id="fuT">' + esc(tt("fuHome")) + '</h2><div class="fu-duo' + (S.ag ? ' ag' : filtered() ? ' q ct' : searching() ? ' q' : '') + '"><div class="fu-topb"><input class="search" type="search" id="fuQh" autocomplete="off" placeholder="' + esc(tt("fuQA")) + '" aria-label="' + esc(tt("fuQA")) + '" value="' + esc(S.ag || filtered() ? "" : H.q) + '">' +
+        '<div class="fu-chips" id="fuTc" role="group" aria-label="' + esc(tt("fuTl")) + '">' + chipsHtml() + '</div>' + (filtered() ? '<p class="fu-cfl"><span>' + esc(S.node ? oname(orgNodes()[S.node] || {}) : citaTitle()) + '</span><button type="button" class="btn sm" data-funode>' + esc(tt("fuAllSrc")) + '</button></p>' : '') + '</div>' +
         '<div class="fu-left" id="fuL2" aria-live="polite">' + (searching() ? searchHtml() : treeHtml()) + '</div><div class="fu-right" id="fuA">' + (S.ag ? agHtml() : '<p class="note">' + esc(tt("fuPick")) + '</p>') + '</div></div>';
     }
-    function paintL() { var l = el.querySelector("#fuL2"); if (!l) return; l.innerHTML = searching() ? searchHtml() : treeHtml(); el.querySelector(".fu-duo").classList.toggle("q", searching()); }
+    function paintL() { var l = el.querySelector("#fuL2"); if (!l) return; l.innerHTML = searching() ? searchHtml() : treeHtml(); el.querySelector(".fu-duo").classList.toggle("q", searching() || filtered()); }
     function paintA() { var a = el.querySelector("#fuA"); if (a && S.ag) a.innerHTML = agHtml(); }
     function setTema(t) { H.tema = t || "all"; if (H.tema !== "all") H.open = GR.reduce(function (o, g) { o[g] = 1; return o; }, {}); else H.open = { leg: 1 }; H.all = {}; var c = el.querySelector("#fuTc"); if (c) c.innerHTML = chipsHtml(); paintL(); paintA(); }
     function hitOpen(x) {
@@ -475,7 +454,7 @@
       var b;
       if ((b = t.closest("[data-fudb]"))) { var k = b.dataset.fudb; if (DBS.indexOf(k) >= 0) go(function () { S.db = k; S.id = null; }); return true; }
       if ((b = t.closest("[data-fubox]"))) { open(null, null, false, null, b.dataset.fucita || null); return true; }
-      if ((b = t.closest("[data-fuag]"))) { var id = b.dataset.fuag; var sy = b.closest(".fu-tree") && matchMedia("(min-width: 960px)").matches ? el.querySelector(".sen-b").scrollTop : 0; if (S.ag !== id) { go(function () { S.ag = id; }); el.querySelector(".sen-b").scrollTop = sy; } return true; }
+      if ((b = t.closest("[data-fuag]"))) { var id = b.dataset.fuag; var sy = b.closest(".fu-tree") && matchMedia("(min-width: 960px)").matches ? window.scrollY : 0; if (S.ag !== id) { go(function () { S.ag = id; S.cita = S.node = null; }); window.scrollTo(0, sy); } return true; }
       if ((b = t.closest("[data-fugr]"))) { H.open[b.dataset.fugr] = !H.open[b.dataset.fugr]; paintL(); var n = el.querySelector('[data-fugr="' + b.dataset.fugr + '"]'); if (n) n.focus({ preventScroll: true }); return true; }
       if ((b = t.closest("[data-fuall]"))) { H.all[b.dataset.fuall] = 1; paintL(); return true; }
       if ((b = t.closest("[data-futm]"))) { setTema(b.dataset.futm); return true; }
@@ -487,15 +466,6 @@
       if ((b = t.closest("[data-fuhit]"))) { hitOpen(HITS[+b.dataset.fuhit]); return true; }
       return false;
     }
-    function boxHtml() {
-      var nd = S.node && orgNodes()[S.node];
-      return '<section class="sen-sec"><h2 id="fuT">' + esc(S.cita ? citaTitle() : tt("fuTitle")) + (nd ? ' · ' + esc(oname(nd)) : '') + '</h2><p class="note">' + esc(tt("fuBoxIntro")) + '</p>' +
-        '<div class="sen-f"><input class="search" type="search" id="fuQ" placeholder="' + esc(tt("fuQ")) + '" aria-label="' + esc(tt("fuQ")) + '" value="' + esc(S.q || "") + '"></div>' +
-        '<div class="fu-chips" role="group">' + [["all", "fuAll"], ["now", "fuNow"], ["arch", "fuArch"], ["cita", "fuCited"]].map(function (c) { return '<button type="button" class="chip" data-fuf="' + c[0] + '" aria-pressed="' + (S.f === c[0]) + '">' + esc(tt(c[1])) + '</button>'; }).join("") +
-        (nd || S.cita ? '<button type="button" class="chip" data-funode="" aria-pressed="false">' + esc(tt("fuAllAg")) + '</button>' : '') + '</div>' +
-        '<details class="fu-rule"><summary>' + esc(tt("fuRule")) + '</summary><p class="note">' + esc(tt("fuRuleTxt")) + '</p></details>' +
-        '<div id="fuL">' + boxList() + '</div></section>';
-    }
     function srcLine(s) { return s ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + ' &#8599;</a>' + (s.accessed_on ? ' <small>(' + esc(fmtDate(s.accessed_on)) + ')</small>' : '') : ''; }
     function filesHtml(p) {
       if (!p.filesOk) return '<p class="note">' + esc(tt(p.filesErr ? "fuFilesFail" : "fuFilesLoading")) + '</p>';
@@ -504,7 +474,7 @@
       // ZIP: su contenido sale del índice data/fuentes/zip/<producto>.json (se pide una vez)
       if (p.zidx === undefined && p.files.some(function (f) { return /\.zip$/i.test(f.storage_path || ""); })) {
         p.zidx = null;
-        ZIPV.idx(p.id).then(function (j) { p.zidx = j || false; if (!j || !S || S.id !== p.id) return; var sb0 = el.querySelector(".sen-b"), y = sb0 ? sb0.scrollTop : 0; render(); var sb1 = el.querySelector(".sen-b"); if (sb1) sb1.scrollTop = y; });
+        ZIPV.idx(p.id).then(function (j) { p.zidx = j || false; if (!j || !S || S.id !== p.id) return; var y = window.scrollY; render(); window.scrollTo(0, y); });
       }
       return '<ul class="fu-files">' + p.files.slice(0, lim).map(function (f, i) {
         var u = fileUrl(f), pdf = u && /\.pdf$/i.test(f.storage_path);
@@ -586,9 +556,9 @@
       var fp = R && S.id && R.P[S.id];
       if (fp && !fp.filesOk && !fp.filesP) fp.filesP = BateySupabase.repFiles(fp.id).then(function (f) { fp.files = ordFiles(f); fp.filesOk = true; if (S && S.id === fp.id) render(); }, function () { fp.filesP = null; fp.filesErr = true; if (S && S.id === fp.id) render(); });
       dbPark();
-      var body = S.db ? dbHtml(S.db) : !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>' + (S.url ? '<p class="docb"><a class="btn sm" href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '')) : S.node || S.cita ? boxHtml() : homeHtml();
-      var hs = history.state, wide = !S.db && !S.id && !S.node && !S.cita;
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-fux>&larr; <span>' + esc(hs && hs.fu && hs.b || tt("fuBack")) + '</span></button></header><div class="sen-b"><div class="sen-in' + (wide ? ' fu-wide' : '') + '">' + body + '</div></div>';
+      var body = S.db ? dbHtml(S.db) : !R ? '<p class="note">' + esc(S.err ? tt("fuFail") : tt("fuLoading")) + '</p>' : S.id ? (R.P[S.id] ? fichaHtml(R.P[S.id]) : '<p class="note">' + esc(tt("fuNotFound")) + '</p>' + (S.url ? '<p class="docb"><a class="btn sm" href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(tt("fuOrig")) + ' &#8599;</a></p>' : '')) : homeHtml();
+      var hs = history.state, wide = !S.db && !S.id;
+      el.innerHTML = '<header class="fu-h"><button type="button" class="btn sm" data-fux>&larr; <span>' + esc(hs && hs.fu && hs.b || tt("fuBack")) + '</span></button></header><div class="sen-in' + (wide ? ' fu-wide' : '') + '">' + body + '</div>';
       if (S.db) dbMount();
       if (S.hl) { var my = S; setTimeout(function () { if (S === my) hlRun(); }, 30); }
     }
@@ -601,7 +571,7 @@
       if (!R) return null;
       if (!S.id) {
         var ids = (S.hl.ids || []).concat(citaToks().filter(function (c) { return R.P[c]; }));
-        return ids.length ? [].filter.call(el.querySelectorAll("#fuL .fu-row[data-fuo]"), function (b) { return ids.indexOf(b.dataset.fuo) >= 0; }) : [];
+        return ids.length ? [].filter.call(el.querySelectorAll("#fuL2 .fu-row[data-fuo]"), function (b) { return ids.indexOf(b.dataset.fuo) >= 0; }) : [];
       }
       var p = R.P[S.id]; if (!p) return [];
       if (!p.filesOk && !p.filesErr) return null;
@@ -630,20 +600,19 @@
       setTimeout(function () { T.forEach(function (t) { t.classList.remove("fu-hl"); }); if (S === my && Date.now() >= my.hlUntil) my.hl = null; }, left);
     }
     // Dentro de la pantalla: cada paso guarda en el historial el nombre del anterior (lo dice el botón de volver) y su lugar
-    function lbl() { return S.id || S.db || S.cita || S.node ? tt("fuBack") : S.ag ? agName(S.ag) : tt("fuHome"); }
+    function lbl() { return S.id || S.db ? tt("fuBack") : S.ag ? agName(S.ag) : tt("fuHome"); }
     function push(b) { try { history.pushState(b ? { fu: 1, b: b } : { fu: 1 }, "", hashOf()); } catch (x) {} }
-    function keepY() { var sb = el && el.querySelector(".sen-b"); if (S && sb) Y[hashOf()] = sb.scrollTop; }
-    function go(fn) { keepY(); var b = lbl(); fn(); S.hl = null; push(b); render(); var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0; }
+    function keepY() { if (S) Y[hashOf()] = window.scrollY; }
+    function go(fn) { keepY(); var b = lbl(); fn(); S.hl = null; push(b); render(); window.scrollTo(0, 0); }
     function hashOf() { if (S.db) return "#estructura/fuentes/bd/" + S.db; if (S.ag && !S.id) return "#estructura/fuentes/entidad/" + S.ag; return "#estructura/fuentes" + (S.id ? "/" + encodeURIComponent(S.id) : "") + (!S.id && S.node ? "?entidad=" + encodeURIComponent(S.node) : !S.id && S.cita ? "?cita=" + encodeURIComponent(S.cita) : ""); }
     function ensureEl() {
       if (el) return;
-      el = document.createElement("div"); el.className = "sen fu"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "fuT"); el.hidden = true;
-      document.body.appendChild(el);
+      el = document.getElementById("fuentes");
       el.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null; if (!t) return;
         if (t.closest("[data-fux]")) { close(true); return; }
         // Una entidad en una base de datos (data-regorg) abre su ficha en Estructura (REGL la abre; aquí se cierra el repertorio)
-        if (t.closest("[data-regorg]")) { close(false); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} return; }
+        if (t.closest("[data-regorg]")) { quit(); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} return; }
         if (homeClick(t)) return;
         var dv = t.closest("[data-fudv]"), fp = S && S.id && R && R.P[S.id];
         if (dv && fp && fp.files) { viewFile(fp, fp.files[+dv.dataset.fudv]); return; }
@@ -653,42 +622,54 @@
           if (zm) ZIPV.open({ url: fileUrl(zf), sha: zf.sha256, name: zm.n, h: zm.h, z: zm, title: fp.title, original: zf.original_url, zipFile: zf.file_name || zf.storage_path.split("/").pop() });
           return;
         }
-        if (t.closest("[data-fufm]") && fp) { var sb0 = el.querySelector(".sen-b"), y = sb0 ? sb0.scrollTop : 0; fp.fshow = (fp.fshow || 50) + 50; render(); var sb1 = el.querySelector(".sen-b"); if (sb1) sb1.scrollTop = y; return; }
+        if (t.closest("[data-fufm]") && fp) { var y = window.scrollY; fp.fshow = (fp.fshow || 50) + 50; render(); window.scrollTo(0, y); return; }
         var o = t.closest("[data-fuo]"); if (o) { open(o.dataset.fuo, null, false); return; }
-        var f = t.closest("[data-fuf]"); if (f) { S.f = f.dataset.fuf; S.more = {}; el.querySelectorAll("[data-fuf]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.fuf === S.f)); }); var l = el.querySelector("#fuL"); if (l) l.innerHTML = boxList(); return; }
-        if (t.closest("[data-funode]")) { S.node = null; S.cita = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} render(); return; }
-        var m = t.closest("[data-fumore]"); if (m) { S.more[m.dataset.fumore] = (S.more[m.dataset.fumore] || PAGE) + PAGE; var l2 = el.querySelector("#fuL"); if (l2) l2.innerHTML = boxList(); return; }
-        var g = t.closest("[data-fuorg]"); if (g) { var id = g.dataset.fuorg; close(false); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} if (typeof openSheet === "function") openSheet(id); }
+        if (t.closest("[data-funode]")) { S.node = null; S.cita = null; S.hl = null; try { history.replaceState(history.state, "", hashOf()); } catch (x) {} render(); return; }
+        var g = t.closest("[data-fuorg]"); if (g) { var id = g.dataset.fuorg; quit(); setTab("eco"); try { history.replaceState(null, "", "#estructura"); } catch (x) {} if (typeof openSheet === "function") openSheet(id); }
       });
-      el.addEventListener("input", function (e) { if (e.target.id === "fuQh") { typed(e.target.value); return; } if (e.target.id === "fuQ") { S.q = e.target.value; S.more = {}; var l = el.querySelector("#fuL"); if (l) l.innerHTML = boxList(); } });
+      el.addEventListener("input", function (e) { if (e.target.id === "fuQh") { typed(e.target.value); return; } });
       el.addEventListener("change", function (e) { if (e.target.id === "fuTs") setTema(e.target.value); });
-      el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
     }
-    // id = producto (o null para la caja); node = filtra la caja por entidad; cite = {p, t, f} desde una gráfica
+    // Fuentes es una página, no una ventana (pedido del dueño, 29 dic. 2026): va en el cuerpo de la app, con la barra de abajo.
+    // Lo que estaba abierto (pestaña, ficha, hoja de una entidad) queda escondido (html.fu-on en repertorio.css) y vuelve igual al salir.
+    var PY = 0;
+    function mark() { Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (!S && b.dataset.tab === document.body.getAttribute("data-tab")) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); var k = document.getElementById("fuTop"); if (S) k.setAttribute("aria-current", "page"); else k.removeAttribute("aria-current"); }
+    function enter() { PY = window.scrollY; el.hidden = false; document.documentElement.classList.add("fu-on"); mark(); }
+    function leave() { el.hidden = true; document.documentElement.classList.remove("fu-on"); mark(); var y = PY; window.scrollTo(0, y); setTimeout(function () { if (!S) window.scrollTo(0, y); }, 0); }
+    // Escoger una pestaña de abajo o la cuenta desde Fuentes: se cierra y también lo que quedó escondido debajo
+    function quit(keep) {
+      if (!S) return;
+      var h = location.hash; PY = 0; close(false);
+      if (typeof closeSheet === "function") closeSheet(true);
+      try { history.replaceState(null, "", "#"); } catch (x) {}
+      SEN.fromHash(); GOVF.fromHash(); RCF.fromHash(); ALCF.fromHash(); JFIC.fromHash();
+      // «Volver» en Cuenta regresa a Fuentes
+      if (keep) { try { history.replaceState(null, "", h); } catch (x) {} }
+    }
+    document.addEventListener("click", function (e) { if (S && e.target.closest && e.target.closest(".tabbar [data-tab], #acctBtn")) quit(!!e.target.closest("#acctBtn")); }, true);
+    // id = producto (o null para la página completa); node = filtra la caja por entidad; cite = {p, t, f} desde una gráfica
     // hl = {ids: [...]} o {url}: lo que se resalta al llegar (ver hlRun)
     function open(id, node, fromHash, cite, cita, hl, db, ag) {
       ensureEl();
       var prev = S, b = null;
       if (prev && !fromHash) { keepY(); b = lbl(); }
-      S = { ag: ag || null, db: db || null, id: id || null, node: node || null, cita: cita || null, f: node ? "arch" : "all", q: "", more: {}, cite: cite || null, err: false, hl: hl || (cite || (cita && !id) ? {} : null), url: hl && hl.url || null };
+      S = { ag: ag || null, db: db || null, id: id || null, node: node || null, cita: cita || null, cite: cite || null, err: false, hl: hl || (cite || (cita && !id) ? {} : null), url: hl && hl.url || null };
       if (!fromHash) push(b);
-      el.hidden = false; document.documentElement.classList.add("sen-lock");
+      if (!prev) enter();
       render();
       var my = S;
       var y = fromHash && prev ? Y[hashOf()] || 0 : 0;
-      load().then(function () { if (S === my) { render(); if (y) el.querySelector(".sen-b").scrollTop = y; } }, function () { if (S === my) { my.err = true; render(); } });
-      var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = y;
+      load().then(function () { if (S === my) { render(); if (y) window.scrollTo(0, y); } }, function () { if (S === my) { my.err = true; render(); } });
+      window.scrollTo(0, y);
       var bk = el.querySelector("[data-fux]"); if (bk && !prev) bk.focus({ preventScroll: true });
-      if (!prev) FX.open(el);
       return true;
     }
     function close(user) {
       if (!el || el.hidden) return;
       // Un paso atrás dentro de la misma pantalla
       if (user && history.state && history.state.fu && history.state.b) { history.back(); return; }
-      FX.close(el); H = newH(); Y = {};
-      dbPark(); el.hidden = true; el.innerHTML = ""; S = null;
-      if (!document.querySelector(".sen:not(.fu):not([hidden])")) document.documentElement.classList.remove("sen-lock");
+      H = newH(); Y = {};
+      dbPark(); el.innerHTML = ""; S = null; leave();
       if (!user || !/^#estructura\/fuentes/.test(location.hash)) return;
       if (history.state && history.state.fu) { history.back(); return; }
       try { history.replaceState(null, "", "#estructura"); } catch (x) {}
@@ -704,13 +685,14 @@
       if (!S || S.db || S.ag || S.id !== id || S.node !== (Q.entidad || null) || S.cita !== (Q.cita || null)) open(id, Q.entidad || null, true, cite, Q.cita || null);
       return true;
     }
-    window.addEventListener("hashchange", fromHash);
+    window.addEventListener("hashchange", function () { fromHash(); setTimeout(function () { if (S) mark(); }, 0); });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(function () { Object.keys(JDB).forEach(function (k) { JDB[k].api.relabel(); }); render(); topBtn(); document.querySelectorAll(".ofu[data-done]").forEach(function (e) { if (R) e.innerHTML = panelHtml(e.dataset.fu); }); }, 0); });
     // Desde la ficha de una entidad (o cualquier enlace «Fuente» de una gráfica: data-fuo="<producto>")
     document.addEventListener("click", function (e) {
       if (!e.target.closest || (el && el.contains(e.target))) return;
       var v = e.target.closest("[data-fuv]"); if (v) { e.preventDefault(); e.stopPropagation(); view(v.dataset.fuv, v); return; }
       var o = e.target.closest("[data-fuo]"), b = e.target.closest("[data-fubox]");
+      if (b && b.id === "fuTop" && S && !S.id && !S.db && !S.ag && !filtered()) { e.preventDefault(); e.stopPropagation(); window.scrollTo(0, 0); return; }
       if (o) { e.preventDefault(); e.stopPropagation(); open(o.dataset.fuo, null, false, o.dataset.fup || o.dataset.fut || o.dataset.fuf ? { p: o.dataset.fup, t: o.dataset.fut, f: o.dataset.fuf } : null, null, { url: o.dataset.fuu || null }); }
       else if (b) { e.preventDefault(); e.stopPropagation(); open(null, b.dataset.fubox || null, false, null, b.dataset.fucita || null, b.dataset.fucita ? { ids: (b.dataset.fuhl || "").split(",").filter(Boolean) } : null); }
     }, true);

@@ -166,10 +166,10 @@
       S.eo.forEach(function (x) { var k = x.status || "none"; c[k] = (c[k] || 0) + 1; });
       var keys = ST.filter(function (k) { return c[k]; });
       // En la pestaña Gobernación (pedido del dueño, 25 dic. 2026) no van el título ni el párrafo de la fuente: la fuente queda en el ⓘ del total
-      var sum = tt("gfEOSum", { n: N(S.eo.length), a: fmtDate(d[0]), b: fmtDate(d[d.length - 1]) }), EOU = "https://www.estado.pr.gov/ordenes-ejecutivas", ei = citaId(EOU);
+      var sum = tt("gfEOSum", { n: N(S.eo.length), a: fmtDate(d[0]), b: fmtDate(d[d.length - 1]) }), EOU = D.rulesSources.orders[0].u, ei = citaId(EOU);
       var s = '<div class="sen-vw"><aside class="sen-sum"><p class="sen-big"><b>' + N(S.eo.length) + '</b> ' + esc(tt("gfEOH").toLowerCase()) + (inl() ? ' ' + srcIa('data-fubox="" data-fucita="' + ei + '" data-fuhl="' + ei + '" data-fuu="' + esc(EOU) + '"', sum.replace(/<\/?b>/g, "")) : '') + '</p>';
       s += '<ul class="sen-lg gf-st" aria-label="' + esc(tt("gfStatus")) + '">' + keys.map(function (k) { return '<li><button type="button" data-gfst="' + k + '" aria-pressed="' + (S.st === k) + '"><i class="vsw gfst-' + k + '"></i><span>' + esc(tt("eo_" + k)) + '</span><b>' + N(c[k]) + '</b></button></li>'; }).join("") + '</ul>';
-      if (!inl()) s += '<p class="note">' + tt("gfEOSum", { n: N(S.eo.length), a: esc(fmtDate(d[0])), b: esc(fmtDate(d[d.length - 1])) }) + ' <a href="' + EOU + '" target="_blank" rel="noopener">' + esc(tt("govEOSrc")) + ' &#8599;</a></p>';
+      if (!inl()) s += '<p class="note">' + tt("gfEOSum", { n: N(S.eo.length), a: esc(fmtDate(d[0])), b: esc(fmtDate(d[d.length - 1])) }) + ' ' + fuA(EOU, esc(tt("govEOSrc"))) + '</p>';
       s += jumpHtml() + '</aside><div class="sen-main"><div class="sen-f"><input class="search" type="search" id="gfEOQ" placeholder="' + esc(tt("gfEOQ")) + '" aria-label="' + esc(tt("gfEOQ")) + '" value="' + esc(S.eq) + '"></div>';
       return s + '<div id="gfEOL" class="sen-sec">' + eoList() + '</div></div></div>';
     }

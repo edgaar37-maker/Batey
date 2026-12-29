@@ -2032,6 +2032,19 @@
    "formato": "html"
   },
   {
+   "id": "cita-1pxpl9j",
+   "url": "https://crsreports.congress.gov/product/pdf/R/R40555",
+   "url_citada": "https://crsreports.congress.gov/product/pdf/R/R40555",
+   "titulo": "Servicio de Investigación del Congreso (CRS): informe R40555, «Delegates to the U.S. Congress: History and Current Status»",
+   "entidad": "crs",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/comisionados"
+   ],
+   "ruta": "citadas/crs/cita-1pxpl9j-r40555",
+   "formato": "html"
+  },
+  {
    "id": "cita-1id1vfl",
    "url": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE Situation Update_8_CLEAN.pdf",
    "url_citada": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE%20Situation%20Update_8_CLEAN.pdf",
@@ -2125,6 +2138,17 @@
    "tipo": "Página web",
    "lugares": [
     "gobierno/reglamentos"
+   ]
+  },
+  {
+   "id": "cita-1mgvojq",
+   "url": "https://www.estado.pr.gov/ordenes-ejecutivas",
+   "url_citada": "https://www.estado.pr.gov/ordenes-ejecutivas",
+   "titulo": "Departamento de Estado: registro de órdenes ejecutivas",
+   "entidad": "estado",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/gobernantes"
    ]
   },
   {

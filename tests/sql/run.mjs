@@ -965,7 +965,8 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
   // + la ficha de cada medida de la Cámara y de cada nombramiento en SUTRA (3 dic. 2026), y el Registro de Reglamentos del Departamento de Estado (4 dic. 2026)
   // + las fuentes de las funciones del gobernante y del comisionado residente (10 dic. 2026)
   // + quién nombró a cada miembro de la Junta de Supervisión Fiscal (29 dic. 2026) y los distritos del Censo
-  eq(r, { n: 6483, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
+  // + el registro de órdenes ejecutivas del Departamento de Estado y el informe R40555 del CRS (29 dic. 2026)
+  eq(r, { n: 6485, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   eq(c, { n: 57, mal: 0 }, "copias de documentos citados");

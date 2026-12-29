@@ -186,7 +186,7 @@
       var f = from; from = null;
       if (!f) { setTab("gov"); return; }
       setTab(f.tab);
-      if (f.hash) { try { history.replaceState(null, "", f.hash); } catch (x) {} }
+      if (f.hash) { try { history.replaceState(null, "", f.hash); } catch (x) {} FUE.fromHash(); }
       window.scrollTo(0, f.y); btn.focus({ preventScroll: true });
     }
     box.addEventListener("click", function (e) {

@@ -378,16 +378,16 @@
   function hbAuthors(v) { return v.au ? v.au.join(", ") : tt(v.org === "adm" ? "hbAdm" : "hbSen"); }
   function hbBar(v, named) {
     var t = v.t; if (!t) return '<span class="vtc"><span>' + esc(tt("hbNoCount")) + '</span></span>';
-    var k = ["y", "n", "ab"].filter(function (q) { return t[q]; });
+    var k = ["y", "n", "a", "ab"].filter(function (q) { return t[q]; });
     return '<span class="vtbar">' + k.map(function (q) { return '<i class="vt-' + (q === "ab" ? "x" : q) + '" style="flex:' + t[q] + '"></i>'; }).join("") + '</span><span class="vtc">' + k.map(function (q) { return vgKey(q, t[q], !!(named && named[q] && named[q].length), tt(q === "ab" ? "hbc_ab" : "vt_" + q)); }).join("") + (t.n == null ? '<span>' + esc(tt("hbNoN")) + '</span>' : '') + '</span>';
   }
   function hbDetail(i) {
-    var v = D.houseBills.list[i], es = lang === "es", M = D.members["house-" + ELEC.term], grp = { y: [], n: [], ab: [] };
+    var v = D.houseBills.list[i], es = lang === "es", M = D.members["house-" + ELEC.term], grp = { y: [], n: [], a: [], ab: [] };
     var s = '<button type="button" class="lnk hxback" data-hxvoff>&larr; ' + esc(tt("vtOff")) + '</button><p class="eyebrow">' + esc(tt("hbEyebrow")) + '</p><h4 class="hxname">' + esc(v.m) + '</h4><p class="hxlead">' + esc(es ? v.es : v.en) + '</p><dl class="hxdl"><dt>' + esc(tt("hbDate")) + '</dt><dd>' + esc(fmtDate(v.d)) + '</dd><dt>' + esc(tt("vtStatus")) + '</dt><dd>' + esc(es ? v.st_es : v.st_en) + '</dd>' + (v.au ? '' : '<dt>' + esc(tt("hbAu")) + '</dt><dd>' + esc(hbAuthors(v)) + '</dd>') + '</dl>';
     if (v.au) s += '<h4>' + esc(tt("hbAu")) + '</h4><ul class="hxlist">' + v.au.map(function (n) { var m = M.members.filter(function (x) { return x.name === n; })[0]; return m ? '<li><button type="button" data-hxk="' + hxItemIndex(m) + '"><i class="sw" style="background:' + pcol(m.party) + '"></i><span>' + esc(m.party) + '</span><b>' + esc(m.name) + '</b></button></li>' : ''; }).join("") + '</ul>';
-    if (v.nv) M.members.forEach(function (m) { var k = v.nv[m.name]; if (k) grp[k].push(m); });
+    if (v.nv) M.members.forEach(function (m) { var k = v.nv[m.name]; if (grp[k]) grp[k].push(m); });
     s += '<h4>' + esc(tt("hbRes")) + '</h4>' + hbBar(v, v.nv ? grp : null);
-    if (v.nv) { s += '<h4>' + esc(tt("hbNamed")) + '</h4><div class="vgrps">'; ["y", "n", "ab"].forEach(function (k) { if (grp[k].length) s += vgList(k, tt(k === "ab" ? "hbc_ab" : "hbc_" + k), grp[k]); }); s += '</div>'; }
+    if (v.nv) { s += '<h4>' + esc(tt("hbNamed")) + '</h4><div class="vgrps">'; ["y", "n", "a", "ab"].forEach(function (k) { if (grp[k].length) s += vgList(k, tt(k === "ab" ? "hbc_ab" : "hbc_" + k), grp[k]); }); s += '</div>'; }
     if (v.note_es) s += '<p class="note">' + esc(es ? v.note_es : v.note_en) + '</p>';
     s += '<p class="orgsrc">' + fuBtn(fuIds(v.src, "u"), v.src.length) + '</p>';
     s += docsHtml(v);

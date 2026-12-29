@@ -26,7 +26,7 @@
 
   var SEAT = { district: "d", at_large: "al", added: "al" };
   var SEN_VOTE = { yes: "y", no: "n", abstain: "a" };
-  var HOUSE_VOTE = { yes: "y", no: "n", absent: "ab" };
+  var HOUSE_VOTE = { yes: "y", no: "n", abstain: "a", absent: "ab" };
 
   // Integrantes: la base de datos manda en nombre, partido, escaño y cargo;
   // de data.js se conservan solo los extras de presentación (enlace al perfil,
@@ -68,7 +68,7 @@
     (D.houseBills && D.houseBills.term === "2025" ? D.houseBills.list : []).forEach(function (v) {
       var c = by["house|" + v.m + "|" + v.d]; if (!c) return;
       if (c.yes_count == null && c.no_count == null && c.absent_count == null) v.t = null;
-      else { var t = {}; if (c.yes_count != null) t.y = c.yes_count; if (c.no_count != null) t.n = c.no_count; if (c.absent_count != null) t.ab = c.absent_count; v.t = t; }
+      else { var t = {}; if (c.yes_count != null) t.y = c.yes_count; if (c.no_count != null) t.n = c.no_count; if (c.abstain_count != null) t.a = c.abstain_count; if (c.absent_count != null) t.ab = c.absent_count; v.t = t; }
       var nv = {}, any = false;
       c.roll_call_votes.forEach(function (x) { if (HOUSE_VOTE[x.value]) { nv[x.people.full_name] = HOUSE_VOTE[x.value]; any = true; } });
       if (any) v.nv = nv; else delete v.nv;
@@ -111,7 +111,7 @@
     var enCodes = "&measures.code=in.(" + codes.map(function (c) { return '"' + c.replace(/"/g, "") + '"'; }).map(encodeURIComponent).join(",") + ")";
     return Promise.all([
       get("memberships?select=body,party_code,seat_type,district,people(full_name),leadership_roles(title_es,title_en)&term_id=eq." + t + "&ends_on=is.null&order=id", fetchImpl, ctl && ctl.signal),
-      get("roll_calls?select=chamber,voted_on,yes_count,no_count,absent_count,measures!inner(code),roll_call_votes(value,people(full_name))" + enCodes + "&order=id", fetchImpl, ctl && ctl.signal),
+      get("roll_calls?select=chamber,voted_on,yes_count,no_count,abstain_count,absent_count,measures!inner(code),roll_call_votes(value,people(full_name))" + enCodes + "&order=id", fetchImpl, ctl && ctl.signal),
       // Documentos oficiales: si esta consulta falla, el resto sigue funcionando
       get("measure_documents?select=doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,measures!inner(code),sources(url)" + enCodes + "&order=event_on,id", fetchImpl, ctl && ctl.signal)
         .catch(function () { return []; })

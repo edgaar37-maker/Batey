@@ -18,6 +18,31 @@ R2 = "https://pub-54c6b93b7d4340bf9b06094a3c9b8c01.r2.dev"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; investigacion-civica)"}
 
 
+# Votación que el lector no completa (una fila con el nombre partido por el OCR): leída a ojo en el PDF
+# oficial. Aquí van solo los votos que no son «a favor» y quien aún no era representante ese día;
+# se acepta únicamente si la suma es igual al total oficial.
+REVISADAS = {
+    "medidas/154292/20250407-pc0420-votacion.pdf": {
+        "no": ["Gabriel Rodríguez Aguiló"],
+        "absent": ["José F. Aponte Hernández", "Wanda del Valle Correa", "Ángel A. Fourquet Cordero", "Roberto Rivera Ruiz de Porras", "José \"Conny\" Varela"],
+        "fuera": ["Roberto J. López Román"],
+    },
+}
+
+
+def revisada(d, r, padron):
+    x = REVISADAS[d["ruta"]]
+    faltan = [n for v in x.values() for n in v if n not in padron]
+    if faltan:
+        raise SystemExit("Nombre fuera del padrón: " + ", ".join(faltan))
+    votos = {n: next((k for k in ("no", "absent") if n in x[k]), "yes") for n in padron if n not in x["fuera"]}
+    suma = [sum(v == k for v in votos.values()) for k in ("yes", "no", "abstain", "absent")]
+    if suma != list(r["totales"]):
+        raise SystemExit(f"{d['ruta']}: la lectura a mano ({suma}) no cuadra con el total oficial ({r['totales']})")
+    r.pop("sin_identificar", None)
+    r.update(votos=votos, estado="revisado", nota="Lista leída a ojo en el PDF escaneado; cuadra con el total oficial.")
+
+
 def bajar(d):
     for url in (R2 + "/" + urllib.parse.quote(d["ruta"]), urllib.parse.quote(d["url"], safe=":/?=&%")):
         try:
@@ -58,6 +83,8 @@ def main():
     out = []
     for d in docs:
         r = X.procesar(d, pad)
+        if d["ruta"] in REVISADAS and r["estado"] == "sin_votos":
+            revisada(d, r, pad["house"])
         out.append({"medida": d["medida"], "evento": d["evento"], "url": d["url"], "sha256": d["sha256"], **r})
         print(d["medida"], d["fecha"], r["estado"], r["totales"], r["nota"] or "")
     json.dump({"generado_con": "scripts/votos_medidas.py", "votaciones": out}, open(root / "data/fuentes/votos-medidas-2025.json", "w"), ensure_ascii=False, indent=1)

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Municipios de cada distrito senatorial y representativo en cuatrienios pasados, según el Censo federal.
 
-El Censo publica los límites que le certificó el Estado en cada redistribución: archivo de 2000 (elecciones de
-1992 a 2000), de 2010 (2004 y 2008), de 2020 (2012, 2016 y 2020) y de 2024 (el actual, solo para comprobar el método
+El Censo publica los límites que le certificó el Estado en cada redistribución: archivo de 2010 (2004 y 2008), de 2020 (2012, 2016 y 2020) y de 2024 (el actual, solo para comprobar el método
 contra data/data.js). Se cruza cada distrito con cada municipio y se guarda qué parte del municipio ocupa; en 2010 y
 2020 se comprueba además con la lista oficial de bloques (Block Assignment Files). Escribe
 data/fuentes/distritos-censo.json. Corre en distritos-censo.yml (la nube no alcanza www2.census.gov; GitHub sí).
@@ -14,7 +13,6 @@ from shapely.geometry import shape
 B = "https://www2.census.gov/geo/"
 T = B + "tiger/"
 PLANES = {
-    "2000": {"sldl": T + "TIGER2010/SLDL/2000/tl_2010_72_sldl00.zip", "sldu": T + "TIGER2010/SLDU/2000/tl_2010_72_sldu00.zip", "county": T + "TIGER2010/COUNTY/2000/tl_2010_72_county00.zip"},
     "2010": {"sldl": T + "TIGER2010/SLDL/2010/tl_2010_72_sldl10.zip", "sldu": T + "TIGER2010/SLDU/2010/tl_2010_72_sldu10.zip", "county": T + "TIGER2010/COUNTY/2010/tl_2010_72_county10.zip", "baf": B + "docs/maps-data/data/baf/BlockAssign_ST72_PR.zip"},
     "2020": {"sldl": T + "TIGER2020/SLDL/tl_2020_72_sldl.zip", "sldu": T + "TIGER2020/SLDU/tl_2020_72_sldu.zip", "county": T + "TIGER2020/COUNTY/tl_2020_us_county.zip", "baf": B + "docs/maps-data/data/baf2020/BlockAssign_ST72_PR.zip"},
     "2024": {"sldl": T + "TIGER2024/SLDL/tl_2024_72_sldl.zip", "sldu": T + "TIGER2024/SLDU/tl_2024_72_sldu.zip", "county": T + "TIGER2024/COUNTY/tl_2024_us_county.zip"},
@@ -29,7 +27,7 @@ def bajar(u):
         for n in (1, 2, 3):  # qué hay de verdad en esas carpetas
             c = u.rsplit("/", n)[0] + "/"
             try:
-                print(c, re.findall(r'href="([^"?/][^"]*)"', urllib.request.urlopen(c, timeout=60).read().decode())[:80])
+                print(c, re.findall(r'href="([^"?/][^"]*)"', urllib.request.urlopen(c, timeout=60).read().decode())[-60:])
             except OSError as x:
                 print(c, x)
         raise SystemExit(f"{u}: {e}")
@@ -52,6 +50,11 @@ def formas(d):
 
 
 def main():
+    for u in ("tiger/TIGER2010/SLDL/2000/", "tiger/TIGER2010/SLDU/2000/", "tiger/PREVGENZ/sl/sl00shp/", "tiger/PREVGENZ/sl/", "tiger/TIGER2010/VTD/2000/"):
+        try:
+            print(u, re.findall(r'href="([^"?]*(?:72|99)[^"]*)"', urllib.request.urlopen(B + u, timeout=60).read().decode()))
+        except OSError as x:
+            print(u, x)
     sal = {"nota": "Parte (%) del área de cada municipio que ocupa cada distrito, y bloques censales si el Censo publica la lista", "planes": {}}
     for plan, us in PLANES.items():
         p = sal["planes"][plan] = {"fuentes": {}, "municipios": {}, "nombres": {}}

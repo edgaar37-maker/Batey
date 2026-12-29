@@ -1092,6 +1092,10 @@ await ok("filtra por paso y busca sin acentos ni puntos", async () => {
   if (!c.rows.length || !c.rows.every((r) => r.step === "conferencia")) throw new Error("paso equivocado");
   const v = await tram("ambos,conferencia"); eq(v.total, v.steps.ambos + v.steps.conferencia, "dos pasos a la vez");
   if (!v.rows.every((r) => r.step === "ambos" || r.step === "conferencia")) throw new Error("paso ajeno");
+  const k = await tram("comision,sin_accion,negativo");
+  for (const p of ["comision", "sin_accion", "negativo"]) if (!(k.steps[p] > 0)) throw new Error("sin proyectos en «" + p + "»");
+  eq(k.total, k.steps.comision + k.steps.sin_accion + k.steps.negativo, "los tres grupos de comisión");
+  eq((await owner("select count(*)::int n from public.measures where (stage = 'comision') <> (committee_action is not null) and sutra_id is not null and kind_es like 'Proyecto%'")).rows[0].n, 0, "lo que hizo la comisión solo en las que siguen en ella");
   const r = await tram(null, c.rows[0].code.toLowerCase().replace(/\./g, ""));
   if (!r.rows.some((x) => x.code === c.rows[0].code)) throw new Error("no lo encontró por su número");
   if (!(await tram(null, "educacion")).rows.some((x) => /educaci[óo]n/i.test(x.title))) throw new Error("no encontró «educación»");

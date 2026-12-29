@@ -119,7 +119,7 @@ test.describe("Leyes", () => {
     await page.locator("[data-trmore]").click();
     await expect(filas).toHaveCount(100);
     // La barra: cinco pasos numerados hasta ser ley; tocar uno filtra y tocarlo otra vez muestra todos
-    const pasos = page.locator("#tramCl [data-trstep]");
+    const pasos = page.locator("#tramCl .trbar [data-trstep]");
     await expect(pasos.locator("i")).toHaveText(["1", "2", "3", "4", "5"]);
     await expect(pasos.locator("span")).toHaveText(["Radicado", "En comisión", "Un cuerpo", "Ambos cuerpos", "La Fortaleza"]);
     await pasos.nth(4).click();
@@ -128,7 +128,21 @@ test.describe("Leyes", () => {
     await pasos.nth(4).click();
     await expect(page.locator('#tramCl [aria-pressed="true"]')).toHaveCount(0);
     await expect(filas).toHaveCount(50);
+    // En comisión: lo que hizo la comisión, en tres grupos que suman el total del paso
+    await expect(page.locator(".trsub")).toHaveCount(0);
+    await pasos.nth(1).click();
+    const grupos = page.locator(".trsub [data-trstep]"), num = async (l) => +(await l.locator("b").innerText()).replace(/\D/g, "");
+    await expect(grupos).toHaveText([/^Atendidos/, /^Sin acción/, /^Informe negativo/]);
+    expect(await num(grupos.nth(0)) + await num(grupos.nth(1)) + await num(grupos.nth(2))).toBe(await num(pasos.nth(1)));
+    await grupos.nth(2).click();
+    await expect(filas.first()).toContainText("Informe negativo");
+    await expect(pasos.nth(1)).toHaveAttribute("aria-pressed", "true");
+    await filas.first().locator("summary").first().click();
+    await expect(filas.first()).toContainText("No es una derrota en votación.");
+    await grupos.nth(2).click();
+    await expect(page.locator('.trsub [aria-pressed="true"]')).toHaveCount(0);
     await pasos.nth(3).click();
+    await expect(page.locator(".trsub")).toHaveCount(0);
     await expect(filas.first()).toContainText("Aprobado por ambos cuerpos");
     await page.fill("#tramQ", "P. del S. 1173");
     await expect(filas).toHaveCount(1);

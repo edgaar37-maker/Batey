@@ -61,21 +61,21 @@ where not exists (select 1 from public.sources s where s.url = v.url and s.publi
 -- El número de ley lo pone solo el listado de leyes de SUTRA (scripts/leyes_sutra.py y la revisión diaria).
 insert into public.measures (code, origin, title_es, title_en, status_es, status_en, admin_bill, admin_code,
                              source_id, source_locator, sutra_id, kind_es, filed_on, stage, stage_on,
-                             last_event_es, last_event_on, event_count, veto_es, veto_on)
+                             last_event_es, last_event_on, event_count, veto_es, veto_on, committee_action)
 select v.code, v.origin, v.title_es, null, v.status_es, v.status_en, v.admin_code is not null, v.admin_code,
        (select s.id from public.sources s where s.url = v.url and s.publisher = '${SUTRA}' order by s.id limit 1), '${LOC}',
        v.sutra_id::integer, v.kind_es, v.filed_on::date, v.stage, v.stage_on::date, v.last_event_es, v.last_event_on::date, v.event_count::smallint,
-       v.veto_es, v.veto_on::date
+       v.veto_es, v.veto_on::date, v.committee_action
 from (values
 ${filas(medidas.map((m) => [m.medida, m.camara_origen, m.titulo, ...estado(m), m.administracion, m.ficha_medida,
   m.sutra, m.tipo, m.radicada, m.etapa, m.etapa_fecha, m.ultimo_evento?.evento ?? null, m.ultimo_evento?.fecha ?? null, m.eventos,
-  m.veto?.evento ?? null, m.veto?.fecha ?? null]))}
+  m.veto?.evento ?? null, m.veto?.fecha ?? null, m.comision ?? null]))}
 ) v (code, origin, title_es, status_es, status_en, admin_code, url, sutra_id, kind_es, filed_on, stage, stage_on,
-     last_event_es, last_event_on, event_count, veto_es, veto_on)
+     last_event_es, last_event_on, event_count, veto_es, veto_on, committee_action)
 on conflict (code) do update set
   sutra_id = excluded.sutra_id, kind_es = excluded.kind_es, filed_on = excluded.filed_on, stage = excluded.stage,
   stage_on = excluded.stage_on, last_event_es = excluded.last_event_es, last_event_on = excluded.last_event_on,
-  event_count = excluded.event_count, veto_es = excluded.veto_es, veto_on = excluded.veto_on, admin_code = excluded.admin_code, admin_bill = excluded.admin_bill,
+  event_count = excluded.event_count, veto_es = excluded.veto_es, veto_on = excluded.veto_on, committee_action = excluded.committee_action, admin_code = excluded.admin_code, admin_bill = excluded.admin_bill,
   title_es  = case when measures.source_locator = '${LOC}' then excluded.title_es  else measures.title_es  end,
   status_es = case when measures.source_locator = '${LOC}' then excluded.status_es else measures.status_es end,
   status_en = case when measures.source_locator = '${LOC}' then excluded.status_en else measures.status_en end;

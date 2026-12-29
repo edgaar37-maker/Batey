@@ -4,21 +4,25 @@
   var TRAM = (function () {
     Object.assign(UI.es, { trSw: "Leyes o proyectos en trámite", trLaws: "Leyes", trBills: "En trámite", trTitle: "Proyectos de ley, {t}", trStep: "Filtrar por etapa", trB1: "Radicado", trB2: "En comisión", trB3: "Un cuerpo", trB4: "Ambos cuerpos", trB5: "La Fortaleza",
       trNone: "Ningún proyecto en trámite coincide.", trFail: "La base de datos no respondió.", trLoading: "Cargando los proyectos…", trAmend: "Enmienda",
-      tr_fortaleza: "En La Fortaleza", tr_ambos: "Aprobado por ambos cuerpos", tr_conferencia: "Falta acuerdo entre cuerpos", tr_devuelto: "Devuelto o en reconsideración", tr_cuerpo: "Aprobado por un cuerpo", tr_comision: "En comisión", tr_radicada: "Radicado",
+      tr_fortaleza: "En La Fortaleza", tr_ambos: "Aprobado por ambos cuerpos", tr_conferencia: "Falta acuerdo entre cuerpos", tr_devuelto: "Devuelto o en reconsideración", tr_cuerpo: "Aprobado por un cuerpo", tr_comision: "Atendido en comisión", tr_sin_accion: "Sin acción en comisión", tr_negativo: "Informe negativo", trC_comision: "Atendidos", trC_sin_accion: "Sin acción", trC_negativo: "Informe negativo", trSub: "Qué hizo la comisión", tr_radicada: "Radicado",
       tr_aprobada_senado: "Aprobado por el Senado", tr_aprobada_camara: "Aprobado por la Cámara",
       trNot: "Propuesto, todavía no es ley.", trN: "El texto puede cambiar.", trN_fortaleza: "Falta la decisión de quien gobierna.", trN_conferencia: "Los dos cuerpos lo aprobaron, pero falta que acuerden un solo texto en un Comité de Conferencia.",
+      trN_comision: "La comisión ya lo atendió: hubo vista pública, reunión, inspección o informe.", trN_sin_accion: "SUTRA no muestra vista pública, reunión ni informe de la comisión. Sigue pendiente; no es un rechazo.",
+      trN_negativo: "La comisión no recomendó aprobarlo. No es una derrota en votación.",
       trN_devuelto: "Llegó a La Fortaleza y después se devolvió, se pidió de vuelta o se reconsideró.",
       trP0: "Radicado", trPs: "Aprobó Senado", trPh: "Aprobó Cámara", trPf: "La Fortaleza", trDone: "completado", trPend: "pendiente" });
     Object.assign(UI.en, { trSw: "Laws or pending bills", trLaws: "Laws", trBills: "Pending", trTitle: "Bills, {t}", trStep: "Filter by stage", trB1: "Filed", trB2: "In committee", trB3: "One chamber", trB4: "Both chambers", trB5: "Governor",
       trNone: "No pending bill matches.", trFail: "The database did not respond.", trLoading: "Loading the bills…", trAmend: "Amendment",
-      tr_fortaleza: "With the governor", tr_ambos: "Passed by both chambers", tr_conferencia: "Chambers have not agreed", tr_devuelto: "Returned or reconsidered", tr_cuerpo: "Passed by one chamber", tr_comision: "In committee", tr_radicada: "Filed",
+      tr_fortaleza: "With the governor", tr_ambos: "Passed by both chambers", tr_conferencia: "Chambers have not agreed", tr_devuelto: "Returned or reconsidered", tr_cuerpo: "Passed by one chamber", tr_comision: "Taken up in committee", tr_sin_accion: "No committee action", tr_negativo: "Negative report", trC_comision: "Taken up", trC_sin_accion: "No action", trC_negativo: "Negative report", trSub: "What the committee did", tr_radicada: "Filed",
       tr_aprobada_senado: "Passed by the Senate", tr_aprobada_camara: "Passed by the House",
       trNot: "Proposed, not yet law.", trN: "The text may change.", trN_fortaleza: "The governor's decision is pending.", trN_conferencia: "Both chambers passed it, but they still have to agree on a single text in a conference committee.",
+      trN_comision: "The committee has taken it up: a hearing, meeting, inspection or report.", trN_sin_accion: "SUTRA shows no hearing, meeting or report by the committee. It is still pending; this is not a rejection.",
+      trN_negativo: "The committee did not recommend passing it. This is not a defeat in a vote.",
       trN_devuelto: "It reached the governor and was then returned, requested back or reconsidered.",
       trP0: "Filed", trPs: "Passed Senate", trPh: "Passed House", trPf: "Governor", trDone: "done", trPend: "pending" });
     // El filtro es una barra con los cinco pasos hasta ser ley (escogida por el dueño, 28 dic. 2026). El paso 3 no dice qué cuerpo
     // aprobó primero: eso lo dice la etiqueta de cada proyecto. Un paso puede reunir dos situaciones del mismo punto del camino.
-    var STEPS = [["radicada"], ["comision"], ["cuerpo"], ["ambos", "conferencia"], ["fortaleza", "devuelto"]], TERM = "2025", PAGE = 50;
+    var STEPS = [["radicada"], ["comision", "sin_accion", "negativo"], ["cuerpo"], ["ambos", "conferencia"], ["fortaleza", "devuelto"]], TERM = "2025", PAGE = 50;
     var sec = document.getElementById("lawentry"), sw = document.getElementById("lawSw"), h3 = document.getElementById("tramT"), form = document.getElementById("tramFind"), q = document.getElementById("tramQ"),
       flt = document.getElementById("tramCl"), box = document.getElementById("tramList");
     var step = "", R = null, rows = [], seq = 0, wait = false, fail = false, timer = null, on = false;
@@ -43,18 +47,22 @@
         if (me !== seq) return; wait = false; R = r; rows = rows.concat(r.rows); renderCl(); render();
       }, function () { if (me === seq) { wait = false; fail = true; render(); } });
     }
+    // Con el paso «En comisión» escogido salen tres botones: atendidos, sin acción e informe negativo (aprobado por el dueño, 28 dic. 2026)
+    function inCom() { return step === STEPS[1].join(",") || STEPS[1].indexOf(step) >= 0; }
     function renderCl() {
       var f = document.activeElement, had = f && f.dataset.trstep;
       flt.innerHTML = '<div class="trbar" role="group" aria-label="' + esc(tt("trStep")) + '">' + STEPS.map(function (ks, i) {
         var v = ks.join(","), n = R ? N(ks.reduce(function (a, k) { return a + (R.steps[k] || 0); }, 0)) : "";
-        return '<button type="button" data-trstep="' + v + '" aria-pressed="' + (v === step) + '"><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(tt("trB" + (i + 1))) + '</span><b>' + n + '</b></button>';
-      }).join("") + '</div>';
+        return '<button type="button" data-trstep="' + v + '" aria-pressed="' + (ks.indexOf(step) >= 0 || v === step) + '"><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(tt("trB" + (i + 1))) + '</span><b>' + n + '</b></button>';
+      }).join("") + '</div>' + (inCom() && R ? '<div class="trsub" role="group" aria-label="' + esc(tt("trSub")) + '">' + STEPS[1].map(function (k) {
+        return '<button type="button" class="chip" data-trstep="' + k + '" aria-pressed="' + (k === step) + '">' + esc(tt("trC_" + k)) + ' <b>' + N(R.steps[k] || 0) + '</b></button>';
+      }).join("") + '</div>' : '');
       if (had) flt.querySelector('[data-trstep="' + had + '"]').focus({ preventScroll: true });
     }
     function tag(b) { return tt("tr_" + (b.step === "cuerpo" ? b.stage : b.step)); }
     // Radicado → cuerpo de origen → el otro cuerpo → La Fortaleza
     function track(b) {
-      var sen = /del S\./.test(b.code), k = { radicada: 1, comision: 1, cuerpo: 2, ambos: 3, conferencia: 3, devuelto: 3, fortaleza: 4 }[b.step];
+      var sen = /del S\./.test(b.code), k = { radicada: 1, comision: 1, sin_accion: 1, negativo: 1, cuerpo: 2, ambos: 3, conferencia: 3, devuelto: 3, fortaleza: 4 }[b.step];
       return '<ol class="trk">' + ["trP0", sen ? "trPs" : "trPh", sen ? "trPh" : "trPs", "trPf"].map(function (t, i) { return '<li' + (i < k ? ' class="d"' : '') + '>' + esc(tt(t)) + '<span class="sr">, ' + esc(tt(i < k ? "trDone" : "trPend")) + '</span></li>'; }).join("") + '</ol>';
     }
     function body(b) {
@@ -82,7 +90,8 @@
       sw.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     });
     // Tocar un paso filtra; tocarlo otra vez vuelve a mostrar todos
-    flt.addEventListener("click", function (e) { var b = e.target.closest("[data-trstep]"); if (b) { step = b.dataset.trstep === step ? "" : b.dataset.trstep; renderCl(); ask(); } });
+    flt.addEventListener("click", function (e) { var b = e.target.closest("[data-trstep]"); if (!b) return;
+      var v = b.dataset.trstep, sub = b.closest(".trsub"); step = sub ? (v === step ? STEPS[1].join(",") : v) : b.getAttribute("aria-pressed") === "true" ? "" : v; renderCl(); ask(); });
     q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { ask(); }, 300); });
     form.addEventListener("submit", function (e) { e.preventDefault(); q.blur(); clearTimeout(timer); ask(); });
     box.addEventListener("toggle", function (e) {

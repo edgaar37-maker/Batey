@@ -17,14 +17,10 @@ PDF = {
     "informe-2016-parte1": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe%20Estadistico%20EG2016%20-%20Parte1.pdf",
     "informe-2016-parte2": "https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe%20Estadistico%20EG2016%20-%20Parte2.pdf",
 }
-WEB = {
-    "eventos": "https://www.ceepur.org/eventoscee/",
-    "2016": "http://elecciones2016.ceepur.org/",
-    "2012": "http://168.62.166.179/eg2012/main/homepage.xml",
-    "2008": "http://168.62.166.179/Informe%20Estadistico/ElecGen2008/index.html",
-    "2004": "http://168.62.166.179/Informe%20Estadistico/ElecGen2004/index.html",
-    "catano-2026": "https://catano2026.ceepur.org/Noche_del_Evento_128/index.html",
-    "catano-2026-datos": "https://catano2026.ceepur.org/Noche_del_Evento_128/data/ALCALDE_Resumen.xml",
+# Página escaneada como imagen: se lee a ojo (y con OCR) desde la página impresa del documento
+IMAGEN = {
+    "legisladores-por-partido-1968-2016": ("https://ww2.ceepur.org/sites/ComisionEE/es-pr/Documents/Informe%20Estadistico%20EG2016%20-%20Parte2.pdf", "CANTIDAD DE LEGISLADORES POR PARTIDO"),
+    "proclama-catano-2026": ("https://ceepur.org/eleccionespecialcatano2026/docs/PROCLAMA-ELECCON-ESPECIAL-ALCALDE-DE-CATA%C3%91O.pdf", None),
 }
 CENSO = "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip"
 
@@ -43,11 +39,16 @@ for k, u in PDF.items():
         res[k] = {"url": u, "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}
     except Exception as e:
         res[k] = {"url": u, "error": str(e)}
-for k, u in WEB.items():
+for k, (u, busca) in IMAGEN.items():
     try:
-        b = get(u); (out / ("web-" + k + ".txt")).write_bytes(b[:200000]); res["web-" + k] = {"url": u, "bytes": len(b)}
+        b = get(u); f = out / "tmp.pdf"; f.write_bytes(b)
+        pags = subprocess.run(["pdftotext", "-layout", str(f), "-"], capture_output=True, text=True).stdout.split("\f")
+        n = next(i for i, t in enumerate(pags) if busca in t) + 1 if busca else 1
+        subprocess.run(["pdftoppm", "-f", str(n), "-l", str(n), "-r", "130", "-png", "-singlefile", str(f), str(out / k)], check=True)
+        subprocess.run(["tesseract", str(out / k) + ".png", str(out / k), "-l", "spa", "--psm", "6"], check=True)
+        f.unlink(); res[k] = {"url": u, "pagina_pdf": n, "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}
     except Exception as e:
-        res["web-" + k] = {"url": u, "error": str(e)}
+        res[k] = {"url": u, "error": repr(e)}
 try:
     b = get(CENSO); z = zipfile.ZipFile(io.BytesIO(b))
     geo = z.read(next(n for n in z.namelist() if "geo" in n)).decode("latin-1").splitlines()

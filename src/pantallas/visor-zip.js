@@ -170,7 +170,7 @@
     function listHtml(ms, key) {
       return '<details class="zv-l"><summary>' + esc(tt("zvH", { n: ms.length.toLocaleString(NL()) })) + '</summary><ul>' + ms.map(function (x, k) {
         var ext = (x.n.split(".").pop() || "").toLowerCase(), viewable = /^(pdf|xlsx|xlsm|csv)$/.test(ext);
-        return '<li><span>' + esc(x.n) + ' <small>' + esc(fmtBytes(x.b)) + '</small></span><button type="button" class="btn sm' + (viewable ? ' pri' : '') + '" data-zvo="' + key + '|' + k + '">' + esc(tt(viewable ? "fuView" : "zvDl")) + '</button></li>'; }).join("") + '</ul></details>';
+        return '<li><button type="button" class="fu-open" data-zvo="' + key + '|' + k + '" title="' + esc(tt(viewable ? "fuView" : "zvDl")) + '"><span>' + esc(x.n) + ' <small>' + esc(fmtBytes(x.b)) + (viewable ? '' : ' · ' + esc(tt("zvDl"))) + '</small></span></button></li>'; }).join("") + '</ul></details>';
     }
     function fmtBytes(b) { return b >= 1e6 ? (b / 1e6).toLocaleString(NL(), { maximumFractionDigits: 1 }) + " MB" : Math.max(1, Math.round(b / 1e3)).toLocaleString(NL()) + " kB"; }
     return { idx: idx, members: members, open: open, listHtml: listHtml };

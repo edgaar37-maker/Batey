@@ -660,7 +660,11 @@ test.describe("Estructura", () => {
     const f = fuentes(page), salud = f.locator('.fu-in[data-k="e/salud"]'), donde = f.locator(".fu-loc"), otra = f.locator('#fuL2 [data-fuag="estado"]');
     const ancha = page.viewportSize().width >= 960;
     await f.locator('[data-fuo="informe-semanal-de-enfermedades-arbovirales"]').click();
-    const ver = f.locator(".fu-ficha [data-fudv]").nth(3);
+    // Tocar el documento lo abre; descargar y original son símbolos con nombre (escogido por el dueño, 29 dic. 2026)
+    const ver = f.locator(".fu-ficha [data-fudv]").nth(3), simb = f.locator(".fu-files > li").nth(3).locator(".fu-ic a");
+    await expect(simb).toHaveCount(2);
+    await expect(simb.first()).toHaveAttribute("aria-label", /^Descargar: /);
+    await expect(simb.last()).toHaveAttribute("aria-label", /^Ver original: /);
     await ver.evaluate((n) => window.scrollBy(0, n.getBoundingClientRect().top - 200));
     // Dónde está: rama, entidad e informe a la vista
     await expect(donde).toContainText("Rama Ejecutiva");
@@ -707,7 +711,9 @@ test.describe("Estructura", () => {
     await f.locator("#fuTs").selectOption("reglas");
     await expect(f.locator('[data-fuag="contr"]')).toBeVisible();
     await expect(f.locator('[data-fuag="sen"]')).toHaveCount(0);
-    await f.locator('[data-futm="all"]').first().click();
+    // En computadora, la derecha pasa a una entidad con algo de ese tema (pedido del dueño, 29 dic. 2026)
+    if (page.viewportSize().width >= 960) await expect(f.locator("#fuRb")).not.toContainText("Nada coincide");
+    await f.locator("#fuTs").selectOption("all");
     await f.locator("#fuQh").fill("arbovirales");
     await expect(f.locator('.fu-left [data-fuo="informe-semanal-de-enfermedades-arbovirales"]')).toBeVisible();
     // Sin base de datos, se avisa que faltan listas
@@ -715,6 +721,30 @@ test.describe("Estructura", () => {
     await f.locator("#fuQh").fill("departamento de salud");
     await f.locator('.fu-left [data-fuag="salud"]').first().click();
     await expect(f.locator('.fu-in[data-k="q>e/salud"]')).toContainText("Informe Semanal de Enfermedades Arbovirales");
+  });
+
+  test("Fuentes: ningún tema sale vacío y la lista se ordena por cantidad o por nombre", async ({ page, errores }) => {
+    await abrir(page, "#estructura/fuentes/entidad/osl");
+    const f = fuentes(page), ancha = page.viewportSize().width >= 960;
+    await expect(f.locator("#fuL2 .fu-bx").first()).toBeVisible();
+    // El título va en la fila de «Volver»; sin pastillas de temas ni enlaces que el dueño quitó (29 dic. 2026)
+    const v = await f.locator("[data-fux]").boundingBox(), t = await f.locator("#fuT").boundingBox();
+    expect(t.x).toBeGreaterThan(v.x + v.width);
+    expect(Math.abs(t.y + t.height / 2 - v.y - v.height / 2)).toBeLessThan(6);
+    await expect(f.locator("[data-futm], [data-fuorg]")).toHaveCount(0);
+    await expect(f).not.toContainText("Se cita en");
+    const temas = await f.locator("#fuTs option").evaluateAll((L) => L.map((o) => o.value));
+    expect(temas.length).toBeGreaterThan(10);
+    for (const x of temas) {
+      await f.locator("#fuTs").selectOption(x);
+      await expect(f.locator("#fuL2 .fu-bx").first(), x).toBeVisible();
+      await expect(f, x).not.toContainText("Nada coincide");
+      if (ancha) await expect(f.locator("#fuRb .fu-row").first(), x).toBeAttached();
+    }
+    await f.locator("#fuTs").selectOption("all");
+    await f.locator("#fuOs").selectOption("az");
+    const N = await f.locator('.fu-bx.c-leg .fu-en b').allTextContents();
+    expect(N).toEqual([...N].sort((a, b) => a.localeCompare(b, "es")));
   });
 
   // Todas las fuentes en el mismo lugar (pedido del dueño, 29 dic. 2026): un ⓘ abre la página «Fuentes», no otra ventana

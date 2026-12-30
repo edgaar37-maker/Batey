@@ -1,10 +1,9 @@
-/* Gobierno con pestañas (decidido por el dueño, 16 dic. 2026). En el encabezado, el título dice «Gobierno»
-   (en las demás secciones, «Borinquen») y el cuatrienio va al lado, en una pastilla. */
-.ttl-gov, .ttl-econ { display: none; }
-body[data-tab="gov"] .ttl-app, body[data-tab="econ"] .ttl-app { display: none; }
+/* Gobierno con pestañas (decidido por el dueño, 16 dic. 2026). En el encabezado, el cuatrienio va junto al logo, en una
+   pastilla; el nombre de la pestaña solo lo leen los lectores de pantalla (dueño, 29 dic. 2026). */
+.ttl-gov, .ttl-org, .ttl-econ { display: none; }
+body[data-tab="eco"] .ttl-org { display: inline; }
 body[data-tab="econ"] .ttl-econ { display: inline; }
 body[data-tab="gov"] .ttl-gov { display: inline; }
-.masthead > div:has(h1) { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .gterm { display: none; }
 body[data-tab="gov"] .gterm { display: block; }
 .gterm .tdd { position: relative; }

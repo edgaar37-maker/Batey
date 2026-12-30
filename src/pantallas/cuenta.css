@@ -45,7 +45,6 @@ body[data-tab="user"] #acctBtn { display: none; }
 /* Fuentes (el libro), a la izquierda del símbolo de la cuenta */
 .fu-top { right: 48px; } body[data-tab="user"] .fu-top { right: 2px; } .uhead { padding-right: 52px; }
 .masthead { padding-right: 98px !important; }
-.bt-top { padding-right: 98px; }
 @media (max-width: 640px) { .acctbtn { top: 8px; width: 40px; height: 40px; } .masthead { min-height: 57px; } .fu-top { right: 46px; } }
 .acct { position: fixed; inset: 0; z-index: 320; display: flex; align-items: flex-end; justify-content: center; }
 .acct[hidden] { display: none; }
@@ -79,24 +78,14 @@ body[data-tab="user"] #acctBtn { display: none; }
 .acct dt { color: var(--muted); } .acct dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
 .acct .acrow { display: flex; flex-wrap: wrap; gap: 8px; }
 .acct hr { border: 0; border-top: 1px solid var(--rule); margin: 2px 0; width: 100%; }
-/* teléfonos angostos: el título, el cuatrienio, la lupa y el símbolo de la cuenta caben en la misma fila */
-/* teléfonos de 401 a 440 px: el título más pequeño para que quepan lupa, Fuentes y cuenta */
-@media (min-width: 401px) and (max-width: 440px) { .masthead { gap: 6px !important; padding-right: 90px !important; } .masthead h1 { font-size: 23px !important; } .masthead > div:has(h1) { gap: 8px !important; } }
-@media (max-width: 400px) {
-  .masthead { gap: 6px !important; padding-right: 90px !important; }
-  .masthead h1 { font-size: 23px !important; }
-  .masthead > div:has(h1) { gap: 8px !important; }
-  .gterm .tddb { padding: 0 8px !important; gap: 4px !important; }
-  .gterm .tddb .sw { display: none !important; }
-}
 /* lupa, Fuentes y cuenta en teléfonos de 375 px o menos: botones de 36 px para que no se monten */
 @media (max-width: 375px) {
-  .masthead { padding-right: 78px !important; } .masthead h1 { font-size: 21px !important; } .masthead > div:has(h1) { gap: 6px !important; }
+  .masthead { gap: 6px !important; padding-right: 78px !important; } .masthead > div:has(h1) { gap: 8px !important; }
+  .gterm .tddb { padding: 0 8px !important; gap: 4px !important; } .gterm .tddb .sw { display: none !important; }
   .acctbtn { width: 36px; height: 36px; top: 10px; right: 0; } .fu-top { right: 39px; }
   .bq { flex-basis: 36px !important; } .bq:not(:focus-within) input:placeholder-shown { width: 36px; height: 36px; } .bq:not(:focus-within) > svg { left: 9px; }
 }
 @media (max-width: 345px) {
-  .masthead h1 { font-size: 20px !important; }
   .gterm .tddb { font-size: 12px !important; padding: 0 6px !important; }
   .gterm .tddb svg { display: none; }
 }

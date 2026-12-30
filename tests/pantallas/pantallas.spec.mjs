@@ -951,6 +951,36 @@ test.describe("Estructura", () => {
   });
 });
 
+// Logo (escogido por el dueño, 29 dic. 2026): la silueta arriba a la izquierda en todas las pantallas, sin título en las pestañas
+test.describe("Logo", () => {
+  for (const [nombre, ancho] of [["teléfono", 390], ["teléfono angosto", 320], ["computadora", 1200]])
+    test(`En todas las pantallas y sin montarse: ${nombre}`, async ({ page, errores }) => {
+      await page.setViewportSize({ width: ancho, height: 800 });
+      const sitios = [["#gobierno", ".masthead"], ["#estructura", ".masthead"], ["#economia", ".masthead"], ["#batey", ".bt-top"],
+        ["#cuenta", ".uhead"], ["#estructura/fuentes", ".fu-h"], ["#gobierno/senado/2025/thomas-rivera-schatz", ".sen-h"]];
+      for (const [ruta, cab] of sitios) {
+        await page.goto("about:blank");
+        await abrir(page, ruta);
+        const logo = page.locator(`${cab} .lgo`).filter({ visible: true });
+        await expect(logo, ruta).toHaveCount(1);
+        await expect(logo, ruta).toBeInViewport();
+        const montados = await page.locator(cab).filter({ visible: true }).first().evaluate((h, cab) => {
+          const q = [...h.querySelectorAll(".lgo, #gterm .tddb, .bq, .btn, h2:not(.sr), .bt-sub")];
+          if (cab !== ".sen-h") q.push(...document.querySelectorAll("#fuTop, #acctBtn"));
+          const r = q.map((e) => e.getBoundingClientRect()).filter((x) => x.width > 1);
+          return r.some((a, i) => r.some((b, j) => j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
+        }, cab);
+        expect(montados, `${ruta}: algo se monta en el encabezado`).toBe(false);
+      }
+      // Sin título de página a la vista en las pestañas; el nombre de la app solo en computadora
+      await page.goto("about:blank");
+      await abrir(page, "#gobierno");
+      const app = await page.locator(".masthead .ttl-app").evaluate((e) => e.getBoundingClientRect().width);
+      expect(app > 1).toBe(ancho > 640);
+      expect(await page.locator(".masthead .ttl-gov").evaluate((e) => e.getBoundingClientRect().width)).toBeLessThanOrEqual(1);
+    });
+});
+
 test.describe("Idioma y apariencia", () => {
   test("Cambiar a inglés y volver a español", async ({ page, errores }) => {
     await abrir(page, "#gobierno");

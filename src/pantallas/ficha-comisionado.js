@@ -134,7 +134,7 @@
       var com = '<section class="sen-sec" id="rcComSec"><h3>' + esc(tt("rcCom")) + '</h3>' + comHtml(r) + '</section>',
         fl = '<section class="sen-sec" id="rcFlSec"><h3>' + esc(tt("rcFlH")) + '</h3><div id="rcFl">' + flHtml() + '</div></section>';
       if (inl()) { el.innerHTML = fl + com; return; }
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-rcx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt(FEM[r.id] ? "rcEyebrowF" : "rcEyebrow", { t: termLbl(r) })) + '</p>' + roleP(tt("rcFunc"), (D.rulesSources || {}).rc, tt("rcFuncSrc")) + '</header>' +
+      el.innerHTML = '<header class="sen-h">' + LOGO() + '<button type="button" class="btn sm" data-rcx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt(FEM[r.id] ? "rcEyebrowF" : "rcEyebrow", { t: termLbl(r) })) + '</p>' + roleP(tt("rcFunc"), (D.rulesSources || {}).rc, tt("rcFuncSrc")) + '</header>' +
         '<div class="sen-b"><div class="sen-in">' + card(r) +
         com + fl + '</div></div>';
       if (lb) el.appendChild(lb);

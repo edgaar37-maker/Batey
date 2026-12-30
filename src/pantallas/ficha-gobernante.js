@@ -245,7 +245,7 @@
         (S.laws ? '<section class="sen-sec" id="gfLawSec">' + h("gfLawH") + '<div id="gfLaw">' + lawHtml() + '</div></section><section class="sen-sec" id="gfVetoSec">' + h("gfVetoH") + '<div id="gfVeto">' + vetoHtml() + '</div></section><section class="sen-sec" id="gfApSec">' + h("gfApH") + '<div id="gfAp">' + apHtml() + '</div></section>'
           : '<section class="sen-sec"><h3>' + esc(tt("gfLawH")) + ' · ' + esc(tt("gfVetoH")) + '</h3><p class="note">' + esc(tt("gfNotLoaded")) + '</p></section>');
       if (inl()) { el.innerHTML = secs; return; }
-      el.innerHTML = '<header class="sen-h"><button type="button" class="btn sm" data-gfx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("gfEyebrow", { t: termLbl(g) })) + '</p>' + roleP(tt("gfFunc"), (D.rulesSources || {}).gov, tt("gfFuncSrc")) + '</header>' +
+      el.innerHTML = '<header class="sen-h">' + LOGO() + '<button type="button" class="btn sm" data-gfx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("gfEyebrow", { t: termLbl(g) })) + '</p>' + roleP(tt("gfFunc"), (D.rulesSources || {}).gov, tt("gfFuncSrc")) + '</header>' +
         '<div class="sen-b"><div class="sen-in">' + card(g) + secs + '</div></div>';
       if (lb) el.appendChild(lb);
       el.querySelectorAll(".sen-ph img").forEach(function (img) {

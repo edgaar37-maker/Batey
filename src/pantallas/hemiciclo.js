@@ -184,7 +184,8 @@
     var fr = H.vb, t0 = performance.now(), id = H.vbAnim = (H.vbAnim || 0) + 1;
     (function step(t) { if (H.vbAnim !== id || HX !== H) return; var u = Math.min(1, (t - t0) / 360), e = 1 - Math.pow(1 - u, 3); set({ x: fr.x + (to.x - fr.x) * e, y: fr.y + (to.y - fr.y) * e, w: fr.w + (to.w - fr.w) * e, h: fr.h + (to.h - fr.h) * e }); if (u < 1) requestAnimationFrame(step); })(t0);
   }
-  function hxZoomAt(f, px, py, anim) { var v = HX.vb; hxVB({ x: px - (px - v.x) / f, y: py - (py - v.y) / f, w: v.w / f, h: v.h / f }, anim); }
+  // el aumento se limita aquí, no en hxVB: al llegar al tope el punto señalado sigue en su sitio
+  function hxZoomAt(f, px, py, anim) { var v = HX.vb, B = HX.vb0; f = Math.max(v.w / (B.w * 1.6), Math.min(v.w / (B.w / 9), f)); hxVB({ x: px - (px - v.x) / f, y: py - (py - v.y) / f, w: v.w / f, h: v.h / f }, anim); }
   function hxPt(svg, cx, cy) { var r = svg.getBoundingClientRect(), v = HX.vb; return { x: v.x + (cx - r.left) / r.width * v.w, y: v.y + (cy - r.top) / r.height * v.h }; }
   function hxFocusMunis(names) {
     var svg = HX.el.querySelector(".hxmap"); if (!svg || !HX.vb0 || !names.length) return;
@@ -260,11 +261,11 @@
     var vbA = svg.getAttribute("viewBox").split(" ").map(Number); H.vb0 = { x: vbA[0], y: vbA[1], w: vbA[2], h: vbA[3] }; H.vb = H.vb0; H.deep = false;
     var ptrs = {}, st = null;
     svg.addEventListener("wheel", function (e) { e.preventDefault(); var dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1), p = hxPt(svg, e.clientX, e.clientY); H.vbAnim = (H.vbAnim || 0) + 1; hxZoomAt(Math.exp(-dy * (e.ctrlKey ? .01 : .0018)), p.x, p.y); }, { passive: false });
-    svg.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.button !== 0) return; ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; var ids = Object.keys(ptrs); H.vbAnim = (H.vbAnim || 0) + 1; if (ids.length === 1) st = { x: e.clientX, y: e.clientY, v: H.vb, moved: false }; else if (ids.length === 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]]; st = { pinch: true, d: Math.hypot(a.x - b.x, a.y - b.y), v: H.vb, moved: true }; } });
+    svg.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.button !== 0) return; ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; var ids = Object.keys(ptrs); H.vbAnim = (H.vbAnim || 0) + 1; if (ids.length === 1) st = { x: e.clientX, y: e.clientY, v: H.vb, moved: false }; else if (ids.length === 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]]; st = { pinch: true, d: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), v: H.vb, p: hxPt(svg, (a.x + b.x) / 2, (a.y + b.y) / 2), moved: true }; } });
     svg.addEventListener("pointermove", function (e) {
       if (!ptrs[e.pointerId] || !st) return; ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
       var ids = Object.keys(ptrs), r = svg.getBoundingClientRect();
-      if (st.pinch && ids.length >= 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]], f = Math.hypot(a.x - b.x, a.y - b.y) / st.d, m = { x: st.v.x + ((a.x + b.x) / 2 - r.left) / r.width * st.v.w, y: st.v.y + ((a.y + b.y) / 2 - r.top) / r.height * st.v.h }; H.vb = st.v; hxZoomAt(f, m.x, m.y); return; }
+      if (st.pinch && ids.length >= 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]], w = Math.max(H.vb0.w / 9, Math.min(H.vb0.w * 1.6, st.v.w * st.d / Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)))), hh = w * H.vb0.h / H.vb0.w; hxVB({ x: st.p.x - ((a.x + b.x) / 2 - r.left) / r.width * w, y: st.p.y - ((a.y + b.y) / 2 - r.top) / r.height * hh, w: w, h: hh }); return; }
       var dx = e.clientX - st.x, dy = e.clientY - st.y;
       if (!st.moved && Math.abs(dx) + Math.abs(dy) > 5) { st.moved = true; H.dragged = true; svg.parentNode.classList.add("drag"); try { svg.setPointerCapture(e.pointerId); } catch (x) {} }
       if (st.moved) hxVB({ x: st.v.x - dx * st.v.w / r.width, y: st.v.y - dy * st.v.h / r.height, w: st.v.w, h: st.v.h });

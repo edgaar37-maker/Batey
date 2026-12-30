@@ -117,7 +117,8 @@
     // ----- Deuda contra PNB (pedido del dueño, 30 dic. 2026; escogió las dos líneas): una sola escala, en millones, con los momentos de la quiebra -----
     // at: la fecha en años fiscales (2016.0 = 30 de junio de 2016); ev: el acontecimiento de D.events de donde sale su fuente
     var HITOS = [{ at: 2007 }, { at: 2015.1, ev: "default-2015" }, { at: 2016, ev: "promesa" }, { at: 2016.84, ev: "title-iii-filed" }, { at: 2021.7, ev: "plan-confirmed" }];
-    function pair() { return !!(SER.gnp && SER.debt); }
+    // Sin las cifras desde antes de la crisis (la base aún sin su migración) queda la gráfica de una sola línea
+    function pair() { return !!(SER.debt && SER.debt[0].yr < 2007 && gnpAt(2007) && gnpAt(last("debt").yr)); }
     function gnpAt(y) { return (SER.gnp || []).filter(function (p) { return p.yr === y; })[0]; }
     function per(p) { var g = gnpAt(p.yr); return g ? Math.round(p.v / g.v * 100) + "¢" : "—"; }
     function evI(id) { return info(D.events.filter(function (e) { return e.id === id; })[0].sources); }
@@ -131,7 +132,7 @@
       var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><rect class="bk" x="' + x0 + '" y="' + T + '" width="' + (x1 - x0) + '" height="' + (H - B - T) + '"/>';
       for (i = 0; i <= 4; i++) s += '<line class="g" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(mx / 4 * i) + '" y2="' + Y(mx / 4 * i) + '"/><text x="' + (L - 7) + '" y="' + (Y(mx / 4 * i) + 4) + '" text-anchor="end">' + esc(K.debt.a(mx / 4 * i)) + '</text>';
       s += '<text class="prt" x="' + (x0 + x1) / 2 + '" y="' + (H - B - 8) + '" text-anchor="middle">' + esc(tt(small ? "ecBkrS" : "ecBkr")) + '</text>';
-      for (i = Math.ceil(a / 5) * 5; i <= b; i += 5) s += '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="' + (X(i) > W - 24 ? "end" : "middle") + '">' + i + '</text>';
+      for (i = Math.ceil(a / 5) * 5; i <= b; i += 5) s += '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + i + '</text>';
       var cy = function (j) { return j === 2 ? 12 : 32; }; // el tercero va más arriba: en el teléfono los tres de 2015 a 2017 no caben en fila
       HITOS.forEach(function (h, j) { s += '<line class="hl" x1="' + X(h.at) + '" x2="' + X(h.at) + '" y1="' + (cy(j) + 9) + '" y2="' + (H - B) + '"/>'; });
       [["gnp", ""], ["debt", " d"]].forEach(function (k) { runs(k[0]).forEach(function (r) { s += '<path class="ln' + k[1] + '" d="M' + r.map(function (p) { return X(p.yr).toFixed(1) + "," + Y(p.v).toFixed(1); }).join("L") + '"/>'; }); });
@@ -203,7 +204,7 @@
     }
 
     function caption() {
-      if (sel === "debt" && pair() && gnpAt(last("debt").yr)) {
+      if (sel === "debt" && pair()) {
         var e = last("debt"), m = pts("debt").filter(function (p) { return p.yr < CUT.debt && gnpAt(p.yr); }).reduce(function (u, p) { return !u || p.v / gnpAt(p.yr).v > u.v / gnpAt(u.yr).v ? p : u; }, null);
         return '<h3>' + esc(tt("ecL_debt")) + '</h3><div class="ec-now ec-per"><span>' + esc(tt("ecPerD", { c: "\u0001" })).replace("\u0001", '<b>' + per(e) + '</b>') + perI(e) + '</span></div>' + (m ? '<p>' + esc(tt("ecPerY", { y: m.yr, c: per(m) })) + perI(m) + '</p>' : "") + legend();
       }

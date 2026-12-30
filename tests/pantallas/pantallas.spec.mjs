@@ -168,11 +168,23 @@ test.describe("Pestañas", () => {
       await expect(page.locator(".ec-now .srci")).toHaveCount(1);
     }
     // La cifra en millones lo dice en su recuadro; el ingreso son dólares por hogar. El nombre completo va como título
-    for (const [k, corta, titulo] of [["gdp", /^\$[\d,]+\sM$/, "Producto Interno Bruto (PIB)"], ["debt", /^\$[\d,]+\sM$/, "Deuda pública"], ["medinc", /^\$[\d,]+$/, "Ingreso mediano del hogar"]]) {
+    for (const [k, corta, titulo] of [["gdp", /^\$[\d,]+\sM$/, "Producto Interno Bruto (PIB)"], ["debt", /^\$[\d,]+\sM$/, "Deuda pública y PNB"], ["medinc", /^\$[\d,]+$/, "Ingreso mediano del hogar"]]) {
       await page.locator(`[data-ecind="${k}"]`).click();
       await expect(page.locator(`[data-ecind="${k}"] b`)).toHaveText(corta);
       await expect(page.locator(".ec-cap h3")).toHaveText(titulo);
     }
+    // Deuda: dos líneas en la misma escala (la de la deuda, cortada en 2018), rotuladas «PNB» y «Deuda», con los cinco momentos y quién sigue en quiebra
+    await page.locator('[data-ecind="debt"]').click();
+    await expect(page.locator("#ecPlot .ln")).toHaveCount(3);
+    await expect(page.locator("#ecPlot .v")).toHaveText([/^PNB \$[\d,]+\sM$/, /^Deuda \$[\d,]+\sM$/]);
+    await expect(page.locator(".ec-per")).toContainText(/^Por cada dólar de PNB, el gobierno debe \d+¢/);
+    await expect(page.locator(".ec-hi li .srci")).toHaveCount(5);
+    await expect(page.locator(".ec-st p .srci")).toHaveCount(2);
+    await page.locator(".ec-per .srci").click();
+    await expect(page.locator(".srcpop .srci")).toHaveCount(2);
+    await page.keyboard.press("Escape");
+    await page.locator('[data-ecind="medinc"]').click();
+    await expect(page.locator(".ec-hi")).toHaveCount(0);
     // Todas las cifras de la serie, cada una con el botón de su documento
     await page.locator(".ec-tab summary").click();
     await expect(page.locator(".ec-tab tr").nth(1)).toContainText("2025");

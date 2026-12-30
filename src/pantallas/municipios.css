@@ -70,5 +70,5 @@ body[data-gmuni] .gterm { display: none !important; }
 .mu-pr { display: flex; justify-content: space-between; gap: 14px; margin: 4px 0; }
 .mu-rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px 40px; }
 /* «Municipios» es más larga que «Alcaldías»: en teléfonos angostos la letra baja un poco para que las cinco quepan */
-@media (max-width: 400px) { .gtabs:not(.mu-tabs) button { font-size: 13px; } }
+@media (max-width: 400px) { .gtabs:not(.mu-tabs) button { font-size: 13px; padding-left: 0; padding-right: 0; } } /* sin relleno a los lados: caben también si Inter no carga y sale una letra más ancha */
 @media (max-width: 345px) { .gtabs:not(.mu-tabs) button { font-size: 11.8px; } }

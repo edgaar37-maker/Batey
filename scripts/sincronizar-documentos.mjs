@@ -103,9 +103,14 @@ async function obtener(d) {
   return b;
 }
 
+// Se pregunta por decenas de miles de archivos seguidos: un corte de la conexión, un límite (429) o una falla
+// del servidor (5xx) se reintenta con espera. Solo una respuesta clara (p. ej., 404) dice que la copia no está.
 async function existeR2(d) {
-  const r = await fetch(publicaR2(d), { method: "HEAD" });
-  return r.ok && Number(r.headers.get("content-length")) === d.bytes;
+  return intentar(async () => {
+    const r = await fetch(publicaR2(d), { method: "HEAD" });
+    if (r.status === 429 || r.status >= 500) throw new Error(`HTTP ${r.status} al comprobar ${d.ruta} en R2`);
+    return r.ok && Number(r.headers.get("content-length")) === d.bytes;
+  });
 }
 async function verificadoR2(d) {
   try { return sha(await intentar(() => bajar(publicaR2(d)), 3)) === d.sha256; } catch { return false; }

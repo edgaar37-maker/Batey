@@ -136,6 +136,8 @@
         if (at.col && ri < 0 && cur === cur0) {
           for (var h1 = 0; h1 < R.length && ri < 0; h1++) {
             var c1 = (R[h1] || []).findIndex(function (c) { return sq(c) === at.col; }); if (c1 < 1) continue;
+            // «encima de X»: la hoja trae las cifras una fila más arriba que su rótulo
+            if (/^encima de /.test(want)) { var de = -1; for (var i2 = h1 + 1; i2 < R.length && de < 0; i2++) if (sq((R[i2] || [])[0]) === want.slice(10)) de = i2 - 1; if (de > h1 && (R[de] || [])[c1] != null) { ri = de; ci = c1; hd = h1; } break; }
             for (var i1 = h1 + 1; i1 < R.length; i1++) if (sq((R[i1] || [])[0]) === want && R[i1][c1] != null) { ri = i1; ci = c1; hd = h1; break; }
           }
         }

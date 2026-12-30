@@ -154,7 +154,7 @@ test.describe("Pestañas", () => {
     expect(await page.locator("input[name=metric]").evaluateAll((l) => l.map((x) => x.value))).toEqual(["pop", "medage", "medinc", "unemp", "lf", "gdp", "gnpRatio", "debt"]);
     await expect(page.locator("#metricSrc [data-fucita], #metricSrc button").first()).toBeVisible();
   });
-  test("Economía: cada cifra escoge su gráfica, presupuesto y decisiones de la Junta", async ({ page, errores }) => {
+  test("Economía: cada cifra escoge su gráfica, informes recientes y decisiones de la Junta", async ({ page, errores }) => {
     await abrir(page, "#economia");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
     await expect(page.locator("[data-ecind]")).toHaveCount(12);
@@ -189,15 +189,58 @@ test.describe("Pestañas", () => {
     await page.locator(".ec-tab summary").click();
     await expect(page.locator(".ec-tab tr").nth(1)).toContainText("2025");
     expect(await page.locator(".ec-tab td .srci").count()).toBe(await page.locator(".ec-tab tr").count() - 1);
-    await expect(page.locator(".ec-bars li")).toHaveCount(6);
-    await page.locator("[data-ecall]").click();
-    expect(await page.locator(".ec-bars li").count()).toBeGreaterThan(50);
+    // Informes recientes y próximos, como «Lo más reciente» de Gobierno
+    await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
+    await expect(page.locator(".ec-nov .nov-up .nov-ue").first()).toBeVisible();
+    await expect(page.locator(".ec-bars, #ecJ")).toHaveCount(0);
+    await page.locator('[data-ectab="jun"]').click();
+    await expect(page).toHaveURL(/#economia\/junta$/);
     await expect(page.locator("#ecJ .ec-seg")).toHaveCount(2);
     await page.locator("#ecJ [data-jfo]").click();
     await expect(page.locator("#jfsheet")).toBeVisible();
     await page.locator("#jfsheet button[data-jfx]").click();
     await expect(page.locator("#jfsheet")).toHaveCount(0);
-    await expect(page).toHaveURL(/#economia$/);
+    await expect(page).toHaveURL(/#economia\/junta$/);
+  });
+
+  test("Economía: Federales, Presupuesto e Impuestos, cada cifra con su documento", async ({ page, errores }) => {
+    const ninguna = () => page.locator("#economia .ec-sw button, #economia .mz, #economia .ep-tr li > *").evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1).length);
+    await abrir(page, "#economia/federales");
+    await expect(page.locator(".ep-l li")).toHaveCount(13);
+    await expect(page.locator(".ep-l li .srci")).toHaveCount(13);
+    await expect(page.locator("#epPlot .cg")).toHaveCount(10);
+    await page.locator('[data-epfi="fp_medicare"]').click();
+    await expect(page.locator(".ep-g h4")).toHaveText("Medicare, 2016 a 2025");
+    await page.locator('[data-epfd="gob"]').click();
+    await expect(page.locator(".ep-l li")).toHaveCount(15);
+    expect(await ninguna()).toBe(0);
+    // Presupuesto: el mosaico suma el total y cada recuadro dice de dónde sale su dinero
+    await page.locator('[data-ectab="pre"]').click();
+    await expect(page).toHaveURL(/#economia\/presupuesto$/);
+    const suma = await page.locator(".mz").evaluateAll((l) => l.reduce((a, b) => a + Number(b.getAttribute("aria-label").match(/\$([\d,]+(?:\.\d+)?) millones/)[1].replace(/,/g, "")), 0));
+    expect(Math.abs(suma - 33581)).toBeLessThan(10);
+    await page.locator('[data-eppa="educ"]').click();
+    await expect(page.locator("#epDet h4")).toHaveText("Departamento de Educación");
+    await expect(page.locator("#epDet .ec-leg li").first()).toBeVisible();
+    expect(await ninguna()).toBe(0);
+    await page.locator("[data-eptodo]").click();
+    expect(await page.locator(".ec-bars li").count()).toBeGreaterThan(50);
+    await page.locator('[data-epag="uso"]').click();
+    await expect(page.locator(".ec-bars li .srci")).toHaveCount(10);
+    await page.locator("[data-eptodo]").click();
+    await expect(page.locator(".ec-bars li .srci")).toHaveCount(20);
+    await page.locator('[data-epag="ori"]').click();
+    await expect(page.locator(".ep-o b")).toHaveText(["44.5%", "39.2%", "16.3%"]);
+    // Impuestos: el cálculo cuadra con la tabla oficial (41,500 → 3,430) y su dirección la abre directo
+    await page.locator('[data-ectab="imp"]').click();
+    await expect(page.locator(".ep-tr li")).toHaveCount(5);
+    await page.locator("#epIng").fill("41500");
+    await expect(page.locator("#epCalc")).toContainText("$3,430");
+    await expect(page.locator("#economia .ec-bars li .srci")).toHaveCount(9);
+    expect(await ninguna()).toBe(0);
+    await page.reload();
+    await expect(page.locator('[data-ectab="imp"]')).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".ep-tr li")).toHaveCount(5);
   });
 
   test("Junta de Supervisión Fiscal: recuadro en Estructura y su ficha", async ({ page, errores }) => {
@@ -235,7 +278,7 @@ test.describe("Pestañas", () => {
     await expect(f).toBeVisible();
     await f.locator("[data-jfe]").click();
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
-    await expect(page).toHaveURL(/#economia$/);
+    await expect(page).toHaveURL(/#economia\/junta$/);
     // El enlace directo la abre
     await page.goto("about:blank");
     await abrir(page, "#estructura/junta");

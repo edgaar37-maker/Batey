@@ -61,10 +61,11 @@ lim = lambda v: re.sub(r"\s+", " ", str("" if v is None else v)).strip()
 num = lambda s: float(s.replace(",", ""))
 
 def de_hoja(producto, zip_, xlsx, hoja, fila, anios=None, dec=1):
-    """La primera fila con ese rótulo debajo de la fila de años: un punto por columna."""
+    """La primera fila con ese rótulo debajo de la fila de años (o la de encima, si la hoja trae las cifras una fila más arriba): un punto por columna."""
     d, b = informe(producto, zip_); nom, x = dentro(b, xlsx); R = next(f for h, f in leer_xlsx(x).items() if h.strip() == hoja)
     cab = next(i for i, r in enumerate(R) if sum(bool(re.fullmatch(r"20\d\d\s*[rp]?", lim(int(c) if isinstance(c, float) and c == int(c) else c))) for c in r) >= 5)
-    f = next(r for r in R[cab + 1:] if r and lim(r[0]) == fila)
+    if fila.startswith("encima de "): i = next(i for i, r in enumerate(R) if i > cab and r and lim(r[0]) == fila[10:]); f = R[i - 1]
+    else: f = next(r for r in R[cab + 1:] if r and lim(r[0]) == fila)
     out = []
     for i, c in enumerate(R[cab]):
         t = lim(int(c) if isinstance(c, float) and c == int(c) else c); m = re.fullmatch(r"(20\d\d)\s*([rp]?)", t)
@@ -173,10 +174,109 @@ def informe_2013(tabla, fila, anios, _p={}):
 
 OGPC = "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-po-%20Concepto-y-Origen.pdf"
 INST = "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf"
-for u, pat in ((OGPC, "."), (INST, r"61,500|0?\.92|100,000")):  # sondeo temporal
-    for n, p in enumerate(paginas(baja(u)), 1):
-        if re.search(pat, p): print(f"=== {u[-40:]} p{n}\n{p[:9000]}")
-sys.exit(0)
+
+APE25 = "Junta de Planificación"
+# Rótulo de la fila en la hoja del Apéndice → serie. «encima de X»: la hoja trae las cifras una fila más arriba que su rótulo.
+FED_PERSONAS = {"seguro_social": ("Seguro Social", "Beneficios de Seguro Social"), "medicare": ("Medicare", "Beneficios de Medicare"), "nutricion": ("Asistencia Nutricional", "Asistencia Nutricional"),
+ "veteranos": ("Beneficios a veteranos", "Beneficios a veteranos"), "desastre": ("Ayuda a familias en áreas de desastre", "áreas de desastre"), "vivienda": ("Ayuda para la vivienda", "Ayuda para la vivienda"),
+ "rehabilitacion": ("Rehabilitación de vivienda", "Rehabilitación de vivienda"), "becas": ("Becas", "Becas"), "industrias": ("Subsidios a industrias", "Subsidios a industrias"), "retiro": ("Pensiones del sistema federal de retiro", "de retiro"),
+ "prestamos": ("Cancelaciones de préstamos", "Cancelaciones de préstamos"), "sin_fines": ("Transferencias a instituciones privadas sin fines de lucro", "privadas sin fines de lucro (1)"), "otros": ("Otras transferencias a individuos", "Otros (2)")}
+FED_GOBIERNO = {"total": ("Aportaciones federales al gobierno, total", "Total"), "salud": ("Departamento de Salud", "Departamento de Salud"), "vivienda": ("Departamento de la Vivienda", "Departamento de la Vivienda"), "educacion": ("Departamento de Educación", "Departamento de Educación"),
+ "municipios": ("Municipios", "encima de Municipios"), "carreteras": ("Autoridad de Carreteras y Transportación", "y Transportación (1)"), "puertos": ("Autoridad de los Puertos", "Autoridad de los Puertos"), "acueductos": ("Autoridad de Acueductos y Alcantarillados", "y Alcantarillados"),
+ "upr": ("Universidad de Puerto Rico", "Universidad de Puerto Rico (1)"), "familia": ("Departamento de la Familia", "Departamento de la Familia"), "desempleo": ("Fondo en Fideicomiso del Seguro por Desempleo", "Fondo en Fideicomiso del Seguro"), "ddec": ("Departamento de Desarrollo Económico y Comercio", "y Comercio"),
+ "energia": ("Autoridad de Energía Eléctrica", "Autoridad de Energía Eléctrica"), "emergencias": ("Fondos de manejo de emergencias y desastres, sin especificar la agencia", "encima de y desastres (2)"), "covid": ("Fondos COVID, sin especificar la agencia", "encima de Fondos COVID (2)")}
+# Lo que no lleva fila propia en la página (suma de estas partes + lo demás = total): solo para comprobar la hoja
+RESTO_GOB = ("Gobierno central", "Empresas públicas")
+
+# La propia hoja 21 no suma su total en estos años (partes − total, en millones); la página lo avisa. 2021: es casi la «Rehabilitación de vivienda» (922.0).
+HOJA21 = {2016: -22.4, 2017: 3.2, 2018: -22.8, 2019: -21.6, 2021: 921.9}
+
+def federales():
+    out = {"fp_" + k: (n, "millones de dólares", "fiscal", APE25, de_hoja(APE, r"/2025\.zip$", r"\.xlsx$", "21", f)) for k, (n, f) in FED_PERSONAS.items()}
+    out.update({"fg_" + k: (n, "millones de dólares", "fiscal", APE25, de_hoja(APE, r"/2025\.zip$", r"\.xlsx$", "22", f)) for k, (n, f) in FED_GOBIERNO.items()})
+    v = lambda L: {p["a"]: p["v"] for p in L}
+    tot, partes = v(de_hoja(APE, r"/2025\.zip$", r"\.xlsx$", "21", "Gobierno federal, total")), [v(out["fp_" + k][4]) for k in FED_PERSONAS]
+    for a, t in tot.items():
+        d = round(sum(x.get(a, 0) for x in partes) - t - HOJA21.get(a, 0), 1)
+        if abs(d) > 1.5: sys.exit(f"Tabla 21, {a}: las partes suman {sum(x.get(a, 0) for x in partes):.1f} y el total es {t}")
+    gt = v(out["fg_total"][4]); g = [v(out["fg_" + k][4]) for k in ("municipios", "emergencias", "covid", "desempleo")] + [v(de_hoja(APE, r"/2025\.zip$", r"\.xlsx$", "22", f)) for f in RESTO_GOB]
+    for a, t in gt.items():
+        d = t - sum(x.get(a, 0) for x in g)
+        print(f"Tabla 22, {a}: total {t}, diferencia con sus partes {d:.1f}")
+        if a >= 2020 and abs(d) > 1.5: sys.exit("Tabla 22: las partes no cuadran con el total")  # hasta 2019 la propia hoja no cuadra (hasta 60 millones, en 2019): «Otras» se calcula y lo absorbe
+    return out
+
+def filas_pdf(u, unidad, productor, columnas, filas, anios, pagina=lambda p: True):
+    """Series de una tabla en PDF: {id: (nombre, rótulo de la fila)}; cada rótulo tiene que salir una sola vez."""
+    b = baja(u); h = hashlib.sha256(b).hexdigest(); out = {}
+    L = [(n, l) for n, p in enumerate(paginas(b), 1) for l in p.split("\n") if pagina(p)]
+    for k, (nombre, fila) in filas.items():
+        F = [(n, l) for n, l in L if re.match(r"\s*" + re.escape(fila) + r"\s{2,}", l)]
+        if len(F) != 1: sys.exit(f"La fila «{fila}» sale {len(F)} veces en {u}")
+        n, l = F[0]; V = re.findall(r"\(?-?[\d,]+(?:\.\d+)?\)?|-", l[l.index(fila) + len(fila):])
+        if len(V) < columnas: sys.exit(f"Faltan columnas en «{fila}»: {l}")
+        out[k] = (nombre, unidad, "fiscal", productor, [{"a": a, "v": num(V[i]) if V[i] != "-" else 0, "e": e, "producto": cita_id(u), "url": u, "ruta": copia(u, h), "sha256": h, "pagina": n, "lugar": f"Página {n}, fila {fila}, columna {c}"} for a, i, e, c in anios])
+    return out
+
+USO = {"incentivos": ("Incentivos y subsidios al bienestar social", "Incentivos y Subsidios al Bienestar Social"), "nomina": ("Nómina y costos relacionados", "Nómina y Costos Relacionados"), "englobadas": ("Asignaciones englobadas", "Asignaciones Englobadas"),
+ "pensiones": ("Plan de pensiones (PayGo)", "Plan de Pensiones (PayGo)"), "aportaciones": ("Aportaciones a entidades no gubernamentales", "Aportaciones a Entidades no Gubernamentales"), "profesionales": ("Servicios profesionales", "Servicios Profesionales"),
+ "comprados": ("Servicios comprados", "Servicios Comprados"), "deuda": ("Amortización de la deuda", "Amortización de la Deuda"), "mejoras": ("Inversión en mejoras permanentes", "Inversión en Mejoras Permanentes"), "donativos": ("Donativos, subsidios y otras distribuciones", "Donativos, Subsidios y Otras Distribuciones"),
+ "materiales": ("Materiales y suministros", "Materiales y Suministros"), "otros": ("Otros gastos", "Otros Gastos"), "facilidades": ("Facilidades y pagos por servicios públicos", "Facilidades y Pagos por Servicios Públicos"), "upr": ("Universidad de Puerto Rico", "Universidad de PR (UPR)"),
+ "pareo": ("Pareo de fondos federales", "Asignación Pareo de Fondos Federales"), "equipo": ("Compra de equipo", "Compra de Equipo"), "transportacion": ("Transportación y subsistencia", "Gastos de Transportación y Subsistencia"), "anuncios": ("Anuncios y pautas en medios", "Anuncios y Pautas en Medios"),
+ "atrasadas": ("Deudas de años anteriores", "Pago de Deudas Contraídas en Años Anteriores"), "reserva": ("Reserva presupuestaria", "Reserva Presupuestaria")}
+ORIGEN = {"general": ("Fondo General", "Subtotal Fondo General"), "federal": ("Fondos federales", "Subtotal Fondos Federales"), "especial": ("Ingresos propios y otros fondos especiales", "Subtotal Fondos Ingresos Especiales (SRF's)")}
+
+def presupuesto_ogp():
+    A = [(2025, 0, None, "2025 Gastado"), (2026, 1, None, "2026 Aprobado"), (2027, 2, None, "2027 Aprobado")]; OGP = "Oficina de Gerencia y Presupuesto"
+    out = filas_pdf(OGPC, "miles de dólares", OGP, 3, {**{"uso_" + k: v for k, v in USO.items()}, **{"origen_" + k: v for k, v in ORIGEN.items()}}, A)
+    t = open("data/data.js", encoding="utf-8").read(); total = json.loads(t[t.index("{"):t.rindex("}") + 1])["org"]["total"]
+    for pre in ("uso_", "origen_"):
+        for i, a in enumerate((2025, 2026, 2027)):
+            suma = sum(s[4][i]["v"] for k, s in out.items() if k.startswith(pre))
+            print(f"OGP {pre}{a}: {suma:,.0f}, total {total[i]:,}")
+            if abs(suma - total[i]) > 12: sys.exit("El presupuesto por concepto u origen no suma el total consolidado")
+    return out
+
+IMP = {"corporaciones": ("Contribución sobre ingresos: corporaciones", "Corporaciones"), "ivu": ("Impuesto sobre Ventas y Uso (IVU)", "Impuesto sobre Ventas y Uso (IVU)"), "individuos": ("Contribución sobre ingresos: individuos", "Individuos"), "no_residentes": ("Contribución retenida a no residentes", "Retenida a No Residentes"),
+ "vehiculos": ("Arbitrio de vehículos de motor", "Vehículos de Motor"), "petroleo": ("Arbitrio de productos del petróleo", "Productos del Petróleo"), "sociedades": ("Contribución sobre ingresos: sociedades", "Sociedades"), "alcohol": ("Bebidas alcohólicas", "Bebidas Alcohólicas, Total")}
+
+def impuestos():
+    """De qué impuestos sale el Fondo General: informe de Hacienda de junio, acumulado de julio a junio."""
+    d, b = informe("ingresos-netos-al-fondo-general", r"2026-06\.pdf$"); out = {}
+    P = paginas(b); n = next(i for i, p in enumerate(P) if re.search(r"July to June", p)); L = P[n].split("\n")
+    if not re.search(r"2024-2025\s+2025-2026\s+2024-2025\s+2025-2026", P[n]): sys.exit("El informe de Hacienda de junio cambió de columnas")
+    for k, (nombre, fila) in {**{"imp_" + k: v for k, v in IMP.items()}, "imp_total": ("Ingreso neto al Fondo General, en miles", "Ingreso Neto al Fondo General")}.items():
+        F = [l for l in L if re.match(r"\s*" + re.escape(fila) + r"\s{2,}", l)]  # «Vehículos de Motor» sale primero en los arbitrios y luego en las licencias
+        if not F: sys.exit(f"Sin la fila «{fila}» en el informe de Hacienda")
+        V = [num(x) for x in re.findall(r"\d[\d,]*", F[0][F[0].index(fila) + len(fila):])]
+        out[k] = (nombre, "miles de dólares", "fiscal", "Departamento de Hacienda", [{"a": a, "v": V[i], "e": e, "producto": d["producto"], "url": d["url"], "ruta": d["ruta"], "sha256": d["sha256"], "pagina": n + 1, "lugar": f"Página {n + 1}, fila {fila}, columna {c}"} for a, i, e, c in ((2025, 2, None, "julio a junio 2024-2025"), (2026, 3, "p", "julio a junio 2025-2026"))])
+    for i in (0, 1):
+        s = sum(x[4][i]["v"] for k, x in out.items() if k != "imp_total"); print("Hacienda, suma de los impuestos con fila propia", s, "de", out["imp_total"][4][i]["v"])
+        if s >= out["imp_total"][4][i]["v"]: sys.exit("Los impuestos suman más que el total")
+    return out
+
+ORD = ("uno", "dos", "tres", "cuatro", "cinco")
+def tramos():
+    """Tramos de la contribución regular a individuos (instrucciones de la planilla 2025). Cada «más» impreso tiene que ser la suma de los tramos anteriores."""
+    b = baja(INST); h = hashlib.sha256(b).hexdigest(); P = paginas(b)
+    n = next(i for i, p in enumerate(P, 1) if "TABLA PARA EL CÓMPUTO DE LA CONTRIBUCIÓN" in p and "En exceso de $61,500" in p); p = P[n - 1]
+    m = re.search(r"No mayor de \$([\d,]+)\s+(\d+)%", p); T = [(0, float(m.group(2)), 0.0)]; tope = num(m.group(1))
+    for m in re.finditer(r"En exceso de \$([\d,]+),?\s+(?:\$([\d,]+) más el )?(\d+)%", p): T.append((num(m.group(1)), float(m.group(3)), num(m.group(2) or "0")))
+    if len(T) != 5 or T[1][0] != tope: sys.exit(f"Tramos inesperados: {T}")
+    for i in range(1, 5):
+        c = sum((T[j + 1][0] - T[j][0]) * T[j][1] / 100 for j in range(i))
+        if abs(c - T[i][2]) > .5: sys.exit(f"El tramo {i + 1} no cuadra: {c} y la tabla dice {T[i][2]}")
+    q = next(i for i, x in enumerate(P, 1) if "La Sección 1021.01(c) del Código establece" in x)
+    if not (re.search(r"determinada será el 95%", P[q - 1]) and re.search(r"no exceda de \$100,000", P[q - 1]) and re.search(r"determinada será el 92%", P[q - 1])): sys.exit("Cambió el texto del ajuste de la línea 17")
+    H = "Departamento de Hacienda"
+    s = lambda nombre, unidad, v, pag, lugar: (nombre, unidad, "natural", H, [{"a": 2025, "v": v, "e": None, "producto": cita_id(INST), "url": INST, "ruta": copia(INST, h), "sha256": h, "pagina": pag, "lugar": lugar}])
+    out = {}
+    for i, (d, tasa, _) in enumerate(T):
+        l = f"Página {n}, tabla para el cómputo de la contribución, " + (f"en exceso de ${d:,.0f}" if d else f"no mayor de ${tope:,.0f}")
+        out[f"tramo_{ORD[i]}_desde"] = s(f"Contribución a individuos, tramo {i + 1}: ingreso desde", "dólares", d, n, l); out[f"tramo_{ORD[i]}_tasa"] = s(f"Contribución a individuos, tramo {i + 1}: tasa", "por ciento", tasa, n, l)
+    for k, nombre, v, un in (("menor", "Parte de la contribución que se paga con ingreso bruto de hasta el tope", 92, "por ciento"), ("mayor", "Parte de la contribución que se paga con ingreso bruto sobre el tope", 95, "por ciento"), ("tope", "Tope de ingreso bruto para pagar la parte menor", 100000, "dólares")):
+        out["tramo_ajuste_" + k] = s(nombre, un, v, q, f"Página {q}, línea 17, Sección 1021.01(c)")
+    print("Tramos", T); return out
 
 X25 = X20 = r"\.xlsx$"
 def ape(hoja, fila, **k): return une(de_hoja(APE, r"/2020\.zip$", X20, hoja, fila, anios=range(2011, 2016), **k), de_hoja(APE, r"/2025\.zip$", X25, hoja, fila, **k))
@@ -197,6 +297,7 @@ S = {
           une(informe_2013(29, "TOTAL", range(2004, 2009)), de_hoja(APE, r"/2020\.zip$", X20, "29", "TOTAL"), de_hoja(APE, r"/2025\.zip$", X25, "29", "TOTAL"))),
  "pop": ("Población", "personas", "natural", "Negociado del Censo federal", poblacion()),
 }
+S.update(federales()); S.update(presupuesto_ogp()); S.update(impuestos()); S.update(tramos())
 # El índice de actividad del año fiscal en curso trae un promedio parcial: solo años con sus doce meses
 hoy = date.today(); ult = hoy.year if hoy.month > 7 else hoy.year - 1
 S["act"][4][:] = [p for p in S["act"][4] if p["a"] <= ult]

@@ -324,6 +324,10 @@ jobs:
         continue-on-error: true
         run: node scripts/junta-resumen.mjs
 
+      - name: "Informes recientes de Economía (data/economia-novedades.json)"
+        continue-on-error: true
+        run: node scripts/economia-novedades.mjs
+
       - name: Migración con solo lo nuevo
         id: generar
         run: node scripts/generar-actualizacion.mjs >> "$GITHUB_OUTPUT"

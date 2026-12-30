@@ -1,9 +1,9 @@
-  // Pestaña Economía (#economia; aprobada por el dueño, 28 dic. 2026): las cifras que escogen la gráfica
-  // y, justo debajo, los departamentos y agencias con su presupuesto (una sola página, escogida por el dueño, 29 dic. 2026);
-  // después, lo que decide la Junta de Supervisión Fiscal. La cronología completa desde 1947
+  // Pestaña Economía (#economia), con pestañas como Gobierno (pedido del dueño y maqueta aprobada, 30 dic. 2026):
+  // la casita es el Resumen (las doce cifras con su gráfica, «Informes recientes» y «Próximos informes»); Federales, Presupuesto
+  // e Impuestos (economia-pestanas.js) y Junta traen cada una lo suyo. La cronología completa desde 1947
   // (graficas.js) se abre desde aquí; antes estaba al fondo de Estructura. Las series salen de la base de datos
   // (economic_series y economic_values, BateySupabase.econ; respaldo data/fuentes/economia-series.json): solo fuentes
-  // oficiales, y cada cifra abre su documento en el lugar exacto. El presupuesto es el de D.org (OGP; también en la base) y lo
+  // oficiales, y cada cifra abre su documento en el lugar exacto. El presupuesto de cada entidad es el de D.org (OGP; también en la base) y lo
   // de la Junta, data/junta-resumen.json (ficha-junta.js).
   var ECON = (function () {
     Object.assign(UI.es, { ecChrono: "Cronología desde 1947", ecSrc: "Ver la fuente en el repertorio", ecMax: "{v} en {y}", ecPromesa: "2016: PROMESA y la Junta", ecTable: "Año", ecPick: "Escoja una cifra para ver su gráfica",
@@ -19,7 +19,9 @@
       ecBkr: "Gobierno central en quiebra", ecBkrS: "En quiebra", ecHow: "Cómo pasó", ecNow: "¿Sigue en quiebra?",
       ecH1D: "Año fiscal 2007", ecH1: "Descontada la inflación, el PNB empieza a bajar; la deuda sigue subiendo.", ecH2D: "Agosto de 2015", ecH2: "El gobierno empieza a dejar de pagar su deuda.", ecH3D: "30 de junio de 2016", ecH3: "Se aprueba la ley federal PROMESA, que crea la Junta de Supervisión Fiscal.", ecH4D: "3 de mayo de 2017", ecH4: "El gobierno central entra en quiebra (Título III de PROMESA).", ecH5D: "15 de marzo de 2022", ecH5: "Empieza a regir el plan que reduce la deuda: el gobierno central sale de la quiebra.",
       ecCg: "Gobierno central: salió", ecCgT: "Su plan para reducir la deuda rige desde el 15 de marzo de 2022.", ecAee: "Energía Eléctrica (AEE): sigue en quiebra", ecAeeT: "Desde julio de 2017, sin acuerdo con todos sus acreedores (a octubre de 2026).",
-      ecBud: "Departamentos y agencias", ecBudY: "AF2027 aprobado", ecBudCh: "{p} vs. AF2026", ecAll: "Ver todas las entidades ({n})", ecLess: "Ver solo las primeras",
+      ecTabs: "Secciones de Economía", ecT_res: "Resumen", ecT_fed: "Federales", ecT_pre: "Presupuesto", ecT_imp: "Impuestos", ecT_jun: "Junta",
+      ecRec: "Informes recientes", ecRecAll: "Ver todos los informes recientes", ecRecLess: "Ver menos", ecNext: "Próximos informes", ecNext0: "No hay informes anunciados para los próximos días.", ecRecFail: "No se pudieron cargar los informes recientes. Intente de nuevo más tarde.", ecR_eco: "Economía", ecR_tra: "Trabajo", ecR_con: "Construcción", ecR_jsf: "Junta de Supervisión Fiscal", ecQ: "Trimestre {q} de {y}",
+      ecBudY: "AF2027 aprobado", ecBudCh: "{p} vs. AF2026", ecAll: "Ver todas las entidades ({n})", ecLess: "Ver menos",
       ecJT: "Lo que decide sobre el dinero público", ecPlan: "Plan fiscal certificado más reciente", ecChg: "Cambios de presupuesto, AF{y}", ecChgN: "solicitudes cerradas", ecCon: "Contratos revisados en {y}", ecConN: "contratos", ecWho: "Quiénes son y qué poder tienen",
       ecP_aprobado: "Aprobadas", ecP_observaciones: "Aprobadas con observaciones", ecP_parte: "Aprobadas en parte", ecP_condiciones: "Aprobadas con condiciones", ecP_denegado: "Denegadas", ecP_retirado: "Retiradas o cerradas sin respuesta", ecP_otros: "Otras",
       ecK_aprobado: "Aprobados", ecK_observaciones: "Aprobados con observaciones", ecK_parte: "Aprobados en parte", ecK_condiciones: "Aprobados con condiciones", ecK_denegado: "Rechazados", ecK_retirado: "Retirados o cerrados sin respuesta", ecK_otros: "Otros" });
@@ -36,11 +38,13 @@
       ecBkr: "Central government in bankruptcy", ecBkrS: "In bankruptcy", ecHow: "How it happened", ecNow: "Is it still bankrupt?",
       ecH1D: "Fiscal year 2007", ecH1: "Adjusted for inflation, GNP starts to fall; debt keeps rising.", ecH2D: "August 2015", ecH2: "The government starts missing debt payments.", ecH3D: "June 30, 2016", ecH3: "The federal PROMESA law is enacted, creating the Oversight Board.", ecH4D: "May 3, 2017", ecH4: "The central government enters bankruptcy (PROMESA Title III).", ecH5D: "March 15, 2022", ecH5: "The plan that reduces the debt takes effect: the central government leaves bankruptcy.",
       ecCg: "Central government: out", ecCgT: "Its plan to reduce the debt has been in effect since March 15, 2022.", ecAee: "Electric Power Authority (PREPA): still bankrupt", ecAeeT: "Since July 2017, without an agreement with all its creditors (as of October 2026).",
-      ecBud: "Departments and agencies", ecBudY: "FY2027 approved", ecBudCh: "{p} vs. FY2026", ecAll: "View all entities ({n})", ecLess: "Show only the first ones",
+      ecTabs: "Economy sections", ecT_res: "Overview", ecT_fed: "Federal", ecT_pre: "Budget", ecT_imp: "Taxes", ecT_jun: "Board",
+      ecRec: "Recent reports", ecRecAll: "See all recent reports", ecRecLess: "Show less", ecNext: "Upcoming reports", ecNext0: "No reports have been announced for the coming days.", ecRecFail: "Recent reports could not be loaded. Please try again later.", ecR_eco: "Economy", ecR_tra: "Labor", ecR_con: "Construction", ecR_jsf: "Financial Oversight Board", ecQ: "Quarter {q} of {y}",
+      ecBudY: "FY2027 approved", ecBudCh: "{p} vs. FY2026", ecAll: "View all entities ({n})", ecLess: "Show less",
       ecJT: "What it decides about public money", ecPlan: "Most recent certified fiscal plan", ecChg: "Budget changes, FY{y}", ecChgN: "closed requests", ecCon: "Contracts reviewed in {y}", ecConN: "contracts", ecWho: "Who they are and what powers they have",
       ecP_aprobado: "Approved", ecP_observaciones: "Approved with observations", ecP_parte: "Partially approved", ecP_condiciones: "Approved with conditions", ecP_denegado: "Denied", ecP_retirado: "Withdrawn or closed without answer", ecP_otros: "Other",
       ecK_aprobado: "Approved", ecK_observaciones: "Approved with observations", ecK_parte: "Partially approved", ecK_condiciones: "Approved with conditions", ecK_denegado: "Rejected", ecK_retirado: "Withdrawn or closed without answer", ecK_otros: "Other" });
-    var TOP = 6, sel = "unemp", all = false, wide = null;
+    var sel = "unemp", wide = null, tab = "res", masR = false, NV = null;
     var usd = function (v) { return "$" + fmtN(v); }, usdM = function (v) { return usd(Math.round(v)) + (v ? "\u00a0M" : ""); };
     // f: cifra completa · a: cifra corta (selector, eje y gráfica), con «M» si es en millones (pedido del dueño, 29 dic. 2026) · y: cómo se escribe el año de la cifra
     var pct = function (v) { return v.toFixed(1) + "%"; }, dec = function (v) { return v.toFixed(1); }, af = function (y) { return (lang === "es" ? "AF" : "FY") + y; }, mil = function (v) { return money(v * 1000); };
@@ -58,7 +62,7 @@
       debt: { f: mil, a: usdM, y: af },
       pop: { f: fmtN, a: function (v) { return (v / 1e6).toFixed(2) + "\u00a0M"; } }
     };
-    var SER = {}, state = "load";
+    var SER = {}, DES = {}, state = "load"; // DES: los desgloses de las otras pestañas (fp_, fg_, uso_, origen_, imp_, tramo_)
     function keys() { return Object.keys(K).filter(function (k) { return SER[k]; }); }
     function pts(k) { return SER[k]; }
     // La línea no une años sin dato, ni el cambio de serie de la población (Censo 2020), ni el de la deuda (2018: otra edición, no del todo comparable)
@@ -66,14 +70,15 @@
     function runs(k) { var o = []; splitRuns(pts(k)).forEach(function (r) { var c = CUT[k] ? r.filter(function (p) { return p.yr < CUT[k]; }).length : 0; if (c && c < r.length) o.push(r.slice(0, c), r.slice(c)); else o.push(r); }); return o; }
     function load() {
       return BateySupabase.econ().then(function (L) {
-        var S = {}; L.forEach(function (v) { if (K[v.series_id]) (S[v.series_id] = S[v.series_id] || []).push({ yr: v.year, v: v.value_num, e: v.status, s: v }); });
-        Object.keys(S).forEach(function (k) { S[k].sort(function (a, b) { return a.yr - b.yr; }); });
-        SER = S; state = keys().length ? "ok" : "fail"; if (!SER[sel]) sel = keys()[0] || sel;
+        var S = {}, DS = {}; L.forEach(function (v) { var o = K[v.series_id] ? S : DS; (o[v.series_id] = o[v.series_id] || []).push({ yr: v.year, v: v.value_num, e: v.status, s: v }); });
+        [S, DS].forEach(function (o) { Object.keys(o).forEach(function (k) { o[k].sort(function (a, b) { return a.yr - b.yr; }); }); });
+        SER = S; DES = DS; state = keys().length ? "ok" : "fail"; if (!SER[sel]) sel = keys()[0] || sel;
       }).catch(function () { state = "fail"; }).then(refresh);
     }
     // ⓘ de una cifra: su celda en la hoja oficial, su página en el PDF guardado o, si la fuente no es un documento, su ficha en el repertorio
-    function docI(k, p) {
-      var v = p.s, tip = tt("ecDocI", { y: when(k, p), l: v.locator }), t = tt("ecL_" + k) + ", " + yl(k, p.yr), m = /^(.+?\.(?:xlsx|pdf))(?:, hoja «(.+?)», columna (.+?), fila (.+))?/.exec(v.locator);
+    function docI(k, p) { return docX(p, tt("ecL_" + k) + ", " + yl(k, p.yr), when(k, p)); }
+    function docX(p, t, y) {
+      var v = p.s, tip = tt("ecDocI", { y: y, l: v.locator }), m = /^(.+?\.(?:xlsx|pdf))(?:, hoja «(.+?)», columna (.+?), fila (.+))?/.exec(v.locator);
       var u = v.storage_path && BateySupabase.config.docs + "/" + v.storage_path.split("/").map(encodeURIComponent).join("/"), file = u && v.storage_path.split("/").pop();
       if (u && /\.zip$/i.test(file) && m) return srcI({ zip: { url: u, sha: v.sha256, prod: v.product_id, ruta: v.storage_path, name: m[1], title: t, original: v.original_url, zipFile: file, fb: { t: v.locator }, at: m[2] ? { sheet: m[2], col: m[3], row: m[4] } : { page: v.page } } }, tip);
       if (u && /\.pdf$/i.test(file)) return srcI({ doc: { url: u, original: v.original_url, title_es: t, title_en: t, date: "", file: file, sha256: v.sha256 }, at: v.page ? { page: v.page } : null }, tip);
@@ -168,7 +173,7 @@
     }
     function unhover() { var g = document.querySelector("#ecPlot .hv"), t = document.querySelector("#ecPlot .ec-tip"); if (g) { g.setAttribute("hidden", ""); t.hidden = true; } }
 
-    // ----- Presupuesto por entidad (AF2027, OGP) -----
+    // ----- Presupuesto por entidad (AF2027, OGP; lo dibuja economia-pestanas.js) -----
     // Las entidades que la OGP publica juntas (Asamblea Legislativa, Tribunal General de Justicia) van una sola vez, con ese nombre
     function buds() {
       var seen = {};
@@ -178,15 +183,6 @@
         if (seen[n.bud.shared]) return false; return (seen[n.bud.shared] = true);
       }).sort(function (a, b) { return b.bud.c[2] - a.bud.c[2]; });
     }
-    function budget() {
-      var L = buds(), mx = L[0].bud.c[2], t = D.org.total, show = all ? L : L.slice(0, TOP);
-      return '<section class="ec-card ec-ag"><div class="ec-agh"><h3>' + esc(tt("ecBud")) + '</h3><p><b>' + money(t[2]) + '</b> <small>' + esc(tt("ecBudY")) + ' · ' + srcN(esc(tt("ecBudCh", { p: pctTxt(t[2], t[1]) })), { pop: '<p>' + esc(tt("calcChg")) + '</p>' + popRow(tt("orgFy27"), totN(2)) + popRow(tt("orgFy26"), totN(1)) }, tt("calcTip")) +
-        srcI({ doc: ogpDoc("c"), at: ogpAt(OGP.d && OGP.d.total && OGP.d.total[2]) }, tt("ogpDoc")) + '</small></p></div><ul class="ec-bars">' + show.map(function (n) {
-          var nm = n.bud.shared ? tt(n.bud.shared === "legis" ? "orgSharedLegS" : "orgSharedCrtS") : oname(n);
-          return '<li><button type="button" class="nm" data-ecorg="' + n.id + '">' + esc(nm) + '</button><b>' + budN(money(n.bud.c[2]), n.id, "c", 2) + '</b><i style="width:' + Math.max(.6, n.bud.c[2] / mx * 100).toFixed(2) + '%"></i></li>'; }).join("") +
-        '</ul><button type="button" class="ec-lnk" data-ecall aria-expanded="' + all + '">' + esc(tt(all ? "ecLess" : "ecAll", { n: L.length })) + (all ? "" : " &rsaquo;") + '</button></section>';
-    }
-
     // ----- Lo que decide la Junta -----
     var ST = [["aprobado", 1], ["observaciones", 2], ["parte", 3], ["condiciones", 3], ["denegado", 4], ["retirado", 5], ["otros", 5]];
     function seg(x, pre) {
@@ -215,15 +211,55 @@
       if (sel === "debt" && pair()) return '<table class="two"><tr><th>' + esc(tt("ecTable")) + '</th><th>' + esc(tt("ecS_gnp")) + '</th><th>' + esc(tt("ecDbt")) + '</th><th>' + esc(tt("ecPerH")) + '</th></tr>' + pts(sel).slice().reverse().map(function (p) { var g = gnpAt(p.yr); return '<tr><td>' + p.yr + '</td><td>' + (g ? esc(K.gnp.a(g.v)) + docI("gnp", g) : "—") + '</td><td>' + esc(K.debt.a(p.v)) + docI(sel, p) + '</td><td>' + per(p) + '</td></tr>'; }).join("") + '</table>';
       return '<table><tr><th>' + esc(tt("ecTable")) + '</th><th>' + esc(tt("ecVal")) + '</th><th>' + esc(tt("ecDoc")) + '</th></tr>' + pts(sel).slice().reverse().map(function (p) { return '<tr><td>' + esc(when(sel, p)) + '</td><td>' + esc(K[sel].f(p.v)) + '</td><td>' + docI(sel, p) + '</td></tr>'; }).join("") + '</table>';
     }
-    function render() {
-      var el = document.getElementById("economia");
-      if (state === "load") load(state = "wait");
-      var top = state !== "ok" ? '<section class="ec-card ec-wait"><p class="note" role="status">' + (state === "fail" ? esc(tt("ecFail")) : "") + '</p><button type="button" class="ec-lnk" id="ecoOpen">' + esc(tt("ecChrono")) + ' &rsaquo;</button></section>' : '<section class="ec-card"><div class="ec-inds" role="group" aria-label="' + esc(tt("ecPick")) + '">' + keys().map(function (k) {
+    // ----- Pestañas -----
+    var TH = { res: "", fed: "federales", pre: "presupuesto", imp: "impuestos", jun: "junta" };
+    function hash() { return "#economia" + (TH[tab] ? "/" + TH[tab] : ""); }
+    function fromHash() { var m = /^#economia(?:\/([a-z]+))?$/.exec(location.hash); if (!m) return false; tab = Object.keys(TH).filter(function (k) { return TH[k] === (m[1] || ""); })[0] || "res"; return true; }
+    function tabs() {
+      return '<nav class="gtabs ec-tabs" role="tablist" aria-label="' + esc(tt("ecTabs")) + '"><button type="button" role="tab" class="gt-home" data-ectab="res" aria-selected="' + (tab === "res") + '" aria-label="' + esc(tt("ecT_res")) + '" title="' + esc(tt("ecT_res")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg></button><i class="gt-sep" aria-hidden="true"></i>' +
+        ["fed", "pre", "imp", "jun"].map(function (k) { return '<button type="button" role="tab" data-ectab="' + k + '" aria-selected="' + (tab === k) + '">' + esc(tt("ecT_" + k)) + '</button>'; }).join("") + '</nav>';
+    }
+    function go(k) { if (!TH.hasOwnProperty(k)) k = "res"; tab = k; masR = false; render(); try { history.replaceState(null, "", hash()); } catch (x) {} }
+    // ----- Resumen: informes recientes y próximos (data/economia-novedades.json, scripts/economia-novedades.mjs) -----
+    var ICO = { eco: '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>', tra: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>', con: '<path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/>', jsf: '<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>' }, TC = { eco: "ley", tra: "oe", con: "rg", jsf: "jsf" };
+    function loc() { return lang === "es" ? "es-PR" : "en-US"; }
+    function hoy() { return new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10); }
+    function dia(f) { var d = new Date(f + "T12:00:00"), o = function (k) { var r = {}; r[k] = "short"; return d.toLocaleDateString(loc(), r).replace(".", ""); }; return { n: d.getDate(), w: o("weekday"), m: o("month") }; }
+    function perT(p) { var m = /^(\d{4})-T(\d)$/.exec(p || ""); return !p ? "" : m ? tt("ecQ", { q: m[2], y: m[1] }) : /^\d{4}-\d\d$/.test(p) ? fmtDate(p) : p; }
+    // Un PDF se abre en el visor; lo demás (hojas y ZIP), en la ficha del informe en Fuentes
+    function informe(x) {
+      var base = window.BateySupabase && BateySupabase.config.docs, at;
+      if (x.ruta && base) { if (x._k == null) x._k = DOCV.push({ type: x.t === "jsf" ? "jsf" : "informe", title_es: x.n, title_en: x.n, date: x.f, file: x.archivo, bytes: x.bytes, sha256: x.sha256, path: x.ruta, url: base + "/" + x.ruta.split("/").map(encodeURIComponent).join("/"), original: x.u }) - 1; at = 'data-docv="' + x._k + '"'; }
+      else if (x.id) at = 'data-fuo="' + esc(x.id) + '" data-fuu="' + esc(x.u) + '"';
+      else return "";
+      var s = [perT(x.p), x.a].filter(Boolean).join(" · ");
+      return '<div class="nov-e"><button type="button" class="nov-it" ' + at + ' style="--tc:var(--nov-' + TC[x.t] + ')"><span class="nov-tag"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[x.t] + '</svg>' + esc(tt("ecR_" + x.t)) + '</span><b>' + esc(x.n) + '</b>' + (s ? '<span class="nov-m">' + esc(s) + '</span>' : '') + '</button></div>';
+    }
+    function feed() {
+      if (!NV) return '<div class="nov ec-nov"></div>';
+      if (NV === "fail") return '<div class="nov ec-nov"><p class="note" role="status">' + esc(tt("ecRecFail")) + '</p></div>';
+      var h = hoy(), L = masR ? NV.items : NV.items.slice(0, 6), days = [], P = NV.proximos.filter(function (x) { return x.f >= h; }).slice(0, 5);
+      L.forEach(function (x) { var d = days[days.length - 1]; if (!d || d.f !== x.f) days.push(d = { f: x.f, it: [] }); d.it.push(x); });
+      return '<div class="nov ec-nov"><div class="nov-main"><div class="nov-fh"><h3>' + esc(tt("ecRec")) + '</h3></div>' + days.map(function (d) { var o = dia(d.f); return '<div class="nov-row"><h4 class="nov-date"><span>' + esc(o.w + " " + o.n + " " + o.m) + '</span></h4><div class="nov-its">' + d.it.map(informe).join("") + '</div></div>'; }).join("") +
+        (NV.items.length > 6 ? '<button type="button" class="nov-more" data-ecmas aria-expanded="' + masR + '">' + esc(tt(masR ? "ecRecLess" : "ecRecAll")) + '</button>' : '') + '</div><aside class="nov-up"><h3>' + esc(tt("ecNext")) + '</h3>' +
+        (P.length ? P.map(function (x) { var o = dia(x.f), s = [x.a, perT(x.p)].filter(Boolean).join(" · "); return '<' + (x.id ? 'button type="button" data-fuo="' + esc(x.id) + '"' : 'div') + ' class="nov-ue uno"><span class="nov-cd"><b>' + o.n + '</b><small>' + esc(o.m) + '</small></span><span><span class="nov-ul"><b>' + esc(lang === "es" ? x.n : x.o) + '</b><span>' + esc(s) + '</span></span></span></' + (x.id ? "button" : "div") + '>'; }).join("") : '<p class="note">' + esc(tt("ecNext0")) + '</p>') + '</aside></div>';
+    }
+    fetch("data/economia-novedades.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { NV = j; }, function () { NV = "fail"; }).then(refresh);
+    function resumen() {
+      return '<section class="ec-card"><div class="ec-inds" role="group" aria-label="' + esc(tt("ecPick")) + '">' + keys().map(function (k) {
           return '<button type="button" data-ecind="' + k + '" aria-pressed="' + (k === sel) + '" title="' + esc(tt("ecL_" + k)) + '"><span>' + esc(tt("ecS_" + k)) + '</span><b>' + esc(K[k].a(last(k).v)).replace(/\u00a0M$/, '<small>\u00a0M</small>') + '</b></button>'; }).join("") +
-        '</div><div class="ec-cap">' + caption() + '</div><div class="ec-plot" id="ecPlot"></div><div id="ecStory">' + story() + '</div><div class="ec-ft"><details class="ec-tab"><summary>' + esc(tt("ecAllV")) + '</summary><div></div></details><button type="button" class="ec-lnk" id="ecoOpen">' + esc(tt("ecChrono")) + ' &rsaquo;</button></div></section>';
-      el.innerHTML = top + '<div class="ec-cols">' + budget() + board() + '</div>';
+        '</div><div class="ec-cap">' + caption() + '</div><div class="ec-plot" id="ecPlot"></div><div id="ecStory">' + story() + '</div><div class="ec-ft"><details class="ec-tab"><summary>' + esc(tt("ecAllV")) + '</summary><div></div></details><button type="button" class="ec-lnk" id="ecoOpen">' + esc(tt("ecChrono")) + ' &rsaquo;</button></div></section>' + feed();
+    }
+    //@incluir pantallas/economia-pestanas.js
+    function render() {
+      var el = document.getElementById("economia"), h;
+      if (state === "load") load(state = "wait");
+      if (tab === "jun") h = board();
+      else if (state === "ok") h = tab === "res" ? resumen() : PES[tab]();
+      else h = '<section class="ec-card ec-wait"><p class="note" role="status">' + (state === "fail" ? esc(tt("ecFail")) : "") + '</p>' + (tab === "res" ? '<button type="button" class="ec-lnk" id="ecoOpen">' + esc(tt("ecChrono")) + ' &rsaquo;</button>' : '') + '</section>' + (tab === "res" ? feed() : "");
+      el.innerHTML = tabs() + h;
       el.setAttribute("aria-label", tt("tabEcon"));
-      plot();
+      plot(); PES.draw();
     }
     // La tabla se dibuja solo al abrirla (el desempleo trae medio siglo)
     function fillTab() { var t = document.querySelector(".ec-tab"); if (t && t.open) t.lastElementChild.innerHTML = table(); }
@@ -232,25 +268,23 @@
     var root = document.getElementById("economia");
     root.addEventListener("click", function (e) {
       var b = e.target.closest("[data-ecind]"), o;
+      o = e.target.closest("[data-ectab]"); if (o) { go(o.dataset.ectab); root.querySelector('[data-ectab="' + tab + '"]').focus({ preventScroll: true }); return; }
       if (b) {
         sel = b.dataset.ecind;
         Array.prototype.forEach.call(root.querySelectorAll("[data-ecind]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         root.querySelector(".ec-cap").innerHTML = caption(); document.getElementById("ecStory").innerHTML = story(); plot(); fillTab(); return;
       }
-      if (e.target.closest("[data-ecall]")) {
-        all = !all; var c = e.target.closest(".ec-card"), d = document.createElement("div"); d.innerHTML = budget();
-        c.replaceWith(d.firstChild); root.querySelector("[data-ecall]").focus({ preventScroll: true });
-        if (!all) root.querySelector(".ec-bars").scrollIntoView({ block: "center" });
-        return;
-      }
+      if (e.target.closest("[data-ecmas]")) { masR = !masR; var d = document.createElement("div"); d.innerHTML = feed(); root.querySelector(".ec-nov").replaceWith(d.firstChild); root.querySelector("[data-ecmas]").focus({ preventScroll: true }); return; }
+      if (PES.tap(e)) return;
       o = e.target.closest("[data-ecorg]"); if (o) openSheet(o.dataset.ecorg);
     });
+    root.addEventListener("input", function (e) { PES.input(e); });
     root.addEventListener("toggle", fillTab, true);
-    root.addEventListener("pointermove", function (e) { if (e.target.closest("#ecPlot")) hover(e); else unhover(); });
-    root.addEventListener("pointerdown", function (e) { if (e.target.closest("#ecPlot")) hover(e); });
-    root.addEventListener("pointerleave", unhover);
-    window.addEventListener("resize", function () { var p = document.getElementById("ecPlot"); if (on() && p && p.clientWidth !== wide) plot(); });
+    root.addEventListener("pointermove", function (e) { if (e.target.closest("#ecPlot")) hover(e); else unhover(); PES.hover(e); });
+    root.addEventListener("pointerdown", function (e) { if (e.target.closest("#ecPlot")) hover(e); PES.hover(e); });
+    root.addEventListener("pointerleave", function () { unhover(); PES.hover(null); });
+    window.addEventListener("resize", function () { var p = document.getElementById("ecPlot"); if (on() && p && p.clientWidth !== wide) plot(); if (on()) PES.resize(); });
     document.querySelector(".lang").addEventListener("click", function () { setTimeout(refresh, 0); });
     JFIC.ready.then(refresh);
-    return { show: render, refresh: refresh };
+    return { show: render, refresh: refresh, hash: hash, fromHash: fromHash, go: go };
   })();

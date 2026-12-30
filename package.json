@@ -5,7 +5,8 @@
   "scripts": {
     "test:db": "node tests/sql/run.mjs",
     "comparar:supabase": "NODE_USE_ENV_PROXY=1 node scripts/comparar-supabase.mjs",
-    "test:pantallas": "playwright test"
+    "test:pantallas": "playwright test",
+    "test:filtro": "node --test tests/filtro/*.test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.0",

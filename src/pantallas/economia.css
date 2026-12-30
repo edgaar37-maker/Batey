@@ -1,6 +1,6 @@
 /* Pestaña Economía y ficha de la Junta de Supervisión Fiscal (aprobadas por el dueño, 28 dic. 2026).
    --ec1…5: colores de las gráficas (comprobados para daltonismo en claro y en oscuro); --jf: el color de la Junta. */
-:root { --ec1: #1A6E82; --ec2: #4C8B4A; --ec3: #B9832A; --ec4: #A93A3A; --ec5: #93A09E; --jf: #E8DDB8; }
+:root { --ec1: #1A6E82; --ec2: #4C8B4A; --ec3: #B9832A; --ec4: #A93A3A; --ec5: #93A09E; --jf: #EBDDB0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ec1: #58AFC4; --ec2: #6FB56A; --ec3: #B8862B; --ec4: #D0506A; --ec5: #7D828B; } }
 :root[data-theme="dark"] { --ec1: #58AFC4; --ec2: #6FB56A; --ec3: #B8862B; --ec4: #D0506A; --ec5: #7D828B; }
 .ec { display: flex; flex-direction: column; gap: 20px; }

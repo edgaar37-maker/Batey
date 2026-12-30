@@ -4,10 +4,10 @@
   // los lectores de data/fuentes/). Muestra los últimos 6 y «Ver todo lo reciente»; el embudo filtra por
   // tipo (se guarda en el navegador). Cada acontecimiento se abre ahí mismo, debajo de su tarjeta.
   var NOV = (function () {
-    Object.assign(UI.es, { novH: "Lo más reciente", novLoad: "Cargando…", novUpH: "Próximo en el calendario", novFilt: "Filtrar por tipo", novShow: "Mostrar", novAll: "Ver todo lo reciente", novLess: "Ver menos", novNone: "No hay acontecimientos de este tipo en las últimas semanas.", novFail: "No se pudo cargar lo más reciente; intente más tarde.", novOneFail: "No se pudo cargar el detalle; intente más tarde o abra el documento oficial.", novToday: "Hoy", novYest: "Ayer", novCalAll: "Ver el calendario del Senado y la Cámara", novUp0: "No hay vistas ni sesiones anunciadas para los próximos días.",
+    Object.assign(UI.es, { novH: "Lo más reciente", novLoad: "Cargando…", novUpH: "Próximo en el calendario", novFilt: "Filtrar por tipo", novShow: "Mostrar", novAll: "Ver todo lo reciente", novLess: "Ver menos", novNone: "No hay acontecimientos de este tipo en las últimas semanas.", novFail: "No se pudo cargar lo más reciente; intente más tarde.", novOneFail: "No se pudo cargar el detalle; intente más tarde o abra el documento oficial.", novToday: "Hoy", novYest: "Ayer", novUpN: "+{n} más", novUp0: "No hay vistas ni sesiones anunciadas para los próximos días.",
       nov_ley: "Ley", nov_oe: "Orden ejecutiva", nov_nm: "Nombramiento", nov_cal: "Calendario", nov_rg: "Reglamento", nov_oc: "Contralor", nov_jsf: "Junta de Supervisión", novJsf_contratos: "{n} contratos revisados", novJsf_contratos1: "1 contrato revisado", novJsf_presupuesto: "{n} cambios de presupuesto", novJsf_presupuesto1: "1 cambio de presupuesto", novJsf_leyes: "Revisión de ley", novF_jsf: "Junta de Supervisión Fiscal", novF_ley: "Leyes", novF_oe: "Órdenes ejecutivas", novF_nm: "Nombramientos", novF_cal: "Calendario", novF_rg: "Reglamentos", novF_oc: "Contralor", nov_senate: "Senado", nov_house: "Cámara",
       gt_aria: "Secciones de Gobierno", gt_res: "Resumen", gt_eje: "Ejecutivo", gt_sen: "Senado", gt_cam: "Cámara", gt_alc: "Alcaldías", gt_ley: "Leyes", gtCalLink: "Calendario", gtMembers: "Integrantes y votaciones" });
-    Object.assign(UI.en, { novH: "Latest", novLoad: "Loading…", novUpH: "Coming up on the calendar", novFilt: "Filter by type", novShow: "Show", novAll: "See everything recent", novLess: "Show less", novNone: "Nothing of this type in the last few weeks.", novFail: "The latest updates could not be loaded; try again later.", novOneFail: "The details could not be loaded; try again later or open the official document.", novToday: "Today", novYest: "Yesterday", novCalAll: "See the Senate and House calendar", novUp0: "No hearings or sessions have been announced for the coming days.",
+    Object.assign(UI.en, { novH: "Latest", novLoad: "Loading…", novUpH: "Coming up on the calendar", novFilt: "Filter by type", novShow: "Show", novAll: "See everything recent", novLess: "Show less", novNone: "Nothing of this type in the last few weeks.", novFail: "The latest updates could not be loaded; try again later.", novOneFail: "The details could not be loaded; try again later or open the official document.", novToday: "Today", novYest: "Yesterday", novUpN: "+{n} more", novUp0: "No hearings or sessions have been announced for the coming days.",
       nov_ley: "Law", nov_oe: "Executive order", nov_nm: "Appointment", nov_cal: "Calendar", nov_rg: "Regulation", nov_oc: "Comptroller", nov_jsf: "Oversight Board", novJsf_contratos: "{n} contracts reviewed", novJsf_contratos1: "1 contract reviewed", novJsf_presupuesto: "{n} budget changes", novJsf_presupuesto1: "1 budget change", novJsf_leyes: "Law review", novF_jsf: "Financial Oversight Board", novF_ley: "Laws", novF_oe: "Executive orders", novF_nm: "Appointments", novF_cal: "Calendar", novF_rg: "Regulations", novF_oc: "Comptroller", nov_senate: "Senate", nov_house: "House",
       gt_aria: "Government sections", gt_res: "Overview", gt_eje: "Executive", gt_sen: "Senate", gt_cam: "House", gt_alc: "Mayors", gt_ley: "Laws", gtCalLink: "Calendar", gtMembers: "Members and votes" });
     var TIPOS = ["ley", "oe", "nm", "cal", "rg", "oc", "jsf"], VER = 6, S = { data: null, all: false, off: {}, item: [], open: null };
@@ -28,7 +28,7 @@
       return t.charAt(0).toUpperCase() + t.slice(1);
     }
     function sub(x) {
-      if (x.t === "cal") return [tt("nov_" + x.ch), x.k, x.h ? x.h.replace(/^0/, "") : ""].filter(Boolean).join(" · ");
+      if (x.t === "cal") return [tt("nov_" + x.ch), x.k, x.h ? fmtTime(x.h) : ""].filter(Boolean).join(" · ");
       if (x.t === "nm" && x.k) return x.k;
       if (x.t === "jsf") return x.g === "biblioteca" ? x.k || "" : x.g === "leyes" ? tt("novJsf_leyes") : "";
       return "";
@@ -54,12 +54,18 @@
       return days.map(function (d) { return '<div class="nov-row">' + dayHead(d.f) + '<div class="nov-its">' + d.it.map(itemHtml).join("") + '</div></div>'; }).join("") +
         (n > VER ? '<button type="button" class="nov-more" data-novall>' + esc(tt(S.all ? "novLess" : "novAll")) + '</button>' : '');
     }
+    // Lo próximo, solo lo esencial (pedido del dueño, 29 dic. 2026): fecha, cuerpo, qué es y hora. Un bloque por día y
+    // cuerpo, hasta 4 eventos y «+N más»; al tocarlo se abre ese día en el calendario de ese cuerpo.
     function proximos() {
-      var h = hoy(), up = S.data.items.filter(function (x) { return x.t === "cal" && x.f >= h; }).sort(function (a, b) { return a.f.localeCompare(b.f) || String(a.h || "").localeCompare(String(b.h || "")); }).slice(0, 3);
-      return '<h3>' + esc(tt("novUpH")) + '</h3>' + (up.length ? up.map(function (x) {
-        var D = dd(x.f), k = S.item.push(x) - 1;
-        return envuelve(x, '<button type="button" class="nov-ue" data-novi="' + k + '" aria-expanded="false"><span class="nov-cd"><b>' + D.getDate() + '</b><small>' + esc(D.toLocaleDateString(loc(), { month: "short" }).replace(".", "")) + '</small></span><span><span class="nov-tag" style="--tc:var(--nov-cal)">' + esc(sub(x)) + '</span><b>' + esc(x.n) + '</b>' + (x.d ? '<span class="nov-m">' + esc(x.d) + '</span>' : '') + '</span></button>');
-      }).join("") : '<p class="note">' + esc(tt("novUp0")) + '</p>') + '<button type="button" class="nov-link" data-hxcal="senate">' + esc(tt("novCalAll")) + ' ›</button>';
+      var h = hoy(), g = {}, ds = [];
+      S.data.items.filter(function (x) { return x.t === "cal" && x.f >= h; }).sort(function (a, b) { return a.f.localeCompare(b.f) || String(b.ch).localeCompare(String(a.ch)) || String(a.h || "99").localeCompare(String(b.h || "99")); })
+        .forEach(function (x) { var k = x.f + x.ch; if (ds.indexOf(x.f) < 0) ds.push(x.f); (g[k] = g[k] || []).push(x); });
+      var bs = Object.keys(g).map(function (k) { return g[k]; }).filter(function (l) { return ds.indexOf(l[0].f) < 3; });
+      return '<h3>' + esc(tt("novUpH")) + '</h3>' + (bs.length ? bs.map(function (l) {
+        var x = l[0], D = dd(x.f), uno = l.length === 1, ev = function (e) { return '<span class="nov-ul"><b>' + esc(e.k || e.n) + '</b>' + (e.h ? '<span>' + esc(fmtTime(e.h)) + '</span>' : '') + '</span>'; };
+        return '<button type="button" class="nov-ue' + (uno ? ' uno' : '') + '" data-hxcal="' + x.ch + '" data-hxday="' + x.f + '"><span class="nov-cd"><b>' + D.getDate() + '</b><small>' + esc(D.toLocaleDateString(loc(), { month: "short" }).replace(".", "")) + '</small></span><span><span class="nov-tag" style="--tc:var(--nov-cal)">' + esc(tt("nov_" + x.ch)) + '</span>' +
+          l.slice(0, 4).map(ev).join("") + (l.length > 4 ? '<span class="nov-um">' + esc(tt("novUpN", { n: l.length - 4 })) + '</span>' : '') + '</span></button>';
+      }).join("") : '<p class="note">' + esc(tt("novUp0")) + '</p>');
     }
     function filtro() {
       return '<div class="nov-fw"><button type="button" class="nov-filt' + (Object.keys(S.off).some(function (k) { return S.off[k]; }) ? ' on' : '') + '" data-novf aria-expanded="false" aria-controls="novfm" aria-label="' + esc(tt("novFilt")) + '" title="' + esc(tt("novFilt")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg></button>' +
@@ -126,7 +132,7 @@
           var bo = e.target.closest("[data-btorder]"); if (bo) { setTab("batey"); window.BateyConversaciones.openOrder(+bo.dataset.btorder); }
           return;
         }
-        var c = e.target.closest("[data-hxcal]"); if (c) { hxCal(c.dataset.hxcal); return; }
+        var c = e.target.closest("[data-hxcal]"); if (c) { hxCal(c.dataset.hxcal, c.dataset.hxday); return; }
       });
       el.addEventListener("toggle", function (e) { if (e.target.open && e.target.closest(".nov-x")) LEYES.fill(e.target); }, true);
       el.addEventListener("change", function (e) {

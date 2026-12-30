@@ -33,6 +33,7 @@ function pasadas(url) {
   const o = +q("offset");
   return { status: 200, contentType: "application/json", headers: { "Content-Range": `${o}-${o}/${f.length}`, "Access-Control-Expose-Headers": "Content-Range", "Access-Control-Allow-Origin": "*" }, body: JSON.stringify(f.slice(o, o + +q("limit"))) };
 }
+const enRango = (f, qs) => qs.every((x) => x.startsWith("lt.") ? f < x.slice(3) : f >= x.replace(/^gte\./, ""));
 const sinLey = ({ _ley, ...r }) => r;
 
 // Supabase falso: responde con la copia fija (datos-fijos/supabase.json) solo las consultas
@@ -59,8 +60,8 @@ function supabaseFalso(url) {
   if (tabla === "rpc/past_laws_facets") { const n = url.searchParams.get("desde") === "2017-01-02" ? 60 : 0; return json({ total: n, pending: 0, nature: n ? { enmienda: n } : {}, subject: n ? { 3: 2 } : {} }); }
   if (tabla === "rpc/buscar") return json(BUSQ[url.searchParams.get("q")] || []);
   if (tabla === "roll_call_votes") return json(FIJOS.votosDe[(q("people.full_name")[0] || "").replace(/^eq\./, "")] || []);
-  if (tabla === "legislative_events") return json(FIJOS.calendario.eventos.filter((e) => e.starts_on >= q("starts_on")[0].replace(/^gte\./, "")));
-  if (tabla === "session_documents") return json(FIJOS.calendario.documentos.filter((d) => d.session_on >= q("session_on")[0].replace(/^gte\./, "")));
+  if (tabla === "legislative_events") return json(FIJOS.calendario.eventos.filter((e) => enRango(e.starts_on, q("starts_on"))));
+  if (tabla === "session_documents") return json(FIJOS.calendario.documentos.filter((d) => enRango(d.session_on, q("session_on"))));
   return { status: 503, contentType: "application/json", body: '{"message":"sin copia fija en las pruebas"}' };
 }
 

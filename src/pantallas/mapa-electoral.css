@@ -158,8 +158,21 @@
 .mapfoot .ekey { position: absolute; z-index: 30; right: 0; bottom: calc(100% + 8px); width: min(300px, 100%); flex-direction: column; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,.22); font-size: 12.5px; line-height: 1.45; }
 .mapfoot .ekey[hidden] { display: none; }
 .mapfoot .ekey > span { display: flex; align-items: baseline; } .mapfoot .ekey i { flex: none; } .mapfoot .ekey .kS { display: none; }
+/* Al acercarlo o moverlo, el mapa llega hasta los bordes de la tarjeta (pedido del dueño, 29 dic. 2026): el dibujo se
+   sale de su marco (que sigue mandando en el tamaño y el acercamiento) y lo corta la columna, que cubre el relleno de la
+   tarjeta. En las orillas se desvanece un poco; los botones y la leyenda quedan encima. */
+.emapcard { --cpx: 16px; --cpt: 16px; --cpb: 14px; }
+.emapcard > .mapcol { position: relative; z-index: 0; margin: calc(-1 * var(--cpt)) calc(-1 * var(--cpx)) calc(-1 * var(--cpb)); padding: var(--cpt) var(--cpx) var(--cpb); border-radius: 8px; overflow: hidden; overflow: clip; }
+.mapcol .emap { overflow: visible; }
+.mapcol > .emode { position: relative; z-index: 2; background: var(--paper); }
+.mapcol::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 12px 5px var(--paper); opacity: 0; transition: opacity .3s ease; }
+.mapcol:has(.ezout:not(:disabled))::after { opacity: 1; }
+.mapcol:has(.ezout:not(:disabled)) { cursor: grab; }
+.mapfoot::before { content: ""; position: absolute; z-index: -1; inset: -14px calc(-1 * var(--cpx)) -200px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--paper) 14px); }
+.mapfoot { z-index: 2; cursor: default; }
+.eplan { position: relative; z-index: 3; }
 @media (max-width: 640px) {
-  .ecard.emapcard { padding: 12px 12px 10px; }
+  .ecard.emapcard { padding: 12px 12px 10px; --cpx: 12px; --cpt: 12px; --cpb: 10px; }
   .etool .tdd { flex: 1 1 0; min-width: 0; } .etool .tddb { width: 100%; }
   .etool .ezout { order: 1; margin-left: 0; } .etool .seg { order: 2; }
   .etool .tddb svg { margin-left: auto; }

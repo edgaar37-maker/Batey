@@ -1,0 +1,36 @@
+name: Sondeo de la deuda (temporal)
+on:
+  push:
+    branches: [claude/project-thread-w45v8u]
+    paths: [.github/workflows/sondeo-deuda.yml]
+permissions: { contents: read }
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: plan2026, id: 1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP }
+          - { n: anual2025, id: 1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6 }
+          - { n: anual2024, id: 1PSqdO3tsIvvdHTfOl0I8dc34CPoGTFsZ }
+          - { n: poa, id: 1HRlKZOKo370WXPlZckgdp1RrxiyXSvWi }
+          - { n: gestion, id: 1daag2SHaO8GAbnSRYmxOhyaGZeFBuG9r }
+          - { n: gao, u: "https://www.gao.gov/assets/gao-25-108629.pdf" }
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - run: |
+          U="${{ matrix.u }}"; [ -n "$U" ] || U="https://drive.usercontent.google.com/download?id=${{ matrix.id }}&export=download&confirm=t"
+          curl -sSL -m 90 -A "Mozilla/5.0" -o a.pdf "$U"; file a.pdf; ls -l a.pdf; pdfinfo a.pdf | grep -E "Pages|Title" || true
+          pdftotext -layout a.pdf a.txt
+          python3 - <<'P'
+          import re
+          P=open("a.txt",errors="replace").read().split("\f"); R=[]
+          for i,p in enumerate(P):
+              s=len(re.findall(r"debt service|outstanding debt|total debt|maturit|restructur|Debt Management|bonds outstanding",p,re.I))+3*len(re.findall(r"\b20[2-5]\d\s+20[2-5]\d\s+20[2-5]\d",p))*bool(re.search("debt",p,re.I))
+              if s>=5: R.append((s,i))
+          print("paginas",len(P),[(i+1,s) for s,i in sorted(R,reverse=True)][:60])
+          for s,i in sorted(sorted(R,reverse=True)[:22],key=lambda x:x[1]):
+              print(f"\n===== pag {i+1} ({s})\n"+re.sub(r" {4,}","   ",re.sub(r"\n\s*\n+","\n",P[i]))[:4500])
+          P

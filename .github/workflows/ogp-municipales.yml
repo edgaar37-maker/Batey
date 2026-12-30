@@ -1,13 +1,14 @@
 name: Documentos municipales de la OGP
 
-# Corre scripts/ogp_municipales_docs.py: inventario de todo lo municipal que enlaza la OGP. La nube de Claude no
-# alcanza docs.pr.gov; GitHub sí. Corre a mano o al cambiar el programa en una rama.
+# scripts/ogp_municipales_docs.py (a mano): inventario de todo lo municipal que enlaza la OGP. scripts/ogp_municipales_lectura.py
+# (a mano o al cambiarlo en una rama): gasto por departamento, empleados, policías, sueldos y deuda. La nube de Claude no
+# alcanza docs.pr.gov; GitHub sí.
 on:
   workflow_dispatch:
   push:
     branches-ignore: [main, datos/actualizacion-automatica]
     paths:
-      - scripts/ogp_municipales_docs.py
+      - scripts/ogp_municipales_lectura.py
       - .github/workflows/ogp-municipales.yml
 
 permissions:
@@ -25,13 +26,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Herramientas
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
-      - name: Volcar palabras (temporal)
-        run: python3 scripts/_volcar.py
+      - name: Inventario (solo a mano; tarda unos minutos)
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/ogp_municipales_docs.py | tee inventario.txt
+      - name: Lectura
+        run: |
+          set -o pipefail
+          python3 scripts/ogp_municipales_lectura.py | tee registro.txt
+          grep -E '^==|SIN LEER|⚠️' registro.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Subir el resultado a la rama
         if: github.ref_name != 'main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fuentes/ogp-municipales.json
-          git commit -m "Inventario de documentos municipales de la OGP" || exit 0
+          git add data/fuentes/ogp-municipales.json data/fuentes/municipios-datos.json data/fuentes/municipios data/fuentes/documentos-municipales.json
+          git commit -m "Documentos municipales de la OGP: inventario y lectura" || exit 0
           git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

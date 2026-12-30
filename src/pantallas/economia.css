@@ -35,6 +35,26 @@
 .ec-plot .hv line { stroke: var(--ink2); }
 .ec-tip { position: absolute; top: 0; pointer-events: none; white-space: nowrap; background: var(--card); border: 1px solid var(--rule2); border-radius: 7px; padding: 4px 9px; font-size: 12.5px; color: var(--ink2); box-shadow: 0 4px 14px rgba(0,0,0,.14); }
 .ec-tip b { color: var(--ink); }
+/* Deuda contra PNB: dos líneas, momentos numerados y estado de la quiebra */
+.ec-plot .ln.d { stroke: var(--ec4); } .ec-plot .dt.d { fill: var(--ec4); }
+.ec-plot .bk { fill: var(--ec4); opacity: .09; }
+.ec-plot .hl { stroke: var(--ink2); stroke-dasharray: 3 4; opacity: .75; }
+.ec-plot .hc { fill: var(--ink); }
+.ec-plot .hn { fill: var(--paper); font-weight: 700; font-size: 10.5px; }
+.ec .ec-per { font: 500 20px/1.3 var(--f-serif); color: var(--ink); }
+.ec-ky { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.ec .ec-cap .ec-ky { margin-top: 8px; }
+.ec-ky i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.ec-hi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 0 24px; }
+.ec-hi li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; padding: 7px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.4; }
+.ec-hi i { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 11px/20px var(--f-sans); text-align: center; }
+.ec-hi b { font-weight: 600; }
+.ec-st { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 8px; }
+.ec-st p { margin: 0; border: 1px solid var(--rule2); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; line-height: 1.4; color: var(--ink2); }
+.ec-st b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.ec-st .q { border-color: var(--ec4); background: color-mix(in srgb, var(--ec4) 8%, var(--paper)); }
+.ec-nt { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 110ch; }
+.ec-tab .two th:last-child, .ec-tab .two td:last-child { text-align: left; }
 .ec-wait { min-height: 330px; }
 .ec-ft { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 14px; }
 .ec-tab { margin-top: 12px; font-size: 14px; }

@@ -1,0 +1,51 @@
+name: Sondeo gasto por agencia e IVU (temporal)
+# Muestra en el registro el texto de los documentos públicos de la OGP y Hacienda, para programar su lector. Se quita antes de la PR.
+on:
+  push:
+    branches: [claude/project-thread-w45v8u]
+    paths: [.github/workflows/sondeo-gasto.yml]
+permissions:
+  contents: read
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Bajar
+        run: |
+          mkdir -p /tmp/d; cd /tmp/d
+          UA="Mozilla/5.0 (compatible; investigacion-civica)"
+          b() { curl -sL -m 200 --retry 2 -A "$UA" -o "$1" -w "%{http_code} %{size_download} $1\n" "$2" || echo "fallo $1"; }
+          b sabana.xlsx "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Sabana-Agencias-Integrantes-Plan-Fiscal.xlsx" &
+          b cert.pdf "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Certified-Budget-Resolution-and-Control-Language-June-29-2026.pdf" &
+          b ivu26.pdf "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf" &
+          b cod.pdf "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/C%C3%B3digos/1-2011/1-2011.pdf" &
+          b mun.pdf "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/107-2020.pdf" &
+          b fam.pdf "https://bvirtualogp.pr.gov/ogp/Bvirtual/LeyesOrganicas/PDF/19-2014.pdf" &
+          wait
+          for f in *.pdf; do pdftotext -layout $f ${f%.pdf}.txt; echo "$f $(pdfinfo $f | grep Pages) $(wc -c < ${f%.pdf}.txt)"; done
+      - name: Hoja de la OGP
+        run: |
+          python3 - <<'P'
+          import sys; sys.path.insert(0, "scripts")
+          from extraer_datos import leer_xlsx
+          for h, F in leer_xlsx(open("/tmp/d/sabana.xlsx", "rb").read()).items():
+              print("HOJA", h, len(F))
+              for r in F[:12000]: print("X|" + "|".join("" if c is None else str(c)[:70] for c in r))
+          P
+      - name: IVU
+        if: always()
+        run: |
+          cat /tmp/d/ivu26.txt
+          python3 - <<'P'
+          import re
+          for f in ("cod", "mun", "fam"):
+              P = open(f"/tmp/d/{f}.txt").read().split("\f")
+              for i, p in enumerate(P):
+                  if re.search(r"Fondo de (Administraci[oó]n|Desarrollo|Redenci[oó]n|Mejoras) Municipal|Sección 40[25]0\.0\d\.|Sección 4210\.0\d\.|Sección 4110|FAM", p) and i > 25: print(f"=== {f} pág. {i+1}\n" + re.sub(r"[ \t]+", " ", p))
+          P
+      - name: Resolución certificada
+        if: always()
+        run: cat /tmp/d/cert.txt | sed 's/   */  /g'

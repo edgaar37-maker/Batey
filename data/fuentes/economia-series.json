@@ -7520,6 +7520,843 @@
      "lugar": "Página 21, línea 17, Sección 1021.01(c)"
     }
    ]
+  },
+  "ivu_total": {
+   "nombre": "IVU: tasa total",
+   "unidad": "por ciento",
+   "anio": "fiscal",
+   "productor": "Corporación del Fondo de Interés Apremiante (COFINA)",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 11.5,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 23,
+     "lugar": "Página 23, nota 6 (Future Sales and Use Tax Receivable)"
+    }
+   ]
+  },
+  "ivu_estado": {
+   "nombre": "IVU: parte que primero paga los bonos de COFINA y luego va al Fondo General",
+   "unidad": "por ciento",
+   "anio": "fiscal",
+   "productor": "Corporación del Fondo de Interés Apremiante (COFINA)",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 5.5,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 23,
+     "lugar": "Página 23, nota 6 (Future Sales and Use Tax Receivable)"
+    }
+   ]
+  },
+  "ivu_fam": {
+   "nombre": "IVU: parte del Fondo de Administración Municipal",
+   "unidad": "por ciento",
+   "anio": "fiscal",
+   "productor": "Corporación del Fondo de Interés Apremiante (COFINA)",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 0.5,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 23,
+     "lugar": "Página 23, nota 6 (Future Sales and Use Tax Receivable)"
+    }
+   ]
+  },
+  "ivu_sobretasa": {
+   "nombre": "IVU: sobretasa para el Fondo General",
+   "unidad": "por ciento",
+   "anio": "fiscal",
+   "productor": "Corporación del Fondo de Interés Apremiante (COFINA)",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 4.5,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 23,
+     "lugar": "Página 23, nota 6 (Future Sales and Use Tax Receivable)"
+    }
+   ]
+  },
+  "ivu_municipal": {
+   "nombre": "IVU: parte de los municipios",
+   "unidad": "por ciento",
+   "anio": "fiscal",
+   "productor": "Corporación del Fondo de Interés Apremiante (COFINA)",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 1.0,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 23,
+     "lugar": "Página 23, nota 6 (Future Sales and Use Tax Receivable)"
+    }
+   ]
+  },
+  "ivurec_estado": {
+   "nombre": "IVU recaudado: 5.5%",
+   "unidad": "miles de dólares",
+   "anio": "fiscal",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 1972650.0,
+     "e": "p",
+     "producto": "cita-bs9kfy",
+     "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+     "pagina": 1,
+     "lugar": "Página 1, fila 5.5% SUT, columna Total AF 2026"
+    }
+   ]
+  },
+  "ivurec_sobretasa": {
+   "nombre": "IVU recaudado: sobretasa de 4.5%",
+   "unidad": "miles de dólares",
+   "anio": "fiscal",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 1403813.0,
+     "e": "p",
+     "producto": "cita-bs9kfy",
+     "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+     "pagina": 1,
+     "lugar": "Página 1, fila 4.5% SUT Surcharge, columna Total AF 2026"
+    }
+   ]
+  },
+  "ivurec_servicios": {
+   "nombre": "IVU recaudado: 4% de ciertos servicios",
+   "unidad": "miles de dólares",
+   "anio": "fiscal",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 270679.0,
+     "e": "p",
+     "producto": "cita-bs9kfy",
+     "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+     "pagina": 1,
+     "lugar": "Página 1, fila 4% Services SUT, columna Total AF 2026"
+    }
+   ]
+  },
+  "ivurec_fam": {
+   "nombre": "IVU recaudado: 0.5% del Fondo de Administración Municipal",
+   "unidad": "miles de dólares",
+   "anio": "fiscal",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 181491.0,
+     "e": "p",
+     "producto": "cita-bs9kfy",
+     "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+     "pagina": 1,
+     "lugar": "Página 1, fila 0.5% FAM SUT, columna Total AF 2026"
+    }
+   ]
+  },
+  "ivurec_municipal": {
+   "nombre": "IVU recaudado por Hacienda: 1% municipal (solo internet e importaciones, entre otros)",
+   "unidad": "miles de dólares",
+   "anio": "fiscal",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 42268.0,
+     "e": "p",
+     "producto": "cita-bs9kfy",
+     "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+     "pagina": 1,
+     "lugar": "Página 1, fila 1% Municipal SUT, columna Total AF 2026"
+    }
+   ]
+  },
+  "ivurec_total": {
+   "nombre": "IVU recaudado por Hacienda, total",
+   "unidad": "miles de dólares",
+   "anio": "fiscal",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 3901960.0,
+     "e": "p",
+     "producto": "cita-bs9kfy",
+     "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+     "pagina": 1,
+     "lugar": "Página 1, fila Total SUT Collections, columna Total AF 2026"
+    }
+   ]
+  },
+  "ivurec_subtotal": {
+   "nombre": "IVU recaudado por Hacienda, antes de multas e intereses",
+   "unidad": "miles de dólares",
+   "anio": "fiscal",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 3870902.0,
+     "e": "p",
+     "producto": "cita-bs9kfy",
+     "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+     "pagina": 1,
+     "lugar": "Página 1, fila Subtotal, columna Total AF 2026"
+    }
+   ]
+  },
+  "ivurec_cofina": {
+   "nombre": "IVU: primeros recaudos del 5.5% que van a los bonos de COFINA",
+   "unidad": "miles de dólares",
+   "anio": "fiscal",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 552900,
+     "e": "p",
+     "producto": "cita-bs9kfy",
+     "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+     "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+     "pagina": 1,
+     "lugar": "Página 1, nota 1"
+    }
+   ]
+  },
+  "fam_desarrollo": {
+   "nombre": "Fondo de Administración Municipal: parte del Fondo de Desarrollo Municipal",
+   "unidad": "por ciento",
+   "anio": "fiscal",
+   "productor": "Asamblea Legislativa de Puerto Rico",
+   "puntos": [
+    {
+     "a": 2020,
+     "v": 40,
+     "e": null,
+     "producto": "cita-kr2e2n",
+     "url": "https://sutra.oslpr.org/SutraFilesGen/130693/0107s1333%20(Conf).doc",
+     "ruta": "leyes/2020/107-130693.doc",
+     "sha256": "1587f08facb5bab9d8656bd0d4ac3160b4d476ad11d72c2d524e4b956e9fa7f2",
+     "pagina": null,
+     "lugar": "Código Municipal, artículo 7.299, Fondo de Desarrollo Municipal"
+    }
+   ]
+  },
+  "fam_redencion": {
+   "nombre": "Fondo de Administración Municipal: parte del Fondo de Redención Municipal",
+   "unidad": "por ciento",
+   "anio": "fiscal",
+   "productor": "Asamblea Legislativa de Puerto Rico",
+   "puntos": [
+    {
+     "a": 2020,
+     "v": 40,
+     "e": null,
+     "producto": "cita-kr2e2n",
+     "url": "https://sutra.oslpr.org/SutraFilesGen/130693/0107s1333%20(Conf).doc",
+     "ruta": "leyes/2020/107-130693.doc",
+     "sha256": "1587f08facb5bab9d8656bd0d4ac3160b4d476ad11d72c2d524e4b956e9fa7f2",
+     "pagina": null,
+     "lugar": "Código Municipal, artículo 7.299, Fondo de Redención Municipal"
+    }
+   ]
+  },
+  "fam_mejoras": {
+   "nombre": "Fondo de Administración Municipal: parte del Fondo de Mejoras Municipales",
+   "unidad": "por ciento",
+   "anio": "fiscal",
+   "productor": "Asamblea Legislativa de Puerto Rico",
+   "puntos": [
+    {
+     "a": 2020,
+     "v": 20,
+     "e": null,
+     "producto": "cita-kr2e2n",
+     "url": "https://sutra.oslpr.org/SutraFilesGen/130693/0107s1333%20(Conf).doc",
+     "ruta": "leyes/2020/107-130693.doc",
+     "sha256": "1587f08facb5bab9d8656bd0d4ac3160b4d476ad11d72c2d524e4b956e9fa7f2",
+     "pagina": null,
+     "lugar": "Código Municipal, artículo 7.299, Fondo de Mejoras Municipales"
+    }
+   ]
+  },
+  "corp_normal": {
+   "nombre": "Corporaciones: contribución normal",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 18.5,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 22,
+     "lugar": "Página 22, Parte IV, línea 1, Sección 1022.01"
+    }
+   ]
+  },
+  "corp_deduccion": {
+   "nombre": "Corporaciones: deducción antes de la contribución adicional",
+   "unidad": "dólares",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 25000.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 22,
+     "lugar": "Página 22, Parte III, línea 14"
+    }
+   ]
+  },
+  "corp_uno_desde": {
+   "nombre": "Corporaciones, contribución adicional, tramo 1: ingreso desde",
+   "unidad": "dólares",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, no mayor de $75,000"
+    }
+   ]
+  },
+  "corp_uno_tasa": {
+   "nombre": "Corporaciones, contribución adicional, tramo 1: tasa",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 5.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, no mayor de $75,000"
+    }
+   ]
+  },
+  "corp_dos_desde": {
+   "nombre": "Corporaciones, contribución adicional, tramo 2: ingreso desde",
+   "unidad": "dólares",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 75000.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $75,000"
+    }
+   ]
+  },
+  "corp_dos_tasa": {
+   "nombre": "Corporaciones, contribución adicional, tramo 2: tasa",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 15.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $75,000"
+    }
+   ]
+  },
+  "corp_tres_desde": {
+   "nombre": "Corporaciones, contribución adicional, tramo 3: ingreso desde",
+   "unidad": "dólares",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 125000.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $125,000"
+    }
+   ]
+  },
+  "corp_tres_tasa": {
+   "nombre": "Corporaciones, contribución adicional, tramo 3: tasa",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 16.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $125,000"
+    }
+   ]
+  },
+  "corp_cuatro_desde": {
+   "nombre": "Corporaciones, contribución adicional, tramo 4: ingreso desde",
+   "unidad": "dólares",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 175000.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $175,000"
+    }
+   ]
+  },
+  "corp_cuatro_tasa": {
+   "nombre": "Corporaciones, contribución adicional, tramo 4: tasa",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 17.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $175,000"
+    }
+   ]
+  },
+  "corp_cinco_desde": {
+   "nombre": "Corporaciones, contribución adicional, tramo 5: ingreso desde",
+   "unidad": "dólares",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 225000.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $225,000"
+    }
+   ]
+  },
+  "corp_cinco_tasa": {
+   "nombre": "Corporaciones, contribución adicional, tramo 5: tasa",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 18.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $225,000"
+    }
+   ]
+  },
+  "corp_seis_desde": {
+   "nombre": "Corporaciones, contribución adicional, tramo 6: ingreso desde",
+   "unidad": "dólares",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 275000.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $275,000"
+    }
+   ]
+  },
+  "corp_seis_tasa": {
+   "nombre": "Corporaciones, contribución adicional, tramo 6: tasa",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Hacienda",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 19.0,
+     "e": null,
+     "producto": "cita-i65djr",
+     "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+     "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+     "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+     "pagina": 23,
+     "lugar": "Página 23, tabla de la contribución adicional, en exceso de $275,000"
+    }
+   ]
+  },
+  "decreto_general": {
+   "nombre": "Contribución fija con decreto de incentivos: regla general de los Negocios Exentos",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Desarrollo Económico y Comercio",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 4.0,
+     "e": null,
+     "producto": "cita-k5yayu",
+     "url": "https://docs.pr.gov/files/DDEC/Incentivo-%20Leyes/Ley60-2019.pdf",
+     "ruta": "citadas/ddec/cita-k5yayu-ley60-2019.pdf",
+     "sha256": "216c98d4b7a46d2ef1821ec96ddb1b8dc72f13ac838c43a20bbd3c9abc1a78da",
+     "pagina": 62,
+     "lugar": "Página 62, regla general de los Negocios Exentos"
+    }
+   ]
+  },
+  "decreto_exportacion": {
+   "nombre": "Contribución fija con decreto de incentivos: exportación de servicios",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Desarrollo Económico y Comercio",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 4.0,
+     "e": null,
+     "producto": "cita-k5yayu",
+     "url": "https://docs.pr.gov/files/DDEC/Incentivo-%20Leyes/Ley60-2019.pdf",
+     "ruta": "citadas/ddec/cita-k5yayu-ley60-2019.pdf",
+     "sha256": "216c98d4b7a46d2ef1821ec96ddb1b8dc72f13ac838c43a20bbd3c9abc1a78da",
+     "pagina": 90,
+     "lugar": "Página 90, exportación de servicios"
+    }
+   ]
+  },
+  "decreto_manufactura": {
+   "nombre": "Contribución fija con decreto de incentivos: manufactura (Ingreso de Desarrollo Industrial)",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Departamento de Desarrollo Económico y Comercio",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 4.0,
+     "e": null,
+     "producto": "cita-k5yayu",
+     "url": "https://docs.pr.gov/files/DDEC/Incentivo-%20Leyes/Ley60-2019.pdf",
+     "ruta": "citadas/ddec/cita-k5yayu-ley60-2019.pdf",
+     "sha256": "216c98d4b7a46d2ef1821ec96ddb1b8dc72f13ac838c43a20bbd3c9abc1a78da",
+     "pagina": 135,
+     "lugar": "Página 135, manufactura (Ingreso de Desarrollo Industrial)"
+    }
+   ]
+  },
+  "ocde_mundo": {
+   "nombre": "Tasa de ley de las compañías: promedio de todas las jurisdicciones",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Organización para la Cooperación y el Desarrollo Económicos (OCDE)",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 21.2,
+     "e": null,
+     "producto": "cita-7eq7r3",
+     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/corporate-tax-statistics-2025_09806d11/6a915941-en.pdf",
+     "ruta": "citadas/ocde/cita-7eq7r3-6a915941-en.pdf",
+     "sha256": "5cfd666f64146ae9445d48ffc1477ce2be8979784327c31e2d4bfa3cbacf0500",
+     "pagina": 25,
+     "lugar": "Página 25, Corporate tax rate trends across regions"
+    }
+   ]
+  },
+  "ocde_miembros": {
+   "nombre": "Tasa de ley de las compañías: promedio de los países de la OCDE",
+   "unidad": "por ciento",
+   "anio": "natural",
+   "productor": "Organización para la Cooperación y el Desarrollo Económicos (OCDE)",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 24.1,
+     "e": null,
+     "producto": "cita-7eq7r3",
+     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/corporate-tax-statistics-2025_09806d11/6a915941-en.pdf",
+     "ruta": "citadas/ocde/cita-7eq7r3-6a915941-en.pdf",
+     "sha256": "5cfd666f64146ae9445d48ffc1477ce2be8979784327c31e2d4bfa3cbacf0500",
+     "pagina": 25,
+     "lugar": "Página 25, Corporate tax rate trends across regions"
+    }
+   ]
+  },
+  "jt_gasto": {
+   "nombre": "Gasto de la Junta de Supervisión Fiscal, según sus estados financieros auditados",
+   "unidad": "dólares",
+   "anio": "fiscal",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2018,
+     "v": 48333004,
+     "e": null,
+     "producto": "cita-za6ou1",
+     "url": "https://drive.google.com/open?id=19hTjtBi2qJv_f7JsV8WQ_laKJ2WI1heq",
+     "ruta": "jsf/biblioteca/19hTjtBi2qJv_f7JsV8WQ_laKJ2WI1heq.pdf",
+     "sha256": "2b1399ad25b351f4e9f9e66a4d91e91706adb2aa6ba6d54ce7d0ecfa17a827d5",
+     "pagina": 15,
+     "lugar": "Página 15, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"
+    },
+    {
+     "a": 2019,
+     "v": 42121746,
+     "e": null,
+     "producto": "cita-etq2hj",
+     "url": "https://drive.google.com/open?id=1vukDTFLoS1q2xvgU4VlJ5CE5BmpMtmiT",
+     "ruta": "jsf/biblioteca/1vukDTFLoS1q2xvgU4VlJ5CE5BmpMtmiT.pdf",
+     "sha256": "84c1524dccf6b7f437950588b4c2a0aba82d1954add5fcae2a2d616ff8fb2e13",
+     "pagina": 15,
+     "lugar": "Página 15, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"
+    },
+    {
+     "a": 2020,
+     "v": 36612521,
+     "e": null,
+     "producto": "cita-yjvzjx",
+     "url": "https://drive.google.com/file/d/1mpEVAYGbOjftHwDbM7fLF9yZkaSKlZQk/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1mpEVAYGbOjftHwDbM7fLF9yZkaSKlZQk.pdf",
+     "sha256": "e35892f8c0c51e90cc43671d952f6721b1fe71f395d17c2fab7a01444d41e902",
+     "pagina": 15,
+     "lugar": "Página 15, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"
+    },
+    {
+     "a": 2021,
+     "v": 38589835,
+     "e": null,
+     "producto": "cita-esh8kv",
+     "url": "https://drive.google.com/file/d/1KbHf8AJaWtjpiyA2DS0He5Gpv8H__el7/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1KbHf8AJaWtjpiyA2DS0He5Gpv8H__el7.pdf",
+     "sha256": "d75be843fc2a381482735fb5f6d9dbf7c90ead8f5026f7b8564673d7783d9c2c",
+     "pagina": 16,
+     "lugar": "Página 16, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"
+    },
+    {
+     "a": 2022,
+     "v": 52293363,
+     "e": null,
+     "producto": "cita-uz3kz0",
+     "url": "https://drive.google.com/file/d/1EQuvviLrcxlEMDSEcuQR5_yF48_wayT7/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1EQuvviLrcxlEMDSEcuQR5_yF48_wayT7.pdf",
+     "sha256": "9b1ad3cad410bd6123cf7d5c115443c120101857f5d1281958ad83d3d28a5ae2",
+     "pagina": 17,
+     "lugar": "Página 17, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"
+    },
+    {
+     "a": 2023,
+     "v": 81234978,
+     "e": null,
+     "producto": "cita-9dyq3o",
+     "url": "https://drive.google.com/file/d/1dBmlWTXFcAvI2uwe-3aLoMQGE7sG8IM7/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1dBmlWTXFcAvI2uwe-3aLoMQGE7sG8IM7.pdf",
+     "sha256": "e835756c55c85ffb0adeefa56f897907f45903ec96be5649928d637017d7c8c2",
+     "pagina": 17,
+     "lugar": "Página 17, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"
+    },
+    {
+     "a": 2024,
+     "v": 59225792,
+     "e": null,
+     "producto": "cita-yct5cf",
+     "url": "https://drive.google.com/file/d/1tqCH9FycSP3hOQ0-gG9wMUCgLmdGhREP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1tqCH9FycSP3hOQ0-gG9wMUCgLmdGhREP.pdf",
+     "sha256": "7b91d298d7b4369f0b7bc1f8ca3d9fdc7b7eb750307b65328f634065d1214605",
+     "pagina": 16,
+     "lugar": "Página 16, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"
+    }
+   ]
+  },
+  "jt_presupuesto": {
+   "nombre": "Presupuesto de la Junta de Supervisión Fiscal (años sin estados auditados publicados)",
+   "unidad": "dólares",
+   "anio": "fiscal",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2017,
+     "v": 31012000.0,
+     "e": null,
+     "producto": "cita-13tp5h3",
+     "url": "https://drive.google.com/file/d/1ea8FdbwjvD21T__PIgheHLf_YqInKJRo/view?usp=drivesdk",
+     "ruta": "jsf/biblioteca/1ea8FdbwjvD21T__PIgheHLf_YqInKJRo.pdf",
+     "sha256": "2b75d67456c795fcaf298cefd018e77c4e6b7048549e16743e97261f3cddfe96",
+     "pagina": 17,
+     "lugar": "Página 17, presupuesto de la Junta, fila Total expenditures"
+    },
+    {
+     "a": 2025,
+     "v": 59843012.0,
+     "e": null,
+     "producto": "cita-11ch9yg",
+     "url": "https://drive.google.com/file/d/1Jsf9UG_AF8UtMpRYo3-Xo1ZSBf7aQk5b/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1Jsf9UG_AF8UtMpRYo3-Xo1ZSBf7aQk5b.pdf",
+     "sha256": "9f4e7b38263710ea008bbe7e1966b2e587304436a19ed18b75873aff25a60f4f",
+     "pagina": 93,
+     "lugar": "Página 93, presupuesto de la Junta, fila Total expenditures"
+    }
+   ]
+  },
+  "jt_honorarios_total": {
+   "nombre": "Honorarios de los casos de quiebra aprobados, 2017 a junio de 2025",
+   "unidad": "millones de dólares",
+   "anio": "fiscal",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 1450,
+     "e": null,
+     "producto": "cita-ggp2na",
+     "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf",
+     "sha256": "b7ec3fa246d51a75878338255a3fe65326c1b307b0588c8f0843cdc5468ed604",
+     "pagina": 50,
+     "lugar": "Página 50, 4.4 Restructuring-Related Fees"
+    }
+   ]
+  },
+  "jt_honorarios_junta": {
+   "nombre": "Honorarios de los casos de quiebra: asesores de la Junta",
+   "unidad": "millones de dólares",
+   "anio": "fiscal",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 850,
+     "e": null,
+     "producto": "cita-ggp2na",
+     "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf",
+     "sha256": "b7ec3fa246d51a75878338255a3fe65326c1b307b0588c8f0843cdc5468ed604",
+     "pagina": 51,
+     "lugar": "Página 51, Figura 12"
+    }
+   ]
+  },
+  "jt_honorarios_gobierno": {
+   "nombre": "Honorarios de los casos de quiebra: asesores del gobierno, comités y mediadores",
+   "unidad": "millones de dólares",
+   "anio": "fiscal",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 600,
+     "e": null,
+     "producto": "cita-ggp2na",
+     "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf",
+     "sha256": "b7ec3fa246d51a75878338255a3fe65326c1b307b0588c8f0843cdc5468ed604",
+     "pagina": 51,
+     "lugar": "Página 51, Figura 12"
+    }
+   ]
   }
  }
 }

@@ -390,6 +390,13 @@
    "relacion": null
   },
   {
+   "id": "ocde",
+   "nombre": "Organización para la Cooperación y el Desarrollo Económicos (OCDE)",
+   "tipo": "internacional",
+   "nodo": null,
+   "relacion": null
+  },
+  {
    "id": "lexjuris",
    "nombre": "LexJuris de Puerto Rico",
    "tipo": "otro",
@@ -488,6 +495,22 @@
    "sha256": "5659371fab966bcbec648f5df23b965ad4584248f0d5cb612967842e44d8bde5",
    "bytes": 1171885,
    "copiado": "2026-12-10"
+  },
+  {
+   "id": "cita-xo86or",
+   "url": "https://docs.pr.gov/files/AAFAF/Puerto Rico Issuers/Puerto Rico Sales Tax Corporation (COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+   "url_citada": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+   "titulo": "COFINA – Estados financieros auditados del año fiscal 2025 (cómo se reparte el 11.5% del IVU)",
+   "entidad": "aafaf",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+   "formato": "pdf",
+   "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+   "bytes": 579542,
+   "copiado": "2026-12-30"
   },
   {
    "id": "cita-1e6pstl",
@@ -2058,6 +2081,22 @@
    "nota": "No se pudo bajar el 2026-12-30: HTTP Error 403: Forbidden"
   },
   {
+   "id": "cita-k5yayu",
+   "url": "https://docs.pr.gov/files/DDEC/Incentivo- Leyes/Ley60-2019.pdf",
+   "url_citada": "https://docs.pr.gov/files/DDEC/Incentivo-%20Leyes/Ley60-2019.pdf",
+   "titulo": "DDEC – Código de Incentivos, Ley 60-2019, según enmendada (compilación del 12 de mayo de 2026)",
+   "entidad": "ddec",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/ddec/cita-k5yayu-ley60-2019.pdf",
+   "formato": "pdf",
+   "sha256": "216c98d4b7a46d2ef1821ec96ddb1b8dc72f13ac838c43a20bbd3c9abc1a78da",
+   "bytes": 3140878,
+   "copiado": "2026-12-30"
+  },
+  {
    "id": "cita-1id1vfl",
    "url": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE Situation Update_8_CLEAN.pdf",
    "url_citada": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE%20Situation%20Update_8_CLEAN.pdf",
@@ -2561,6 +2600,22 @@
    ]
   },
   {
+   "id": "cita-bs9kfy",
+   "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+   "url_citada": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+   "titulo": "Departamento de Hacienda – Distribución de los recaudos mensuales del IVU, año fiscal 2025-2026",
+   "entidad": "hac",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+   "formato": "pdf",
+   "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+   "bytes": 322980,
+   "copiado": "2026-12-30"
+  },
+  {
    "id": "cita-1bakrjd",
    "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf",
    "url_citada": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf",
@@ -2574,6 +2629,22 @@
    "formato": "pdf",
    "sha256": "02b5e36ba629fa776ded68c2330d7b68e303ae58ee5d62db80dea0812d29b59f",
    "bytes": 914940,
+   "copiado": "2026-12-30"
+  },
+  {
+   "id": "cita-i65djr",
+   "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+   "url_citada": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+   "titulo": "Departamento de Hacienda – Instrucciones de la planilla de corporaciones, año contributivo 2025",
+   "entidad": "hac",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+   "formato": "pdf",
+   "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+   "bytes": 469471,
    "copiado": "2026-12-30"
   },
   {
@@ -2640,6 +2711,116 @@
    "sha256": "6784f45ab90f26e76391731f301e0530844fc117ff5b7b19fdc269657f95b8e8",
    "bytes": 460750,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-za6ou1",
+   "url": "https://drive.google.com/open?id=19hTjtBi2qJv_f7JsV8WQ_laKJ2WI1heq",
+   "url_citada": "https://drive.google.com/open?id=19hTjtBi2qJv_f7JsV8WQ_laKJ2WI1heq",
+   "titulo": "Junta de Supervisión Fiscal – Estados financieros auditados, año fiscal 2018",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-etq2hj",
+   "url": "https://drive.google.com/open?id=1vukDTFLoS1q2xvgU4VlJ5CE5BmpMtmiT",
+   "url_citada": "https://drive.google.com/open?id=1vukDTFLoS1q2xvgU4VlJ5CE5BmpMtmiT",
+   "titulo": "Junta de Supervisión Fiscal – Estados financieros auditados, año fiscal 2019",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-yjvzjx",
+   "url": "https://drive.google.com/file/d/1mpEVAYGbOjftHwDbM7fLF9yZkaSKlZQk/view?usp=sharing",
+   "url_citada": "https://drive.google.com/file/d/1mpEVAYGbOjftHwDbM7fLF9yZkaSKlZQk/view?usp=sharing",
+   "titulo": "Junta de Supervisión Fiscal – Estados financieros auditados, año fiscal 2020",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-esh8kv",
+   "url": "https://drive.google.com/file/d/1KbHf8AJaWtjpiyA2DS0He5Gpv8H__el7/view?usp=sharing",
+   "url_citada": "https://drive.google.com/file/d/1KbHf8AJaWtjpiyA2DS0He5Gpv8H__el7/view?usp=sharing",
+   "titulo": "Junta de Supervisión Fiscal – Estados financieros auditados, año fiscal 2021",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-uz3kz0",
+   "url": "https://drive.google.com/file/d/1EQuvviLrcxlEMDSEcuQR5_yF48_wayT7/view?usp=sharing",
+   "url_citada": "https://drive.google.com/file/d/1EQuvviLrcxlEMDSEcuQR5_yF48_wayT7/view?usp=sharing",
+   "titulo": "Junta de Supervisión Fiscal – Estados financieros auditados, año fiscal 2022",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-9dyq3o",
+   "url": "https://drive.google.com/file/d/1dBmlWTXFcAvI2uwe-3aLoMQGE7sG8IM7/view?usp=sharing",
+   "url_citada": "https://drive.google.com/file/d/1dBmlWTXFcAvI2uwe-3aLoMQGE7sG8IM7/view?usp=sharing",
+   "titulo": "Junta de Supervisión Fiscal – Estados financieros auditados, año fiscal 2023",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-yct5cf",
+   "url": "https://drive.google.com/file/d/1tqCH9FycSP3hOQ0-gG9wMUCgLmdGhREP/view?usp=sharing",
+   "url_citada": "https://drive.google.com/file/d/1tqCH9FycSP3hOQ0-gG9wMUCgLmdGhREP/view?usp=sharing",
+   "titulo": "Junta de Supervisión Fiscal – Estados financieros auditados, año fiscal 2024",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-13tp5h3",
+   "url": "https://drive.google.com/file/d/1ea8FdbwjvD21T__PIgheHLf_YqInKJRo/view?usp=drivesdk",
+   "url_citada": "https://drive.google.com/file/d/1ea8FdbwjvD21T__PIgheHLf_YqInKJRo/view?usp=drivesdk",
+   "titulo": "Junta de Supervisión Fiscal – Informe Anual, año fiscal 2017",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-11ch9yg",
+   "url": "https://drive.google.com/file/d/1Jsf9UG_AF8UtMpRYo3-Xo1ZSBf7aQk5b/view?usp=sharing",
+   "url_citada": "https://drive.google.com/file/d/1Jsf9UG_AF8UtMpRYo3-Xo1ZSBf7aQk5b/view?usp=sharing",
+   "titulo": "Junta de Supervisión Fiscal – Informe Anual, año fiscal 2025, volumen I (presupuesto de la Junta)",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
+   "id": "cita-ggp2na",
+   "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+   "url_citada": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+   "titulo": "Junta de Supervisión Fiscal – Informe Anual, año fiscal 2025, volumen II (honorarios de los casos de quiebra)",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
   },
   {
    "id": "cita-1mi3ztg",
@@ -2850,6 +3031,22 @@
    ]
   },
   {
+   "id": "cita-7eq7r3",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/corporate-tax-statistics-2025_09806d11/6a915941-en.pdf",
+   "url_citada": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/corporate-tax-statistics-2025_09806d11/6a915941-en.pdf",
+   "titulo": "OCDE – Corporate Tax Statistics 2025 (tasas de contribución de las compañías en el mundo)",
+   "entidad": "ocde",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/ocde/cita-7eq7r3-6a915941-en.pdf",
+   "formato": "pdf",
+   "sha256": "5cfd666f64146ae9445d48ffc1477ce2be8979784327c31e2d4bfa3cbacf0500",
+   "bytes": 3228541,
+   "copiado": "2026-12-30"
+  },
+  {
    "id": "cita-1uj6gum",
    "url": "https://www.eticapr.com/images/documents/NuestraOficina/CartasCirculares/2025/CartaCircular2025-01.pdf",
    "url_citada": "https://www.eticapr.com/images/documents/NuestraOficina/CartasCirculares/2025/CartaCircular2025-01.pdf",
@@ -2902,7 +3099,7 @@
    ],
    "ruta": "citadas/ogp/cita-j2ok5e-107-2020.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2916,7 +3113,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1phbviq",
@@ -2930,7 +3127,7 @@
    ],
    "ruta": "citadas/ogp/cita-1phbviq-58-2020.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -2995,6 +3192,22 @@
    "sha256": "37dee7798de51ba17a2b307dcf44c31c936fb8abcec1a396b1cd7b46a23c52b6",
    "bytes": 193282,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1jpn9c4",
+   "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Sabana-Agencias-Integrantes-Plan-Fiscal.xlsx",
+   "url_citada": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Sabana-Agencias-Integrantes-Plan-Fiscal.xlsx",
+   "titulo": "OGP – Presupuesto aprobado 2026-2027: renglones de cada agencia por fondo, programa, concepto y objeto de gasto (Excel)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/ogp/cita-1jpn9c4-sabana-agencias-integrantes-plan-fiscal.xlsx",
+   "formato": "xlsx",
+   "sha256": "f66ba04e044e4ae71deee73ff984ed0cbdbfe21ed2c306823d4be08189f3ad04",
+   "bytes": 742361,
+   "copiado": "2026-12-30"
   },
   {
    "id": "cita-1al2ge",
@@ -3181,6 +3394,17 @@
    "tipo": "Página web",
    "lugares": [
     "estructura/organigrama"
+   ]
+  },
+  {
+   "id": "cita-kr2e2n",
+   "url": "https://sutra.oslpr.org/SutraFilesGen/130693/0107s1333 (Conf).doc",
+   "url_citada": "https://sutra.oslpr.org/SutraFilesGen/130693/0107s1333%20(Conf).doc",
+   "titulo": "Código Municipal, Ley 107-2020 (arts. 7.299 y 7.303: a qué fondos va el IVU de los municipios)",
+   "entidad": "osl",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
    ]
   },
   {

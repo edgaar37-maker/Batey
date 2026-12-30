@@ -14,27 +14,12 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from extraer_datos import leer_xlsx
 from fuentes_citadas import cita_id
+from economia_base import baja, copia
 
 SAL = "data/fuentes/economia-series.json"
 R2 = "https://pub-54c6b93b7d4340bf9b06094a3c9b8c01.r2.dev/"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"}
 DOCS = json.load(open("data/fuentes/documentos-estadisticas.json", encoding="utf-8"))["documentos"]
 APE = "apendice-estadistico-del-informe-economico-al-gobernador"
-
-def copia(u, h):
-    """Ruta en R2 de la copia de un documento citado, solo si su huella es la misma que se acaba de leer."""
-    with open("data/fuentes/documentos-citados.json", encoding="utf-8") as f: L = json.load(f)["documentos"]
-    return next((d["ruta"] for d in L if d["url"] == urllib.parse.unquote(u) and d["sha256"] == h), None)
-
-
-def baja(u, datos=None):
-    for i in range(4):
-        try:
-            h = dict(UA, **({"Content-Type": "application/json"} if datos else {}))
-            return urllib.request.urlopen(urllib.request.Request(u, datos, h), timeout=120).read()
-        except Exception:
-            if i == 3: raise
-            time.sleep(4 * (i + 1))
 
 _c = {}
 def informe(producto, patron):
@@ -278,6 +263,123 @@ def tramos():
         out["tramo_ajuste_" + k] = s(nombre, un, v, q, f"Página {q}, línea 17, Sección 1021.01(c)")
     print("Tramos", T); return out
 
+O = "https://docs.pr.gov/files/OGP/"; IVU = "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf"
+COFINA = "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf"
+MUNI = "https://sutra.oslpr.org/SutraFilesGen/130693/0107s1333%20(Conf).doc"; CORP = "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf"
+INCEN = "https://docs.pr.gov/files/DDEC/Incentivo-%20Leyes/Ley60-2019.pdf"
+OCDE = "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/corporate-tax-statistics-2025_09806d11/6a915941-en.pdf"
+def punto(u, h, ruta, a, v, pag, lugar, e=None): return {"a": a, "v": v, "e": e, "producto": cita_id(u), "url": u, "ruta": ruta, "sha256": h if ruta else None, "pagina": pag, "lugar": lugar}
+def pdf(u):
+    b = baja(u); h = hashlib.sha256(b).hexdigest(); return h, copia(u, h), [lim(p) for p in paginas(b)], paginas(b)
+def halla(P, patron, que):
+    """(página, coincidencia) de un texto que tiene que estar; si no está, se detiene."""
+    for i, p in enumerate(P, 1):
+        m = re.search(patron, p)
+        if m: return i, m
+    sys.exit(f"No aparece en el documento: {que}")
+
+def ivu():
+    """El 11.5% del IVU: las partes (COFINA, nota 6), lo recaudado de cada una (Hacienda) y a qué fondos va lo de los municipios (Código Municipal)."""
+    out = {}; h, r, P, _ = pdf(COFINA)
+    n, m = halla(P, r"SUT imposed was ([\d.]+)% and was allocated as follows: ([\d.]+)% for the benefit of the Commonwealth.{0,60}?, ([\d.]+)% for the benefit of the Municipal Administration Fund, ([\d.]+)% as an SUT surcharge for the benefit of the Commonwealth and ([\d.]+)% for the municipalities", "reparto del IVU")
+    T = [float(x) for x in m.groups()]
+    if abs(sum(T[1:]) - T[0]) > .001: sys.exit("Las partes del IVU no suman la tasa")
+    for k, nom, v in (("total", "IVU: tasa total", T[0]), ("estado", "IVU: parte que primero paga los bonos de COFINA y luego va al Fondo General", T[1]), ("fam", "IVU: parte del Fondo de Administración Municipal", T[2]), ("sobretasa", "IVU: sobretasa para el Fondo General", T[3]), ("municipal", "IVU: parte de los municipios", T[4])):
+        out["ivu_" + k] = (nom, "por ciento", "fiscal", "Corporación del Fondo de Interés Apremiante (COFINA)", [punto(COFINA, h, r, 2025, v, n, f"Página {n}, nota 6 (Future Sales and Use Tax Receivable)")])
+    h, r, P, C = pdf(IVU)
+    if not re.search(r"Año Fiscal / Fiscal Year 2025-2026", P[0]): sys.exit("La tabla del IVU no es la de 2025-2026")
+    S = 0
+    for k, fila, nom in (("estado", "5.5% SUT", "IVU recaudado: 5.5%"), ("sobretasa", "4.5% SUT Surcharge", "IVU recaudado: sobretasa de 4.5%"), ("servicios", "4% Services SUT", "IVU recaudado: 4% de ciertos servicios"), ("fam", "0.5% FAM SUT", "IVU recaudado: 0.5% del Fondo de Administración Municipal"), ("municipal", "1% Municipal SUT", "IVU recaudado por Hacienda: 1% municipal (solo internet e importaciones, entre otros)"), ("total", "Total SUT Collections", "IVU recaudado por Hacienda, total"), ("subtotal", "Subtotal", "IVU recaudado por Hacienda, antes de multas e intereses")):
+        l = next((l for l in C[0].split("\n") if re.match(r"\s*" + re.escape(fila) + r"(\s+\d)?\s{2,}", l)), None) or sys.exit(f"Sin la fila «{fila}» del IVU")
+        V = [num(x) for x in re.findall(r"\d[\d,]{3,}", l[l.index(fila) + len(fila):])]
+        if len(V) != 13 or abs(sum(V[:12]) - V[12]) > 8: sys.exit(f"Los meses de «{fila}» no suman su total: {V}")
+        if k not in ("total", "subtotal"): S += V[12]
+        if k == "subtotal" and abs(S - V[12]) > 5: sys.exit("Las partes del IVU no suman el subtotal")
+        out["ivurec_" + k] = (nom, "miles de dólares", "fiscal", "Departamento de Hacienda", [punto(IVU, h, r, 2026, V[12], 1, f"Página 1, fila {fila}, columna Total AF 2026", "p")])
+    n, m = halla(P, r"The amount for the fiscal year is \$([\d.]+) million, after this amount the 5\.5% of the SUT pass to the General Fund", "parte de COFINA")
+    out["ivurec_cofina"] = ("IVU: primeros recaudos del 5.5% que van a los bonos de COFINA", "miles de dólares", "fiscal", "Departamento de Hacienda", [punto(IVU, h, r, 2026, round(float(m.group(1)) * 1000), n, "Página 1, nota 1", "p")])
+    # El Código Municipal está en Word: se lee su copia del repertorio de leyes
+    d = next(x for x in json.load(open("data/fuentes/documentos-leyes-1993-2024.json", encoding="utf-8"))["documentos"] if x["ley"] == "107-2020" and x["ruta"].endswith(".doc"))
+    b = baja(R2 + d["ruta"])
+    if hashlib.sha256(b).hexdigest() != d["sha256"]: sys.exit("Huella distinta: " + d["ruta"])
+    with tempfile.NamedTemporaryFile(suffix=".doc") as t:
+        t.write(b); t.flush(); X = lim(subprocess.run(["antiword", "-w", "0", "-m", "UTF-8.txt", t.name], capture_output=True, text=True, check=True).stdout)
+    for k, letras, v, fondo in (("desarrollo", "cuarenta", 40, "Fondo de Desarrollo Municipal"), ("redencion", "cuarenta", 40, "Fondo de Redención Municipal"), ("mejoras", "veinte", 20, "Fondo de Mejoras Municipales")):
+        if not re.search(rf"equivalente a(?:l)? {letras} por ciento \({v}%\) del cero punto cinco por ciento \(0\.5%\) del IVU estatal depositados en el FAM será transferida (?:en el|al) {fondo}", X): sys.exit(f"El Código Municipal no dice {v}% para el {fondo}")
+        out["fam_" + k] = (f"Fondo de Administración Municipal: parte del {fondo}", "por ciento", "fiscal", "Asamblea Legislativa de Puerto Rico", [punto(MUNI, d["sha256"], d["ruta"], 2020, v, None, f"Código Municipal, artículo 7.299, {fondo}")])
+    if not re.search(r"Los primeros recaudos del uno por ciento \(1%\) del Impuesto Sobre Ventas y Uso Municipal", X) or not re.search(r"en exceso del depósito de la COFIM para dicho año fiscal serán transferidas a los municipios", X): sys.exit("Cambió el texto del 1% municipal")
+    print("IVU", {k: [p["v"] for p in s[4]] for k, s in out.items()}); return out
+
+def companias():
+    """Contribución de una corporación (instrucciones de la planilla 2025), tasa con decreto (Código de Incentivos) y promedios de la OCDE."""
+    out = {}; h, r, P, C = pdf(CORP); H = "Departamento de Hacienda"; un = lambda nom, uni, v, n, l: (nom, uni, "natural", H, [punto(CORP, h, r, 2025, v, n, l)])
+    n, m = halla(P, r"contribución de ([\d.]+)% del", "tasa normal"); out["corp_normal"] = un("Corporaciones: contribución normal", "por ciento", float(m.group(1)), n, f"Página {n}, Parte IV, línea 1, Sección 1022.01")
+    n, m = halla(P, r"Esta cantidad no debe exceder de \$([\d,]+) al año", "deducción de la contribución adicional"); out["corp_deduccion"] = un("Corporaciones: deducción antes de la contribución adicional", "dólares", num(m.group(1)), n, f"Página {n}, Parte III, línea 14")
+    n, _ = halla(P, r"Tabla para el Cómputo de la Contribución Adicional", "tabla de la contribución adicional"); t = C[n - 1]
+    # La página tiene dos columnas: se lee solo la izquierda
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(baja(CORP)); f.flush(); t = lim(subprocess.run(["pdftotext", "-f", str(n), "-l", str(n), "-x", "0", "-y", "0", "-W", "306", "-H", "800", "-layout", f.name, "-"], capture_output=True, text=True, check=True).stdout)
+    t = t[t.index("Tabla para el Cómputo"):]
+    m = re.search(r"No mayor de \$([\d,]+) (\d+)%", t) or sys.exit("Sin el primer tramo de la contribución adicional: " + t[:900])
+    T = [(0, float(m.group(2)), 0)]; tope = num(m.group(1))
+    D = [num(x) for x in re.findall(r"En exceso de \$([\d,]+)", t)]; B = re.findall(r"\$([\d,]+) más el (\d+)%", t)
+    if len(D) != len(B) or D[0] != tope: sys.exit(f"Tramos inesperados: {D} {B}")
+    T += [(d, float(q), num(b)) for d, (b, q) in zip(D, B)]
+    for i in range(1, len(T)):
+        c = sum((T[j + 1][0] - T[j][0]) * T[j][1] / 100 for j in range(i))
+        if abs(c - T[i][2]) > .5: sys.exit(f"El tramo {i + 1} de corporaciones no cuadra: {c} y la tabla dice {T[i][2]}")
+    for i, (d, q, _) in enumerate(T):
+        k = ("uno", "dos", "tres", "cuatro", "cinco", "seis")[i]; l = f"Página {n}, tabla de la contribución adicional, " + (f"en exceso de ${d:,.0f}" if d else f"no mayor de ${tope:,.0f}")
+        out[f"corp_{k}_desde"] = un(f"Corporaciones, contribución adicional, tramo {i + 1}: ingreso desde", "dólares", d, n, l); out[f"corp_{k}_tasa"] = un(f"Corporaciones, contribución adicional, tramo {i + 1}: tasa", "por ciento", q, n, l)
+    h, r, P, _ = pdf(INCEN); L = P
+    for k, pat, sec in (("general", r"estará sujeto a una tasa fija preferencial de contribución sobre ingresos de un cuatro por ciento \((\d)%\)", "regla general de los Negocios Exentos"), ("exportacion", r"El ingreso neto derivado de la Exportación de Servicios.{0,200}?estará sujeto a una tasa fija preferencial de contribución sobre ingresos de cuatro por ciento \((\d)%\)", "exportación de servicios"), ("manufactura", r"sobre su Ingreso de Desarrollo Industrial de cuatro por ciento \((\d)%\)", "manufactura (Ingreso de Desarrollo Industrial)")):
+        n, m = halla([a + " " + b for a, b in zip(L, L[1:] + [""])], pat, "tasa del Código de Incentivos: " + sec)
+        if re.search(pat, L[n - 1]) is None and re.search(pat, L[n]) is not None: n += 1
+        out["decreto_" + k] = (f"Contribución fija con decreto de incentivos: {sec}", "por ciento", "natural", "Departamento de Desarrollo Económico y Comercio", [punto(INCEN, h, r, 2026, float(m.group(1)), n, f"Página {n}, {sec}")])
+    h, r, P, _ = pdf(OCDE)
+    n, m = halla(P, r"average STR across all jurisdictions covered has remained relatively stable with a rate of [\d.]+% in 2019 and ([\d.]+)% in 2025", "promedio mundial de la OCDE")
+    n2, m2 = halla(P, r"from [\d.]+% in 2000 to ([\d.]+)% in 2025\) followed by LAC", "promedio de la OCDE")
+    for k, nom, v, q in (("mundo", "Tasa de ley de las compañías: promedio de todas las jurisdicciones", m, n), ("miembros", "Tasa de ley de las compañías: promedio de los países de la OCDE", m2, n2)):
+        out["ocde_" + k] = (nom, "por ciento", "natural", "Organización para la Cooperación y el Desarrollo Económicos (OCDE)", [punto(OCDE, h, r, 2025, float(v.group(1)), q, f"Página {q}, Corporate tax rate trends across regions")])
+    print("Compañías", {k: [p["v"] for p in s[4]] for k, s in out.items()}); return out
+
+def costo_junta():
+    """Lo que gastó la Junta (estados auditados; 2017 y 2025, solo presupuesto) y los honorarios de los casos de quiebra que aprobó el tribunal, según su informe anual."""
+    INV = {d["registro"]: d for d in json.load(open("data/fuentes/documentos-jsf.json", encoding="utf-8"))["documentos"]}
+    CIT = {re.search(r"(?:/d/|id=)([\w-]+)", x["u"]).group(1): x["u"] for x in json.loads((lambda t: t[t.index("{"):t.rindex("}") + 1])(open("data/data.js", encoding="utf-8").read()))["rulesSources"]["econ"] if x["k"] == "costojunta"}
+    def doc(i):
+        d = INV[i]; b = baja(R2 + d["ruta"])
+        if hashlib.sha256(b).hexdigest() != d["sha256"]: sys.exit("Huella distinta: " + d["ruta"])
+        return CIT[i], d["sha256"], d["ruta"], b
+    A = {2018: "19hTjtBi2qJv_f7JsV8WQ_laKJ2WI1heq", 2019: "1vukDTFLoS1q2xvgU4VlJ5CE5BmpMtmiT", 2020: "1mpEVAYGbOjftHwDbM7fLF9yZkaSKlZQk", 2021: "1KbHf8AJaWtjpiyA2DS0He5Gpv8H__el7", 2022: "1EQuvviLrcxlEMDSEcuQR5_yF48_wayT7", 2023: "1dBmlWTXFcAvI2uwe-3aLoMQGE7sG8IM7", 2024: "1tqCH9FycSP3hOQ0-gG9wMUCgLmdGhREP"}
+    G = []; J = "Junta de Supervisión Fiscal"
+    for a, i in A.items():
+        u, h, r, b = doc(i); P = [lim(p) for p in paginas(b)]
+        if not any(P):  # escaneado: se lee la imagen de la página y la suma tiene que cuadrar
+            with tempfile.TemporaryDirectory() as t:
+                open(t + "/a.pdf", "wb").write(b); subprocess.run(["pdftoppm", "-r", "200", "-gray", "-f", "13", "-l", "17", t + "/a.pdf", t + "/p"], check=True); P = [""] * 12
+                for f in sorted(x for x in os.listdir(t) if x.startswith("p-")): P.append(lim(subprocess.run(["tesseract", t + "/" + f, "-", "--psm", "6"], capture_output=True, text=True, check=True).stdout))
+        n, m = halla(P, r"(?i)STATEMENT OF REVENUES, EXPENDITURES AND CHANGES IN FUND BALANCES.*?General and administrative ([\d,.]+) (?:Financial|Fiscal) oversight and management ([\d,.]+) Total expenditures ([\d,.]+)", f"estado de gastos de la Junta, {a}")
+        x, y, z = (int(re.sub(r"\D", "", q)) for q in m.groups())
+        if x + y != z: sys.exit(f"El gasto de la Junta de {a} no suma: {x} + {y} y dice {z}")
+        G.append(punto(u, h, r, a, z, n, f"Página {n}, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"))
+    for a, i, pat in ((2017, "1ea8FdbwjvD21T__PIgheHLf_YqInKJRo", r"Total expenditures \$([\d,]+)"), (2025, "1Jsf9UG_AF8UtMpRYo3-Xo1ZSBf7aQk5b", r"Total expenditures - Operating Activities \$ ?([\d,]+)")):
+        u, h, r, b = doc(i); n, m = halla([lim(p) for p in paginas(b)], pat, f"presupuesto de la Junta, {a}"); B.append(punto(u, h, r, a, num(m.group(1)), n, f"Página {n}, presupuesto de la Junta, fila Total expenditures"))
+    u, h, r, b = doc("1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6"); P = [lim(p) for p in paginas(b)]
+    n, m = halla(P, r"fee examiner through June 2025 approved \$([\d.]+) billion in restructuring fees and expenses", "honorarios aprobados")
+    n2, m2 = halla(P, r"court appointed mediators total about \$(\d+) million since 2017", "honorarios del gobierno y otros") if any("total about $600 million" in p for p in P) else (n + 1, None)
+    with tempfile.TemporaryDirectory() as t:  # la Figura 12 es una imagen
+        open(t + "/a.pdf", "wb").write(b); subprocess.run(["pdftoppm", "-r", "250", "-gray", "-f", str(n2), "-l", str(n2), t + "/a.pdf", t + "/p"], check=True)
+        F = subprocess.run(["tesseract", t + "/" + next(x for x in os.listdir(t) if x.startswith("p-")), "-", "--psm", "11"], capture_output=True, text=True, check=True).stdout
+    q = re.search(r"\(\$(850)M\)", F), re.search(r"\(\$(600)M\)", F)
+    if not all(q): sys.exit("La Figura 12 no dice $850M y $600M")
+    tot, ju, go = round(float(m.group(1)) * 1000), int(q[0].group(1)), int(q[1].group(1))
+    if ju + go != tot: sys.exit(f"Los honorarios no suman: {ju} + {go} y {tot}")
+    hon = lambda nom, v, pag, l: (nom, "millones de dólares", "fiscal", J, [punto(u, h, r, 2025, v, pag, l)])
+    out = {"jt_gasto": ("Gasto de la Junta de Supervisión Fiscal, según sus estados financieros auditados", "dólares", "fiscal", J, G), "jt_presupuesto": ("Presupuesto de la Junta de Supervisión Fiscal (años sin estados auditados publicados)", "dólares", "fiscal", J, B),
+           "jt_honorarios_total": hon("Honorarios de los casos de quiebra aprobados, 2017 a junio de 2025", tot, n, f"Página {n}, 4.4 Restructuring-Related Fees"), "jt_honorarios_junta": hon("Honorarios de los casos de quiebra: asesores de la Junta", ju, n2, f"Página {n2}, Figura 12"), "jt_honorarios_gobierno": hon("Honorarios de los casos de quiebra: asesores del gobierno, comités y mediadores", go, n2, f"Página {n2}, Figura 12")}
+    print("Junta", {k: [(p["a"], p["v"]) for p in s[4]] for k, s in out.items()}); return out
+
 X25 = X20 = r"\.xlsx$"
 def ape(hoja, fila, **k): return une(de_hoja(APE, r"/2020\.zip$", X20, hoja, fila, anios=range(2011, 2016), **k), de_hoja(APE, r"/2025\.zip$", X25, hoja, fila, **k))
 
@@ -297,7 +399,7 @@ S = {
           une(informe_2013(29, "TOTAL", range(2004, 2009)), de_hoja(APE, r"/2020\.zip$", X20, "29", "TOTAL"), de_hoja(APE, r"/2025\.zip$", X25, "29", "TOTAL"))),
  "pop": ("Población", "personas", "natural", "Negociado del Censo federal", poblacion()),
 }
-S.update(federales()); S.update(presupuesto_ogp()); S.update(impuestos()); S.update(tramos())
+S.update(federales()); S.update(presupuesto_ogp()); S.update(impuestos()); S.update(tramos()); S.update(ivu()); S.update(companias()); S.update(costo_junta())
 # El índice de actividad del año fiscal en curso trae un promedio parcial: solo años con sus doce meses
 hoy = date.today(); ult = hoy.year if hoy.month > 7 else hoy.year - 1
 S["act"][4][:] = [p for p in S["act"][4] if p["a"] <= ult]

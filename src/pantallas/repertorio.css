@@ -82,8 +82,8 @@ select.chip option { background: var(--paper); color: var(--ink); }
 .fu-bx { --fu-hilo: var(--olbd); } .fu-gb { position: relative; border-top: 1px solid var(--olbd); }
 .fu-gb > .fu-th { left: -4px; bottom: 0; width: 14px; } .fu-gb > .fu-th::before { opacity: 0; left: 4px; } .fu-gb > .fu-th:hover::before, .fu-gb > .fu-th:active::before { opacity: 1; left: 4px; }
 .fu-es > li > .fu-in, .fu-bx > .fu-in { margin: 0 12px 0 14px; }
-.fu-en[aria-expanded="true"] i, .fu-row[aria-expanded="true"] > i { transform: rotate(90deg); } .fu-en i, .fu-row > i { transition: transform .2s; }
-.fu-row > i { font-style: normal; color: var(--muted); font-size: 18px; line-height: 1; grid-column: 3; grid-row: 1; align-self: center; } #fuentes .fu-row { grid-template-columns: 14px minmax(0, 1fr) auto; } #fuentes .fu-row .fu-dot { grid-column: 1; grid-row: 1 / span 3; align-self: start; } #fuentes .fu-row .fu-t { grid-column: 2; grid-row: 1; } #fuentes .fu-row.nd .fu-t { grid-column: 1; } #fuentes .fu-row.nd { grid-template-columns: minmax(0, 1fr) auto; } #fuentes .fu-row.nd > i { grid-column: 2; }
+.fu-en[aria-expanded="true"] i, .fu-row[aria-expanded="true"] > i { transform: rotate(90deg); } .fu-en i, .fu-row > i:not(.fu-dot) { transition: transform .2s; }
+.fu-row > i:not(.fu-dot) { font-style: normal; color: var(--muted); font-size: 18px; line-height: 1; grid-column: 3; grid-row: 1; align-self: center; } #fuentes .fu-row { grid-template-columns: 14px minmax(0, 1fr) auto; } #fuentes .fu-row .fu-dot { grid-column: 1; grid-row: 1 / span 3; align-self: start; } #fuentes .fu-row .fu-t { grid-column: 2; grid-row: 1; } #fuentes .fu-row.nd .fu-t { grid-column: 1; } #fuentes .fu-row.nd { grid-template-columns: minmax(0, 1fr) auto; } #fuentes .fu-row.nd > i { grid-column: 2; }
 /* Dónde está: barra fija arriba, solo mientras se lee algo abierto; no ocupa sitio en la página */
 .fu-loc { position: sticky; top: 0; height: 0; margin: 0 0 -14px; z-index: 7; }
 .fu-loc > div { margin: 0 -16px; padding: calc(7px + env(safe-area-inset-top, 0px)) 16px 7px; background: var(--bg); border-bottom: 1px solid var(--rule2); box-shadow: 0 3px 10px rgba(0,0,0,.08); }

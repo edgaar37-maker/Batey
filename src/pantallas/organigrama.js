@@ -498,7 +498,7 @@
     if (REGL) left += REGL.slot(n.id);
     if (AUD) left += AUD.slot(n.id);
     if (JSF) left += JSF.slot(n.id);
-    right = '<h3>' + esc(tt("orgBudH")) + '</h3>' + (n.bud ? budBlock(n) : '<p class="note">' + esc(tt("orgNoBudTxt")) + '</p>');
+    right = '<h3>' + esc(tt("orgBudH")) + '</h3>' + (n.bud ? budBlock(n) + (GASTO && n.bud.c[2] ? GASTO.slot(n.id) : "") : '<p class="note">' + esc(tt("orgNoBudTxt")) + '</p>');
     if (n.debt) right += '<h3>' + esc(tt("orgDebH")) + '</h3>' + debtBlock(n);
     return { left: left, right: right };
   }

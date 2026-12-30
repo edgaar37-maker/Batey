@@ -969,10 +969,11 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
   // + el Informe Económico al Gobernador 2013 (30 dic. 2026)
   // + el presupuesto por concepto y origen de la OGP y las instrucciones de la planilla 2025 de Hacienda (30 dic. 2026)
   // + las nueve tablas municipales de la OGP (30 dic. 2026)
-  eq(r, { n: 6497, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
+  // + el gasto por agencia, el IVU, las corporaciones, el Código de Incentivos, la OCDE y los informes de la Junta (30 dic. 2026)
+  eq(r, { n: 6514, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  eq(c, { n: 72, mal: 0 }, "copias de documentos citados");
+  eq(c, { n: 78, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
   const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,
@@ -1049,7 +1050,7 @@ await ok("cada serie de Economía está en la base igual que en su archivo, y ca
   const E = leerSi("data/fuentes/economia-series.json").series;
   const r = (await as(null, "select series_id k, year a, value_num::float8 v, status e, locator l from public.economic_values where org_node is null and series_id not like 'presupuesto%' order by 1, 2")).rows;
   eq(r, Object.keys(E).sort().flatMap((k) => E[k].puntos.map((p) => ({ k, a: p.a, v: p.v, e: p.e ?? null, l: p.lugar }))), "cifras");
-  const c = (await as(null, "select count(*) filter (where f.id is null)::int n from public.economic_values v left join public.source_files f on f.product_id = v.product_id and f.storage_path = v.storage_path and f.sha256 = v.sha256 where v.storage_path is not null")).rows[0].n;
+  const c = (await as(null, "select count(*) filter (where f.id is null)::int n from public.economic_values v left join public.source_files f on f.product_id = v.product_id and f.storage_path = v.storage_path and f.sha256 = v.sha256 where v.storage_path like 'citadas/%' or v.storage_path not similar to '(jsf|leyes)/%'")).rows[0].n;
   eq(c, 0, "cifras cuya copia no está en el repertorio");
 });
 await ok("el presupuesto de cada entidad está en la base igual que en la página, con su documento de la OGP", async () => {
@@ -1058,6 +1059,21 @@ await ok("el presupuesto de cada entidad está en la base igual que en la págin
   const mal = [["null", O.total], ...O.nodes.filter((n) => n.bud?.c).map((n) => [n.id, n.bud.c])].flatMap(([id, c]) => c.map((v, i) => [id, 2025 + i, v])).filter(([id, y, v]) => v != null && by.get(id + "|" + y) !== v);
   eq(mal, [], "presupuestos que no coinciden");
 });
+await ok("las cifras de los informes de la Junta y del Código Municipal citan la misma copia que ya guarda la app", async () => {
+  const R = new Map([...leerSi("data/fuentes/documentos-jsf.json").documentos, ...leerSi("data/fuentes/documentos-leyes-1993-2024.json").documentos].map((d) => [d.ruta, d.sha256]));
+  const r = (await as(null, "select distinct storage_path r, sha256 h from public.economic_values where storage_path similar to '(jsf|leyes)/%'")).rows;
+  eq([r.length > 5, r.filter((x) => R.get(x.r) !== x.h)], [true, []], "copias");
+});
+await ok("el gasto de cada agencia suma su total por concepto y por programa, y el del presupuesto que muestra la página", async () => {
+  const mal = (await as(null, `select agency_code, year from public.agency_spending group by 1, 2 having abs(sum(amount_k) filter (where kind = 'concepto') - max(amount_k) filter (where kind = 'total')) > 12
+    or abs(sum(amount_k) filter (where kind = 'programa') - max(amount_k) filter (where kind = 'total')) > 12`)).rows;
+  eq(mal, [], "agencias que no suman");
+  const js = readFileSync(join(root, "data/data.js"), "utf8"), O = JSON.parse(js.slice(js.indexOf("{"), js.lastIndexOf("}") + 1)).org;
+  const t = (await as(null, "select org_nodes n, year y, amount_k::float8 v from public.agency_spending where kind = 'total'")).rows, by = new Map(t.flatMap((x) => x.n.map((n) => [n + "|" + x.y, x.v])));
+  eq(O.nodes.filter((n) => n.bud?.c.some(Boolean)).filter((n) => n.bud.c.some((v, i) => Math.abs((v || 0) - by.get(n.id + "|" + (2025 + i))) > 60 || !by.has(n.id + "|" + (2025 + i)))).map((n) => n.id), [], "entidades");
+  eq([0, 1, 2].map((i) => Math.abs(t.filter((x) => x.y === 2025 + i).reduce((a, x) => a + x.v, 0) - O.total[i]) < 60), [true, true, true], "total del gobierno");
+});
+await fails("nadie del público escribe el gasto de las agencias", () => as(U, "update public.agency_spending set amount_k = 0"));
 await fails("nadie del público escribe cifras de Economía", () => as(U, "update public.economic_values set value_num = 0"));
 
 console.log("\nBúsqueda del encabezado (medidas y órdenes ejecutivas)");

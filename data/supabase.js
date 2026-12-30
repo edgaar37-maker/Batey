@@ -963,6 +963,31 @@
     return get("executive_orders?select=" + ORDER_SEL + "&number=eq." + encodeURIComponent(num) + "&limit=1", fetchImpl || (root.fetch && root.fetch.bind(root))).then(function (r) { return r[0] ? orderObj(r[0]) : null; });
   }
 
-  root.BateySupabase = { basesN: basesN, order: order, buscar: buscar, appointments: appointments, repFiles: repFiles, repMedidas: repMedidas, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, calMonth: calMonth, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
+  // En qué gasta una agencia (agency_spending): por concepto y por programa, tres años. Sin entidad (null), las que no
+  // tienen una propia en el organigrama. Si la base no responde, se lee de data/fuentes/gasto-agencias.json.
+  var gastoC = {};
+  function gasto(id, fetchImpl) {
+    if (gastoC[id]) return gastoC[id];
+    var cod = /^x(\d{3})$/.exec(id || ""); // «x040»: una agencia sin entidad propia, por su código de la OGP
+    fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
+    var json = function () {
+      return fetchImpl("data/fuentes/gasto-agencias.json").then(function (r) { if (!r.ok) throw new Error("gasto " + r.status); return r.json(); }).then(function (G) {
+        var out = [], d = G.documento;
+        G.entidades.filter(function (e) { return cod ? e.codigo === cod[1] : id ? e.nodos.indexOf(id) >= 0 : !e.nodos.length; }).forEach(function (e) {
+          var pon = function (kind, code, name, V, n) { V.forEach(function (v, i) { out.push({ agency_code: e.codigo, agency_name: e.nombre, org_nodes: e.nodos, kind: kind, code: code, name: name, year: G.anios[i], amount_k: v, lines: n, product_id: d.producto, original_url: d.url, locator: "Hoja «" + d.hoja.trim() + "», agencia " + e.codigo + ", filas " + e.filas[0] + " a " + e.filas[1] }); }); };
+          pon("total", "TOTAL", "Total", e.total, null);
+          if (id) { e.conceptos.forEach(function (c) { pon("concepto", c[0], c[1], c.slice(2, 5), c[5]); }); e.programas.forEach(function (c) { pon("programa", c[0], c[1], c.slice(2, 5), c[5]); }); }
+        });
+        return out;
+      });
+    };
+    var late = new Promise(function (_, no) { setTimeout(function () { no(new Error("sin respuesta")); }, CONFIG.timeoutMs); });
+    gastoC[id] = Promise.race([getAll("agency_spending?select=agency_code,agency_name,org_nodes,kind,code,name,year,amount_k,lines,product_id,original_url,locator&" + (cod ? "agency_code=eq." + cod[1] : id ? "org_nodes=cs.{" + encodeURIComponent(id) + "}" : "org_nodes=eq.{}&kind=eq.total") + "&order=id", fetchImpl), late])
+      .then(function (r) { if (!r.length) throw new Error("sin datos"); return r; }).catch(json)
+      .catch(function (e) { delete gastoC[id]; throw e; });
+    return gastoC[id];
+  }
+
+  root.BateySupabase = { basesN: basesN, order: order, buscar: buscar, appointments: appointments, repFiles: repFiles, repMedidas: repMedidas, datos: datos, econ: econ, gasto: gasto, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, calMonth: calMonth, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

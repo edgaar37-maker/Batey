@@ -87,6 +87,7 @@ ENTIDADES = [
     ("fei", "Oficina del Panel sobre el Fiscal Especial Independiente", "pr", "fei", "propia"),
     ("aapp", "Autoridad para las Alianzas Público Privadas", "pr", "aapp", "propia"),
     ("prits", "Puerto Rico Innovation and Technology Service (PR.gov)", "pr", None, None),
+    ("ocde", "Organización para la Cooperación y el Desarrollo Económicos (OCDE)", "internacional", None, None),
     ("lexjuris", "LexJuris de Puerto Rico", "otro", None, None),
     ("justia", "Justia", "otro", None, None),
     ("cornell-lii", "Legal Information Institute (Cornell Law School)", "otro", None, None),
@@ -103,6 +104,7 @@ REGLAS = [
     (r"metro\.pr", "metro"), (r"elnuevodia\.com", "endi"), (r"periodismoinvestigativo\.com", "cpi"), (r"primerahora\.com", "primerahora"), (r"radioisla\.tv", "radioisla"),
     (r"senado\.pr\.gov", "sen"), (r"(estado\.pr\.gov|app\.estado\.gobierno\.pr)", "estado"), (r"camara\.pr\.gov", "cam"), (r"sutra\.oslpr\.org", "osl"), (r"fortaleza\.pr\.gov", "fortaleza"), (r"ocpr\.gov(\.pr)?", "contr"),
     (r"bvirtualogp\.pr\.gov", "ogp"), (r"puertoricobonds\.pr\.gov", "aafaf"), (r"ceepur\.org", "cee"), (r"oversightboard\.pr\.gov", "jsf"), (r"juntasupervision\.pr\.gov", "jsf"),
+    (r"docs\.pr\.gov/files/DDEC/", "ddec"), (r"drive\.google\.com/(file/d/|open\?id=)", "jsf"), (r"oecd\.org", "ocde"),  # en Drive solo se citan documentos de la biblioteca de la Junta (su copia vive en documentos-jsf.json)
     (r"nga\.org", "nga"), (r"(bioguide\.congress\.gov|congress\.gov|house\.gov)", "uscongreso"), (r"govinfo\.gov", "gpo"), (r"gao\.gov", "gao"), (r"fema\.gov", "fema"),
     (r"whitehouse\.archives\.gov", "casablanca"), (r"energy\.gov", "doe"), (r"brookings\.edu", "brookings"), (r"aclu\.org", "aclu"),
     (r"electionspuertorico\.org", "electionspr"), (r"ballotpedia\.org", "ballotpedia"), (r"gist\.github\.com", "github-gist"),
@@ -116,7 +118,7 @@ REGLAS = [
     (r"justia\.com", "justia"), (r"law\.cornell\.edu", "cornell-lii"), (r"d1tvxue8o4w0fl\.cloudfront\.net/statute/laws-of-puerto-rico", "leyespr-cloudfront"),
 ]
 MEDIOS = {e[0] for e in ENTIDADES if e[2] == "medio"}
-OFICIAL = {"ogp", "hac", "jp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr", "roosevelt", "adsef"}
+OFICIAL = {"ogp", "hac", "jp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr", "roosevelt", "adsef", "ddec", "ocde"}
 DOC = re.compile(r"\.(pdf|xlsx?|csv|zip)$", re.I)
 
 def cita_id(url):

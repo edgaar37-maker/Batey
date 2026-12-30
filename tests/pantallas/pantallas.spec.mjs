@@ -323,7 +323,7 @@ test.describe("Pestañas", () => {
     await expect(f).toBeVisible();
     await f.locator("[data-jfe]").click();
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
-    await expect(page).toHaveURL(/#economia\/junta$/);
+    await expect(page).toHaveURL(/#economia\/presupuesto$/);
     // El enlace directo la abre
     await page.goto("about:blank");
     await abrir(page, "#estructura/junta");

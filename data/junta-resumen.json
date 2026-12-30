@@ -1,7 +1,7 @@
 {
- "consultado": "2026-12-29",
+ "consultado": "2026-12-30",
  "totales": {
-  "biblioteca": 10001,
+  "biblioteca": 10003,
   "presupuesto": 4800,
   "contratos": 3270,
   "leyes": 8
@@ -54,6 +54,17 @@
  "recientes": {
   "es": [
    {
+    "fecha": "2026-12-29",
+    "es": "JSAF - Carta - OGP - Varias redistribuciones 12-24-2026",
+    "en": "FOMB - Letter - OMB - Various reapportionments 12-24-2026",
+    "tipo_es": "Cartas",
+    "tipo_en": "Letters",
+    "u": "https://drive.google.com/file/d/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt.pdf",
+    "archivo": "FOMB - Letter - OMB - Various reapportionments 12-24-2026 - December 29, 2026.pdf",
+    "bytes": 596904
+   },
+   {
     "fecha": "2026-12-26",
     "es": "JSAF - Carta - P3A - Financiamiento para la transición de la fase final",
     "en": "FOMB - Letter - P3A - Back-End Transition Funding",
@@ -74,20 +85,20 @@
     "ruta": "jsf/biblioteca/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3.pdf",
     "archivo": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-059 - 23 de diciembre de 2026.pdf",
     "bytes": 401441
-   },
-   {
-    "fecha": "2026-12-23",
-    "es": "JSAF - Carta - OATRH & OGP - Procedimiento para las revisiones y modificaciones del Plan Uniforme de Clasificación y Remuneración de la Gobierno Central",
-    "en": "FOMB - Letter - OATRH & OMB - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026",
-    "tipo_es": "Cartas",
-    "tipo_en": "Letters",
-    "u": "https://drive.google.com/file/d/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z/view?usp=sharing",
-    "ruta": "jsf/biblioteca/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z.pdf",
-    "archivo": "FOMB - Letter - OATRH & OGP - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026.pdf",
-    "bytes": 363493
    }
   ],
   "en": [
+   {
+    "fecha": "2026-12-29",
+    "es": "JSAF - Carta - OGP - Varias redistribuciones 12-24-2026",
+    "en": "FOMB - Letter - OMB - Various reapportionments 12-24-2026",
+    "tipo_es": "Cartas",
+    "tipo_en": "Letters",
+    "u": "https://drive.google.com/file/d/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt.pdf",
+    "archivo": "FOMB - Letter - OMB - Various reapportionments 12-24-2026 - December 29, 2026.pdf",
+    "bytes": 596904
+   },
    {
     "fecha": "2026-12-26",
     "es": "JSAF - Carta - P3A - Financiamiento para la transición de la fase final",
@@ -109,17 +120,6 @@
     "ruta": "jsf/biblioteca/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z.pdf",
     "archivo": "FOMB - Letter - OATRH & OGP - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026.pdf",
     "bytes": 363493
-   },
-   {
-    "fecha": "2026-12-23",
-    "es": null,
-    "en": "FOMB - Letter - Governor - Executive Order 2026-059",
-    "tipo_es": null,
-    "tipo_en": "Letters",
-    "u": "https://drive.google.com/file/d/1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM/view?usp=sharing",
-    "ruta": "jsf/biblioteca/1PyCX-tIGMu-PKjTyK6gpL_CLmkzIB2WM.pdf",
-    "archivo": "FOMB - Letter - Governor - Executive Order 2026-059 - December 23, 2026.pdf",
-    "bytes": 465315
    }
   ]
  }

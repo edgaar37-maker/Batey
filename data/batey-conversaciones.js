@@ -1,8 +1,10 @@
-// El Batey: línea de tiempo de temas del país y de cada pueblo.
+// El Batey: red social para iniciativas de pueblo (aprobado por el dueño, 29 dic. 2026).
 //
-// Un tema puede amarrar leyes (medidas de la base) y eventos (con fecha y
-// fuente). Al tocar una ley se ven todos los temas que la citan. No hay
-// conversaciones sobre personas. Tablas: topics, topic_links, comments,
+// Una publicación (topics) es del país o de un pueblo, puede abrir una
+// iniciativa («Me apunto») y puede amarrar leyes, órdenes o eventos. Al tocar
+// una ley se ven las publicaciones que la citan. No hay conversaciones sobre
+// personas. El orden lo da la función batey_feed (20261230030000). Tablas:
+// initiatives, initiative_members, topic_likes, topic_reports, topics, topic_links, comments,
 // comment_votes, comment_reports, moderation_log (ver
 // supabase/migrations/20261126190000_temas.sql).
 // La sesión la da window.BateyAuth (data/cuenta.js): user(), state(),
@@ -199,6 +201,29 @@
   var T = {
     es: {
       title: "El Batey", subtitle: "La nueva plaza pública",
+      // red social
+      say: "¿Qué está pasando en su pueblo?", sayIn: "¿Qué está pasando en {p}?", all: "Todo", more2: "Más", places: "Lugares",
+      inTown: "En {p}, su pueblo", moves: "Lo que mueve a la isla", latest: "Lo más reciente en la isla", chg: "Cambiar", pickTown: "Escoger mi pueblo", moreOf: "Ver todo lo de {p}", moreB: "Ver más",
+      ordT: "¿En qué orden?", ordA: "Lo que mueve a la isla", ordAs: "Lo que más gente está apoyando ahora", ordR: "Lo más reciente", ordRs: "Por hora de publicación",
+      ordHow: "Su pueblo siempre va primero. Después sube lo que junta a más personas distintas, según el tamaño de cada pueblo: apuntarse cuenta más que comentar, y comentar más que apoyar. Con las horas va bajando, y siempre hay espacio para lo nuevo.",
+      whereT: "¿De dónde quiere ver?", distr: "Distrito de {d}", distrS: "Mi pueblo y los vecinos", ofPais: "De todo el país", ofPaisS: "Lo que nos toca a todos", tapTown: "Toque un pueblo", mapS: "En azul, los pueblos con algo publicado.", mapA: "Mapa de los 78 municipios. Debajo hay una lista para escoger.", fromList: "Escoger de la lista", myTownQ: "¿Cuál es su pueblo?", myTownS: "Lo que pase allí le saldrá primero. Se guarda solo en este equipo.",
+      nobody: "Nadie ha publicado de {p} todavía", nobodyAll: "Nadie ha publicado todavía", nobodyS: "Cuente algo que valga la pena arreglar, cuidar o celebrar.", first: "Publicar lo primero",
+      now: "ahora", mins: "hace {n} min", hrs: "hace {n} h", yday: "ayer", days: "hace {n} días",
+      tgStart: "Nueva", tgUpdate: "Avance", tgDone: "Lograda", tgRev: "En revisión", tgHid: "Oculta",
+      like: "Apoyar, {n}", cmts: "Comentarios, {n}", share: "Compartir", organize: "Organizar algo", linkCopied: "Enlace copiado.",
+      join: "Me apunto", going: "Voy", see: "Ver", goingL: "Usted va. Tocar para quitarse", youLead: "Usted la organiza",
+      goN: "{n} van", go1: "1 va", missN: "faltan {n}", miss1: "falta 1", fact: "ya es un hecho", didN: "{n} personas lo hicieron posible", did1: "1 persona lo hizo posible", cancelled: "Cancelada", noDate: "Fecha por decidir", noPlace: "Lugar por decidir",
+      joined: "Está en la lista. Ahora puede publicar avances de esta iniciativa.", left: "Ya no está en la lista.",
+      lead: "Organiza: {a}", private: "No se muestra quién se apuntó, solo cuántas personas.", needsT: "Qué hace falta", take: "Yo lo llevo", taken: "Lo llevo", takeN: "{n} personas lo llevan", take1: "1 persona lo lleva", from: "Nació de una publicación", howGoes: "Cómo va", noUpd: "Aún no hay avances.", update: "Publicar un avance",
+      edit: "Cambiar fecha o lugar", done: "Darla por lograda", cancelI: "Cancelar la iniciativa", iniGone: "Esta iniciativa no está disponible.",
+      pub: "Publicar", pubUpd: "Publicar un avance", pubDone: "¡Lograda!", pubCancel: "Cancelar la iniciativa", pubPh: "Cuente qué está pasando", pubDoneH: "Cuente cómo quedó. Se cierra la lista de «Me apunto».", pubCancelH: "Explique por qué, para que se entere quien iba. No se puede deshacer.", where: "¿Dónde?", wholePR: "Todo el país",
+      ask: "Pedir gente para hacer algo", askS: "Añade fecha, lugar y el botón «Me apunto»", iT: "¿Qué van a hacer?", iTph: "Pintar la cancha del barrio", iOn: "Fecha", iAt: "Hora", iPl: "Lugar de encuentro", iPlph: "Un lugar público", iG: "¿Cuántas personas hacen falta?", iN: "¿Qué hace falta llevar? Una cosa por línea (opcional)", iNph: "Rodillos y brochas\nAgua y meriendas", addTie: "Añadir una ley, una orden o un evento",
+      pubRules: "Hable de hechos y propuestas, no de personas. Sin insultos ni teléfonos, correos u otros datos personales. No promueva candidatos ni partidos.",
+      errText: "Escriba algo para publicar.", errIT: "Diga qué van a hacer (entre 5 y 80 caracteres).", errOn: "La fecha ya pasó.", errAt: "Para poner la hora hace falta la fecha.", errGoal: "Escriba cuántas personas hacen falta, de 2 a 500.",
+      revNote: "En revisión. Parece llevar un teléfono, un correo u otro dato personal: por ahora solo usted la ve, y saldrá cuando alguien la apruebe.", published: "Publicado.",
+      delP: "Borrar", delPQ: "¿Borrar esta publicación? Se quita su texto. Si otras personas comentaron, sus comentarios se conservan; si abrió una iniciativa, queda cancelada. No se puede deshacer.",
+      repPost: "¿Por qué reporta esta publicación?", queue: "Por revisar", queueT: "Por revisar", queueL: "Lo que espera por aprobación y lo que alguien reportó. Lo que decida queda en el registro público de moderación.", queue0: "No hay nada por revisar.", qPend: "Espera por aprobación", qRep: "Reportes: {n}", qOwn: "Es suya: la tiene que revisar otra persona.", approve: "Aprobar", keep: "Dejar como está", hideIt: "Ocultar", openIt: "Abrir",
+      whereGo: "Donde voy", posts: "Publicaciones", noGo: "Aún no se ha apuntado a ninguna iniciativa.", profNoPosts: "Aún no ha publicado.",
       lede: "Temas del país y de su pueblo. Cada tema puede amarrar leyes y eventos; al tocar una ley se ven todas las conversaciones que la citan.",
       pais: "País", pueblo: "Mi pueblo", choosePueblo: "Escoja su pueblo",
       newTopic: "Abrir un tema", findTopics: "Buscar en los temas", none: "No hay temas que coincidan.",
@@ -253,7 +278,7 @@
       r_insult: "Insultos", r_harassment: "Acoso", r_false_info: "Información falsa", r_spam: "Spam o publicidad", r_personal_data: "Datos personales", r_other: "Otro",
       a_hide: "Ocultó", a_restore: "Restauró", a_suspend: "Suspendió una cuenta", a_unsuspend: "Levantó una suspensión", a_dismiss_reports: "Descartó reportes",
       logC: "comentario #{n}", logT: "tema #{n}", logL: "enlace #{n}",
-      howTitle: "Cómo funciona", how: "Un tema es del país o de un pueblo. Si amarra una ley o un evento, ese enlace lleva a todas las conversaciones que lo citan. Los eventos siempre llevan fecha y fuente. En cada tema aparecen primero los comentarios que citan una fuente oficial (.gov, .pr.gov, SUTRA, CEE, Poder Judicial), luego los que citan otra fuente y al final los que no citan; dentro de cada grupo, los más votados «útil». No hay conversaciones sobre personas: hable de hechos, leyes y propuestas, sin insultos ni datos personales, y cite la fuente cuando dé un dato.",
+      howTitle: "Cómo funciona", how: "Una publicación es del país o de un pueblo. Si amarra una ley, una orden o un evento, ese enlace lleva a todas las publicaciones que lo citan. Lo que lleva un teléfono, un correo u otro dato personal espera por aprobación antes de verse, y lo reportado no sube en la lista hasta que alguien lo revise. No hay conversaciones sobre personas: hable de hechos, leyes y propuestas, sin insultos ni datos personales, y cite la fuente cuando dé un dato. El tamaño de cada pueblo se mide con los votos para alcalde de 2024 (CEE).",
       logBtn: "Registro de moderación", logTitle: "Registro de moderación", logLede: "Toda acción de moderación queda aquí, con su motivo y fecha. Este registro no se puede editar ni borrar.", logEmpty: "Aún no hay acciones de moderación.",
       fail: "La base de datos no respondió; intente más tarde.", retry: "Reintentar", loading: "Cargando…",
       errSignIn: "Hace falta iniciar sesión.", errShort: "El texto es muy corto.", errUrl: "La fuente debe ser un enlace que empiece con https://",
@@ -267,6 +292,28 @@
     },
     en: {
       title: "El Batey", subtitle: "The new public square",
+      say: "What's happening in your town?", sayIn: "What's happening in {p}?", all: "All", more2: "More", places: "Places",
+      inTown: "In {p}, your town", moves: "What's moving the island", latest: "Latest on the island", chg: "Change", pickTown: "Choose my town", moreOf: "See everything from {p}", moreB: "See more",
+      ordT: "In what order?", ordA: "What's moving the island", ordAs: "What most people are supporting now", ordR: "Latest", ordRs: "By time posted",
+      ordHow: "Your town always goes first. Then come the posts that bring together the most different people, relative to each town's size: joining counts more than commenting, and commenting more than liking. Posts sink as hours pass, and there is always room for new ones.",
+      whereT: "Where do you want to look?", distr: "{d} district", distrS: "My town and its neighbors", ofPais: "Island-wide", ofPaisS: "What concerns us all", tapTown: "Tap a town", mapS: "In blue, towns with posts.", mapA: "Map of the 78 municipalities. A list to choose from is below.", fromList: "Choose from the list", myTownQ: "Which is your town?", myTownS: "What happens there will show first. Saved only on this device.",
+      nobody: "No one has posted from {p} yet", nobodyAll: "No one has posted yet", nobodyS: "Share something worth fixing, caring for or celebrating.", first: "Post the first one",
+      now: "now", mins: "{n} min ago", hrs: "{n} h ago", yday: "yesterday", days: "{n} days ago",
+      tgStart: "New", tgUpdate: "Update", tgDone: "Achieved", tgRev: "In review", tgHid: "Hidden",
+      like: "Support, {n}", cmts: "Comments, {n}", share: "Share", organize: "Organize something", linkCopied: "Link copied.",
+      join: "I'm in", going: "Going", see: "View", goingL: "You're going. Tap to leave", youLead: "You're organizing it",
+      goN: "{n} going", go1: "1 going", missN: "{n} more needed", miss1: "1 more needed", fact: "it's on", didN: "{n} people made it happen", did1: "1 person made it happen", cancelled: "Cancelled", noDate: "Date to be decided", noPlace: "Place to be decided",
+      joined: "You're on the list. You can now post updates to this initiative.", left: "You're no longer on the list.",
+      lead: "Organizer: {a}", private: "Who joined is never shown, only how many.", needsT: "What's needed", take: "I'll bring it", taken: "Bringing it", takeN: "{n} people bringing it", take1: "1 person bringing it", from: "Started from a post", howGoes: "How it's going", noUpd: "No updates yet.", update: "Post an update",
+      edit: "Change date or place", done: "Mark as achieved", cancelI: "Cancel the initiative", iniGone: "This initiative is not available.",
+      pub: "Post", pubUpd: "Post an update", pubDone: "Achieved!", pubCancel: "Cancel the initiative", pubPh: "Tell us what's happening", pubDoneH: "Tell us how it turned out. The sign-up list closes.", pubCancelH: "Explain why, so those going find out. This cannot be undone.", where: "Where?", wholePR: "Island-wide",
+      ask: "Ask people to do something together", askS: "Adds a date, a place and the “I'm in” button", iT: "What will you do?", iTph: "Paint the neighborhood court", iOn: "Date", iAt: "Time", iPl: "Meeting place", iPlph: "A public place", iG: "How many people are needed?", iN: "What should people bring? One per line (optional)", iNph: "Rollers and brushes\nWater and snacks", addTie: "Add a law, an order or an event",
+      pubRules: "Talk about facts and proposals, not people. No insults, phone numbers, emails or other personal data. Don't promote candidates or parties.",
+      errText: "Write something to post.", errIT: "Say what you will do (5 to 80 characters).", errOn: "That date has passed.", errAt: "A time needs a date.", errGoal: "Write how many people are needed, from 2 to 500.",
+      revNote: "In review. It seems to include a phone number, email or other personal data: only you can see it for now, and it will show once someone approves it.", published: "Posted.",
+      delP: "Delete", delPQ: "Delete this post? Its text is removed. If others commented, their comments stay; if it started an initiative, it is cancelled. This cannot be undone.",
+      repPost: "Why are you reporting this post?", queue: "To review", queueT: "To review", queueL: "What is waiting for approval and what someone reported. Your decision goes in the public moderation log.", queue0: "Nothing to review.", qPend: "Waiting for approval", qRep: "Reports: {n}", qOwn: "It's yours: someone else has to review it.", approve: "Approve", keep: "Leave as is", hideIt: "Hide", openIt: "Open",
+      whereGo: "Where I'm going", posts: "Posts", noGo: "You haven't joined any initiative yet.", profNoPosts: "No posts yet.",
       lede: "Topics for the whole island and for your town. Each topic can tie together laws and events; tapping a law shows every conversation that cites it.",
       pais: "Island-wide", pueblo: "My town", choosePueblo: "Choose your town",
       newTopic: "Start a topic", findTopics: "Search topics", none: "No topics match.",
@@ -317,7 +364,7 @@
       r_insult: "Insults", r_harassment: "Harassment", r_false_info: "False information", r_spam: "Spam or advertising", r_personal_data: "Personal data", r_other: "Other",
       a_hide: "Hid", a_restore: "Restored", a_suspend: "Suspended an account", a_unsuspend: "Lifted a suspension", a_dismiss_reports: "Dismissed reports",
       logC: "comment #{n}", logT: "topic #{n}", logL: "link #{n}",
-      howTitle: "How it works", how: "A topic is island-wide or about one town. If it ties a law or an event, that link leads to every conversation citing it. Events always carry a date and a source. Within a topic, comments citing an official source (.gov, .pr.gov, SUTRA, Elections Commission, Judicial Branch) come first, then those citing another source, then those without one; within each group, the most voted “useful”. There are no conversations about individual people: discuss facts, laws and proposals, with no insults or personal data, and cite your source when you give a figure.",
+      howTitle: "How it works", how: "A post is island-wide or from one town. If it ties a law, an order or an event, that link leads to every post that cites it. Posts with a phone number, email or other personal data wait for approval before showing, and reported posts do not rise until someone reviews them. There are no conversations about people: talk about facts, laws and proposals, without insults or personal data, and cite the source when you give a fact. Town size is measured by the 2024 votes for mayor (CEE).",
       logBtn: "Moderation log", logTitle: "Moderation log", logLede: "Every moderation action is recorded here with its reason and date. This log cannot be edited or deleted.", logEmpty: "No moderation actions yet.",
       fail: "The database did not respond; try again later.", retry: "Try again", loading: "Loading…",
       errSignIn: "You need to sign in.", errShort: "The text is too short.", errUrl: "The source must be a link starting with https://",
@@ -354,14 +401,15 @@
   var el, S = {
     view: "feed",            // feed | topic | law | new | log | profile
     pueblo: store("bt-pueblo") || "",
-    q: "", limit: 30, feed: [], links: {},
+    feed: [], links: {},
     quote: null, qs: [], ws: null, wsForm: null,
-    fTab: !MINE && root.location.hash === MINE_HASH ? "mine" : store("bt-ftab") === "news" ? "news" : "topics", news: null, newsLimit: 30, docs: [],
+    fTab: !MINE && root.location.hash === MINE_HASH ? "mine" : "topics", docs: [],
+    pl: "", rec: store("bt-orden") === "reciente", mineFeed: [], places: [], feedMore: false, likes: {}, joined: {}, ini: null, iniEdit: false, queue: null, notice: null, go: [],
     topic: null, comments: [], mine: {}, prev: {},
     law: null, lawTopics: [],
     measures: null, draft: null, tieOpen: false,
     log: [], loading: false, error: null,
-    prof: null, profTab: "comments", profLimit: 30, copied: false, pe: null,
+    prof: null, profTab: "topics", profLimit: 30, copied: false, pe: null,
     replyTo: null, reportFor: null, modFor: null, sent: null, delFor: null, stack: []
   };
 
@@ -399,52 +447,93 @@
       var by = {}; r.forEach(function (l) { (by[l.topic_id] = by[l.topic_id] || []).push(l); }); return by;
     });
   }
-  // Las listas muestran la publicación de cada tema (no solo su título): topic_feed trae
-  // el id de la publicación original y del último comentario, y aquí se leen esos comentarios.
-  var PREV = ",first_comment_id,last_comment_id";
-  function feedRows(q) {
-    return rest("topic_feed?select=id,title,summary,municipality,created_at,last_activity_at,comments" + PREV + q)
-      .catch(function () { return rest("topic_feed?select=id,title,summary,municipality,created_at,last_activity_at,comments" + q); }); // sin la migración de vista previa
-  }
+  // Publicaciones con su autor, su iniciativa y sus totales (vista batey_posts)
+  function feedRows(q) { return rest("batey_posts?select=*" + q); }
+  function rpc(f, b) { return rest("rpc/" + f, { method: "POST", body: b || {} }); }
   function loadPreviews(rows) {
     var ids = [];
-    rows.forEach(function (x) { [x.first_comment_id, x.last_comment_id].forEach(function (i) { if (i && !S.prev[i] && ids.indexOf(i) < 0) ids.push(i); }); });
+    rows.forEach(function (x) { (x.body ? [] : [x.first_comment_id]).forEach(function (i) { if (i && !S.prev[i] && ids.indexOf(i) < 0) ids.push(i); }); });
     if (!ids.length) return Promise.resolve();
     var q = "&id=in.(" + ids.join(",") + ")&status=eq.visible";
     return rest(CMT_SEL + QUOTE_SEL + q).catch(function () { return rest(CMT_SEL + q); }).then(function (r) {
       r.forEach(function (c) { S.prev[c.id] = c; });
     }, function () {}); // sin vista previa, la lista sigue funcionando
   }
-  function loadFeed() {
-    // País y pueblos en una sola línea de tiempo; cada tema dice de dónde es
-    return feedRows("&status=eq.visible&order=last_activity_at.desc&limit=200")
-      .then(function (r) { S.feed = r; return Promise.all([loadLinks(r.map(function (x) { return x.id; })), loadPreviews(r)]); })
-      .then(function (q) { S.links = q[0]; });
+  // Lo que falta para pintar: leyes amarradas, texto de los temas de antes (su primer comentario) y lo propio
+  function complete(rows) {
+    return Promise.all([loadLinks(rows.map(function (x) { return x.id; })), loadPreviews(rows), loadOwn()])
+      .then(function (q) { S.links = Object.assign({}, S.links, q[0]); return rows; });
   }
-  // Novedades: lo último de cada tipo, mezclado por su fecha oficial
-  var DOC_SEL = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url))";
-  function day(s) { return String(s || "").slice(0, 10); }
-  function loadNews() {
-    var n = S.newsLimit, M = "measures(id,code,law_number,title_es)";
+  function loadOwn() {
+    if (!me()) { S.likes = {}; S.joined = {}; return Promise.resolve(); }
+    return Promise.all([rest("topic_likes?select=topic_id&limit=1000&order=created_at.desc"), rest("initiative_members?select=initiative_id&limit=1000&order=created_at.desc")]).then(function (r) {
+      S.likes = {}; S.joined = {};
+      r[0].forEach(function (x) { S.likes[x.topic_id] = 1; }); r[1].forEach(function (x) { S.joined[x.initiative_id] = 1; });
+    }, function () {});
+  }
+  var PAGE = 20;
+  function myTown() { var a = auth(), p = a && a.state().profile; return store("bt-pueblo") || (p && p.pueblo) || ""; }
+  // Lugar escogido: "" = todo, "pr" = del país, "d:<distrito>" o un pueblo
+  function feedArgs(offset) {
+    var p = S.pl, a = { p_limit: PAGE, p_offset: offset, p_recent: S.rec };
+    if (p === "pr") a.p_country = true;
+    else if (p.slice(0, 2) === "d:") a.p_towns = townsOf(p.slice(2));
+    else if (p) { a.p_towns = [p]; a.p_recent = true; }
+    else if (S.pueblo) a.p_skip = S.pueblo;
+    return a;
+  }
+  var feedSeq = 0;
+  function loadFeed() {
+    var my = ++feedSeq; S.pueblo = myTown();
     return Promise.all([
-      rest("measures?select=id,code,law_number,title_es,signed_on,sources(url)," + DOC_SEL + "&law_number=not.is.null&signed_on=not.is.null&order=signed_on.desc,id.desc&limit=" + n),
-      rest("roll_calls?select=id,chamber,voted_on,outcome,voice_vote,yes_count,no_count,sources(url)," + M + "," + DOC_SEL + "&order=voted_on.desc,id.desc&limit=" + n),
-      rest("measure_documents?select=id,doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url)," + M + "&doc_type=eq.veto&order=event_on.desc,id.desc&limit=" + n),
-      feedRows("&status=eq.visible&order=created_at.desc&limit=" + n).then(function (r) { return loadPreviews(r).then(function () { return r; }); }),
-      root.BateySupabase && root.BateySupabase.ORDER_SEL ? rest("executive_orders?select=" + root.BateySupabase.ORDER_SEL + "&order=signed_on.desc,number.desc&limit=" + n).catch(function () { return []; }) : Promise.resolve([])
+      rpc("batey_feed", feedArgs(0)),
+      !S.pl && S.pueblo ? rpc("batey_feed", { p_towns: [S.pueblo], p_recent: true, p_limit: 4 }) : Promise.resolve([]),
+      rpc("batey_places"),
+      isMod() ? rpc("review_queue").catch(function () { return null; }) : Promise.resolve(null)
     ]).then(function (r) {
-      var B = root.BateySupabase, D = function (x) { return x && B && B.docObj ? B.docObj(x) : null; }, out = [];
-      r[0].forEach(function (m) { var dl = D((m.measure_documents || []).filter(function (x) { return x.doc_type === "law"; })[0]); if (dl) dl.measure = { id: m.id, code: m.code, law_number: m.law_number }; out.push({ k: "law", d: m.signed_on, id: m.id, m: m, src: m.sources && m.sources.url, doc: dl }); });
-      r[1].forEach(function (v) { out.push({ k: "vote", d: v.voted_on, id: v.id, m: v.measures, v: v, src: v.sources && v.sources.url, doc: D((v.measure_documents || [])[0]) }); });
-      r[2].forEach(function (x) { out.push({ k: "veto", d: x.event_on, id: x.id, m: x.measures, src: x.sources && x.sources.url, doc: D(x) }); });
-      r[3].forEach(function (x) { out.push({ k: "topic", d: day(x.created_at), id: x.id, x: x }); });
-      r[4].forEach(function (x) { var o = B.orderObj(x); out.push({ k: "order", d: o.signed, id: o.id, o: o, src: o.original, doc: o.doc }); });
-      var ord = { topic: 0, law: 1, order: 2, vote: 3, veto: 4 };
-      out.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : ord[a.k] - ord[b.k] || b.id - a.id; });
-      S.news = out.slice(0, n);
-      S.newsMore = r.some(function (q) { return q.length >= n; });
+      return complete(r[0].concat(r[1])).then(function () {
+        if (my !== feedSeq) return;
+        S.feed = spread(r[0]); S.feedMore = r[0].length === PAGE; S.feedAt = r[0].length;
+        S.mineFeed = r[1].slice(0, 3); S.mineMore = r[1].length > 3; S.places = r[2]; S.queue = r[3];
+      });
     });
   }
+  function moreFeed() {
+    var my = feedSeq;
+    return rpc("batey_feed", feedArgs(S.feedAt)).then(complete).then(function (r) {
+      if (my !== feedSeq) return;
+      var seen = {}; S.feed.forEach(function (x) { seen[x.id] = 1; });
+      S.feedAt += r.length; S.feedMore = r.length === PAGE;
+      S.feed = S.feed.concat(spread(r.filter(function (x) { return !seen[x.id]; })));
+    });
+  }
+  // Nunca dos publicaciones seguidas del mismo pueblo si hay otra que poner
+  function spread(rows) {
+    if (S.rec || S.pl) return rows;
+    var q = rows.slice(), out = [];
+    while (q.length) {
+      var last = out[out.length - 1], k = 0;
+      if (last && last.municipality) { k = q.findIndex(function (x) { return x.municipality !== last.municipality; }); if (k < 0) k = 0; }
+      out.push(q.splice(k, 1)[0]);
+    }
+    return out;
+  }
+  function loadIni(id) {
+    return Promise.all([
+      rest("initiatives?select=*,profiles!initiatives_created_by_fkey(display_name)&id=eq." + id),
+      rest("initiative_needs?select=id,label,people&initiative_id=eq." + id + "&order=id"),
+      feedRows("&initiative_id=eq." + id + "&status=eq.visible&order=created_at.desc&limit=100"),
+      me() ? rest("initiative_need_takers?select=need_id") : Promise.resolve([])
+    ]).then(function (r) {
+      if (!r[0].length) throw new Error(t("iniGone"));
+      var i = r[0][0]; i.needs = r[1]; i.posts = r[2]; i.mine = {}; r[3].forEach(function (x) { i.mine[x.need_id] = 1; });
+      S.ini = i; return complete(r[2]);
+    });
+  }
+  // Mapa y distritos senatoriales de hoy (data/data.js)
+  function mapMunis() { var D = root.PR_DATA || {}; return (D.map && D.map.munis) || []; }
+  function districtsOf(town) { var m = mapMunis().filter(function (x) { return x.n === town; })[0]; return (m && m.s) || []; }
+  function townsOf(d) { return mapMunis().filter(function (m) { return (m.s || []).indexOf(d) >= 0; }).map(function (m) { return m.n; }); }
   var CMT_SEL = "comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles!comments_author_id_fkey(display_name)";
   var QUOTE_SEL = ",quote_path,quote_page,quote_box,quote_text,qdoc:measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(id,code,law_number))";
   // Mi taller: ideas y pasajes privados (las reglas de la base solo dejan ver los propios)
@@ -460,15 +549,16 @@
   function loadTopic(id) {
     var u = me();
     return Promise.all([
-      rest("topic_feed?select=id,title,summary,municipality,status,created_by,created_by_name,last_activity_at,comments&id=eq." + id),
+      feedRows("&id=eq." + id),
       loadLinks([id]),
       rest(CMT_SEL + QUOTE_SEL + "&topic_id=eq." + id + "&order=created_at.asc&limit=500")
         .catch(function () { return rest(CMT_SEL + "&topic_id=eq." + id + "&order=created_at.asc&limit=500"); }), // sin la migración de citas
       u ? rest("comment_votes?select=comment_id").catch(function () { return []; }) : Promise.resolve([])
     ]).then(function (r) {
       if (!r[0].length) throw new Error(t("fail"));
-      S.topic = r[0][0]; S.topic.links = r[1][id] || []; S.comments = r[2]; S.mine = {};
+      S.topic = r[0][0]; S.topic.links = S.links[id] = r[1][id] || []; S.comments = r[2]; S.mine = {};
       r[3].forEach(function (v) { S.mine[v.comment_id] = 1; });
+      return loadOwn();
     });
   }
   function loadLaw(id) {
@@ -482,9 +572,8 @@
       if (!ids.length) { S.lawTopics = []; return; }
       // Cada tema con su conteo y todos sus enlaces (la ley puede compartir tema con otras)
       return Promise.all([
-        feedRows("&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc").then(function (r) { return loadPreviews(r).then(function () { return r; }); }),
-        loadLinks(ids)
-      ]).then(function (q) { S.lawTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
+        feedRows("&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc").then(complete)
+      ]).then(function (q) { S.lawTopics = q[0]; });
     });
   }
   function loadOrder(id) {
@@ -498,9 +587,8 @@
       var ids = r[1].map(function (x) { return x.topic_id; });
       if (!ids.length) { S.orderTopics = []; return; }
       return Promise.all([
-        feedRows("&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc").then(function (r) { return loadPreviews(r).then(function () { return r; }); }),
-        loadLinks(ids)
-      ]).then(function (q) { S.orderTopics = q[0]; S.links = Object.assign({}, S.links, q[1]); });
+        feedRows("&status=eq.visible&id=in.(" + ids.join(",") + ")&order=last_activity_at.desc").then(complete)
+      ]).then(function (q) { S.orderTopics = q[0]; });
     });
   }
   // Perfil público: datos, temas que abrió y comentarios visibles (vistas
@@ -511,13 +599,14 @@
     var n = S.profLimit;
     return Promise.all([
       rest("public_profiles?select=id,display_name,bio,municipality,created_at,topics,comments&id=eq." + uid),
-      rest("topic_feed?select=id,title,summary,municipality,last_activity_at,comments&status=eq.visible&created_by=eq." + uid + "&order=created_at.desc&limit=" + n),
+      feedRows("&status=neq.deleted&created_by=eq." + uid + "&order=created_at.desc&limit=" + n),
       rest("profile_comments?select=id,topic_id,parent_id,body,source_url,source_tier,useful_count,created_at,topic_title,topic_municipality,topic_status&author_id=eq." + uid + "&order=created_at.desc&limit=" + n)
-        .catch(function () { return rest("profile_comments?select=id,topic_id,parent_id,body,source_url,source_tier,useful_count,created_at,topic_title,topic_municipality&author_id=eq." + uid + "&order=created_at.desc&limit=" + n); }) // sin la migración de temas borrados
+        ,
+      me() && me().id === uid ? rest("initiative_members?select=initiatives(id,title,starts_on,starts_at,place,goal,people,status,created_by)&order=created_at.desc&limit=50") : Promise.resolve([])
     ]).then(function (r) {
-      S.prof = { id: uid, p: r[0][0] || null, topics: r[1], comments: r[2] };
-      return loadLinks(r[1].map(function (x) { return x.id; }));
-    }).then(function (by) { S.links = Object.assign({}, S.links, by); });
+      S.prof = { id: uid, p: r[0][0] || null, topics: r[1], comments: r[2], go: r[3].map(function (x) { return x.initiatives; }).filter(Boolean) };
+      return complete(r[1]);
+    });
   }
   function loadMeasures() {
     if (S.measures) return Promise.resolve();
@@ -551,19 +640,6 @@
     return t("kIdea");
   }
   function countLbl(n) { return !n ? t("noComments") : n === 1 ? t("oneComment") : t("nComments", { n: nfmt(n) }); }
-  // Un comentario dentro de una tarjeta de la lista: autor, fecha, texto completo y su cita (sin acciones)
-  function prevPost(c, cls, lbl) {
-    var q = c.quote_path && c.quote_box ? quoteObj(c) : null, name = (c.profiles && c.profiles.display_name) || "—";
-    return '<div class="bt-pv ' + cls + '">' + (lbl ? '<span class="bt-pvl">' + esc(lbl) + "</span>" : "") +
-      '<span class="bt-pvh"><b>' + esc(name) + '</b><time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></span>" +
-      '<p class="bt-pvb">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
-      (q ? quoteHtml(q, false).replace(/<details>[\s\S]*?<\/details>/, "") : "") + "</div>";
-  }
-  // La publicación original del tema y, si hay más, el comentario más reciente
-  function cardPosts(x) {
-    var f = S.prev[x.first_comment_id], l = S.prev[x.last_comment_id];
-    return (f ? prevPost(f, "op", "") : "") + (l && (!f || l.id !== f.id) ? prevPost(l, "last", t("lastC")) : "");
-  }
   // Título corto de una tarjeta: si el tema lleva el título oficial de la ley (lo pone el sistema
   // o el borrador), se muestra solo su frase clave (el nombre entre comillas o la primera cláusula).
   // La etiqueta «Ley N-AAAA» ya identifica la ley; el título completo se ve al abrir el tema.
@@ -595,13 +671,69 @@
     var l = lawOf(tp.links), full = l && l.measures.title_es ? l.measures.title_es : String(tp.title).replace(LAW_PREFIX, "");
     return '<p class="bt-lede bt-lawt"><b>' + esc(l ? lawLabel(l.measures) : String(tp.title).match(LAW_PREFIX)[0].replace(/\s*[:·]\s*$/, "")) + ".</b> " + esc(full) + "</p>";
   }
-  function topicCard(x, links, extra) {
-    var chips = (links || []).map(function (l) { return linkChip(l, false); }).join(""), posts = cardPosts(x);
-    return '<li><div class="bt-card" role="' + (posts ? "article" : "button") + '" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(kindOf(links)) + " · " + esc(x.municipality || t("pais")) + "</span>" +
-      '<span class="bt-ct">' + esc(cardTitle(x, links)) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") +
-      (chips ? '<span class="bt-links">' + chips + "</span>" : "") + posts +
-      (x.comments != null ? '<span class="bt-cm">' + (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "<span>" + esc(countLbl(0)) + "</span>") + "</span>" : "") + "</div>" + (extra || "") + "</li>";
+  var ICO = {
+    heart: '<path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/>', talk: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>', send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+    hand: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.5-6 5.5-6s5.1 2 5.5 6M15.5 14.2c3.3-.6 5.6 1.3 6 5"/>',
+    cal: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>', pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', map: '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>'
+  };
+  function ic(k) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + "</svg>"; }
+  var COL = ["#A9442F", "#1F6FA3", "#3F7A4C", "#8A5A12", "#6A4C93", "#2B6E73"];
+  function avatar(name, cls) {
+    var n = String(name || "").trim(), k = 0; for (var i = 0; i < n.length; i++) k += n.charCodeAt(i);
+    return '<span class="bt-a ' + (cls || "") + '" style="background:' + COL[k % COL.length] + '" aria-hidden="true">' + esc((n.match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase()) + "</span>";
   }
+  function ago(s) {
+    var m = Math.floor((Date.now() - new Date(s)) / 6e4), hr = Math.floor(m / 60), dd = Math.floor(hr / 24);
+    return m < 1 ? t("now") : m < 60 ? t("mins", { n: m }) : hr < 24 ? t("hrs", { n: hr }) : dd < 2 ? t("yday") : dd < 7 ? t("days", { n: dd }) : fmtDate(s);
+  }
+  function hora(h) { var p = /^(\d+):(\d+)/.exec(h || ""); return p ? (p[1] % 12 || 12) + ":" + p[2] + (p[1] < 12 ? " am" : " pm") : ""; }
+  // Las iniciativas llegan de dos formas: dentro de la publicación (on, at) o de su tabla (starts_on, starts_at)
+  function when(i) {
+    var on = i.starts_on || i.on, at = i.starts_at || i.at; if (!on) return t("noDate");
+    var d = new Date(on + "T12:00:00"), en = lang() === "en", f = function (o) { return d.toLocaleDateString(en ? "en-US" : "es-PR", o).replace(".", ""); }, mo = f({ month: "short" });
+    return f({ weekday: "long" }) + ", " + (en ? mo + " " + d.getDate() : d.getDate() + " " + mo) + (d.getFullYear() !== new Date().getFullYear() ? (en ? ", " : " ") + d.getFullYear() : "") + (at ? ", " + hora(at) : "");
+  }
+  function van(i) {
+    var n = i.people, m = i.goal - n;
+    if (i.status === "cancelled") return t("cancelled");
+    if (i.status === "done") return n === 1 ? t("did1") : t("didN", { n: nfmt(n) });
+    return (n === 1 ? t("go1") : t("goN", { n: nfmt(n) })) + ", " + (m <= 0 ? t("fact") : m === 1 ? t("miss1") : t("missN", { n: nfmt(m) }));
+  }
+  function isLead(i) { var u = me(); return !!(u && i.created_by === u.id); }
+  function strip(i) {
+    var open = i.status === "open", on = !!S.joined[i.id];
+    return '<div class="bt-go"><button type="button" class="t" data-act="ini" data-id="' + i.id + '"><b>' + esc(i.title) + "</b>" + (open ? "<span>" + esc(when(i)) + "</span>" : "") + "<span>" + esc(van(i)) + "</span></button>" +
+      (open && !(on && isLead(i)) ? '<button type="button" class="y" data-act="join" data-id="' + i.id + '" aria-pressed="' + on + '">' + esc(t(on ? "going" : "join")) + "</button>" : '<button type="button" class="y" data-act="ini" data-id="' + i.id + '">' + esc(t("see")) + "</button>") + "</div>";
+  }
+  function tiedCard(l) {
+    if (l.kind === "law" && l.measures) return '<button type="button" class="bt-lw" data-act="law" data-id="' + l.measure_id + '"><small>' + esc(lawLabel(l.measures)) + "</small><b>" + esc(keyPhrase(l.measures.title_es)) + "</b></button>";
+    if (l.kind === "order" && l.executive_orders) return '<button type="button" class="bt-lw" data-act="order" data-id="' + l.order_id + '"><small>' + esc(t("kOrder") + " " + l.executive_orders.number) + "</small><b>" + esc(orderWhat(l.executive_orders.title)) + "</b></button>";
+    if (l.kind === "event") return '<a class="bt-lw" href="' + esc(l.url) + '" target="_blank" rel="noopener nofollow ugc"><small>' + esc(fmtDate(l.happened_on) + " · " + host(l.url)) + " ↗</small><b>" + esc(l.title) + "</b></a>";
+    return "";
+  }
+  // El título de una orden empieza siempre igual («Orden ejecutiva de la gobernadora…, para …»): se muestra lo que hace
+  function orderWhat(s) { s = String(s || ""); var m = /,?\s+(?:para|a los fines de|con el propósito de|a fin de)\s+/i.exec(s), w = m && m.index > 20 ? s.slice(m.index + m[0].length) : s; w = w.charAt(0).toUpperCase() + w.slice(1); return w.length > 170 ? w.slice(0, 168).replace(/\s+\S*$/, "") + "…" : w; }
+  // Una publicación. o.full: abierta (texto entero, sin botón para abrirla); o.noini: ya se está dentro de su iniciativa
+  function postHtml(x, o) {
+    o = o || {};
+    var links = S.links[x.id] || [], fc = !x.body ? S.prev[x.first_comment_id] : null, i = x.initiative && !o.noini ? x.initiative : null, u = me();
+    var uid = x.created_by, name = x.created_by_name, body = x.body;
+    if (x.law_of) { uid = fc && fc.author_id; name = fc && fc.profiles && fc.profiles.display_name; body = (fc && fc.body) || ""; }
+    else if (!body && !(x.moment === "start")) body = [isLawTitle(x.title) && lawOf(links) ? "" : x.title, x.summary || (fc && !o.full && fc.body)].filter(Boolean).join("\n\n");
+    if (x.moment === "start" && !body && !i) body = x.title;
+    var tag = x.review ? ["w", "tgRev"] : x.status === "hidden" ? ["w", "tgHid"] : x.moment === "done" ? ["g", "tgDone"] : x.moment === "update" ? ["", "tgUpdate"] : x.moment === "start" ? ["", "tgStart"] : null;
+    var big = body.length <= 200 && !i && !links.length, n = x.comments - (x.law_of ? 1 : 0), own = u && uid === u.id;
+    var txt = !body ? "" : o.full ? '<p class="bt-tx' + (big ? "" : " l") + '">' + esc(body) + "</p>" : '<button type="button" class="bt-tx c' + (big ? "" : " l") + '" data-act="topic" data-id="' + x.id + '">' + esc(body) + "</button>";
+    var ini = i ? strip(i) : "";
+    return '<article class="bt-p" data-post="' + x.id + '"><div class="bt-ph">' + avatar(name || t("title")) + "<div>" + (name ? authorBtn(uid, name) : "<b>" + esc(t("title")) + "</b>") + "<small>" + esc(x.municipality || t("wholePR")) + ', <time datetime="' + esc(x.created_at) + '">' + esc(ago(x.created_at)) + "</time></small></div>" +
+      (tag ? '<span class="bt-tag ' + tag[0] + '">' + esc(t(tag[1])) + "</span>" : "") + "</div>" + txt + links.map(tiedCard).join("") + ini +
+      (x.status !== "visible" ? "" : '<div class="bt-ac">' + (own && !x.law_of ? '<span aria-label="' + esc(t("like", { n: x.likes })) + '">' + ic("heart") + (x.likes ? nfmt(x.likes) : "") + "</span>"
+        : '<button type="button"' + (S.likes[x.id] ? ' class="on"' : "") + ' data-act="like" data-id="' + x.id + '" aria-pressed="' + !!S.likes[x.id] + '" aria-label="' + esc(t("like", { n: x.likes })) + '">' + ic("heart") + (x.likes ? nfmt(x.likes) : "") + "</button>") +
+      '<button type="button" data-act="' + (o.full ? "write" : "topic") + '" data-id="' + x.id + '" aria-label="' + esc(t("cmts", { n: Math.max(0, n) })) + '">' + ic("talk") + (n > 0 ? nfmt(n) : "") + "</button>" +
+      '<button type="button" data-act="share" data-id="' + x.id + '" aria-label="' + esc(t("share")) + '">' + ic("send") + "</button>" +
+      (x.initiative_id || links.length ? "" : '<button type="button" class="r" data-act="org" data-id="' + x.id + '">' + ic("hand") + esc(t("organize")) + "</button>") + "</div>") + (o.after || "") + "</article>";
+  }
+  function postList(rows, o) { return '<div class="bt-fd">' + rows.map(function (x) { return postHtml(x, typeof o === "function" ? o(x) : o); }).join("") + "</div>"; }
   function authorBtn(uid, name, cls) {
     if (!uid || !name) return "<b>" + esc(name || "—") + "</b>";
     return '<button type="button" class="' + (cls || "bt-au") + '" data-act="profile" data-uid="' + esc(uid) + '" aria-label="' + esc(t("viewProfile", { a: name })) + '">' + esc(name) + "</button>";
@@ -611,6 +743,7 @@
   }
   function backBar() { return '<div class="bt-bar">' + LOGO() + '<button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>"; }
   function foot() {
+    if (MINE) return "";
     return '<footer class="bt-foot"><details><summary>' + esc(t("howTitle")) + "</summary><p>" + esc(t("how")) + '</p></details><button type="button" class="bt-link" data-act="log">' + esc(t("logBtn")) + "</button></footer>";
   }
   function failBox() { return '<div class="bt-fail"><p>' + esc(S.error) + '</p><button type="button" class="btn" data-act="retry">' + esc(t("retry")) + "</button></div>"; }
@@ -627,74 +760,91 @@
   // ------------------------------------------------------------------
   // Vistas
   // ------------------------------------------------------------------
-  function feedSeg() {
-    return '<div class="bt-seg seg" role="group">' + [["topics", "fTopics"], ["news", "fNews"], ["mine", "fMine"]].map(function (k) {
-      return '<button type="button" data-act="ftab" data-tab="' + k[0] + '" aria-pressed="' + (S.fTab === k[0]) + '"' + (S.fTab === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
-    }).join("") + "</div>";
+  function sayBar(txt, act) {
+    var u = me();
+    return '<div class="bt-say"><button type="button" class="me" data-act="mio" aria-label="' + esc(t("fMine")) + '">' + (u ? avatar(u.display_name) : '<span class="bt-a" style="background:var(--muted)" aria-hidden="true">?</span>') + "</button>" +
+      '<button type="button" class="wr" data-act="' + (act || "new") + '">' + esc(txt) + "</button></div>";
   }
-  function newsCard(e, fresh) {
-    var m = e.m || {}, k = e.k, kind, title, sub = "", btns = [];
-    var docBtn = function (lbl) { if (!e.doc) return '<span class="bt-n">' + esc(t("nNoPdf")) + "</span>"; return '<button type="button" class="btn" data-act="ndoc" data-id="' + (S.docs.push(e.doc) - 1) + '">' + esc(t(lbl)) + "</button>"; };
-    var mLbl = (m.law_number ? t("law", { n: m.law_number }) + " · " : "") + (m.code || "");
-    if (k === "topic") {
-      var x = e.x;
-      var posts = cardPosts(x);
-      return '<li><div class="bt-card" role="' + (posts ? "article" : "button") + '" tabindex="0" data-act="topic" data-id="' + x.id + '"><span class="bt-kind">' + esc(t("nTopic")) + " · " + esc(x.municipality || t("pais")) + (fresh ? '<span class="bt-new-b">' + esc(t("nNew")) + "</span>" : "") + "</span>" +
-        '<span class="bt-ct">' + esc(cardTitle(x, null)) + "</span>" + (x.summary ? '<span class="bt-cs">' + esc(x.summary) + "</span>" : "") + posts +
-        '<span class="bt-cm">' + (x.comments ? "<b>" + esc(countLbl(x.comments)) + "</b>" : "") + "<span>" + esc(fmtDate(e.d)) + "</span></span></div></li>";
-    }
-    if (k === "order") {
-      var o = e.o; kind = t("nOrder"); title = o.number + (o.status ? " · " + t("eo_" + o.status) : ""); sub = o.title; btns.push(docBtn("nViewOrder"));
-      btns.push('<button type="button" class="btn" data-act="order" data-id="' + o.id + '">' + esc(t("nTalk")) + "</button>");
-    } else if (k === "law") { kind = t("nLaw"); title = t("law", { n: m.law_number }) + " · " + m.code; sub = m.title_es; btns.push(docBtn("nViewLaw")); }
-    else if (k === "vote") {
-      var v = e.v; kind = t("nVote");
-      title = t("nVoteT", { c: t(v.chamber), r: t(v.outcome) }) + " · " + mLbl;
-      sub = v.voice_vote ? t("nVoice") : v.yes_count != null && v.no_count != null ? t("nCount", { y: nfmt(v.yes_count), n: nfmt(v.no_count) }) : "";
-      var dt = e.doc && (lang() === "en" ? e.doc.title_en : e.doc.title_es);
-      sub = [sub, dt].filter(Boolean).join(" · ") + (m.title_es ? " — " + m.title_es : "");
-      btns.push(docBtn("nViewVote"));
-    } else { kind = t("nVeto"); title = mLbl; sub = m.title_es; btns.push(docBtn("nViewVeto")); }
-    if (m.id) btns.push('<button type="button" class="btn" data-act="law" data-id="' + m.id + '">' + esc(t("nTalk")) + "</button>");
-    if (e.src) btns.push('<a class="bt-link" href="' + esc(e.src) + '" target="_blank" rel="noopener">' + esc(t("nRecord")) + " ↗</a>");
-    return '<li><div class="bt-card bt-nw"><span class="bt-kind">' + esc(kind) + " · " + esc(fmtDate(e.d)) + (fresh ? '<span class="bt-new-b">' + esc(t("nNew")) + "</span>" : "") + "</span>" +
-      '<span class="bt-ct">' + esc(title) + "</span>" + (sub ? '<span class="bt-cs">' + esc(sub) + "</span>" : "") +
-      '<span class="bt-row">' + btns.join("") + "</span></div></li>";
+  function isTown(p) { return !!p && p !== "pr" && p.slice(0, 2) !== "d:"; }
+  function placeName(p) { return p === "pr" ? t("ofPais") : p.slice(0, 2) === "d:" ? t("distr", { d: p.slice(2) }) : p; }
+  // El contorno de cada pueblo, del mismo mapa de Gobierno
+  function shape(town) {
+    var m = mapMunis().filter(function (x) { return x.n === town; })[0]; if (!m) return ic("pin");
+    var xs = [], ys = []; (m.d.match(/-?[\d.]+,-?[\d.]+/g) || []).forEach(function (q) { q = q.split(","); xs.push(+q[0]); ys.push(+q[1]); });
+    var x = Math.min.apply(0, xs), y = Math.min.apply(0, ys);
+    return '<svg class="t" viewBox="' + [x, y, Math.max.apply(0, xs) - x, Math.max.apply(0, ys) - y].join(" ") + '" aria-hidden="true"><path d="' + m.d + '"/></svg>';
   }
-  function viewNews() {
-    var body;
-    if (S.error) body = failBox();
-    else if (S.loading || !S.news) body = loadingP();
-    else if (!S.news.length) body = '<p class="bt-muted">' + esc(t("newsNone")) + "</p>";
-    else {
-      S.docs = [];
-      var wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
-      body = '<ul class="bt-tl">' + S.news.map(function (e) { return newsCard(e, e.d >= wk); }).join("") + "</ul>" +
-        (S.newsMore ? '<button type="button" class="btn bt-more" data-act="nmore">' + esc(t("more", { n: nfmt(30) })) + "</button>" : "");
-    }
-    return head() + feedSeg() + '<p class="bt-note">' + esc(t("newsLede")) + "</p>" + body + foot();
+  function townStrip() {
+    var wk = Date.now() - 7 * 864e5, at = {}, list = [];
+    S.places.forEach(function (x) { at[x.town] = +new Date(x.at) > wk; });
+    [S.pueblo, isTown(S.pl) ? S.pl : ""].concat(S.places.slice(0, 12).map(function (x) { return x.town; })).forEach(function (n) { if (n && list.indexOf(n) < 0) list.push(n); });
+    function b(v, l, i, cls) { return '<button type="button" class="' + (cls || "") + '" data-act="pl" data-pl="' + esc(v) + '" aria-pressed="' + (S.pl === v) + '"><i>' + i + "</i>" + esc(l) + "</button>"; }
+    return '<nav class="bt-lug" aria-label="' + esc(t("places")) + '">' + b("", t("all"), '<svg class="i" viewBox="-2 -2 104 35.1" style="stroke-width:3" aria-hidden="true"><use href="#lgo"/></svg>') +
+      list.map(function (n) { return b(n, n, shape(n), at[n] ? "new" : ""); }).join("") +
+      (S.pl && !isTown(S.pl) ? b(S.pl, placeName(S.pl), ic("map")) : "") + '<button type="button" data-act="where"><i>' + ic("map") + "</i>" + esc(t("more2")) + "</button></nav>";
   }
+  function h2(txt, act, lbl) { return '<div class="bt-h2"><h3>' + esc(txt) + "</h3>" + (act ? '<button type="button" class="bt-link" data-act="' + act + '">' + esc(lbl) + "</button>" : "") + "</div>"; }
+  function nada(txt) { return '<div class="bt-nada"><b>' + esc(txt) + "</b><span>" + esc(t("nobodyS")) + '</span><button type="button" class="btn primary" data-act="new">' + esc(t("first")) + "</button></div>"; }
   function viewFeed() {
-    if (S.fTab === "mine") return head() + feedSeg(); // debajo va el nodo del perfil propio (#miPerfil)
-    if (S.fTab === "news") return viewNews();
-    var tools = '<div class="bt-tools">' +
-      (S.feed.length > 6 ? '<label class="sr" for="btFind">' + esc(t("findTopics")) + '</label><input id="btFind" class="bt-find" type="search" autocomplete="off" placeholder="' + esc(t("findTopics")) + '" value="' + esc(S.q) + '">' : "") +
-      '<button type="button" class="btn primary bt-new" data-act="new">+ ' + esc(t("newTopic")) + "</button></div>";
-    var body;
-    if (S.error) body = failBox();
-    else if (S.loading) body = loadingP();
-    else {
-      var q = fold(S.q).trim();
-      var rows = S.feed.filter(function (x) {
-        if (!q) return true;
-        var ls = (S.links[x.id] || []).map(function (l) { return l.kind === "law" ? lawLabel(l.measures) + " " + l.measures.code : l.kind === "order" ? (l.executive_orders ? l.executive_orders.number + " " + l.executive_orders.title : "") : l.title; }).join(" ");
-        return fold(x.title + " " + (x.summary || "") + " " + ls).indexOf(q) >= 0;
-      });
-      body = rows.length ? '<ul class="bt-tl">' + rows.slice(0, S.limit).map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" +
-        (rows.length > S.limit ? '<button type="button" class="btn bt-more" data-act="more">' + esc(t("more", { n: nfmt(Math.min(30, rows.length - S.limit)) })) + "</button>" : "")
-        : '<p class="bt-muted">' + esc(q ? t("none") : t("emptyAll")) + "</p>";
-    }
-    return head() + feedSeg() + tools + body + foot();
+    if (S.fTab === "mine") return head() + '<div class="bt-bar"><button type="button" class="btn" data-act="feed">← ' + esc(t("back")) + "</button></div>"; // debajo va el nodo del perfil propio (#miPerfil)
+    var top = head() + townStrip() + sayBar(isTown(S.pl) ? t("sayIn", { p: S.pl }) : t("say")) +
+      (S.queue && S.queue.length ? '<button type="button" class="btn bt-big" data-act="queue">' + esc(t("queue")) + " · " + nfmt(S.queue.length) + "</button>" : "");
+    if (S.error) return top + failBox();
+    if (S.loading && !S.feed.length && !S.mineFeed.length) return top + loadingP();
+    var more = S.feedMore ? '<button type="button" class="btn bt-more bt-big" data-act="more">' + esc(t("moreB")) + "</button>" : "";
+    if (S.pl) return top + (isTown(S.pl) ? "" : h2(placeName(S.pl))) + (S.feed.length ? postList(S.feed) + more : '<div class="bt-fd">' + nada(t("nobody", { p: placeName(S.pl) })) + "</div>") + foot();
+    var out = S.pueblo ? (S.mineFeed.length ? h2(t("inTown", { p: S.pueblo }), S.mineMore ? "mytown" : "", t("moreOf", { p: S.pueblo })) + postList(S.mineFeed) : "")
+      : '<button type="button" class="btn bt-big" data-act="where">' + esc(t("pickTown")) + "</button>";
+    if (S.feed.length) out += h2(t(S.rec ? "latest" : "moves"), "order2", t("chg")) + postList(S.feed) + more;
+    if (!S.feed.length && !S.mineFeed.length) out += '<div class="bt-fd">' + nada(t("nobodyAll")) + "</div>";
+    return top + out + foot();
+  }
+  function opt(act, v, on, b, s) { return '<button type="button" class="bt-opt" data-act="' + act + '" data-pl="' + esc(v) + '" aria-pressed="' + on + '"><span><b>' + esc(b) + "</b><small>" + esc(s) + "</small></span><i></i></button>"; }
+  function viewWhere() {
+    var has = {}, M = mapMunis(), D = (root.PR_DATA || {}).map || {}; S.places.forEach(function (x) { has[x.town] = 1; });
+    return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("whereT")) + "</h2></header>" +
+      '<label class="bt-lbl">' + esc(t("myTownQ")) + '<select id="btTown" class="bt-find"><option value="">' + esc(t("peNoPueblo")) + "</option>" + munis().map(function (m) { return "<option" + (m === S.pueblo ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select><small>" + esc(t("myTownS")) + "</small></label>" +
+      "<div>" + (S.pueblo ? districtsOf(S.pueblo).map(function (d) { return opt("pl", "d:" + d, S.pl === "d:" + d, t("distr", { d: d }), t("distrS")); }).join("") : "") + opt("pl", "pr", S.pl === "pr", t("ofPais"), t("ofPaisS")) + "</div>" +
+      "<b>" + esc(t("tapTown")) + '</b><svg class="bt-map" viewBox="0 0 ' + D.w + " " + D.h + '" role="img" aria-label="' + esc(t("mapA")) + '">' + M.map(function (m) { return '<path d="' + m.d + '" data-act="pl" data-pl="' + esc(m.n) + '" class="' + (S.pl === m.n ? "s" : has[m.n] ? "t" : "") + '"><title>' + esc(m.n) + "</title></path>"; }).join("") + "</svg>" +
+      '<p class="bt-note">' + esc(t("mapS")) + '</p><select id="btGo" class="bt-find" aria-label="' + esc(t("fromList")) + '"><option value="">' + esc(t("fromList")) + "</option>" + munis().map(function (m) { return "<option>" + esc(m) + "</option>"; }).join("") + "</select>";
+  }
+  function viewSort() {
+    return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("ordT")) + "</h2></header><div>" + opt("sort", "", !S.rec, t("ordA"), t("ordAs")) + opt("sort", "1", S.rec, t("ordR"), t("ordRs")) + '</div><p class="bt-body">' + esc(t("ordHow")) + "</p>";
+  }
+  function viewIni() {
+    if (S.error) return backBar() + failBox();
+    if (!S.ini) return backBar() + loadingP();
+    var i = S.ini, lead = isLead(i), on = !!S.joined[i.id], open = i.status === "open", name = i.profiles && i.profiles.display_name, first = i.posts[i.posts.length - 1];
+    var intro = first && first.id === i.topic_id && first.body ? first.body : "";
+    return backBar() + (S.notice ? '<p class="bt-ok2" role="status">' + esc(S.notice) + "</p>" : "") + '<section class="bt-in"><div><span class="pl">' + esc(i.municipality || t("wholePR")) + (i.status === "done" ? " · " + esc(t("tgDone")) : "") + '</span><h2 id="bateyT">' + esc(i.title) + "</h2></div>" +
+      (intro ? '<p class="bt-body">' + esc(intro).replace(/\n/g, "<br>") + "</p>" : "") +
+      (S.iniEdit ? iniForm(i) : '<div class="bt-fx"><p>' + ic("cal") + "<span>" + esc(when(i)) + "</span></p><p>" + ic("pin") + "<span>" + esc(i.place || t("noPlace")) + "</span></p></div>") +
+      '<div class="bt-van"><strong>' + esc(van(i)) + "</strong>" + (i.status === "cancelled" ? "" : '<div class="bt-mt"><i style="width:' + Math.min(100, i.people / i.goal * 100) + '%"></i></div>') +
+      (open ? (lead ? "<span>" + esc(t("youLead")) + "</span>" : '<button type="button" class="btn ' + (on ? "on bt-big" : "primary") + '" data-act="join" data-id="' + i.id + '" aria-pressed="' + on + '">' + esc(t(on ? "goingL" : "join")) + "</button>") : "") +
+      "<small>" + (name ? t("lead", { a: authorBtn(i.created_by, name) }) + "<br>" : "") + esc(t("private")) + "</small></div>" +
+      (lead && open && !S.iniEdit ? '<div class="bt-adm"><button type="button" class="bt-link" data-act="iedit">' + esc(t("edit")) + '</button><button type="button" class="bt-link" data-act="idone">' + esc(t("done")) + '</button><button type="button" class="bt-link" data-act="icancel">' + esc(t("cancelI")) + "</button></div>" : "") +
+      (open && i.needs.length ? "<div><b>" + esc(t("needsT")) + "</b>" + i.needs.map(function (n) { var m = !!i.mine[n.id]; return '<div class="bt-nd"><span>' + esc(n.label) + (n.people ? "<small>" + esc(n.people === 1 ? t("take1") : t("takeN", { n: nfmt(n.people) })) + "</small>" : "") + '</span><button type="button" class="btn' + (m ? " on" : "") + '" data-act="need" data-id="' + n.id + '" aria-pressed="' + m + '">' + esc(t(m ? "taken" : "take")) + "</button></div>"; }).join("") + "</div>" : "") +
+      (i.from_topic_id ? '<button type="button" class="bt-link" data-act="topic" data-id="' + i.from_topic_id + '">' + esc(t("from")) + "</button>" : "") + "</section>" +
+      h2(t("howGoes")) + (on && i.status !== "cancelled" ? sayBar(t("update"), "upd") : "") + (i.posts.length ? postList(i.posts, { noini: 1 }) : '<p class="bt-muted">' + esc(t("noUpd")) + "</p>") + foot();
+  }
+  function iniFields(d) {
+    return '<div class="bt-two"><label class="bt-lbl">' + esc(t("iOn")) + '<input name="iOn" type="date" value="' + esc(d.iOn || "") + '"></label><label class="bt-lbl">' + esc(t("iAt")) + '<input name="iAt" type="time" value="' + esc(d.iAt || "") + '"></label></div>' +
+      '<label class="bt-lbl">' + esc(t("iPl")) + '<input name="iPlace" maxlength="120" placeholder="' + esc(t("iPlph")) + '" value="' + esc(d.iPlace || "") + '"></label>' +
+      '<label class="bt-lbl">' + esc(t("iG")) + '<input name="iGoal" type="number" inputmode="numeric" min="2" max="500" value="' + esc(d.iGoal || 10) + '"></label>';
+  }
+  function iniForm(i) {
+    return '<form class="bt-form pub" data-form="iedit" novalidate>' + iniFields({ iOn: i.starts_on, iAt: (i.starts_at || "").slice(0, 5), iPlace: i.place, iGoal: i.goal }) +
+      '<p class="bt-err" role="alert" hidden></p><div class="bt-row"><button class="btn primary" type="submit">' + esc(t("wsSave")) + '</button><button type="button" class="bt-link" data-act="iback">' + esc(t("cancel")) + "</button></div></form>";
+  }
+  function viewQueue() {
+    var q = S.queue;
+    return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("queueT")) + '</h2><p class="bt-lede">' + esc(t("queueL")) + "</p></header>" + (S.error ? failBox() : !q ? loadingP() : !q.length ? '<p class="bt-muted">' + esc(t("queue0")) + "</p>" :
+      '<div class="bt-fd">' + q.map(function (x, k) {
+        var key = x.kind + x.id;
+        return '<article class="bt-p"><div class="bt-ph">' + avatar(x.author) + "<div><b>" + esc(x.author || "—") + "</b><small>" + esc([x.town, ago(x.at)].filter(Boolean).join(", ")) + '</small></div><span class="bt-tag w">' + esc(x.pending ? t("qPend") : t("qRep", { n: x.reports.length })) + "</span></div>" +
+          '<p class="bt-tx l">' + esc([x.initiative, x.text].filter(Boolean).join("\n")) + "</p>" + (x.reports.length ? '<ul class="bt-rl">' + x.reports.map(function (r) { return "<li>" + esc(t("r_" + r.reason) + (r.note ? ": " + r.note : "")) + "</li>"; }).join("") + "</ul>" : "") +
+          '<div class="bt-qa">' + (x.mine ? '<p class="bt-note">' + esc(t("qOwn")) + "</p>" : S.modFor === key ? reasonForm("qhide", k) : '<div class="bt-row"><button type="button" class="btn primary" data-act="qok" data-id="' + k + '">' + esc(t(x.pending ? "approve" : "keep")) + '</button><button type="button" class="btn bt-big" data-act="qno" data-id="' + k + '">' + esc(t("hideIt")) + '</button><button type="button" class="bt-link" data-act="topic" data-id="' + x.topic_id + '">' + esc(t("openIt")) + "</button></div>") + "</div></article>";
+      }).join("") + "</div>");
   }
 
   function lawPicker(d) {
@@ -744,20 +894,18 @@
     return r;
   }
   function viewNew() {
-    if (!me()) return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("newTitle")) + "</h2></header>" + signInBox();
-    var d = S.draft;
-    return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("newTitle")) + "</h2></header>" +
-      '<form class="bt-form" data-form="topic">' +
-      '<label class="bt-lbl">' + esc(t("tTitle")) + '<input name="title" maxlength="140" required value="' + esc(d.title || "") + '"></label>' +
-      '<label class="bt-lbl">' + esc(t("tSummary")) + '<textarea name="summary" rows="2" maxlength="600">' + esc(d.summary || "") + "</textarea></label>" +
-      "<fieldset><legend>" + esc(t("tScope")) + '</legend><div class="bt-radios">' +
-      '<label><input type="radio" name="scope" value="pais"' + (d.scope === "pais" ? " checked" : "") + ">" + esc(t("pais")) + "</label>" +
-      '<label><input type="radio" name="scope" value="pueblo"' + (d.scope === "pueblo" ? " checked" : "") + ">" + esc(t("pueblo")) + "</label></div>" +
-      (d.scope === "pueblo" ? puebloSelect("muni", d.muni) : "") + "</fieldset>" +
-      "<fieldset><legend>" + esc(t("tTie")) + "</legend>" + tieFields(d) + "</fieldset>" +
-      (S.quote ? "<fieldset><legend>" + esc(t("qFirst")) + '</legend><label class="sr" for="btBody">' + esc(t("qFirst")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" required placeholder="' + esc(t("qWrite")) + '">' + esc(d.body || "") + "</textarea>" + quoteAttached() + "</fieldset>" : "") +
-      '<p class="bt-rules">' + esc(t("rules")) + '</p><div class="bt-row"><button class="btn primary" type="submit">' + esc(t("create")) + "</button></div>" +
-      '<p class="bt-err" role="alert" hidden></p></form>';
+    var d = S.draft, i = d && d.ini, ttl = t(!d ? "pub" : d.close === "done" ? "pubDone" : d.close ? "pubCancel" : i ? "pubUpd" : "pub");
+    var hd = backBar() + '<header class="bt-head">' + (i ? '<p class="eyebrow">' + esc(i.title) + "</p>" : "") + '<h2 id="bateyT">' + esc(ttl) + "</h2></header>";
+    if (!me()) return hd + signInBox();
+    return hd + '<form class="bt-form pub" data-form="topic" novalidate>' + (d.close ? '<p class="bt-note">' + esc(t(d.close === "done" ? "pubDoneH" : "pubCancelH")) + "</p>" : "") +
+      '<label class="sr" for="pbText">' + esc(t("pubPh")) + '</label><textarea id="pbText" name="text" rows="5" maxlength="2000" placeholder="' + esc(t("pubPh")) + '">' + esc(d.text || "") + "</textarea>" +
+      (i ? "" : '<label class="bt-lbl">' + esc(t("where")) + '<select name="muni"><option value="">' + esc(t("wholePR")) + "</option>" + munis().map(function (m) { return "<option" + (m === d.muni ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select></label>" +
+        '<button type="button" class="bt-sw" data-act="ask" aria-pressed="' + !!d.ask + '"><span><b>' + esc(t("ask")) + "</b><small>" + esc(t("askS")) + "</small></span><i></i></button>" +
+        (d.ask ? '<label class="bt-lbl">' + esc(t("iT")) + '<input name="iTitle" maxlength="80" placeholder="' + esc(t("iTph")) + '" value="' + esc(d.iTitle || "") + '"></label>' + iniFields(d) +
+          '<label class="bt-lbl">' + esc(t("iN")) + '<textarea name="iNeeds" rows="2" maxlength="600" placeholder="' + esc(t("iNph")) + '">' + esc(d.iNeeds || "") + "</textarea></label>" : "") +
+        (d.tieOpen ? "<fieldset><legend>" + esc(t("tTie")) + "</legend>" + tieFields(d) + "</fieldset>" : '<button type="button" class="bt-link" data-act="addtie">+ ' + esc(t("addTie")) + "</button>")) +
+      (S.quote ? "<fieldset><legend>" + esc(t("qFirst")) + '</legend><label class="sr" for="btBody">' + esc(t("qFirst")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" placeholder="' + esc(t("qWrite")) + '">' + esc(d.body || "") + "</textarea>" + quoteAttached() + "</fieldset>" : "") +
+      '<p class="bt-err" role="alert" hidden></p><button class="btn primary" type="submit">' + esc(t(d.close === "cancel" ? "cancelI" : "pub")) + '</button><p class="bt-rules">' + esc(t("pubRules")) + "</p></form>";
   }
 
   function tierChip(c, q, k) {
@@ -770,18 +918,18 @@
   }
   function reasonForm(which, id) {
     var opts = REASONS.map(function (r) { return '<option value="' + r + '">' + esc(t("r_" + r)) + "</option>"; }).join("");
-    return '<form class="bt-rf" data-form="' + which + '" data-id="' + id + '"><label>' + esc(t(which === "report" ? "reportTitle" : "modTitle")) + '<select name="reason">' + opts + "</select></label>" +
-      "<label>" + esc(t(which === "report" ? "reportNote" : "modNote")) + '<input name="note" maxlength="500"></label>' +
-      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t(which === "report" ? "reportSend" : "modSend")) + '</button><button class="btn" type="button" data-act="cancel">' + esc(t("cancel")) + "</button></div></form>";
+    return '<form class="bt-rf" data-form="' + which + '" data-id="' + id + '"><label>' + esc(t(which === "report" ? "reportTitle" : which === "reporttopic" ? "repPost" : "modTitle")) + '<select name="reason">' + opts + "</select></label>" +
+      "<label>" + esc(t(/^report/.test(which) ? "reportNote" : "modNote")) + '<input name="note" maxlength="500"></label>' +
+      '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t(/^report/.test(which) ? "reportSend" : "modSend")) + '</button><button class="btn" type="button" data-act="cancel">' + esc(t("cancel")) + "</button></div></form>";
   }
   // Cita de un pasaje: la imagen recortada del PDF oficial (se dibuja al verse), su lugar y el texto OCR
   // Confirmación en línea para borrar lo propio (kind: c = comentario, t = tema)
   function delAsk(kind, id) {
-    return '<div class="bt-own"><button type="button" data-act="delask" data-kind="' + kind + '" data-id="' + id + '">' + esc(t(kind === "t" ? "delTopic" : "del")) + "</button></div>";
+    return '<div class="bt-own"><button type="button" data-act="delask" data-kind="' + kind + '" data-id="' + id + '">' + esc(t("del")) + "</button></div>";
   }
   function delConfirm(kind, id) {
     if (S.delFor !== kind + id) return "";
-    return '<div class="bt-confirm" role="group" aria-label="' + esc(t(kind === "t" ? "delTopic" : "del")) + '"><p>' + esc(t(kind === "t" ? "delTQ" : "delCQ")) + "</p>" +
+    return '<div class="bt-confirm" role="group" aria-label="' + esc(t("del")) + '"><p>' + esc(t(kind === "t" ? "delPQ" : "delCQ")) + "</p>" +
       '<div class="bt-row"><button type="button" class="btn danger" data-act="delyes" data-kind="' + kind + '" data-id="' + id + '">' + esc(t("delYes")) + '</button><button type="button" class="btn" data-act="delno">' + esc(t("cancel")) + "</button></div></div>";
   }
   function quoteObj(c) {
@@ -861,7 +1009,7 @@
     Object.keys(kids).forEach(function (p) { if (!byId[p]) tops.push({ id: +p, ghost: true, created_at: kids[p][0].created_at }); });
     tops = tops.filter(function (c) { return c.status !== "deleted" || kids[c.id]; });
     tops.sort(function (a, b) { return a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : a.id - b.id; });
-    if (S.topic && !S.topic.summary && tops.length && !tops[0].ghost && tops[0].status === "visible") {
+    if (S.topic && !S.topic.body && !S.topic.summary && tops.length && !tops[0].ghost && tops[0].status === "visible") {
       op = tops.shift();
       tops = (kids[op.id] || []).concat(tops); // las respuestas a la publicación son la conversación
       delete kids[op.id];
@@ -888,15 +1036,16 @@
       tie = S.tieOpen ? '<form class="bt-form" data-form="tie"><fieldset><legend>' + esc(t("tie")) + "</legend>" + tieFields(S.draft) + '<div class="bt-row"><button class="btn primary" type="submit">' + esc(t("tieAdd")) + '</button><button class="btn" type="button" data-act="untie">' + esc(t("cancel")) + '</button></div><p class="bt-err" role="alert" hidden></p></fieldset></form>'
         : '<button type="button" class="bt-link" data-act="tie">+ ' + esc(t("tie")) + "</button>";
     }
-    return backBar() +
-      '<header class="bt-head"><p class="eyebrow">' + esc(tp.municipality || t("pais")) + " · " + esc(kindOf(tp.links)) + '</p><h2 id="bateyT"' + (gone ? ' class="bt-gone"' : "") + ">" + esc(gone ? t("topicGone") : cardTitle(tp, tp.links)) + "</h2>" +
-      (gone ? '<p class="bt-lede">' + esc(t("topicGoneP")) + "</p>" : (tp.summary ? '<p class="bt-lede">' + esc(tp.summary) + "</p>" : "") + fullLawTitle(tp)) +
-      (!gone && tp.created_by && tp.created_by_name ? '<p class="bt-by">' + t("by", { a: authorBtn(tp.created_by, tp.created_by_name) }) + "</p>" : "") + "</header>" + own +
-      (tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
-      (links ? '<div class="bt-links">' + links + "</div>" : "") + tie +
-      (S.modFor === "topic" ? reasonForm("modtopic", tp.id) : mod && tp.status === "visible" ? '<div class="bt-modbar"><button type="button" data-act="modtopic">' + esc(t("hideTopic")) + "</button></div>" : "") +
-      (P.op ? commentHtml(P.op, false, true) : "") +
-      '<p class="bt-sec">' + esc(t("comments")) + " · " + esc(nfmt(Math.max(0, (tp.comments || 0) - (P.op ? 1 : 0)))) + "</p>" +
+    var rep = S.reportFor === "topic" ? reasonForm("reporttopic", tp.id) : S.sent === "topic" ? '<p class="bt-ok">' + esc(t("reported")) + "</p>"
+      : S.modFor === "topic" ? reasonForm("modtopic", tp.id) : u && tp.created_by !== u.id && tp.status === "visible" ? '<div class="bt-modbar"><button type="button" data-act="reporttopic">' + esc(t("report")) + "</button>" + (mod ? '<button type="button" data-act="modtopic">' + esc(t("hideTopic")) + "</button>" : "") + "</div>" : "";
+    var op1 = P.op && !tp.body ? 1 : 0, legacy = op1 && !tp.law_of, fl = fullLawTitle(tp);
+    return backBar() + '<h2 id="bateyT" class="sr">' + esc(gone ? t("topicGone") : cardTitle(tp, tp.links)) + "</h2>" +
+      (S.notice ? '<p class="bt-ok2" role="status">' + esc(S.notice) + "</p>" : "") +
+      (tp.review ? '<p class="bt-wt">' + esc(t("revNote")) + "</p>" : tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
+      (gone ? '<header class="bt-head"><h2 class="bt-gone">' + esc(t("topicGone")) + '</h2><p class="bt-lede">' + esc(t("topicGoneP")) + "</p></header>" + (links ? '<div class="bt-links">' + links + "</div>" : "") : '<div class="bt-fd">' + postHtml(tp, { full: 1 }) + "</div>" + fl) + own + tie + rep +
+      (mod && links && !gone ? '<div class="bt-links">' + links + "</div>" : "") +
+      (P.op && (legacy || (P.op.quote_path && P.op.quote_box)) ? commentHtml(P.op, false, true) : "") +
+      '<p class="bt-sec">' + esc(t("comments")) + " · " + esc(nfmt(Math.max(0, (tp.comments || 0) - op1))) + "</p>" +
       threadHtml(P) + (tp.status === "visible" ? '<div class="bt-compose">' + composer() + "</div>" : "") + foot();
   }
   // Con una cita lista, se comenta aquí mismo: el comentario va a la conversación de la ley
@@ -919,7 +1068,7 @@
       (src ? '<p class="bt-lede"><a class="bt-link" href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(t("ficha")) + " ↗</a></p>" : "") + "</header>" +
       (S.quote ? lawComposer(m) : "") +
       '<p class="bt-sec">' + esc(t(S.quote ? "qOrTopic" : m.law_number ? "lawTopics" : "billTopics")) + "</p>" +
-      (S.lawTopics.length ? '<ul class="bt-tl">' + S.lawTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t(m.law_number ? "lawNone" : "billNone")) + "</p>") +
+      (S.lawTopics.length ? postList(S.lawTopics) : '<p class="bt-muted">' + esc(t(m.law_number ? "lawNone" : "billNone")) + "</p>") +
       '<button type="button" class="btn' + (S.quote ? "" : " primary") + ' bt-new" data-act="lawnew">+ ' + esc(t(m.law_number ? "lawNew" : "billNew")) + "</button>" + foot();
   }
   function viewOrder() {
@@ -935,7 +1084,7 @@
       (o.note ? '<p class="bt-note">' + esc(o.note) + "</p>" : "") +
       (btns ? '<div class="bt-row">' + btns + "</div>" : "") + "</header>" +
       '<p class="bt-sec">' + esc(t("orderTopics")) + "</p>" +
-      (S.orderTopics.length ? '<ul class="bt-tl">' + S.orderTopics.map(function (x) { return topicCard(x, S.links[x.id]); }).join("") + "</ul>" : '<p class="bt-muted">' + esc(t("orderNone")) + "</p>") +
+      (S.orderTopics.length ? postList(S.orderTopics) : '<p class="bt-muted">' + esc(t("orderNone")) + "</p>") +
       '<button type="button" class="btn primary bt-new" data-act="ordernew">+ ' + esc(t("orderNew")) + "</button>" + foot();
   }
   // La personalización (portada, colores de una paleta, música) se añadiría
@@ -1015,15 +1164,15 @@
     if (!p) return bb + '<p class="bt-muted">' + esc(t("profGone")) + "</p>";
     var name = p.display_name || "—", ini = (name.trim().match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
     var meta = [p.municipality, p.created_at ? t("since", { d: fmtDate(p.created_at) }) : ""].filter(Boolean).join(" · ");
-    var own = MINE && u && u.id === p.id, tab = S.profTab === "topics" ? "topics" : S.profTab === "taller" && own ? "taller" : "comments";
-    var seg = '<div class="bt-seg seg" role="group">' + [["comments", "profComments"], ["topics", "profTopics"]].concat(own ? [["taller", "wsTab"]] : []).map(function (k) {
+    var own = MINE && u && u.id === p.id, tab = S.profTab === "comments" ? "comments" : S.profTab === "taller" && own ? "taller" : "topics";
+    var seg = '<div class="bt-seg seg" role="group">' + [["topics", "posts"], ["comments", "profComments"]].concat(own ? [["taller", "wsTab"]] : []).map(function (k) {
       return '<button type="button" data-act="ptab" data-tab="' + k[0] + '" aria-pressed="' + (tab === k[0]) + '"' + (tab === k[0] ? ' class="on"' : "") + ">" + esc(t(k[1])) + "</button>";
     }).join("") + "</div>";
     var list = P[tab] || [], total = tab === "topics" ? p.topics : p.comments, body;
     if (tab === "taller") body = workshopHtml();
-    else if (!list.length) body = '<p class="bt-muted">' + esc(t(tab === "topics" ? "profNoTopics" : "profNoComments")) + "</p>";
+    else if (!list.length) body = '<p class="bt-muted">' + esc(t(tab === "topics" ? "profNoPosts" : "profNoComments")) + "</p>";
     var mine = u && u.id === p.id;
-    if (tab !== "taller" && list.length) body = (tab === "topics" ? '<ul class="bt-tl">' + list.map(function (x) { return topicCard(x, S.links[x.id], mine ? delAsk("t", x.id) + delConfirm("t", x.id) : ""); }).join("") + "</ul>"
+    if (tab !== "taller" && list.length) body = (tab === "topics" ? postList(list, function (x) { return { after: mine ? delAsk("t", x.id) + delConfirm("t", x.id) : "" }; })
       : '<ul class="bt-hist">' + list.map(function (c) { return histComment(c, mine); }).join("") + "</ul>") +
       (total > list.length ? '<button type="button" class="btn bt-more" data-act="pmore">' + esc(t("more", { n: nfmt(Math.min(30, total - list.length)) })) + "</button>" : "");
     if (own && S.pe) return editForm();
@@ -1031,9 +1180,10 @@
       '<header class="bt-pcard"><span class="bt-av" aria-hidden="true">' + esc(ini) + '</span><h2 id="' + (MINE ? "miT" : "bateyT") + '">' + esc(name) + "</h2>" +
       (meta ? '<p class="bt-pmeta">' + esc(meta) + "</p>" : "<span></span>") +
       (p.bio ? '<p class="bt-bio">' + esc(p.bio).replace(/\n/g, "<br>") + "</p>" : "") +
-      '<div class="bt-stats"><span><b>' + esc(nfmt(p.comments || 0)) + "</b>" + esc(t("profComments")) + "</span><span><b>" + esc(nfmt(p.topics || 0)) + "</b>" + esc(t("profTopics")) + "</span></div>" +
+      '<div class="bt-stats"><span><b>' + esc(nfmt(p.comments || 0)) + "</b>" + esc(t("profComments")) + "</span><span><b>" + esc(nfmt(p.topics || 0)) + "</b>" + esc(t("posts")) + "</span></div>" +
       '<div class="bt-pacts"><button type="button" class="bt-link" data-act="plink">' + esc(S.copied ? t("copied") : t("copyLink")) + "</button>" +
       (u && u.id === p.id ? '<button type="button" class="bt-link" data-act="pedit">' + esc(t("editMine")) + "</button>" : "") + "</div></header>" +
+      (own ? "<div>" + h2(t("whereGo")) + "</div>" + (P.go.length ? '<div class="bt-fd bt-gos">' + P.go.map(strip).join("") + "</div>" : '<p class="bt-muted">' + esc(t("noGo")) + "</p>") : "") +
       seg + body + (tab === "taller" ? "" : '<p class="bt-note">' + esc(t("profNote")) + "</p>") + "</section>" + (MINE ? "" : foot());
   }
   function viewLog() {
@@ -1051,10 +1201,12 @@
     var ae = doc.activeElement, fid = ae && el.contains(ae) && ae.id, pos = fid && ae.selectionStart;
     var draft = el.querySelector("#btBody"), src = el.querySelector("#btSrc"), keep = draft ? [draft.value, src && src.value] : null;
     syncDraft();
-    var V = { topic: viewTopic, law: viewLaw, order: viewOrder, "new": viewNew, log: viewLog, profile: viewProfile };
+    var V = { topic: viewTopic, law: viewLaw, order: viewOrder, "new": viewNew, log: viewLog, profile: viewProfile, ini: viewIni, where: viewWhere, sort: viewSort, queue: viewQueue };
+    var lug = el.querySelector(".bt-lug"), lx = lug ? lug.scrollLeft : 0;
     S.qs = [];
     el.innerHTML = MINE ? (me() ? viewProfile() : (auth() ? '<div class="bt-signin"><p>' + esc(t("mineOut")) + '</p><button type="button" class="btn primary" data-act="signin">' + esc(t("signInBtn")) + "</button></div>" : '<p class="bt-note">' + esc(t("noAuth")) + "</p>"))
       : V[S.view] ? V[S.view]() : viewFeed();
+    if (lx && (lug = el.querySelector(".bt-lug"))) lug.scrollLeft = lx;
     hydrateQuotes();
     syncHash();
     if (!MINE) { var mn = doc.getElementById("miPerfil"); if (mn) { mn.hidden = !onMine(); if (!mn.hidden) mine.start(); } }
@@ -1064,18 +1216,20 @@
   // El perfil tiene enlace propio: #batey/perfil/<id>; el propio, #batey/mi-perfil
   function onMine() { return S.view === "feed" && S.fTab === "mine"; }
   function profHash() { var m = /^#batey\/perfil\/([0-9a-f-]{36})$/i.exec(root.location.hash || ""); return m ? m[1] : null; }
+  function postHash() { return /^#batey\/(publicacion|iniciativa)\/(\d{1,12})$/.exec(root.location.hash || ""); }
   var hashSet = false; // solo se quita el enlace del perfil que puso este módulo
   function syncHash() {
     if (MINE || doc.body.getAttribute("data-tab") !== "batey") return;
-    var want = S.view === "profile" && S.prof ? "#batey/perfil/" + S.prof.id : onMine() ? MINE_HASH : hashSet && (profHash() || root.location.hash === MINE_HASH) ? "#batey" : null;
-    hashSet = (S.view === "profile" && !!S.prof) || onMine();
+    var want = S.view === "profile" && S.prof ? "#batey/perfil/" + S.prof.id : onMine() ? MINE_HASH : S.view === "topic" && S.topic ? "#batey/publicacion/" + S.topic.id : S.view === "ini" && S.ini ? "#batey/iniciativa/" + S.ini.id : hashSet && /^#batey\//.test(root.location.hash) ? "#batey" : null;
+    if (S.loading && !want) return;
+    hashSet = (S.view === "profile" && !!S.prof) || onMine() || (S.view === "topic" && !!S.topic) || (S.view === "ini" && !!S.ini);
     if (want && root.location.hash !== want) { try { root.history.replaceState(null, "", want); } catch (x) {} }
   }
   // Guarda lo escrito en el formulario de tema/enlace antes de redibujar
   function syncDraft() {
     var f = el && el.querySelector("form[data-form=topic], form[data-form=tie]"), d = S.draft;
     if (!f || !d) return;
-    ["title", "summary", "evTitle", "evOn", "evUrl", "body"].forEach(function (k) { if (f.elements[k]) d[k] = f.elements[k].value; });
+    ["text", "iTitle", "iOn", "iAt", "iPlace", "iGoal", "iNeeds", "evTitle", "evOn", "evUrl", "body"].forEach(function (k) { if (f.elements[k]) d[k] = f.elements[k].value; });
     if (f.elements.muni) d.muni = f.elements.muni.value;
     if (f.elements.btLawQ) d.lawq = f.elements.btLawQ.value;
     if (f.elements.btOrdQ) d.orderq = f.elements.btOrdQ.value;
@@ -1085,16 +1239,18 @@
   // Navegación y acciones
   // ------------------------------------------------------------------
   function go(view, loader) {
-    S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics, order: S.order, orderTopics: S.orderTopics, prof: S.prof, profTab: S.profTab });
-    S.view = view; S.error = null; S.replyTo = S.reportFor = S.modFor = S.sent = S.delFor = null; S.tieOpen = false;
+    S.stack.push({ view: S.view, topic: S.topic, law: S.law, lawTopics: S.lawTopics, order: S.order, orderTopics: S.orderTopics, prof: S.prof, profTab: S.profTab, ini: S.ini, y: root.scrollY });
+    S.view = view; S.error = null; S.replyTo = S.reportFor = S.modFor = S.sent = S.delFor = null; S.tieOpen = S.iniEdit = false; S.notice = null;
     root.scrollTo(0, 0);
     return loader ? run(loader) : (render(), Promise.resolve());
   }
   function back() {
     var p = S.stack.pop() || { view: "feed" };
-    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.order = p.order || null; S.orderTopics = p.orderTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "comments"; S.error = null; S.modFor = S.reportFor = S.delFor = null;
+    S.view = p.view; S.topic = p.topic; S.law = p.law; S.lawTopics = p.lawTopics || []; S.order = p.order || null; S.orderTopics = p.orderTopics || []; S.prof = p.prof || null; S.profTab = p.profTab || "topics"; S.ini = p.ini || null; S.iniEdit = false; S.notice = null; S.error = null; S.modFor = S.reportFor = S.delFor = null;
     if (S.view === "profile" && S.prof) return run(loadProfile(S.prof.id));
-    if (S.view === "feed") return run(S.fTab === "news" ? loadNews() : loadFeed());
+    // Se vuelve al mismo punto de la lista, con lo que ya estaba, y se pone al día por detrás
+    if (S.view === "feed") { if (!S.feed.length && !S.mineFeed.length) return run(loadFeed()); render(); root.scrollTo(0, p.y || 0); return; }
+    if (S.view === "ini" && S.ini) return run(loadIni(S.ini.id));
     if (S.view === "topic" && S.topic) return run(loadTopic(S.topic.id));
     if (S.view === "law" && S.law) return run(loadLaw(S.law.id));
     if (S.view === "order" && S.order) return run(loadOrder(S.order.id));
@@ -1103,15 +1259,23 @@
   function openTopic(id) { S.topic = null; return go("topic", loadTopic(id)); }
   function openLaw(id) { S.law = null; return go("law", loadLaw(id)); }
   function openOrder(id) { S.order = null; return go("order", loadOrder(id)); }
-  function openProfile(uid) { S.prof = null; S.profTab = "comments"; S.profLimit = 30; S.copied = false; return go("profile", loadProfile(uid)); }
+  function openProfile(uid) { S.prof = null; S.profTab = "topics"; S.profLimit = 30; S.copied = false; return go("profile", loadProfile(uid)); }
   function newDraft(law, order, pre) {
-    S.pueblo = store("bt-pueblo") || "";
-    S.draft = { mode: "new", title: law ? (lawLabel(law) + " · " + (law.title_es || "")).slice(0, 140) : order ? order.number : "", summary: "", scope: S.pueblo ? "pueblo" : "pais", muni: S.pueblo,
+    S.pueblo = myTown();
+    S.draft = Object.assign({ mode: "new", text: "", muni: law || order || S.pl === "pr" ? "" : isTown(S.pl) ? S.pl : S.pueblo, ask: false, tieOpen: !!(law || order),
       tie: law ? "law" : order ? "order" : "none", law: law || null, lawq: "",
-      order: order ? { id: order.id, number: order.number, signed_on: order.signed } : null, orderq: "" };
-    if (pre) { S.draft.title = pre.title; S.draft.summary = pre.summary; }
-    return go("new", loadMeasures());
+      order: order ? { id: order.id, number: order.number, signed_on: order.signed } : null, orderq: "" }, pre || {});
+    return go("new", null);
   }
+  function openIni(id) { S.ini = null; S.iniId = id; return go("ini", loadIni(id)); }
+  function toast(m) {
+    var o = doc.querySelector(".bt-toast"); if (o) o.remove();
+    o = doc.createElement("div"); o.className = "bt-toast"; o.setAttribute("role", "status"); o.textContent = m; doc.body.appendChild(o); setTimeout(function () { o.remove(); }, 3500);
+  }
+  // Pone al día una publicación o una iniciativa en todas las listas ya cargadas
+  function eachPost(f) { [S.feed, S.mineFeed, S.lawTopics, S.orderTopics, S.topic ? [S.topic] : [], S.ini ? S.ini.posts : [], S.prof ? S.prof.topics : []].forEach(function (a) { (a || []).forEach(f); }); }
+  function setIni(id, o) { eachPost(function (x) { if (x.initiative && x.initiative.id === id) Object.assign(x.initiative, o); }); if (S.ini && S.ini.id === id) Object.assign(S.ini, o); if (S.prof && S.prof.go) S.prof.go.forEach(function (i) { if (i.id === id) Object.assign(i, o); }); }
+  function setPl(v) { S.pl = v; S.view = "feed"; S.stack = []; S.feed = []; S.mineFeed = []; root.scrollTo(0, 0); return run(loadFeed()); }
 
   function readTie(f, d) {
     if (d.tie === "law") { if (!d.law) return { err: t("errLaw") }; return { measure: d.law.id }; }
@@ -1125,26 +1289,53 @@
     return {};
   }
   function showErr(f, m) { var e = f.querySelector(".bt-err"); e.textContent = m; e.hidden = false; }
+  // Lee fecha, hora, lugar y cantidad de una iniciativa
+  function readIni(f) {
+    var on = f.iOn.value, at = f.iAt.value, g = +f.iGoal.value, h0 = new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 10); // hoy en Puerto Rico
+    if (on && on < h0) return { err: t("errOn") };
+    if (at && !on) return { err: t("errAt") };
+    if (!(g >= 2 && g <= 500) || g % 1) return { err: t("errGoal") };
+    return { on: on || null, at: at || null, place: f.iPlace.value.trim() || null, goal: g };
+  }
   function submitTopic(f) {
     syncDraft();
-    var d = S.draft, title = f.title.value.trim(), muni = d.scope === "pueblo" ? (f.muni && f.muni.value) : null;
-    if (title.length < 5 || title.length > 140) return showErr(f, t("errTitle"));
-    if (d.scope === "pueblo" && !muni) return showErr(f, t("errPueblo"));
-    var tie = readTie(f, d); if (tie.err) return showErr(f, tie.err);
-    var Q = S.quote, body = f.body ? f.body.value.trim() : "";
-    if (Q && body.length < QMIN) return showErr(f, t("errQShort", { n: QMIN }));
-    var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("creating");
-    rest("rpc/create_topic", { method: "POST", body: { p_title: title, p_summary: f.summary.value.trim() || null, p_municipality: muni || null,
-      p_measure_id: tie.measure || null, p_order_id: tie.order || undefined, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null } })
-      .then(function (id) {
-        if (muni) { S.pueblo = muni; store("bt-pueblo", muni); }
-        S.stack = [{ view: "feed" }]; S.view = "topic"; S.topic = null; S.draft = null;
-        if (!Q) return run(loadTopic(id));
-        // Primer comentario: el texto propio con la cita adjunta. Si falla, el tema queda abierto con el borrador listo.
-        return run(rest("comments", { method: "POST", body: quoteRow({ topic_id: id, body: body }, Q), prefer: "return=minimal" })
-          .then(function () { if (Q === S.quote) S.quote = null; }, function () { S.pendingBody = body; })
-          .then(function () { return loadTopic(id); }));
-      }, function (e) { btn.disabled = false; btn.textContent = t("create"); showErr(f, errMsg(e)); });
+    var d = S.draft, text = f.text.value.trim(), body = {}, ini = null, tie = {};
+    if (!d.ask && text.length < 5) return showErr(f, t("errText"));
+    if (d.ask) {
+      var ti = f.iTitle.value.trim(); if (ti.length < 5) return showErr(f, t("errIT"));
+      ini = readIni(f); if (ini.err) return showErr(f, ini.err);
+      ini.title = ti; ini.from = d.from || null; ini.needs = f.iNeeds.value.split("\n").map(function (x) { return x.trim().slice(0, 80); }).filter(function (x) { return x.length > 1; }).slice(0, 8);
+    }
+    if (d.tieOpen) { tie = readTie(f, d); if (tie.err) return showErr(f, tie.err); }
+    var Q = S.quote, qb = f.body ? f.body.value.trim() : "";
+    if (Q && qb.length < QMIN) return showErr(f, t("errQShort", { n: QMIN }));
+    var btn = f.querySelector("[type=submit]"), lbl = btn.textContent; btn.disabled = true; btn.textContent = t("sending");
+    (d.close ? rpc("close_initiative", { p_id: d.ini.id, p_done: d.close === "done", p_body: text })
+      : rpc("create_post", { p_body: text || null, p_municipality: d.ini ? null : f.muni.value || null, p_initiative: d.ini ? d.ini.id : null, p_new: ini,
+        p_measure_id: tie.measure || null, p_order_id: tie.order || null, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null }))
+      .then(function (r) {
+        S.draft = null; S.error = null; S.feed = []; S.mineFeed = []; S.stack = [{ view: "feed" }];
+        // Primer comentario: el texto propio con la cita adjunta. Si falla, la publicación queda y el borrador, listo.
+        var quote = Q && !r.review ? rest("comments", { method: "POST", body: quoteRow({ topic_id: r.id, body: qb }, Q), prefer: "return=minimal" }).then(function () { if (Q === S.quote) S.quote = null; }, function () { S.pendingBody = qb; }) : Promise.resolve();
+        root.scrollTo(0, 0);
+        return quote.then(function () {
+          var toIni = r.initiative_id && !r.review; S.view = toIni ? "ini" : "topic"; S.ini = S.topic = null; S.notice = r.review ? null : t("published");
+          return run(toIni ? loadIni(r.initiative_id) : loadTopic(r.id));
+        });
+      }, function (e) { btn.disabled = false; btn.textContent = lbl; showErr(f, errMsg(e)); });
+  }
+  function submitIniEdit(f) {
+    var d = readIni(f), id = S.ini.id; if (d.err) return showErr(f, d.err);
+    f.querySelector("[type=submit]").disabled = true;
+    rpc("update_initiative", { p_id: id, p_on: d.on, p_at: d.at, p_place: d.place, p_goal: d.goal }).then(function () { S.iniEdit = false; S.feed = []; S.mineFeed = []; return loadIni(id); })
+      .then(render, function (e) { f.querySelector("[type=submit]").disabled = false; showErr(f, errMsg(e)); });
+  }
+  // Decidir en «Por revisar»: aprobar o dejar (ok) u ocultar con su motivo
+  function decide(k, ok, reason, note) {
+    var x = S.queue[k];
+    return (x.kind === "topic" ? rpc("review_topic", { p_id: x.id, p_ok: ok, p_reason: reason || "other", p_note: note || null })
+      : rpc("moderate", { p_action: ok ? "dismiss_reports" : "hide", p_reason: reason || "other", p_comment: x.id, p_note: note || null }))
+      .then(function () { return rpc("review_queue"); }).then(function (q) { S.queue = q; S.modFor = null; S.feed = []; S.mineFeed = []; render(); }, function (e) { S.error = errMsg(e); render(); });
   }
   function submitIdea(f) {
     var title = f.title.value.trim(), notes = f.notes.value.trim() || null, id = f.dataset.id;
@@ -1202,42 +1393,63 @@
   }
   function submitReason(f) {
     var kind = f.dataset.form, id = +f.dataset.id, reason = f.reason.value, note = f.note.value.trim() || null, p;
-    if (kind === "report") p = rest("comment_reports", { method: "POST", body: { comment_id: id, reason: reason, note: note }, prefer: "return=minimal" });
-    else if (kind === "modtopic") p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_topic: id, p_note: note } });
+    if (kind === "qhide") { f.querySelector("[type=submit]").disabled = true; return decide(id, false, reason, note); }
+    if (kind === "reporttopic") p = rest("topic_reports", { method: "POST", body: { topic_id: id, reason: reason, note: note }, prefer: "return=minimal" });
+    else     if (kind === "report") p = rest("comment_reports", { method: "POST", body: { comment_id: id, reason: reason, note: note }, prefer: "return=minimal" });
+    else if (kind === "modtopic") p = rpc("review_topic", { p_id: id, p_ok: false, p_reason: reason, p_note: note });
     else if (kind === "modlink") p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_link: id, p_note: note } });
     else p = rest("rpc/moderate", { method: "POST", body: { p_action: "hide", p_reason: reason, p_comment: id, p_note: note } });
     f.querySelector("[type=submit]").disabled = true;
     p.then(function () {
-      S.reportFor = S.modFor = null; S.sent = kind === "report" ? id : null;
-      return kind === "report" ? null : loadTopic(S.topic.id);
+      S.reportFor = S.modFor = null; S.sent = kind === "report" ? id : kind === "reporttopic" ? "topic" : null;
+      return S.sent ? null : loadTopic(S.topic.id);
     }).then(render, function (e) {
-      if (kind === "report" && e && /duplicate|23505|409/.test(String(e.message) + e.code)) { S.reportFor = null; S.sent = id; return render(); }
+      if (/^report/.test(kind) && e && /duplicate|23505|409/.test(String(e.message) + e.code)) { S.reportFor = null; S.sent = kind === "report" ? id : "topic"; return render(); }
       f.querySelector("[type=submit]").disabled = false; S.error = errMsg(e); render();
     });
   }
   function needAuth() { if (me()) return false; var A = auth(); if (A && A.signIn) A.signIn(); return true; }
   // «Mi perfil»: la tercera sección de El Batey
-  function showMine() { S.stack = []; S.view = "feed"; S.fTab = "mine"; S.error = null; toTab("batey"); render(); root.scrollTo(0, 0); }
+  function showMine() { S.stack = []; S.notice = null; S.view = "feed"; S.fTab = "mine"; S.error = null; toTab("batey"); render(); root.scrollTo(0, 0); }
   // Desde el perfil propio, lo que abre temas, leyes u otros perfiles va a la vista principal de El Batey
-  var TO_BATEY = { topic: 1, law: 1, order: 1, profile: 1, wscite: 1, wstopic: 1, "new": 1, log: 1 };
+  var TO_BATEY = { topic: 1, ini: 1, org: 1, law: 1, order: 1, profile: 1, wscite: 1, wstopic: 1, "new": 1, log: 1 };
   function toTab(name) { var tb = doc.querySelector('.tabbar [data-tab="' + name + '"]'); if (tb) tb.click(); }
   function act(a, id, target) {
     if (MINE && TO_BATEY[a] && main) {
       if (a === "profile" && me() && target.dataset.uid === me().id) return;
       if (a === "wscite" || a === "wstopic") { main.S.ws = S.ws; }
-      toTab("batey"); main.S.stack = []; main.S.view = "feed";
+      toTab("batey"); main.S.stack = []; main.S.view = "feed"; if (a === "org") main.S.orgFrom = S.prof.topics.filter(function (x) { return x.id === id; })[0];
       return main.act(a, id, target);
     }
     if (!MINE && a === "profile" && me() && target.dataset.uid === me().id) return showMine();
     switch (a) {
       case "signin": var A = auth(); if (A && A.signIn) A.signIn(); return;
       case "back": return back();
-      case "retry": S.error = null; if (S.view === "profile" && (S.prof || me())) return run(S.profTab === "taller" && S.prof ? loadWorkshop() : loadProfile(S.prof ? S.prof.id : me().id)); return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "order" && S.order ? run(loadOrder(S.order.id)) : S.view === "log" ? run(loadLog()) : S.fTab === "news" ? run(loadNews()) : run(loadFeed());
-      case "more": S.limit += 30; return render();
+      case "retry": S.error = null; if (S.view === "profile" && (S.prof || me())) return run(S.profTab === "taller" && S.prof ? loadWorkshop() : loadProfile(S.prof ? S.prof.id : me().id)); return S.view === "topic" && S.topic ? run(loadTopic(S.topic.id)) : S.view === "law" && S.law ? run(loadLaw(S.law.id)) : S.view === "order" && S.order ? run(loadOrder(S.order.id)) : S.view === "log" ? run(loadLog()) : S.view === "ini" && S.iniId ? run(loadIni(S.iniId)) : S.view === "queue" ? act("queue") : run(loadFeed());
+      case "more": target.disabled = true; return moreFeed().then(render, function (e) { target.disabled = false; toast(errMsg(e)); });
       case "qdrop": S.quote = null; return render();
       case "qopen": var qq = S.qs[id], DD = root.BorinquenDocs; if (qq && DD && DD.open) DD.open(qq.doc, { page: qq.page, box: qq.box }); return;
-      case "ftab": S.fTab = target.dataset.tab; S.error = null; if (S.fTab === "mine") return render(); store("bt-ftab", S.fTab); render(); return S.fTab === "news" ? (S.news ? null : run(loadNews())) : S.feed.length ? null : run(loadFeed());
-      case "nmore": S.newsLimit += 30; return run(loadNews());
+      case "mio": if (needAuth()) return; return showMine();
+      case "feed": S.fTab = "topics"; S.error = null; root.scrollTo(0, 0); return S.feed.length || S.mineFeed.length ? render() : run(loadFeed());
+      case "pl": return setPl(target.dataset.pl);
+      case "mytown": return setPl(S.pueblo);
+      case "where": return go("where", null);
+      case "order2": return go("sort", null);
+      case "sort": S.rec = !!target.dataset.pl; store("bt-orden", S.rec ? "reciente" : ""); return setPl("");
+      case "queue": S.queue = null; S.view === "queue" ? run(rpc("review_queue").then(function (q) { S.queue = q; })) : go("queue", rpc("review_queue").then(function (q) { S.queue = q; })); return;
+      case "qok": target.disabled = true; return decide(id, true);
+      case "qno": S.modFor = S.queue[id].kind + S.queue[id].id; return render();
+      case "ini": return S.view === "ini" && S.ini && S.ini.id === id ? null : openIni(id);
+      case "write": var cb = el.querySelector("#btBody"); if (cb) { cb.focus(); cb.scrollIntoView({ block: "center" }); } else needAuth(); return;
+      case "share": return share(id);
+      case "ask": syncDraft(); S.draft.ask = !S.draft.ask; return render();
+      case "addtie": syncDraft(); S.draft.tieOpen = true; S.draft.tie = "law"; render(); return loadMeasures().then(render, render);
+      case "org": var of = S.orgFrom; S.orgFrom = null; eachPost(function (x) { if (x.id === id) of = x; }); return newDraft(null, null, { ask: true, from: id, muni: (of && of.municipality) || "" });
+      case "iback": S.iniEdit = false; return render();
+      case "iedit": S.iniEdit = true; return render();
+      case "upd": return newDraft(null, null, { ini: S.ini });
+      case "idone": return newDraft(null, null, { ini: S.ini, close: "done" });
+      case "icancel": return newDraft(null, null, { ini: S.ini, close: "cancel" });
       case "ndoc": var dv = S.docs[id], O = root.BorinquenDocs; if (dv && O && O.open) O.open(dv); else if (dv) root.open(dv.original || dv.url, "_blank", "noopener"); return;
       case "log": return go("log", loadLog());
       case "topic": return openTopic(id);
@@ -1261,7 +1473,7 @@
         if (!wi) return;
         S.quote = wps[0] || null;
         var wl = wps[0] && wps[0].measure ? { id: wps[0].measure.id, code: wps[0].measure.code, law_number: wps[0].measure.law_number, title_es: "" } : null;
-        return newDraft(wl, null, { title: wi.title.slice(0, 140), summary: (wi.notes || "").slice(0, 600) });
+        return newDraft(wl, null, { text: (wi.title + (wi.notes ? "\n\n" + wi.notes : "")).slice(0, 2000) });
       case "pmore": S.profLimit += 30; return loadProfile(S.prof.id).then(render, function (e) { S.error = errMsg(e); render(); });
       case "pedit": if (!MINE) { showMine(); return mine.act("pedit"); } if (!S.prof || !me()) return; startEdit(); render(); root.scrollTo(0, 0); var pn = el.querySelector("#peName"); if (pn) pn.focus({ preventScroll: true }); return;
       case "pecancel": S.pe = null; return render();
@@ -1280,6 +1492,7 @@
       case "tie": if (needAuth()) return; S.tieOpen = true; S.draft = { mode: "tie", tie: "law", law: null, lawq: "" }; render(); return loadMeasures().then(render, render);
       case "untie": S.tieOpen = false; S.draft = null; return render();
       case "modtopic": S.modFor = "topic"; return render();
+      case "reporttopic": S.reportFor = "topic"; S.sent = null; return render();
       case "delask": S.delFor = target.dataset.kind + id; S.reportFor = S.modFor = null; render();
         var cf = el.querySelector(".bt-confirm .danger"); if (cf) { cf.focus(); cf.scrollIntoView({ block: "nearest" }); } return;
       case "delno": S.delFor = null; return render();
@@ -1287,6 +1500,7 @@
       case "unlink": S.modFor = null; return render(), showLinkMod(id);
     }
     if (needAuth()) return;
+    if (a === "like" || a === "join" || a === "need") return toggle(a, id, target);
     if (a === "reply") { S.replyTo = id; render(); var tx = el.querySelector("#btBody"); if (tx) { tx.focus(); tx.scrollIntoView({ block: "center" }); } return; }
     if (a === "report") { S.reportFor = id; S.modFor = S.sent = null; return render(); }
     if (a === "mod") { S.modFor = id; S.reportFor = S.sent = null; return render(); }
@@ -1298,10 +1512,26 @@
         function (e) { target.disabled = false; if (root.console) console.warn(errMsg(e)); });
     }
   }
-  // Un tema borrado sale de la línea de tiempo y de Novedades sin esperar a recargar
+  // Apoyar, apuntarse o llevar algo: la base devuelve el total
+  function toggle(a, id, btn) {
+    var set = a === "like" ? S.likes : a === "join" ? S.joined : S.ini.mine, on = !set[id]; btn.disabled = true;
+    return rpc({ like: "like_topic", join: "join_initiative", need: "take_need" }[a], { p_id: id, p_on: on }).then(function (n) {
+      if (on) set[id] = 1; else delete set[id];
+      if (a === "like") eachPost(function (x) { if (x.id === id) x.likes = n; });
+      if (a === "join") { setIni(id, { people: n }); toast(t(on ? "joined" : "left")); if (!MINE && mine.S.prof) mine.S.prof = null; }
+      // Llevar algo también apunta, y quitarse suelta lo que se llevaba
+      if (S.view === "ini" && S.ini && a !== "like") return loadIni(S.ini.id).then(function () { setIni(S.ini.id, { people: S.ini.people }); });
+    }).then(render, function (e) { btn.disabled = false; toast(errMsg(e)); });
+  }
+  function share(id) {
+    var url = root.location.origin + root.location.pathname + "#batey/publicacion/" + id, N = root.navigator;
+    if (N.share) return N.share({ title: t("title"), url: url }).catch(function () {});
+    if (N.clipboard && N.clipboard.writeText) return N.clipboard.writeText(url).then(function () { toast(t("linkCopied")); }, function () { root.prompt && root.prompt("", url); });
+  }
+  // Una publicación borrada sale de las listas sin esperar a recargar
   function forget(id) {
     S.feed = S.feed.filter(function (x) { return x.id !== id; });
-    if (S.news) S.news = S.news.filter(function (e) { return !(e.k === "topic" && e.id === id); });
+    S.mineFeed = S.mineFeed.filter(function (x) { return x.id !== id; });
     if (el && S.view === "feed") render();
   }
   // Borrar lo propio: la base comprueba que sea del autor (delete_my_comment, delete_my_topic)
@@ -1327,7 +1557,7 @@
   // ------------------------------------------------------------------
   // Arranque
   // ------------------------------------------------------------------
-  var mineStart = null;
+  var mineStart = null, started = false;
   function mount(node) {
     addCss(); el = node; el.classList.add("bt");
     root.addEventListener("batey:borrado", function (e) {
@@ -1342,7 +1572,7 @@
       if (b) { e.preventDefault(); e.stopPropagation(); act(b.dataset.act, b.dataset.id ? +b.dataset.id : null, b); }
     });
     el.addEventListener("keydown", function (e) {
-      var c = e.target.closest && e.target.closest(".bt-card, .bt-hc");
+      var c = e.target.closest && e.target.closest(".bt-hc");
       if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); act("topic", +c.dataset.id, c); }
     });
     el.addEventListener("input", function (e) {
@@ -1351,7 +1581,6 @@
         if (pn === "muni") { if (!S.pe.muni) S.pe.show = false; render(); }
         return;
       }
-      if (e.target.id === "btFind") { S.q = e.target.value; S.limit = 30; return render(); }
       if (e.target.id === "btLawQ") { S.draft.lawq = e.target.value; return render(); }
       if (e.target.id === "btOrdQ") { S.draft.orderq = e.target.value; return findOrders(e.target.value); }
     });
@@ -1361,13 +1590,16 @@
         var to = +e.target.value || null; e.target.disabled = true;
         return rest("workshop_passages?id=eq." + mv, { method: "PATCH", body: { idea_id: to }, prefer: "return=minimal" }).then(loadWorkshop).then(render, function (er) { S.error = errMsg(er); render(); });
       }
+      if (e.target.id === "btGo") { if (e.target.value) setPl(e.target.value); return; }
+      if (e.target.id === "btTown") { store("bt-pueblo", e.target.value); S.pueblo = e.target.value; return setPl(""); }
       var n = e.target.name;
-      if (S.draft && (n === "scope" || n === "tie")) { syncDraft(); S.draft[n] = e.target.value; render(); if (n === "tie" && e.target.value === "law") loadMeasures().then(render, render); if (n === "tie" && e.target.value === "order" && !S.draft.order) { S.orderHits = null; render(); findOrders(S.draft.orderq); } }
+      if (S.draft && n === "tie") { syncDraft(); S.draft[n] = e.target.value; render(); if (n === "tie" && e.target.value === "law") loadMeasures().then(render, render); if (n === "tie" && e.target.value === "order" && !S.draft.order) { S.orderHits = null; render(); findOrders(S.draft.orderq); } }
     });
     el.addEventListener("submit", function (e) {
       var f = e.target; e.preventDefault();
       if (f.dataset.form === "post") post(f);
       else if (f.dataset.form === "topic") submitTopic(f);
+      else if (f.dataset.form === "iedit") submitIniEdit(f);
       else if (f.dataset.form === "lawpost") submitLawPost(f);
       else if (f.dataset.form === "tie") submitTie(f);
       else if (f.dataset.form === "idea") submitIdea(f);
@@ -1375,7 +1607,7 @@
       else submitReason(f);
     });
     if (root.MutationObserver) new MutationObserver(render).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    root.addEventListener("batey:auth", function () { if (S.view === "topic" && S.topic) loadTopic(S.topic.id).then(render, render); else render(); });
+    root.addEventListener("batey:auth", function () { if (S.view === "topic" && S.topic) loadTopic(S.topic.id).then(render, render); else if (S.view === "ini" && S.ini) loadIni(S.ini.id).then(render, render); else { render(); if (!MINE && started && S.view === "feed" && !onMine()) loadFeed().then(render, function () {}); } });
     render();
     root.addEventListener("batey:taller", function () { if (S.ws) loadWorkshop().then(render, render); });
     if (MINE) {
@@ -1383,24 +1615,29 @@
       mineStart = function () {
         var u = me();
         if (doc.body.getAttribute("data-tab") !== "batey" || el.hidden || !u || S.loading) return;
-        if (!S.prof || S.prof.id !== u.id) { S.view = "profile"; S.profTab = "comments"; S.ws = null; S.prof = null; run(loadProfile(u.id)); }
+        if (!S.prof || S.prof.id !== u.id) { S.view = "profile"; S.profTab = "topics"; S.ws = null; S.prof = null; run(loadProfile(u.id)); }
       };
       root.addEventListener("batey:auth", function () { var u = me(); if (!u || (S.prof && S.prof.id !== u.id)) { S.prof = null; S.ws = null; S.pe = null; } mineStart(); render(); });
       if (root.MutationObserver) new MutationObserver(mineStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
       return mineStart();
     }
     // Se carga al abrir la pestaña por primera vez, para no pesar en la portada
-    var started = false;
+
     function maybeStart() {
       if (started || doc.body.getAttribute("data-tab") !== "batey") return; started = true;
       var uid = profHash();
       if (uid && S.view === "feed") { S.stack = [{ view: "feed" }]; S.view = "profile"; S.prof = null; return run(loadProfile(uid)); }
-      if (S.view === "feed" && S.fTab !== "mine") run(S.fTab === "news" ? loadNews() : loadFeed());
+      var ph = postHash(); if (ph && S.view === "feed") { S.view = ph[1] === "iniciativa" ? "ini" : "topic"; S.stack = [{ view: "feed" }]; S.iniId = +ph[2]; return run(ph[1] === "iniciativa" ? loadIni(+ph[2]) : loadTopic(+ph[2])); }
+      if (S.view === "feed" && S.fTab !== "mine") run(loadFeed());
     }
     // Al volver a la pestaña, la dirección dice otra vez qué perfil está abierto
     if (root.MutationObserver) new MutationObserver(syncHash).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
     root.addEventListener("hashchange", function () { if (root.location.hash === MINE_HASH && !onMine()) showMine(); });
     root.addEventListener("hashchange", function () { var uid = profHash(); if (uid && !(S.view === "profile" && S.prof && S.prof.id === uid)) { started = true; openProfile(uid); } });
+    root.addEventListener("hashchange", function () {
+      var ph = postHash(); if (!ph) return; started = true;
+      if (ph[1] === "iniciativa") { if (!(S.view === "ini" && S.ini && S.ini.id === +ph[2])) openIni(+ph[2]); } else if (!(S.view === "topic" && S.topic && S.topic.id === +ph[2])) openTopic(+ph[2]);
+    });
     if (root.MutationObserver) new MutationObserver(maybeStart).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
     maybeStart();
   }

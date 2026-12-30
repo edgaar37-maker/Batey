@@ -1143,7 +1143,7 @@ test.describe("Mi perfil en El Batey", () => {
       if (t === "profiles") return da([perfil]);
       if (t === "public_profiles") return da([{ id: UID, ...perfil, topics: 0, comments: 1 }]);
       if (t === "profile_comments") return da([{ id: 1, topic_id: 7, parent_id: null, body: "Un comentario de prueba", source_url: null, source_tier: 0, useful_count: 0, created_at: "2026-11-30T12:00:00Z", topic_title: "Tema de prueba", topic_municipality: null, topic_status: "visible" }]);
-      if (["topic_feed", "staff_roles", "workshop_ideas", "workshop_passages"].includes(t)) return da([]);
+      if (["batey_posts", "topic_likes", "initiative_members", "rpc/batey_feed", "rpc/batey_places", "staff_roles", "workshop_ideas", "workshop_passages"].includes(t)) return da([]);
       return ruta.fulfill({ status: 503, contentType: "application/json", body: "{}" });
     });
     return cambios;
@@ -1152,10 +1152,9 @@ test.describe("Mi perfil en El Batey", () => {
   test("Sin sesión invita a entrar", async ({ page, errores }) => {
     await abrir(page, "#batey");
     await expect(page.locator("#miPerfil")).toBeHidden();
-    await page.locator('#batey [data-tab="mine"]').click();
-    await expect(page).toHaveURL(/#batey\/mi-perfil$/);
+    await abrir(page, "#batey/mi-perfil");
     await expect(page.locator('#miPerfil [data-act="signin"]')).toBeVisible();
-    await page.locator('#batey [data-tab="topics"]').click();
+    await page.locator('#batey [data-act="feed"]').click();
     await expect(page.locator("#miPerfil")).toBeHidden();
     await expect(page).toHaveURL(/#batey$/);
   });
@@ -1169,6 +1168,7 @@ test.describe("Mi perfil en El Batey", () => {
     await page.locator('[data-uact="profile"]').click();
     await expect(page).toHaveURL(/#batey\/mi-perfil$/);
     const mio = page.locator("#miPerfil");
+    await mio.locator('[data-tab="comments"]').click();
     await expect(mio).toContainText("Un comentario de prueba");
     await mio.locator('[data-tab="taller"]').click();
     await expect(mio.locator('[data-act="wsnew"]')).toBeVisible();
@@ -1187,5 +1187,91 @@ test.describe("Mi perfil en El Batey", () => {
     await abrir(page, "#batey/mi-perfil");
     await expect(page.locator("#miPerfil")).toContainText("Persona de Prueba");
     await expect(page).toHaveURL(/#batey\/mi-perfil$/);
+  });
+});
+
+// El Batey: publicaciones e iniciativas. La base de datos es de mentira y vive solo en esta prueba
+test.describe("El Batey: iniciativas de pueblo", () => {
+  const YO = "11111111-2222-4333-8444-555555555555", OTRA = "99999999-2222-4333-8444-555555555555";
+  const ini = () => ({ id: 5, title: "Pintar la cancha", municipality: "Caguas", on: "2099-01-09", at: "09:00", place: "Cancha del barrio", goal: 4, people: 2, status: "open", created_by: OTRA });
+  const pub = (x) => ({ id: 1, title: "", body: "", municipality: null, district: null, created_by: OTRA, created_by_name: "Luis", created_at: "2098-12-30T12:00:00Z", last_activity_at: "2098-12-30T12:00:00Z", law_of: null, comments: 0, likes: 0, status: "visible", review: null, moment: null, initiative_id: null, initiative: null, ...x });
+  async function base(page, { sesion = true, staff = false } = {}) {
+    const llamadas = [], i = ini();
+    const posts = [pub({ id: 1, body: "La cancha no tiene líneas.", municipality: "Caguas", moment: "start", initiative_id: 5, initiative: i }), pub({ id: 2, body: "¿Quién sale temprano hacia Caguas?", municipality: "Gurabo", likes: 3 })];
+    await page.addInitScript(([id, s]) => {
+      localStorage.setItem("bt-pueblo", "Caguas");
+      if (s) localStorage.setItem("batey-sesion", JSON.stringify({ access_token: "x", refresh_token: "y", expires_at: 4102444800, user: { id, email: "prueba@example.com" } }));
+    }, [YO, sesion]);
+    await page.route("**/rest/v1/**", (ruta) => {
+      const q = ruta.request(), u = new URL(q.url()), t = u.pathname.replace("/rest/v1/", ""), d = q.postDataJSON();
+      const da = (x) => ruta.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(x) });
+      if (t.startsWith("rpc/") && !/batey_|review_queue/.test(t)) llamadas.push([t.slice(4), d]);
+      if (t === "rpc/batey_feed") return da(d.p_towns ? posts.filter((p) => d.p_towns.includes(p.municipality)) : posts.filter((p) => ![].concat(d.p_skip || []).includes(p.municipality)));
+      if (t === "rpc/batey_places") return da([{ municipality: "Caguas", posts: 1, last_at: "2098-12-30T12:00:00Z" }]);
+      if (t === "rpc/join_initiative") { i.people = d.p_on === false ? 2 : 3; return da(i.people); }
+      if (t === "rpc/like_topic") return da(4);
+      if (t === "rpc/create_post") { posts.push(pub({ id: 9, body: d.p_body, municipality: d.p_municipality, created_by: YO, created_by_name: "Persona de Prueba", review: "pending" })); return da({ id: 9, initiative_id: null, review: "pending" }); }
+      if (t === "rpc/review_queue") return da(staff ? [{ kind: "topic", id: 9, topic_id: 9, at: "2098-12-30T12:00:00Z", pending: true, mine: false, author: "Omar", town: "Ponce", text: "Llame al 787-555-0123", reports: [] }] : []);
+      if (t === "rpc/review_topic") return da(null);
+      if (t === "batey_posts") { const n = (u.searchParams.get("id") || "").replace("eq.", ""), k = (u.searchParams.get("initiative_id") || "").replace("eq.", ""); return da(posts.filter((p) => (!n || String(p.id) === n) && (!k || String(p.initiative_id) === k))); }
+      if (t === "initiatives") return da([{ ...i, starts_on: i.on, starts_at: i.at, profiles: { display_name: "Luis" }, initiative_needs: [] }]);
+      if (t === "profiles") return da([{ display_name: "Persona de Prueba", created_at: "2026-11-26T12:00:00Z", bio: null, municipality: null }]);
+      if (t === "staff_roles") return da(staff ? [{ user_id: YO, role: "moderator" }] : []);
+      return da([]);
+    });
+    return llamadas;
+  }
+
+  test("Primero su pueblo, luego la isla, y «Me apunto» cuenta", async ({ page, errores }) => {
+    const llamadas = await base(page);
+    await abrir(page, "#batey");
+    await expect(page.locator("#batey .bt-p")).toHaveCount(2);
+    await expect(page.locator("#batey .bt-p").first()).toContainText("La cancha no tiene líneas.");
+    await expect(page.locator("#batey")).toContainText("2 van, faltan 2");
+    await expect(page.locator("#batey")).toContainText("9:00 am");
+    await expect(page.locator("#batey")).not.toContainText("Novedades");
+    await page.locator('#batey [data-post="1"] [data-act="join"]').click();
+    await expect(page.locator('#batey [data-post="1"]')).toContainText("3 van, falta 1");
+    expect(llamadas).toEqual([["join_initiative", { p_id: 5, p_on: true }]]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("La iniciativa tiene su propia dirección", async ({ page, errores }) => {
+    await base(page);
+    await abrir(page, "#batey/iniciativa/5");
+    await expect(page.locator("#batey .bt-van")).toBeVisible();
+    await expect(page.locator("#batey")).toContainText("Cancha del barrio");
+    await page.locator('#batey .bt-bar [data-act="back"]').click();
+    await expect(page).toHaveURL(/#batey$/);
+  });
+
+  test("Publicar algo dudoso avisa que está en revisión", async ({ page, errores }) => {
+    const llamadas = await base(page);
+    await abrir(page, "#batey");
+    await page.locator("#batey .wr").click();
+    await page.locator("#pbText").fill("Llame al 787-555-0123");
+    await page.locator('#batey .pub [type="submit"]').click();
+    await expect(page.locator("#batey .bt-wt")).toContainText("En revisión");
+    expect(llamadas[0][0]).toBe("create_post");
+    expect(llamadas[0][1]).toMatchObject({ p_body: "Llame al 787-555-0123", p_municipality: "Caguas" });
+  });
+
+  test("Sin sesión se lee todo, y participar pide entrar", async ({ page, errores }) => {
+    const llamadas = await base(page, { sesion: false });
+    await abrir(page, "#batey");
+    await expect(page.locator("#batey .bt-p")).toHaveCount(2);
+    await page.locator('#batey [data-act="join"]').first().click();
+    await expect(page.locator('input[type="password"]').first()).toBeVisible();
+    expect(llamadas).toEqual([]);
+  });
+
+  test("«Por revisar» sale solo a quien modera", async ({ page, errores }) => {
+    const llamadas = await base(page, { staff: true });
+    await abrir(page, "#batey");
+    await page.locator('#batey [data-act="queue"]').click();
+    await expect(page.locator("#batey")).toContainText("Llame al 787-555-0123");
+    await page.locator('#batey [data-act="qok"]').click();
+    await expect.poll(() => llamadas.map((x) => x[0])).toEqual(["review_topic"]);
+    expect(llamadas[0][1]).toMatchObject({ p_id: 9, p_ok: true });
   });
 });

@@ -44,6 +44,9 @@ COLS = ["presupuesto"] + INGRESOS + GASTOS
 
 def cifra(t):
     t = t.replace("$", "").replace(",", "").strip()
+    neg = re.fullmatch(r"\((\d+(?:\.\d+)?)\)", t)  # contabilidad: entre paréntesis = negativo
+    if neg:
+        return -round(float(neg.group(1)))
     if t in ("-", "–", "—"):
         return 0
     return round(float(t)) if re.fullmatch(r"\d+(\.\d+)?", t) else None
@@ -53,6 +56,23 @@ def clave(s):
     return re.sub(r"[^a-z]", "", norm(s))
 
 
+def juntar(filas):
+    """Une una fila de solo letras con la de solo cifras que se le monta encima en vertical (la tabla de 2025-26
+    imprime el nombre y la cifra a distinta altura dentro del mismo renglón)."""
+    out = []
+    for f in filas:
+        a = out[-1] if out else None
+        hay = lambda x: any(re.search(r"\d", w[4]) for w in x["w"])
+        if a and hay(a) != hay(f):
+            a0, a1 = min(w[1] for w in a["w"]), max(w[3] for w in a["w"])
+            f0, f1 = min(w[1] for w in f["w"]), max(w[3] for w in f["w"])
+            if min(a1, f1) - max(a0, f0) > 0.5 * min(a1 - a0, f1 - f0):
+                out[-1] = {"cy": a["cy"], "w": sorted(a["w"] + f["w"], key=lambda w: w[0])}
+                continue
+        out.append(f)
+    return out
+
+
 def filas_de(paginas, munis):
     """[(municipio, página, fila, [(palabra, cifra)…])] y la fila del total."""
     out, total = [], None
@@ -60,6 +80,7 @@ def filas_de(paginas, munis):
         for f in pg["filas"]:
             letras = [w for w in f["w"] if re.search(r"[^\W\d_]", w[4])]
             nums = [(w, cifra(w[4])) for w in f["w"] if cifra(w[4]) is not None]
+            if letras: nums = [a for a in nums if a[0][0] > letras[0][0]]  # el número de renglón, a la izquierda, no es una cifra
             k = clave(" ".join(w[4] for w in letras))
             if not nums:
                 continue
@@ -88,6 +109,8 @@ def main():
         with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
             t.write(b); t.flush()
             pags = leer_pdf(t.name)
+        if k in ("2026", "nomina"):
+            for pg in pags: pg["filas"] = juntar(pg["filas"])
         idc, nombre = cita_id(url), re.sub(r"[^a-z0-9._-]+", "-", urllib.parse.unquote(url.rsplit("/", 1)[-1]).lower()).strip("-.")
         filas, total = filas_de(pags, munis)
         print(f"\n== {k}: {url}\n   {len(b)} bytes · {len(pags)} páginas · {len(filas)} filas")
@@ -108,7 +131,7 @@ def main():
             fila = caja(f["w"], W, H, 1)
             if k != "iyg":
                 if len(nums) != 1:
-                    dudas.append(f"{k}: {n} trae {len(nums)} cifras"); continue
+                    dudas.append(f"{k}: {n} trae {len(nums)} cifras: {[a[0][4] + '@' + str(round(a[0][0])) for a in nums]}"); continue
                 w, v = nums[0]
                 x = {"v": v, "p": pi + 1, "box": caja([w], W, H), "row": fila}
                 if not re.search(r"\d", w[4]): x["guion"] = True

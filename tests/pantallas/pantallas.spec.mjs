@@ -20,6 +20,9 @@ test.describe("Pestañas", () => {
     await expect(page).toHaveURL(/#gobierno\/ejecutivo$/);
     // Ejecutivo (aprobado por el dueño, 21 dic. 2026): dos pestañas, Gobernación y Comisionado residente
     await expect(page.locator('.ej [data-ejsub="gob"]')).toHaveAttribute("aria-selected", "true");
+    // Cada pestaña lleva el nombre completo, no solo los apellidos (pedido del dueño, 30 dic. 2026)
+    await expect(page.locator('.ej [data-ejsub="gob"] small')).toHaveText("Jenniffer González Colón");
+    await expect(page.locator('.ej [data-ejsub="rc"] small')).toHaveText(/^Pablo .*Hernández Rivera$/);
     await expect(page.locator(".ej-card .ej-nm")).toContainText("González Colón");
     await expect(page.locator(".ej-card .srci")).toBeVisible();
     await expect(page.locator(".ej-tiles a")).toHaveCount(4);
@@ -194,7 +197,8 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
     await expect(page.locator(".ec-nov .nov-up .nov-ue").first()).toBeVisible();
     await expect(page.locator(".ec-bars, #ecJ")).toHaveCount(0);
-    await page.locator('[data-ectab="jun"]').click();
+    await page.locator('[data-ectab="pre"]').click(); // lo que decide la Junta va en Presupuesto; la dirección vieja también llega
+    await page.goto("/#economia/junta");
     await expect(page).toHaveURL(/#economia\/junta$/);
     await expect(page.locator("#ecJ .ec-seg")).toHaveCount(2);
     await page.locator("#ecJ [data-jfo]").click();
@@ -267,6 +271,21 @@ test.describe("Pestañas", () => {
     await page.locator('[data-epquien="per"]').click();
     await expect(page.locator("#economia .ec-bars li .srci")).toHaveCount(9);
     expect(await ninguna()).toBe(0);
+    // Deuda: las partes suman el total de antes, los pagos llegan a 2058 y las dos cuentas del proceso van aparte
+    await page.locator('[data-ectab="deu"]').click();
+    await expect(page).toHaveURL(/#economia\/deuda$/);
+    await expect(page.locator(".ed-l li")).toHaveCount(6);
+    const antes = await page.locator(".ed-l li b").evaluateAll((l) => l.reduce((a, b) => a + Number(b.textContent.match(/\$([\d,]+)/)[1].replace(/,/g, "")), 0));
+    expect(antes).toBe(71000);
+    await expect(page.locator("#edPlot .cg")).toHaveCount(33);
+    await page.locator(".ed-tab summary").click();
+    await expect(page.locator(".ed-tab tbody tr")).toHaveCount(33);
+    const pagos = await page.locator(".ed-tab tbody tr td:last-child").allTextContents();
+    expect(Math.max(...pagos.map((t) => Number(t.replace(/[$,]/g, ""))))).toBeLessThanOrEqual(1301);
+    await expect(page.locator(".ed-c > div")).toHaveCount(2);
+    await expect(page.locator(".ed-j li")).toHaveCount(9);
+    await expect(page.locator(".ed-j li .srci")).toHaveCount(9);
+    await page.locator('[data-ectab="imp"]').click();
     await page.reload();
     await expect(page.locator('[data-ectab="imp"]')).toHaveAttribute("aria-selected", "true");
     await expect(page.locator(".ep-tr li")).toHaveCount(5);
@@ -307,7 +326,7 @@ test.describe("Pestañas", () => {
     await expect(f).toBeVisible();
     await f.locator("[data-jfe]").click();
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
-    await expect(page).toHaveURL(/#economia\/junta$/);
+    await expect(page).toHaveURL(/#economia\/presupuesto$/);
     // El enlace directo la abre
     await page.goto("about:blank");
     await abrir(page, "#estructura/junta");

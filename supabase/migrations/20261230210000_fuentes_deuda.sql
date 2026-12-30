@@ -2,7 +2,7 @@
 -- Borinquen · Fuentes que cita la app (datos del repertorio conjunto)
 --
 -- ARCHIVO GENERADO por scripts/generar-citadas.mjs a partir de data/fuentes/fuentes-citadas.json
--- (6514 fuentes de estructura/organigrama, estructura/gabinete, estructura/cronologia, gobierno/gobernantes, estructura/cronologia, estructura/cronologia, gobierno/legisladores, gobierno/legisladores, gobierno/alcaldias, gobierno/votaciones, gobierno/leyes, gobierno/comisionados, gobierno/reglamentos, gobierno/auditorias, estructura/jsf; 76 documentos con copia).
+-- (6514 fuentes de estructura/organigrama, estructura/gabinete, estructura/cronologia, gobierno/gobernantes, estructura/cronologia, estructura/cronologia, gobierno/legisladores, gobierno/legisladores, gobierno/alcaldias, gobierno/votaciones, gobierno/leyes, gobierno/comisionados, gobierno/reglamentos, gobierno/auditorias, estructura/jsf; 77 documentos con copia).
 -- No editar a mano: se corrige el script y se genera una migración nueva.
 -- =====================================================================
 
@@ -43,7 +43,6 @@ insert into public.source_agencies (id, name, kind, org_node, relation) values
   ('uscongreso', 'Cámara de Representantes de EE. UU. (Oficina del Historiador y Bioguide)', 'federal', null, null),
   ('gao', 'U.S. Government Accountability Office (GAO)', 'federal', null, null),
   ('fema', 'Federal Emergency Management Agency (FEMA)', 'federal', null, null),
-  ('tesoro-eeuu', 'Departamento del Tesoro de EE. UU. (USAspending.gov)', 'federal', null, null),
   ('jsf', 'Junta de Supervisión y Administración Financiera (Ley PROMESA)', 'federal', null, null),
   ('gpo', 'U.S. Government Publishing Office (govinfo)', 'federal', null, null),
   ('casablanca', 'Casa Blanca (archivo de la administración)', 'federal', null, null),
@@ -78,6 +77,7 @@ select v.id, v.title, 'Fuente citada', v.product_type, v.agency_id, v.url, 'arch
   (select id from public.sources s where s.url = 'https://github.com/edgaar37-maker/Batey/blob/main/data/fuentes/fuentes-citadas.json' and s.title = 'Borinquen – fuentes que cita la app (data/data.js)' order by id limit 1), v.url
 from (values
   ('cita-1ts2b39', 'Autoridad de Acueductos y Alcantarillados, página oficial (consultada el 28 dic. 2026): titular de Autoridad de Acueductos y Alcantarillados', 'Página web', 'aaa', 'https://www.acueductos.pr.gov/en-us/nuestra-aaa/mensaje-del-presidente', array['estructura/organigrama']::text[]),
+  ('cita-ezi6s1', 'AAFAF – Bonos de Obligación General Reestructurados, Serie 2022A (calendario de pagos)', 'Documento', 'aafaf', 'https://docs.pr.gov/files/AAFAF/Puerto Rico Issuers/Commonwealth of Puerto Rico/Bond Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf', array['estructura/cronologia']::text[]),
   ('cita-zwrz5i', 'AAFAF – Debt Affordability Report FY2025 (GO and COFINA bonds, June 30, 2025)', 'Documento', 'aafaf', 'https://docs.pr.gov/files/AAFAF/Financial_Documents/Debt Management Policy and Reports/GPR-FY25-Debt-Affordability-Report.pdf', array['estructura/organigrama']::text[]),
   ('cita-8ahpxq', 'AAFAF – Fiscal and economic update, Dec. 2025 (debt after restructuring, slide 12)', 'Documento', 'aafaf', 'https://docs.pr.gov/files/AAFAF/Press_Room/PRESENTATIONS AND EVENT PARTICIPATION/2025/Gov-of-PR-Fiscal-and-Econ-Update-Dic-2025.pdf', array['estructura/organigrama']::text[]),
   ('cita-1aaka5z', 'AAFAF, comunicado de nombramientos (2026-08-14): titular de Autoridad de Asesoría Financiera y Agencia Fiscal (AAFAF)', 'Documento', 'aafaf', 'https://docs.pr.gov/files/AAFAF/Press_Room/PRESS RELEASES/2026/CP-nombramientos-14-agosto-2026.pdf', array['estructura/organigrama']::text[]),
@@ -234,7 +234,6 @@ from (values
   ('cita-n3pffo', 'FEMA – Federal assistance tops $104 million', 'Página web', 'fema', 'https://www.fema.gov/ht/print/pdf/node/503981', array['estructura/cronologia']::text[]),
   ('cita-bebtgd', 'FEMA – Hurricane María by the numbers', 'Página web', 'fema', 'https://www.fema.gov/fact-sheet/hurricane-maria-numbers', array['estructura/cronologia']::text[]),
   ('cita-14boyfr', 'FEMA – Major disaster declaration', 'Página web', 'fema', 'https://fema.gov/print/pdf/node/642694', array['estructura/cronologia']::text[]),
-  ('cita-1sxeaf8', 'OpenFEMA: proyectos de Asistencia Pública por municipio y desastre', 'Página web', 'fema', 'https://www.fema.gov/openfema-data-page/public-assistance-funded-projects-details-v2', array['gobierno/alcaldias']::text[]),
   ('cita-9fxwny', 'Contacto oficial de La Fortaleza (Jenniffer González Colón)', 'Página web', 'fortaleza', 'https://www.fortaleza.pr.gov/', array['gobierno/gobernantes', 'estructura/cronologia']::text[]),
   ('cita-1hdn2zy', 'La Fortaleza, comunicado (2025-03-14): titular de Corporación de la Escuela de Artes Plásticas y Diseño de Puerto Rico', 'Página web', 'fortaleza', 'https://www.fortaleza.pr.gov/prensa/la-gobernadora-hace-14-nuevas-designaciones-desde-la-zona-oeste', array['estructura/organigrama']::text[]),
   ('cita-ipw73t', 'La Fortaleza, comunicado (2026-03-18): titular de Instituto de Cultura Puertorriqueña', 'Página web', 'fortaleza', 'https://www.fortaleza.pr.gov/prensa/89yhoww2', array['estructura/organigrama']::text[]),
@@ -277,6 +276,7 @@ from (values
   ('cita-13tp5h3', 'Junta de Supervisión Fiscal – Informe Anual, año fiscal 2017', 'Página web', 'jsf', 'https://drive.google.com/file/d/1ea8FdbwjvD21T__PIgheHLf_YqInKJRo/view?usp=drivesdk', array['estructura/cronologia']::text[]),
   ('cita-11ch9yg', 'Junta de Supervisión Fiscal – Informe Anual, año fiscal 2025, volumen I (presupuesto de la Junta)', 'Página web', 'jsf', 'https://drive.google.com/file/d/1Jsf9UG_AF8UtMpRYo3-Xo1ZSBf7aQk5b/view?usp=sharing', array['estructura/cronologia']::text[]),
   ('cita-ggp2na', 'Junta de Supervisión Fiscal – Informe Anual, año fiscal 2025, volumen II (honorarios de los casos de quiebra)', 'Página web', 'jsf', 'https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing', array['estructura/cronologia']::text[]),
+  ('cita-7rtjev', 'Junta de Supervisión Fiscal – Plan fiscal certificado del Estado Libre Asociado, 19 de junio de 2026 (deuda antes y después de la quiebra)', 'Página web', 'jsf', 'https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing', array['estructura/cronologia']::text[]),
   ('cita-1mi3ztg', 'Junta de Supervisión Fiscal: biblioteca de documentos', 'Página web', 'jsf', 'https://juntasupervision.pr.gov/documentos/', array['estructura/jsf']::text[]),
   ('cita-119u4hi', 'Junta de Supervisión Fiscal: boletín núm. 4 de 2026 (20 de julio de 2026)', 'Página web', 'jsf', 'https://oversightboard.pr.gov/newsletter-no-04-2026/', array['estructura/jsf']::text[]),
   ('cita-1l9yfxa', 'Junta de Supervisión Fiscal: miembros de la Junta (página oficial)', 'Página web', 'jsf', 'https://juntasupervision.pr.gov/sobre-nosotros/', array['estructura/jsf']::text[]),
@@ -6536,7 +6536,6 @@ from (values
   ('cita-1jcudbm', 'Senate of Puerto Rico – roll call, January 12, 2009 (official)', 'Documento', 'sen', 'https://senado.pr.gov/document_vault/session_diary/980/document/011209.pdf', array['gobierno/legisladores']::text[]),
   ('cita-10b8nt1', 'Senate of Puerto Rico – roll call, January 8, 2018 (official)', 'Documento', 'sen', 'https://senado.pr.gov/document_vault/session_diary/308/document/010818.pdf', array['gobierno/legisladores']::text[]),
   ('cita-1vtbrjj', 'Senate of Puerto Rico – roll call, March 25, 2021 (official)', 'Documento', 'sen', 'https://senado.pr.gov/document_vault/session_diary/20/document/032521.pdf', array['gobierno/legisladores']::text[]),
-  ('cita-1baociy', 'USAspending.gov: obligaciones del gobierno federal por municipio donde se usa el dinero (Departamento del Tesoro)', 'Página web', 'tesoro-eeuu', 'https://www.usaspending.gov/state/puerto-rico/latest', array['gobierno/alcaldias']::text[]),
   ('cita-10tcdol', 'Poder Judicial, OAJP-2025-137 (2025-11-12): titular de Oficina de Administración de Tribunales', 'Documento', 'tsupremo', 'https://poderjudicial.pr/Documentos/OrdenAdministrativa/2025/OAJP-2025-137.pdf', array['estructura/organigrama']::text[]),
   ('cita-1ozez0o', 'Poder Judicial: composición del Tribunal Supremo (nacimiento, nombramiento y biografía de cada juez)', 'Página web', 'tsupremo', 'https://poderjudicial.pr/tribunal-supremo/composicion-del-tribunal-supremo/', array['estructura/organigrama']::text[]),
   ('cita-vhorc5', 'Poder Judicial: decisiones del Tribunal Supremo 2026', 'Página web', 'tsupremo', 'https://poderjudicial.pr/tribunal-supremo/decisiones-del-tribunal-supremo/decisiones-del-tribunal-supremo-2026/', array['estructura/organigrama']::text[]),
@@ -6597,6 +6596,7 @@ on conflict (id) do update set title = excluded.title, cited_in = excluded.cited
 insert into public.source_files (product_id, original_url, storage_path, file_name, sha256, bytes, format, copied_at, note)
 select v.product_id, v.original_url, v.storage_path, v.file_name, v.sha256, v.bytes, v.format, v.copied_at::timestamptz, 'Copia del documento citado'
 from (values
+  ('cita-ezi6s1', 'https://docs.pr.gov/files/AAFAF/Puerto Rico Issuers/Commonwealth of Puerto Rico/Bond Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf', 'citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf', 'GO-Restructured-Bonds-Series-2022A.pdf', '67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299', 28502252, 'pdf', '2026-12-30'),
   ('cita-zwrz5i', 'https://docs.pr.gov/files/AAFAF/Financial_Documents/Debt Management Policy and Reports/GPR-FY25-Debt-Affordability-Report.pdf', 'citadas/aafaf/cita-zwrz5i-gpr-fy25-debt-affordability-report.pdf', 'GPR-FY25-Debt-Affordability-Report.pdf', '442fb66eea1d4330a000f84fdb9b61a1bb66bcefbae6f58255ec84871a8c7539', 480559, 'pdf', '2026-12-03'),
   ('cita-8ahpxq', 'https://docs.pr.gov/files/AAFAF/Press_Room/PRESENTATIONS AND EVENT PARTICIPATION/2025/Gov-of-PR-Fiscal-and-Econ-Update-Dic-2025.pdf', 'citadas/aafaf/cita-8ahpxq-gov-of-pr-fiscal-and-econ-update-dic-2025.pdf', 'Gov-of-PR-Fiscal-and-Econ-Update-Dic-2025.pdf', '7761572d1fbb7293700abecac416e7d9eba8870accb82b7e744e676104afc66d', 1238047, 'pdf', '2026-12-03'),
   ('cita-1aaka5z', 'https://docs.pr.gov/files/AAFAF/Press_Room/PRESS RELEASES/2026/CP-nombramientos-14-agosto-2026.pdf', 'citadas/aafaf/cita-1aaka5z-cp-nombramientos-14-agosto-2026.pdf', 'CP-nombramientos-14-agosto-2026.pdf', '5659371fab966bcbec648f5df23b965ad4584248f0d5cb612967842e44d8bde5', 1171885, 'pdf', '2026-12-10'),

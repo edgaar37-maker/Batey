@@ -19,7 +19,7 @@
       ecBkr: "Gobierno central en quiebra", ecBkrS: "En quiebra", ecHow: "Cómo pasó", ecNow: "¿Sigue en quiebra?",
       ecH1D: "Año fiscal 2007", ecH1: "Descontada la inflación, el PNB empieza a bajar; la deuda sigue subiendo.", ecH2D: "Agosto de 2015", ecH2: "El gobierno empieza a dejar de pagar su deuda.", ecH3D: "30 de junio de 2016", ecH3: "Se aprueba la ley federal PROMESA, que crea la Junta de Supervisión Fiscal.", ecH4D: "3 de mayo de 2017", ecH4: "El gobierno central entra en quiebra (Título III de PROMESA).", ecH5D: "15 de marzo de 2022", ecH5: "Empieza a regir el plan que reduce la deuda: el gobierno central sale de la quiebra.",
       ecCg: "Gobierno central: salió", ecCgT: "Su plan para reducir la deuda rige desde el 15 de marzo de 2022.", ecAee: "Energía Eléctrica (AEE): sigue en quiebra", ecAeeT: "Desde julio de 2017, sin acuerdo con todos sus acreedores (a octubre de 2026).",
-      ecTabs: "Secciones de Economía", ecT_res: "Resumen", ecT_fed: "Federales", ecT_pre: "Presupuesto", ecT_imp: "Impuestos", ecT_jun: "Junta",
+      ecTabs: "Secciones de Economía", ecT_res: "Resumen", ecT_fed: "Federales", ecT_pre: "Presupuesto", ecT_imp: "Impuestos", ecT_deu: "Deuda",
       ecRec: "Informes recientes", ecRecAll: "Ver todos los informes recientes", ecRecLess: "Ver menos", ecNext: "Próximos informes", ecNext0: "No hay informes anunciados para los próximos días.", ecRecFail: "No se pudieron cargar los informes recientes. Intente de nuevo más tarde.", ecR_eco: "Economía", ecR_tra: "Trabajo", ecR_con: "Construcción", ecR_jsf: "Junta de Supervisión Fiscal", ecQ: "Trimestre {q} de {y}",
       ecBudY: "AF2027 aprobado", ecBudCh: "{p} vs. AF2026", ecAll: "Ver todas las entidades ({n})", ecLess: "Ver menos",
       ecJT: "Lo que decide sobre el dinero público", ecPlan: "Plan fiscal certificado más reciente", ecChg: "Cambios de presupuesto, AF{y}", ecChgN: "solicitudes cerradas", ecCon: "Contratos revisados en {y}", ecConN: "contratos", ecWho: "Quiénes son y qué poder tienen",
@@ -38,7 +38,7 @@
       ecBkr: "Central government in bankruptcy", ecBkrS: "In bankruptcy", ecHow: "How it happened", ecNow: "Is it still bankrupt?",
       ecH1D: "Fiscal year 2007", ecH1: "Adjusted for inflation, GNP starts to fall; debt keeps rising.", ecH2D: "August 2015", ecH2: "The government starts missing debt payments.", ecH3D: "June 30, 2016", ecH3: "The federal PROMESA law is enacted, creating the Oversight Board.", ecH4D: "May 3, 2017", ecH4: "The central government enters bankruptcy (PROMESA Title III).", ecH5D: "March 15, 2022", ecH5: "The plan that reduces the debt takes effect: the central government leaves bankruptcy.",
       ecCg: "Central government: out", ecCgT: "Its plan to reduce the debt has been in effect since March 15, 2022.", ecAee: "Electric Power Authority (PREPA): still bankrupt", ecAeeT: "Since July 2017, without an agreement with all its creditors (as of October 2026).",
-      ecTabs: "Economy sections", ecT_res: "Overview", ecT_fed: "Federal", ecT_pre: "Budget", ecT_imp: "Taxes", ecT_jun: "Board",
+      ecTabs: "Economy sections", ecT_res: "Overview", ecT_fed: "Federal", ecT_pre: "Budget", ecT_imp: "Taxes", ecT_deu: "Debt",
       ecRec: "Recent reports", ecRecAll: "See all recent reports", ecRecLess: "Show less", ecNext: "Upcoming reports", ecNext0: "No reports have been announced for the coming days.", ecRecFail: "Recent reports could not be loaded. Please try again later.", ecR_eco: "Economy", ecR_tra: "Labor", ecR_con: "Construction", ecR_jsf: "Financial Oversight Board", ecQ: "Quarter {q} of {y}",
       ecBudY: "FY2027 approved", ecBudCh: "{p} vs. FY2026", ecAll: "View all entities ({n})", ecLess: "Show less",
       ecJT: "What it decides about public money", ecPlan: "Most recent certified fiscal plan", ecChg: "Budget changes, FY{y}", ecChgN: "closed requests", ecCon: "Contracts reviewed in {y}", ecConN: "contracts", ecWho: "Who they are and what powers they have",
@@ -212,12 +212,12 @@
       return '<table><tr><th>' + esc(tt("ecTable")) + '</th><th>' + esc(tt("ecVal")) + '</th><th>' + esc(tt("ecDoc")) + '</th></tr>' + pts(sel).slice().reverse().map(function (p) { return '<tr><td>' + esc(when(sel, p)) + '</td><td>' + esc(K[sel].f(p.v)) + '</td><td>' + docI(sel, p) + '</td></tr>'; }).join("") + '</table>';
     }
     // ----- Pestañas -----
-    var TH = { res: "", fed: "federales", pre: "presupuesto", imp: "impuestos", jun: "junta" };
+    var TH = { res: "", fed: "federales", pre: "presupuesto", imp: "impuestos", deu: "deuda" };
     function hash() { return "#economia" + (TH[tab] ? "/" + TH[tab] : ""); }
-    function fromHash() { var m = /^#economia(?:\/([a-z]+))?$/.exec(location.hash); if (!m) return false; tab = Object.keys(TH).filter(function (k) { return TH[k] === (m[1] || ""); })[0] || "res"; return true; }
+    function fromHash() { var m = /^#economia(?:\/([a-z]+))?$/.exec(location.hash); if (!m) return false; if (m[1] === "junta") m[1] = "presupuesto"; tab = Object.keys(TH).filter(function (k) { return TH[k] === (m[1] || ""); })[0] || "res"; return true; }
     function tabs() {
       return '<nav class="gtabs ec-tabs" role="tablist" aria-label="' + esc(tt("ecTabs")) + '"><button type="button" role="tab" class="gt-home" data-ectab="res" aria-selected="' + (tab === "res") + '" aria-label="' + esc(tt("ecT_res")) + '" title="' + esc(tt("ecT_res")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg></button><i class="gt-sep" aria-hidden="true"></i>' +
-        ["fed", "pre", "imp", "jun"].map(function (k) { return '<button type="button" role="tab" data-ectab="' + k + '" aria-selected="' + (tab === k) + '">' + esc(tt("ecT_" + k)) + '</button>'; }).join("") + '</nav>';
+        ["fed", "pre", "imp", "deu"].map(function (k) { return '<button type="button" role="tab" data-ectab="' + k + '" aria-selected="' + (tab === k) + '">' + esc(tt("ecT_" + k)) + '</button>'; }).join("") + '</nav>';
     }
     function go(k) { if (!TH.hasOwnProperty(k)) k = "res"; tab = k; masR = false; render(); try { history.replaceState(null, "", hash()); } catch (x) {} }
     // ----- Resumen: informes recientes y próximos (data/economia-novedades.json, scripts/economia-novedades.mjs) -----
@@ -254,9 +254,9 @@
     function render() {
       var el = document.getElementById("economia"), h;
       if (state === "load") load(state = "wait");
-      if (tab === "jun") h = board();
-      else if (state === "ok") h = tab === "res" ? resumen() : PES[tab]();
+      if (state === "ok") h = tab === "res" ? resumen() : PES[tab]();
       else h = '<section class="ec-card ec-wait"><p class="note" role="status">' + (state === "fail" ? esc(tt("ecFail")) : "") + '</p>' + (tab === "res" ? '<button type="button" class="ec-lnk" id="ecoOpen">' + esc(tt("ecChrono")) + ' &rsaquo;</button>' : '') + '</section>' + (tab === "res" ? feed() : "");
+      if (tab === "pre") h += board(); // lo que decide la Junta sobre el presupuesto
       el.innerHTML = tabs() + h;
       el.setAttribute("aria-label", tt("tabEcon"));
       plot(); PES.draw();

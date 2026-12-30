@@ -50,8 +50,8 @@ def periodo(a):
 
 
 def geografia(a, tipos):
-    r = pedir(API + "search/spending_by_geography/", {"scope": "place_of_performance", "geo_layer": "county", "spending_level": "transactions",
-              "filters": {"time_period": periodo(a), "award_type_codes": tipos, "place_of_performance_locations": [{"country": "USA", "state": "PR"}]}})
+    r = pedir(API + "search/spending_by_geography/", {"scope": "place_of_performance", "geo_layer": "county", "geo_layer_filters": [f"72{i:03d}" for i in range(1, 154, 2)] + ["72000"], "spending_level": "transactions",
+              "filters": {"time_period": periodo(a), "award_type_codes": tipos}})
     return {x["shape_code"]: (x["display_name"], round(x["aggregated_amount"], 2)) for x in r["results"] if x["shape_code"]}
 
 
@@ -92,6 +92,7 @@ def main():
                 tot[n][a][t] = v
                 suma += v
             pr.setdefault(a, {})[t] = [isla[(a, t)].result(), round(suma, 2)]
+        assert len(fips) == 78, (len(fips), dudas[:20])
         print("== USAspending", len(fips), "municipios,", ANIOS)
         for a in ANIOS:
             print("  ", a, {t: f"{x[0]/1e6:,.0f} M en PR; {x[1]/1e6:,.0f} M con municipio" for t, x in pr[a].items()})
@@ -110,7 +111,7 @@ def main():
 
     filas, salto = [], 0
     while True:
-        q = urllib.parse.urlencode({"$filter": "stateAbbreviation eq 'PR'", "$top": 1000, "$skip": salto, "$orderby": "id"}, quote_via=urllib.parse.quote)
+        q = urllib.parse.urlencode({"$filter": "stateAbbreviation eq 'PR'", "$top": 1000, "$skip": salto}, quote_via=urllib.parse.quote)
         try:
             r = pedir(f"{FEMA}?{q}")
         except RuntimeError as e:
@@ -118,10 +119,16 @@ def main():
             r = pedir(f"{FEMA}?{q}")
         x = r["PublicAssistanceFundedProjectsDetails"]
         filas += x
+        if not salto:
+            print("== FEMA, muestra:", json.dumps(x[0], ensure_ascii=False)[:2000])
         if len(x) < 1000:
             break
         salto += 1000
-    print("== FEMA", len(filas), "proyectos;", json.dumps(filas[0], ensure_ascii=False)[:1500])
+    unicas = {json.dumps(x, sort_keys=True) for x in filas}
+    if len(unicas) != len(filas):
+        dudas.append(f"FEMA: {len(filas)} filas y {len(unicas)} distintas")
+    filas = [json.loads(x) for x in sorted(unicas)]
+    print("== FEMA", len(filas), "proyectos")
     print("   condados:", collections.Counter(str(x.get("county")) for x in filas).most_common(90))
     print("   desastres:", collections.Counter((x.get("disasterNumber"), x.get("incidentType"), (x.get("declarationDate") or "")[:10]) for x in filas).most_common(40))
     print("   categorías:", collections.Counter((x.get("damageCategoryCode"), x.get("damageCategoryDescrip") or x.get("damageCategory")) for x in filas).most_common(20))

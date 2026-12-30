@@ -154,7 +154,7 @@
       if (t.closest("[data-jfo]")) { open(false); return; }
       if (!el || !el.contains(t)) return;
       if (t.closest("[data-jfx]")) close(true);
-      else if (t.closest("[data-jfe]")) { close(false); setTab("econ"); ECON.go("jun"); }
+      else if (t.closest("[data-jfe]")) { close(false); setTab("econ"); ECON.go("pre"); var j = document.getElementById("ecJ"); if (j) j.scrollIntoView(); }
     });
     document.addEventListener("keydown", function (e) {
       if (!el || !el.contains(document.activeElement)) return;

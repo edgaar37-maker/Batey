@@ -234,3 +234,19 @@ div.nov-ue { cursor: default; } .ec-nov .nov-ue, .ec-nov .nov-ue * { min-width: 
 .ep-il li > b { font: 500 21px/1.2 var(--f-serif); color: var(--ink); }
 @media (min-width: 900px) { .ep-il { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; } .ep-il li:nth-child(2) { border-top: 0; } }
 .srcpop { max-height: calc(100vh - 24px); overflow-y: auto; }
+/* Deuda: antes y después, pagos de cada año y costo del proceso */
+.ed-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 10px 0 0; }
+.ed-t b { font: 500 26px/1.2 var(--f-serif); color: var(--ink2); } .ed-t b.n, .ed-c .ed-t b { color: var(--ink); } .ed-t span { font-size: 17px; } .ed-t i { font-style: normal; color: var(--muted); font-size: 20px; }
+.ed-k { margin: 10px 0 4px; font-size: 13px; color: var(--ink2); } .ed-k i { height: 10px; width: 10px; }
+.ed-l { list-style: none; margin: 0; padding: 0; }
+.ed-l li { padding: 9px 0; border-top: 1px solid var(--rule); } .ed-l li:first-child { border-top: 0; }
+.ed-l div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 14px; color: var(--ink); }
+.ed-l b { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; } .ed-l b i { font-style: normal; color: var(--muted); font-weight: 400; }
+.ed-l em { display: block; height: 7px; margin-top: 4px; border-radius: 0 3px 3px 0; background: var(--ec1); } .ed-l em.a { background: var(--ec5); }
+.ed-l em.q { background: repeating-linear-gradient(135deg, var(--ec1) 0 4px, transparent 4px 7px); box-shadow: inset 0 0 0 1px var(--ec1); }
+.ed-l .ep-n { margin-top: 5px; }
+.ed-tab { margin-top: 12px; font-size: 14px; } .ed-tab summary { cursor: pointer; color: var(--link); min-height: 32px; } .ed-sc { max-height: 340px; overflow: auto; }
+.ed-tab table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; } .ed-tab th, .ed-tab td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--rule); font-weight: 400; white-space: nowrap; } .ed-tab th:first-child { text-align: left; }
+.ed-tab thead th { white-space: normal; vertical-align: bottom; color: var(--muted); position: sticky; top: 0; background: var(--paper); z-index: 1; }
+.ed-c { display: grid; gap: 22px 36px; margin-top: 10px; } .ed-c h4 { margin: 0; font: 600 15px/1.4 var(--f-sans); color: var(--ink); letter-spacing: 0; text-transform: none; }
+@media (min-width: 900px) { .ed-c { grid-template-columns: 1fr 1fr; } }

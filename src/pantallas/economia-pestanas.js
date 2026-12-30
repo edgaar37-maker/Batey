@@ -87,7 +87,7 @@
         box.innerHTML = s + '</svg><div class="ec-tip" hidden></div>';
       }
       function hover(e) {
-        var box = document.getElementById("epPlot"), g = e && e.target.closest("#epPlot .cg"), t = box && box.querySelector(".ec-tip"); if (!t) return;
+        var box = document.getElementById("epPlot") || document.getElementById("edPlot"), g = e && e.target.closest("#epPlot .cg, #edPlot .cg"), t = box && box.querySelector(".ec-tip"); if (!t) return;
         Array.prototype.forEach.call(box.querySelectorAll(".cg.on"), function (x) { x.classList.remove("on"); });
         t.hidden = !g; if (!g) return;
         g.classList.add("on"); t.textContent = g.dataset.tip; t.style.left = Math.max(0, Math.min(box.clientWidth - t.offsetWidth, +g.dataset.x - t.offsetWidth / 2)) + "px";
@@ -215,6 +215,7 @@
       }
       function srcIaL() { var p = ult("fam_desarrollo").s; return '<button type="button" class="srcn" data-fuo="' + esc(p.product_id) + '" data-fut="' + esc(tt("epIvL")) + '" data-fuu="' + esc(p.original_url) + '">' + esc(tt("epIvL")) + '</button>'; }
 
+      //@incluir pantallas/economia-deuda.js
       function foco(s) { var b = root.querySelector(s); if (b) b.focus({ preventScroll: true }); }
       function tap(e) {
         var q = function (a) { return e.target.closest("[data-" + a + "]"); }, b;
@@ -229,7 +230,7 @@
       }
       function pintaC() { document.getElementById("epCalcC").innerHTML = calcC(); document.getElementById("epTrC").innerHTML = filasC(); }
       function input(e) { if (e.target.id === "epIngC") { ingC = +e.target.value; e.target.setAttribute("aria-valuetext", usd(ingC)); pintaC(); return; } if (e.target.id !== "epIng") return; ing = +e.target.value; e.target.setAttribute("aria-valuetext", usd(ing)); document.getElementById("epCalc").innerHTML = calc(); document.getElementById("epTr").innerHTML = filasT(); }
-      function draw() { ancho = innerWidth; cols(); mapa(); }
+      function draw() { ancho = innerWidth; cols(); mapa(); pagos(); }
       function resize() { if (innerWidth === ancho) return; var d = document.getElementById("epDet"); draw(); if (d) d.innerHTML = detalle(); }
-      return { fed: fed, pre: pre, imp: imp, tap: tap, input: input, hover: hover, draw: draw, resize: resize };
+      return { fed: fed, pre: pre, imp: imp, deu: deu, tap: tap, input: input, hover: hover, draw: draw, resize: resize };
     })();

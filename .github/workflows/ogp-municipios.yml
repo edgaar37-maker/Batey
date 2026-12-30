@@ -1,0 +1,41 @@
+name: Presupuesto de los municipios (OGP)
+
+# Corre scripts/ogp_municipios.py: lee las tablas oficiales de la OGP con los 78 municipios (presupuesto
+# aprobado, deuda, ingresos y gastos) y sube data/fuentes/municipios-ogp.json como commit a la misma rama.
+# La nube de Claude no alcanza docs.pr.gov; GitHub sí. Corre a mano o al cambiar el programa en una rama.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths:
+      - scripts/ogp_municipios.py
+      - .github/workflows/ogp-municipios.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ogp-municipios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Leer las tablas
+        run: |
+          set -o pipefail
+          python3 scripts/ogp_municipios.py | tee registro.txt
+          grep -E '^==|⚠️|dudas' registro.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Subir el resultado a la rama
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/municipios-ogp.json
+          git commit -m "Presupuesto de los 78 municipios, leído de las tablas de la OGP" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

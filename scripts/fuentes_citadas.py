@@ -96,7 +96,7 @@ ENTIDADES = [
 # URL → entidad que produce el documento (primera regla que cuadra)
 REGLAS = [
     (r"congress\.gov/crs|crsreports\.congress\.gov", "crs"), (r"docs\.pr\.gov/files/Estado/", "estado"), (r"docs\.pr\.gov/files/OGP/", "ogp"), (r"docs\.pr\.gov/files/JP-", "jp"), (r"docs\.pr\.gov/files/AAFAF/", "aafaf"), (r"docs\.pr\.gov/files/JR/", "jretiro"),
-    (r"estadisticas\.pr\.gov", "inst"), (r"poderjudicial\.pr", "tsupremo"), (r"everycrsreport\.com", "crs"),
+    (r"hacienda\.pr\.gov", "hac"), (r"estadisticas\.pr\.gov", "inst"), (r"poderjudicial\.pr", "tsupremo"), (r"everycrsreport\.com", "crs"),
     (r"data\.bls\.gov/timeseries", "bls"), (r"trumanlibrary\.gov", "nara"), (r"energia\.pr\.gov", "nepr"), (r"fred\.stlouisfed\.org", "fred"), (r"data\.worldbank\.org", "bancomundial"), (r"census\.gov", "census"),
     (r"centropr\.hunter\.cuny\.edu", "centropr"), (r"wikipedia\.org", "wikipedia"), (r"topuertorico\.org", "topuertorico"),
     (r"censusdepth\.com", "censusdepth"), (r"github\.com/datasets", "github-datasets"), (r"noticel\.com", "noticel"),
@@ -116,7 +116,7 @@ REGLAS = [
     (r"justia\.com", "justia"), (r"law\.cornell\.edu", "cornell-lii"), (r"d1tvxue8o4w0fl\.cloudfront\.net/statute/laws-of-puerto-rico", "leyespr-cloudfront"),
 ]
 MEDIOS = {e[0] for e in ENTIDADES if e[2] == "medio"}
-OFICIAL = {"ogp", "jp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr", "roosevelt", "adsef"}
+OFICIAL = {"ogp", "hac", "jp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr", "roosevelt", "adsef"}
 DOC = re.compile(r"\.(pdf|xlsx?|csv|zip)$", re.I)
 
 def cita_id(url):
@@ -200,13 +200,13 @@ def juntar(D):
         if c.get("u"): add_all(c["u"], f"Contacto oficial de La Fortaleza ({g['name']})", SECCIONES["governors"])
     return list(out.values())
 
-def pedir(url):
-    for i in range(4):
+def pedir(url, veces=4, espera=120):
+    for i in range(veces):
         try:
-            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=":/?=&%"), headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=":/?=&%"), headers=UA), timeout=espera) as r:
                 return r.read()
         except Exception:
-            if i == 3: raise
+            if i == veces - 1: raise
             time.sleep(3 * (i + 1))
 
 def main():
@@ -232,7 +232,7 @@ def main():
                 x.update({k: v[k] for k in ("sha256", "bytes", "copiado")})
             elif not a.sin_bajar:
                 try:
-                    b = pedir(u)
+                    b = pedir(u, 1, 20) if v else pedir(u)  # lo que ya falló antes se intenta una vez, sin demorar lo nuevo
                     if len(b) > MAX_BYTES: x["nota"] = f"No se copió: pesa {len(b)} bytes."
                     else: x.update({"sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b), "copiado": hoy})
                 except Exception as e:

@@ -1002,7 +1002,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     document.body.setAttribute("data-tab", t);
     if (t === "econ") ECON.show();
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-    if (push !== false) { try { history.replaceState(null, "", t === "gov" ? govHash() : TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
+    if (push !== false) { try { history.replaceState(null, "", t === "gov" ? govHash() : t === "econ" ? ECON.hash() : TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
   }
   // El logo lleva a Inicio (Gobierno, Resumen) desde cualquier pantalla. Suma un paso al historial: «atrás» vuelve a donde se estaba
   function goHome() {
@@ -1014,14 +1014,15 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-home]")) goHome(); });
   // #batey/perfil/<id>: perfil público dentro de El Batey (lo abre data/batey-conversaciones.js)
-  var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : null);
+  var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : /^#economia\//.test(location.hash) ? "econ" : null);
+  ECON.fromHash();
   var startTab = null; try { startTab = localStorage.getItem("pr-tab-inicio"); } catch (x) {}
   // Los textos fijos salen ya en el idioma escogido, sin esperar a Supabase (la barra de abajo se veía en inglés)
   applyTexts();
   setTab(hashTab || startTab || "gov", false);
   document.querySelector(".tabbar").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
   window.addEventListener("hashchange", function () { var g = gtFromHash(); if (g && g !== ELEC.gtab && document.getElementById("elec").firstChild) govTab(g, true); else if (g === "ley") TRAM.sync(); });
-  window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : null); if (k) setTab(k, false); });
+  window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : /^#economia\//.test(location.hash) ? "econ" : null); if (k === "econ") ECON.fromHash(); if (k) setTab(k, false); });
   // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.
   (window.BATEY_READY || Promise.resolve()).then(init, init).then(function () { SEN.fromHash() || GOVF.fromHash() || RCF.fromHash() || ALCF.fromHash() || JFIC.fromHash() || FUE.fromHash(); });
 })();

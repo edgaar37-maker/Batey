@@ -460,9 +460,10 @@
     }, function () {}); // sin vista previa, la lista sigue funcionando
   }
   // Lo que falta para pintar: leyes amarradas, texto de los temas de antes (su primer comentario) y lo propio
-  function complete(rows) {
-    return Promise.all([loadLinks(rows.map(function (x) { return x.id; })), loadPreviews(rows), loadOwn()])
-      .then(function (q) { S.links = Object.assign({}, S.links, q[0]); return rows; });
+  function complete(rows) { return Promise.all([fill(rows), loadOwn()]).then(function () { return rows; }); }
+  function fill(rows) {
+    return Promise.all([loadLinks(rows.map(function (x) { return x.id; })), loadPreviews(rows)])
+      .then(function (q) { S.links = Object.assign({}, S.links, q[0]); });
   }
   function loadOwn() {
     if (!me()) { S.likes = {}; S.joined = {}; return Promise.resolve(); }
@@ -482,21 +483,35 @@
     else if (S.pueblo) a.p_skip = S.pueblo;
     return a;
   }
-  var feedSeq = 0;
+  // Las publicaciones se pintan completas (con su texto y sus leyes) tan pronto llegan; lo demás (pueblos, lo propio,
+  // «Por revisar») se pide a la vez y se añade al llegar, sin hacerlas esperar.
+  var feedSeq = 0, feedP = null, feedAt = 0;
+  function late() { if (S.view === "feed" && !onMine()) render(); }
+  function loadQueue() {
+    if (!isMod()) { S.queue = null; return Promise.resolve(); }
+    return rpc("review_queue").then(function (q) { S.queue = q; }, function () {});
+  }
   function loadFeed() {
     var my = ++feedSeq; S.pueblo = myTown();
-    return Promise.all([
+    var places = rpc("batey_places").then(function (p) { if (my === feedSeq) S.places = p; }, function () {}), own = loadOwn();
+    loadQueue().then(late);
+    return (feedP = Promise.all([
       rpc("batey_feed", feedArgs(0)),
-      !S.pl && S.pueblo ? rpc("batey_feed", { p_towns: [S.pueblo], p_recent: true, p_limit: 4 }) : Promise.resolve([]),
-      rpc("batey_places"),
-      isMod() ? rpc("review_queue").catch(function () { return null; }) : Promise.resolve(null)
+      !S.pl && S.pueblo ? rpc("batey_feed", { p_towns: [S.pueblo], p_recent: true, p_limit: 4 }) : Promise.resolve([])
     ]).then(function (r) {
-      return complete(r[0].concat(r[1])).then(function () {
-        if (my !== feedSeq) return;
-        S.feed = spread(r[0]); S.feedMore = r[0].length === PAGE; S.feedAt = r[0].length;
-        S.mineFeed = r[1].slice(0, 3); S.mineMore = r[1].length > 3; S.places = r[2]; S.queue = r[3];
-      });
-    });
+      return my !== feedSeq ? r : fill(r[0].concat(r[1])).then(function () { return r; });
+    }).then(function (r) {
+      if (my !== feedSeq) return feedP; // ya se pidió otra: manda la más reciente
+      feedAt = Date.now();
+      S.feed = spread(r[0]); S.feedMore = r[0].length === PAGE; S.feedAt = r[0].length;
+      S.mineFeed = r[1].slice(0, 3); S.mineMore = r[1].length > 3;
+      Promise.all([places, own]).then(function () { if (my === feedSeq) late(); });
+    }, function (e) { if (my !== feedSeq) return feedP; throw e; }));
+  }
+  // Al entrar, al salir o cuando llega el perfil: la línea de tiempo solo se vuelve a pedir si cambia el pueblo
+  function feedAuth() {
+    if (feedP && !S.error && S.pueblo === myTown()) return Promise.all([loadOwn(), loadQueue()]).then(late);
+    return loadFeed().then(render, function () {});
   }
   function moreFeed() {
     var my = feedSeq;
@@ -1607,7 +1622,7 @@
       else submitReason(f);
     });
     if (root.MutationObserver) new MutationObserver(render).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    root.addEventListener("batey:auth", function () { if (S.view === "topic" && S.topic) loadTopic(S.topic.id).then(render, render); else if (S.view === "ini" && S.ini) loadIni(S.ini.id).then(render, render); else { render(); if (!MINE && started && S.view === "feed" && !onMine()) loadFeed().then(render, function () {}); } });
+    root.addEventListener("batey:auth", function () { if (S.view === "topic" && S.topic) loadTopic(S.topic.id).then(render, render); else if (S.view === "ini" && S.ini) loadIni(S.ini.id).then(render, render); else { render(); if (!MINE && started && S.view === "feed" && !onMine()) feedAuth(); } });
     render();
     root.addEventListener("batey:taller", function () { if (S.ws) loadWorkshop().then(render, render); });
     if (MINE) {
@@ -1628,8 +1643,15 @@
       var uid = profHash();
       if (uid && S.view === "feed") { S.stack = [{ view: "feed" }]; S.view = "profile"; S.prof = null; return run(loadProfile(uid)); }
       var ph = postHash(); if (ph && S.view === "feed") { S.view = ph[1] === "iniciativa" ? "ini" : "topic"; S.stack = [{ view: "feed" }]; S.iniId = +ph[2]; return run(ph[1] === "iniciativa" ? loadIni(+ph[2]) : loadTopic(+ph[2])); }
-      if (S.view === "feed" && S.fTab !== "mine") run(loadFeed());
+      if (S.view !== "feed" || S.fTab === "mine") return;
+      if (!feedP || S.pueblo !== myTown()) return run(loadFeed());
+      if (!feedAt) return run(feedP); // aún viene en camino
+      render(); if (Date.now() - feedAt > 6e4) loadFeed().then(render, function () {});
     }
+    // Con la app ya abierta y quieta, la línea de tiempo se pide por adelantado: al tocar la pestaña ya está ahí
+    Promise.all([root.BATEY_READY, auth() && auth().ready]).then(null, function () {}).then(function () {
+      setTimeout(function () { if (!started && !feedP) loadFeed().catch(function () { if (!started) feedP = null; }); }, 1500);
+    });
     // Al volver a la pestaña, la dirección dice otra vez qué perfil está abierto
     if (root.MutationObserver) new MutationObserver(syncHash).observe(doc.body, { attributes: true, attributeFilter: ["data-tab"] });
     root.addEventListener("hashchange", function () { if (root.location.hash === MINE_HASH && !onMine()) showMine(); });

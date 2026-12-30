@@ -81,7 +81,7 @@
     function dbEnt(k) { return DBE[k] || "jsf"; }
     // Las secciones de REGL y AUD (y el buscador de cada lista de la Junta) se crean una vez y se mueven: así no pierden lo buscado
     function dbNode(k) {
-      if (DBN[k]) return document.getElementById(DBN[k]);
+      if (DBN[k]) { (k === "reglamentos" ? REGL : AUD).start(); return document.getElementById(DBN[k]); }
       if (!JDB[k] && typeof JSF !== "undefined") { var d = document.createElement("div"); d.className = "lawentry fudb"; JDB[k] = { el: d, api: JSF.mount(d, k.slice(4)) }; }
       return JDB[k] && JDB[k].el;
     }

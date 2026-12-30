@@ -2,6 +2,7 @@
 // errores de JavaScript. No compara píxeles: el objetivo es saber si algo se rompió
 // al reorganizar el código, no vigilar el diseño.
 import { test, expect, abrir, ficha, fuentes } from "./ayuda.mjs";
+import { readFileSync, readdirSync } from "node:fs";
 
 test.describe("Pestañas", () => {
   test("Gobierno", async ({ page, errores }) => {
@@ -433,11 +434,11 @@ test.describe("Gobierno", () => {
 
   test("Presupuesto de un municipio: cada cifra abre su tabla de la OGP", async ({ page, errores }) => {
     await abrir(page, "#gobierno/municipios/ponce/presupuesto");
-    await expect(page.locator(".mu-yr > div")).toHaveCount(6);
+    await expect(page.locator(".mu-yr:not(.mu-yr9) > div")).toHaveCount(6);
     // los sueldos salen de «Estimados de nómina»; los de «Ingresos y gastos» ($54,475,002) son una suma de ingresos
-    await expect(page.locator(".mu-bars").first()).toContainText("$40,029,856");
+    await expect(page.locator(".mu-bars:not(.mu-dep)").first()).toContainText("$40,029,856");
     await expect(page.locator("#muPane")).not.toContainText("54,475,002");
-    const suma = (n) => page.locator(".mu-bars").nth(n).locator("b").evaluateAll((L) => L.reduce((a, b) => a + +b.firstChild.textContent.replace(/[^0-9]/g, ""), 0));
+    const suma = (n) => page.locator(".mu-bars:not(.mu-dep)").nth(n).locator("b").evaluateAll((L) => L.reduce((a, b) => a + +b.firstChild.textContent.replace(/[^0-9]/g, ""), 0));
     expect(await suma(0)).toBe(107872424);
     expect(Math.abs(await suma(1) - 107872424)).toBeLessThan(5);
     let pedido = "";
@@ -445,6 +446,43 @@ test.describe("Gobierno", () => {
     await page.locator(".mu-big .srci").click();
     await expect(page.locator(".docv h3")).toContainText("presupuestos municipales aprobados, 2025–26");
     expect(pedido).toContain("presupuestos-aprobados-25-26.pdf");
+  });
+
+  test("Gasto por departamento de un municipio: suma el presupuesto y cada cuenta abre su página", async ({ page, errores }) => {
+    let pedido = "";
+    await page.route("**/municipios/20*/**", (r) => { pedido = r.request().url(); return r.fulfill({ contentType: "application/pdf", headers: { "Access-Control-Allow-Origin": "*" }, path: "tests/pantallas/datos-fijos/documento.pdf" }); });
+    await abrir(page, "#gobierno/municipios/villalba/presupuesto");
+    const dep = page.locator("#muDep");
+    await expect(dep.locator("[data-mudep]")).toHaveCount(8);
+    await dep.locator("[data-mudepall]").click();
+    expect(await dep.locator("[data-mudep]").count()).toBeGreaterThan(8);
+    const suma = await dep.locator("[data-mudep] b").evaluateAll((L) => L.reduce((a, b) => a + +b.firstChild.textContent.replace(/[^0-9]/g, ""), 0));
+    expect(Math.abs(suma - 11987821)).toBeLessThan(30);
+    await dep.locator("[data-mudep]").first().click();
+    await expect(dep.locator("[data-mudep]").first()).toHaveAttribute("aria-expanded", "true");
+    await dep.locator(".mu-cta .srci").first().click();
+    await expect(page.locator(".docv h3")).toContainText("Presupuesto de Villalba, 2025–26");
+    expect(pedido).toContain("municipios/2025-2026/villalba_2026.pdf");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".mu-yr9 > div")).toHaveCount(9);
+    await expect(page.locator("[data-mufull]")).toHaveCount(9);
+    // un presupuesto que no se pudo leer con certeza no enseña cifras, pero deja abrir el documento
+    await page.selectOption("#muSel", "Gurabo");
+    await expect(dep).toContainText("no se pudo leer con certeza");
+    await expect(dep.locator(".srci")).toHaveCount(0);
+    await expect(page.locator("[data-mufull]").first()).toBeVisible();
+  });
+
+  test("Los 70 presupuestos leídos suman el total de su municipio y las tablas traen los 78", () => {
+    const E = JSON.parse(readFileSync("data/fuentes/municipios-datos.json", "utf8")), F = readdirSync("data/fuentes/municipios");
+    expect(F.length + E.sin_leer.length).toBe(78);
+    expect(Object.keys(E.completo)).toHaveLength(78);
+    for (const f of F) {
+      const d = JSON.parse(readFileSync("data/fuentes/municipios/" + f, "utf8"));
+      expect(Math.abs(d.deps.reduce((a, x) => a + x.v, 0) - d.total), f).toBeLessThan(5);
+      for (const x of d.deps) expect(Math.abs(x.l.reduce((a, l) => a + l[1], 0) - x.v), f + " " + x.n).toBeLessThan(1);
+    }
+    for (const t of ["empleados", "policias", "sueldo", "deuda"]) expect(Object.keys(E.t[t]["2026"]), t).toHaveLength(78);
   });
 
   test("Otro cuatrienio", async ({ page, errores }) => {

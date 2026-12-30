@@ -38,6 +38,7 @@ const ENT = [
   ["osl", "Oficina de Servicios Legislativos (SUTRA)", "pr", "osl", "propia"],
   ["fortaleza", "Oficina del Gobernador (La Fortaleza)", "pr", "gob", "propia"],
   ["nga", "National Governors Association", "otro", null, null],
+  ["ogp", "Oficina de Gerencia y Presupuesto", "pr", "ogp", "propia"],
   ["uscongreso", "Cámara de Representantes de EE. UU. (Oficina del Historiador y Bioguide)", "federal", null, null],
 ];
 // Cámara de origen de una medida: «P. del S.», «R. C. del S.»… → Senado; «P. de la C.»… → Cámara
@@ -52,7 +53,7 @@ function file(p, d, fecha, nota) {
 
 const INV = ["documentos-leyes-2025.json", "documentos-leyes-1993-2024.json", "documentos-votos-2025.json", "documentos-medidas-2025.json", "documentos-ordenes-ejecutivas.json",
   "documentos-fotos-senado.json", "documentos-fotos-camara.json", "documentos-fotos-gobernantes.json", "documentos-fotos-comisionados.json",
-  "documentos-vetos-2025.json", "documentos-informes-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json", "documentos-contralor-informes.json"].filter(usa);
+  "documentos-vetos-2025.json", "documentos-informes-2025.json", "documentos-calendario-senado.json", "documentos-calendario-camara.json", "documentos-nombramientos-2025.json", "documentos-reglamentos-estado.json", "documentos-contralor-informes.json", "documentos-municipales.json"].filter(usa);
 INV.forEach(fechas);
 const docs = (f) => usa(f) ? leer(f).documentos : [];
 for (const d of docs("documentos-leyes-2025.json"))
@@ -100,6 +101,15 @@ for (const d of docs("documentos-reglamentos-estado.json"))
 for (const d of docs("documentos-contralor-informes.json"))
   file(prod("contralor-informes", "Informes de auditoría del Contralor publicados desde 2025 (PDF)", "Documento", "contr", ["gobierno/auditorias"],
     "Informes de auditoría e investigación de la Oficina del Contralor, tal como los publica su búsqueda oficial."), d, d.publicado, `Informe ${d.informe} · ${d.entidad}`);
+for (const d of docs("documentos-municipales.json")) {
+  const a = d.anio ? d.anio.replace(/^(\d{4})-\d\d(\d\d)$/, "$1–$2") : null, tit = d.archivo.replace(/\.[a-z]+$/i, "").replace(/[_ ]+/g, " ").trim();
+  file(d.municipio ? prod(`presupuestos-municipales-${d.anio}`, `Presupuesto completo de cada municipio, ${a} (PDF)`, "Documento", "ogp", ["gobierno/alcaldias"],
+      "Lo prepara y radica cada municipio; lo publica la OGP (Gerencia Municipal).")
+    : a ? prod("estadisticas-municipales", "Estadísticas municipales de la OGP: ingresos, gastos, empleados, policías, sueldos y deuda por año (PDF)", "Documento", "ogp", ["gobierno/alcaldias"],
+      "Tablas con los 78 municipios, de la Directoría de Gerencia Municipal.")
+    : prod("guias-municipales", "Guías de la OGP para la administración municipal (PDF)", "Documento", "ogp", ["gobierno/alcaldias"], "Directoría de Gerencia Municipal."),
+    d, a ? `${+d.anio.slice(0, 4) + 1}-06-30` : null, d.municipio || tit);
+}
 const fotos = (f, id, title, ag, cited) => { for (const d of docs(f)) file(prod(typeof id === "function" ? id(d) : id, typeof title === "function" ? title(d) : title, "Foto oficial", typeof ag === "function" ? ag(d) : ag, cited, "Foto del perfil oficial."), d, null, d.persona); };
 fotos("documentos-fotos-senado.json", "fotos-senado", "Fotos oficiales de los senadores", "sen", ["gobierno/legisladores"]);
 fotos("documentos-fotos-camara.json", "fotos-camara", "Fotos oficiales de los representantes", "cam", ["gobierno/legisladores"]);

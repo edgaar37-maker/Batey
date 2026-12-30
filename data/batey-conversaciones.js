@@ -607,7 +607,7 @@
     return '<button type="button" class="' + (cls || "bt-au") + '" data-act="profile" data-uid="' + esc(uid) + '" aria-label="' + esc(t("viewProfile", { a: name })) + '">' + esc(name) + "</button>";
   }
   function head() {
-    return '<header class="bt-head bt-top">' + LOGO() + '<span class="lgo-n" aria-hidden="true">Borinquen</span><h2 id="bateyT" class="sr">' + esc(t("title")) + '</h2><p class="bt-sub">' + esc(t("subtitle")) + "</p></header>";
+    return '<header class="bt-head bt-top">' + LOGO() + '<span class="lgo-n" data-home aria-hidden="true">Borinquen</span><h2 id="bateyT" class="sr">' + esc(t("title")) + '</h2><p class="bt-sub">' + esc(t("subtitle")) + "</p></header>";
   }
   function backBar() { return '<div class="bt-bar">' + LOGO() + '<button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>"; }
   function foot() {

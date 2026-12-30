@@ -981,6 +981,24 @@ test.describe("Logo", () => {
     });
 });
 
+test.describe("Logo: lleva a Inicio", () => {
+  for (const [ruta, cab] of [["#gobierno/leyes", ".masthead"], ["#estructura/diagrama/exe", ".masthead"], ["#economia", ".masthead"], ["#batey", ".bt-top"],
+    ["#cuenta", ".uhead"], ["#estructura/fuentes", ".fu-h"], ["#gobierno/senado/2025/thomas-rivera-schatz", ".sen-h"]])
+    test(`Desde ${ruta}, y «atrás» regresa`, async ({ page, errores }) => {
+      await abrir(page, ruta);
+      const logo = page.locator(`${cab} .lgo-b`).filter({ visible: true });
+      await logo.click();
+      await expect(page).toHaveURL(/#gobierno$/);
+      await expect(page.locator("body")).toHaveAttribute("data-tab", "gov");
+      await expect(page.locator('[data-gtab="res"]')).toHaveAttribute("aria-selected", "true");
+      await expect(page.locator("#elec .emap")).toBeVisible();
+      await expect(page.locator(".sen:not([hidden]), #fuentes:not([hidden]), #osheet")).toHaveCount(0);
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(ruta.replace(/[/]/g, "\\/") + "$"));
+      await expect(logo).toBeVisible();
+    });
+});
+
 test.describe("Idioma y apariencia", () => {
   test("Cambiar a inglés y volver a español", async ({ page, errores }) => {
     await abrir(page, "#gobierno");

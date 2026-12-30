@@ -1,6 +1,11 @@
 /* Logo (compartido/logo.js): arriba a la izquierda en todas las pantallas. En las cuatro pestañas no hay título de página
    a la vista, porque la barra de abajo ya dice dónde se está; en computadora lleva «Borinquen» al lado (dueño, 29 dic. 2026) */
 .lgo { flex: none; display: block; width: 60px; aspect-ratio: 104 / 35.1; height: auto; color: var(--lgc); fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; }
+/* el botón es más alto que el dibujo, para tocarlo bien con el dedo, sin mover nada */
+.lgo-b { flex: none; border: 0; background: none; padding: 11px 5px; margin: -11px -5px; border-radius: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lgo-b:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+#lgTop { display: contents; }
+.ttl-app, .lgo-n { cursor: pointer; }
 :root { --lgc: #1E3556; } :root[data-theme="dark"] { --lgc: #ECE8DE; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lgc: #ECE8DE; } }
 .masthead > div:has(h1) { display: flex; align-items: center; gap: 14px; min-width: 0; }

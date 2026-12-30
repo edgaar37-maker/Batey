@@ -466,7 +466,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   <header class="masthead">
     <div class="lang" role="group" aria-label="Language" hidden><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
     <div>
-      <svg class="lgo" viewBox="-2 -2 104 35.1" aria-hidden="true"><use href="#lgo"/></svg><h1><span class="ttl-app" data-i18n="title">Borinquen</span> <span class="sr ttl-gov" data-i18n="tabGov">Gobierno</span><span class="sr ttl-org" data-i18n="tabEco">Estructura</span><span class="sr ttl-econ" data-i18n="tabEcon">Economía</span></h1><span class="gterm" id="gterm"></span>
+      <span id="lgTop"></span><h1><span class="ttl-app" data-home data-i18n="title">Borinquen</span> <span class="sr ttl-gov" data-i18n="tabGov">Gobierno</span><span class="sr ttl-org" data-i18n="tabEco">Estructura</span><span class="sr ttl-econ" data-i18n="tabEcon">Economía</span></h1><span class="gterm" id="gterm"></span>
     </div>
     
   </header>
@@ -804,6 +804,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   }
   function applyTexts() {
     document.documentElement.lang = lang;
+    document.getElementById("lgTop").innerHTML = LOGO();
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) { el.textContent = tt(el.getAttribute("data-i18n")); });
   }
   function applyStatic() {
@@ -1000,6 +1001,15 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     if (push !== false) { try { history.replaceState(null, "", t === "gov" ? govHash() : TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
   }
+  // El logo lleva a Inicio (Gobierno, Resumen) desde cualquier pantalla. Suma un paso al historial: «atrás» vuelve a donde se estaba
+  function goHome() {
+    if (location.hash !== "#gobierno") { try { history.pushState(null, "", "#gobierno"); } catch (x) {} }
+    closeSheet(true); if (HX && !HX.inline) closeHx(true);
+    SEN.fromHash(); GOVF.fromHash(); RCF.fromHash(); ALCF.fromHash(); JFIC.fromHash();
+    setTab("gov", false); if (ELEC.gtab && ELEC.gtab !== "res") govTab("res", true);
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-home]")) goHome(); });
   // #batey/perfil/<id>: perfil público dentro de El Batey (lo abre data/batey-conversaciones.js)
   var hashTab = Object.keys(TABS).filter(function (k) { return TABS[k] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : null);
   var startTab = null; try { startTab = localStorage.getItem("pr-tab-inicio"); } catch (x) {}

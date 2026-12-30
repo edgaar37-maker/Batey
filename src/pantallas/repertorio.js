@@ -823,7 +823,7 @@
       // «Volver» en Cuenta regresa a Fuentes
       if (keep) { try { history.replaceState(null, "", h); } catch (x) {} }
     }
-    document.addEventListener("click", function (e) { if (S && e.target.closest && e.target.closest(".tabbar [data-tab], #acctBtn")) quit(!!e.target.closest("#acctBtn")); }, true);
+    document.addEventListener("click", function (e) { if (S && e.target.closest && e.target.closest(".tabbar [data-tab], #acctBtn, [data-home]")) quit(!!e.target.closest("#acctBtn, [data-home]")); }, true);
     // id = producto (o null para la página completa); node = filtra la lista por entidad; cite = {p, t, f} desde una gráfica
     // hl = {ids: [...]} o {url}: lo que se resalta al llegar (ver hlRun)
     function open(id, node, hist, cite, cita, hl, db, ag) {

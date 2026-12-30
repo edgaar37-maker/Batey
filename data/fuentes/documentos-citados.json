@@ -247,6 +247,15 @@
    "bytes": 373496
   },
   {
+   "producto": "cita-1bakrjd",
+   "tipo": "citado",
+   "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf",
+   "archivo": "cita-1bakrjd-inst_individuos_2025_27_feb_262.pdf",
+   "ruta": "citadas/hac/cita-1bakrjd-inst_individuos_2025_27_feb_262.pdf",
+   "sha256": "02b5e36ba629fa776ded68c2330d7b68e303ae58ee5d62db80dea0812d29b59f",
+   "bytes": 914940
+  },
+  {
    "producto": "cita-2t30oy",
    "tipo": "citado",
    "url": "https://docs.pr.gov/files/JP-Junta de Planificacion/Programa de Planificación Económica y Social/Informe Economico Gobernadora/Informe-Economico-al-Gobernador-2013.pdf",
@@ -281,6 +290,15 @@
    "ruta": "citadas/ogp/cita-11dya08-presentacion-preparacion-y-aprobacion-presupuesto-municipal.pdf",
    "sha256": "92c0589240c3866d3e9cc71fbde38ec5870c499c3f17d1e7497000536f7bd264",
    "bytes": 2459169
+  },
+  {
+   "producto": "cita-1al2ge",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-po- Concepto-y-Origen.pdf",
+   "archivo": "cita-1al2ge-fy27-consolidado-po--concepto-y-origen.pdf",
+   "ruta": "citadas/ogp/cita-1al2ge-fy27-consolidado-po--concepto-y-origen.pdf",
+   "sha256": "9b713cd739b874fb49c3c4813fbaa4672545f09f1993bfa128e52216d3895bd9",
+   "bytes": 97169
   },
   {
    "producto": "cita-1ijk8e7",

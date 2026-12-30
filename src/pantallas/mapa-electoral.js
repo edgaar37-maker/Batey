@@ -255,28 +255,31 @@
   // Sirve desde el principio, sin escoger nada. Desde entonces la vista es de la persona (svg.__free): escoger un
   // municipio no la mueve, salvo que su distrito se vea mejor más de cerca. «Ver toda la isla» la devuelve.
   function mapMaxZ(svg) { return Math.max(5, Math.min(10, 6.5 * D.map.w / (svg.clientWidth || 800))); }
-  // alto del marco en pantalla según el aumento: crece poco a poco, para que haya dónde moverse, pero nunca más que
-  // la isla misma (si no, quedaría un hueco debajo del mapa)
-  function freeH(svg, w, z) {
+  // alto del marco en pantalla: crece para que haya dónde moverse, pero solo hasta donde llega la isla por debajo
+  // (y = borde de arriba de la vista). Así el punto señalado no se corre y no queda un hueco debajo del mapa
+  function freeH(svg, w, z, y) {
     var h0 = w * D.map.h / D.map.w, vh = window.innerHeight || 800, H = narrowMap() ? Math.min(Math.max(200, vh - 330), w) : (svg.__mh || (svg.__mh = mapRoom(svg)));
-    return Math.min(Math.max(h0, H), h0 * Math.max(1, z));
+    return Math.min(Math.max(h0, H), Math.max(h0, (D.map.h - Math.max(0, y)) * z * w / D.map.w));
   }
   // estado al empezar: qué punto del mapa está bajo (x, y) de la pantalla, con cuánto aumento y qué alto
   function freeStart(svg, x, y) {
     if (svg.__raf) { cancelAnimationFrame(svg.__raf); svg.__raf = 0; }
     var r = svg.getBoundingClientRect(), v = svg.__vb, z = D.map.w / v[2];
-    return { w: r.width, z: z, dh: r.height - freeH(svg, r.width, z), px: v[0] + (x - r.left) / r.width * v[2], py: v[1] + (y - r.top) / r.width * v[2] };
+    return { w: r.width, z: z, dh: r.height - freeH(svg, r.width, z, v[1]), px: v[0] + (x - r.left) / r.width * v[2], py: v[1] + (y - r.top) / r.width * v[2] };
   }
   // deja ese punto bajo (x, y) con el aumento z
   function freeTo(svg, s, x, y, z) {
     var G = D.map; z = Math.max(1, Math.min(Math.max(mapMaxZ(svg), s.z), z));
-    var r = svg.getBoundingClientRect(), w = G.w / z, near = Math.max(0, 1 - Math.abs(Math.log(z / s.z)) / Math.log(1.6)), h = w * (freeH(svg, s.w, z) + (z > 1 ? s.dh * near : 0)) / s.w;
-    // cuánto mar se puede ver más allá de la isla: nada al empezar, y un poco más mientras más cerca
+    var r = svg.getBoundingClientRect(), w = G.w / z, near = Math.max(0, 1 - Math.abs(Math.log(z / s.z)) / Math.log(1.6)), ay = s.py - (y - r.top) / s.w * w;
+    function high(a) { return w * (freeH(svg, s.w, z, a) + (z > 1 ? s.dh * near : 0)) / s.w; }
+    // cuánto mar se puede ver más allá de la isla: nada con toda la isla a la vista, y hasta media vista desde el
+    // doble. Igual a lo ancho y a lo alto: al acercar, el punto señalado se queda en su sitio desde el primer paso
     // (si ya lo había arrastrado, lo mismo que deja el arrastre, para que no salte)
-    var mx = svg.__moved ? .66 : .5 * Math.min(1, z - 1), my = svg.__moved ? .66 : .5 * Math.max(0, Math.min(1, (z - 3) / 3));
+    var m = svg.__moved ? .66 : .5 * Math.min(1, z - 1);
     function lim(a, size, full, m) { var lo = -size * m, hi = full - size * (1 - m); return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, a)); }
+    ay = lim(ay, high(ay), G.h, m);
     svg.__free = true; svg.__zt = null;
-    zoomApply(svg, [lim(s.px - (x - r.left) / s.w * w, w, G.w, mx), lim(s.py - (y - r.top) / s.w * w, h, G.h, my), w, h]);
+    zoomApply(svg, [lim(s.px - (x - r.left) / s.w * w, w, G.w, m), ay, w, high(ay)]);
     svg.classList.toggle("zoomed", z > 1.001);
     var rb = document.querySelector("#elec .ezout"); if (rb) rb.disabled = z <= 1.001 && !zoomSet() && !svg.__moved;
   }
@@ -308,7 +311,8 @@
       s = null; ELEC.pinch = false; ELEC.noclick = Date.now() + 350; freeEnd(svg);
     }
     svg.addEventListener("touchend", end); svg.addEventListener("touchcancel", end);
-    svg.addEventListener("wheel", function (e) {
+    // la rueda sirve en toda la tarjeta: el mapa acercado llega hasta sus bordes
+    (svg.closest(".mapcol") || svg).addEventListener("wheel", function (e) {
       if (!e.ctrlKey) return; e.preventDefault();
       var w = freeStart(svg, e.clientX, e.clientY); freeTo(svg, w, e.clientX, e.clientY, w.z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .01));
       clearTimeout(wt); wt = setTimeout(function () { freeEnd(svg); }, 180);

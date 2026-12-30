@@ -1,0 +1,245 @@
+{
+ "nota": "Lo arma scripts/economia-novedades.mjs con lo que ya guardaron los lectores de data/fuentes/. No editar a mano.",
+ "hoy": "2026-12-30",
+ "items": [
+  {
+   "f": "2026-12-29",
+   "t": "eco",
+   "id": "indice-de-precios-al-consumidor-ipc",
+   "n": "Índice de Precios al Consumidor (IPC)",
+   "p": "2026-11",
+   "a": "Departamento del Trabajo y Recursos Humanos",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b33bb0a49acc42a01aed572_DTRH-IPC-2026-11.zip"
+  },
+  {
+   "f": "2026-12-28",
+   "t": "eco",
+   "id": "indice-de-actividad-economica-coincidente",
+   "n": "Índice de actividad económica coincidente",
+   "p": "2026-11",
+   "a": "Departamento de Desarrollo Económico y Comercio",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b326733c3feffde4a1a763b_PR-EAI-Report-2026-11.zip"
+  },
+  {
+   "f": "2026-12-23",
+   "t": "eco",
+   "id": "ingresos-netos-al-fondo-general",
+   "n": "Ingresos Netos al Fondo General",
+   "p": "2026-10",
+   "a": "Departamento de Hacienda",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2bef8bff18d57e18cce850_DH-IngresoNetoFondoGeneral-2026-10.pdf",
+   "ruta": "estadisticas/ingresos-netos-al-fondo-general/dh-ingresonetofondogeneral-2026-10.pdf",
+   "archivo": "DH-IngresoNetoFondoGeneral-2026-10.pdf",
+   "sha256": "8fe1ea6e501bd3a73dc9bf921e9e45bfe049e10ee7a16ea0c52778fb128e034d",
+   "bytes": 68372
+  },
+  {
+   "f": "2026-12-21",
+   "t": "jsf",
+   "n": "Principios para un sistema contributivo moderno: reforma del código contributivo de Puerto Rico",
+   "a": null,
+   "u": "https://drive.google.com/file/d/193MAM2YEM96YyevsPyfWPrc3NJcG7Z7p/view?usp=sharing",
+   "ruta": "jsf/biblioteca/193MAM2YEM96YyevsPyfWPrc3NJcG7Z7p.pdf",
+   "archivo": "FOMB - Policy Paper - Principles for a Modern Tax System.pdf",
+   "sha256": "ccbb932213582675812c06a08fc230f7ec56f9b1a8a616f0e3967f6b8f9ece76",
+   "bytes": 1654330
+  },
+  {
+   "f": "2026-12-18",
+   "t": "eco",
+   "id": "comercio-externo-de-bienes-de-puerto-rico",
+   "n": "Comercio externo de bienes de Puerto Rico",
+   "p": "2026-10",
+   "a": "Instituto de Estadísticas de Puerto Rico",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2578163e3405a09806aa85_IE-ComercioExterno-2026-10.pdf",
+   "ruta": "estadisticas/comercio-externo-de-bienes-de-puerto-rico/ie-comercioexterno-2026-10.pdf",
+   "archivo": "IE-ComercioExterno-2026-10.pdf",
+   "sha256": "a667c98f9e8eae9d225e6f5f8c3fd536645924b49c7415c0fae61c53632ed95d",
+   "bytes": 495534
+  },
+  {
+   "f": "2026-12-18",
+   "t": "tra",
+   "id": "datos-estadisticos-mensuales",
+   "n": "Datos estadísticos mensuales",
+   "p": "2026-10",
+   "a": "Corporación del Fondo del Seguro del Estado",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b25447477e1f23d45616691_CFSE-2026-10.zip"
+  },
+  {
+   "f": "2026-12-18",
+   "t": "tra",
+   "id": "empleo-asalariado-no-agricola-de-puerto-rico",
+   "n": "Empleo Asalariado No Agrícola de Puerto Rico",
+   "p": "2026-11",
+   "a": "Departamento del Trabajo y Recursos Humanos",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2576cb4bbb98113251ec17_DTRH-EmpleoAsalariadoNoAgricola-2026-11.zip"
+  },
+  {
+   "f": "2026-12-18",
+   "t": "tra",
+   "id": "empleo-y-desempleo-waal0",
+   "n": "Empleo y Desempleo",
+   "p": "2026-11",
+   "a": "Departamento del Trabajo y Recursos Humanos",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b2577aa6313cf703d624c99_DTRH-EmpleoDesempleo-2026-11.zip"
+  },
+  {
+   "f": "2026-12-18",
+   "t": "tra",
+   "id": "regional-and-state-employment-and-unemployment",
+   "n": "Regional and State Employment and Unemployment",
+   "p": "2026-11",
+   "a": "U.S. Bureau of Labor Statistics",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b25768d1bbbd47ae0bc16e7_BLS-LAUS-2026-11.pdf",
+   "ruta": "estadisticas/regional-and-state-employment-and-unemployment/bls-laus-2026-11.pdf",
+   "archivo": "BLS-LAUS-2026-11.pdf",
+   "sha256": "68e7ea118bf76f33337992cca44be4f0f09daa2c2aaeff8140a82e7f39998aee",
+   "bytes": 2247182
+  },
+  {
+   "f": "2026-12-16",
+   "t": "con",
+   "id": "informe-de-infraestructura-de-unidades-de-vivienda-de-interes-social-iiuvis",
+   "n": "Informe de Infraestructura de Unidades de Vivienda de Interés Social (IIUVIS)",
+   "p": "2026-11",
+   "a": "Departamento de la Vivienda",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b22c84d5938d03d181a1a11_IIUVIS-2026-11.xls"
+  },
+  {
+   "f": "2026-12-16",
+   "t": "eco",
+   "id": "mercado-y-finanzas-de-instituciones-financieras",
+   "n": "Mercado y Finanzas de Instituciones Financieras",
+   "p": "2026-T1",
+   "a": "Oficina del Comisionado de Instituciones Financieras",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b22b287bc6bc0f4be5397de_OCIF_2026_Q1.pdf",
+   "ruta": "estadisticas/mercado-y-finanzas-de-instituciones-financieras/ocif_2026_q1.pdf",
+   "archivo": "OCIF_2026_Q1.pdf",
+   "sha256": "bf4398837f40051d041c3dd463854b14fe9da7773b0c9af1a5153667adea2154",
+   "bytes": 9326262
+  },
+  {
+   "f": "2026-12-11",
+   "t": "con",
+   "id": "produccion-y-ventas-de-cemento",
+   "n": "Producción y ventas de cemento",
+   "p": "2026-11",
+   "a": "Departamento de Desarrollo Económico y Comercio",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1bedc4248187e214689677_DatosCemento-2026-11.xlsx"
+  },
+  {
+   "f": "2026-12-10",
+   "t": "jsf",
+   "n": "Fondos federales en Puerto Rico",
+   "a": null,
+   "u": "https://drive.google.com/file/d/1pQmXno57BwLKX9Cn2tfPng1Hg6fRyA7m/view?usp=sharing",
+   "ruta": "jsf/biblioteca/1pQmXno57BwLKX9Cn2tfPng1Hg6fRyA7m.pdf",
+   "archivo": "FOMB - Report - Federal Funds in Puerto Rico.pdf",
+   "sha256": "a6f0742ce3fbee64b2390687ef98783e8933a776d1eb9e5abf12b8e23e08d98f",
+   "bytes": 4608211
+  },
+  {
+   "f": "2026-12-08",
+   "t": "eco",
+   "id": "quiebras",
+   "n": "Quiebras",
+   "p": "2026-10",
+   "a": "U.S. Bankruptcy Court for the District of Puerto Rico",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b1816f9ffdced9f4da7648a_USBC-BankruptcyFilings-2026-10.pdf",
+   "ruta": "estadisticas/quiebras/usbc-bankruptcyfilings-2026-10.pdf",
+   "archivo": "USBC-BankruptcyFilings-2026-10.pdf",
+   "sha256": "3a1d7248c0bebb14cc3bc370c674d7bcdb8a05a0170072a09e64277121d5b58e",
+   "bytes": 72016
+  },
+  {
+   "f": "2026-12-07",
+   "t": "eco",
+   "id": "apendice-estadistico-del-informe-economico-al-gobernador",
+   "n": "Apéndice Estadístico del Informe Económico al Gobernador",
+   "p": "2025",
+   "a": "Junta de Planificación",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b16ca70d1507a76e955e491_2025.zip"
+  },
+  {
+   "f": "2026-12-04",
+   "t": "tra",
+   "id": "estadisticas-de-desempleo-por-municipios",
+   "n": "Estadisticas de desempleo por municipios",
+   "p": "2026-10",
+   "a": "Departamento del Trabajo y Recursos Humanos",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b12ce605f906665ce560da2_DTRH-LAUS-2026-10.pdf",
+   "ruta": "estadisticas/estadisticas-de-desempleo-por-municipios/dtrh-laus-2026-10.pdf",
+   "archivo": "DTRH-LAUS-2026-10.pdf",
+   "sha256": "1bf3601691b90b900b5e61870b48b3cd60976db136cacd03fcca1a9232113b77",
+   "bytes": 565801
+  },
+  {
+   "f": "2026-11-25",
+   "t": "eco",
+   "id": "revista-resumen-economico",
+   "n": "Revista Resumen Económico",
+   "p": "2026-03",
+   "a": "Junta de Planificación",
+   "u": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b073eaa86b64cd375b9c487_Revista-Resumen-Economico-2026-03.pdf",
+   "ruta": "estadisticas/revista-resumen-economico/revista-resumen-economico-2026-03.pdf",
+   "archivo": "Revista-Resumen-Economico-2026-03.pdf",
+   "sha256": "465eb701e606a73db998910424ca6c20df541f90e8698a99a23c123c3329840a",
+   "bytes": 3187890
+  }
+ ],
+ "proximos": [
+  {
+   "f": "2026-12-30",
+   "n": "Estadísticas mensuales de turismo",
+   "o": "Monthly Statistics Report",
+   "a": "Compañía de Turismo",
+   "p": "2026-10",
+   "id": "puerto-rico-tourism-company-monthly-statistics-report"
+  },
+  {
+   "f": "2026-12-30",
+   "n": "Registros hoteleros",
+   "o": "Informe del Origen de los Registros Hoteleros",
+   "a": "Compañía de Turismo",
+   "p": "2026-11",
+   "id": "informe-del-origen-de-los-registros-hoteleros"
+  },
+  {
+   "f": "2026-12-31",
+   "n": "Encuesta de la comunidad, cinco años",
+   "o": "Puerto Rico Community Survey 5 years estimates",
+   "a": "U.S. Census Bureau",
+   "p": "2021–2025",
+   "id": "encuesta-sobre-la-comunidad-puerto-rico-community-survey"
+  },
+  {
+   "f": "2026-12-31",
+   "n": "Estimado de población",
+   "o": "Puerto Rico Commonwealth population and demographic components of population change; Voting-age (18+) Population Estimates",
+   "a": "U.S. Census Bureau",
+   "p": null,
+   "id": "estimados-de-poblacion"
+  }
+ ],
+ "enmiendas": [
+  {
+   "m": "P. del S. 912",
+   "u": "https://sutra.oslpr.org/medidas/159625",
+   "e": "comision",
+   "ley": null
+  },
+  {
+   "m": "P. del S. 9",
+   "u": "https://sutra.oslpr.org/medidas/152398",
+   "e": "comision",
+   "ley": null
+  },
+  {
+   "m": "P. de la C. 1014",
+   "u": "https://sutra.oslpr.org/medidas/159624",
+   "e": "comision",
+   "ley": null
+  }
+ ]
+}

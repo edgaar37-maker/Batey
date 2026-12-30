@@ -69,9 +69,6 @@
 .ec-lnk:hover { text-decoration: underline; }
 .ec-lnk:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 3px; }
 .ec-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.ec-agh p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
-.ec-agh p b { font: 500 21px/1.2 var(--f-serif); color: var(--ink); }
-.ec-agh small { font-size: 12.5px; }
 .ec-bars, .ec-leg { list-style: none; margin: 0; padding: 0; }
 .ec-bars { display: flex; flex-direction: column; gap: 11px; margin-top: 8px; }
 .ec-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; font-size: 13.5px; }
@@ -107,6 +104,71 @@
 @media (max-width: 480px) { .ec-inds button { padding: 5px 0 5px 6px; } .ec-inds span { font-size: 11px; } .ec-inds b { font-size: 12.8px; } }
 @media (max-width: 410px) { .ec-inds button { padding-left: 5px; } .ec-inds b { font-size: 12px; } }
 @media (max-width: 380px) { .ec-inds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ec-inds button { padding-left: 8px; } .ec-inds b { font-size: 12.8px; } }
+/* Pestañas de Economía: las mismas de Gobierno (.gtabs) y el mismo diseño de «Lo más reciente» (.nov) */
+.ec .ec-tabs { margin-bottom: 0; }
+@media (max-width: 340px) { .ec .ec-tabs button { font-size: 13px; } }
+.ec .ec-nov { margin-top: 0; }
+.ec-nov .nov-e > .nov-it:hover { cursor: pointer; }
+div.nov-ue { cursor: default; } .ec-nov .nov-ue, .ec-nov .nov-ue * { min-width: 0; } .ec-nov .nov-ul > span { white-space: normal; }
+.ec-nt a { color: var(--link); } .nov-ue:not(button):hover .nov-ul b { color: var(--ink); }
+@media (max-width: 900px) { .ec-nov .nov-up { order: 0; } }
+.ec-sw { display: inline-flex; max-width: 100%; border: 1px solid var(--rule2); border-radius: 9px; overflow: hidden; margin-bottom: 4px; }
+.ec-sw button { all: unset; cursor: pointer; padding: 9px 14px; font: 500 13.5px/1.2 var(--f-sans); color: var(--ink2); text-align: center; -webkit-tap-highlight-color: transparent; }
+.ec-sw button + button { border-left: 1px solid var(--rule2); }
+.ec-sw [aria-pressed="true"] { background: color-mix(in srgb, var(--ec1) 14%, var(--paper)); color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px 0 var(--ec1); }
+.ec-sw button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.ec-ag .ec-sw { margin-top: 10px; }
+.ec-now small { font-size: 13px; color: var(--ink2); }
+.ep-t { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.ep-t b { font: 500 21px/1.2 var(--f-serif); color: var(--ink); }
+.ep-n { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink2); }
+.ec-bars li > span:first-child { line-height: 1.35; }
+/* Federales: renglones que se tocan y, al lado, sus diez años */
+.ep-f { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 34px; }
+.ep-f .ep-g { order: -1; }
+.ec .ep-l { gap: 3px; }
+.ep-l li { padding: 4px 8px; margin: 0 -8px; border-radius: 8px; }
+.ep-l .on { background: color-mix(in srgb, var(--ec3) 16%, var(--paper)); }
+.ep-l .on .nm { font-weight: 600; }
+.ec-plot .cg path { transition: opacity .12s; } .ec-plot .cg.on path { opacity: .72; }
+/* Presupuesto: mosaico de agencias */
+.ep-mz { position: relative; margin-top: 12px; }
+.ep-mz .mz { all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; position: absolute; cursor: pointer; overflow: hidden; padding: 7px 8px; border-radius: 4px; background: color-mix(in srgb, var(--ec1) 20%, var(--paper)); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.mz span { display: block; font: 500 13px/1.25 var(--f-sans); }
+.mz .ch { font-size: 11px; line-height: 1.15; }
+.mz b { display: block; margin-top: 1px; font: 500 17px/1.3 var(--f-serif); }
+.ep-mz .mz.ot { background: color-mix(in srgb, var(--ec5) 22%, var(--paper)); }
+.ep-mz .mz:hover { box-shadow: inset 0 0 0 1.5px var(--ec1); }
+.ep-mz .mz[aria-pressed="true"] { background: var(--ec1); color: var(--paper); }
+.ep-mz .mz.ot[aria-pressed="true"] { background: var(--ink2); }
+.ep-mz .mz:focus-visible { outline: 2px solid var(--link); outline-offset: -3px; box-shadow: inset 0 0 0 4px var(--paper); }
+.ep-d { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.ep-d h4 { margin: 0; font: 500 18px/1.3 var(--f-serif); color: var(--ink); letter-spacing: 0; text-transform: none; }
+.ep-d + .ec-bars { margin-top: 16px; }
+.ec .ep-gr { height: 34px; margin-top: 14px; }
+.ep-o { list-style: none; margin: 10px 0 0; padding: 0; }
+.ep-o li { display: grid; grid-template-columns: 12px minmax(0, 1fr) 62px 136px; gap: 8px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.ep-o i { width: 11px; height: 11px; border-radius: 3px; }
+.ep-o b { font: 500 21px/1 var(--f-serif); text-align: right; }
+.ep-o small { font-size: 13px; text-align: right; color: var(--ink2); white-space: nowrap; }
+/* Impuestos: tramos */
+.ep-c p { margin: 8px 0 2px; font: 400 18px/1.4 var(--f-serif); color: var(--ink); } .ep-c b { font-weight: 600; }
+#epIng { width: 100%; height: 34px; margin: 0; accent-color: var(--ec1); }
+.ep-tr { list-style: none; margin: 0; padding: 0; }
+.ep-tr li, .ep-th { display: grid; grid-template-columns: 116px minmax(0, 1fr) 36px 58px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+.ec .ep-th { border: 0; padding: 2px 0; font-size: 12px; }
+.ep-th b { font-weight: 400; }
+.ep-tr .on { color: var(--ink); }
+.ep-tr b, .ep-tr small, .ep-th b, .ep-th small { text-align: right; font-variant-numeric: tabular-nums; }
+.ep-tr small { font-size: 13px; } .ep-th small { font-size: 12px; }
+.tk { position: relative; height: 18px; }
+.tk i, .tk em { position: absolute; left: 0; top: 0; height: 18px; border-radius: 0 4px 4px 0; }
+.tk i { background: color-mix(in srgb, var(--ec1) 18%, var(--paper)); } .tk em { background: var(--ec1); }
+@media (min-width: 761px) {
+  .ep-f { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .ep-f .ep-g { order: 0; }
+  .ec-bars.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+}
+@media (max-width: 380px) { .ec-sw button { padding: 9px 9px; font-size: 13px; } .ep-o li { grid-template-columns: 12px minmax(0, 1fr) 54px; gap: 3px 6px; } .ep-o small { grid-column: 2 / 4; } .ep-o b { font-size: 18px; } .ep-tr li, .ep-th { grid-template-columns: 104px minmax(0, 1fr) 34px 52px; gap: 6px; } }
 /* Un documento de la Junta: toda la fila lo abre */
 .jf-doc { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 0; border-top: 1px solid var(--rule); }
 .jf-doc span { flex: 1; min-width: 0; }

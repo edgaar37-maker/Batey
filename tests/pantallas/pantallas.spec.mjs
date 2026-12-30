@@ -154,7 +154,7 @@ test.describe("Pestañas", () => {
     expect(await page.locator("input[name=metric]").evaluateAll((l) => l.map((x) => x.value))).toEqual(["pop", "medage", "medinc", "unemp", "lf", "gdp", "gnpRatio", "debt"]);
     await expect(page.locator("#metricSrc [data-fucita], #metricSrc button").first()).toBeVisible();
   });
-  test("Economía: cada cifra escoge su gráfica, presupuesto y decisiones de la Junta", async ({ page, errores }) => {
+  test("Economía: cada cifra escoge su gráfica, informes recientes y decisiones de la Junta", async ({ page, errores }) => {
     await abrir(page, "#economia");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
     await expect(page.locator("[data-ecind]")).toHaveCount(12);
@@ -189,15 +189,58 @@ test.describe("Pestañas", () => {
     await page.locator(".ec-tab summary").click();
     await expect(page.locator(".ec-tab tr").nth(1)).toContainText("2025");
     expect(await page.locator(".ec-tab td .srci").count()).toBe(await page.locator(".ec-tab tr").count() - 1);
-    await expect(page.locator(".ec-bars li")).toHaveCount(6);
-    await page.locator("[data-ecall]").click();
-    expect(await page.locator(".ec-bars li").count()).toBeGreaterThan(50);
+    // Informes recientes y próximos, como «Lo más reciente» de Gobierno
+    await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
+    await expect(page.locator(".ec-nov .nov-up .nov-ue").first()).toBeVisible();
+    await expect(page.locator(".ec-bars, #ecJ")).toHaveCount(0);
+    await page.locator('[data-ectab="jun"]').click();
+    await expect(page).toHaveURL(/#economia\/junta$/);
     await expect(page.locator("#ecJ .ec-seg")).toHaveCount(2);
     await page.locator("#ecJ [data-jfo]").click();
     await expect(page.locator("#jfsheet")).toBeVisible();
     await page.locator("#jfsheet button[data-jfx]").click();
     await expect(page.locator("#jfsheet")).toHaveCount(0);
-    await expect(page).toHaveURL(/#economia$/);
+    await expect(page).toHaveURL(/#economia\/junta$/);
+  });
+
+  test("Economía: Federales, Presupuesto e Impuestos, cada cifra con su documento", async ({ page, errores }) => {
+    const ninguna = () => page.locator("#economia .ec-sw button, #economia .mz, #economia .ep-tr li > *").evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1).length);
+    await abrir(page, "#economia/federales");
+    await expect(page.locator(".ep-l li")).toHaveCount(13);
+    await expect(page.locator(".ep-l li .srci")).toHaveCount(13);
+    await expect(page.locator("#epPlot .cg")).toHaveCount(10);
+    await page.locator('[data-epfi="fp_medicare"]').click();
+    await expect(page.locator(".ep-g h4")).toHaveText("Medicare, 2016 a 2025");
+    await page.locator('[data-epfd="gob"]').click();
+    await expect(page.locator(".ep-l li")).toHaveCount(15);
+    expect(await ninguna()).toBe(0);
+    // Presupuesto: el mosaico suma el total y cada recuadro dice de dónde sale su dinero
+    await page.locator('[data-ectab="pre"]').click();
+    await expect(page).toHaveURL(/#economia\/presupuesto$/);
+    const suma = await page.locator(".mz").evaluateAll((l) => l.reduce((a, b) => a + Number(b.getAttribute("aria-label").match(/\$([\d,]+(?:\.\d+)?) millones/)[1].replace(/,/g, "")), 0));
+    expect(Math.abs(suma - 33581)).toBeLessThan(10);
+    await page.locator('[data-eppa="educ"]').click();
+    await expect(page.locator("#epDet h4")).toHaveText("Departamento de Educación");
+    await expect(page.locator("#epDet .ec-leg li").first()).toBeVisible();
+    expect(await ninguna()).toBe(0);
+    await page.locator("[data-eptodo]").click();
+    expect(await page.locator(".ec-bars li").count()).toBeGreaterThan(50);
+    await page.locator('[data-epag="uso"]').click();
+    await expect(page.locator(".ec-bars li .srci")).toHaveCount(10);
+    await page.locator("[data-eptodo]").click();
+    await expect(page.locator(".ec-bars li .srci")).toHaveCount(20);
+    await page.locator('[data-epag="ori"]').click();
+    await expect(page.locator(".ep-o b")).toHaveText(["44.5%", "39.2%", "16.3%"]);
+    // Impuestos: el cálculo cuadra con la tabla oficial (41,500 → 3,430) y su dirección la abre directo
+    await page.locator('[data-ectab="imp"]').click();
+    await expect(page.locator(".ep-tr li")).toHaveCount(5);
+    await page.locator("#epIng").fill("41500");
+    await expect(page.locator("#epCalc")).toContainText("$3,430");
+    await expect(page.locator("#economia .ec-bars li .srci")).toHaveCount(9);
+    expect(await ninguna()).toBe(0);
+    await page.reload();
+    await expect(page.locator('[data-ectab="imp"]')).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".ep-tr li")).toHaveCount(5);
   });
 
   test("Junta de Supervisión Fiscal: recuadro en Estructura y su ficha", async ({ page, errores }) => {
@@ -235,7 +278,7 @@ test.describe("Pestañas", () => {
     await expect(f).toBeVisible();
     await f.locator("[data-jfe]").click();
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
-    await expect(page).toHaveURL(/#economia$/);
+    await expect(page).toHaveURL(/#economia\/junta$/);
     // El enlace directo la abre
     await page.goto("about:blank");
     await abrir(page, "#estructura/junta");
@@ -453,6 +496,59 @@ test.describe("Gobierno", () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   });
+
+  // Lo señalado (bajo el cursor o entre los dos dedos) se queda en su sitio desde el primer paso, al acercar y al
+  // alejar (pedido del dueño, 30 dic. 2026: al empezar, el mapa se centraba en vez de ir hacia donde se apuntaba)
+  for (const [nombre, hash, sel] of [["Resumen", "#gobierno", "#elec .emap"], ["Alcaldías", "#gobierno/alcaldias", "#gtfull .hxmap"]]) {
+    test(`Mapa de ${nombre}: el zoom va hacia donde se apunta`, async ({ page, errores, hasTouch }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await abrir(page, hash);
+      const mapa = page.locator(sel), cdp = hasTouch ? await page.context().newCDPSession(page) : null;
+      const listo = async () => {
+        await expect(mapa).toBeVisible();
+        await mapa.evaluate((e) => e.scrollIntoView({ block: "center" }));
+        await page.waitForFunction(() => !document.getAnimations().some((a) => a.transitionProperty === "padding-right"));
+      };
+      await listo();
+      const inicio = (await mapa.getAttribute("viewBox")).split(" ").map(Number);
+      const punto = (x, y) => mapa.evaluate((e, [x, y]) => { const m = e.getScreenCTM(), i = m.inverse(); return { x: i.a * x + i.e, y: i.d * y + i.f, k: m.a }; }, [x, y]);
+      for (const [fx, fy] of [[.2, .3], [.35, .6], [.5, .5], [.65, .8], [.85, .4]]) {
+        const r = await mapa.boundingBox(), x = Math.round(r.x + r.width * fx), y = Math.round(r.y + r.height * fy), p0 = await punto(x, y);
+        const igual = async (paso, mx = x, my = y) => {
+          const p = await punto(mx, my);
+          expect(Math.abs(p.x - p0.x) * p.k, `${fx},${fy} ${paso}: a lo ancho`).toBeLessThan(3);
+          expect(Math.abs(p.y - p0.y) * p.k, `${fx},${fy} ${paso}: a lo alto`).toBeLessThan(3);
+          return p.k / p0.k;
+        };
+        let z = 1;
+        if (hasTouch) {
+          const dedos = (d, mx = x, my = y) => [{ x: mx - d, y: my, id: 1 }, { x: mx + d, y: my, id: 2 }];
+          const toque = async (type, touchPoints) => {
+            await cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+            await page.evaluate(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)))); // el navegador lo entrega en el próximo cuadro
+          };
+          await toque("touchStart", dedos(20));
+          for (const d of [22, 25, 30, 40, 55, 70]) { await toque("touchMove", dedos(d)); z = await igual("acercar " + d); }
+          expect(z).toBeGreaterThan(3);
+          await toque("touchMove", dedos(70, x + 10, y + 8)); await igual("mover los dos dedos", x + 10, y + 8);
+          for (const d of [55, 40, 30, 25, 22]) { await toque("touchMove", dedos(d)); await igual("alejar " + d); }
+          await toque("touchMove", dedos(20));
+          await toque("touchEnd", []);
+        } else {
+          await page.mouse.move(x, y);
+          await page.keyboard.down("Control");
+          for (let k = 0; k < 16; k++) { await page.mouse.wheel(0, -20); z = await igual("acercar " + k); }
+          expect(z).toBeGreaterThan(4);
+          for (let k = 0; k < 15; k++) { await page.mouse.wheel(0, 20); if (k < 8) await igual("alejar " + k); }
+          for (let k = 0; k < 6 && nombre === "Resumen"; k++) await page.mouse.wheel(0, 20);
+          await page.keyboard.up("Control");
+        }
+        // de vuelta a toda la isla, en su lugar
+        if (nombre === "Resumen") await expect.poll(async () => (await mapa.getAttribute("viewBox")).split(" ").map(Number)).toEqual(inicio);
+        else { await page.goto("about:blank"); await abrir(page, hash); await listo(); } // este mapa no tiene botón de volver
+      }
+    });
+  }
 
   test("Mapa: con el ratón se arrastra con toda la isla a la vista, sin escoger nada", async ({ page, errores }, info) => {
     test.skip(info.project.name !== "escritorio", "solo con ratón");

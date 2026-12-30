@@ -361,6 +361,8 @@
   function VLIST() { var H = HX; if (!H) return null; if (H.kind === "senate" && D.senVotes && D.senVotes.term === ELEC.term) return D.senVotes.list; if (H.kind === "house" && D.houseBills && D.houseBills.term === ELEC.term) return D.houseBills.list; return null; }
   var VK = ["y", "n", "a", "x", "au", "u", "ab"];
   function vcode(v, name) { if (HX.kind === "senate") return v.v[name] || "x"; if (v.au && v.au.indexOf(name) >= 0) return "au"; return (v.nv && v.nv[name]) || "u"; }
+  // El voto mismo, también si la persona es autora (vcode, para el hemiciclo, da «au»)
+  function mvote(v, name) { return HX.kind === "senate" ? v.v[name] || "x" : (v.nv && v.nv[name]) || "u"; }
   function vDetail(i) { return HX.kind === "house" ? hbDetail(i) : vtDetail(i); }
   function byDate(L) { return L.map(function (v, i) { return { v: v, i: i }; }).sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : a.i - b.i; }); }
   // Abre una votación dentro de su propia caja, en la lista; el hemiciclo se colorea según el voto

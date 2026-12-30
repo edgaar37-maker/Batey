@@ -1440,3 +1440,35 @@ test.describe("El Batey: iniciativas de pueblo", () => {
     expect(llamadas[0][1]).toMatchObject({ p_id: 9, p_ok: true });
   });
 });
+
+// Con una persona escogida en el hemiciclo, cada medida dice con palabras y con color cómo votó (pedido del dueño, 30 dic. 2026).
+// La lista con rayas de la pestaña ya le quitó una vez el fondo de color.
+test.describe("Voto de la persona escogida en cada medida", () => {
+  for (const [camara, nombre] of [["senado", null], ["camara", "Roberto J. López Román"]]) {
+    test(camara, async ({ page, errores }) => {
+      await abrir(page, "#gobierno/" + camara);
+      const filas = page.locator("#gtfull .hxvl > li > button");
+      await expect(filas.first()).toBeVisible();
+      await expect(page.locator("#gtfull .mvl")).toHaveCount(0);
+      const quien = nombre || await page.evaluate(() => Object.keys(window.PR_DATA.senVotes.list[0].v).find((n) => window.PR_DATA.senVotes.list[0].v[n] === "n"));
+      const k = await page.evaluate((n) => [...document.querySelectorAll("#gtfull .hxall [data-hxk]")].find((b) => b.textContent.includes(n)).dataset.hxk, quien);
+      await page.locator(`#gtfull .hxsvg g.hxd[data-k="${k}"]`).click();
+      await expect(page.locator("#gtfull .mvwho")).toContainText(quien);
+      await expect(page.locator("#gtfull .mvl")).toHaveCount(await filas.count());
+      const votos = await filas.evaluateAll((bs, n) => bs.map((b) => {
+        const D = window.PR_DATA, i = +b.dataset.hxvote, cam = !!b.closest(".hbv");
+        return { v: cam ? D.houseBills.list[i].nv?.[n] : D.senVotes.list[i].v[n], dice: b.querySelector(".mvl b").textContent, fondo: getComputedStyle(b).backgroundColor };
+      }), quien);
+      const fondos = {};
+      for (const { v, dice, fondo } of votos) {
+        if (v === "y") expect(dice).toMatch(/Votó a favor|Voted yes/);
+        if (v === "n") expect(dice).toMatch(/Votó en contra|Voted no/);
+        expect(fondo).not.toBe("rgba(0, 0, 0, 0)");
+        fondos[v] = fondo;
+      }
+      if (fondos.y && fondos.n) expect(fondos.y).not.toBe(fondos.n);
+      // Quien presentó la medida: su voto y, al lado, que es su autor
+      if (nombre) await expect(page.locator("#gtfull .mvl", { hasText: /Autor\/a|Author/ })).toHaveText(/(Votó a favor|Voted yes).*(Autor\/a|Author)/);
+    });
+  }
+});

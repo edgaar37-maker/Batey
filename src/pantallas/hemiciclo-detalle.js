@@ -19,8 +19,18 @@
     var H = HX, rel = hxRel(), vis = H.el.querySelector(".hx-vis");
     Array.prototype.forEach.call(vis.querySelectorAll(".hxd"), function (g) { g.classList.toggle("sel", !!rel && !!rel.ks[+g.dataset.k]); g.classList.toggle("mate", !!rel && !!rel.mates && !!rel.mates[+g.dataset.k]); });
     var VLs = VLIST(), sm = H.sel && H.sel.t === "m" && VLs ? H.data.items[H.sel.k].m : null;
-    Array.prototype.forEach.call(H.el.querySelectorAll(".hxvl [data-hxvote]"), function (b) { var k = sm ? vcode(VLs[+b.dataset.hxvote], sm.name) : null; VK.forEach(function (q) { b.classList.toggle("mv" + q, k === q); }); });
-    var vh = H.el.querySelector(".hxvotes"); if (vh) vh.classList.toggle("for-m", !!sm);
+    // Voto de la persona escogida en cada medida: fondo, franja y etiqueta con palabras (nunca solo el color)
+    Array.prototype.forEach.call(H.el.querySelectorAll(".hxvl > li > [data-hxvote]"), function (b) {
+      var v = sm ? VLs[+b.dataset.hxvote] : null, k = v ? mvote(v, sm.name) : null, old = b.querySelector(".mvl");
+      if (old) old.remove();
+      VK.forEach(function (q) { b.classList.toggle("mv" + q, k === q); });
+      if (k) b.insertAdjacentHTML("afterbegin", '<span class="mvl"><b>' + (k === "y" ? "&#10003; " : k === "n" ? "&#10005; " : "") + esc(tt("mv_" + k)) + '</b>' + (v.au && v.au.indexOf(sm.name) >= 0 ? '<span>' + esc(tt("mvAu")) + '</span>' : '') + '</span>');
+    });
+    var vh = H.el.querySelector(".hxvotes"); if (vh) {
+      vh.classList.toggle("for-m", !!sm);
+      var who = vh.querySelector(".mvwho"); if (who) who.remove();
+      if (sm) vh.querySelector("h4").insertAdjacentHTML("afterend", '<p class="mvwho">' + esc(tt("mvWho", { name: sm.name })) + '</p>');
+    }
     Array.prototype.forEach.call(vis.querySelectorAll("path.hxm"), function (p) { p.classList.toggle("sel", !!rel && !!rel.munis[p.dataset.mu]); });
     var selKey = null; if (H.sel && H.sel.t === "d") selKey = String(H.sel.key); else if (H.sel && H.sel.t === "m") { var sm2 = H.data.items[H.sel.k].m; if (sm2 && sm2.seat === "d") selKey = String(H.kind === "senate" ? sm2.area : sm2.district); }
     Array.prototype.forEach.call(vis.querySelectorAll("[data-hxdk]"), function (b) { b.classList.toggle("sel", b.dataset.hxdk === selKey); });

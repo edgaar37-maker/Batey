@@ -66,7 +66,9 @@
     // El nombre del municipio, subrayado: abre su pantalla
     function link(n) { return '<a class="mu-lnk" href="#gobierno/municipios/' + slug(n) + '" data-mun="' + esc(n) + '" title="' + esc(tt("muOpen", { m: n })) + '">' + esc(n) + '</a>'; }
     // Presupuesto del municipio escogido, en el recuadro junto al mapa de la pestaña
-    function brief(n) { var x = of(n); return x ? '<div class="mc-sec"><h5>' + esc(tt("muBud")) + '</h5><p class="mu-br">' + usd(x["2026"].v) + I("2026", x["2026"]) + '</p></div>' : ''; }
+    // (se guarda hecho: si cambiara en cada llamada, el recuadro se volvería a dibujar bajo el dedo y se perdería el toque)
+    var BR = {};
+    function brief(n) { var x = of(n), k = lang + n; return x ? BR[k] || (BR[k] = '<div class="mc-sec"><h5>' + esc(tt("muBud")) + '</h5><p class="mu-br">' + usd(x["2026"].v) + I("2026", x["2026"]) + '</p></div>') : ''; }
     // ----- Pantalla -----
     function where(n) {
       var G = D.map, b = muBox(G.munis[idx(n)]), w = G.w / 2.2, h = G.h / 1.7;

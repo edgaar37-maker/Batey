@@ -968,10 +968,11 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
   // + el registro de órdenes ejecutivas del Departamento de Estado y el informe R40555 del CRS (29 dic. 2026)
   // + el Informe Económico al Gobernador 2013 (30 dic. 2026)
   // + el presupuesto por concepto y origen de la OGP y las instrucciones de la planilla 2025 de Hacienda (30 dic. 2026)
-  eq(r, { n: 6488, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
+  // + las nueve tablas municipales de la OGP (30 dic. 2026)
+  eq(r, { n: 6497, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  eq(c, { n: 63, mal: 0 }, "copias de documentos citados");
+  eq(c, { n: 72, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
   const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,

@@ -337,28 +337,70 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#gtfull .hx")).toBeVisible();
   });
 
-  test("Pestaña Alcaldías: mapa de los 78 municipios dentro de la pestaña", async ({ page, errores }) => {
-    await abrir(page, "#gobierno/alcaldias");
-    await expect(page.locator("#gtfull .hx .mybar")).toContainText("PPD");
+  test("Pestaña Municipios: el mapa de Resumen con los 78, la lista y los cambios de alcaldía", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/municipios");
+    const pane = page.locator(".gt-alc"), info = page.locator("#einfo");
+    // las cinco pestañas y la casita caben en una línea, también en un teléfono angosto
+    for (const w of [320, 360, 390]) {
+      const antes = page.viewportSize(); await page.setViewportSize({ width: w, height: 740 });
+      expect(await page.evaluate(() => { const t = document.querySelector(".gtabs"); return t.scrollWidth <= t.clientWidth && document.documentElement.scrollWidth <= innerWidth; }), String(w)).toBe(true);
+      await page.setViewportSize(antes);
+    }
+    await expect(pane.locator(".mybar")).toContainText("PPD");
     // Descripción corta y siempre a la vista, con su ⓘ al Código Municipal (pedido del dueño, 29 dic. 2026)
-    const rol = page.locator("#gtfull .hx .hxrole");
+    const rol = pane.locator(".mu-role");
     await expect(rol).toContainText("Legislatura Municipal, de hasta 16 miembros (17 en San Juan)");
-    expect((await rol.innerText()).trim().length).toBeLessThan(230);
     await expect(rol.locator('.srci[data-fuo="leyes-2025-texto"]')).toBeVisible();
-    // Los tamaños son máximos (Ley 97-2026), con San Juan y Culebra aparte
-    await expect(page.locator("#gtfull .msize > div")).toHaveCount(5);
-    await expect(page.locator("#gtfull .msize > div").first()).toContainText(/hasta 17 miembros.*San Juan/s);
-    await expect(page.locator("#gtfull .msize > div").last()).toContainText(/hasta 5 miembros.*Culebra/s);
-    await expect(page.locator("#gtfull .hxmap path.hxm")).toHaveCount(78);
-    await expect(page.locator("#gtfull .hxlab text").first()).toBeVisible();
-    // «Lista» junto al mapa: los 78 alcaldes con su buscador
-    await page.locator('#gtfull [data-hxview="list"]').click();
-    await expect(page.locator("#gtfull .hxv-list .hxall li")).toHaveCount(78);
-    await expect(page.locator("#gtfull .hxmap")).toBeHidden();
-    await page.locator('#gtfull [data-hxview="map"]').click();
-    // tocar un municipio muestra su alcalde
-    await page.locator('#gtfull path.hxm[data-mu="Ponce"]').click({ force: true });
-    await expect(page.locator("#gtfull #hxdet")).toContainText("Marlese Sifre");
+    // lo que quitó el dueño el 30 dic. 2026: cómo funciona, tamaño de las legislaturas y el botón de fuentes
+    await expect(pane.locator(".msize, .hxhow, .fu-see")).toHaveCount(0);
+    await expect(pane.locator(".emap path.m")).toHaveCount(78);
+    await expect(pane.locator(".mu-chg li")).toHaveCount(3);
+    // tocar un municipio lo escoge sin salir del mapa; su presupuesto sale en el recuadro
+    await pane.locator('path.m[aria-label^="Ponce"]').click({ force: true });
+    await expect(info).toContainText("Marlese Sifre");
+    await expect(info).toContainText("$107,872,424");
+    await expect(page).toHaveURL(/#gobierno\/municipios$/);
+    await page.locator('[data-muview="list"]').click();
+    await expect(pane.locator(".mu-list li")).toHaveCount(78);
+    await expect(pane.locator(".emap")).toBeHidden();
+    await page.fill("#muQ", "marlese");
+    await expect(pane.locator(".mu-list li:visible")).toHaveCount(1);
+  });
+
+  test("Pantalla de un municipio: se abre por su nombre y «Volver» deja el mapa como estaba", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const hash of ["#gobierno", "#gobierno/municipios"]) {
+      await abrir(page, hash);
+      await page.locator('#elec path.m[data-i]').and(page.locator('[aria-label^="Villalba"]')).click({ force: true });
+      const vb = await page.locator("#elec .emap").getAttribute("viewBox");
+      await page.locator("#einfo .mc-name a").click();
+      await expect(page).toHaveURL(/#gobierno\/municipios\/villalba$/);
+      await expect(page.locator("#muH")).toHaveText("Villalba");
+      await expect(page.locator(".mu-big")).toContainText("$11,987,821");
+      await page.locator('.mu-tabs [data-mugo="rep"]').click();
+      await expect(page.locator("#muPane")).toContainText("Danny Santiago Núñez");
+      await page.locator("[data-muback]").click();
+      await expect(page.locator("#einfo .mc-name")).toHaveText("Villalba");
+      expect(await page.locator("#elec .emap").getAttribute("viewBox")).toBe(vb);
+      expect(await page.evaluate(() => location.hash)).toBe(hash);
+      await page.goto("about:blank");
+    }
+  });
+
+  test("Presupuesto de un municipio: cada cifra abre su tabla de la OGP", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/municipios/ponce/presupuesto");
+    await expect(page.locator(".mu-yr > div")).toHaveCount(6);
+    // los sueldos salen de «Estimados de nómina»; los de «Ingresos y gastos» ($54,475,002) son una suma de ingresos
+    await expect(page.locator(".mu-bars").first()).toContainText("$40,029,856");
+    await expect(page.locator("#muPane")).not.toContainText("54,475,002");
+    const suma = (n) => page.locator(".mu-bars").nth(n).locator("b").evaluateAll((L) => L.reduce((a, b) => a + +b.firstChild.textContent.replace(/[^0-9]/g, ""), 0));
+    expect(await suma(0)).toBe(107872424);
+    expect(Math.abs(await suma(1) - 107872424)).toBeLessThan(5);
+    let pedido = "";
+    await page.route("**/citadas/ogp/**", (r) => { pedido = r.request().url(); return r.fulfill({ contentType: "application/pdf", headers: { "Access-Control-Allow-Origin": "*" }, path: "tests/pantallas/datos-fijos/documento.pdf" }); });
+    await page.locator(".mu-big .srci").click();
+    await expect(page.locator(".docv h3")).toContainText("presupuestos municipales aprobados, 2025–26");
+    expect(pedido).toContain("presupuestos-aprobados-25-26.pdf");
   });
 
   test("Otro cuatrienio", async ({ page, errores }) => {
@@ -499,7 +541,7 @@ test.describe("Gobierno", () => {
 
   // Lo señalado (bajo el cursor o entre los dos dedos) se queda en su sitio desde el primer paso, al acercar y al
   // alejar (pedido del dueño, 30 dic. 2026: al empezar, el mapa se centraba en vez de ir hacia donde se apuntaba)
-  for (const [nombre, hash, sel] of [["Resumen", "#gobierno", "#elec .emap"], ["Alcaldías", "#gobierno/alcaldias", "#gtfull .hxmap"]]) {
+  for (const [nombre, hash, sel] of [["Resumen", "#gobierno", "#elec .emap"], ["Municipios", "#gobierno/municipios", "#elec .emap"]]) {
     test(`Mapa de ${nombre}: el zoom va hacia donde se apunta`, async ({ page, errores, hasTouch }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await abrir(page, hash);

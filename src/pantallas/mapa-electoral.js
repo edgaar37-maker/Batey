@@ -187,6 +187,7 @@
     // En el teléfono (mapa arriba y recuadro debajo) el mapa deja ver el comienzo del recuadro de lo escogido.
     var cw = (svg && (svg.__cw || svg.clientWidth)) || 800, vh = window.innerHeight || 800, narrow = window.matchMedia && matchMedia("(max-width: 900px)").matches, maxH = narrow ? Math.max(200, vh - 330) : (svg && svg.__mh) || vh * .7, w = (b[2] - b[0]) * 1.2 + 12, h = (b[3] - b[1]) * 1.2 + 12;
     w = Math.max(w, G.w / 4);
+    if (ELEC.mode === "mun") h = Math.max(h, w * .62); // un solo municipio: que se vea también lo que tiene arriba y abajo
     var ar = Math.min(G.w / G.h, Math.max(w / h, cw / maxH));
     w = Math.max(w, h * ar); h = w / ar;
     if (w >= G.w) return full;
@@ -202,14 +203,14 @@
     Array.prototype.forEach.call(svg.querySelectorAll(".bd [data-x]"), function (g) { g.setAttribute("transform", "translate(" + g.dataset.x + " " + g.dataset.y + ") scale(" + sb.toFixed(4) + ")"); });
     svg.__vb = v;
     // los nombres se vuelven a acomodar solo cuando el aumento cambió lo suficiente; entre medio crecen con el mapa
-    if (z < labZ() ? svg.__lz : !svg.__lz || Math.abs(z / svg.__lz - 1) > .1) muLabels(svg);
+    if (z < labZ(svg) ? svg.__lz : !svg.__lz || Math.abs(z / svg.__lz - 1) > .1) muLabels(svg);
   }
   // ---------- nombres de los municipios ----------
   // Aparecen al acercar el mapa: cada nombre sale cuando cabe entero dentro de su municipio (en una o dos líneas) sin
   // tapar el círculo de un distrito, así que con toda la isla a la vista el mapa queda limpio.
-  // En la pestaña Municipios salen desde el principio, donde quepan.
+  // En la pestaña Municipios, en pantallas anchas, salen desde el principio donde quepan (en el teléfono solo cabía uno).
   var LABZ = 1.25;
-  function labZ() { return ELEC.mode === "mun" ? 0 : LABZ; }
+  function labZ(svg) { return ELEC.mode === "mun" && svg.clientWidth > 600 ? 0 : LABZ; }
   function muPts(mu) { if (!mu.__p) { var n = mu.d.match(/-?\d+(\.\d+)?/g).map(Number); mu.__p = []; for (var j = 0; j + 1 < n.length; j += 2) mu.__p.push([n[j], n[j + 1]]); } return mu.__p; }
   // tramo más ancho del municipio a la altura y
   function muChord(mu, y) {
@@ -237,7 +238,7 @@
   function muLabels(svg) {
     var g = svg.querySelector(".mlab"), G = D.map, v = svg.__vb; if (!g || !v) return;
     var z = G.w / v[2], out = "";
-    if (z < labZ()) { g.innerHTML = ""; svg.__lz = 0; return; }
+    if (z < labZ(svg)) { g.innerHTML = ""; svg.__lz = 0; return; }
     svg.__lz = z;
     var px = v[2] / (svg.clientWidth || 800), cx = muLabels.c || (muLabels.c = document.createElement("canvas").getContext("2d")), fam = getComputedStyle(g).fontFamily, sb = 1 / Math.sqrt(z);
     var circ = Array.prototype.map.call(svg.querySelectorAll(".bd [data-x]"), function (b) { return [+b.dataset.x, +b.dataset.y, +b.querySelector("circle").getAttribute("r") * sb + 2 * px]; });

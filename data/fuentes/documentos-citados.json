@@ -22,6 +22,15 @@
    "bytes": 1238047
   },
   {
+   "producto": "cita-xo86or",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/AAFAF/Puerto Rico Issuers/Puerto Rico Sales Tax Corporation (COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+   "archivo": "cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+   "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+   "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+   "bytes": 579542
+  },
+  {
    "producto": "cita-zwrz5i",
    "tipo": "citado",
    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Debt Management Policy and Reports/GPR-FY25-Debt-Affordability-Report.pdf",
@@ -220,6 +229,15 @@
    "bytes": 26230
   },
   {
+   "producto": "cita-k5yayu",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/DDEC/Incentivo- Leyes/Ley60-2019.pdf",
+   "archivo": "cita-k5yayu-ley60-2019.pdf",
+   "ruta": "citadas/ddec/cita-k5yayu-ley60-2019.pdf",
+   "sha256": "216c98d4b7a46d2ef1821ec96ddb1b8dc72f13ac838c43a20bbd3c9abc1a78da",
+   "bytes": 3140878
+  },
+  {
    "producto": "cita-1id1vfl",
    "tipo": "citado",
    "url": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE Situation Update_8_CLEAN.pdf",
@@ -256,6 +274,24 @@
    "bytes": 914940
   },
   {
+   "producto": "cita-bs9kfy",
+   "tipo": "citado",
+   "url": "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+   "archivo": "cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+   "ruta": "citadas/hac/cita-bs9kfy-distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf",
+   "sha256": "b789a0637fd4c89e7541c675fa6096eb75db073996ed5ef07edfcef5889b3071",
+   "bytes": 322980
+  },
+  {
+   "producto": "cita-i65djr",
+   "tipo": "citado",
+   "url": "https://hacienda.pr.gov/sites/default/files/inst_corporaciones_2025.pdf",
+   "archivo": "cita-i65djr-inst_corporaciones_2025.pdf",
+   "ruta": "citadas/hac/cita-i65djr-inst_corporaciones_2025.pdf",
+   "sha256": "3332d3d37616278155b6ed3d814fd39ce6afbf92e1ec9adb08f422e2e202b1e6",
+   "bytes": 469471
+  },
+  {
    "producto": "cita-2t30oy",
    "tipo": "citado",
    "url": "https://docs.pr.gov/files/JP-Junta de Planificacion/Programa de Planificación Económica y Social/Informe Economico Gobernadora/Informe-Economico-al-Gobernador-2013.pdf",
@@ -281,6 +317,15 @@
    "ruta": "citadas/nepr/cita-1qocyu2-20250107-in20250001-resolucion-y-orden.pdf",
    "sha256": "832d31385ba3270c0f0d65ba84caed4e2c8286527e3f82f17a9f6eb508c6c200",
    "bytes": 957518
+  },
+  {
+   "producto": "cita-7eq7r3",
+   "tipo": "citado",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/corporate-tax-statistics-2025_09806d11/6a915941-en.pdf",
+   "archivo": "cita-7eq7r3-6a915941-en.pdf",
+   "ruta": "citadas/ocde/cita-7eq7r3-6a915941-en.pdf",
+   "sha256": "5cfd666f64146ae9445d48ffc1477ce2be8979784327c31e2d4bfa3cbacf0500",
+   "bytes": 3228541
   },
   {
    "producto": "cita-11dya08",
@@ -326,6 +371,15 @@
    "ruta": "citadas/ogp/cita-1ijk8e7-fy27-fondo-general-por-agencia-ipf.pdf",
    "sha256": "93da6f0e49ed90d035c1fa8591ecb2601814240a7ca74b2b5c0f7901c6eaf338",
    "bytes": 121483
+  },
+  {
+   "producto": "cita-1jpn9c4",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Sabana-Agencias-Integrantes-Plan-Fiscal.xlsx",
+   "archivo": "cita-1jpn9c4-sabana-agencias-integrantes-plan-fiscal.xlsx",
+   "ruta": "citadas/ogp/cita-1jpn9c4-sabana-agencias-integrantes-plan-fiscal.xlsx",
+   "sha256": "f66ba04e044e4ae71deee73ff984ed0cbdbfe21ed2c306823d4be08189f3ad04",
+   "bytes": 742361
   },
   {
    "producto": "cita-1loabhq",

@@ -454,6 +454,59 @@ test.describe("Gobierno", () => {
     }
   });
 
+  // Lo señalado (bajo el cursor o entre los dos dedos) se queda en su sitio desde el primer paso, al acercar y al
+  // alejar (pedido del dueño, 30 dic. 2026: al empezar, el mapa se centraba en vez de ir hacia donde se apuntaba)
+  for (const [nombre, hash, sel] of [["Resumen", "#gobierno", "#elec .emap"], ["Alcaldías", "#gobierno/alcaldias", "#gtfull .hxmap"]]) {
+    test(`Mapa de ${nombre}: el zoom va hacia donde se apunta`, async ({ page, errores, hasTouch }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await abrir(page, hash);
+      const mapa = page.locator(sel), cdp = hasTouch ? await page.context().newCDPSession(page) : null;
+      const listo = async () => {
+        await expect(mapa).toBeVisible();
+        await mapa.evaluate((e) => e.scrollIntoView({ block: "center" }));
+        await page.waitForFunction(() => !document.getAnimations().some((a) => a.transitionProperty === "padding-right"));
+      };
+      await listo();
+      const inicio = (await mapa.getAttribute("viewBox")).split(" ").map(Number);
+      const punto = (x, y) => mapa.evaluate((e, [x, y]) => { const m = e.getScreenCTM(), i = m.inverse(); return { x: i.a * x + i.e, y: i.d * y + i.f, k: m.a }; }, [x, y]);
+      for (const [fx, fy] of [[.2, .3], [.35, .6], [.5, .5], [.65, .8], [.85, .4]]) {
+        const r = await mapa.boundingBox(), x = Math.round(r.x + r.width * fx), y = Math.round(r.y + r.height * fy), p0 = await punto(x, y);
+        const igual = async (paso, mx = x, my = y) => {
+          const p = await punto(mx, my);
+          expect(Math.abs(p.x - p0.x) * p.k, `${fx},${fy} ${paso}: a lo ancho`).toBeLessThan(3);
+          expect(Math.abs(p.y - p0.y) * p.k, `${fx},${fy} ${paso}: a lo alto`).toBeLessThan(3);
+          return p.k / p0.k;
+        };
+        let z = 1;
+        if (hasTouch) {
+          const dedos = (d, mx = x, my = y) => [{ x: mx - d, y: my, id: 1 }, { x: mx + d, y: my, id: 2 }];
+          const toque = async (type, touchPoints) => {
+            await cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+            await page.evaluate(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)))); // el navegador lo entrega en el próximo cuadro
+          };
+          await toque("touchStart", dedos(20));
+          for (const d of [22, 25, 30, 40, 55, 70]) { await toque("touchMove", dedos(d)); z = await igual("acercar " + d); }
+          expect(z).toBeGreaterThan(3);
+          await toque("touchMove", dedos(70, x + 10, y + 8)); await igual("mover los dos dedos", x + 10, y + 8);
+          for (const d of [55, 40, 30, 25, 22]) { await toque("touchMove", dedos(d)); await igual("alejar " + d); }
+          await toque("touchMove", dedos(20));
+          await toque("touchEnd", []);
+        } else {
+          await page.mouse.move(x, y);
+          await page.keyboard.down("Control");
+          for (let k = 0; k < 16; k++) { await page.mouse.wheel(0, -20); z = await igual("acercar " + k); }
+          expect(z).toBeGreaterThan(4);
+          for (let k = 0; k < 15; k++) { await page.mouse.wheel(0, 20); if (k < 8) await igual("alejar " + k); }
+          for (let k = 0; k < 6 && nombre === "Resumen"; k++) await page.mouse.wheel(0, 20);
+          await page.keyboard.up("Control");
+        }
+        // de vuelta a toda la isla, en su lugar
+        if (nombre === "Resumen") await expect.poll(async () => (await mapa.getAttribute("viewBox")).split(" ").map(Number)).toEqual(inicio);
+        else { await page.goto("about:blank"); await abrir(page, hash); await listo(); } // este mapa no tiene botón de volver
+      }
+    });
+  }
+
   test("Mapa: con el ratón se arrastra con toda la isla a la vista, sin escoger nada", async ({ page, errores }, info) => {
     test.skip(info.project.name !== "escritorio", "solo con ratón");
     await page.emulateMedia({ reducedMotion: "reduce" });

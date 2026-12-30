@@ -16,17 +16,23 @@ jobs:
       - name: Bajar
         run: |
           mkdir -p /tmp/d; cd /tmp/d
-          UA="Mozilla/5.0 (compatible; investigacion-civica)"
-          b() { curl -sL -m 200 --retry 2 -A "$UA" -o "$1" -w "%{http_code} %{size_download} $1\n" "$2" || echo "fallo $1"; }
-          b sabana.xlsx "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Sabana-Agencias-Integrantes-Plan-Fiscal.xlsx" &
-          b cert.pdf "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Certified-Budget-Resolution-and-Control-Language-June-29-2026.pdf" &
+          UA="Mozilla/5.0 (compatible; investigacion-civica)"; R2=$(grep -ho 'https://pub-[a-z0-9]*.r2.dev/' $GITHUB_WORKSPACE/scripts/economia_series.py | head -1)
+          b() { curl -sL -m 60 -A "$UA" -o "$1" -w "%{http_code} %{size_download} $1\n" "$2" || echo "fallo $1"; }
+          O=https://docs.pr.gov/files/OGP
+          b sabana.xlsx "$O/Aprobado-2026-2027/Sabana-Agencias-Integrantes-Plan-Fiscal.xlsx" &
+          b cert.pdf "$O/Aprobado-2026-2027/Certified-Budget-Resolution-and-Control-Language-June-29-2026.pdf" &
+          b costo.pdf "$O/Website_OGP/Comunicaciones/FINANCIAL-OVERSIGHT-AND-MANAGEMENT-BOARD-FOR-PR.pdf" &
           b ivu26.pdf "https://hacienda.pr.gov/sites/default/files/distribucion_de_recaudos_mensuales-_ivu-junio_2026.pdf" &
-          b cod.pdf "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/C%C3%B3digos/1-2011/1-2011.pdf" &
-          b mun.pdf "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/107-2020.pdf" &
-          b fam.pdf "https://bvirtualogp.pr.gov/ogp/Bvirtual/LeyesOrganicas/PDF/19-2014.pdf" &
+          b cofina.pdf "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf" &
+          J="${R2}jsf/biblioteca/"
+          b fs2018.pdf ${J}19hTjtBi2qJv_f7JsV8WQ_laKJ2WI1heq.pdf & b fs2019.pdf ${J}1vukDTFLoS1q2xvgU4VlJ5CE5BmpMtmiT.pdf & b fs2020.pdf ${J}1mpEVAYGbOjftHwDbM7fLF9yZkaSKlZQk.pdf &
+          b fs2021.pdf ${J}1KbHf8AJaWtjpiyA2DS0He5Gpv8H__el7.pdf & b fs2022.pdf ${J}1EQuvviLrcxlEMDSEcuQR5_yF48_wayT7.pdf & b fs2023.pdf ${J}1dBmlWTXFcAvI2uwe-3aLoMQGE7sG8IM7.pdf &
+          b fs2024.pdf ${J}1tqCH9FycSP3hOQ0-gG9wMUCgLmdGhREP.pdf & b ia2025a.pdf ${J}1Jsf9UG_AF8UtMpRYo3-Xo1ZSBf7aQk5b.pdf & b ia2025b.pdf ${J}1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf &
+          b ia2024.pdf ${J}1PSqdO3tsIvvdHTfOl0I8dc34CPoGTFsZ.pdf & b ia2017.pdf ${J}1ea8FdbwjvD21T__PIgheHLf_YqInKJRo.pdf &
           wait
           for f in *.pdf; do pdftotext -layout $f ${f%.pdf}.txt; echo "$f $(pdfinfo $f | grep Pages) $(wc -c < ${f%.pdf}.txt)"; done
       - name: Hoja de la OGP
+        if: always()
         run: |
           python3 - <<'P'
           import sys; sys.path.insert(0, "scripts")
@@ -35,16 +41,16 @@ jobs:
               print("HOJA", h, len(F))
               for r in F[:12000]: print("X|" + "|".join("" if c is None else str(c)[:70] for c in r))
           P
-      - name: IVU
+      - name: IVU y Junta
         if: always()
         run: |
-          cat /tmp/d/ivu26.txt
+          cat /tmp/d/ivu26.txt /tmp/d/costo.txt | sed 's/   */  /g'
           python3 - <<'P'
-          import re
-          for f in ("cod", "mun", "fam"):
-              P = open(f"/tmp/d/{f}.txt").read().split("\f")
-              for i, p in enumerate(P):
-                  if re.search(r"Fondo de (Administraci[oó]n|Desarrollo|Redenci[oó]n|Mejoras) Municipal|Sección 40[25]0\.0\d\.|Sección 4210\.0\d\.|Sección 4110|FAM", p) and i > 25: print(f"=== {f} pág. {i+1}\n" + re.sub(r"[ \t]+", " ", p))
+          import re, glob
+          for f in sorted(glob.glob("/tmp/d/fs*.txt") + glob.glob("/tmp/d/ia*.txt") + ["/tmp/d/cofina.txt"]):
+              for i, p in enumerate(open(f).read().split("\f")):
+                  q = r"Municipal Administration Fund|Fixed Income|5\.5%" if "cofina" in f else r"(?i)total expen|professional fees|title iii (costs|fees|professional)|operating expenses"
+                  if re.search(q, p): print(f"=== {f[7:]} pág. {i+1}\n" + re.sub(r"[ \t]{3,}", "  ", p)[:6000])
           P
       - name: Resolución certificada
         if: always()

@@ -26,7 +26,8 @@
     function kidsOf(id) { return N.filter(function (n) { return n.par === id; }); }
     function col(n) { var k = kidsOf(n.id); return '<div class="dcol">' + bx(n) + (k.length ? '<div class="kids">' + k.map(function (x) { return bx(x); }).join("") + '</div>' : '') + '</div>'; }
     function list(s) { return inSec(s).map(function (n) { return bx(n); }).join(""); }
-    var h = '<div class="ecard orgcard" id="orgchart"><div class="ig-head"><div><h3 class="ig-title">' + esc(tt("orgEyebrow")) + '</h3></div></div>';
+    // Sin título visible (pedido del dueño, 30 dic. 2026): el nombre queda solo para lectores de pantalla
+    var h = '<div class="ecard orgcard" id="orgchart"><h3 class="orgsr">' + esc(tt("orgEyebrow")) + '</h3>';
     if (ORG.bud || ORG.debt) h += '<p class="ohow">' + (ORG.bud ? esc(tt("orgBarNote")) : '') + (ORG.debt ? ' ' + esc(tt("orgDebOn")) : '') + '</p>';
     if (!ORG.view) { var hp = odFromHash(); ORG.view = "chart"; if (hp) OD.path = hp; }
     var ico = { list: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="5" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="4" cy="15" r="1.6"/><path d="M8 5h9M8 10h9M8 15h9"/></svg>',
@@ -96,6 +97,8 @@
       grp("corp", tt("orgLCorp"), top(function (n) { return n.sec === "corp"; }), false));
     s += br("leg", "c-leg", tt("orgLBrL"), grp("leg", tt("orgLLeg"), top(function (n) { return n.sec === "leg"; }), false));
     s += br("jud", "c-jud", tt("orgLBrJ"), grp("jud", tt("orgLJud"), top(function (n) { return n.sec === "jud"; }), false));
+    // La Junta de Supervisión Fiscal también en la Lista, aparte de las ramas como en el diagrama, con sus puestos (pedido del dueño, 30 dic. 2026)
+    if (typeof JFIC !== "undefined") s += br("junta", "c-jf", tt("jsfH"), '<div class="oljf">' + JFIC.seats() + '</div>');
     return s + '<p class="olnone note" hidden>' + esc(tt("orgNoMatch")) + '</p></div>';
   }
   function orgListFilter(q) {
@@ -115,7 +118,7 @@
       Array.prototype.forEach.call(rows, function (li) { var u = li.querySelector(":scope > .olkids"), t = li.querySelector(":scope > .olrow .oltg"); if (u) { var o = !!ORG.open[li.dataset.ol]; u.hidden = !o; t.setAttribute("aria-expanded", String(o)); } });
     }
     Array.prototype.forEach.call(L.querySelectorAll(".olbx"), function (bx) {
-      var vis = Array.prototype.some.call(bx.querySelectorAll(".olg2"), function (g) { return !g.hidden; }), o = q ? vis : !!ORG.open["b_" + bx.dataset.olb];
+      var gs = bx.querySelectorAll(".olg2"), vis = gs.length ? Array.prototype.some.call(gs, function (g) { return !g.hidden; }) : !q || fold(bx.textContent).indexOf(q) >= 0, o = q ? vis : !!ORG.open["b_" + bx.dataset.olb];
       bx.hidden = !vis; bx.querySelector(".olbb").hidden = !o; bx.querySelector(".olbr").setAttribute("aria-expanded", String(o));
     });
     olAllLabel();

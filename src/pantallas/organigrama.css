@@ -1,4 +1,7 @@
-.orgcard { gap: 14px; }
+.orgcard { gap: 14px; position: relative; }
+.orgsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+/* En la vista inicial del diagrama, los botones de vista van en la esquina y el árbol sube a su lado (pedido del dueño, 30 dic. 2026) */
+@media (min-width: 761px) { .orgcard:has(> .odrill .odtree) > .oviewrow { position: absolute; z-index: 1; } }
 .oviews { align-self: flex-start; }
 .oviews .oicon { display: inline-grid; place-items: center; padding: 7px 12px; color: var(--ink2); }
 .oviews .oicon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -105,6 +108,8 @@
 .olall { all: unset; cursor: pointer; font: 500 14px/1.2 var(--f-sans); color: var(--link); padding: 6px 2px; }
 .olall:hover { text-decoration: underline; } .olall:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px; }
 .olbx.c-gob, .fu-bx.c-gob, .fu-rb.c-gob, .fu-rp.c-gob { --olbg: #B7DDE8; --olbd: #3B7C8F; --olt: #E3F1F6; } .olbx.c-leg, .fu-bx.c-leg, .fu-rb.c-leg, .fu-rp.c-leg { --olbg: #E1AEAA; --olbd: #8E4A44; --olt: #F5E1DF; } .olbx.c-jud, .fu-bx.c-jud, .fu-rb.c-jud, .fu-rp.c-jud { --olbg: #D9B3FF; --olbd: #7444A8; --olt: #F0E3FF; }
+.olbx.c-jf { --olbg: #EBDDB0; --olbd: #8C7536; --olt: #F7F0DA; }
+.oljf { margin: 0 10px; color: #18212E; } .oljf .ec-fic { margin-top: 0; }
 .olbr { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 14px 16px; font: 500 22px/1.2 var(--f-serif); color: #18212E; background: var(--olbg); }
 .olbr i { margin-left: auto; width: 10px; height: 10px; border-right: 2px solid #18212E; border-bottom: 2px solid #18212E; transform: rotate(45deg); transition: transform .2s; flex: none; }
 .olbr[aria-expanded="true"] i { transform: rotate(-135deg); }
@@ -260,9 +265,9 @@
 html:has(#osheet) .sen, html:has(#jfsheet) .sen { z-index: 320; }
 html:has(#osheet) .sen-lb, html:has(#jfsheet) .sen-lb { z-index: 330; }
 /* La Junta de Supervisión Fiscal, aparte de las tres ramas (abre sus bases de datos en el repertorio) */
-.odfed { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 26px; padding: 20px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--jf); color: #18212E; transition: transform .15s, box-shadow .15s; }
-.odfed span { flex: 1; min-width: 0; font: 500 24px/1.2 var(--f-serif); }
-.odfed i { font-style: normal; font-size: 24px; }
+.odfed { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 26px; padding: 20px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--jf); color: #18212E; transition: transform .15s, box-shadow .15s; }
+.odfed span { flex: 1; min-width: 0; padding: 0 28px; text-align: center; font: 500 24px/1.2 var(--f-serif); }
+.odfed i { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 24px; }
 .odfed:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.18); }
 .odfed:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 @media (max-width: 760px) { .odfed { padding: 16px; } .odfed span { font-size: 21px; } }

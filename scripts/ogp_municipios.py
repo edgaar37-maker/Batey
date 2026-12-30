@@ -4,15 +4,20 @@
 Lee, con sus coordenadas (`pdftotext -bbox`), las tablas que la OGP publica con los 78 municipios:
   - Presupuestos Municipales Aprobados (Fondo General), años fiscales 2020-21 a 2025-26
   - Deuda Pública Municipal 2025-26
-  - Ingresos y Gastos 2025-26 (de dónde sale y en qué se usa, por tipo)
+  - Estimados de Nómina Municipal 2025-26 (salarios y beneficios marginales)
+  - Ingresos y Gastos 2025-26 (de dónde sale el dinero, asistencia social y mejoras capitales)
+La columna «Total Sueldos» de «Ingresos y Gastos» no se usa: en casi todos los municipios es la suma exacta de dos
+ingresos (patentes 81.01 + contribución sobre la propiedad 87.22), un error de la tabla, y «Otros Gastos Operacionales»
+sale de restarla. Los sueldos se toman de «Estimados de Nómina», que sí trae los salarios.
 Nunca adivina: cada tabla debe traer los 78 municipios una sola vez, su suma debe dar el total impreso y,
-en «Ingresos y Gastos», los ingresos y los gastos de cada municipio deben sumar su presupuesto. Lo que no
+en «Ingresos y Gastos», los ingresos de cada municipio deben sumar su presupuesto. Lo que no
 cuadra se escribe en «dudas» y no se publica en la página.
 
 Salida: data/fuentes/municipios-ogp.json
   docs.<id>: documento (URL oficial, ruta en R2, huella, páginas, total impreso)
   munis.<municipio>.<id>: {"v": cifra en dólares, "p": página, "box": [x, y, ancho, alto], "row": [...]}
      (box en centésimas de por ciento de la página, como en ogp-ubicaciones.json); «guion» = la tabla trae «-».
+  munis.<municipio>.nomina: {"p", "row", "c": {columna: [cifra, box]}}
   munis.<municipio>.iyg: {"p", "row", "c": {columna: [cifra, box]}}
 
 Uso: python3 scripts/ogp_municipios.py   (GitHub Actions: ogp-municipios.yml; la nube no alcanza docs.pr.gov)
@@ -34,12 +39,14 @@ DOCS = {
     "2025": "2024-2025/Presupuestos_Aprobados_24-25.pdf",
     "2026": "2025-2026/Presupuestos-Aprobados-25-26.pdf",
     "deuda": "2025-2026/Deuda_Publica_Municipal_25-26.pdf",
+    "nomina": "2025-2026/Estimados_Nomina_Municipal_25-26.pdf",
     "iyg": "2025-2026/Ingresos_y_Gastos_25-26.pdf",
 }
 # Columnas de «Ingresos y Gastos», en el orden en que van impresas (el código es el de la partida en la tabla)
 INGRESOS = ["8101", "8231", "8404", "8410", "8507", "8722", "8103", "8402", "otros"]
 GASTOS = ["sueldos", "beneficios", "asistencia", "capital", "operacion"]
 COLS = ["presupuesto"] + INGRESOS + GASTOS
+NOMINA = ["presupuesto", "sueldos", "beneficios", "nomina"]
 
 
 def cifra(t):
@@ -125,11 +132,11 @@ def main():
         rep = sorted({n for n in vistos if vistos.count(n) > 1})
         if falta or rep:
             dudas.append(f"{k}: faltan {falta}; repetidos {rep}")
-        suma = 0
+        suma = mal = 0
         for n, pi, f, nums in filas:
             pg, W, H = pags[pi], pags[pi]["W"], pags[pi]["H"]
             fila = caja(f["w"], W, H, 1)
-            if k != "iyg":
+            if k not in ("iyg", "nomina"):
                 if len(nums) != 1:
                     dudas.append(f"{k}: {n} trae {len(nums)} cifras: {[a[0][4] + '@' + str(round(a[0][0])) for a in nums]}"); continue
                 w, v = nums[0]
@@ -138,19 +145,29 @@ def main():
                 out["munis"][n][k] = x
                 suma += v
                 continue
-            if len(nums) != len(COLS):
-                dudas.append(f"iyg: {n} trae {len(nums)} cifras y no {len(COLS)}: {[a[0][4] for a in nums]}"); continue
-            v = {c: a[1] for c, a in zip(COLS, nums)}
-            si, sg = sum(v[c] for c in INGRESOS), sum(v[c] for c in GASTOS)
             p26 = (out["munis"][n].get("2026") or {}).get("v")
+            cols = NOMINA if k == "nomina" else COLS
+            # «Otros Gastos Operacionales» sale en blanco o negativa en algunos municipios; no se usa
+            if len(nums) != len(cols) and not (k == "iyg" and len(nums) == len(COLS) - 1):
+                dudas.append(f"{k}: {n} trae {len(nums)} cifras y no {len(cols)}: {[a[0][4] for a in nums]}"); continue
+            v = {c: a[1] for c, a in zip(cols, nums)}
             suma += v["presupuesto"]
-            if max(abs(si - v["presupuesto"]), abs(sg - v["presupuesto"])) > 5 or p26 is None or abs(p26 - v["presupuesto"]) > 5:
-                dudas.append(f"iyg: {n} no cuadra: presupuesto {v['presupuesto']}, ingresos {si}, gastos {sg}, aprobado {p26}"); continue
-            out["munis"][n]["iyg"] = {"p": pi + 1, "row": fila, "c": {c: [a[1], caja([a[0]], W, H)] for c, a in zip(COLS, nums)}}
+            parte = v["sueldos"] + v["beneficios"] if k == "nomina" else sum(v[c] for c in INGRESOS)
+            if abs(parte - (v["nomina"] if k == "nomina" else v["presupuesto"])) > 5 or p26 is None or abs(p26 - v["presupuesto"]) > 5:
+                dudas.append(f"{k}: {n} no cuadra: {v}, suma {parte}, aprobado {p26}"); continue
+            if k == "iyg":
+                nb = ((out["munis"][n].get("nomina") or {}).get("c") or {}).get("beneficios")
+                if not nb or abs(nb[0] - v["beneficios"]) > 5:
+                    dudas.append(f"iyg: {n}: beneficios {v['beneficios']} y en nómina {nb}")
+                if abs(v["sueldos"] - v["8101"] - v["8722"]) < 5: mal += 1
+            out["munis"][n][k] = {"p": pi + 1, "row": fila, "c": {c: [a[1], caja([a[0]], W, H)] for c, a in zip(cols, nums) if k == "nomina" or c not in ("sueldos", "operacion")}}
         imp = total[0][1] if total else None
         if imp is None or abs(imp - suma) > 40:
             dudas.append(f"{k}: la suma de los municipios da {suma} y el total impreso es {imp}")
         out["docs"][k] = {"url": url, "ruta": c["ruta"] if c else f"citadas/ogp/{idc}-{nombre}", "archivo": url.rsplit("/", 1)[-1], "sha256": sha, "bytes": len(b), "paginas": len(pags), "total": imp, "suma": suma}
+        if k == "iyg":
+            out["docs"][k]["sueldos_mal"] = mal
+            print(f"   sueldos = patentes + propiedad en {mal} municipios")
         out["dudas"] += dudas
         for d in dudas: print("   ⚠️", d)
     json.dump(out, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

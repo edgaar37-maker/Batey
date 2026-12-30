@@ -172,10 +172,9 @@
     function html() {
       var rs = rcsOf(), fr = rs.length && RFEM[rs[rs.length - 1].id];
       var gs = govsOf(), g = gs[gs.length - 1], r = rs[rs.length - 1], k = sub();
-      function last(n) { var w = String(n).split(/\s+/); return w.slice(-2).join(" "); }
       return '<div class="ej" role="region" aria-label="' + esc(tt("ejAria")) + '"><div class="ej-seg" role="tablist">' +
-        '<button type="button" role="tab" data-ejsub="gob" aria-selected="' + (k === "gob") + '"><span>' + esc(tt("ejGob")) + '</span>' + (g ? '<small>' + esc(last(person(g))) + '</small>' : '') + '</button>' +
-        '<button type="button" role="tab" data-ejsub="rc" aria-selected="' + (k === "rc") + '"><span>' + esc(tt(fr ? "ejRCF" : "ejRC")) + '</span>' + (r ? '<small>' + esc(last(r.name)) + '</small>' : '') + '</button></div>' +
+        '<button type="button" role="tab" data-ejsub="gob" aria-selected="' + (k === "gob") + '"><span>' + esc(tt("ejGob")) + '</span>' + (g ? '<small>' + esc(person(g)) + '</small>' : '') + '</button>' +
+        '<button type="button" role="tab" data-ejsub="rc" aria-selected="' + (k === "rc") + '"><span>' + esc(tt(fr ? "ejRCF" : "ejRC")) + '</span>' + (r ? '<small>' + esc(r.name) + '</small>' : '') + '</button></div>' +
         '<div id="ejBody" role="tabpanel">' + (k === "rc" ? rcHtml() : govHtml()) + '</div></div>';
     }
     function mount() { if (sub() === "rc") rcLoad(); else govLoad(); }

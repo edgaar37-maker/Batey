@@ -20,6 +20,9 @@ test.describe("Pestañas", () => {
     await expect(page).toHaveURL(/#gobierno\/ejecutivo$/);
     // Ejecutivo (aprobado por el dueño, 21 dic. 2026): dos pestañas, Gobernación y Comisionado residente
     await expect(page.locator('.ej [data-ejsub="gob"]')).toHaveAttribute("aria-selected", "true");
+    // Cada pestaña lleva el nombre completo, no solo los apellidos (pedido del dueño, 30 dic. 2026)
+    await expect(page.locator('.ej [data-ejsub="gob"] small')).toHaveText("Jenniffer González Colón");
+    await expect(page.locator('.ej [data-ejsub="rc"] small')).toHaveText(/^Pablo .*Hernández Rivera$/);
     await expect(page.locator(".ej-card .ej-nm")).toContainText("González Colón");
     await expect(page.locator(".ej-card .srci")).toBeVisible();
     await expect(page.locator(".ej-tiles a")).toHaveCount(4);

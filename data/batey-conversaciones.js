@@ -62,7 +62,7 @@
     ".bt-warn { font-size: 12.5px !important; color: var(--t-7A5A1F, #7A5A1F) !important; }",
     ".bt-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }",
     ".bt-chip { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--rule2); color: var(--muted); text-decoration: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
-    ".bt-chip.t2 { background: var(--c-E4EBF4, #E4EBF4); border-color: var(--c-9FB3CC, #9FB3CC); color: var(--link); }",
+    ".bt-chip.t2 { background: var(--c-E4EBF4, #E2EAEB); border-color: var(--c-9FB3CC, #9FB7BE); color: var(--link); }",
     ".bt-chip.t1 { background: var(--bg); color: var(--ink2); }",
     ".bt-chip.t0 { border-style: dashed; }",
     "a.bt-chip:hover { text-decoration: underline; }",
@@ -134,14 +134,14 @@
     ".bt-qbanner { display: flex; flex-direction: column; gap: 8px; background: var(--c-FFF8E1, #FFF8E1); border: 1px solid var(--c-E3CF7A, #E3CF7A); border-radius: 8px; padding: 10px 12px; }",
     ".bt-qbanner p { margin: 0 !important; font-size: 14px; }",
     ".bt-ws { display: flex; flex-direction: column; gap: 10px; }",
-    ".bt-lock { display: flex; gap: 8px; background: var(--c-EEF1F5, #EEF1F5); border: 1px solid var(--c-CFD7E3, #CFD7E3); border-radius: 8px; padding: 8px 10px; font-size: 13px !important; color: var(--ink2) !important; margin: 0 !important; }",
+    ".bt-lock { display: flex; gap: 8px; background: var(--c-EEF1F5, #EEF2F4); border: 1px solid var(--c-CFD7E3, #E2EAEB); border-radius: 8px; padding: 8px 10px; font-size: 13px !important; color: var(--ink2) !important; margin: 0 !important; }",
     ".bt-idea { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }",
     ".bt-idea h3 { margin: 0; font-size: 17.5px; font-weight: 600; font-family: var(--f-serif); letter-spacing: 0; text-transform: none; color: var(--ink); }",
     ".bt-idea .bt-im { font-size: 12px; color: var(--muted); }",
-    ".bt-notes { margin: 0 !important; font-family: var(--f-serif); font-size: 16px; line-height: 1.45; white-space: pre-wrap; background: var(--c-FFFDF3, #FFFDF3); border: 1px dashed var(--c-D8CFA8, #D8CFA8); border-radius: 6px; padding: 7px 9px; color: var(--ink2); }",
+    ".bt-notes { margin: 0 !important; font-family: var(--f-serif); font-size: 16px; line-height: 1.45; white-space: pre-wrap; background: var(--c-FFFDF3, #FFFDF3); border: 1px dashed var(--c-D8CFA8, #DBE6E4); border-radius: 6px; padding: 7px 9px; color: var(--ink2); }",
     ".bt-pa { display: flex; flex-direction: column; gap: 4px; }",
     ".bt-pa .bt-row select { font: inherit; font-size: 12.5px; padding: 4px 6px; border: 1px solid var(--rule2); border-radius: 6px; background: var(--card); color: var(--ink2); max-width: 55%; }",
-    ".bt-lk { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--c-9FB3CC, #9FB3CC); background: var(--c-E4EBF4, #E4EBF4); color: var(--link); text-decoration: none; cursor: pointer; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
+    ".bt-lk { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--c-9FB3CC, #9FB7BE); background: var(--c-E4EBF4, #E2EAEB); color: var(--link); text-decoration: none; cursor: pointer; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }",
     ".bt-lk:hover { text-decoration: underline; } .bt-lk:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }",
     ".bt-lk.ev { background: var(--bg); border-color: var(--rule2); color: var(--ink2); }",
     ".bt-lk .x { color: var(--t-9A2A1F, #9A2A1F); margin-left: 6px; }",
@@ -156,7 +156,7 @@
     ".bt-pick button { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; padding: 7px 10px; font-size: 13.5px; line-height: 1.35; }",
     ".bt-pick button:hover, .bt-pick button:focus-visible { background: var(--bg); }",
     ".bt-pick b { font-weight: 600; color: var(--ink); } .bt-pick span { color: var(--muted); }",
-    ".bt-picked { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; background: var(--c-E4EBF4, #E4EBF4); border-radius: 6px; padding: 6px 10px; }",
+    ".bt-picked { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; background: var(--c-E4EBF4, #E2EAEB); border-radius: 6px; padding: 6px 10px; }",
     ".bt-pe h2 { font-size: 24px; } .bt-pe small { color: var(--muted); } .bt-ck { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); cursor: pointer; } .bt-form .bt-ck input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }",
     ".bt-lbl { font-size: 12.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 4px; }",
     ".bt-sec { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -4px !important; }",
@@ -217,6 +217,10 @@
       lead: "Organiza: {a}", private: "No se muestra quién se apuntó, solo cuántas personas.", needsT: "Qué hace falta", take: "Yo lo llevo", taken: "Lo llevo", takeN: "{n} personas lo llevan", take1: "1 persona lo lleva", from: "Nació de una publicación", howGoes: "Cómo va", noUpd: "Aún no hay avances.", update: "Publicar un avance",
       edit: "Cambiar fecha o lugar", done: "Darla por lograda", cancelI: "Cancelar la iniciativa", iniGone: "Esta iniciativa no está disponible.",
       pub: "Publicar", pubUpd: "Publicar un avance", pubDone: "¡Lograda!", pubCancel: "Cancelar la iniciativa", pubPh: "Cuente qué está pasando", pubDoneH: "Cuente cómo quedó. Se cierra la lista de «Me apunto».", pubCancelH: "Explique por qué, para que se entere quien iba. No se puede deshacer.", where: "¿Dónde?", wholePR: "Todo el país",
+      phAdd: "Añadir fotos", phAddS: "Hasta {n}. Solo suyas, con permiso de quien sale y sin caras de menores.", phOnly: "Por ahora las fotos solo las ve el equipo de moderación.", phDel: "Quitar esta foto", phBad: "Esa foto no se pudo leer. Pruebe con otra.", phMax: "Hasta {n} fotos por publicación.", phAlt: "Foto de la publicación de {a}", phOpen: "Ver la foto en grande", phGone: "La foto no se pudo cargar.", phUp: "Subiendo fotos…", phLost: "Una foto no subió. Intente otra vez.", phN: "{n} fotos", close: "Cerrar",
+      checking: "Revisando…", revAuto: "En revisión. Por ahora solo usted la ve; saldrá cuando alguien del equipo la apruebe.", revC: "En revisión. Por ahora solo usted ve este comentario; saldrá cuando alguien del equipo lo apruebe.", autoNo: "El filtro automático no dejó salir esta publicación porque va contra las reglas de El Batey.",
+      autoRule: "Antes de salir, lo lee un filtro automático (OpenAI y Claude).", howAuto: "Todo lo nuevo pasa por un filtro automático, que envía el texto y las fotos a OpenAI y a Claude (Anthropic). Lo que está bien sale enseguida; lo dudoso espera a que lo mire una persona del equipo, y lo que va claramente contra las reglas no sale.",
+      autoOff: "Filtro automático apagado", autoOffS: "Lo nuevo sale sin que el filtro lo lea, y no se pueden subir fotos. Al encenderlo se comprueban las dos llaves con un texto de prueba.", autoOn: "Encender el filtro", autoOk: "El filtro está encendido.", autoFail: "No se encendió. {m}", why: "Motivo: {m}",
       ask: "Pedir gente para hacer algo", askS: "Añade fecha, lugar y el botón «Me apunto»", iT: "¿Qué van a hacer?", iTph: "Pintar la cancha del barrio", iOn: "Fecha", iAt: "Hora", iPl: "Lugar de encuentro", iPlph: "Un lugar público", iG: "¿Cuántas personas hacen falta?", iN: "¿Qué hace falta llevar? Una cosa por línea (opcional)", iNph: "Rodillos y brochas\nAgua y meriendas", addTie: "Añadir una ley, una orden o un evento",
       pubRules: "Hable de hechos y propuestas, no de personas. Sin insultos ni teléfonos, correos u otros datos personales. No promueva candidatos ni partidos.",
       errText: "Escriba algo para publicar.", errIT: "Diga qué van a hacer (entre 5 y 80 caracteres).", errOn: "La fecha ya pasó.", errAt: "Para poner la hora hace falta la fecha.", errGoal: "Escriba cuántas personas hacen falta, de 2 a 500.",
@@ -307,6 +311,10 @@
       lead: "Organizer: {a}", private: "Who joined is never shown, only how many.", needsT: "What's needed", take: "I'll bring it", taken: "Bringing it", takeN: "{n} people bringing it", take1: "1 person bringing it", from: "Started from a post", howGoes: "How it's going", noUpd: "No updates yet.", update: "Post an update",
       edit: "Change date or place", done: "Mark as achieved", cancelI: "Cancel the initiative", iniGone: "This initiative is not available.",
       pub: "Post", pubUpd: "Post an update", pubDone: "Achieved!", pubCancel: "Cancel the initiative", pubPh: "Tell us what's happening", pubDoneH: "Tell us how it turned out. The sign-up list closes.", pubCancelH: "Explain why, so those going find out. This cannot be undone.", where: "Where?", wholePR: "Island-wide",
+      phAdd: "Add photos", phAddS: "Up to {n}. Only your own, with permission from those shown and no children's faces.", phOnly: "For now only the moderation team can see photos.", phDel: "Remove this photo", phBad: "That photo could not be read. Try another one.", phMax: "Up to {n} photos per post.", phAlt: "Photo from {a}'s post", phOpen: "View the photo larger", phGone: "The photo could not be loaded.", phUp: "Uploading photos…", phLost: "A photo did not upload. Try again.", phN: "{n} photos", close: "Close",
+      checking: "Checking…", revAuto: "In review. Only you can see it for now; it will show once someone on the team approves it.", revC: "In review. Only you can see this comment for now; it will show once someone on the team approves it.", autoNo: "The automatic filter did not publish this post because it goes against El Batey's rules.",
+      autoRule: "An automatic filter (OpenAI and Claude) reads it before it shows.", howAuto: "Everything new goes through an automatic filter, which sends the text and photos to OpenAI and Claude (Anthropic). What is fine shows right away; what is doubtful waits for someone on the team, and what clearly breaks the rules does not show.",
+      autoOff: "Automatic filter is off", autoOffS: "New posts show without the filter reading them, and photos cannot be uploaded. Turning it on checks both keys with a sample text.", autoOn: "Turn the filter on", autoOk: "The filter is on.", autoFail: "It was not turned on. {m}", why: "Reason: {m}",
       ask: "Ask people to do something together", askS: "Adds a date, a place and the “I'm in” button", iT: "What will you do?", iTph: "Paint the neighborhood court", iOn: "Date", iAt: "Time", iPl: "Meeting place", iPlph: "A public place", iG: "How many people are needed?", iN: "What should people bring? One per line (optional)", iNph: "Rollers and brushes\nWater and snacks", addTie: "Add a law, an order or an event",
       pubRules: "Talk about facts and proposals, not people. No insults, phone numbers, emails or other personal data. Don't promote candidates or parties.",
       errText: "Write something to post.", errIT: "Say what you will do (5 to 80 characters).", errOn: "That date has passed.", errAt: "A time needs a date.", errGoal: "Write how many people are needed, from 2 to 500.",
@@ -396,6 +404,48 @@
   // Estado. Hay dos instancias: El Batey (MINE = false) y el perfil propio
   // («Mi perfil», dentro de El Batey; MINE = true), cada una con su estado y su nodo.
   // ------------------------------------------------------------------
+  // Filtro y fotos: lo comparten las dos instancias
+  var SET = null, FOTOS = 4, URLS = {};
+  function sbCall(path, body, type) {
+    var A = root.BateyAuth, C = root.BateySupabase && root.BateySupabase.config;
+    if (!C) return Promise.reject(new Error("sin configuración"));
+    return Promise.resolve(A && A.token ? A.token() : null).then(function (tk) {
+      var h = { apikey: C.key, "Content-Type": type || "application/json" }; if (type) h["cache-control"] = "max-age=3600"; if (tk) h.Authorization = "Bearer " + tk;
+      return root.fetch(C.url + path, { method: "POST", headers: h, body: type ? body : JSON.stringify(body) });
+    }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) throw new Error((j && (j.message || j.error)) || "HTTP " + r.status); return j; }); });
+  }
+  // Pasa por el filtro lo recién escrito: "visible", "pending" (espera por una persona) o "hidden"
+  function filtro(kind, id) { return sbCall("/functions/v1/filtro", { tipo: kind, id: id }).then(function (j) { return (j && j.estado) || "pending"; }, function () { return "pending"; }); }
+  // Enlaces temporales de las fotos (duran una hora)
+  function signPhotos(paths) {
+    var now = Date.now(), need = paths.filter(function (p, k) { return paths.indexOf(p) === k && !(URLS[p] && URLS[p].until > now); });
+    return (need.length ? sbCall("/storage/v1/object/sign/batey-fotos", { expiresIn: 3600, paths: need }) : Promise.resolve([])).then(function (r) {
+      (r || []).forEach(function (x) { if (x.signedURL) URLS[x.path] = { u: root.BateySupabase.config.url + "/storage/v1" + x.signedURL, until: now + 50 * 6e4 }; });
+    });
+  }
+  // Reduce la foto en el equipo de quien publica. Al redibujarla se pierde lo que lleva escondido (lugar, fecha, equipo)
+  function shrink(file) {
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onerror = function () { URL.revokeObjectURL(u); no(new Error(file.name)); };
+      im.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = doc.createElement("canvas"), x;
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        c.toBlob(function (b) { if (b) ok({ blob: b, url: URL.createObjectURL(b), w: c.width, h: c.height }); else no(new Error(file.name)); }, "image/jpeg", 0.82);
+      };
+      im.src = u;
+    });
+  }
+  function uuid() { var c = root.crypto; if (c.randomUUID) return c.randomUUID(); var b = c.getRandomValues(new Uint8Array(16)), h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join(""); return h.replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-"); }
+  // Las fotos de una publicación en grande
+  function openPhotos(paths, k, alt) {
+    var d = doc.createElement("dialog"); d.className = "bt-lb"; d.setAttribute("aria-label", alt);
+    d.innerHTML = '<div class="r">' + paths.map(function (p) { return '<img alt="' + esc(alt) + '" src="' + esc((URLS[p] || {}).u || "") + '">'; }).join("") + '</div><button type="button" aria-label="' + esc(t("close")) + '">×</button>';
+    doc.body.appendChild(d); d.addEventListener("close", function () { d.remove(); }); d.addEventListener("click", function () { d.close(); });
+    d.showModal(); var row = d.firstChild; row.scrollLeft = k * row.clientWidth;
+    d.addEventListener("keydown", function (e) { var m = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (m) row.scrollBy({ left: m * row.clientWidth }); });
+  }
   var MINE_HASH = "#batey/mi-perfil";
   function instance(MINE) {
   var el, S = {
@@ -449,6 +499,8 @@
   }
   // Publicaciones con su autor, su iniciativa y sus totales (vista batey_posts)
   function feedRows(q) { return rest("batey_posts?select=*" + q); }
+  function loadSet() { return rest("batey_settings?select=filter_on,photos_open").then(function (r) { SET = r[0] || {}; }, function () { SET = SET || {}; }); }
+  function canPhoto() { return !!(SET && SET.filter_on && (SET.photos_open || isMod())); }
   function rpc(f, b) { return rest("rpc/" + f, { method: "POST", body: b || {} }); }
   function loadPreviews(rows) {
     var ids = [];
@@ -485,15 +537,17 @@
   }
   // Las publicaciones se pintan completas (con su texto y sus leyes) tan pronto llegan; lo demás (pueblos, lo propio,
   // «Por revisar») se pide a la vez y se añade al llegar, sin hacerlas esperar.
-  var feedSeq = 0, feedP = null, feedAt = 0;
-  function late() { if (S.view === "feed" && !onMine()) render(); }
+  var feedSeq = 0, feedP = null, feedAt = 0, feedU = "";
+  function myId() { var u = me(); return u ? u.id : ""; }
+  function late() { if (started && S.view === "feed" && !onMine()) render(); } // sin abrir la pestaña no se pinta: así no se bajan fotos
   function loadQueue() {
     if (!isMod()) { S.queue = null; return Promise.resolve(); }
     return rpc("review_queue").then(function (q) { S.queue = q; }, function () {});
   }
   function loadFeed() {
     var my = ++feedSeq; S.pueblo = myTown();
-    var places = rpc("batey_places").then(function (p) { if (my === feedSeq) S.places = p; }, function () {}), own = loadOwn();
+    var places = rpc("batey_places").then(function (p) { if (my === feedSeq) S.places = p; }, function () {}), own = loadOwn(), set = loadSet();
+    feedU = myId();
     loadQueue().then(late);
     return (feedP = Promise.all([
       rpc("batey_feed", feedArgs(0)),
@@ -505,12 +559,13 @@
       feedAt = Date.now();
       S.feed = spread(r[0]); S.feedMore = r[0].length === PAGE; S.feedAt = r[0].length;
       S.mineFeed = r[1].slice(0, 3); S.mineMore = r[1].length > 3;
-      Promise.all([places, own]).then(function () { if (my === feedSeq) late(); });
+      Promise.all([places, own, set]).then(function () { if (my === feedSeq) late(); });
     }, function (e) { if (my !== feedSeq) return feedP; throw e; }));
   }
-  // Al entrar, al salir o cuando llega el perfil: la línea de tiempo solo se vuelve a pedir si cambia el pueblo
+  // Al entrar, al salir o cuando llega el perfil: la línea de tiempo solo se vuelve a pedir si cambia la
+  // persona (quien modera ve fotos que los demás aún no) o su pueblo
   function feedAuth() {
-    if (feedP && !S.error && S.pueblo === myTown()) return Promise.all([loadOwn(), loadQueue()]).then(late);
+    if (feedP && !S.error && feedU === myId() && S.pueblo === myTown()) return Promise.all([loadOwn(), loadQueue()]).then(late);
     return loadFeed().then(render, function () {});
   }
   function moreFeed() {
@@ -550,7 +605,7 @@
   function districtsOf(town) { var m = mapMunis().filter(function (x) { return x.n === town; })[0]; return (m && m.s) || []; }
   function townsOf(d) { return mapMunis().filter(function (m) { return (m.s || []).indexOf(d) >= 0; }).map(function (m) { return m.n; }); }
   var CMT_SEL = "comments?select=id,parent_id,author_id,body,source_url,source_tier,useful_count,status,created_at,profiles!comments_author_id_fkey(display_name)";
-  var QUOTE_SEL = ",quote_path,quote_page,quote_box,quote_text,qdoc:measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(id,code,law_number))";
+  var QUOTE_SEL = ",review,quote_path,quote_page,quote_box,quote_text,qdoc:measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(id,code,law_number))";
   // Mi taller: ideas y pasajes privados (las reglas de la base solo dejan ver los propios)
   var QDOC = "measure_documents(doc_type,title_es,title_en,event_on,storage_path,file_name,bytes,sources(url),measures(id,code,law_number))";
   function loadWorkshop() {
@@ -689,7 +744,7 @@
   var ICO = {
     heart: '<path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/>', talk: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>', send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
     hand: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.5-6 5.5-6s5.1 2 5.5 6M15.5 14.2c3.3-.6 5.6 1.3 6 5"/>',
-    cal: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>', pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', map: '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>'
+    cam: '<path d="M4 7.5h3.2L9 5h6l1.8 2.5H20v12H4z"/><circle cx="12" cy="13" r="3.6"/>', cal: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>', pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', map: '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>'
   };
   function ic(k) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + "</svg>"; }
   var COL = ["#A9442F", "#1F6FA3", "#3F7A4C", "#8A5A12", "#6A4C93", "#2B6E73"];
@@ -728,6 +783,22 @@
   }
   // El título de una orden empieza siempre igual («Orden ejecutiva de la gobernadora…, para …»): se muestra lo que hace
   function orderWhat(s) { s = String(s || ""); var m = /,?\s+(?:para|a los fines de|con el propósito de|a fin de)\s+/i.exec(s), w = m && m.index > 20 ? s.slice(m.index + m[0].length) : s; w = w.charAt(0).toUpperCase() + w.slice(1); return w.length > 170 ? w.slice(0, 168).replace(/\s+\S*$/, "") + "…" : w; }
+  function photosHtml(x, who) {
+    var P = x.photos || []; if (!P.length) return "";
+    var alt = t("phAlt", { a: who || t("title") }), many = P.length > 1, ra = Math.min(1.91, Math.max(0.8, P[0].w / P[0].h));
+    return '<div class="bt-ft' + (many ? " m" : "") + '" style="--ra:' + ra.toFixed(3) + '"' + (many ? ' role="group" aria-label="' + esc(t("phN", { n: P.length })) + '" tabindex="0"' : "") + ">" + P.map(function (f, k) {
+      return '<button type="button" data-act="foto" data-id="' + k + '" aria-label="' + esc(t("phOpen")) + '"><img data-ph="' + esc(f.path) + '" alt="' + esc(alt) + '" width="' + f.w + '" height="' + f.h + '" loading="lazy" decoding="async">' + (many ? "<span>" + (k + 1) + "/" + P.length + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
+  }
+  function hydratePhotos() {
+    var ims = [].slice.call(el.querySelectorAll("img[data-ph]")); if (!ims.length) return;
+    signPhotos(ims.map(function (i) { return i.dataset.ph; })).catch(function () {}).then(function () {
+      ims.forEach(function (i) {
+        var u = URLS[i.dataset.ph], bad = function () { var b = i.parentNode; if (b) { b.classList.add("bad"); b.disabled = true; b.textContent = t("phGone"); } };
+        if (!u) return bad(); i.onerror = bad; i.src = u.u;
+      });
+    });
+  }
   // Una publicación. o.full: abierta (texto entero, sin botón para abrirla); o.noini: ya se está dentro de su iniciativa
   function postHtml(x, o) {
     o = o || {};
@@ -741,7 +812,7 @@
     var txt = !body ? "" : o.full ? '<p class="bt-tx' + (big ? "" : " l") + '">' + esc(body) + "</p>" : '<button type="button" class="bt-tx c' + (big ? "" : " l") + '" data-act="topic" data-id="' + x.id + '">' + esc(body) + "</button>";
     var ini = i ? strip(i) : "";
     return '<article class="bt-p" data-post="' + x.id + '"><div class="bt-ph">' + avatar(name || t("title")) + "<div>" + (name ? authorBtn(uid, name) : "<b>" + esc(t("title")) + "</b>") + "<small>" + esc(x.municipality || t("wholePR")) + ', <time datetime="' + esc(x.created_at) + '">' + esc(ago(x.created_at)) + "</time></small></div>" +
-      (tag ? '<span class="bt-tag ' + tag[0] + '">' + esc(t(tag[1])) + "</span>" : "") + "</div>" + txt + links.map(tiedCard).join("") + ini +
+      (tag ? '<span class="bt-tag ' + tag[0] + '">' + esc(t(tag[1])) + "</span>" : "") + "</div>" + photosHtml(x, name) + txt + links.map(tiedCard).join("") + ini +
       (x.status !== "visible" ? "" : '<div class="bt-ac">' + (own && !x.law_of ? '<span aria-label="' + esc(t("like", { n: x.likes })) + '">' + ic("heart") + (x.likes ? nfmt(x.likes) : "") + "</span>"
         : '<button type="button"' + (S.likes[x.id] ? ' class="on"' : "") + ' data-act="like" data-id="' + x.id + '" aria-pressed="' + !!S.likes[x.id] + '" aria-label="' + esc(t("like", { n: x.likes })) + '">' + ic("heart") + (x.likes ? nfmt(x.likes) : "") + "</button>") +
       '<button type="button" data-act="' + (o.full ? "write" : "topic") + '" data-id="' + x.id + '" aria-label="' + esc(t("cmts", { n: Math.max(0, n) })) + '">' + ic("talk") + (n > 0 ? nfmt(n) : "") + "</button>" +
@@ -759,7 +830,7 @@
   function backBar() { return '<div class="bt-bar">' + LOGO() + '<button type="button" class="btn" data-act="back">← ' + esc(t("back")) + "</button></div>"; }
   function foot() {
     if (MINE) return "";
-    return '<footer class="bt-foot"><details><summary>' + esc(t("howTitle")) + "</summary><p>" + esc(t("how")) + '</p></details><button type="button" class="bt-link" data-act="log">' + esc(t("logBtn")) + "</button></footer>";
+    return '<footer class="bt-foot"><details><summary>' + esc(t("howTitle")) + "</summary><p>" + esc(t("how") + (SET && SET.filter_on ? " " + t("howAuto") : "")) + '</p></details><button type="button" class="bt-link" data-act="log">' + esc(t("logBtn")) + "</button></footer>";
   }
   function failBox() { return '<div class="bt-fail"><p>' + esc(S.error) + '</p><button type="button" class="btn" data-act="retry">' + esc(t("retry")) + "</button></div>"; }
   function loadingP() { return '<p class="bt-muted">' + esc(t("loading")) + "</p>"; }
@@ -803,7 +874,7 @@
   function viewFeed() {
     if (S.fTab === "mine") return head() + '<div class="bt-bar"><button type="button" class="btn" data-act="feed">← ' + esc(t("back")) + "</button></div>"; // debajo va el nodo del perfil propio (#miPerfil)
     var top = head() + townStrip() + sayBar(isTown(S.pl) ? t("sayIn", { p: S.pl }) : t("say")) +
-      (S.queue && S.queue.length ? '<button type="button" class="btn bt-big" data-act="queue">' + esc(t("queue")) + " · " + nfmt(S.queue.length) + "</button>" : "");
+      (S.queue && (S.queue.length || (SET && SET.filter_on === false)) ? '<button type="button" class="btn bt-big" data-act="queue">' + esc(S.queue.length ? t("queue") + " · " + nfmt(S.queue.length) : t("autoOff")) + "</button>" : "");
     if (S.error) return top + failBox();
     if (S.loading && !S.feed.length && !S.mineFeed.length) return top + loadingP();
     var more = S.feedMore ? '<button type="button" class="btn bt-more bt-big" data-act="more">' + esc(t("moreB")) + "</button>" : "";
@@ -853,11 +924,12 @@
   }
   function viewQueue() {
     var q = S.queue;
-    return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("queueT")) + '</h2><p class="bt-lede">' + esc(t("queueL")) + "</p></header>" + (S.error ? failBox() : !q ? loadingP() : !q.length ? '<p class="bt-muted">' + esc(t("queue0")) + "</p>" :
+    return backBar() + '<header class="bt-head"><h2 id="bateyT">' + esc(t("queueT")) + '</h2><p class="bt-lede">' + esc(t("queueL")) + "</p></header>" + (S.notice ? '<p class="bt-ok2" role="status">' + esc(S.notice) + "</p>" : "") +
+      (SET && SET.filter_on === false ? '<div class="bt-van bt-off"><strong>' + esc(t("autoOff")) + "</strong><small>" + esc(t("autoOffS")) + '</small><button type="button" class="btn primary" data-act="autoon">' + esc(t("autoOn")) + '</button><p class="bt-err" role="alert" hidden></p></div>' : "") + (S.error ? failBox() : !q ? loadingP() : !q.length ? '<p class="bt-muted">' + esc(t("queue0")) + "</p>" :
       '<div class="bt-fd">' + q.map(function (x, k) {
         var key = x.kind + x.id;
-        return '<article class="bt-p"><div class="bt-ph">' + avatar(x.author) + "<div><b>" + esc(x.author || "—") + "</b><small>" + esc([x.town, ago(x.at)].filter(Boolean).join(", ")) + '</small></div><span class="bt-tag w">' + esc(x.pending ? t("qPend") : t("qRep", { n: x.reports.length })) + "</span></div>" +
-          '<p class="bt-tx l">' + esc([x.initiative, x.text].filter(Boolean).join("\n")) + "</p>" + (x.reports.length ? '<ul class="bt-rl">' + x.reports.map(function (r) { return "<li>" + esc(t("r_" + r.reason) + (r.note ? ": " + r.note : "")) + "</li>"; }).join("") + "</ul>" : "") +
+        return '<article class="bt-p"><div class="bt-ph">' + avatar(x.author) + "<div><b>" + esc(x.author || "—") + "</b><small>" + esc([x.town, ago(x.at)].filter(Boolean).join(", ")) + '</small></div><span class="bt-tag w">' + esc(x.pending ? t("qPend") : t("qRep", { n: x.reports.length })) + "</span></div>" + photosHtml(x, x.author) +
+          '<p class="bt-tx l">' + esc([x.initiative, x.text].filter(Boolean).join("\n")) + "</p>" + (x.why ? '<p class="bt-why">' + esc(t("why", { m: x.why })) + "</p>" : "") + (x.reports.length ? '<ul class="bt-rl">' + x.reports.map(function (r) { return "<li>" + esc(t("r_" + r.reason) + (r.note ? ": " + r.note : "")) + "</li>"; }).join("") + "</ul>" : "") +
           '<div class="bt-qa">' + (x.mine ? '<p class="bt-note">' + esc(t("qOwn")) + "</p>" : S.modFor === key ? reasonForm("qhide", k) : '<div class="bt-row"><button type="button" class="btn primary" data-act="qok" data-id="' + k + '">' + esc(t(x.pending ? "approve" : "keep")) + '</button><button type="button" class="btn bt-big" data-act="qno" data-id="' + k + '">' + esc(t("hideIt")) + '</button><button type="button" class="bt-link" data-act="topic" data-id="' + x.topic_id + '">' + esc(t("openIt")) + "</button></div>") + "</div></article>";
       }).join("") + "</div>");
   }
@@ -908,19 +980,40 @@
       '<label class="bt-lbl">' + esc(t("evUrl")) + '<input name="evUrl" type="url" inputmode="url" maxlength="500" placeholder="https://…" value="' + esc(d.evUrl || "") + '"></label>';
     return r;
   }
+  function photoField(d) {
+    if (!canPhoto()) return "";
+    var P = d.photos || [];
+    return '<div class="bt-pf">' + (P.length ? '<div class="g">' + P.map(function (f, k) { return '<span><img src="' + f.url + '" alt=""><button type="button" data-act="phdel" data-id="' + k + '" aria-label="' + esc(t("phDel")) + '">×</button></span>'; }).join("") + "</div>" : "") +
+      (P.length < FOTOS ? '<label class="btn bt-big">' + ic("cam") + esc(t("phAdd")) + '<input id="btFotos" class="sr" type="file" accept="image/*" multiple></label>' : "") +
+      "<small>" + esc(t("phAddS", { n: FOTOS }) + (SET.photos_open ? "" : " " + t("phOnly"))) + "</small></div>";
+  }
+  function addPhotos(files) {
+    var d = S.draft, P = d.photos = d.photos || [], list = [].slice.call(files), max = FOTOS - P.length;
+    if (list.length > max) toast(t("phMax", { n: FOTOS }));
+    // De una en una: varias fotos grandes a la vez llenan la memoria de un teléfono
+    return list.slice(0, max).reduce(function (p, f) { return p.then(function () { return shrink(f).then(function (x) { P.push(x); }, function () { toast(t("phBad")); }); }); }, Promise.resolve()).then(function () { if (S.draft === d) render(); });
+  }
+  // Sube las fotos a la carpeta propia. Una que ya subió no se repite si se intenta otra vez
+  function upload(P) {
+    var uid = me().id;
+    return Promise.all(P.map(function (f) {
+      if (f.path) return null; var path = uid + "/" + uuid() + ".jpg";
+      return sbCall("/storage/v1/object/batey-fotos/" + path, f.blob, "image/jpeg").then(function () { f.path = path; }, function () { throw new Error(t("phLost")); });
+    })).then(function () { return P.map(function (f) { return { path: f.path, w: f.w, h: f.h }; }); });
+  }
   function viewNew() {
     var d = S.draft, i = d && d.ini, ttl = t(!d ? "pub" : d.close === "done" ? "pubDone" : d.close ? "pubCancel" : i ? "pubUpd" : "pub");
     var hd = backBar() + '<header class="bt-head">' + (i ? '<p class="eyebrow">' + esc(i.title) + "</p>" : "") + '<h2 id="bateyT">' + esc(ttl) + "</h2></header>";
     if (!me()) return hd + signInBox();
     return hd + '<form class="bt-form pub" data-form="topic" novalidate>' + (d.close ? '<p class="bt-note">' + esc(t(d.close === "done" ? "pubDoneH" : "pubCancelH")) + "</p>" : "") +
-      '<label class="sr" for="pbText">' + esc(t("pubPh")) + '</label><textarea id="pbText" name="text" rows="5" maxlength="2000" placeholder="' + esc(t("pubPh")) + '">' + esc(d.text || "") + "</textarea>" +
+      '<label class="sr" for="pbText">' + esc(t("pubPh")) + '</label><textarea id="pbText" name="text" rows="5" maxlength="2000" placeholder="' + esc(t("pubPh")) + '">' + esc(d.text || "") + "</textarea>" + photoField(d) +
       (i ? "" : '<label class="bt-lbl">' + esc(t("where")) + '<select name="muni"><option value="">' + esc(t("wholePR")) + "</option>" + munis().map(function (m) { return "<option" + (m === d.muni ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select></label>" +
         '<button type="button" class="bt-sw" data-act="ask" aria-pressed="' + !!d.ask + '"><span><b>' + esc(t("ask")) + "</b><small>" + esc(t("askS")) + "</small></span><i></i></button>" +
         (d.ask ? '<label class="bt-lbl">' + esc(t("iT")) + '<input name="iTitle" maxlength="80" placeholder="' + esc(t("iTph")) + '" value="' + esc(d.iTitle || "") + '"></label>' + iniFields(d) +
           '<label class="bt-lbl">' + esc(t("iN")) + '<textarea name="iNeeds" rows="2" maxlength="600" placeholder="' + esc(t("iNph")) + '">' + esc(d.iNeeds || "") + "</textarea></label>" : "") +
         (d.tieOpen ? "<fieldset><legend>" + esc(t("tTie")) + "</legend>" + tieFields(d) + "</fieldset>" : '<button type="button" class="bt-link" data-act="addtie">+ ' + esc(t("addTie")) + "</button>")) +
       (S.quote ? "<fieldset><legend>" + esc(t("qFirst")) + '</legend><label class="sr" for="btBody">' + esc(t("qFirst")) + '</label><textarea id="btBody" name="body" rows="3" maxlength="2000" placeholder="' + esc(t("qWrite")) + '">' + esc(d.body || "") + "</textarea>" + quoteAttached() + "</fieldset>" : "") +
-      '<p class="bt-err" role="alert" hidden></p><button class="btn primary" type="submit">' + esc(t(d.close === "cancel" ? "cancelI" : "pub")) + '</button><p class="bt-rules">' + esc(t("pubRules")) + "</p></form>";
+      '<p class="bt-err" role="alert" hidden></p><button class="btn primary" type="submit">' + esc(t(d.close === "cancel" ? "cancelI" : "pub")) + '</button><p class="bt-rules">' + esc(t("pubRules") + (SET && SET.filter_on ? " " + t("autoRule") : "")) + "</p></form>";
   }
 
   function tierChip(c, q, k) {
@@ -993,7 +1086,7 @@
     var extra = S.reportFor === c.id ? reasonForm("report", c.id) : S.modFor === c.id ? reasonForm("mod", c.id) : S.sent === c.id ? '<p class="bt-ok">' + esc(t("reported")) + "</p>" : delConfirm("c", c.id);
     return '<article class="bt-c' + (op ? " op" : "") + (c.status === "hidden" ? " hid" : "") + '">' + (op ? '<p class="bt-oplbl">' + esc(t("op")) + "</p>" : "") +
       "<header>" + authorBtn(c.profiles ? c.author_id : null, name) + '<time datetime="' + esc(c.created_at) + '">' + esc(fmtDate(c.created_at)) + "</time></header>" +
-      (c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
+      (c.review ? '<p class="bt-wt">' + esc(t("revC")) + "</p>" : c.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       '<p class="bt-body">' + esc(c.body).replace(/\n/g, "<br>") + "</p>" +
       (cq ? quoteHtml(cq, false) : "") +
       '<div class="bt-meta"><span class="bt-chips">' + tierChip(c, cq, ck) + "</span>" + '<span class="bt-acts">' + acts.join("") + "</span></div>" + extra + "</article>";
@@ -1056,7 +1149,7 @@
     var op1 = P.op && !tp.body ? 1 : 0, legacy = op1 && !tp.law_of, fl = fullLawTitle(tp);
     return backBar() + '<h2 id="bateyT" class="sr">' + esc(gone ? t("topicGone") : cardTitle(tp, tp.links)) + "</h2>" +
       (S.notice ? '<p class="bt-ok2" role="status">' + esc(S.notice) + "</p>" : "") +
-      (tp.review ? '<p class="bt-wt">' + esc(t("revNote")) + "</p>" : tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
+      (tp.review ? '<p class="bt-wt">' + esc(t(SET && SET.filter_on ? "revAuto" : "revNote")) + "</p>" : S.autoNo === tp.id ? '<p class="bt-warn">' + esc(t("autoNo")) + "</p>" : tp.status === "hidden" ? '<p class="bt-warn">' + esc(t("hiddenMine")) + "</p>" : "") +
       (gone ? '<header class="bt-head"><h2 class="bt-gone">' + esc(t("topicGone")) + '</h2><p class="bt-lede">' + esc(t("topicGoneP")) + "</p></header>" + (links ? '<div class="bt-links">' + links + "</div>" : "") : '<div class="bt-fd">' + postHtml(tp, { full: 1 }) + "</div>" + fl) + own + tie + rep +
       (mod && links && !gone ? '<div class="bt-links">' + links + "</div>" : "") +
       (P.op && (legacy || (P.op.quote_path && P.op.quote_box)) ? commentHtml(P.op, false, true) : "") +
@@ -1222,7 +1315,7 @@
     el.innerHTML = MINE ? (me() ? viewProfile() : (auth() ? '<div class="bt-signin"><p>' + esc(t("mineOut")) + '</p><button type="button" class="btn primary" data-act="signin">' + esc(t("signInBtn")) + "</button></div>" : '<p class="bt-note">' + esc(t("noAuth")) + "</p>"))
       : V[S.view] ? V[S.view]() : viewFeed();
     if (lx && (lug = el.querySelector(".bt-lug"))) lug.scrollLeft = lx;
-    hydrateQuotes();
+    hydrateQuotes(); hydratePhotos();
     syncHash();
     if (!MINE) { var mn = doc.getElementById("miPerfil"); if (mn) { mn.hidden = !onMine(); if (!mn.hidden) mine.start(); } }
     if (keep && el.querySelector("#btBody")) { el.querySelector("#btBody").value = keep[0]; if (el.querySelector("#btSrc")) el.querySelector("#btSrc").value = keep[1] || ""; }
@@ -1280,6 +1373,7 @@
     S.draft = Object.assign({ mode: "new", text: "", muni: law || order || S.pl === "pr" ? "" : isTown(S.pl) ? S.pl : S.pueblo, ask: false, tieOpen: !!(law || order),
       tie: law ? "law" : order ? "order" : "none", law: law || null, lawq: "",
       order: order ? { id: order.id, number: order.number, signed_on: order.signed } : null, orderq: "" }, pre || {});
+    if (!SET) loadSet().then(function () { if (S.view === "new") render(); });
     return go("new", null);
   }
   function openIni(id) { S.ini = null; S.iniId = id; return go("ini", loadIni(id)); }
@@ -1312,6 +1406,10 @@
     if (!(g >= 2 && g <= 500) || g % 1) return { err: t("errGoal") };
     return { on: on || null, at: at || null, place: f.iPlace.value.trim() || null, goal: g };
   }
+  // Un comentario nuevo: si espera por el filtro, se pasa enseguida
+  function addComment(row) {
+    return rest("comments?select=id,status", { method: "POST", body: row, prefer: "return=representation" }).then(function (r) { var c = r && r[0]; return c && c.status === "hidden" ? filtro("comment", c.id) : null; });
+  }
   function submitTopic(f) {
     syncDraft();
     var d = S.draft, text = f.text.value.trim(), body = {}, ini = null, tie = {};
@@ -1325,16 +1423,23 @@
     var Q = S.quote, qb = f.body ? f.body.value.trim() : "";
     if (Q && qb.length < QMIN) return showErr(f, t("errQShort", { n: QMIN }));
     var btn = f.querySelector("[type=submit]"), lbl = btn.textContent; btn.disabled = true; btn.textContent = t("sending");
-    (d.close ? rpc("close_initiative", { p_id: d.ini.id, p_done: d.close === "done", p_body: text })
-      : rpc("create_post", { p_body: text || null, p_municipality: d.ini ? null : f.muni.value || null, p_initiative: d.ini ? d.ini.id : null, p_new: ini,
-        p_measure_id: tie.measure || null, p_order_id: tie.order || null, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null }))
+    var P = d.photos || [], call = d.close ? { p_id: d.ini.id, p_done: d.close === "done", p_body: text }
+      : { p_body: text || null, p_municipality: d.ini ? null : f.muni.value || null, p_initiative: d.ini ? d.ini.id : null, p_new: ini,
+        p_measure_id: tie.measure || null, p_order_id: tie.order || null, p_event_title: tie.evTitle || null, p_event_on: tie.evOn || null, p_event_url: tie.evUrl || null };
+    if (P.length) btn.textContent = t("phUp");
+    (P.length ? upload(P).then(function (ph) { return rpc("publish_photos", { p_post: d.close ? Object.assign({ close: true }, call) : call, p_photos: ph }); }) : rpc(d.close ? "close_initiative" : "create_post", call))
       .then(function (r) {
-        S.draft = null; S.error = null; S.feed = []; S.mineFeed = []; S.stack = [{ view: "feed" }];
+        if (!r.review) return r;
+        btn.textContent = t("checking");
+        return filtro("topic", r.id).then(function (e) { r.review = e === "pending"; r.no = e === "hidden"; return r; });
+      })
+      .then(function (r) {
+        P.forEach(function (x) { URL.revokeObjectURL(x.url); }); S.draft = null; S.error = null; S.feed = []; S.mineFeed = []; S.stack = [{ view: "feed" }];
         // Primer comentario: el texto propio con la cita adjunta. Si falla, la publicación queda y el borrador, listo.
-        var quote = Q && !r.review ? rest("comments", { method: "POST", body: quoteRow({ topic_id: r.id, body: qb }, Q), prefer: "return=minimal" }).then(function () { if (Q === S.quote) S.quote = null; }, function () { S.pendingBody = qb; }) : Promise.resolve();
+        var quote = Q && !r.review && !r.no ? addComment(quoteRow({ topic_id: r.id, body: qb }, Q)).then(function () { if (Q === S.quote) S.quote = null; }, function () { S.pendingBody = qb; }) : Promise.resolve();
         root.scrollTo(0, 0);
         return quote.then(function () {
-          var toIni = r.initiative_id && !r.review; S.view = toIni ? "ini" : "topic"; S.ini = S.topic = null; S.notice = r.review ? null : t("published");
+          var toIni = r.initiative_id && !r.review && !r.no; S.view = toIni ? "ini" : "topic"; S.ini = S.topic = null; S.notice = r.review || r.no ? null : t("published"); S.autoNo = r.no ? r.id : null;
           return run(toIni ? loadIni(r.initiative_id) : loadTopic(r.id));
         });
       }, function (e) { btn.disabled = false; btn.textContent = lbl; showErr(f, errMsg(e)); });
@@ -1342,13 +1447,14 @@
   function submitIniEdit(f) {
     var d = readIni(f), id = S.ini.id; if (d.err) return showErr(f, d.err);
     f.querySelector("[type=submit]").disabled = true;
-    rpc("update_initiative", { p_id: id, p_on: d.on, p_at: d.at, p_place: d.place, p_goal: d.goal }).then(function () { S.iniEdit = false; S.feed = []; S.mineFeed = []; return loadIni(id); })
+    rpc("update_initiative", { p_id: id, p_on: d.on, p_at: d.at, p_place: d.place, p_goal: d.goal }).then(function () { return SET && SET.filter_on && d.place !== S.ini.place ? filtro("topic", S.ini.topic_id) : null; }).then(function () { S.iniEdit = false; S.feed = []; S.mineFeed = []; return loadIni(id); })
       .then(render, function (e) { f.querySelector("[type=submit]").disabled = false; showErr(f, errMsg(e)); });
   }
   // Decidir en «Por revisar»: aprobar o dejar (ok) u ocultar con su motivo
   function decide(k, ok, reason, note) {
     var x = S.queue[k];
     return (x.kind === "topic" ? rpc("review_topic", { p_id: x.id, p_ok: ok, p_reason: reason || "other", p_note: note || null })
+      : x.pending ? rpc("review_comment", { p_id: x.id, p_ok: ok, p_reason: reason || "other", p_note: note || null })
       : rpc("moderate", { p_action: ok ? "dismiss_reports" : "hide", p_reason: reason || "other", p_comment: x.id, p_note: note || null }))
       .then(function () { return rpc("review_queue"); }).then(function (q) { S.queue = q; S.modFor = null; S.feed = []; S.mineFeed = []; render(); }, function (e) { S.error = errMsg(e); render(); });
   }
@@ -1383,7 +1489,7 @@
     var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
     rest("rpc/law_topic", { method: "POST", body: { p_measure_id: law.id } }).then(function (tid) {
       var row = quoteRow({ topic_id: tid, body: body }, Q); if (src) row.source_url = src;
-      return rest("comments", { method: "POST", body: row, prefer: "return=minimal" }).then(function () { return tid; });
+      return addComment(row).then(function () { return tid; });
     }).then(function (tid) {
       if (Q === S.quote) S.quote = null; S.pendingBody = null; S.srcOpen = false;
       return openTopic(tid);
@@ -1402,7 +1508,7 @@
     var Q = S.quote;
     if (Q) quoteRow(row, Q);
     var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
-    rest("comments", { method: "POST", body: row, prefer: "return=minimal" }).then(function () {
+    addComment(row).then(function () {
       f.body.value = ""; f.src.value = ""; S.pendingBody = null; S.replyTo = null; S.srcOpen = false; if (Q === S.quote) S.quote = null; return loadTopic(S.topic.id);
     }).then(render, function (e) { btn.disabled = false; btn.textContent = t("send"); showErr(f, errMsg(e)); });
   }
@@ -1452,6 +1558,14 @@
       case "order2": return go("sort", null);
       case "sort": S.rec = !!target.dataset.pl; store("bt-orden", S.rec ? "reciente" : ""); return setPl("");
       case "queue": S.queue = null; S.view === "queue" ? run(rpc("review_queue").then(function (q) { S.queue = q; })) : go("queue", rpc("review_queue").then(function (q) { S.queue = q; })); return;
+      case "autoon":
+        target.disabled = true; target.textContent = t("checking");
+        return sbCall("/functions/v1/filtro", { accion: "encender" }).then(function (j) {
+          if (j && j.encendido) { SET = Object.assign({}, SET, { filter_on: true }); S.notice = t("autoOk"); return render(); }
+          throw new Error((j && (j.motivo || j.error)) || "");
+        }).catch(function (e) { target.disabled = false; target.textContent = t("autoOn"); showErr(target.parentNode, t("autoFail", { m: e.message })); });
+      case "foto": var im = [].slice.call(target.parentNode.querySelectorAll("img")); return openPhotos(im.map(function (i) { return i.dataset.ph; }), im.indexOf(target.querySelector("img")), target.querySelector("img").alt);
+      case "phdel": syncDraft(); URL.revokeObjectURL(S.draft.photos.splice(id, 1)[0].url); return render();
       case "qok": target.disabled = true; return decide(id, true);
       case "qno": S.modFor = S.queue[id].kind + S.queue[id].id; return render();
       case "ini": return S.view === "ini" && S.ini && S.ini.id === id ? null : openIni(id);
@@ -1605,6 +1719,7 @@
         var to = +e.target.value || null; e.target.disabled = true;
         return rest("workshop_passages?id=eq." + mv, { method: "PATCH", body: { idea_id: to }, prefer: "return=minimal" }).then(loadWorkshop).then(render, function (er) { S.error = errMsg(er); render(); });
       }
+      if (e.target.id === "btFotos") { syncDraft(); addPhotos(e.target.files); return; }
       if (e.target.id === "btGo") { if (e.target.value) setPl(e.target.value); return; }
       if (e.target.id === "btTown") { store("bt-pueblo", e.target.value); S.pueblo = e.target.value; return setPl(""); }
       var n = e.target.name;
@@ -1644,7 +1759,7 @@
       if (uid && S.view === "feed") { S.stack = [{ view: "feed" }]; S.view = "profile"; S.prof = null; return run(loadProfile(uid)); }
       var ph = postHash(); if (ph && S.view === "feed") { S.view = ph[1] === "iniciativa" ? "ini" : "topic"; S.stack = [{ view: "feed" }]; S.iniId = +ph[2]; return run(ph[1] === "iniciativa" ? loadIni(+ph[2]) : loadTopic(+ph[2])); }
       if (S.view !== "feed" || S.fTab === "mine") return;
-      if (!feedP || S.pueblo !== myTown()) return run(loadFeed());
+      if (!feedP || feedU !== myId() || S.pueblo !== myTown()) return run(loadFeed());
       if (!feedAt) return run(feedP); // aún viene en camino
       render(); if (Date.now() - feedAt > 6e4) loadFeed().then(render, function () {});
     }

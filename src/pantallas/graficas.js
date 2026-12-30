@@ -43,8 +43,8 @@
     aid: '<circle r="7"/>'
   };
   function icon(kind, cx, cy, r, sel) {
-    var fill = sel ? "#F0DCA8" : (kind === "aid" ? "#18212E" : "#FCFBF7");
-    return '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') scale(' + (r / 9).toFixed(3) + ')" fill="' + fill + '" stroke="' + (sel ? "#18212E" : "#18212E") + '" stroke-width="' + (sel ? 2.6 : 1.7) + '" stroke-linejoin="round">' + SHAPE[kind] + '</g>';
+    var fill = sel ? "#CFE8DF" : (kind === "aid" ? "#12262B" : "#FBFDFC");
+    return '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') scale(' + (r / 9).toFixed(3) + ')" fill="' + fill + '" stroke="' + (sel ? "#12262B" : "#12262B") + '" stroke-width="' + (sel ? 2.6 : 1.7) + '" stroke-linejoin="round">' + SHAPE[kind] + '</g>';
   }
 
   // ---------- data ----------
@@ -109,42 +109,42 @@
       '<linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="' + X0 + '" x2="' + X1 + '" y1="0" y2="0">' + stops.map(function (s) { return '<stop offset="' + s[0].toFixed(4) + '" stop-color="' + s[1] + '"/>'; }).join("") + '</linearGradient>' +
       '<linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0.18"/></linearGradient>' +
       '<mask id="fadeMask" maskUnits="userSpaceOnUse" x="' + (X0 - 40) + '" y="' + (WAVE_TOP - 60) + '" width="' + (plotW + 80) + '" height="' + (WAVE_H + 80) + '"><rect x="' + (X0 - 40) + '" y="' + WAVE_TOP + '" width="' + (plotW + 80) + '" height="' + WAVE_H + '" fill="url(#fade)"/><rect x="' + (X0 - 40) + '" y="' + (WAVE_TOP - 60) + '" width="' + (plotW + 80) + '" height="60" fill="#fff"/></mask>' +
-      '<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#5F6673" stroke-width="1.6" opacity=".7"/></pattern>' +
+      '<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#54686C" stroke-width="1.6" opacity=".7"/></pattern>' +
       '</defs>');
 
     // grid + y axis (ruled like graph paper)
     for (i = 0; i <= 4; i++) {
       var v = yMin + (yMax - yMin) * i / 4, yy = ys(v);
-      out.push('<line x1="' + X0 + '" x2="' + X1 + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#18212E" stroke-width="' + (i === 0 ? 1.4 : 0.8) + '" ' + (i === 0 ? "" : 'opacity=".22"') + '/>');
-      out.push('<text x="' + (X0 - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" font-family="Inter,system-ui,sans-serif" fill="#454E5C">' + m.axis(v) + '</text>');
+      out.push('<line x1="' + X0 + '" x2="' + X1 + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#12262B" stroke-width="' + (i === 0 ? 1.4 : 0.8) + '" ' + (i === 0 ? "" : 'opacity=".22"') + '/>');
+      out.push('<text x="' + (X0 - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" font-family="Inter,system-ui,sans-serif" fill="#3A4F54">' + m.axis(v) + '</text>');
     }
     var ts = span > 50 ? 10 : span > 26 ? 5 : span > 12 ? 2 : 1, t0 = Math.ceil(view.a / ts) * ts;
     for (var t = t0; t < view.b; t += ts) {
       var tx = xs(t);
-      out.push('<line x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="' + WAVE_TOP + '" y2="' + (WAVE_BOTTOM + 5) + '" stroke="#18212E" stroke-width="0.8" opacity=".2"/>');
-      out.push('<text x="' + tx.toFixed(1) + '" y="' + (WAVE_BOTTOM + 20) + '" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="#18212E">' + t + '</text>');
+      out.push('<line x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="' + WAVE_TOP + '" y2="' + (WAVE_BOTTOM + 5) + '" stroke="#12262B" stroke-width="0.8" opacity=".2"/>');
+      out.push('<text x="' + tx.toFixed(1) + '" y="' + (WAVE_BOTTOM + 20) + '" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="#12262B">' + t + '</text>');
     }
 
     out.push('<g clip-path="url(#clipW)">');
     // eras (sourced: PROMESA 2016-06-30; Title III filed 2017-05-03; plan effective 2022-03-15)
     var pX = xs(toYear("2016-06-30")), t3a = xs(toYear("2017-05-03")), t3b = xs(toYear("2022-03-15"));
     if (pX < X1) {
-      out.push('<rect x="' + Math.max(X0, pX).toFixed(1) + '" y="' + WAVE_TOP + '" width="' + (X1 - Math.max(X0, pX)).toFixed(1) + '" height="' + WAVE_H + '" fill="#454E5C" opacity=".07"/>');
-      var pLeft = Math.max(X0, pX) + 8, pFits = pLeft + (lang === "es" ? 340 : 270) < X1; out.push('<text x="' + pLeft.toFixed(1) + '" y="' + (WAVE_TOP + 17) + '" font-size="10.5" font-weight="600" letter-spacing="1.2" font-family="Inter,system-ui,sans-serif" fill="#454E5C" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + (pFits ? tt("era1full") : tt("era1short")) + '</text>');
+      out.push('<rect x="' + Math.max(X0, pX).toFixed(1) + '" y="' + WAVE_TOP + '" width="' + (X1 - Math.max(X0, pX)).toFixed(1) + '" height="' + WAVE_H + '" fill="#3A4F54" opacity=".07"/>');
+      var pLeft = Math.max(X0, pX) + 8, pFits = pLeft + (lang === "es" ? 340 : 270) < X1; out.push('<text x="' + pLeft.toFixed(1) + '" y="' + (WAVE_TOP + 17) + '" font-size="10.5" font-weight="600" letter-spacing="1.2" font-family="Inter,system-ui,sans-serif" fill="#3A4F54" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + (pFits ? tt("era1full") : tt("era1short")) + '</text>');
     }
     if (t3b > X0 && t3a < X1) {
       var ba = Math.max(X0, t3a), bb = Math.min(X1, t3b);
-      out.push('<rect x="' + ba.toFixed(1) + '" y="' + WAVE_TOP + '" width="' + (bb - ba).toFixed(1) + '" height="' + WAVE_H + '" fill="#18212E" opacity=".09"/>');
-      out.push('<line x1="' + ba.toFixed(1) + '" x2="' + ba.toFixed(1) + '" y1="' + WAVE_TOP + '" y2="' + WAVE_BOTTOM + '" stroke="#18212E" stroke-width="1.4" stroke-dasharray="5 4" opacity=".7"/><line x1="' + bb.toFixed(1) + '" x2="' + bb.toFixed(1) + '" y1="' + WAVE_TOP + '" y2="' + WAVE_BOTTOM + '" stroke="#18212E" stroke-width="1.4" stroke-dasharray="5 4" opacity=".7"/>');
-      if (bb - ba > 120) out.push('<text x="' + (ba + 8).toFixed(1) + '" y="' + (WAVE_TOP + 36) + '" font-size="10.5" font-weight="600" letter-spacing="1.2" font-family="Inter,system-ui,sans-serif" fill="#18212E" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + tt("era2") + '</text>');
+      out.push('<rect x="' + ba.toFixed(1) + '" y="' + WAVE_TOP + '" width="' + (bb - ba).toFixed(1) + '" height="' + WAVE_H + '" fill="#12262B" opacity=".09"/>');
+      out.push('<line x1="' + ba.toFixed(1) + '" x2="' + ba.toFixed(1) + '" y1="' + WAVE_TOP + '" y2="' + WAVE_BOTTOM + '" stroke="#12262B" stroke-width="1.4" stroke-dasharray="5 4" opacity=".7"/><line x1="' + bb.toFixed(1) + '" x2="' + bb.toFixed(1) + '" y1="' + WAVE_TOP + '" y2="' + WAVE_BOTTOM + '" stroke="#12262B" stroke-width="1.4" stroke-dasharray="5 4" opacity=".7"/>');
+      if (bb - ba > 120) out.push('<text x="' + (ba + 8).toFixed(1) + '" y="' + (WAVE_TOP + 36) + '" font-size="10.5" font-weight="600" letter-spacing="1.2" font-family="Inter,system-ui,sans-serif" fill="#12262B" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + tt("era2") + '</text>');
     }
     // gap strips + dotted bridges
     for (var r = 0; r < runs.length - 1; r++) {
       var a = runs[r][runs[r].length - 1], b = runs[r + 1][0], gx0 = xs(a.yr + 1), gx1 = xs(b.yr);
       if (b.yr === cut) continue;
       if (!m.sparse) out.push('<rect x="' + gx0.toFixed(1) + '" y="' + (WAVE_BOTTOM - 8) + '" width="' + Math.max(0, gx1 - gx0).toFixed(1) + '" height="8" fill="url(#hatch)"/>');
-      out.push('<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" stroke="#454E5C" stroke-width="1.8" stroke-dasharray="1 6" stroke-linecap="round"/>');
-      if (!m.sparse && gx1 - gx0 > 100) out.push('<text x="' + ((gx0 + gx1) / 2).toFixed(1) + '" y="' + (WAVE_BOTTOM - 38) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + tt(m.group === "debt" ? "noAudit" : "noFig") + '</text>');
+      out.push('<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" stroke="#3A4F54" stroke-width="1.8" stroke-dasharray="1 6" stroke-linecap="round"/>');
+      if (!m.sparse && gx1 - gx0 > 100) out.push('<text x="' + ((gx0 + gx1) / 2).toFixed(1) + '" y="' + (WAVE_BOTTOM - 38) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#54686C" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">' + tt(m.group === "debt" ? "noAudit" : "noFig") + '</text>');
     }
     // paper-cut wave layers
     out.push('<g>');
@@ -153,22 +153,22 @@
       if (run.length === 1) { var p = run[0]; out.push('<line x1="' + p.x.toFixed(1) + '" x2="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1) + '" y2="' + WAVE_BOTTOM + '" stroke="url(#heat)" stroke-width="5" stroke-linecap="round" opacity=".8"/>'); return; }
       var d = monotone(P), close = 'L' + P[P.length - 1][0].toFixed(1) + ',' + WAVE_BOTTOM + 'L' + P[0][0].toFixed(1) + ',' + WAVE_BOTTOM + 'Z';
       out.push('<path d="' + d + close + '" fill="url(#heat)" mask="url(#fadeMask)"/>');
-      out.push('<path d="' + d + '" fill="none" stroke="#18212E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>');
+      out.push('<path d="' + d + '" fill="none" stroke="#12262B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>');
     });
     out.push('</g>');
     var vis = pts.filter(function (p) { return p.x >= X0 - 4 && p.x <= X1 + 4; });
-    if (vis.length <= 30 || m.sparse) vis.forEach(function (p) { out.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.8" fill="#FCFBF7" stroke="#18212E" stroke-width="1.7"/>'); });
-    if (m.sparse) vis.forEach(function (p) { var hi = p.y < WAVE_TOP + 34; out.push('<text x="' + (hi ? p.x - 11 : p.x).toFixed(1) + '" y="' + (hi ? p.y + 4 : p.y - 12).toFixed(1) + '" text-anchor="' + (hi ? "end" : "middle") + '" font-size="12.5" font-weight="600" font-family="Inter,system-ui,sans-serif" fill="#18212E" style="paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">' + m.fmt(p.v) + '</text>'); });
+    if (vis.length <= 30 || m.sparse) vis.forEach(function (p) { out.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.8" fill="#FBFDFC" stroke="#12262B" stroke-width="1.7"/>'); });
+    if (m.sparse) vis.forEach(function (p) { var hi = p.y < WAVE_TOP + 34; out.push('<text x="' + (hi ? p.x - 11 : p.x).toFixed(1) + '" y="' + (hi ? p.y + 4 : p.y - 12).toFixed(1) + '" text-anchor="' + (hi ? "end" : "middle") + '" font-size="12.5" font-weight="600" font-family="Inter,system-ui,sans-serif" fill="#12262B" style="paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">' + m.fmt(p.v) + '</text>'); });
     out.push('</g>');
 
     // margin notes with hand-drawn arrows
     function note(px, py, lines, dx, dy, anchor) {
       var tx2 = px + dx, ty2 = py + dy, s = "";
-      lines.forEach(function (ln, k) { s += '<text x="' + tx2.toFixed(1) + '" y="' + (ty2 + k * 17).toFixed(1) + '" text-anchor="' + anchor + '" font-size="14.5" font-style="italic" font-weight="500" font-family="EB Garamond,Georgia,serif" fill="#18212E" style="paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">' + esc(ln) + '</text>'; });
+      lines.forEach(function (ln, k) { s += '<text x="' + tx2.toFixed(1) + '" y="' + (ty2 + k * 17).toFixed(1) + '" text-anchor="' + anchor + '" font-size="14.5" font-style="italic" font-weight="500" font-family="EB Garamond,Georgia,serif" fill="#12262B" style="paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">' + esc(ln) + '</text>'; });
       var sx = anchor === "end" ? tx2 + 4 : tx2 - 4, sy = ty2 + (dy < 0 ? (lines.length - 1) * 17 + 5 : -14);
       var ex = px + (dx > 0 ? 6 : -6) * (anchor === "end" ? -1 : 1), ey = py + (dy < 0 ? -7 : 7);
-      s += '<path d="M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + ((sx + ex) / 2 + (dy < 0 ? -8 : 8)).toFixed(1) + ',' + ((sy + ey) / 2 + 10).toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + '" fill="none" stroke="#18212E" stroke-width="1.6" stroke-linecap="round"/>' +
-        '<path d="M' + (ex - 5).toFixed(1) + ',' + (ey - (dy < 0 ? 3 : -3) - 5).toFixed(1) + ' L' + ex.toFixed(1) + ',' + ey.toFixed(1) + ' L' + (ex + 6).toFixed(1) + ',' + (ey - (dy < 0 ? 3 : -3) - 3).toFixed(1) + '" fill="none" stroke="#18212E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<path d="M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + ((sx + ex) / 2 + (dy < 0 ? -8 : 8)).toFixed(1) + ',' + ((sy + ey) / 2 + 10).toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + '" fill="none" stroke="#12262B" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M' + (ex - 5).toFixed(1) + ',' + (ey - (dy < 0 ? 3 : -3) - 5).toFixed(1) + ' L' + ex.toFixed(1) + ',' + ey.toFixed(1) + ' L' + (ex + 6).toFixed(1) + ',' + (ey - (dy < 0 ? 3 : -3) - 3).toFixed(1) + '" fill="none" stroke="#12262B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
       return s;
     }
     if (vis.length) {
@@ -190,7 +190,7 @@
       }
       return null;
     }
-    out.push('<g id="xh" style="pointer-events:none;display:none"><line id="xhl" y1="' + WAVE_TOP + '" y2="' + WAVE_BOTTOM + '" stroke="#18212E" stroke-width="1.4" stroke-dasharray="4 4"/><circle id="xhc" r="7" fill="none" stroke="#18212E" stroke-width="2.2"/></g>');
+    out.push('<g id="xh" style="pointer-events:none;display:none"><line id="xhl" y1="' + WAVE_TOP + '" y2="' + WAVE_BOTTOM + '" stroke="#12262B" stroke-width="1.4" stroke-dasharray="4 4"/><circle id="xhc" r="7" fill="none" stroke="#12262B" stroke-width="2.2"/></g>');
 
     // events: pinned tags + doodle badges
     var evs = D.events.filter(function (e) { var x = toYear(e.date); return !state.hidden[e.track] && x >= view.a - 0.02 && x <= view.b + 0.02; }).sort(function (p, q) { return toYear(p.date) - toYear(q.date); });
@@ -206,31 +206,31 @@
         for (i = 0; i < CALL_TIERS; i++) { if (tx0 > tierEnd[i] + 4) { tier = i; break; } }
         if (tier >= 0) { tierEnd[tier] = tx0 + tw; labeled++;
           var ty0 = CALL_TOP + tier * TIER, rot = ((idx * 37) % 5 - 2) * 0.55;
-          leaderOut.push('<path d="M' + cx.toFixed(1) + ',' + (ty0 + 16).toFixed(1) + ' L' + cx.toFixed(1) + ',' + (cy - r - 1).toFixed(1) + '" stroke="#18212E" stroke-width="1" stroke-dasharray="2 3" opacity=".65"/>');
-          tagOut.push('<g style="pointer-events:none"><rect x="' + tx0.toFixed(1) + '" y="' + ty0 + '" width="' + tw.toFixed(1) + '" height="17" rx="3" fill="' + (sel ? "#F0DCA8" : "#FCFBF7") + '" stroke="#18212E" stroke-width="1"/><text x="' + (tx0 + 7).toFixed(1) + '" y="' + (ty0 + 12.2) + '" font-size="10.5" font-family="Inter,system-ui,sans-serif" fill="#18212E">' + esc(lab) + '</text></g>');
+          leaderOut.push('<path d="M' + cx.toFixed(1) + ',' + (ty0 + 16).toFixed(1) + ' L' + cx.toFixed(1) + ',' + (cy - r - 1).toFixed(1) + '" stroke="#12262B" stroke-width="1" stroke-dasharray="2 3" opacity=".65"/>');
+          tagOut.push('<g style="pointer-events:none"><rect x="' + tx0.toFixed(1) + '" y="' + ty0 + '" width="' + tw.toFixed(1) + '" height="17" rx="3" fill="' + (sel ? "#CFE8DF" : "#FBFDFC") + '" stroke="#12262B" stroke-width="1"/><text x="' + (tx0 + 7).toFixed(1) + '" y="' + (ty0 + 12.2) + '" font-size="10.5" font-family="Inter,system-ui,sans-serif" fill="#12262B">' + esc(lab) + '</text></g>');
         }
       }
       markerOut.push('<g data-kind="event" data-id="' + e.id + '" tabindex="0" role="button" aria-label="' + esc(etitle(e)) + ', ' + fmtDate(e.date) + '" style="cursor:pointer" opacity="' + (dim ? 0.28 : 1) + '"><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="15" fill="transparent"/>' + icon(e.track, cx, cy, r, sel) + '</g>');
     });
     out.push(leaderOut.join("")); out.push(tagOut.join(""));
-    if (!showLabels && evs.length) out.push('<text x="' + X1 + '" y="' + (CALL_TOP + 14) + '" text-anchor="end" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673">' + (W < 560 ? tt("hint16s") : tt("hint16")) + '</text>');
-    else if (showLabels && labeled < wanted) out.push('<text x="' + X1 + '" y="' + (CALL_TOP + CALL_H + 6) + '" text-anchor="end" font-size="13" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673">' + (W < 560 ? tt("hiddenS") : tt("hiddenTags")) + '</text>');
+    if (!showLabels && evs.length) out.push('<text x="' + X1 + '" y="' + (CALL_TOP + 14) + '" text-anchor="end" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#54686C">' + (W < 560 ? tt("hint16s") : tt("hint16")) + '</text>');
+    else if (showLabels && labeled < wanted) out.push('<text x="' + X1 + '" y="' + (CALL_TOP + CALL_H + 6) + '" text-anchor="end" font-size="13" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#54686C">' + (W < 560 ? tt("hiddenS") : tt("hiddenTags")) + '</text>');
     out.push(markerOut.join(""));
 
     // sea lines + governors
     var gy = WAVE_BOTTOM + 38;
-    out.push('<text x="' + (X0 + 2) + '" y="' + (gy + 12) + '" font-size="11" font-weight="600" letter-spacing="1.4" font-family="Inter,system-ui,sans-serif" fill="#18212E">' + tt("laneTitle") + '</text>');
+    out.push('<text x="' + (X0 + 2) + '" y="' + (gy + 12) + '" font-size="11" font-weight="600" letter-spacing="1.4" font-family="Inter,system-ui,sans-serif" fill="#12262B">' + tt("laneTitle") + '</text>');
     if (!state.hidden.governors) D.governors.forEach(function (g) {
       [[g.start, g.end]].concat((g.extra || []).map(function (e) { return [e.start, e.end]; })).forEach(function (sp) {
         var a = toYear(sp[0]), b = sp[1] ? toYear(sp[1]) : AXIS_MAX + 1; if (b < view.a || a > view.b) return;
         var x0 = Math.max(X0, xs(a)), x1 = Math.min(X1, xs(b)), w = x1 - x0 - 2, sel = state.sel.kind === "gov" && state.sel.id === g.id, nm = lastName(g), by = gy + 22, bh = 30, nt = 0;
         var pts2 = x0.toFixed(1) + ',' + by + ' ' + (x0 + w).toFixed(1) + ',' + by + ' ' + (x0 + w - nt).toFixed(1) + ',' + (by + bh / 2) + ' ' + (x0 + w).toFixed(1) + ',' + (by + bh) + ' ' + x0.toFixed(1) + ',' + (by + bh);
-        out.push('<g data-kind="gov" data-id="' + g.id + '" tabindex="0" role="button" aria-label="' + esc(gname(g)) + '" data-zr="' + zr(sp[0], sp[1]) + '" style="cursor:pointer"><polygon points="' + pts2 + '" fill="' + PCOL[g.party] + '" stroke="' + (sel ? "#18212E" : "#FCFBF7") + '" stroke-width="' + (sel ? 3 : 1.5) + '" stroke-linejoin="round"/>' +
-          (w > 22 + nm.length * 7 ? '<text x="' + (x0 + 8).toFixed(1) + '" y="' + (by + 19) + '" font-size="12" font-weight="600" font-family="Inter,system-ui,sans-serif" fill="#FCFBF7" style="pointer-events:none">' + esc(nm) + '</text>' : "") + '</g>');
+        out.push('<g data-kind="gov" data-id="' + g.id + '" tabindex="0" role="button" aria-label="' + esc(gname(g)) + '" data-zr="' + zr(sp[0], sp[1]) + '" style="cursor:pointer"><polygon points="' + pts2 + '" fill="' + PCOL[g.party] + '" stroke="' + (sel ? "#12262B" : "#FBFDFC") + '" stroke-width="' + (sel ? 3 : 1.5) + '" stroke-linejoin="round"/>' +
+          (w > 22 + nm.length * 7 ? '<text x="' + (x0 + 8).toFixed(1) + '" y="' + (by + 19) + '" font-size="12" font-weight="600" font-family="Inter,system-ui,sans-serif" fill="#FBFDFC" style="pointer-events:none">' + esc(nm) + '</text>' : "") + '</g>');
       });
     });
 
-    var ROWLAB = 'text-anchor="end" font-size="9.5" font-weight="600" letter-spacing=".6" font-family="Inter,system-ui,sans-serif" fill="#5F6673"';
+    var ROWLAB = 'text-anchor="end" font-size="9.5" font-weight="600" letter-spacing=".6" font-family="Inter,system-ui,sans-serif" fill="#54686C"';
     if (!state.hidden.governors) out.push('<text x="' + (X0 - 6) + '" y="' + (gy + 41) + '" ' + ROWLAB + '>' + tt("rowGov") + '</text>');
     var lyTop = gy + 60;
     if (!state.hidden.legislature) [["senate", tt("rowSen")], ["house", tt("rowHouse")]].forEach(function (ch, ci) {
@@ -239,7 +239,7 @@
       D.legislature.filter(function (t) { return t.chamber === ch[0]; }).forEach(function (t) {
         var a = toYear(t.start), b = toYear(t.end); if (b < view.a || a > view.b) return;
         var x0 = Math.max(X0, xs(a)), x1 = Math.min(X1, xs(b)), w = Math.max(0, x1 - x0 - 2), sel = state.sel.kind === "leg" && state.sel.id === t.id;
-        out.push('<g data-kind="leg" data-id="' + t.id + '" tabindex="0" role="button" aria-label="' + esc(CHAMBER[t.chamber] + ", " + t.party + " " + (t.plurality ? tt("plu") : tt("maj")) + ", " + t.start.slice(0, 4) + tt("rangeTo") + t.end.slice(0, 4)) + '" data-zr="' + zr(t.start, t.end) + '" style="cursor:pointer"><rect x="' + x0.toFixed(1) + '" y="' + ry + '" width="' + w.toFixed(1) + '" height="22" fill="' + PCOL[t.party] + '" stroke="' + (sel ? "#18212E" : "#FCFBF7") + '" stroke-width="' + (sel ? 3 : 1.5) + '"/>' +
+        out.push('<g data-kind="leg" data-id="' + t.id + '" tabindex="0" role="button" aria-label="' + esc(CHAMBER[t.chamber] + ", " + t.party + " " + (t.plurality ? tt("plu") : tt("maj")) + ", " + t.start.slice(0, 4) + tt("rangeTo") + t.end.slice(0, 4)) + '" data-zr="' + zr(t.start, t.end) + '" style="cursor:pointer"><rect x="' + x0.toFixed(1) + '" y="' + ry + '" width="' + w.toFixed(1) + '" height="22" fill="' + PCOL[t.party] + '" stroke="' + (sel ? "#12262B" : "#FBFDFC") + '" stroke-width="' + (sel ? 3 : 1.5) + '"/>' +
           (w > 38 ? '<text x="' + (x0 + 7).toFixed(1) + '" y="' + (ry + 15) + '" font-size="11" font-weight="600" font-family="Inter,system-ui,sans-serif" fill="#FFFFFF" style="pointer-events:none">' + t.party + (t.plurality ? "*" : "") + '</text>' : "") + '</g>');
       });
     });
@@ -247,20 +247,20 @@
     // federal aid lane
     var ay = gy + (state.hidden.legislature ? 76 : 132); H = ay + 6;
     if (!state.hidden.aid) {
-      var AH = 58; out.push('<text x="' + (X0 + 2) + '" y="' + (ay + 12) + '" font-size="11" font-weight="600" letter-spacing="1.4" font-family="Inter,system-ui,sans-serif" fill="#18212E">' + tt("aidTitle") + '</text><text x="' + (W < 560 ? X0 + 2 : X1) + '" text-anchor="' + (W < 560 ? "start" : "end") + '" y="' + (W < 560 ? ay + 27 : ay + 11) + '" font-size="11.5" font-family="Inter,system-ui,sans-serif" fill="#5F6673">' + (W < 560 ? tt("aidSubS") : tt("aidSub")) + '</text>');
+      var AH = 58; out.push('<text x="' + (X0 + 2) + '" y="' + (ay + 12) + '" font-size="11" font-weight="600" letter-spacing="1.4" font-family="Inter,system-ui,sans-serif" fill="#12262B">' + tt("aidTitle") + '</text><text x="' + (W < 560 ? X0 + 2 : X1) + '" text-anchor="' + (W < 560 ? "start" : "end") + '" y="' + (W < 560 ? ay + 27 : ay + 11) + '" font-size="11.5" font-family="Inter,system-ui,sans-serif" fill="#54686C">' + (W < 560 ? tt("aidSubS") : tt("aidSub")) + '</text>');
       var base = ay + (W < 560 ? 54 : 28) + AH, aMax = 40, ap = D.aid.points.map(function (p) { return { p: p, x: xs(toYear(p.date)), y: base - (p.value / aMax) * AH }; }).filter(function (q) { return q.x >= X0 - 6 && q.x <= X1 + 6; });
-      out.push('<line x1="' + X0 + '" x2="' + X1 + '" y1="' + base + '" y2="' + base + '" stroke="#18212E" stroke-width="1.5"/>');
-      if (ap.length > 1) out.push('<path d="' + monotone(ap.map(function (q) { return [q.x, q.y]; })) + '" fill="none" stroke="#18212E" stroke-width="2" stroke-linecap="round"/>');
+      out.push('<line x1="' + X0 + '" x2="' + X1 + '" y1="' + base + '" y2="' + base + '" stroke="#12262B" stroke-width="1.5"/>');
+      if (ap.length > 1) out.push('<path d="' + monotone(ap.map(function (q) { return [q.x, q.y]; })) + '" fill="none" stroke="#12262B" stroke-width="2" stroke-linecap="round"/>');
       var lastLX = -999;
       ap.forEach(function (q, idx) {
         var sel = state.sel.kind === "aid" && state.sel.id === q.p.date, lab = idx === ap.length - 1 || q.x - lastLX > 50; if (lab) lastLX = q.x;
         out.push('<g data-kind="aid" data-id="' + q.p.date + '" tabindex="0" role="button" aria-label="' + esc(aidx().label(q.p)) + '" style="cursor:pointer"><circle cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="15" fill="transparent"/>' + icon("aid", q.x, q.y, sel ? 10 : 8.5, sel) +
-          (lab ? '<text x="' + q.x.toFixed(1) + '" y="' + (q.y - 14).toFixed(1) + '" text-anchor="' + (q.x > X1 - 44 ? "end" : "middle") + '" font-size="12" font-weight="600" font-family="Inter,system-ui,sans-serif" fill="#18212E" style="pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">$' + q.p.value + BN() + '</text>' : "") + '</g>');
+          (lab ? '<text x="' + q.x.toFixed(1) + '" y="' + (q.y - 14).toFixed(1) + '" text-anchor="' + (q.x > X1 - 44 ? "end" : "middle") + '" font-size="12" font-weight="600" font-family="Inter,system-ui,sans-serif" fill="#12262B" style="pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:3.5px">$' + q.p.value + BN() + '</text>' : "") + '</g>');
       });
-      if (!ap.length) out.push('<text x="' + ((X0 + X1) / 2) + '" y="' + (ay + 28 + AH / 2) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#5F6673">' + tt("noAid") + '</text>');
+      if (!ap.length) out.push('<text x="' + ((X0 + X1) / 2) + '" y="' + (ay + 28 + AH / 2) + '" text-anchor="middle" font-size="13.5" font-style="italic" font-family="EB Garamond,Georgia,serif" fill="#54686C">' + tt("noAid") + '</text>');
       H = base + 12;
     }
-    out.push('<rect id="brush" y="' + WAVE_TOP + '" height="' + WAVE_H + '" fill="#18212E" opacity="0.14" stroke="#18212E" stroke-dasharray="5 4" style="pointer-events:none" display="none"/>');
+    out.push('<rect id="brush" y="' + WAVE_TOP + '" height="' + WAVE_H + '" fill="#12262B" opacity="0.14" stroke="#12262B" stroke-dasharray="5 4" style="pointer-events:none" display="none"/>');
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.innerHTML = out.join("");
     drawNav();
@@ -271,15 +271,15 @@
     if (!nav) return;
     var m = METRICS[state.metric], dom = domain(state.metric), yr0 = yRange(m, dom), yMin = yr0[0], yMax = yr0[1], plotW = W - ML - MR, top = 4, base = 36, h = base - top, out = [], runs = splitRuns(pointsOf(state.metric), m.sparse, m.ind && D.indicators.series[m.ind].corte);
     function nx(y) { return ML + (y - AXIS_MIN) / FULLSPAN * plotW; }
-    out.push('<rect x="' + ML + '" y="' + top + '" width="' + plotW + '" height="' + (base - top + 12) + '" fill="#FCFBF7"/>');
+    out.push('<rect x="' + ML + '" y="' + top + '" width="' + plotW + '" height="' + (base - top + 12) + '" fill="#FBFDFC"/>');
     runs.forEach(function (run) {
       var P = run.map(function (r) { return [nx(r.yr + 0.5), base - (r.v - yMin) / (yMax - yMin) * h]; });
-      if (P.length < 2) { out.push('<line x1="' + P[0][0].toFixed(1) + '" x2="' + P[0][0].toFixed(1) + '" y1="' + P[0][1].toFixed(1) + '" y2="' + base + '" stroke="#454E5C" stroke-width="2.5"/><circle cx="' + P[0][0].toFixed(1) + '" cy="' + P[0][1].toFixed(1) + '" r="2.6" fill="#454E5C"/>'); return; }
+      if (P.length < 2) { out.push('<line x1="' + P[0][0].toFixed(1) + '" x2="' + P[0][0].toFixed(1) + '" y1="' + P[0][1].toFixed(1) + '" y2="' + base + '" stroke="#3A4F54" stroke-width="2.5"/><circle cx="' + P[0][0].toFixed(1) + '" cy="' + P[0][1].toFixed(1) + '" r="2.6" fill="#3A4F54"/>'); return; }
       var d = monotone(P);
-      out.push('<path d="' + d + 'L' + P[P.length - 1][0].toFixed(1) + ',' + base + 'L' + P[0][0].toFixed(1) + ',' + base + 'Z" fill="#BDB5A2" opacity=".55"/>');
-      out.push('<path d="' + d + '" fill="none" stroke="#454E5C" stroke-width="1.2"/>');
+      out.push('<path d="' + d + 'L' + P[P.length - 1][0].toFixed(1) + ',' + base + 'L' + P[0][0].toFixed(1) + ',' + base + 'Z" fill="#A6BBB9" opacity=".55"/>');
+      out.push('<path d="' + d + '" fill="none" stroke="#3A4F54" stroke-width="1.2"/>');
     });
-    out.push('<line x1="' + ML + '" x2="' + (W - MR) + '" y1="' + base + '" y2="' + base + '" stroke="#18212E" stroke-width="1"/>');
+    out.push('<line x1="' + ML + '" x2="' + (W - MR) + '" y1="' + base + '" y2="' + base + '" stroke="#12262B" stroke-width="1"/>');
     var gs = [];
     D.governors.forEach(function (g) { gs.push([g.start, g.end, g.party]); (g.extra || []).forEach(function (x) { gs.push([x.start, x.end, g.party]); }); });
     gs.forEach(function (r) {
@@ -288,24 +288,24 @@
     });
     var step10 = W < 560 ? 20 : 10;
     for (var y = 1950; y <= 2020; y += 10) {
-      var tx = nx(y); out.push('<line x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="' + (base + 10) + '" y2="' + (base + 14) + '" stroke="#454E5C" stroke-width="1"/>');
-      if (y % step10 === 0) out.push('<text x="' + tx.toFixed(1) + '" y="' + (base + 26) + '" text-anchor="middle" font-size="10.5" font-family="Inter,system-ui,sans-serif" fill="#454E5C">' + y + '</text>');
+      var tx = nx(y); out.push('<line x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="' + (base + 10) + '" y2="' + (base + 14) + '" stroke="#3A4F54" stroke-width="1"/>');
+      if (y % step10 === 0) out.push('<text x="' + tx.toFixed(1) + '" y="' + (base + 26) + '" text-anchor="middle" font-size="10.5" font-family="Inter,system-ui,sans-serif" fill="#3A4F54">' + y + '</text>');
     }
     var x1 = Math.max(ML, nx(view.a)), x2 = Math.min(W - MR, nx(view.b)), wy = top - 2, wh = base - top + 14;
-    if (x1 > ML) out.push('<rect x="' + ML + '" y="' + top + '" width="' + (x1 - ML).toFixed(1) + '" height="' + (base - top + 12) + '" fill="#F4F1E8" opacity=".78" style="pointer-events:none"/>');
-    if (x2 < W - MR) out.push('<rect x="' + x2.toFixed(1) + '" y="' + top + '" width="' + (W - MR - x2).toFixed(1) + '" height="' + (base - top + 12) + '" fill="#F4F1E8" opacity=".78" style="pointer-events:none"/>');
+    if (x1 > ML) out.push('<rect x="' + ML + '" y="' + top + '" width="' + (x1 - ML).toFixed(1) + '" height="' + (base - top + 12) + '" fill="#EFF5F4" opacity=".78" style="pointer-events:none"/>');
+    if (x2 < W - MR) out.push('<rect x="' + x2.toFixed(1) + '" y="' + top + '" width="' + (W - MR - x2).toFixed(1) + '" height="' + (base - top + 12) + '" fill="#EFF5F4" opacity=".78" style="pointer-events:none"/>');
     var ww = Math.max(4, x2 - x1);
-    out.push('<rect data-nav="move" x="' + x1.toFixed(1) + '" y="' + wy + '" width="' + ww.toFixed(1) + '" height="' + wh + '" rx="3" fill="#18212E" fill-opacity=".06" stroke="#18212E" stroke-width="1.6" style="cursor:grab"/>');
+    out.push('<rect data-nav="move" x="' + x1.toFixed(1) + '" y="' + wy + '" width="' + ww.toFixed(1) + '" height="' + wh + '" rx="3" fill="#12262B" fill-opacity=".06" stroke="#12262B" stroke-width="1.6" style="cursor:grab"/>');
     [[x1, "l"], [x1 + ww, "r"]].forEach(function (hd) {
       out.push('<rect data-nav="' + hd[1] + '" x="' + (hd[0] - 7).toFixed(1) + '" y="' + wy + '" width="14" height="' + wh + '" fill="transparent" style="cursor:ew-resize"/>');
-      out.push('<rect x="' + (hd[0] - 2.5).toFixed(1) + '" y="' + (wy + wh / 2 - 8) + '" width="5" height="16" rx="2.5" fill="#18212E" style="pointer-events:none"/>');
+      out.push('<rect x="' + (hd[0] - 2.5).toFixed(1) + '" y="' + (wy + wh / 2 - 8) + '" width="5" height="16" rx="2.5" fill="#12262B" style="pointer-events:none"/>');
     });
     nav.setAttribute("viewBox", "0 0 " + W + " " + NAVH);
     nav.innerHTML = out.join("");
   }
 
   // ---------- panels ----------
-  function glyphSvg(kind) { return '<svg viewBox="-10 -10 20 20" aria-hidden="true"><g fill="' + (kind === "aid" ? "#18212E" : "#FCFBF7") + '" stroke="#18212E" stroke-width="1.7" stroke-linejoin="round">' + SHAPE[kind] + '</g></svg>'; }
+  function glyphSvg(kind) { return '<svg viewBox="-10 -10 20 20" aria-hidden="true"><g fill="' + (kind === "aid" ? "#12262B" : "#FBFDFC") + '" stroke="#12262B" stroke-width="1.7" stroke-linejoin="round">' + SHAPE[kind] + '</g></svg>'; }
   function renderLegend() {
     var m = METRICS[state.metric], dom = domain(state.metric);
     var grad = "linear-gradient(90deg," + ["--h0", "--h1", "--h2", "--h3", "--h4"].map(css).join(",") + ")";
@@ -341,7 +341,7 @@
     dots.sort(function (a, b) { return b.th - a.th || a.r - b.r; });
     var out = '<svg class="hemi" viewBox="0 0 400 214" role="img" aria-label="' + esc(tt("hemiLabel")) + '">';
     dots.forEach(function (d, k) { var m = list[k]; out += '<circle cx="' + d.x.toFixed(1) + '" cy="' + d.y.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + pcol(m.party) + '"><title>' + esc(m.name + " · " + m.party + (t ? " · " + howOf(t, m).short : "")) + '</title></circle>'; });
-    out += '<text x="200" y="176" text-anchor="middle" font-size="40" font-family="EB Garamond,Georgia,serif" fill="#18212E">' + N + '</text><text x="200" y="196" text-anchor="middle" font-size="12" letter-spacing="1.2" font-family="Inter,system-ui,sans-serif" fill="#454E5C">' + esc((word || tt("seatWord")).toUpperCase()) + '</text></svg>';
+    out += '<text x="200" y="176" text-anchor="middle" font-size="40" font-family="EB Garamond,Georgia,serif" fill="#12262B">' + N + '</text><text x="200" y="196" text-anchor="middle" font-size="12" letter-spacing="1.2" font-family="Inter,system-ui,sans-serif" fill="#3A4F54">' + esc((word || tt("seatWord")).toUpperCase()) + '</text></svg>';
     return out;
   }
   var MAPCX = null;
@@ -360,7 +360,7 @@
       r.forEach(function (x) { tw += x.w; by[x.m.party] = (by[x.m.party] || 0) + x.w; });
       rows[mu.n] = r;
       keys = Object.keys(by).sort(function (a, b) { var ia = PO.indexOf(a), ib = PO.indexOf(b); return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib); });
-      var fill = "#D9D6CC";
+      var fill = "#DBE6E4";
       if (keys.length === 1) fill = pcol(keys[0]);
       else if (keys.length > 1) {
         split = true;

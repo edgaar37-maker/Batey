@@ -90,7 +90,7 @@ body:not([data-gpane="ley"]) #lawentry { display: none !important; }
    político de colores suaves (tinte del partido), el nombre del municipio y el alcalde al tocarlo */
 .elec-grid.gt-alc { display: block; }
 .gt-alc > .gtpane { max-width: none; border: 0; padding: 0; background: none; box-shadow: none; }
-.gt-alc { --alc: #18212E; --alc-rgb: 24,33,46; }
+.gt-alc { --alc: #12262B; --alc-rgb: 18,38,43; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gt-alc { --alc: #ECE8DE; --alc-rgb: 236,232,222; } }
 :root[data-theme="dark"] .gt-alc { --alc: #ECE8DE; --alc-rgb: 236,232,222; }
 .gt-alc .hx-in .hxmaponly { display: none; }

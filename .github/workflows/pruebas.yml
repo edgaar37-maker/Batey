@@ -45,6 +45,7 @@ jobs:
         run: |
           if [ -f package.json ] && grep -q '"test:db"' package.json; then
             npm ci
+            npm run test:filtro
             npm run test:db
           else
             echo "Todavía no hay pruebas de base de datos en esta rama."

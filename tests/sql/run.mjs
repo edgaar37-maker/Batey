@@ -966,10 +966,11 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
   // + las fuentes de las funciones del gobernante y del comisionado residente (10 dic. 2026)
   // + quién nombró a cada miembro de la Junta de Supervisión Fiscal (29 dic. 2026) y los distritos del Censo
   // + el registro de órdenes ejecutivas del Departamento de Estado y el informe R40555 del CRS (29 dic. 2026)
-  eq(r, { n: 6485, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
+  // + el Informe Económico al Gobernador 2013 (30 dic. 2026)
+  eq(r, { n: 6486, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  eq(c, { n: 57, mal: 0 }, "copias de documentos citados");
+  eq(c, { n: 61, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
   const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,
@@ -1256,6 +1257,101 @@ console.log("\nEl Batey: publicaciones, iniciativas y revisión");
     for (const f of ["batey_counts()", "topics_review()", "batey_guard()", "topic_reports_guard()", "has_personal_data(text)", "topic_links_before_insert()"])
       for (const r of ["anon", "authenticated"])
         if ((await owner(`select has_function_privilege('${r}', 'public.${f}', 'execute') p`)).rows[0].p) throw new Error(`${r} puede ejecutar ${f}`);
+  });
+}
+
+// ---------------------------------------------------------------------
+console.log("\nEl Batey: fotos y filtro automático");
+{
+  const A1 = await mk("Autora"), A2 = await mk("Otra persona"), Mo2 = await mk("Moderación");
+  await owner("insert into public.staff_roles (user_id, role) values ($1, 'moderator')", [Mo2]);
+  const svc = async (sql, p) => { await db.exec("reset role"); await db.query("select set_config('request.jwt.claim.sub', '', false)"); await db.exec("set role service_role"); try { return await db.query(sql, p); } finally { await db.exec("reset role"); } };
+  const post = async (u, txt) => (await as(u, "select public.create_post($1, 'Ponce') r", [txt])).rows[0].r;
+  const pub = (u, txt, fotos) => as(u, "select public.publish_photos($1, $2) r", [JSON.stringify({ p_body: txt, p_municipality: "Ponce", p_new: null }), JSON.stringify(fotos)]).then((x) => x.rows[0].r);
+  const begin = async (k, id, u) => (await svc("select public.filter_begin($1, $2, $3) r", [k, id, u])).rows[0].r;
+  const end = async (run, v, n = null) => (await svc("select public.filter_end($1, $2, $3) r", [run, v, n])).rows[0].r;
+  const st = async (id) => (await owner("select status::text s, review r from public.topics where id = $1", [id])).rows[0];
+  const uuid = () => crypto.randomUUID();
+  const sube = async (u) => { const p = `${u}/${uuid()}.jpg`; await as(u, "insert into storage.objects (bucket_id, name) values ('batey-fotos', $1)", [p]); return { path: p, w: 1200, h: 900 }; };
+  const nofoto = async (u, m) => { let e = ""; try { await sube(u); } catch (x) { e = x.message; } eq(/row-level security/.test(e), true, m); };
+
+  await ok("con el filtro apagado el texto sale como antes y no se admiten fotos", async () => {
+    eq((await post(A1, "Todo sigue igual por ahora")).review, false, "sale");
+    await nofoto(Mo2, "ni moderación sube fotos");
+  });
+  await fails("nadie enciende el filtro desde la app", () => as(Mo2, "select public.filter_enable()"), "permission denied");
+  await fails("nadie se aprueba con la función del filtro", () => as(A1, "select public.filter_end(1, 'limpio')"), "permission denied");
+  await svc("select public.filter_enable()");
+  let id;
+  await ok("con el filtro encendido todo espera, y lo limpio sale", async () => {
+    const r = await post(A1, "Vamos a recoger la basura del parque"); id = r.id;
+    eq(r.review, true, "espera"); eq(await st(id), { s: "hidden", r: "pending" }, "escondida");
+    eq(await begin("topic", id, A2), null, "otra persona no la pasa por el filtro");
+    const b = await begin("topic", id, A1); eq(b.text.includes("recoger la basura"), true, "texto");
+    eq(await begin("topic", id, A1), null, "una pasada a la vez");
+    eq(await end(b.run, "limpio"), "visible", "sale"); eq(await st(id), { s: "visible", r: null }, "visible");
+  });
+  await ok("lo dudoso espera con su motivo, que solo ve moderación", async () => {
+    const r = await post(A1, "Texto con una duda para revisar"), b = await begin("topic", r.id, A1);
+    eq(await end(b.run, "dudoso", "Nombra a una persona"), "pending", "espera");
+    eq(await begin("topic", r.id, A1), null, "no se repite hasta que salga limpio");
+    const q = (await as(Mo2, "select public.review_queue() q")).rows[0].q.find((x) => x.id === r.id && x.kind === "topic");
+    eq([q.why, q.pending], ["Nombra a una persona", true], "cola");
+    eq((await as(A1, "select count(*)::int n from public.filter_runs")).rows[0].n, 0, "privado");
+    await as(Mo2, "select public.review_topic($1, true)", [r.id]); eq((await st(r.id)).s, "visible", "aprobada");
+  });
+  await ok("si el filtro falla no sale, y se puede reintentar hasta cinco veces", async () => {
+    const r = await post(A1, "Una publicación cuando el filtro falla");
+    for (let k = 0; k < 5; k++) { const b = await begin("topic", r.id, A1); eq(await end(b.run, "error", "sin crédito"), "pending", "espera"); }
+    eq(await begin("topic", r.id, A1), null, "tope");
+  });
+  await ok("un teléfono lo decide una persona aunque el filtro diga limpio", async () => {
+    const r = await post(A1, "Llame al 787-555-0123 para ayudar"), b = await begin("topic", r.id, A1);
+    eq(await end(b.run, "limpio"), "pending", "espera");
+  });
+  await ok("lo grave no sale y queda en el registro público", async () => {
+    const r = await post(A1, "Contenido que el filtro bloquea"), b = await begin("topic", r.id, A1);
+    eq(await end(b.run, "grave", "x"), "hidden", "no sale"); eq(await st(r.id), { s: "hidden", r: null }, "cerrada");
+    eq((await as(null, "select note, moderator_id from public.moderation_log where topic_id = $1", [r.id])).rows[0], { note: "Filtro automático", moderator_id: null }, "registro");
+  });
+  await ok("los comentarios también pasan por el filtro y se aprueban en la cola", async () => {
+    const c = async (t) => (await as(A2, "insert into public.comments (topic_id, body) values ($1, $2) returning id, status::text s, review", [id, t])).rows[0];
+    const a = await c("Cuenten conmigo"), b = await c("Un comentario dudoso");
+    eq([a.s, a.review], ["hidden", "pending"], "espera");
+    eq((await as(null, "select count(*)::int n from public.comments where id = $1", [a.id])).rows[0].n, 0, "nadie lo ve");
+    eq(await end((await begin("comment", a.id, A2)).run, "limpio"), "visible", "sale");
+    await end((await begin("comment", b.id, A2)).run, "dudoso", "duda");
+    eq((await as(Mo2, "select public.review_queue() q")).rows[0].q.some((x) => x.kind === "comment" && x.id === b.id && x.pending && x.why === "duda"), true, "cola");
+    await as(Mo2, "select public.review_comment($1, true)", [b.id]);
+    eq((await owner("select status::text s, review from public.comments where id = $1", [b.id])).rows[0], { s: "visible", review: null }, "aprobado");
+  });
+  await ok("cambiar el lugar de una iniciativa vuelve a pasar por el filtro; cambiar la fecha no", async () => {
+    const r = (await as(A1, "select public.create_post('Vamos a sembrar', 'Ponce', null, $1) r", [JSON.stringify({ title: "Sembrar en la plaza", place: "Plaza" })])).rows[0].r;
+    const b = await begin("topic", r.id, A1); eq(b.text.includes("Plaza"), true, "incluye el lugar"); await end(b.run, "limpio");
+    await as(A1, "select public.update_initiative($1, '2099-01-01', '09:00', 'Plaza', 12)", [r.initiative_id]); eq((await st(r.id)).s, "visible", "fecha");
+    await as(A1, "select public.update_initiative($1, '2099-01-01', '09:00', 'Otro lugar', 12)", [r.initiative_id]); eq((await st(r.id)).r, "pending", "lugar");
+    eq((await begin("topic", r.id, A1)) !== null, true, "texto nuevo, pasada nueva");
+  });
+  await ok("las fotos: por ahora solo moderación las sube y las ve", async () => {
+    await nofoto(A1, "el público todavía no");
+    const f = await sube(Mo2), r = await pub(Mo2, "Así quedó el parque", [f]);
+    const b = await begin("topic", r.id, Mo2); eq(b.photos, [f.path], "el filtro las recibe"); await end(b.run, "limpio");
+    const ve = async (u) => [(await as(u, "select photos from public.batey_posts where id = $1", [r.id])).rows[0].photos?.length ?? 0,
+      (await as(u, "select count(*)::int n from storage.objects where name = $1", [f.path])).rows[0].n,
+      (await as(u, "select public.batey_feed(null, false, null, true, 50) q")).rows[0].q.find((x) => x.id === r.id).photos?.length ?? 0];
+    eq([await ve(Mo2), await ve(A1), await ve(null)], [[1, 1, 1], [0, 0, 0], [0, 0, 0]], "quién las ve");
+    await owner("update public.batey_settings set photos_open = true");
+    eq([await ve(A1), await ve(null)], [[1, 1, 1], [1, 1, 1]], "abiertas");
+  });
+  await ok("una foto en revisión, ajena o de una publicación borrada no se abre", async () => {
+    const f = await sube(A1), r = await pub(A1, "Una foto que espera", [f]), n = async (u) => (await as(u, "select count(*)::int n from storage.objects where name = $1", [f.path])).rows[0].n;
+    eq([await n(null), await n(A2), await n(A1), await n(Mo2)], [0, 0, 1, 1], "en revisión");
+    let e = ""; try { await pub(A2, "Con una foto ajena", [f]); } catch (x) { e = x.message; } eq(e.includes("no llegó completa"), true, "ajena");
+    e = ""; try { await pub(A1, "Con una que no existe", [{ path: `${A1}/${uuid()}.jpg`, w: 10, h: 10 }]); } catch (x) { e = x.message; } eq(e.includes("no llegó completa"), true, "sin archivo");
+    e = ""; try { await as(A2, "insert into storage.objects (bucket_id, name) values ('batey-fotos', $1)", [`${A1}/${uuid()}.jpg`]); } catch (x) { e = x.message; } eq(/row-level/.test(e), true, "carpeta ajena");
+    await as(A1, "select public.delete_my_topic($1)", [r.id]); eq([await n(null), await n(Mo2)], [0, 0], "borrada");
+    await owner("update storage.objects set created_at = now() - interval '2 hours' where name = $1", [f.path]);
+    eq((await svc("select * from public.photo_orphans() p")).rows.map((x) => x.p), [f.path], "el archivo se limpia");
   });
 }
 

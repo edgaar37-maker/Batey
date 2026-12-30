@@ -1,7 +1,7 @@
 .elec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px; }
 .elec-head > div { min-width: 0; }
 .rbtn { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 600; }
-.rbtn:hover { background: #162a46; }
+.rbtn:hover { background: #0C3D4A; }
 .rbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .elec-head .eyebrow { margin: 0; }
 .elec-grid { display: flex; flex-direction: column; gap: 18px; }
@@ -54,8 +54,8 @@
 .emap.zoomed { touch-action: none; }
 /* nombres de los municipios (solo con el mapa acercado): los colores del mapa son claros en los dos temas */
 .emap .mlab { pointer-events: none; font-family: var(--f-sans); font-weight: 600; }
-.emap .mlab text { fill: #18212E; stroke: rgba(255,255,255,.6); stroke-linejoin: round; paint-order: stroke; text-anchor: middle; transition: opacity .15s ease; }
-.emap .mlab text.dim { fill: var(--mlab-dim, #18212E); stroke: none; opacity: .5; }
+.emap .mlab text { fill: #12262B; stroke: rgba(255,255,255,.6); stroke-linejoin: round; paint-order: stroke; text-anchor: middle; transition: opacity .15s ease; }
+.emap .mlab text.dim { fill: var(--mlab-dim, #12262B); stroke: none; opacity: .5; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mlab-dim: #ECE8DE; } }
 :root[data-theme="dark"] { --mlab-dim: #ECE8DE; }
 .emap.panning, .emap.panning path.m { cursor: grabbing; }
@@ -112,8 +112,8 @@
 .seatrules p { margin: 0 0 8px; } .seatrules p:last-child { margin-bottom: 0; } .seatrules b { color: var(--ink); font-weight: 600; }
 .ekey { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--ink2); }
 .ekey i { display: inline-block; width: 22px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--ink); }
-.ekey i.sp { background: repeating-linear-gradient(135deg, #B9CBE6 0 3px, #F2D79B 3px 6px); }
-.ekey i.dt { background: #D6D6A0 radial-gradient(circle, rgba(var(--ink-rgb),.6) 1px, transparent 1.4px) 0 0 / 5px 5px; }
+.ekey i.sp { background: repeating-linear-gradient(135deg, #A9CFE0 0 3px, #EAD7A0 3px 6px); }
+.ekey i.dt { background: #CDD39C radial-gradient(circle, rgba(var(--ink-rgb),.6) 1px, transparent 1.4px) 0 0 / 5px 5px; }
 .ekey i.ln { height: 0; border-width: 2px 0 0; width: 22px; vertical-align: 3px; }
 .ekey i.ln2 { height: 0; border-width: 1px 0 0; width: 22px; vertical-align: 3px; }
 .seatbars { display: flex; flex-direction: column; gap: 8px; }
@@ -121,7 +121,7 @@
 .sbar > b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .sbar > div { display: flex; gap: 2px; min-width: 0; }
 .sbar span { padding: 4px 8px; border-radius: 4px; border: 1px solid; font-size: 12px; font-weight: 600; min-width: 0; line-height: 1.3; }
-.sbar .s-d { background: var(--c-EDF1F7, #EDF1F7); border-color: var(--c-A9B6C9, #A9B6C9); color: var(--t-1E3556, #1E3556); }
+.sbar .s-d { background: var(--c-EDF1F7, #EEF2F4); border-color: var(--c-A9B6C9, #9FB7BE); color: var(--t-1E3556, #0F4C5C); }
 .sbar .s-al { background: var(--c-FBF3DC, #FBF3DC); border-color: var(--c-D9C58B, #D9C58B); color: var(--t-7A5A12, #7A5A12); }
 .rule { padding: 12px 0; border-top: 1px solid var(--rule); align-content: start; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 10px; }
 .rule .n { font: 600 12px Inter, system-ui, sans-serif; color: var(--accent); padding-top: 2px; font-variant-numeric: tabular-nums; }
@@ -151,7 +151,7 @@
 .mapfoot .elegend { justify-content: center; gap: 2px 4px; }
 .mapfoot .elegend button { border: 0; background: transparent; font-size: 12.5px; padding: 2px 6px 2px 2px; gap: 5px; }
 .mapfoot .elegend button:hover, .mapfoot .elegend button[aria-pressed="true"] { background: var(--card); }
-.mapfoot .elegend i { border: 0; box-shadow: inset 0 0 0 1px rgba(24,33,46,.35); }
+.mapfoot .elegend i { border: 0; box-shadow: inset 0 0 0 1px rgba(18,38,43,.35); }
 .ekeyb { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--rule2); border-radius: 50%; background: transparent; color: var(--muted); font: italic 600 12px/1 Georgia, serif; cursor: pointer; }
 .ekeyb:hover, .ekeyb[aria-expanded="true"] { border-color: var(--ink2); color: var(--ink); }
 .ekeyb:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }

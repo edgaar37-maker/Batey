@@ -1,0 +1,6 @@
+# Solo declara la función que se publica desde main con la integración de GitHub.
+# La sesión se comprueba dentro de la función (auth.getUser), con cualquier tipo de llave de firma.
+project_id = "borinquen"
+
+[functions.filtro]
+verify_jwt = false

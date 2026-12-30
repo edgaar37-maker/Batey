@@ -168,11 +168,23 @@ test.describe("Pestañas", () => {
       await expect(page.locator(".ec-now .srci")).toHaveCount(1);
     }
     // La cifra en millones lo dice en su recuadro; el ingreso son dólares por hogar. El nombre completo va como título
-    for (const [k, corta, titulo] of [["gdp", /^\$[\d,]+\sM$/, "Producto Interno Bruto (PIB)"], ["debt", /^\$[\d,]+\sM$/, "Deuda pública"], ["medinc", /^\$[\d,]+$/, "Ingreso mediano del hogar"]]) {
+    for (const [k, corta, titulo] of [["gdp", /^\$[\d,]+\sM$/, "Producto Interno Bruto (PIB)"], ["debt", /^\$[\d,]+\sM$/, "Deuda pública y PNB"], ["medinc", /^\$[\d,]+$/, "Ingreso mediano del hogar"]]) {
       await page.locator(`[data-ecind="${k}"]`).click();
       await expect(page.locator(`[data-ecind="${k}"] b`)).toHaveText(corta);
       await expect(page.locator(".ec-cap h3")).toHaveText(titulo);
     }
+    // Deuda: dos líneas en la misma escala (la de la deuda, cortada en 2018), rotuladas «PNB» y «Deuda», con los cinco momentos y quién sigue en quiebra
+    await page.locator('[data-ecind="debt"]').click();
+    await expect(page.locator("#ecPlot .ln")).toHaveCount(3);
+    await expect(page.locator("#ecPlot .v")).toHaveText([/^PNB \$[\d,]+\sM$/, /^Deuda \$[\d,]+\sM$/]);
+    await expect(page.locator(".ec-per")).toContainText(/^Por cada dólar de PNB, el gobierno debe \d+¢/);
+    await expect(page.locator(".ec-hi li .srci")).toHaveCount(5);
+    await expect(page.locator(".ec-st p .srci")).toHaveCount(2);
+    await page.locator(".ec-per .srci").click();
+    await expect(page.locator(".srcpop .srci")).toHaveCount(2);
+    await page.keyboard.press("Escape");
+    await page.locator('[data-ecind="medinc"]').click();
+    await expect(page.locator(".ec-hi")).toHaveCount(0);
     // Todas las cifras de la serie, cada una con el botón de su documento
     await page.locator(".ec-tab summary").click();
     await expect(page.locator(".ec-tab tr").nth(1)).toContainText("2025");
@@ -645,7 +657,7 @@ test.describe("Estructura", () => {
     await expect(page.locator("[role=dialog]:visible")).toHaveCount(0);
     await expect(f.locator('[data-fugr="leg"]')).toHaveAttribute("aria-expanded", "true");
     // Cada rama lleva el color de su franja en Estructura (pedido del dueño, 29 dic. 2026)
-    for (const [r, c] of [["leg", "rgb(225, 174, 170)"], ["exe", "rgb(183, 221, 232)"], ["jud", "rgb(217, 179, 255)"]]) await expect(f.locator(`[data-fugr="${r}"]`)).toHaveCSS("background-color", c);
+    for (const [r, c] of [["leg", "rgb(175, 208, 178)"], ["exe", "rgb(163, 208, 220)"], ["jud", "rgb(194, 200, 226)"]]) await expect(f.locator(`[data-fugr="${r}"]`)).toHaveCSS("background-color", c);
     await f.locator('[data-fugr="exe"]').click();
     await f.locator('[data-fuall="exe"]').click();
     await f.locator('.fu-tree [data-fuag="salud"]').click();
@@ -1196,8 +1208,8 @@ test.describe("El Batey: iniciativas de pueblo", () => {
   const YO = "11111111-2222-4333-8444-555555555555", OTRA = "99999999-2222-4333-8444-555555555555";
   const ini = () => ({ id: 5, title: "Pintar la cancha", municipality: "Caguas", on: "2099-01-09", at: "09:00", place: "Cancha del barrio", goal: 4, people: 2, status: "open", created_by: OTRA });
   const pub = (x) => ({ id: 1, title: "", body: "", municipality: null, district: null, created_by: OTRA, created_by_name: "Luis", created_at: "2098-12-30T12:00:00Z", last_activity_at: "2098-12-30T12:00:00Z", law_of: null, comments: 0, likes: 0, status: "visible", review: null, moment: null, initiative_id: null, initiative: null, ...x });
-  async function base(page, { sesion = true, staff = false } = {}) {
-    const llamadas = [], i = ini();
+  async function base(page, { sesion = true, staff = false, ajustes = null, filtro = null } = {}) {
+    const llamadas = [], comentarios = [], i = ini();
     const posts = [pub({ id: 1, body: "La cancha no tiene líneas.", municipality: "Caguas", moment: "start", initiative_id: 5, initiative: i }), pub({ id: 2, body: "¿Quién sale temprano hacia Caguas?", municipality: "Gurabo", likes: 3 })];
     await page.addInitScript(([id, s]) => {
       localStorage.setItem("bt-pueblo", "Caguas");
@@ -1206,6 +1218,10 @@ test.describe("El Batey: iniciativas de pueblo", () => {
     await page.route("**/rest/v1/**", (ruta) => {
       const q = ruta.request(), u = new URL(q.url()), t = u.pathname.replace("/rest/v1/", ""), d = q.postDataJSON();
       const da = (x) => ruta.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(x) });
+      if (t === "batey_settings") return da(ajustes ? [ajustes] : []);
+      if (t === "comments" && q.method() === "POST") { llamadas.push(["comments", d]); comentarios.push({ id: 70, parent_id: null, author_id: YO, body: d.body, source_url: null, source_tier: 0, useful_count: 0, status: "hidden", review: "pending", created_at: "2098-12-30T13:00:00Z", profiles: { display_name: "Persona de Prueba" } }); return da([{ id: 70, status: "hidden" }]); }
+      if (t === "comments") return da(comentarios);
+      if (t === "rpc/publish_photos") { posts.push(pub({ id: 9, body: d.p_post.p_body, municipality: "Caguas", created_by: YO, created_by_name: "Persona de Prueba", review: "pending", status: "hidden", photos: d.p_photos })); llamadas.push(["publish_photos", d]); return da({ id: 9, initiative_id: null, review: true }); }
       if (t.startsWith("rpc/") && !/batey_|review_queue/.test(t)) llamadas.push([t.slice(4), d]);
       if (t === "rpc/batey_feed") return da(d.p_towns ? posts.filter((p) => d.p_towns.includes(p.municipality)) : posts.filter((p) => ![].concat(d.p_skip || []).includes(p.municipality)));
       if (t === "rpc/batey_places") return da([{ municipality: "Caguas", posts: 1, last_at: "2098-12-30T12:00:00Z" }]);
@@ -1220,8 +1236,99 @@ test.describe("El Batey: iniciativas de pueblo", () => {
       if (t === "staff_roles") return da(staff ? [{ user_id: YO, role: "moderator" }] : []);
       return da([]);
     });
+    // Las fotos y el filtro, también de mentira
+    await page.route("**/storage/v1/**", (ruta) => {
+      const q = ruta.request(), u = new URL(q.url()).pathname, da = (x) => ruta.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(x) });
+      if (u.endsWith("/sign/batey-fotos")) return da(q.postDataJSON().paths.map((path) => ({ path, signedURL: "/object/sign/batey-fotos/" + path + "?token=t", error: null })));
+      if (q.method() === "POST") { fotos.push(q.postDataBuffer()); return da({ Key: "x" }); }
+      return ruta.fulfill({ status: 200, contentType: "image/jpeg", body: fotos[0] });
+    });
+    const fotos = llamadas.fotos = [];
+    await page.route("**/functions/v1/filtro", (ruta) => {
+      const d = ruta.request().postDataJSON(), r = filtro ? filtro(d, posts, comentarios) : null; llamadas.push(["filtro", d]);
+      return r ? ruta.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(r) }) : ruta.fulfill({ status: 500, contentType: "application/json", body: "{}" });
+    });
     return llamadas;
   }
+  // Un JPEG con una marca de lugar escondida, como los del teléfono
+  const foto = async (page, w, h) => {
+    const b = Buffer.from(await page.evaluate(([w, h]) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.fillStyle = "#3F7A4C"; x.fillRect(0, 0, w, h); return c.toDataURL("image/jpeg").split(",")[1]; }, [w, h]), "base64");
+    const m = Buffer.from("Exif\0\0LUGAR-SECRETO"), t = Buffer.from([0xff, 0xe1, 0, m.length + 2]);
+    return { name: "foto.jpg", mimeType: "image/jpeg", buffer: Buffer.concat([b.subarray(0, 2), t, m, b.subarray(2)]) };
+  };
+  const PRENDIDO = { filter_on: true, photos_open: false };
+
+  test("Fotos: se reducen, pierden el lugar escondido, pasan por el filtro y salen", async ({ page, errores }) => {
+    const llamadas = await base(page, { staff: true, ajustes: PRENDIDO, filtro: (d, posts) => { Object.assign(posts.find((p) => p.id === d.id), { status: "visible", review: null }); return { estado: "visible" }; } });
+    await abrir(page, "#batey");
+    await page.locator("#batey .wr").click();
+    await page.locator("#pbText").fill("Así quedó la cancha");
+    await page.locator("#btFotos").setInputFiles([await foto(page, 3200, 2400), await foto(page, 600, 800), await foto(page, 500, 500)]);
+    await expect(page.locator("#batey .bt-pf .g img")).toHaveCount(3);
+    await page.locator('#batey [data-act="phdel"]').last().click();
+    await expect(page.locator("#batey .bt-pf .g img")).toHaveCount(2);
+    await expect(page.locator("#pbText")).toHaveValue("Así quedó la cancha");
+    await page.locator('#batey .pub [type="submit"]').click();
+    await expect(page.locator("#batey .bt-ok2")).toContainText("Publicado");
+    expect(llamadas.map((x) => x[0])).toEqual(["publish_photos", "filtro"]);
+    expect(llamadas[0][1].p_photos.map((f) => [f.w, f.h])).toEqual([[1600, 1200], [600, 800]]);
+    expect(llamadas[0][1].p_photos[0].path).toMatch(new RegExp("^" + YO + "/[0-9a-f-]{36}\\.jpg$"));
+    expect(llamadas[1][1]).toEqual({ tipo: "topic", id: 9 });
+    expect(llamadas.fotos.length).toBe(2);
+    expect(llamadas.fotos.some((b) => b.includes("LUGAR-SECRETO"))).toBe(false);
+    await expect.poll(() => page.locator("#batey .bt-ft img").first().evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await page.locator("#batey .bt-ft button").nth(1).click();
+    await expect(page.locator("dialog.bt-lb img")).toHaveCount(2);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.bt-lb")).toHaveCount(0);
+  });
+
+  test("Si el filtro no responde, la publicación espera y no se dice que salió", async ({ page, errores }) => {
+    const llamadas = await base(page, { staff: true, ajustes: PRENDIDO });
+    await abrir(page, "#batey");
+    await page.locator("#batey .wr").click();
+    await page.locator("#pbText").fill("Vamos a limpiar la playa");
+    await page.locator("#btFotos").setInputFiles(await foto(page, 400, 300));
+    await expect(page.locator("#batey .bt-pf .g img")).toHaveCount(1);
+    await page.locator('#batey .pub [type="submit"]').click();
+    await expect(page.locator("#batey .bt-wt")).toContainText("saldrá cuando alguien del equipo la apruebe");
+    await expect(page.locator("#batey .bt-ok2")).toHaveCount(0);
+    expect(llamadas.map((x) => x[0])).toEqual(["publish_photos", "filtro"]);
+  });
+
+  test("Mientras las fotos no están abiertas, solo moderación puede añadirlas", async ({ page, errores }) => {
+    await base(page, { ajustes: PRENDIDO });
+    await abrir(page, "#batey");
+    await page.locator("#batey .wr").click();
+    await expect(page.locator("#pbText")).toBeVisible();
+    await expect(page.locator("#batey .bt-rules")).toContainText("OpenAI y Claude");
+    await expect(page.locator("#btFotos")).toHaveCount(0);
+  });
+
+  test("Un comentario dudoso sale «En revisión» solo a quien lo escribió", async ({ page, errores }) => {
+    const llamadas = await base(page, { ajustes: PRENDIDO, filtro: () => ({ estado: "pending" }) });
+    await abrir(page, "#batey/publicacion/2");
+    await page.locator("#btBody").fill("Un comentario para revisar");
+    await page.locator('#batey [data-form="post"] [type="submit"]').click();
+    await expect(page.locator("#batey .bt-c .bt-wt")).toContainText("En revisión");
+    expect(llamadas.map((x) => x[0])).toEqual(["comments", "filtro"]);
+    expect(llamadas[1][1]).toEqual({ tipo: "comment", id: 70 });
+  });
+
+  test("Encender el filtro: dice qué falta y solo queda encendido si las llaves responden", async ({ page, errores }) => {
+    let listas = false;
+    const llamadas = await base(page, { staff: true, ajustes: { filter_on: false, photos_open: false }, filtro: () => (listas ? { encendido: true } : { encendido: false, motivo: "Falta poner: OPENAI_API_KEY" }) });
+    await abrir(page, "#batey");
+    await page.locator('#batey [data-act="queue"]').click();
+    await page.locator('#batey [data-act="autoon"]').click();
+    await expect(page.locator("#batey .bt-off .bt-err")).toContainText("Falta poner: OPENAI_API_KEY");
+    listas = true;
+    await page.locator('#batey [data-act="autoon"]').click();
+    await expect(page.locator("#batey .bt-ok2")).toContainText("El filtro está encendido");
+    await expect(page.locator("#batey .bt-off")).toHaveCount(0);
+    expect(llamadas.map((x) => x[1])).toEqual([{ accion: "encender" }, { accion: "encender" }]);
+  });
 
   test("Primero su pueblo, luego la isla, y «Me apunto» cuenta", async ({ page, errores }) => {
     const llamadas = await base(page);
@@ -1233,7 +1340,7 @@ test.describe("El Batey: iniciativas de pueblo", () => {
     await expect(page.locator("#batey")).not.toContainText("Novedades");
     await page.locator('#batey [data-post="1"] [data-act="join"]').click();
     await expect(page.locator('#batey [data-post="1"]')).toContainText("3 van, falta 1");
-    expect(llamadas).toEqual([["join_initiative", { p_id: 5, p_on: true }]]);
+    expect([...llamadas]).toEqual([["join_initiative", { p_id: 5, p_on: true }]]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 
@@ -1263,7 +1370,7 @@ test.describe("El Batey: iniciativas de pueblo", () => {
     await expect(page.locator("#batey .bt-p")).toHaveCount(2);
     await page.locator('#batey [data-act="join"]').first().click();
     await expect(page.locator('input[type="password"]').first()).toBeVisible();
-    expect(llamadas).toEqual([]);
+    expect([...llamadas]).toEqual([]);
   });
 
   // Quejas del dueño, 29 dic. 2026: «el batey se tarda mucho en cargar»

@@ -95,7 +95,7 @@ ENTIDADES = [
 
 # URL → entidad que produce el documento (primera regla que cuadra)
 REGLAS = [
-    (r"congress\.gov/crs|crsreports\.congress\.gov", "crs"), (r"docs\.pr\.gov/files/Estado/", "estado"), (r"docs\.pr\.gov/files/OGP/", "ogp"), (r"docs\.pr\.gov/files/AAFAF/", "aafaf"), (r"docs\.pr\.gov/files/JR/", "jretiro"),
+    (r"congress\.gov/crs|crsreports\.congress\.gov", "crs"), (r"docs\.pr\.gov/files/Estado/", "estado"), (r"docs\.pr\.gov/files/OGP/", "ogp"), (r"docs\.pr\.gov/files/JP-", "jp"), (r"docs\.pr\.gov/files/AAFAF/", "aafaf"), (r"docs\.pr\.gov/files/JR/", "jretiro"),
     (r"estadisticas\.pr\.gov", "inst"), (r"poderjudicial\.pr", "tsupremo"), (r"everycrsreport\.com", "crs"),
     (r"data\.bls\.gov/timeseries", "bls"), (r"trumanlibrary\.gov", "nara"), (r"energia\.pr\.gov", "nepr"), (r"fred\.stlouisfed\.org", "fred"), (r"data\.worldbank\.org", "bancomundial"), (r"census\.gov", "census"),
     (r"centropr\.hunter\.cuny\.edu", "centropr"), (r"wikipedia\.org", "wikipedia"), (r"topuertorico\.org", "topuertorico"),
@@ -116,7 +116,7 @@ REGLAS = [
     (r"justia\.com", "justia"), (r"law\.cornell\.edu", "cornell-lii"), (r"d1tvxue8o4w0fl\.cloudfront\.net/statute/laws-of-puerto-rico", "leyespr-cloudfront"),
 ]
 MEDIOS = {e[0] for e in ENTIDADES if e[2] == "medio"}
-OFICIAL = {"ogp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr", "roosevelt", "adsef"}
+OFICIAL = {"ogp", "jp", "aafaf", "jretiro", "inst", "tsupremo", "crs", "census", "sen", "cam", "osl", "fortaleza", "cee", "jsf", "contr", "gao", "fema", "doe", "uscongreso", "gpo", "nepr", "roosevelt", "adsef"}
 DOC = re.compile(r"\.(pdf|xlsx?|csv|zip)$", re.I)
 
 def cita_id(url):

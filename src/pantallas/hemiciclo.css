@@ -138,16 +138,21 @@ html.hx-lock { overflow: hidden; }
 .hx-vis.vote-on g.hxd.vx text { fill: #3A4F54; }
 .hx-vis.vote-on g.hxd circle { transition: fill .25s; }
 .hx-vis.has-sel .hxd.mate:not(.sel) circle { opacity: .6; } .hx-vis.has-sel .hxd.mate:not(.sel) .hxt { opacity: .8; }
-.hxvl > li > button.mvy { background: var(--c-E3F2E8, #E3F2E8); border-color: #2E7D4F; box-shadow: inset 4px 0 0 #2E7D4F; }
-.hxvl > li > button.mvn { background: var(--c-FBE6E4, #FBE6E4); border-color: #B3261E; box-shadow: inset 4px 0 0 #B3261E; }
-.hxvl > li > button.mva { background: var(--c-FBF1D8, #FBF1D8); border-color: #D9A21B; box-shadow: inset 4px 0 0 #D9A21B; }
-.hxvotes.for-m .hxvl > li > button.mvx { opacity: .6; }
+/* Voto de la persona escogida. Con «.hxvotes.for-m» para que la lista con rayas de la pestaña (.hx-in .hxvl) no le quite el fondo */
+.hxvotes.for-m .hxvl { gap: 10px 28px; }
+.hxvotes.for-m .hxvl > li > button { --mv: #7A766C; border: 0; border-radius: 10px; padding: 12px 14px 12px 20px; background: var(--c-EFEDE8, #EEF2F1); box-shadow: inset 7px 0 0 var(--mv); }
+.hxvotes.for-m .hxvl > li.open > button { border-radius: 10px 10px 0 0; }
+.hxvotes.for-m .hxvl > li > button.mvy { --mv: #2E7D4F; background: var(--c-E3F2E8, #E3F2E8); }
+.hxvotes.for-m .hxvl > li > button.mvn { --mv: #B3261E; background: var(--c-FBE6E4, #FBE6E4); }
+.hxvotes.for-m .hxvl > li > button.mva { --mv: #D9A21B; background: var(--c-FBF1D8, #FBF1D8); }
+.hxvotes.for-m .hxvl > li > button:hover { box-shadow: inset 7px 0 0 var(--mv), inset 0 0 0 1px var(--mv); }
+.mvl { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); }
+.mvl b { padding: 3px 10px; border-radius: 99px; background: var(--mv); color: #fff; font-weight: 600; }
+.mva .mvl b { color: #12262B; }
+.mvwho { margin: 4px 0 0; font-size: 13.5px; color: var(--ink2); }
 .vthist .vsw { width: 10px; height: 10px; }
 .hx-vis.vote-on g.hxd.vau circle { fill: #C9962B; } .hx-vis.vote-on g.hxd.vab circle { fill: #7A766C; } .hx-vis.vote-on g.hxd.vu circle { fill: var(--c-E3DFD5, #DBE6E4); } .hx-vis.vote-on g.hxd.vu text { fill: #5A6070; }
 .hb-au { background: #C9962B; } .hb-y { background: #2E7D4F; } .hb-n { background: #B3261E; } .hb-ab { background: #7A766C; } .hb-u { background: var(--c-E3DFD5, #DBE6E4); }
-.hxvl > li > button.mvau { background: var(--c-FBF3DE, #FBF3DE); border-color: #C9962B; box-shadow: inset 4px 0 0 #C9962B; }
-.hxvl > li > button.mvab { background: var(--c-EFEDE8, #F4F8F7); border-color: #7A766C; box-shadow: inset 4px 0 0 #7A766C; }
-.hxvotes.for-m .hxvl > li > button.mvu { opacity: .6; }
 .vtm i.neg { color: var(--t-B3261E, #B3261E); }
 .hx-vis.has-sf:not(.has-sel):not(.vote-on) .hxd:not(.sfh) circle { opacity: .22; } .hx-vis.has-sf:not(.has-sel):not(.vote-on) .hxd:not(.sfh) .hxt { opacity: .4; }
 .hx-vis.has-sf .hxd circle, .hx-vis.has-sf .hxd .hxt { transition: opacity .2s; }

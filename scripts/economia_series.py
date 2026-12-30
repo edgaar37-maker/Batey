@@ -24,7 +24,7 @@ APE = "apendice-estadistico-del-informe-economico-al-gobernador"
 def copia(u, h):
     """Ruta en R2 de la copia de un documento citado, solo si su huella es la misma que se acaba de leer."""
     with open("data/fuentes/documentos-citados.json", encoding="utf-8") as f: L = json.load(f)["documentos"]
-    return next((d["ruta"] for d in L if d["url"] == u and d["sha256"] == h), None)
+    return next((d["ruta"] for d in L if d["url"] == urllib.parse.unquote(u) and d["sha256"] == h), None)
 
 
 def baja(u, datos=None):
@@ -155,12 +155,28 @@ def bls(serie):
         print("BLS", i, len(M), "años;", sum("M13" in m for m in M.values()), "con promedio", r.get("message"))
     return [out[a] for a in sorted(out)]
 
+IEG13 = "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Programa%20de%20Planificaci%C3%B3n%20Econ%C3%B3mica%20y%20Social/Informe%20Economico%20Gobernadora/Informe-Economico-al-Gobernador-2013.pdf"
+def informe_2013(tabla, fila, anios, _p={}):
+    """Los años anteriores a los que traen los Apéndices en Excel: el Informe Económico al Gobernador de 2013 (PDF)."""
+    if not _p:
+        b = baja(IEG13); _p.update(h=hashlib.sha256(b).hexdigest(), P=paginas(b))
+    for n, p in enumerate(_p["P"], 1):
+        if not re.search(rf"TABLA {tabla} - ", p): continue
+        Y = next(([int(y) for y in re.findall(r"\b(20\d\d)[rp]?\b", l)] for l in p.split("\n") if len(re.findall(r"\b20\d\d[rp]?\b", l)) == 10), None)
+        l = next((l for l in p.split("\n") if l.strip().startswith(fila)), None)
+        if not Y or not l: continue
+        V = [num(x) for x in re.findall(r"\d[\d,]*\.\d", l)]
+        if len(V) != len(Y): sys.exit(f"Tabla {tabla}: {len(V)} cifras para {len(Y)} años")
+        return [{"a": a, "v": v, "e": None, "producto": cita_id(IEG13), "url": IEG13, "ruta": copia(IEG13, _p["h"]), "sha256": _p["h"], "pagina": n,
+                 "lugar": f"Informe Económico al Gobernador 2013, Tabla {tabla}, fila {fila}, columna {a}"} for a, v in zip(Y, V) if a in anios]
+    sys.exit(f"Sin la tabla {tabla} en el informe de 2013")
+
 X25 = X20 = r"\.xlsx$"
 def ape(hoja, fila, **k): return une(de_hoja(APE, r"/2020\.zip$", X20, hoja, fila, anios=range(2011, 2016), **k), de_hoja(APE, r"/2025\.zip$", X25, hoja, fila, **k))
 
 S = {
  "gdp": ("Producto interno bruto", "millones de dólares", "fiscal", "Junta de Planificación", ape("1", "Producto interno bruto")),
- "gnp": ("Producto nacional bruto", "millones de dólares", "fiscal", "Junta de Planificación", ape("1", "Producto bruto")),
+ "gnp": ("Producto nacional bruto", "millones de dólares", "fiscal", "Junta de Planificación", une(informe_2013(1, "Producto nacional bruto", range(2004, 2011)), ape("1", "Producto bruto"))),
  "act": ("Índice de Actividad Económica", "índice, enero de 1980 = 100", "fiscal", "Departamento de Desarrollo Económico y Comercio", de_hoja("indice-de-actividad-economica-coincidente", r"\.zip$", r"Data.*\.xlsx$", "EAI01", "Average")),
  "unemp": ("Desempleo", "por ciento", "natural", "Negociado de Estadísticas del Trabajo federal (BLS)", bls("LAUST720000000000003")),
  "lf": ("Fuerza laboral (cronología)", "personas", "natural", "Negociado de Estadísticas del Trabajo federal (BLS)", bls("LAUST720000000000006")),
@@ -170,7 +186,8 @@ S = {
  "pov": ("Personas bajo el nivel de pobreza", "por ciento", "natural", "Negociado del Censo federal", censo("pov")),
  "rev": ("Ingresos netos al Fondo General", "millones de dólares", "fiscal", "Departamento de Hacienda", ape("28", "TOTAL")),
  "fed": ("Transferencias federales", "millones de dólares", "fiscal", "Junta de Planificación", ape("21", "Gobierno federal, total")),
- "debt": ("Deuda pública bruta", "millones de dólares", "fiscal", "Autoridad de Asesoría Financiera (AAFAF), en el Apéndice Estadístico de la Junta de Planificación", de_hoja(APE, r"/2025\.zip$", X25, "29", "TOTAL")),
+ "debt": ("Deuda pública bruta", "millones de dólares", "fiscal", "Banco Gubernamental de Fomento y, desde 2017, Autoridad de Asesoría Financiera (AAFAF), en los informes de la Junta de Planificación",
+          une(informe_2013(29, "TOTAL", range(2004, 2009)), de_hoja(APE, r"/2020\.zip$", X20, "29", "TOTAL"), de_hoja(APE, r"/2025\.zip$", X25, "29", "TOTAL"))),
  "pop": ("Población", "personas", "natural", "Negociado del Censo federal", poblacion()),
 }
 # El índice de actividad del año fiscal en curso trae un promedio parcial: solo años con sus doce meses

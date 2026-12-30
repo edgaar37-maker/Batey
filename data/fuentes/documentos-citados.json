@@ -1,6 +1,6 @@
 {
  "fuente": "Fuentes citadas en Borinquen (documentos oficiales o de dominio público)",
- "consultado": "2026-12-29",
+ "consultado": "2026-12-30",
  "nota": "Copia exacta de cada documento oficial que cita la app (ver fuentes-citadas.json).",
  "documentos": [
   {
@@ -245,6 +245,15 @@
    "ruta": "citadas/gpo/cita-1qlazln-statute-61-pg770.pdf",
    "sha256": "e4e8788e92e8fbd4f9e9a259cea7c83f225921d84f0d05bee6950446b9208123",
    "bytes": 373496
+  },
+  {
+   "producto": "cita-2t30oy",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/JP-Junta de Planificacion/Programa de Planificación Económica y Social/Informe Economico Gobernadora/Informe-Economico-al-Gobernador-2013.pdf",
+   "archivo": "cita-2t30oy-informe-economico-al-gobernador-2013.pdf",
+   "ruta": "citadas/jp/cita-2t30oy-informe-economico-al-gobernador-2013.pdf",
+   "sha256": "7719729f2e42976f72b2d92d109d912a7d46b3f31cadaafae9c5622d7f68c3ab",
+   "bytes": 4447261
   },
   {
    "producto": "cita-9j792i",

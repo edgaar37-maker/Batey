@@ -1108,6 +1108,9 @@ test.describe("Acercar el hemiciclo", () => {
         await abrir(page, "#gobierno/" + camara);
         const svg = page.locator("#gtfull .hxsvg");
         await svg.evaluate((e) => e.scrollIntoView({ block: "center" })); // lejos de las barras fijas
+        // Se mide cuando termina la transición con que se acomoda la página al abrir: mientras dura, todo se
+        // corre unos pixeles de lado y el desvío saldría de la página, no del zoom
+        await page.waitForFunction(() => !document.getAnimations().some((a) => a.transitionProperty === "padding-right"));
         const r = await svg.boundingBox(), x = r.x + r.width * fx, y = r.y + r.height * fy;
         const antes = await punto(page, x, y);
         if (hasTouch) {

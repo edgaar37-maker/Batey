@@ -214,7 +214,7 @@ def main():
         d["n"] = munis.get(clave(re.sub(r"[ _-]*20\d\d.*", "", nombre))) if d["seccion"] == "Presupuestos-Municipales" else None
         if d["seccion"] == "Presupuestos-Municipales" and not d["n"]: print("⚠️ sin municipio:", url)
         ya = citados.get(url) or citados.get(d["url"])
-        base = "ogp-municipal/" + (d["anio"] if d["anio"][:2] == "20" else "guias") + "/"
+        base = "municipios/" + (d["anio"] if d["anio"][:2] == "20" else "guias") + "/"
         d["ruta"] = ya["ruta"] if ya else base + re.sub(r"[^a-z0-9._-]+", "-", norm(nombre)).strip("-.")
         if ya: continue
         if d["ruta"] in vistos: sys.exit("ruta repetida " + d["ruta"])

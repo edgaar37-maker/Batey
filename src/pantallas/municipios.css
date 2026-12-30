@@ -43,7 +43,7 @@ body[data-gmuni] .gterm { display: none !important; }
 .mu-hd select { min-height: 44px; max-width: 100%; padding: 0 10px; font: 400 16px var(--f-sans); color: var(--ink); background: var(--paper); border: 1px solid var(--rule2); border-radius: 8px; }
 .mu-tabs { margin-bottom: 22px; }
 @media (max-width: 640px) { .gtabs.mu-tabs { justify-content: flex-start; gap: clamp(10px, 4.5vw, 22px); } }
-@media (max-width: 350px) { .gtabs.mu-tabs button { font-size: 13px; } }
+@media (max-width: 350px) { .gtabs.mu-tabs { gap: 8px; } .gtabs.mu-tabs button { font-size: 12.5px; padding-left: 2px; padding-right: 2px; } }
 .mu-scr section { margin-bottom: 32px; min-width: 0; }
 .mu-scr h2 { font: 500 24px/1.2 var(--f-serif); margin: 0 0 4px; }
 .mu-scr .note { max-width: 68ch; padding-left: 0; }
@@ -67,6 +67,19 @@ body[data-gmuni] .gterm { display: none !important; }
 .mu-yr div { display: flex; flex-direction: column; justify-content: flex-end; height: 200px; text-align: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .mu-yr i { background: var(--rule2); border-radius: 4px 4px 0 0; margin-top: 4px; } .mu-yr div:last-child i { background: var(--link); }
 .mu-yr div > span { border-top: 1px solid var(--rule2); padding-top: 5px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.mu-yr9 { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 520px) { .mu-yr9 { gap: 3px; } .mu-yr9 div { font-size: 11.5px; } .mu-yr9 div > span { font-size: 10.5px; } }
+.mu-dep button[data-mudep] { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
+.mu-dep button[data-mudep] p > span::after { content: "›"; display: inline-block; margin-left: 7px; color: var(--link); transition: transform .15s; } .mu-dep button[aria-expanded="true"] p > span::after { transform: rotate(90deg); }
+.mu-dep button[data-mudep] > i { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--link); }
+.mu-dep button[data-mudep]:hover p > span { color: var(--link); }
+.mu-cta { margin: 10px 0 4px; padding-left: 14px; border-left: 2px solid var(--rule2); font-size: 13.5px; } .mu-cta .mu-pr b { font-weight: 500; }
+.mu-cta summary { cursor: pointer; list-style: none; } .mu-cta summary::-webkit-details-marker { display: none; } .mu-cta summary .mu-pr span::after { content: "›"; display: inline-block; margin-left: 7px; color: var(--link); } .mu-cta details[open] summary .mu-pr span::after { transform: rotate(90deg); }
+.mu-cta details > .mu-pr { padding-left: 14px; color: var(--muted); }
+.mu-full { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 0 28px; }
+.mu-full button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 48px; border-top: 1px solid var(--rule); }
+.mu-full b { font: 500 17px/1.2 var(--f-serif); color: var(--link); } .mu-full small { font-size: 12.5px; color: var(--muted); }
+.mu-full button:hover b { text-decoration: underline; }
 .mu-pr { display: flex; justify-content: space-between; gap: 14px; margin: 4px 0; }
 .mu-rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px 40px; }
 /* «Municipios» es más larga que «Alcaldías»: en teléfonos angostos la letra baja un poco para que las cinco quepan */

@@ -198,7 +198,7 @@ await ok("los disparadores siguen registrando cambios hechos por usuarios", asyn
 });
 
 console.log("\nDocumentos oficiales");
-const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && f !== "documentos-contralor-informes.json" && f !== "documentos-jsf.json" && f !== "documentos-leyes-1993-2024.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
+const MAN = readdirSync(join(root, "data/fuentes")).filter((f) => /^documentos-.*\.json$/.test(f) && f !== "documentos-ordenes-ejecutivas.json" && f !== "documentos-estadisticas.json" && f !== "documentos-citados.json" && f !== "documentos-municipales.json" && f !== "documentos-nombramientos-2025.json" && f !== "documentos-reglamentos-estado.json" && f !== "documentos-contralor-informes.json" && f !== "documentos-jsf.json" && f !== "documentos-leyes-1993-2024.json" && !f.startsWith("documentos-calendario-") && !f.startsWith("documentos-fotos-"))
   .flatMap((f) => JSON.parse(readFileSync(join(root, "data/fuentes", f), "utf8")).documentos);
 await ok("cada PDF del inventario queda atado a su medida, con su fuente y huella", async () => {
   const r = (await as(null, `select d.storage_path, d.sha256, d.bytes, s.url, m.code from public.measure_documents d
@@ -1013,7 +1013,7 @@ await ok("leyes, votaciones, medidas, órdenes y fotos están en el repertorio c
   // + la colección de vetos expresos (56 PDF al crearla), los PDF de las sesiones del Senado (60) y la Cámara (12), los del trámite de los nombramientos (1,856)
   // y los de los reglamentos radicados desde 2025 (216 al crear la colección, 4 dic. 2026) y los informes del Contralor publicados desde 2025 (142),
   // y el texto de las leyes de 1993 a 2024 (7,815: una colección por cuatrienio) y los informes de comisión y entirillados (2,572)
-  eq(r, { n: 3893 + 56 + 72 + 1856 + 216 + 142 + 7815 + 2572, colecciones: 26, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
+  eq(r, { n: 3893 + 56 + 72 + 1856 + 216 + 142 + 7815 + 2572 + 813, colecciones: 37, sin_copia: 0, ordenes: 2192, votaciones: 1116, camaras: true }, "documentos de la app");
 });
 await fails("nadie del público escribe en el repertorio", () => as(U, "insert into public.source_agencies (id, name, kind) values ('xx', 'Prueba', 'pr')"));
 await fails("un archivo copiado exige ruta, huella, tamaño y fecha de copia juntos", () =>

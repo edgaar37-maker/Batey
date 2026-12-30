@@ -200,13 +200,13 @@ def juntar(D):
         if c.get("u"): add_all(c["u"], f"Contacto oficial de La Fortaleza ({g['name']})", SECCIONES["governors"])
     return list(out.values())
 
-def pedir(url):
-    for i in range(4):
+def pedir(url, veces=4, espera=120):
+    for i in range(veces):
         try:
-            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=":/?=&%"), headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=":/?=&%"), headers=UA), timeout=espera) as r:
                 return r.read()
         except Exception:
-            if i == 3: raise
+            if i == veces - 1: raise
             time.sleep(3 * (i + 1))
 
 def main():
@@ -232,7 +232,7 @@ def main():
                 x.update({k: v[k] for k in ("sha256", "bytes", "copiado")})
             elif not a.sin_bajar:
                 try:
-                    b = pedir(u)
+                    b = pedir(u, 1, 20) if v else pedir(u)  # lo que ya falló antes se intenta una vez, sin demorar lo nuevo
                     if len(b) > MAX_BYTES: x["nota"] = f"No se copió: pesa {len(b)} bytes."
                     else: x.update({"sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b), "copiado": hoy})
                 except Exception as e:

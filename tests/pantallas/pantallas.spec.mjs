@@ -252,6 +252,8 @@ test.describe("Pestañas", () => {
     await abrir(page, "#cuenta");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "user");
     await expect(page.locator("#cuenta")).toBeVisible();
+    // Al abrir directo en Cuenta, los cuatro nombres ya están («Economía» salía «undefined»)
+    await expect(page.locator("#cuenta [data-ustart]")).toHaveText(["Gobierno", "Estructura", "Economía", "El Batey"]);
     await page.locator("[data-uclose]").click();
     await expect(page.locator("body")).toHaveAttribute("data-tab", "gov");
   });

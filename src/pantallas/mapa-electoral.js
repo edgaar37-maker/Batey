@@ -320,7 +320,8 @@
   var EDRAG = null;
   function elecPan(root) {
     root.addEventListener("pointerdown", function (e) {
-      var svg = e.target.closest && e.target.closest(".emap"); if (!svg || !svg.__vb || ELEC.pinch || (e.pointerType === "mouse" && e.button !== 0)) return;
+      // con el ratón, también desde el mar que queda entre el marco del mapa y el borde de la tarjeta
+      var svg = e.target.closest && e.target.closest(".emap") || (e.pointerType === "mouse" && e.target.matches && e.target.matches(".mapcol, .emapwrap") ? root.querySelector(".emap") : null); if (!svg || !svg.__vb || ELEC.pinch || (e.pointerType === "mouse" && e.button !== 0)) return;
       EDRAG = { svg: svg, x: e.clientX, y: e.clientY, vb: svg.__vb.slice(), k: svg.__vb[2] / svg.getBoundingClientRect().width, id: e.pointerId, moved: false };
     });
     root.addEventListener("pointermove", function (e) {

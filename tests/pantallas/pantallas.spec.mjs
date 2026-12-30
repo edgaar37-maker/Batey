@@ -430,6 +430,28 @@ test.describe("Gobierno", () => {
     await expect(page.locator("#einfo")).toContainText("Arecibo");
   });
 
+  test("Mapa: al acercarlo llega hasta los bordes de la tarjeta, en todos los cuatrienios", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#gobierno");
+    for (const [cuatrienio, modo] of [["2025", "sen"], ["2025", "house"], ["2013", "sen"]]) {
+      if (cuatrienio !== "2025") { await page.locator("#gterm [data-tdd]").click(); await page.locator(`.tchip[data-term="${cuatrienio}"]`).click(); }
+      await page.locator(`#elec [data-emode="${modo}"]`).click();
+      const m = await page.locator("#elec .emap").boundingBox();
+      await page.mouse.move(m.x + m.width * .4, m.y + m.height / 2);
+      await page.keyboard.down("Control");
+      for (let k = 0; k < 3; k++) await page.mouse.wheel(0, -60);
+      await page.keyboard.up("Control");
+      await expect(page.locator("#elec [data-ezout]")).toBeVisible();
+      // a 4 px de cada lado de la tarjeta ya hay mapa, y se puede tocar
+      const lados = await page.evaluate(() => {
+        const t = document.querySelector("#elec .emapcard").getBoundingClientRect(), v = document.querySelector("#elec .emap").getBoundingClientRect(), y = v.top + v.height * .5;
+        return [t.left + 4, t.right - 4].map((x) => !!document.elementFromPoint(x, y)?.closest(".emap"));
+      });
+      expect(lados, `${cuatrienio} ${modo}`).toEqual([true, true]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+
   test("Mapa: con el ratón se arrastra con toda la isla a la vista, sin escoger nada", async ({ page, errores }, info) => {
     test.skip(info.project.name !== "escritorio", "solo con ratón");
     await page.emulateMedia({ reducedMotion: "reduce" });

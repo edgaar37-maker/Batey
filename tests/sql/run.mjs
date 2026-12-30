@@ -1130,5 +1130,134 @@ await ok("un número que SUTRA repite no esconde a la otra medida (P. del S. 701
   eq([...F].length <= n, true, "cada ficha del archivo tiene su fila");
 });
 
+console.log("\nEl Batey: publicaciones, iniciativas y revisión");
+{
+  const O = await mk("Organizadora"), P1 = await mk("Vecino 1"), P2 = await mk("Vecina 2"), Mo = await mk("Revisora");
+  await as(A, "select public.grant_role($1, 'moderator')", [Mo]);
+  const post = async (u, ...a) => (await as(u, `select public.create_post(${a.map((_, k) => "$" + (k + 1)).join(", ")}) r`, a)).rows[0].r;
+  const feed = async (u, args = "") => (await as(u, `select public.batey_feed(${args}) r`)).rows[0].r;
+  const ayer = "2020-01-01", luego = "2099-01-02";
+  let ini, abre;
+  await ok("abrir una iniciativa la publica, y quien organiza cuenta como la primera persona", async () => {
+    const r = await post(O, "La cancha no tiene líneas desde hace años.", "Caguas", null, JSON.stringify({ title: "Pintar la cancha del barrio", on: luego, at: "09:00", place: "Cancha del barrio", goal: 12, needs: ["Rodillos", " ", "Agua"] }));
+    ini = r.initiative_id; abre = r.id; eq(r.review, false, "sin revisión");
+    const v = (await as(null, "select title, moment, municipality m, initiative from public.batey_posts where id = $1", [abre])).rows[0];
+    eq([v.title, v.moment, v.m, v.initiative.people, v.initiative.at, v.initiative.goal], ["Pintar la cancha del barrio", "start", "Caguas", 1, "09:00", 12], "publicación");
+    eq((await as(null, "select label from public.initiative_needs where initiative_id = $1 order by id", [ini])).rows.map((x) => x.label), ["Rodillos", "Agua"], "qué hace falta");
+  });
+  await fails("una fecha pasada se rechaza", () => post(O, "Texto", "Caguas", null, JSON.stringify({ title: "Algo que ya pasó", on: ayer })), "ya pasó");
+  await fails("sin sesión no se publica", () => post(null, "Hola a todos"));
+  await fails("sin texto no se publica", () => post(P1, "   "), "Escriba algo");
+  await ok("«Me apunto» suma una vez, se puede quitar y nadie ve quién va", async () => {
+    eq((await as(P1, "select public.join_initiative($1) n", [ini])).rows[0].n, 2, "se apunta");
+    eq((await as(P1, "select public.join_initiative($1) n", [ini])).rows[0].n, 2, "dos veces cuenta una");
+    eq((await as(P2, "select public.join_initiative($1) n", [ini])).rows[0].n, 3, "otra persona");
+    eq((await as(P2, "select public.join_initiative($1, false) n", [ini])).rows[0].n, 2, "se quita");
+    eq((await as(null, "select count(*)::int n from public.initiative_members")).rows[0].n, 0, "público");
+    eq((await as(O, "select count(*)::int n from public.initiative_members where user_id <> $1", [O])).rows[0].n, 0, "quien organiza tampoco ve nombres");
+  });
+  await fails("quien organiza no se quita", () => as(O, "select public.join_initiative($1, false)", [ini]), "Quien organiza");
+  await fails("no se escribe directo en quién va", () => as(P1, "insert into public.initiative_members values ($1, $2)", [ini, P2]));
+  await ok("llevar algo también apunta a la persona; quitarse lo suelta", async () => {
+    const n = (await owner("select id from public.initiative_needs where initiative_id = $1 order by id limit 1", [ini])).rows[0].id;
+    eq((await as(P2, "select public.take_need($1) n", [n])).rows[0].n, 1, "lo lleva");
+    eq((await owner("select people n from public.initiatives where id = $1", [ini])).rows[0].n, 3, "va");
+    await as(P2, "select public.join_initiative($1, false)", [ini]);
+    eq((await owner("select people n from public.initiative_needs where id = $1", [n])).rows[0].n, 0, "lo suelta");
+  });
+  await ok("un avance lo publica quien va, con el pueblo de la iniciativa", async () => {
+    const r = await post(P1, "¡Llegó la pintura!", "Ponce", ini);
+    eq((await as(null, "select municipality m, moment from public.batey_posts where id = $1", [r.id])).rows[0], { m: "Caguas", moment: "update" }, "avance");
+  });
+  await fails("quien no va no publica avances", () => post(P2, "Yo opino que no", null, ini), "quien va");
+  await ok("apoyar suma una vez y no se apoya lo propio", async () => {
+    eq((await as(P1, "select public.like_topic($1) n", [abre])).rows[0].n, 1, "apoyo");
+    eq((await as(P1, "select public.like_topic($1) n", [abre])).rows[0].n, 1, "repetido");
+    let own = false; try { await as(O, "select public.like_topic($1)", [abre]); } catch (e) { own = e.message.includes("propia"); }
+    eq(own, true, "lo propio");
+    eq((await as(null, "select count(*)::int n from public.topic_likes")).rows[0].n, 0, "privado");
+  });
+  await fails("solo quien organiza cambia la iniciativa", () => as(P1, "select public.update_initiative($1, null, null, 'Otro sitio', 5)", [ini]), "Solo quien organiza");
+  let tel;
+  await ok("un teléfono, un correo o un Seguro Social esperan por revisión; una cifra cualquiera no", async () => {
+    for (const x of ["Llame al 787-555-0123", "Llame al (939) 555 0123", "Escriba a vecina@example.com", "7875550123 para detalles", "Mi número es 123-45-6789"]) eq((await owner("select public.has_personal_data($1) h", [x])).rows[0].h, true, x);
+    for (const x of ["Ley 81-1912 y Ley 256-2026", "El 2 de enero de 2027 a las 9:00", "Costó $1,200,000 en 2025-2026", "OE-2026-035", "PR-52 km 20.5"]) eq((await owner("select public.has_personal_data($1) h", [x])).rows[0].h, false, x);
+    const r = await post(P2, "Se vende leña, llame al 787-555-0123", "Ponce"); tel = r.id;
+    eq(r.review, true, "espera");
+    eq((await as(null, "select count(*)::int n from public.batey_posts where id = $1", [tel])).rows[0].n, 0, "público");
+    eq((await as(P2, "select review from public.batey_posts where id = $1", [tel])).rows[0].review, "pending", "su autora la ve");
+    const e = await post(P2, null, "Ponce", null, JSON.stringify({ title: "Limpiar la quebrada", place: "Llame al 787-555-0123" }));
+    eq(e.review, true, "lugar de la iniciativa");
+    eq((await as(null, "select count(*)::int n from public.initiatives where id = $1", [e.initiative_id])).rows[0].n, 0, "la iniciativa tampoco se ve");
+    await as(P2, "select public.delete_my_topic($1)", [e.id]);
+  });
+  await fails("create_topic tampoco se salta la revisión", async () => {
+    const t = (await as(P2, "select public.create_topic('Escriba a vecina@example.com') id")).rows[0].id;
+    if ((await as(null, "select count(*)::int n from public.topics where id = $1", [t])).rows[0].n === 0) throw new Error("en revisión");
+  }, "en revisión");
+  await fails("solo moderación ve la cola", () => as(P1, "select public.review_queue()"), "Solo un moderador");
+  await fails("nadie se aprueba a sí mismo", () => as(P2, "select public.review_topic($1, true)", [tel]), "Solo un moderador");
+  await ok("moderación aprueba lo que esperaba y queda constancia", async () => {
+    const q = (await as(Mo, "select public.review_queue() r")).rows[0].r;
+    eq(q.some((x) => x.id === tel && x.pending), true, "en la cola");
+    await as(Mo, "select public.review_topic($1, true)", [tel]);
+    eq((await as(null, "select review from public.batey_posts where id = $1", [tel])).rows, [{ review: null }], "visible");
+    eq((await as(null, "select action::text a from public.moderation_log where topic_id = $1", [tel])).rows, [{ a: "restore" }], "registro");
+  });
+  await ok("lo reportado no sube hasta revisarse, y el reporte es privado", async () => {
+    for (const u of [O, P1]) await as(u, "select public.like_topic($1)", [tel]);
+    await as(O, "insert into public.topic_reports (topic_id, reason, note) values ($1, 'spam', 'Es un anuncio')", [tel]);
+    eq((await as(P1, "select count(*)::int n from public.topic_reports")).rows[0].n, 0, "privado");
+    const f = await feed(null, "null, false, null, false, 50");
+    eq(f.filter((x) => !["update", "start"].includes(x.moment)).at(-1).id, tel, "queda al final");
+    eq(f.every((x) => !("held" in x) && !("score" in x)), true, "no se dice que está reportada");
+    await as(Mo, "select public.review_topic($1, false, 'spam')", [tel]);
+    eq((await as(null, "select count(*)::int n from public.batey_posts where id = $1", [tel])).rows[0].n, 0, "oculta");
+  });
+  await ok("la línea de tiempo: el pueblo propio aparte, una publicación por iniciativa y espacio para lo nuevo", async () => {
+    await owner("update public.topics set created_at = now() - interval '5 days' where created_by is distinct from $1 and id <> $2", [P1, abre]);
+    const ids = [];
+    for (const [w, n] of [["Culebra", 20], ["San Juan", 20], ["Mayagüez", 3], ["Aguada", 2], ["Moca", 1]]) {
+      const id = (await owner("insert into public.topics (title, body, municipality, created_by, created_at, likes) values ('Prueba de ' || $1, 'Texto', $1, $2, now() - interval '3 days', $3) returning id", [w, O, n])).rows[0].id; ids.push(id);
+    }
+    const nuevo = (await post(P2, "Acaba de abrir el huerto", "Lares")).id;
+    const f = await feed(null, "null, false, 'Caguas'"), at = (id) => f.findIndex((x) => x.id === id);
+    eq(f.some((x) => x.municipality === "Caguas"), false, "Caguas va aparte");
+    eq([at(ids[0]) < at(ids[1]), at(ids[1]) < at(ids[2])], [true, true], "20 personas pesan más en Culebra que en San Juan");
+    eq(at(nuevo), 4, "lo nuevo en el quinto espacio");
+    const c = await feed(null, "array['Caguas']");
+    eq(c.length, 1, "la iniciativa sale una vez"); eq(c[0].moment, "update", "con lo más reciente");
+    eq((await feed(null, "array['Caguas'], false, null, true")).length, 1, "por hora, también una");
+    eq(new Set([...(await feed(null, "null, false, null, false, 3, 0")), ...(await feed(null, "null, false, null, false, 3, 3"))].map((x) => x.id)).size, 6, "páginas sin repetir");
+    eq((await feed(null, "null, true, null, true, 50")).every((x) => x.municipality === null), true, "todo el país");
+    eq((await as(null, "select public.batey_places() r")).rows[0].r.some((x) => x.town === "Lares" && x.n === 1), true, "pueblos");
+  });
+  await ok("lograda: queda cerrada con su publicación, y ya nadie se apunta", async () => {
+    const r = (await as(O, "select public.close_initiative($1, true, '¡Quedó pintada!') r", [ini])).rows[0].r;
+    eq((await as(null, "select moment, initiative ->> 'status' s from public.batey_posts where id = $1", [r.id])).rows[0], { moment: "done", s: "done" }, "lograda");
+    let no = false; try { await as(P2, "select public.join_initiative($1)", [ini]); } catch (e) { no = e.message.includes("no está disponible"); }
+    eq(no, true, "cerrada");
+  });
+  await ok("borrar la publicación que abrió la iniciativa la cancela y quita el texto", async () => {
+    const r = await post(P1, "Algo para borrar", "Lares", null, JSON.stringify({ title: "Limpiar la plaza", place: "Plaza" }));
+    await as(P2, "select public.join_initiative($1)", [r.initiative_id]);
+    await as(P1, "select public.delete_my_topic($1)", [r.id]);
+    eq((await owner("select body, status::text s from public.topics where id = $1", [r.id])).rows[0], { body: null, s: "deleted" }, "sin texto");
+    eq((await as(null, "select count(*)::int n from public.initiatives where id = $1", [r.initiative_id])).rows[0].n, 0, "público");
+    eq((await as(P2, "select status, place from public.initiatives where id = $1", [r.initiative_id])).rows[0], { status: "cancelled", place: null }, "quien iba se entera");
+  });
+  await ok("al borrarse una cuenta, los totales bajan", async () => {
+    const r = await post(O, "Otra iniciativa más", "Lares", null, JSON.stringify({ title: "Sembrar árboles" }));
+    await as(P2, "select public.join_initiative($1)", [r.initiative_id]);
+    await owner("delete from auth.users where id = $1", [P2]);
+    eq((await owner("select people n from public.initiatives where id = $1", [r.initiative_id])).rows[0].n, 1, "van");
+  });
+  await ok("las funciones internas nuevas no se llaman por la API", async () => {
+    for (const f of ["batey_counts()", "topics_review()", "batey_guard()", "topic_reports_guard()", "has_personal_data(text)", "topic_links_before_insert()"])
+      for (const r of ["anon", "authenticated"])
+        if ((await owner(`select has_function_privilege('${r}', 'public.${f}', 'execute') p`)).rows[0].p) throw new Error(`${r} puede ejecutar ${f}`);
+  });
+}
+
 console.log(`\n${passed} pruebas superadas, ${failed} fallidas`);
 process.exit(failed ? 1 : 0);

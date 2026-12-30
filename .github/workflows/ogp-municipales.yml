@@ -1,0 +1,51 @@
+name: Documentos municipales de la OGP
+
+# Corre scripts/ogp_municipales_docs.py: inventario de todo lo municipal que enlaza la OGP. La nube de Claude no
+# alcanza docs.pr.gov; GitHub sí. Corre a mano o al cambiar el programa en una rama.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, datos/actualizacion-automatica]
+    paths:
+      - scripts/ogp_municipales_docs.py
+      - .github/workflows/ogp-municipales.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ogp-municipales-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Inventario
+        run: |
+          set -o pipefail
+          python3 scripts/ogp_municipales_docs.py | tee registro.txt
+          grep '^==' registro.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Otras fuentes (sondeo temporal)
+        continue-on-error: true
+        run: |
+          p() { echo "## $1"; curl -sSL -m 60 -A "Mozilla/5.0" "${@:2}" "$1" | head -c 700; echo; }
+          p "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?\$filter=stateAbbreviation%20eq%20'PR'&\$top=2&\$inlinecount=allpages&\$count=true"
+          p "https://api.usaspending.gov/api/v2/search/spending_by_geography/" -H 'Content-Type: application/json' -d '{"scope":"place_of_performance","geo_layer":"county","geo_layer_filters":["72113"],"filters":{"time_period":[{"start_date":"2024-10-01","end_date":"2025-09-30"}],"place_of_performance_locations":[{"country":"USA","state":"PR"}]}}'
+          p "https://api.census.gov/data/2023/acs/acs5?get=NAME,B19013_001E,B17001_002E,B17001_001E&for=county:*&in=state:72"
+          p "https://crim.pr.gov/"
+          p "https://www.policia.pr.gov/estadisticas/"
+          p "https://hacienda.pr.gov/node/5840"
+          p "https://recovery.pr.gov/"
+      - name: Subir el resultado a la rama
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/ogp-municipales.json
+          git commit -m "Inventario de documentos municipales de la OGP" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

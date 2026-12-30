@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches-ignore: [main, datos/actualizacion-automatica]
-    paths: [scripts/economia_series.py, .github/workflows/economia-series.yml]
+    paths: [scripts/economia_series.py, scripts/gasto_agencias.py, .github/workflows/economia-series.yml]
 permissions:
   contents: write
 concurrency:
@@ -20,12 +20,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils antiword tesseract-ocr >/dev/null
       - name: Leer las series
         run: python3 scripts/economia_series.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash -eo pipefail {0}
+      - name: Leer el gasto de cada agencia
+        run: python3 scripts/gasto_agencias.py | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash -eo pipefail {0}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fuentes/economia-series.json && git commit -m "Series de Economía leídas de los documentos oficiales" || exit 0
+          git add data/fuentes/economia-series.json data/fuentes/gasto-agencias.json && git commit -m "Series de Economía leídas de los documentos oficiales" || exit 0
           git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

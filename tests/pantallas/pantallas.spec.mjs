@@ -127,7 +127,9 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".odbr")).toHaveCount(3);
     await page.locator('[data-oview="list"]').click();
     // la Lista abre con las tres ramas cerradas, como el diagrama
-    await expect(page.locator("button.olbr")).toHaveCount(3);
+    // tres ramas y, aparte, la Junta de Supervisión Fiscal
+    await expect(page.locator("button.olbr")).toHaveCount(4);
+    await expect(page.locator('button.olbr[data-olbt="junta"]')).toBeVisible();
     await expect(page.locator("button.olgh").first()).toBeHidden();
     await page.locator("[data-olall]").click();
     await expect(page.locator("button.olgh").first()).toBeVisible();

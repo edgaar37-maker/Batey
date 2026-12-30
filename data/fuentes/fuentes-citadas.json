@@ -236,6 +236,13 @@
    "relacion": null
   },
   {
+   "id": "tesoro-eeuu",
+   "nombre": "Departamento del Tesoro de EE. UU. (USAspending.gov)",
+   "tipo": "federal",
+   "nodo": null,
+   "relacion": null
+  },
+  {
    "id": "jsf",
    "nombre": "Junta de Supervisión y Administración Financiera (Ley PROMESA)",
    "tipo": "federal",
@@ -2317,6 +2324,17 @@
    ]
   },
   {
+   "id": "cita-1sxeaf8",
+   "url": "https://www.fema.gov/openfema-data-page/public-assistance-funded-projects-details-v2",
+   "url_citada": "https://www.fema.gov/openfema-data-page/public-assistance-funded-projects-details-v2",
+   "titulo": "OpenFEMA: proyectos de Asistencia Pública por municipio y desastre",
+   "entidad": "fema",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
+  },
+  {
    "id": "cita-9fxwny",
    "url": "https://www.fortaleza.pr.gov/",
    "url_citada": "https://www.fortaleza.pr.gov/",
@@ -3071,7 +3089,7 @@
    ],
    "ruta": "citadas/ogp/cita-wqk3pw-const.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ord07p",
@@ -3085,7 +3103,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-j2ok5e",
@@ -72896,6 +72914,17 @@
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
    "formato": "pdf",
    "nota": "No se pudo bajar el 2026-12-30: HTTP Error 404: Not Found"
+  },
+  {
+   "id": "cita-1baociy",
+   "url": "https://www.usaspending.gov/state/puerto-rico/latest",
+   "url_citada": "https://www.usaspending.gov/state/puerto-rico/latest",
+   "titulo": "USAspending.gov: obligaciones del gobierno federal por municipio donde se usa el dinero (Departamento del Tesoro)",
+   "entidad": "tesoro-eeuu",
+   "tipo": "Página web",
+   "lugares": [
+    "gobierno/alcaldias"
+   ]
   },
   {
    "id": "cita-10tcdol",

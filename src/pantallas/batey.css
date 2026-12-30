@@ -45,6 +45,18 @@ button.bt-tx { cursor: pointer; } button.bt-tx:focus-visible { outline: 2px soli
 .bt .btn.primary, .bt-big { min-height: 44px; border-radius: 22px; padding-inline: 18px; font-size: 15px; font-weight: 600; }
 .bt-ok2 { background: var(--c-E3F2E8, #E3F2E8); color: var(--t-1D6B3A, #1D6B3A) !important; border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
 .bt-wt { background: var(--c-FBF1D8, #FBF1D8); color: var(--t-7A5A12, #7A5A12) !important; border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
+/* fotos: una a todo el ancho; varias, en fila que se desliza */
+.bt-ft { margin-bottom: 12px; } .bt-ft button { display: block; position: relative; width: 100%; aspect-ratio: var(--ra); border: 0; padding: 0; background: var(--rule); color: var(--muted); font-size: 14px; cursor: zoom-in; }
+.bt-ft img { width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; } .bt-ft .bad { cursor: default; }
+.bt-ft.m { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .bt-ft.m::-webkit-scrollbar { display: none; } .bt-ft.m button { flex: 0 0 90%; scroll-snap-align: start; }
+.bt-ft span { position: absolute; right: 10px; top: 10px; background: rgba(0,0,0,.62); color: #fff; border-radius: 99px; padding: 2px 9px; font-size: 12.5px; font-weight: 600; }
+.bt-ft button:focus-visible, .bt-ft:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+.bt-pf { display: grid; gap: 9px; justify-items: start; } .bt-pf small { color: var(--muted); font-size: 13px; } .bt-pf .btn { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; position: relative; } .bt-pf .btn:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.bt-pf .g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; } .bt-pf .g span { position: relative; aspect-ratio: 1; } .bt-pf .g img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
+.bt-pf .g button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: radial-gradient(circle, rgba(0,0,0,.72) 13px, transparent 14px); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; } .bt-pf .g button:focus-visible { outline: 2px solid var(--link); outline-offset: -6px; border-radius: 50%; }
+.bt-lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: #000; } .bt-lb .r { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; } .bt-lb img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; }
+.bt-lb > button { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 10px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(60,60,60,.8); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; } .bt-lb > button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.bt-why { padding: 0 16px 10px; font-size: 14.5px; color: var(--t-7A5A12, #7A5A12) !important; } .bt-off .btn { justify-self: start; }
 /* iniciativa */
 .bt-in { display: grid; gap: 14px; } .bt-in h2 { font: 600 clamp(27px, 7vw, 34px)/1.12 var(--f-serif); }
 .bt-in .pl { font-size: 13.5px; font-weight: 600; color: var(--accent); }

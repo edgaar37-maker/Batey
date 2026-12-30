@@ -28,7 +28,7 @@
 .nov-its > .nov-it:first-child, .nov-its > .nov-e:first-child > .nov-it { border-top: 0; }
 .nov-it::after { content: "›"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 20px; }
 .nov-it:hover b { color: var(--link); }
-.nov-it:focus-visible, .nov-ue:focus-visible, .nov-more:focus-visible, .nov-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 6px; }
+.nov-it:focus-visible, .nov-ue:focus-visible, .nov-more:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 6px; }
 .nov-tag { display: flex; align-items: center; gap: 6px; font: 600 11px/1.25 var(--f-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tc); }
 .nov-tag svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .nov-it b, .nov-ue b { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
@@ -39,19 +39,23 @@
 .nov-up { position: sticky; top: 12px; border: 1px solid var(--rule2); border-radius: 14px; padding: 16px; background: var(--paper); }
 .nov-up h3 { font-size: 18px; margin-bottom: 4px; }
 .nov-ue { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); color: var(--ink); }
-.nov-up h3 + .nov-e > .nov-ue { border-top: 0; }
+.nov-up h3 + .nov-ue { border-top: 0; }
 .nov-ue > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.nov-ue b { font-size: 14px; }
+.nov-ul { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; line-height: 1.45; }
+.nov-ul > span { white-space: nowrap; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.nov-ue.uno .nov-ul { display: grid; gap: 1px; }
+.nov-ue .nov-ul b { font-size: inherit; } .nov-ue.uno .nov-ul b { font-size: 15.5px; }
+.nov-um { font-size: 13px; font-weight: 600; color: var(--link); }
+.nov-ue:hover .nov-ul b { color: var(--link); }
 .nov-cd { text-align: center; border: 1px solid var(--rule2); border-radius: 8px; padding: 5px 0; line-height: 1; align-self: start; }
 .nov-cd b { display: block; font-family: var(--f-serif); font-size: 20px; font-weight: 500; }
 .nov-cd small { font: 600 10px var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.nov-link { all: unset; cursor: pointer; display: block; margin-top: 8px; color: var(--link); font-size: 13.5px; }
 /* Un acontecimiento abierto debajo de su tarjeta: mismo contenido que en su pantalla, sin recuadro y sin repetir
    lo que la tarjeta ya dice (número, título, hora) */
 .nov-e > .nov-it::after { transition: transform .15s; }
 .nov-e.open > .nov-it::after { transform: translateY(-50%) rotate(90deg); }
 .nov-e.open > .nov-it .nov-d { display: block; overflow: visible; }
-.nov-e-ley.open > .nov-it .nov-d, .nov-e-oe.open > .nov-it .nov-d, .nov-g-leyes.open > .nov-it .nov-d, .nov-e.open > .nov-it .nov-m, .nov-e-cal.open > .nov-it .nov-d, .nov-e-cal.open > .nov-ue .nov-m { display: none; }
+.nov-e-ley.open > .nov-it .nov-d, .nov-e-oe.open > .nov-it .nov-d, .nov-g-leyes.open > .nov-it .nov-d, .nov-e.open > .nov-it .nov-m, .nov-e-cal.open > .nov-it .nov-d { display: none; }
 .nov-x { padding: 0 0 16px; min-width: 0; }
 .nov-x > .note { margin: 0 0 8px; }
 .nov-x .lawlist .lbody { padding: 10px 0 0; }

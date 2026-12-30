@@ -377,6 +377,48 @@ test.describe("Calendario", () => {
       await expect(page.getByText("No se pudo cargar el calendario")).toHaveCount(0);
     }
   });
+
+  test("Calendario de mes: hoy, un día escogido y un mes anterior", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/senado");
+    await page.locator('[data-hxview="cal"]').click();
+    const mes = page.locator(".calhd h4"), dia = page.locator(".calsel h4"), d = (f) => page.locator(`.cald[data-cald="${f}"]`);
+    await expect(mes).toHaveText("diciembre de 2026");
+    await expect(dia).toContainText("Hoy, martes, 1 de diciembre");
+    await expect(d("2026-12-01")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".cald")).toHaveCount(31);
+    await expect(page.locator(".calto")).toHaveCount(0);
+    // un día con una vista pública y uno futuro sin nada, que avisa y ofrece lo próximo
+    await d("2026-12-07").click();
+    await expect(page.locator(".calsel .calev")).toHaveCount(1);
+    await expect(d("2026-12-07").locator(".k-v")).toHaveCount(1);
+    await d("2026-12-20").click();
+    await expect(page.locator(".calsel")).toContainText("todavía puede tener actividad");
+    await page.locator(".calnx").click();
+    await expect(dia).toContainText("Mañana, miércoles, 2 de diciembre");
+    // el mes anterior se pide a la base y abre en su primer día con actividad
+    await page.locator('[data-calm="-1"]').click();
+    await expect(mes).toHaveText("noviembre de 2026");
+    await expect(dia).toContainText("11 de noviembre");
+    await expect(d("2026-11-11").locator(".k-s")).toHaveCount(1);
+    await expect(page.locator(".calsel .caldocs button")).toHaveCount(5);
+    await page.locator(".calto").click();
+    await expect(mes).toHaveText("diciembre de 2026");
+    await page.locator('[data-calm="1"]').click();
+    await expect(page.locator('[data-calm="1"]')).toBeDisabled();
+  });
+
+  test("Un mes que no carga lo dice y se puede volver a intentar", async ({ page, errores }) => {
+    let falla = true;
+    await page.route("**/rest/v1/legislative_events*lt.*", (r) => falla ? r.fulfill({ status: 503, body: "{}" }) : r.fallback());
+    await abrir(page, "#gobierno/camara");
+    await page.locator('[data-hxview="cal"]').click();
+    await page.locator('[data-calm="-1"]').click();
+    await expect(page.locator(".calsel")).toContainText("No se pudo cargar el calendario");
+    falla = false;
+    await page.locator(".calto").click();
+    await page.locator('[data-calm="-1"]').click();
+    await expect(page.locator(".calsel .calev").first()).toBeVisible();
+  });
 });
 
 test.describe("Pestañas Senado y Cámara", () => {
@@ -403,6 +445,28 @@ test.describe("Lo más reciente", () => {
     { f: "2026-11-30", t: "rg", n: "Reglamento 9827", d: "Reglamento de prueba", q: "9827", u: "https://example.org/x.pdf" },
     { f: "2026-11-30", t: "cal", ch: "senate", k: "Vista", n: "Evento", u: "https://senado.pr.gov/calendariolegislativo?id=733" }
   ];
+
+  test("Próximo en el calendario: solo lo esencial, y tocar un día lo abre en el calendario", async ({ page, errores }) => {
+    const ev = (f, ch, h, k) => ({ f, h, t: "cal", ch, k, n: "P. del S. 1", d: "Comisión de prueba", u: "https://senado.pr.gov/x" + h });
+    await page.route("**/data/novedades.json", (ruta) => ruta.fulfill({ json: { items: [
+      ev("2026-12-07", "senate", "13:00", "Sesión Ordinaria"), ...["09:00", "10:00", "11:00", "13:30", "15:00", "16:00"].map((h) => ev("2026-12-04", "house", h, "Vista Pública"))
+    ] } }));
+    await abrir(page, "#gobierno");
+    const b = page.locator(".nov-up .nov-ue");
+    await expect(b).toHaveCount(2);
+    await expect(b.nth(0).locator(".nov-ul")).toHaveCount(4);
+    await expect(b.nth(0)).toContainText("+2 más");
+    await expect(b.nth(0)).toContainText("1:30 pm");
+    await expect(b.nth(1).locator(".nov-ul")).toHaveText("Sesión Ordinaria1:00 pm");
+    await expect(page.locator(".nov-up")).not.toContainText("Comisión de prueba");
+    await expect(page.locator(".nov-up a, .nov-up .nov-link")).toHaveCount(0);
+    await b.nth(0).click();
+    await expect(page.locator('[data-hxview="cal"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#gtfull .hx")).toHaveAttribute("aria-label", /Cámara/);
+    await expect(page.locator(".calsel h4")).toContainText("viernes, 4 de diciembre");
+    await expect(page.locator(".calsel .calev").first()).toBeInViewport();
+    await expect(page.locator(".calsel .calt").first()).toHaveText(/^\d{1,2}:\d\d [ap]m$/);
+  });
 
   test("Cada noticia se abre debajo de su tarjeta, una a la vez, sin salir de Resumen", async ({ page, errores }) => {
     await page.route("**/data/novedades.json", (ruta) => ruta.fulfill({ json: { items } }));

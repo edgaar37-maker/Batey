@@ -468,14 +468,17 @@
   // cada sesión de esas fechas (Orden de los Asuntos, Calendario de Órdenes). Hora de Puerto Rico.
   var calCache = {};
   function hoyPR(menos) { return new Date(Date.now() - 4 * 3600e3 - (menos || 0) * 864e5).toISOString().slice(0, 10); }
-  function calendar(fetchImpl, dias) {
+  function calendar(fetchImpl, dias) { return calRange(fetchImpl, hoyPR(dias == null ? 21 : dias)); }
+  // Un mes completo («2026-10»), para el calendario de mes de cada cuerpo
+  function calMonth(ym, fetchImpl) { return calRange(fetchImpl, ym + "-01", new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5), 1)).toISOString().slice(0, 10)); }
+  function calRange(fetchImpl, desde, antes) {
     fetchImpl = fetchImpl || (root.fetch && root.fetch.bind(root));
-    var desde = hoyPR(dias == null ? 21 : dias);
-    if (calCache[desde]) return calCache[desde];
-    calCache[desde] = Promise.all([
+    var k = desde + "|" + (antes || "");
+    if (calCache[k]) return calCache[k];
+    calCache[k] = Promise.all([
       get("legislative_events?select=chamber,source_event_id,starts_on,starts_at,session_name,title,category,committee,place,chair,description,measure_codes,status,sources(url)" +
-        "&starts_on=gte." + desde + "&order=starts_on,starts_at,source_event_id&limit=1000", fetchImpl),
-      get("session_documents?select=chamber,kind,session_on,title,storage_path,file_name,bytes,sources(url)&session_on=gte." + desde + "&order=session_on,kind,id", fetchImpl)
+        "&starts_on=gte." + desde + (antes ? "&starts_on=lt." + antes : "") + "&order=starts_on,starts_at,source_event_id&limit=1000", fetchImpl),
+      get("session_documents?select=chamber,kind,session_on,title,storage_path,file_name,bytes,sources(url)&session_on=gte." + desde + (antes ? "&session_on=lt." + antes : "") + "&order=session_on,kind,id", fetchImpl)
         .catch(function () { return []; })
     ]).then(function (res) {
       var docs = res[1].map(function (r) { var d = docObj({ doc_type: r.kind, title_es: r.title, title_en: r.title, event_on: r.session_on, storage_path: r.storage_path, file_name: r.file_name, bytes: r.bytes, sources: r.sources }); d.chamber = r.chamber; return d; });
@@ -487,8 +490,8 @@
             measures: r.measure_codes || [], withdrawn: r.status === "withdrawn", url: r.sources && r.sources.url };
         })
       };
-    }).catch(function (e) { delete calCache[desde]; throw e; });
-    return calCache[desde];
+    }).catch(function (e) { delete calCache[k]; throw e; });
+    return calCache[k];
   }
 
   // Repertorio de fuentes (agencia → producto → archivo): de la base de datos; si aún no responde
@@ -960,6 +963,6 @@
     return get("executive_orders?select=" + ORDER_SEL + "&number=eq." + encodeURIComponent(num) + "&limit=1", fetchImpl || (root.fetch && root.fetch.bind(root))).then(function (r) { return r[0] ? orderObj(r[0]) : null; });
   }
 
-  root.BateySupabase = { basesN: basesN, order: order, buscar: buscar, appointments: appointments, repFiles: repFiles, repMedidas: repMedidas, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
+  root.BateySupabase = { basesN: basesN, order: order, buscar: buscar, appointments: appointments, repFiles: repFiles, repMedidas: repMedidas, datos: datos, econ: econ, load: load, gov: gov, orders: orders, orderLinks: orderLinks, buildOrderLinks: buildOrderLinks, orderRefs: orderRefs, eoKey: eoKey, calendar: calendar, calMonth: calMonth, hoyPR: hoyPR, orderObj: orderObj, ORDER_SEL: ORDER_SEL, votes: votes, authors: authors, authored: authored, filed: filed, memberVotes: memberVotes, docObj: docObj, repertorio: repertorio, pastLaws: pastLaws, pastFacets: pastFacets, tramite: tramite, billReports: billReports, tramStep: tramStep, regulations: regulations, regFold: regFold, audits: audits, jsf: jsf, config: CONFIG };
   if (root.PR_DATA && !root.BATEY_NO_AUTOLOAD) root.BATEY_READY = load(root.PR_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

@@ -4,18 +4,23 @@
   // no abre nada: su nombre sale subrayado, como enlace, y ese enlace (MUN.link) abre la pantalla.
   // Pantalla (#gobierno/municipios/<municipio>[/presupuesto|representantes|auditorias]): es parte de la página, no una
   // ventana; se dibuja en #elec mientras ELEC.muni tenga un municipio, y «Volver» deja el mapa como estaba.
-  // Cifras: data/fuentes/municipios-ogp.json (scripts/ogp_municipios.py), cada una con su página y su lugar en la tabla.
+  // Cifras: data/fuentes/municipios-ogp.json (scripts/ogp_municipios.py), municipios-datos.json y municipios/<municipio>.json
+  // (scripts/ogp_municipales_lectura.py), cada una con su página y su lugar en el documento.
   var MUN = (function () {
     Object.assign(UI.es, { muBack: "Volver", muPick: "Cambiar de municipio", muSecs: "Secciones del municipio", mu_res: "Resumen", mu_pre: "Presupuesto", mu_rep: "Representantes", mu_aud: "Auditorías",
       muView: "Cómo ver los municipios", muMap: "Mapa", muList: "Lista", muFind: "Buscar municipio o alcalde", muNoHit: "Ningún municipio coincide.", muChg: "Alcaldías que cambiaron desde la elección de 2024", muTap: "Toque un municipio para ver su alcalde, sus legisladores y su presupuesto.",
       muOpen: "Abrir la pantalla de {m}", muPop: "{n} habitantes (Censo 2020)", muBud: "Presupuesto 2025–26", muPer: "por habitante", muPerC: "Presupuesto aprobado 2025–26 ÷ habitantes del Censo de 2020.", muPopL: "Habitantes, Censo 2020", muDebt: "deuda pública, al 28 de febrero de 2025", muDebtNo: "La tabla de deuda trae un guion en este municipio.",
-      muGoBud: "Ver el presupuesto", muGoBudS: "En qué se usa y de dónde sale", muGoRep: "Quién representa a {m}", muGoRepS: "Alcaldía, Senado y Cámara", muGoAud: "Auditorías del Contralor", muGoAudS: "Informes publicados sobre el municipio",
+      muGoBud: "Ver el presupuesto", muGoBudS: "Por departamento, en qué se usa y de dónde sale", muGoRep: "Quién representa a {m}", muGoRepS: "Alcaldía, Senado y Cámara", muGoAud: "Auditorías del Contralor", muGoAudS: "Informes publicados sobre el municipio",
       muBudH: "Presupuesto aprobado, 2025–26", muBudN: "Fondo General: lo que el municipio planificó gastar, no lo que gastó. No incluye los fondos federales ni otros fondos especiales.", muSix: "Seis años", muSixN: "Fondo General aprobado cada año, en millones de dólares, sin ajustar por inflación. Toque una cifra para ver su documento.",
       muUse: "En qué se usa", muSrc: "De dónde sale", muSrcN: "Ingresos que el municipio estimó para ese año.", muT_sueldos: "Sueldos", muT_beneficios: "Beneficios marginales", muT_asistencia: "Asistencia social", muT_capital: "Mejoras capitales", muT_resto: "Todo lo demás",
       muT_8101: "Patentes municipales", muT_prop: "Contribución sobre la propiedad", muT_8231: "Contribución sobre la propiedad exonerada", muT_8404: "Otros ingresos intergubernamentales", muT_8410: "Compensaciones estatales", muT_8507: "Desperdicios sólidos", muT_8103: "Impuesto municipal sobre ventas", muT_8402: "Compensación de la AEE", muT_otros: "Otros ingresos",
       muRestC: "Presupuesto − sueldos − beneficios marginales − asistencia social − mejoras capitales. Es un cálculo.", muPayN: "Los sueldos salen de la tabla «Estimados de nómina» de la OGP. La tabla «Ingresos y gastos» trae otra cifra de sueldos que, en casi todos los municipios, es una suma de ingresos y no de salarios; por eso no se usa y «Todo lo demás» se calcula.",
       muN_Guayanilla: "Guayanilla: la OGP indica que en 2025–26 rige el presupuesto del año anterior, el de 2024–25.", muN_prev: "{m}: la cifra de 2024–25 que publica la OGP corresponde al año anterior.", muN_Arroyo: "Arroyo: la OGP indica que su presupuesto de 2024–25 está desbalanceado.",
-      muWait: "Cargando el presupuesto…", muFail: "El presupuesto no cargó. Vuelva a intentarlo más tarde.", muPg: "Ver en el PDF oficial de la OGP (página {p})", muD: "OGP: presupuestos municipales aprobados, {y}", muD_deuda: "OGP: deuda pública municipal, 2025–26", muD_nomina: "OGP: estimados de nómina municipal, 2025–26", muD_iyg: "OGP: ingresos y gastos municipales, 2025–26" });
+      muDep: "Por departamento", muDepN: "Cada cifra sale del presupuesto que el municipio radicó en la OGP. Toque un departamento para ver sus cuentas.", muDepNR: "Cada cifra sale de la resolución de presupuesto que el municipio radicó en la OGP.", muDepAll: "Ver los {n} departamentos", muDepLess: "Ver menos", muDepC: "Suma de {n} renglones del documento. Una cuenta con un número al lado sale en varios renglones: tóquela para verlos.", muDepNo: "El desglose de este municipio no se pudo leer con certeza ni comprobar contra su total, así que no se muestra. Más abajo puede abrir el presupuesto completo.", muCta: "Cuenta {c}",
+      muFull: "Presupuesto completo de cada año", muFullN: "El documento que el municipio radicó en la OGP.", muFullB: "{p} páginas · {mb} MB", muDebtH: "Deuda, nueve años", muDebtN: "En millones de dólares, según la tabla que la OGP publica cada año. Toque una cifra para ver su documento.",
+      muEmp: "empleados, julio de 2025", muEmpNo: "La tabla de empleados no trae el dato de este municipio.", muPol: "policías municipales presupuestados, 2025–26", muPolNo: "La OGP no pudo determinar cuántos policías hay: están en otros fondos.", muSue: "sueldo mensual de la alcaldía, 2025–26",
+      muSueNo: "sueldo de la alcaldía: la tabla de la OGP no trae la cantidad", muD_empleados: "OGP y Contralor: empleados municipales, julio de 2025", muD_policias: "OGP: policías municipales, 2025–26", muD_sueldo: "OGP: sueldo de alcaldes y alcaldesas, 2025–26", muD_deudaY: "OGP: deuda pública municipal, {y}", muD_full: "Presupuesto de {m}, {y}",
+      muWait: "Cargando el presupuesto…", muFail: "El presupuesto no cargó. Vuelva a intentarlo más tarde.", muP: "Página {p}", muPg: "Ver en el PDF oficial de la OGP (página {p})", muD: "OGP: presupuestos municipales aprobados, {y}", muD_deuda: "OGP: deuda pública municipal, 2025–26", muD_nomina: "OGP: estimados de nómina municipal, 2025–26", muD_iyg: "OGP: ingresos y gastos municipales, 2025–26" });
     Object.assign(UI.en, { muBack: "Back", muPick: "Change municipality", muSecs: "Municipality sections", mu_res: "Overview", mu_pre: "Budget", mu_rep: "Representatives", mu_aud: "Audits",
       muView: "How to view the municipalities", muMap: "Map", muList: "List", muFind: "Find a municipality or mayor", muNoHit: "No municipality matches.", muChg: "Mayors who changed since the 2024 election", muTap: "Tap a municipality to see its mayor, legislators and budget.",
       muOpen: "Open the {m} screen", muPop: "{n} residents (2020 Census)", muBud: "2025–26 budget", muPer: "per resident", muPerC: "Approved 2025–26 budget ÷ residents in the 2020 Census.", muPopL: "Residents, 2020 Census", muDebt: "public debt, as of February 28, 2025", muDebtNo: "The debt table shows a dash for this municipality.",
@@ -25,8 +30,12 @@
       muT_8101: "Municipal license taxes", muT_prop: "Property tax", muT_8231: "Exonerated property tax", muT_8404: "Other intergovernmental revenue", muT_8410: "State compensation", muT_8507: "Solid waste", muT_8103: "Municipal sales tax", muT_8402: "PREPA compensation", muT_otros: "Other revenue",
       muRestC: "Budget − salaries − fringe benefits − social assistance − capital improvements. It is a calculation.", muPayN: "Salaries come from OGP's “payroll estimates” table. The “revenue and expenses” table shows a different salary figure that, in almost every municipality, is a sum of revenues and not of salaries; it is not used, and “Everything else” is calculated.",
       muN_Guayanilla: "Guayanilla: OGP states that the previous year's budget, 2024–25, is in force in 2025–26.", muN_prev: "{m}: the 2024–25 figure OGP publishes is from the previous year.", muN_Arroyo: "Arroyo: OGP states that its 2024–25 budget is unbalanced.",
-      muWait: "Loading the budget…", muFail: "The budget did not load. Try again later.", muPg: "View in the official OGP PDF (page {p})", muD: "OGP: approved municipal budgets, {y}", muD_deuda: "OGP: municipal public debt, 2025–26", muD_nomina: "OGP: municipal payroll estimates, 2025–26", muD_iyg: "OGP: municipal revenue and expenses, 2025–26" });
-    var J = null, fail = false, asked = false, tab = "res", saved = null, q = "";
+      muDep: "By department", muDepN: "Every figure comes from the budget the municipality filed with OGP. Tap a department to see its accounts.", muDepNR: "Every figure comes from the budget resolution the municipality filed with OGP.", muDepAll: "See all {n} departments", muDepLess: "See fewer", muDepC: "Sum of {n} lines in the document. An account with a number beside it appears on several lines: tap it to see them.", muDepNo: "This municipality's breakdown could not be read with certainty or checked against its total, so it is not shown. You can open the full budget below.", muCta: "Account {c}",
+      muFull: "Full budget for each year", muFullN: "The document the municipality filed with OGP.", muFullB: "{p} pages · {mb} MB", muDebtH: "Debt, nine years", muDebtN: "In millions of dollars, from the table OGP publishes each year. Tap a figure to see its document.",
+      muEmp: "employees, July 2025", muEmpNo: "The employee table has no figure for this municipality.", muPol: "budgeted municipal police officers, 2025–26", muPolNo: "OGP could not determine how many officers there are: they are paid from other funds.", muSue: "mayor's monthly salary, 2025–26",
+      muSueNo: "mayor's salary: the OGP table does not give the amount", muD_empleados: "OGP and Comptroller: municipal employees, July 2025", muD_policias: "OGP: municipal police, 2025–26", muD_sueldo: "OGP: mayors' salaries, 2025–26", muD_deudaY: "OGP: municipal public debt, {y}", muD_full: "{m} budget, {y}",
+      muWait: "Loading the budget…", muFail: "The budget did not load. Try again later.", muP: "Page {p}", muPg: "View in the official OGP PDF (page {p})", muD: "OGP: approved municipal budgets, {y}", muD_deuda: "OGP: municipal public debt, 2025–26", muD_nomina: "OGP: municipal payroll estimates, 2025–26", muD_iyg: "OGP: municipal revenue and expenses, 2025–26" });
+    var J = null, E = null, DEP = {}, all = false, open1 = {}, fail = false, asked = false, tab = "res", saved = null, q = "";
     var SEC = { res: "", pre: "presupuesto", rep: "representantes", aud: "auditorias" }, YRS = ["2021", "2022", "2023", "2024", "2025", "2026"];
     function rows() { return (D.mayors && D.mayors.rows) || {}; }
     function names() { return Object.keys(rows()).sort(function (a, b) { return a.localeCompare(b, "es"); }); }
@@ -36,6 +45,7 @@
     function hash() { return "#gobierno/municipios/" + slug(ELEC.muni) + (SEC[tab] ? "/" + SEC[tab] : ""); }
     function load() {
       if (asked) return; asked = true;
+      fetch("data/fuentes/municipios-datos.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { E = j; if (ELEC.muni) draw(); }, function () {});
       fetch("data/fuentes/municipios-ogp.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { J = j; }, function () { fail = true; asked = false; }).then(function () { if (ELEC.muni) draw(); else elecSet(); });
     }
     // ----- Cifras: cada una abre su tabla de la OGP en la página y el renglón donde está -----
@@ -44,6 +54,16 @@
     function docOf(k) {
       var m = J.docs[k], b = window.BateySupabase && BateySupabase.config && BateySupabase.config.docs, t = /^\d/.test(k) ? tt("muD", { y: yl(k) }) : tt("muD_" + k);
       return { url: b ? b + "/" + m.ruta.split("/").map(encodeURIComponent).join("/") : m.url, original: m.url, title_es: t, title_en: t, date: "", file: m.archivo, bytes: m.bytes, sha256: m.sha256 };
+    }
+    function r2(ruta, url) { var b = window.BateySupabase && BateySupabase.config && BateySupabase.config.docs; return b ? b + "/" + ruta.split("/").map(encodeURIComponent).join("/") : url; }
+    // Presupuesto completo que radicó el municipio (y: año fiscal en que termina)
+    function fullDoc(n, y) { var c = E.completo[n][y], t = tt("muD_full", { m: n, y: yl(+y) }); return { url: r2(c[1], c[0]), original: c[0], title_es: t, title_en: t, date: "", file: decodeURIComponent(c[0].split("/").pop()), bytes: c[2], sha256: c[3] }; }
+    // Tablas por año (empleados, policías, sueldo, deuda): el ⓘ abre la celda
+    function cell(t, y, n) { return E && E.t[t] && E.t[t][y] && E.t[t][y][n]; }
+    function refT(t, y, n, c) { var x = cell(t, y, n), d = E.docs[t + y], l = t === "deuda" ? tt("muD_deudaY", { y: yl(+y) }) : tt("muD_" + t); return { doc: { url: r2(d.ruta, d.url), original: d.url, title_es: l, title_en: l, date: "", file: d.archivo, bytes: d.bytes, sha256: d.sha256 }, at: { page: x.p, box: x.c[c][1], row: x.row } }; }
+    function loadDep(n) {
+      if (DEP[n] !== undefined) return; DEP[n] = null;
+      fetch("data/fuentes/municipios/" + slug(n) + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { DEP[n] = j; }, function () { delete DEP[n]; DEP["!" + n] = 1; }).then(function () { var b = document.getElementById("muDep"); if (b && ELEC.muni === n) b.innerHTML = deps(n); });
     }
     // x: la fila del municipio en la tabla k; c: la columna, cuando la tabla trae varias
     function ref(k, x, c) { return { doc: docOf(k), at: { page: x.p, box: c ? x.c[c][1] : x.box, row: x.row } }; }
@@ -82,7 +102,7 @@
       else {
         var B = x["2026"], d = x.deuda;
         s += '<p class="mu-big">' + usd(B.v) + I("2026", B) + '</p><div class="mu-kv">' + (p ? '<div><b>' + usd(Math.round(B.v / p)) + srcI({ pop: '<p>' + esc(tt("muPerC")) + '</p>' + pr(tt("muBud"), usd(B.v) + I("2026", B)) + pr(tt("muPopL"), fmtN(p) + (D.mayors.popsrc ? srcIa('data-fuo="' + citaId(D.mayors.popsrc.u) + '" data-fuu="' + esc(D.mayors.popsrc.u) + '"', D.mayors.popsrc.t || tt("muPopL")) : "")) }, tt("calcTip")) + '</b><span>' + esc(tt("muPer")) + '</span></div>' : '') +
-          '<div><b>' + (d.guion ? "—" : usd(d.v)) + I("deuda", d) + '</b><span>' + esc(tt(d.guion ? "muDebtNo" : "muDebt")) + '</span></div></div>' + notes(n, ["Guayanilla"]);
+          '<div><b>' + (d.guion ? "—" : usd(d.v)) + I("deuda", d) + '</b><span>' + esc(tt(d.guion ? "muDebtNo" : "muDebt")) + '</span></div>' + people(n) + '</div>' + notes(n, ["Guayanilla"]);
       }
       return '<div class="mu-g"><section>' + where(n) + '</section><section>' + s + '</section></div><section class="mu-rows">' + go("pre", tt("muGoBud"), tt("muGoBudS")) + go("rep", tt("muGoRep", { m: n }), tt("muGoRepS")) + go("aud", tt("muGoAud"), tt("muGoAudS")) + '</section>';
     }
@@ -106,8 +126,55 @@
       S.sort(function (a, b) { return (a.t === "otros") - (b.t === "otros") || up(a, b); });
       return '<section><h2>' + esc(tt("muBudH")) + '</h2><p class="mu-big">' + usd(tot) + I("2026", x["2026"]) + '</p><p class="note">' + esc(tt("muBudN")) + '</p></section>' +
         '<section><h2>' + esc(tt("muSix")) + '</h2><p class="note">' + esc(tt("muSixN")) + '</p><div class="mu-yr">' + YRS.map(function (y) { return '<div>' + srcN((x[y].v / 1e6).toLocaleString(NL(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), ref(y, x[y]), tt("muD", { y: yl(y) })) + '<i style="height:' + (x[y].v / mx * 140).toFixed(1) + 'px"></i><span>' + String(y - 1).slice(2) + "–" + y.slice(2) + '</span></div>'; }).join("") + '</div>' + notes(n) + '</section>' +
-        '<div class="mu-g"><section><h2>' + esc(tt("muUse")) + '</h2>' + bars(U, tot) + '<p class="note">' + esc(tt("muPayN")) + '</p></section><section><h2>' + esc(tt("muSrc")) + '</h2><p class="note">' + esc(tt("muSrcN")) + '</p>' + bars(S, tot) + '</section></div>';
+        '<section id="muDep">' + deps(n) + '</section>' +
+        '<div class="mu-g"><section><h2>' + esc(tt("muUse")) + '</h2>' + bars(U, tot) + '<p class="note">' + esc(tt("muPayN")) + '</p></section><section><h2>' + esc(tt("muSrc")) + '</h2><p class="note">' + esc(tt("muSrcN")) + '</p>' + bars(S, tot) + '</section></div>' + debt(n) + full(n);
     }
+    // Gasto por departamento: cada departamento se abre a sus cuentas, y cada cuenta lleva a su renglón en el documento
+    function deps(n) {
+      var h = '<h2>' + esc(tt("muDep")) + '</h2>', d = DEP[n];
+      if (!E || (!d && !DEP["!" + n] && E.sin_leer.indexOf(n) < 0)) { if (E) loadDep(n); return h + wait(); }
+      if (!d) return h + '<p class="note">' + esc(tt(E.sin_leer.indexOf(n) < 0 ? "muFail" : "muDepNo")) + '</p>';
+      var F = fullDoc(n, d.anio), mx = d.deps[0].v, cta = d.modo === "cuentas", L = all ? d.deps : d.deps.slice(0, 8);
+      function at(l) { return srcI({ doc: F, at: { page: l[2], box: l[3] } }, tt("muPg", { p: l[2] })); }
+      function bar(x) { return '<i style="width:' + Math.max(.4, x.v / mx * 100).toFixed(2) + '%"></i>'; }
+      function num(x) { return usd(Math.round(x.v)); }
+      function pct(x) { return ' <small>' + (x.v / d.total * 100).toLocaleString(NL(), { maximumFractionDigits: 1 }) + '%</small>'; }
+      return h + '<p class="note">' + esc(tt(cta ? "muDepN" : "muDepNR")) + '</p><ul class="mu-bars mu-dep">' + L.map(function (x) {
+        if (!cta) return '<li><p><span>' + esc(x.n) + '</span><b>' + num(x) + at(x.l[0]) + pct(x) + '</b></p>' + bar(x) + '</li>';
+        var o = !!open1[x.c];
+        return '<li><button type="button" data-mudep="' + x.c + '" aria-expanded="' + o + '"><p><span>' + esc(x.n) + '</span><b>' + num(x) + pct(x) + '</b></p>' + bar(x) + '</button>' + (o ? '<div class="mu-cta"><p class="note">' + esc(tt("muDepC", { n: x.l.length })) + '</p>' + accts(x.l, at) + '</div>' : '') + '</li>';
+      }).join("") + '</ul>' + (d.deps.length > 8 ? '<button type="button" class="btn sm" data-mudepall>' + esc(all ? tt("muDepLess") : tt("muDepAll", { n: d.deps.length })) + '</button>' : '');
+    }
+    // Las cuentas de un departamento; la que sale en varios programas va una vez, con su suma, y se abre a sus renglones
+    function accts(l, at) {
+      var g = {};
+      l.forEach(function (x) { (g[x[0]] = g[x[0]] || { c: x[0], v: 0, l: [] }).l.push(x); g[x[0]].v += x[1]; });
+      return Object.keys(g).map(function (c) { return g[c]; }).sort(function (a, b) { return b.v - a.v; }).map(function (a) {
+        var t = E.cuentas[a.c] || tt("muCta", { c: a.c }), m = function (x) { return usd(Math.round(x[1])) + at(x); };
+        if (a.l.length < 2) return pr(t, m(a.l[0]));
+        return '<details><summary>' + pr(t + ' (' + a.l.length + ')', usd(Math.round(a.v))) + '</summary>' + a.l.map(function (x) { return pr(tt("muP", { p: x[2] }), m(x)); }).join("") + '</details>';
+      }).join("");
+    }
+    function debt(n) {
+      var Y = E ? Object.keys(E.t.deuda || {}).filter(function (y) { return cell("deuda", y, n); }).sort() : [];
+      if (Y.length < 2) return "";
+      var mx = Math.max.apply(null, Y.map(function (y) { return cell("deuda", y, n).c.deuda[0]; })) || 1;
+      return '<section><h2>' + esc(tt("muDebtH")) + '</h2><p class="note">' + esc(tt("muDebtN")) + '</p><div class="mu-yr mu-yr9">' + Y.map(function (y) { var v = cell("deuda", y, n).c.deuda[0]; return '<div>' + srcN((v / 1e6).toLocaleString(NL(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), refT("deuda", y, n, "deuda"), tt("muD_deudaY", { y: yl(+y) })) + '<i style="height:' + (v / mx * 140).toFixed(1) + 'px"></i><span>' + String(y - 1).slice(2) + "–" + y.slice(2) + '</span></div>'; }).join("") + '</div></section>';
+    }
+    function full(n) {
+      if (!E) return "";
+      return '<section><h2>' + esc(tt("muFull")) + '</h2><p class="note">' + esc(tt("muFullN")) + '</p><ul class="mu-full">' + Object.keys(E.completo[n]).sort().reverse().map(function (y) { var c = E.completo[n][y]; return '<li><button type="button" data-mufull="' + y + '"><b>' + esc(yl(+y)) + '</b><small>' + esc(tt("muFullB", { p: fmtN(c[4]), mb: (c[2] / 1e6).toLocaleString(NL(), { maximumFractionDigits: 1 }) })) + '</small></button></li>'; }).join("") + '</ul></section>';
+    }
+    // Empleados, policías y sueldo de la alcaldía, en Resumen
+    function people(n) {
+      if (!E) return "";
+      var e = cell("empleados", "2026", n), p = cell("policias", "2026", n), s = cell("sueldo", "2026", n);
+      function box(v, i, l) { return '<div><b>' + v + i + '</b><span>' + esc(l) + '</span></div>'; }
+      return (e ? box(e.c.total[0] ? fmtN(e.c.total[0]) : "—", srcI(refT("empleados", "2026", n, "total"), tt("muPg", { p: e.p })), tt(e.c.total[0] ? "muEmp" : "muEmpNo")) : box("—", E.docs.empleados2026 ? srcI({ doc: refDoc("empleados2026"), at: null }, tt("muD_empleados")) : "", tt("muEmpNo"))) +
+        (p ? box(p.c.policias[0] ? fmtN(p.c.policias[0]) : "—", srcI(refT("policias", "2026", n, "policias"), tt("muPg", { p: p.p })), tt(p.c.policias[0] ? "muPol" : "muPolNo")) : "") +
+        (s ? box(s.c.mensual[0] ? usd(s.c.mensual[0]) : "—", srcI(refT("sueldo", "2026", n, "mensual"), tt("muPg", { p: s.p })), tt(s.c.mensual[0] ? "muSue" : "muSueNo")) : "");
+    }
+    function refDoc(k) { var d = E.docs[k], l = tt("muD_" + k.replace(/\d+$/, "")); return { url: r2(d.ruta, d.url), original: d.url, title_es: l, title_en: l, date: "", file: d.archivo, bytes: d.bytes, sha256: d.sha256 }; }
     function html() {
       var n = ELEC.muni, p = pop(n), home = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg>';
       return '<div class="mu-scr"><button type="button" class="btn sm" data-muback>&larr; ' + esc(tt("muBack")) + '</button><div class="mu-hd"><div><h1 id="muH" tabindex="-1">' + esc(n) + '</h1>' + (p ? '<p>' + esc(tt("muPop", { n: fmtN(p) })) + '</p>' : '') + '</div><select id="muSel" aria-label="' + esc(tt("muPick")) + '">' + names().map(function (m) { return '<option' + (m === n ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join("") + '</select></div>' +
@@ -122,7 +189,7 @@
         var s = document.querySelector("#elec .emap"); saved = { y: window.scrollY, st: {}, free: s && s.__free, moved: s && s.__moved, vb: s && s.__vb };
         ["term", "gtab", "mode", "sd", "sd2", "hd", "pin"].forEach(function (k) { saved.st[k] = ELEC[k]; });
       }
-      ELEC.muni = n; ELEC.gtab = "alc"; ELEC.term = "2025"; ELEC.hover = -1; tab = how && how.tab || "res";
+      ELEC.muni = n; open1 = {}; all = false; ELEC.gtab = "alc"; ELEC.term = "2025"; ELEC.hover = -1; tab = how && how.tab || "res";
       if (!how || !how.fromHash) put(true);
       setTab("gov", false); renderElec(); window.scrollTo(0, 0);
       var h = document.getElementById("muH"); if (h) h.focus({ preventScroll: true });
@@ -154,10 +221,13 @@
       if (!e.target.closest || e.metaKey || e.ctrlKey || e.shiftKey) return;
       var a = e.target.closest("[data-mun]"); if (a) { if (open(a.dataset.mun)) e.preventDefault(); return; }
       var v = e.target.closest("[data-muview]"); if (v) { ELEC.mview = v.dataset.muview; Array.prototype.forEach.call(document.querySelectorAll("[data-muview]"), function (b) { b.setAttribute("aria-pressed", String(b === v)); }); document.querySelector(".gt-alc").setAttribute("data-mview", ELEC.mview); return; }
+      var u = e.target.closest("[data-mufull]"); if (u) { docOpen(fullDoc(ELEC.muni, u.dataset.mufull)); return; }
+      var k = e.target.closest("[data-mudep],[data-mudepall]");
+      if (k) { var c = k.dataset.mudep; if (c) open1[c] = !open1[c]; else all = !all; var P = document.getElementById("muDep"); P.innerHTML = deps(ELEC.muni); k = P.querySelector(c ? '[data-mudep="' + c + '"]' : "[data-mudepall]"); if (k) k.focus({ preventScroll: !!c }); return; }
       var g = e.target.closest("[data-mugo]"); if (g) { tab = g.dataset.mugo; put(false); draw('.mu-tabs [data-mugo="' + tab + '"]'); if (!g.closest(".mu-tabs")) window.scrollTo(0, 0); return; }
       if (e.target.closest("[data-muback]")) { if (history.state && history.state.mu) history.back(); else { leave("alc"); try { history.replaceState(null, "", govHash()); } catch (x) {} } }
     });
-    document.addEventListener("change", function (e) { if (e.target.id === "muSel") { ELEC.muni = e.target.value; put(false); draw("#muSel"); } });
+    document.addEventListener("change", function (e) { if (e.target.id === "muSel") { ELEC.muni = e.target.value; open1 = {}; put(false); draw("#muSel"); } });
     document.addEventListener("input", function (e) { if (e.target.id === "muQ") { q = e.target.value; find(); } });
     return { html: html, top: top, below: below, find: find, link: link, brief: brief, load: load, hash: hash, fromHash: fromHash };
   })();

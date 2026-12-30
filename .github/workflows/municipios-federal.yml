@@ -1,0 +1,34 @@
+name: Dinero federal por municipio (USAspending y FEMA)
+
+# A mano, o al cambiar el programa en una rama. La nube no alcanza estos servicios; GitHub sí.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - scripts/municipios_federal.py
+      - .github/workflows/municipios-federal.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: municipios-federal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer
+        run: python3 -u scripts/municipios_federal.py
+      - name: Subir el resultado a la rama
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuentes/municipios-federal.json data/fuentes/municipios-federal
+          git commit -m "Dinero federal por municipio: USAspending y FEMA" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push

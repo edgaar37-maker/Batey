@@ -2888,7 +2888,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
   },
   {
    "id": "cita-j2ok5e",
@@ -2902,7 +2902,7 @@
    ],
    "ruta": "citadas/ogp/cita-j2ok5e-107-2020.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2930,7 +2930,7 @@
    ],
    "ruta": "citadas/ogp/cita-1phbviq-58-2020.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -3013,6 +3013,54 @@
    "copiado": "2026-12-30"
   },
   {
+   "id": "cita-rnss8o",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Deuda_Publica_Municipal_25-26.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Deuda_Publica_Municipal_25-26.pdf",
+   "titulo": "OGP: deuda pública municipal, 2025-26 (datos de la AAFAF al 28 de febrero de 2025)",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-rnss8o-deuda_publica_municipal_25-26.pdf",
+   "formato": "pdf",
+   "sha256": "51ba4c1cb9a9c9e94cc7997abcc8c28541430467a2747a23e02497bfb75e78c6",
+   "bytes": 473885,
+   "copiado": "2026-12-30"
+  },
+  {
+   "id": "cita-zuw57o",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Estimados_Nomina_Municipal_25-26.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Estimados_Nomina_Municipal_25-26.pdf",
+   "titulo": "OGP: estimados de nómina municipal, 2025-26",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-zuw57o-estimados_nomina_municipal_25-26.pdf",
+   "formato": "pdf",
+   "sha256": "28b91622d9bf57d9c60e8231f04196df32eaf1b16f47d1f82b064dcec434f81d",
+   "bytes": 476141,
+   "copiado": "2026-12-30"
+  },
+  {
+   "id": "cita-11qo7bx",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Ingresos_y_Gastos_25-26.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Ingresos_y_Gastos_25-26.pdf",
+   "titulo": "OGP: ingresos y gastos municipales, 2025-26",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-11qo7bx-ingresos_y_gastos_25-26.pdf",
+   "formato": "pdf",
+   "sha256": "28d231ea8358cf4ef6e50db6130e14bc62a847e8b723acefd30767b33e1e346c",
+   "bytes": 501362,
+   "copiado": "2026-12-30"
+  },
+  {
    "id": "cita-11dya08",
    "url": "https://docs.pr.gov/files/OGP/Website_OGP/Documentos-Gerencia-Municipal/Presentacion-Preparacion-y-Aprobacion-Presupuesto-Municipal.pdf",
    "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Documentos-Gerencia-Municipal/Presentacion-Preparacion-y-Aprobacion-Presupuesto-Municipal.pdf",
@@ -3027,6 +3075,102 @@
    "sha256": "92c0589240c3866d3e9cc71fbde38ec5870c499c3f17d1e7497000536f7bd264",
    "bytes": 2459169,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-tgr2hj",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2020-2021/Presupuesto Aprobado 2020-2021.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2020-2021/Presupuesto%20Aprobado%202020-2021.pdf",
+   "titulo": "OGP: presupuestos municipales aprobados (Fondo General), 2020-21",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-tgr2hj-presupuesto-aprobado-2020-2021.pdf",
+   "formato": "pdf",
+   "sha256": "84aa7cb71fc54d5af31ba7aa72a69489715761f03eea5c6ab1d18a3a07f7a865",
+   "bytes": 80790,
+   "copiado": "2026-12-30"
+  },
+  {
+   "id": "cita-1loabhq",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2021-2022/Presupuesto Aprobado 2021-2022 RevJul2022.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2021-2022/Presupuesto%20Aprobado%202021-2022%20RevJul2022.pdf",
+   "titulo": "OGP: presupuestos municipales aprobados (Fondo General), 2021-22",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-1loabhq-presupuesto-aprobado-2021-2022-revjul2022.pdf",
+   "formato": "pdf",
+   "sha256": "bead492e4724b95f5006b799e804b64a2e3c207e5b11d05cc5c6f1778320290f",
+   "bytes": 82684,
+   "copiado": "2026-12-30"
+  },
+  {
+   "id": "cita-nwxyd3",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2022-2023/Presupuesto Aprobado 2022-2023.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2022-2023/Presupuesto%20Aprobado%202022-2023.pdf",
+   "titulo": "OGP: presupuestos municipales aprobados (Fondo General), 2022-23",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-nwxyd3-presupuesto-aprobado-2022-2023.pdf",
+   "formato": "pdf",
+   "sha256": "a35f8c75e7f8f4a09165af226972749aaf287cba109ae579be3809ddf91ce2f2",
+   "bytes": 150651,
+   "copiado": "2026-12-30"
+  },
+  {
+   "id": "cita-asejyv",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2023-2024/Presupuestos Aprobados 23-24 rev_Dic23.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2023-2024/Presupuestos%20Aprobados%2023-24%20rev_Dic23.pdf",
+   "titulo": "OGP: presupuestos municipales aprobados (Fondo General), 2023-24",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-asejyv-presupuestos-aprobados-23-24-rev_dic23.pdf",
+   "formato": "pdf",
+   "sha256": "26b7b1b9a658f3d24fe9e236c1336b8adb664dc4c95052c960764c6ce75f8cef",
+   "bytes": 115649,
+   "copiado": "2026-12-30"
+  },
+  {
+   "id": "cita-ne3qw5",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2024-2025/Presupuestos_Aprobados_24-25.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2024-2025/Presupuestos_Aprobados_24-25.pdf",
+   "titulo": "OGP: presupuestos municipales aprobados (Fondo General), 2024-25",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-ne3qw5-presupuestos_aprobados_24-25.pdf",
+   "formato": "pdf",
+   "sha256": "9b91dbfac303242665d08a1dfc03088063208e3d5cd0ab8f7dec18141dd3de5b",
+   "bytes": 137064,
+   "copiado": "2026-12-30"
+  },
+  {
+   "id": "cita-191vfp1",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Presupuestos-Aprobados-25-26.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Presupuestos-Aprobados-25-26.pdf",
+   "titulo": "OGP: presupuestos municipales aprobados (Fondo General), 2025-26",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "gobierno/alcaldias"
+   ],
+   "ruta": "citadas/ogp/cita-191vfp1-presupuestos-aprobados-25-26.pdf",
+   "formato": "pdf",
+   "sha256": "4f35e4c303c46793294e9a0c1b704c2c8319d6ec2ea38ca2a7465e43cf5eb82d",
+   "bytes": 124651,
+   "copiado": "2026-12-30"
   },
   {
    "id": "cita-1cmuefv",

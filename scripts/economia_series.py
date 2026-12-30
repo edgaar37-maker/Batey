@@ -352,7 +352,7 @@ def costo_junta():
         if hashlib.sha256(b).hexdigest() != d["sha256"]: sys.exit("Huella distinta: " + d["ruta"])
         return CIT[i], d["sha256"], d["ruta"], b
     A = {2018: "19hTjtBi2qJv_f7JsV8WQ_laKJ2WI1heq", 2019: "1vukDTFLoS1q2xvgU4VlJ5CE5BmpMtmiT", 2020: "1mpEVAYGbOjftHwDbM7fLF9yZkaSKlZQk", 2021: "1KbHf8AJaWtjpiyA2DS0He5Gpv8H__el7", 2022: "1EQuvviLrcxlEMDSEcuQR5_yF48_wayT7", 2023: "1dBmlWTXFcAvI2uwe-3aLoMQGE7sG8IM7", 2024: "1tqCH9FycSP3hOQ0-gG9wMUCgLmdGhREP"}
-    G = []; J = "Junta de Supervisión Fiscal"
+    G, B = [], []; J = "Junta de Supervisión Fiscal"
     for a, i in A.items():
         u, h, r, b = doc(i); P = [lim(p) for p in paginas(b)]
         if not any(P):  # escaneado: se lee la imagen de la página y la suma tiene que cuadrar

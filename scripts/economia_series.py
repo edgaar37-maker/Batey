@@ -369,23 +369,26 @@ def deuda():
         q = re.search(r"maturing July 1, %d Year Amount (.*?)Stated maturity" % fin, X); F = {int(a): num(v) for a, v in re.findall(r"(20\d\d)†? \$? ?([\d,]{9,})", q.group(1))} if q else sys.exit(f"Falta la amortización de {fin}")
         if abs(sum(F.values()) - tot) > .5: sys.exit(f"La amortización de {fin} no suma: {sum(F.values())} y {tot}")
         for a, v in F.items(): A[a] = (v, tasa)
-    n8, m = halla(P, r"442,506,553\.50 Initial Accreted Value.*?(2029 \$.*?2033†† .*?\.00 [\$\d,.]+)", "bonos de apreciación de capital")
+    n8, m = halla(P, r"442,506,553\.50 Initial Accreted Value.*?(2029 \$.*?2033(?:††)? \$?[\d,.]+ \$?[\d,.]+ \$?[\d,.]+)", "bonos de apreciación de capital")
     CAB = {int(a): num(v) for a, v in re.findall(r"(20\d\d)(?:††)? \$?[\d,.]+ \$?([\d,.]+) \$?[\d,.]+", m.group(1))}
     if sorted(CAB) != [2029, 2030, 2031, 2032, 2033] or any(abs(v - 15e7) > 5000 for v in CAB.values()): sys.exit(f"Los pagos de apreciación de capital no son los esperados: {CAB}")
-    pago = lambda y: round((A[y][0] + sum(v * t / 100 for a, (v, t) in A.items() if a >= y)) / 1e6, 1)
-    out["sv_go"] = ("Pagos de los bonos de Obligación General de 2022", "millones de dólares", "fiscal", "Autoridad de Asesoría Financiera y Agencia Fiscal (AAFAF)", [punto(GO22, h, r, y, pago(y), 5 if y < 2034 else 6, f"Cálculo: principal del 1 de julio de {y} (página {5 if y < 2034 else 6}) más un año de intereses de lo que falta por pagar (tasas de la página {n})") for y in range(2026, 2047)])
+    # La tabla del plan de ajuste trae impreso el total de cada año; se comprueba contra el cálculo con los bonos que de verdad se emitieron
+    n, m = halla(P, r"Tax-Exempt and Taxable Current Interest Bonds Debt Service .*? (2026 .*? 2046 [\d,$ ]+)", "pagos de cada año"); T = {int(a): num(re.findall(r"[\d,]{9,}", f)[-1]) for a, f in re.findall(r"(20[234]\d) ((?:\$?[\d,]{9,} ?)+)", m.group(1))}
+    pago = lambda y: A[y][0] + sum(v * t / 100 for a, (v, t) in A.items() if a >= y)
+    if sorted(T) != list(range(2026, 2047)) or any(abs(pago(y) - v) > 1e6 for y, v in T.items()): sys.exit(f"Los pagos impresos no cuadran con los bonos: { {y: (v, pago(y)) for y, v in T.items()} }")
+    out["sv_go"] = ("Pagos de los bonos de Obligación General de 2022", "millones de dólares", "fiscal", "Autoridad de Asesoría Financiera y Agencia Fiscal (AAFAF)", [punto(GO22, h, r, y, round(v / 1e6, 1), n, f"Página {n}, Aggregate Annual Debt Service Cash Flows, fila {y}, Total Debt Service") for y, v in sorted(T.items())])
     out["sv_cab"] = ("Pagos de los bonos de apreciación de capital de 2022", "millones de dólares", "fiscal", "Autoridad de Asesoría Financiera y Agencia Fiscal (AAFAF)", [punto(GO22, h, r, y, round(v / 1e6, 1), n8, f"Página {n8}, Accreted Value at Redemption Date, {y}") for y, v in sorted(CAB.items())])
-    # COFINA: el 53.65% de un ingreso fijo que sube 4% al año hasta un tope; la tabla trae cinco años sueltos y luego de cinco en cinco
-    h, r, P, _ = pdf(COFINA); n, m = halla(P, r"Fixed Income Amount for each fiscal year, follows: Year ending June 30 Amount (.*?) \$ ?([\d,]+)", "ingresos de COFINA")
-    F = {}; G = [(int(a), int(z or a), num(v)) for a, z, v in re.findall(r"(20\d\d)(?:-(20\d\d))? ([\d,]{9,})", m.group(1))]; ing = None
+    # COFINA: la tabla trae cinco años sueltos y luego de cinco en cinco. Con los bonos de 2022 el total es siempre $1,150 millones: hasta 2045 cada año es lo que falta para esa cifra, y desde 2046, el promedio del grupo
+    h, r, P, _ = pdf(COFINA); n, m = halla(P, r"debt service requirements for bonds outstanding were as follows: Year ending June 30 Principal Interest Total (.*?) \$ [\d,]+ \$ [\d,]+ \$ ?([\d,]+)", "pagos de COFINA")
+    F = {}; G = [(int(a), int(z or a), num(v)) for a, z, v in re.findall(r"(20\d\d)(?:-(20\d\d))? [\d,]{9,} [\d,]{9,} ([\d,]{9,})", m.group(1))]
     for a, z, v in G:
-        L = []
-        for y in range(a, z + 1): ing = v if ing is None else min(ing * 1.04, 1.85e9 * .5365); L.append(ing); F[y] = (round(ing / 1e6, 1), a == z)
-        if abs(sum(L) - v) > 60: sys.exit(f"COFINA {a}-{z}: el cálculo da {sum(L)} y la tabla dice {v}")
-    if max(F) != 2058 or abs(sum(x[2] for x in G) - num(m.group(2))) > 5: sys.exit("La tabla de COFINA no está completa")
-    out["sv_cofina"] = ("Dinero del IVU que se aparta para pagar los bonos de COFINA", "millones de dólares", "fiscal", "Corporación del Fondo de Interés Apremiante (COFINA)", [punto(COFINA, h, r, y, v, n, f"Página {n}, nota 9, " + (f"fila {y}" if solo else f"cálculo: 53.65% del ingreso fijo, que sube 4% al año hasta $1,850 millones; suma lo que dice la tabla de cinco en cinco años")) for y, (v, solo) in sorted(F.items())])
+        L = [v] if a == z else [1.15e9 - T[y] for y in range(a, z + 1)] if z < 2046 else [v / (z - a + 1)] * (z - a + 1)
+        if abs(sum(L) - v) > 1e5: sys.exit(f"COFINA {a}-{z}: el cálculo da {sum(L)} y la tabla dice {v}")
+        for y, x in zip(range(a, z + 1), L): F[y] = (round(x / 1e6, 1), f"fila {y}" if a == z else f"cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila {a}-{z}" if z < 2046 else f"promedio de la fila {a}-{z}")
+    if sorted(F) != list(range(2026, 2059)) or abs(sum(x[2] for x in G) - num(m.group(2))) > 5: sys.exit("La tabla de COFINA no está completa")
+    out["sv_cofina"] = ("Pagos de los bonos de COFINA", "millones de dólares", "fiscal", "Corporación del Fondo de Interés Apremiante (COFINA)", [punto(COFINA, h, r, y, v, n, f"Página {n}, nota 9, " + q) for y, (v, q) in sorted(F.items())])
     W = {p["a"]: p["v"] for p in out["sv_cofina"][4]}; q = [round(p["v"] + W[p["a"]], 1) for p in out["sv_go"][4]]
-    if max(q) > 1151 or min(q) < 1140: sys.exit(f"El total anual se sale del tope de $1,150 millones: {q}")
+    if max(q) > 1151 or min(q) < 1149: sys.exit(f"El total anual no da los $1,150 millones: {q}")
     u, h, r, b = de_junta("1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6"); P = [lim(p) for p in paginas(b)]
     n, m = halla(P, r"debt service consumed (\d+) cents of every tax dollar.*?saving more than \$(\d+) billion in future debt service payments.*?from as much as \$([\d.]+) billion, to a stable \$([\d.]+) billion, or just (\d+) cents", "pagos antes y después"); c0, ah, s0, s1, c1 = m.groups()
     out["sv_tope"] = ("Pago anual más alto de la deuda pagada con impuestos, antes y después", "millones de dólares", "natural", J, [punto(u, h, r, a, round(float(v) * 1000), n, f"Página {n}, From Crisis to Stability") for a, v in ((2016, s0), (2025, s1))])

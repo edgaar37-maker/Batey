@@ -969,11 +969,12 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
   // + el Informe Económico al Gobernador 2013 (30 dic. 2026)
   // + el presupuesto por concepto y origen de la OGP y las instrucciones de la planilla 2025 de Hacienda (30 dic. 2026)
   // + las nueve tablas municipales de la OGP (30 dic. 2026)
+  // + el plan fiscal de 2026 y los bonos de Obligación General de 2022 (30 dic. 2026)
   // + el gasto por agencia, el IVU, las corporaciones, el Código de Incentivos, la OCDE y los informes de la Junta (30 dic. 2026)
-  eq(r, { n: 6514, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
+  eq(r, { n: 6516, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
-  eq(c, { n: 78, mal: 0 }, "copias de documentos citados");
+  eq(c, { n: 79, mal: 0 }, "copias de documentos citados");
 });
 await ok("todo producto lleva su fuente y todo lo de Estructura tiene agencia actual en el organigrama", async () => {
   const r = (await as(null, `select count(*) filter (where s.id is null)::int sin_fuente,
@@ -1052,6 +1053,13 @@ await ok("cada serie de Economía está en la base igual que en su archivo, y ca
   eq(r, Object.keys(E).sort().flatMap((k) => E[k].puntos.map((p) => ({ k, a: p.a, v: p.v, e: p.e ?? null, l: p.lugar }))), "cifras");
   const c = (await as(null, "select count(*) filter (where f.id is null)::int n from public.economic_values v left join public.source_files f on f.product_id = v.product_id and f.storage_path = v.storage_path and f.sha256 = v.sha256 where v.storage_path like 'citadas/%' or v.storage_path not similar to '(jsf|leyes)/%'")).rows[0].n;
   eq(c, 0, "cifras cuya copia no está en el repertorio");
+});
+await ok("la deuda: las partes de antes suman el total y cada año hasta 2046 se pagan $1,150 millones (más los de apreciación de capital)", async () => {
+  const r = (await as(null, "select series_id k, year a, value_num::float8 v from public.economic_values where series_id like 'deu\\_%' or series_id in ('sv_go', 'sv_cofina')")).rows, de = (k, a) => r.find((x) => x.k === k && x.a === a)?.v;
+  const P = ["gob", "cofina", "aee", "act", "bgf", "aaa"], sum = (a) => P.reduce((t, k) => t + de("deu_" + k, a), 0);
+  eq([sum(2016), Math.abs(sum(2026) - de("deu_total", 2026)) <= 500], [de("deu_total", 2016), true], "partes");
+  eq(Array.from({ length: 21 }, (_, i) => 2026 + i).filter((a) => Math.abs(de("sv_go", a) + de("sv_cofina", a) - 1150) > 0.2), [], "años que no dan el total");
+  eq(r.filter((x) => x.k === "sv_cofina").length, 33, "años de COFINA");
 });
 await ok("el presupuesto de cada entidad está en la base igual que en la página, con su documento de la OGP", async () => {
   const js = readFileSync(join(root, "data/data.js"), "utf8"), O = JSON.parse(js.slice(js.indexOf("{"), js.lastIndexOf("}") + 1)).org;

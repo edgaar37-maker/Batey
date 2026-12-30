@@ -449,6 +449,22 @@
    ]
   },
   {
+   "id": "cita-ezi6s1",
+   "url": "https://docs.pr.gov/files/AAFAF/Puerto Rico Issuers/Commonwealth of Puerto Rico/Bond Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+   "url_citada": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+   "titulo": "AAFAF – Bonos de Obligación General Reestructurados, Serie 2022A (calendario de pagos)",
+   "entidad": "aafaf",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+   "formato": "pdf",
+   "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+   "bytes": 28502252,
+   "copiado": "2026-12-30"
+  },
+  {
    "id": "cita-zwrz5i",
    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Debt Management Policy and Reports/GPR-FY25-Debt-Affordability-Report.pdf",
    "url_citada": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Debt%20Management%20Policy%20and%20Reports/GPR-FY25-Debt-Affordability-Report.pdf",
@@ -2823,6 +2839,17 @@
    ]
   },
   {
+   "id": "cita-7rtjev",
+   "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+   "url_citada": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+   "titulo": "Junta de Supervisión Fiscal – Plan fiscal certificado del Estado Libre Asociado, 19 de junio de 2026 (deuda antes y después de la quiebra)",
+   "entidad": "jsf",
+   "tipo": "Página web",
+   "lugares": [
+    "estructura/cronologia"
+   ]
+  },
+  {
    "id": "cita-1mi3ztg",
    "url": "https://juntasupervision.pr.gov/documentos/",
    "url_citada": "https://juntasupervision.pr.gov/documentos/",
@@ -3085,7 +3112,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-j2ok5e",
@@ -3099,7 +3126,7 @@
    ],
    "ruta": "citadas/ogp/cita-j2ok5e-107-2020.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -3113,7 +3140,7 @@
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
   },
   {
    "id": "cita-1phbviq",
@@ -3127,7 +3154,7 @@
    ],
    "ruta": "citadas/ogp/cita-1phbviq-58-2020.pdf",
    "formato": "pdf",
-   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
   },
   {
    "id": "cita-1ijk8e7",

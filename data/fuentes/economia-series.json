@@ -8357,6 +8357,968 @@
      "lugar": "Página 51, Figura 12"
     }
    ]
+  },
+  "deu_gob": {
+   "nombre": "Deuda antes y después de la quiebra: Gobierno central y otras entidades",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 27000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Pre-PROMESA Claims"
+    },
+    {
+     "a": 2026,
+     "v": 7000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Post-Plan Obligations"
+    }
+   ]
+  },
+  "deu_act": {
+   "nombre": "Deuda antes y después de la quiebra: Autoridad de Carreteras",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 6000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Pre-PROMESA Claims"
+    },
+    {
+     "a": 2026,
+     "v": 1000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Post-Plan Obligations"
+    }
+   ]
+  },
+  "deu_cofina": {
+   "nombre": "Deuda antes y después de la quiebra: COFINA",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 18000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Pre-PROMESA Claims"
+    },
+    {
+     "a": 2026,
+     "v": 12000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Post-Plan Obligations"
+    }
+   ]
+  },
+  "deu_bgf": {
+   "nombre": "Deuda antes y después de la quiebra: Banco Gubernamental de Fomento",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 5000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Pre-PROMESA Claims"
+    },
+    {
+     "a": 2026,
+     "v": 3000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Post-Plan Obligations"
+    }
+   ]
+  },
+  "deu_aaa": {
+   "nombre": "Deuda antes y después de la quiebra: Autoridad de Acueductos y Alcantarillados",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 5000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Pre-PROMESA Claims"
+    },
+    {
+     "a": 2026,
+     "v": 5000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Post-Plan Obligations"
+    }
+   ]
+  },
+  "deu_aee": {
+   "nombre": "Deuda antes y después de la quiebra: Autoridad de Energía Eléctrica",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 10000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Pre-PROMESA Claims"
+    },
+    {
+     "a": 2026,
+     "v": 2600,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, Exhibit 6, Post-Plan Obligations"
+    }
+   ]
+  },
+  "deu_total": {
+   "nombre": "Deuda antes y después de la quiebra: total",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 71000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, primer párrafo"
+    },
+    {
+     "a": 2026,
+     "v": 31000,
+     "e": null,
+     "producto": "cita-7rtjev",
+     "url": "https://drive.google.com/file/d/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1MXEvsNyGcLN7f9EDiVhjSAaioqnvaImP.pdf",
+     "sha256": "e706056e1cf5cef49b693441fff07b312d97f4112d5d040c26e681a612a018ce",
+     "pagina": 19,
+     "lugar": "Página 19, primer párrafo"
+    }
+   ]
+  },
+  "sv_go": {
+   "nombre": "Pagos de los bonos de Obligación General de 2022",
+   "unidad": "millones de dólares",
+   "anio": "fiscal",
+   "productor": "Autoridad de Asesoría Financiera y Agencia Fiscal (AAFAF)",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 604.0,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2026, Total Debt Service"
+    },
+    {
+     "a": 2027,
+     "v": 581.9,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2027, Total Debt Service"
+    },
+    {
+     "a": 2028,
+     "v": 558.9,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2028, Total Debt Service"
+    },
+    {
+     "a": 2029,
+     "v": 535.0,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2029, Total Debt Service"
+    },
+    {
+     "a": 2030,
+     "v": 510.1,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2030, Total Debt Service"
+    },
+    {
+     "a": 2031,
+     "v": 484.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2031, Total Debt Service"
+    },
+    {
+     "a": 2032,
+     "v": 457.3,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2032, Total Debt Service"
+    },
+    {
+     "a": 2033,
+     "v": 429.3,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2033, Total Debt Service"
+    },
+    {
+     "a": 2034,
+     "v": 400.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2034, Total Debt Service"
+    },
+    {
+     "a": 2035,
+     "v": 369.9,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2035, Total Debt Service"
+    },
+    {
+     "a": 2036,
+     "v": 337.8,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2036, Total Debt Service"
+    },
+    {
+     "a": 2037,
+     "v": 304.4,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2037, Total Debt Service"
+    },
+    {
+     "a": 2038,
+     "v": 269.5,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2038, Total Debt Service"
+    },
+    {
+     "a": 2039,
+     "v": 233.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2039, Total Debt Service"
+    },
+    {
+     "a": 2040,
+     "v": 195.4,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2040, Total Debt Service"
+    },
+    {
+     "a": 2041,
+     "v": 159.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2041, Total Debt Service"
+    },
+    {
+     "a": 2042,
+     "v": 159.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2042, Total Debt Service"
+    },
+    {
+     "a": 2043,
+     "v": 159.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2043, Total Debt Service"
+    },
+    {
+     "a": 2044,
+     "v": 159.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2044, Total Debt Service"
+    },
+    {
+     "a": 2045,
+     "v": 159.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2045, Total Debt Service"
+    },
+    {
+     "a": 2046,
+     "v": 159.2,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 463,
+     "lugar": "Página 463, Aggregate Annual Debt Service Cash Flows, fila 2046, Total Debt Service"
+    }
+   ]
+  },
+  "sv_cab": {
+   "nombre": "Pagos de los bonos de apreciación de capital de 2022",
+   "unidad": "millones de dólares",
+   "anio": "fiscal",
+   "productor": "Autoridad de Asesoría Financiera y Agencia Fiscal (AAFAF)",
+   "puntos": [
+    {
+     "a": 2029,
+     "v": 150.0,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 8,
+     "lugar": "Página 8, Accreted Value at Redemption Date, 2029"
+    },
+    {
+     "a": 2030,
+     "v": 150.0,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 8,
+     "lugar": "Página 8, Accreted Value at Redemption Date, 2030"
+    },
+    {
+     "a": 2031,
+     "v": 150.0,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 8,
+     "lugar": "Página 8, Accreted Value at Redemption Date, 2031"
+    },
+    {
+     "a": 2032,
+     "v": 150.0,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 8,
+     "lugar": "Página 8, Accreted Value at Redemption Date, 2032"
+    },
+    {
+     "a": 2033,
+     "v": 150.0,
+     "e": null,
+     "producto": "cita-ezi6s1",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Commonwealth%20of%20Puerto%20Rico/Bond%20Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+     "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+     "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+     "pagina": 8,
+     "lugar": "Página 8, Accreted Value at Redemption Date, 2033"
+    }
+   ]
+  },
+  "sv_cofina": {
+   "nombre": "Pagos de los bonos de COFINA",
+   "unidad": "millones de dólares",
+   "anio": "fiscal",
+   "productor": "Corporación del Fondo de Interés Apremiante (COFINA)",
+   "puntos": [
+    {
+     "a": 2026,
+     "v": 546.0,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, fila 2026"
+    },
+    {
+     "a": 2027,
+     "v": 568.1,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, fila 2027"
+    },
+    {
+     "a": 2028,
+     "v": 591.1,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, fila 2028"
+    },
+    {
+     "a": 2029,
+     "v": 615.0,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, fila 2029"
+    },
+    {
+     "a": 2030,
+     "v": 639.9,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, fila 2030"
+    },
+    {
+     "a": 2031,
+     "v": 665.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2031-2035"
+    },
+    {
+     "a": 2032,
+     "v": 692.7,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2031-2035"
+    },
+    {
+     "a": 2033,
+     "v": 720.7,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2031-2035"
+    },
+    {
+     "a": 2034,
+     "v": 749.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2031-2035"
+    },
+    {
+     "a": 2035,
+     "v": 780.1,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2031-2035"
+    },
+    {
+     "a": 2036,
+     "v": 812.2,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2036-2040"
+    },
+    {
+     "a": 2037,
+     "v": 845.6,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2036-2040"
+    },
+    {
+     "a": 2038,
+     "v": 880.5,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2036-2040"
+    },
+    {
+     "a": 2039,
+     "v": 916.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2036-2040"
+    },
+    {
+     "a": 2040,
+     "v": 954.6,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2036-2040"
+    },
+    {
+     "a": 2041,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2041-2045"
+    },
+    {
+     "a": 2042,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2041-2045"
+    },
+    {
+     "a": 2043,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2041-2045"
+    },
+    {
+     "a": 2044,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2041-2045"
+    },
+    {
+     "a": 2045,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, cálculo: lo que falta para $1,150 millones después de los bonos de 2022; los cinco años suman lo que dice la fila 2041-2045"
+    },
+    {
+     "a": 2046,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2046-2050"
+    },
+    {
+     "a": 2047,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2046-2050"
+    },
+    {
+     "a": 2048,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2046-2050"
+    },
+    {
+     "a": 2049,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2046-2050"
+    },
+    {
+     "a": 2050,
+     "v": 990.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2046-2050"
+    },
+    {
+     "a": 2051,
+     "v": 990.9,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2051-2055"
+    },
+    {
+     "a": 2052,
+     "v": 990.9,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2051-2055"
+    },
+    {
+     "a": 2053,
+     "v": 990.9,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2051-2055"
+    },
+    {
+     "a": 2054,
+     "v": 990.9,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2051-2055"
+    },
+    {
+     "a": 2055,
+     "v": 990.9,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2051-2055"
+    },
+    {
+     "a": 2056,
+     "v": 991.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2056-2058"
+    },
+    {
+     "a": 2057,
+     "v": 991.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2056-2058"
+    },
+    {
+     "a": 2058,
+     "v": 991.8,
+     "e": null,
+     "producto": "cita-xo86or",
+     "url": "https://docs.pr.gov/files/AAFAF/Puerto%20Rico%20Issuers/Puerto%20Rico%20Sales%20Tax%20Corporation%20(COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",
+     "ruta": "citadas/aafaf/cita-xo86or-cofina-2025-audited-financial-statements.pdf",
+     "sha256": "a8a010fe127d999a050207c0a0e2a72b419d26dda8d71567476db0096f8fb679",
+     "pagina": 29,
+     "lugar": "Página 29, nota 9, promedio de la fila 2056-2058"
+    }
+   ]
+  },
+  "sv_tope": {
+   "nombre": "Pago anual más alto de la deuda pagada con impuestos, antes y después",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 4200,
+     "e": null,
+     "producto": "cita-ggp2na",
+     "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf",
+     "sha256": "b7ec3fa246d51a75878338255a3fe65326c1b307b0588c8f0843cdc5468ed604",
+     "pagina": 13,
+     "lugar": "Página 13, From Crisis to Stability"
+    },
+    {
+     "a": 2025,
+     "v": 1150,
+     "e": null,
+     "producto": "cita-ggp2na",
+     "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf",
+     "sha256": "b7ec3fa246d51a75878338255a3fe65326c1b307b0588c8f0843cdc5468ed604",
+     "pagina": 13,
+     "lugar": "Página 13, From Crisis to Stability"
+    }
+   ]
+  },
+  "sv_centavos": {
+   "nombre": "Centavos de cada dólar de impuestos que van a la deuda",
+   "unidad": "centavos",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2016,
+     "v": 28,
+     "e": null,
+     "producto": "cita-ggp2na",
+     "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf",
+     "sha256": "b7ec3fa246d51a75878338255a3fe65326c1b307b0588c8f0843cdc5468ed604",
+     "pagina": 13,
+     "lugar": "Página 13, From Crisis to Stability"
+    },
+    {
+     "a": 2025,
+     "v": 6,
+     "e": null,
+     "producto": "cita-ggp2na",
+     "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf",
+     "sha256": "b7ec3fa246d51a75878338255a3fe65326c1b307b0588c8f0843cdc5468ed604",
+     "pagina": 13,
+     "lugar": "Página 13, From Crisis to Stability"
+    }
+   ]
+  },
+  "sv_ahorro": {
+   "nombre": "Pagos futuros de deuda que se evitan, según la Junta",
+   "unidad": "millones de dólares",
+   "anio": "natural",
+   "productor": "Junta de Supervisión Fiscal",
+   "puntos": [
+    {
+     "a": 2025,
+     "v": 55000,
+     "e": null,
+     "producto": "cita-ggp2na",
+     "url": "https://drive.google.com/file/d/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6/view?usp=sharing",
+     "ruta": "jsf/biblioteca/1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6.pdf",
+     "sha256": "b7ec3fa246d51a75878338255a3fe65326c1b307b0588c8f0843cdc5468ed604",
+     "pagina": 13,
+     "lugar": "Página 13, From Crisis to Stability"
+    }
+   ]
   }
  }
 }

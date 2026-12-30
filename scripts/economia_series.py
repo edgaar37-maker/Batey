@@ -171,6 +171,13 @@ def informe_2013(tabla, fila, anios, _p={}):
                  "lugar": f"Informe Económico al Gobernador 2013, Tabla {tabla}, fila {fila}, columna {a}"} for a, v in zip(Y, V) if a in anios]
     sys.exit(f"Sin la tabla {tabla} en el informe de 2013")
 
+OGPC = "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-po-%20Concepto-y-Origen.pdf"
+INST = "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf"
+for u, pat in ((OGPC, "."), (INST, r"61,500|0?\.92|100,000")):  # sondeo temporal
+    for n, p in enumerate(paginas(baja(u)), 1):
+        if re.search(pat, p): print(f"=== {u[-40:]} p{n}\n{p[:9000]}")
+sys.exit(0)
+
 X25 = X20 = r"\.xlsx$"
 def ape(hoja, fila, **k): return une(de_hoja(APE, r"/2020\.zip$", X20, hoja, fila, anios=range(2011, 2016), **k), de_hoja(APE, r"/2025\.zip$", X25, hoja, fila, **k))
 

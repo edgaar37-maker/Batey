@@ -83,7 +83,7 @@ def main():
         for (a, t), f in tareas.items():
             suma = 0
             for cod, (nom, v) in f.result().items():
-                n = nombres.get(fold(nom))
+                n = nombres.get(fold(re.sub(r" Municipio$", "", nom)))
                 if not n:
                     dudas.append(f"USAspending {a} {t}: «{nom}» ({cod}) no es un municipio, {v:,.0f}")
                     continue
@@ -135,7 +135,7 @@ def main():
     fema = collections.defaultdict(list)
     fuera = collections.Counter()
     for x in filas:
-        n = nombres.get(fold(x.get("county") or ""))
+        n = nombres.get(fold(re.sub(r"\s*(\(Municipio\)|Municipio)$", "", x.get("county") or "")))
         if n:
             fema[n].append(x)
         else:

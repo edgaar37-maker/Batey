@@ -292,6 +292,24 @@
    "bytes": 2459169
   },
   {
+   "producto": "cita-11qo7bx",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Ingresos_y_Gastos_25-26.pdf",
+   "archivo": "cita-11qo7bx-ingresos_y_gastos_25-26.pdf",
+   "ruta": "citadas/ogp/cita-11qo7bx-ingresos_y_gastos_25-26.pdf",
+   "sha256": "28d231ea8358cf4ef6e50db6130e14bc62a847e8b723acefd30767b33e1e346c",
+   "bytes": 501362
+  },
+  {
+   "producto": "cita-191vfp1",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Presupuestos-Aprobados-25-26.pdf",
+   "archivo": "cita-191vfp1-presupuestos-aprobados-25-26.pdf",
+   "ruta": "citadas/ogp/cita-191vfp1-presupuestos-aprobados-25-26.pdf",
+   "sha256": "4f35e4c303c46793294e9a0c1b704c2c8319d6ec2ea38ca2a7465e43cf5eb82d",
+   "bytes": 124651
+  },
+  {
    "producto": "cita-1al2ge",
    "tipo": "citado",
    "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-po- Concepto-y-Origen.pdf",
@@ -310,6 +328,15 @@
    "bytes": 121483
   },
   {
+   "producto": "cita-1loabhq",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2021-2022/Presupuesto Aprobado 2021-2022 RevJul2022.pdf",
+   "archivo": "cita-1loabhq-presupuesto-aprobado-2021-2022-revjul2022.pdf",
+   "ruta": "citadas/ogp/cita-1loabhq-presupuesto-aprobado-2021-2022-revjul2022.pdf",
+   "sha256": "bead492e4724b95f5006b799e804b64a2e3c207e5b11d05cc5c6f1778320290f",
+   "bytes": 82684
+  },
+  {
    "producto": "cita-1qrgk44",
    "tipo": "citado",
    "url": "https://docs.pr.gov/files/OGP/Aprobado-2025-2026/-Estructura-GPR.pdf",
@@ -317,6 +344,15 @@
    "ruta": "citadas/ogp/cita-1qrgk44-estructura-gpr.pdf",
    "sha256": "37dee7798de51ba17a2b307dcf44c31c936fb8abcec1a396b1cd7b46a23c52b6",
    "bytes": 193282
+  },
+  {
+   "producto": "cita-asejyv",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2023-2024/Presupuestos Aprobados 23-24 rev_Dic23.pdf",
+   "archivo": "cita-asejyv-presupuestos-aprobados-23-24-rev_dic23.pdf",
+   "ruta": "citadas/ogp/cita-asejyv-presupuestos-aprobados-23-24-rev_dic23.pdf",
+   "sha256": "26b7b1b9a658f3d24fe9e236c1336b8adb664dc4c95052c960764c6ce75f8cef",
+   "bytes": 115649
   },
   {
    "producto": "cita-l88hlv",
@@ -328,6 +364,42 @@
    "bytes": 123704
   },
   {
+   "producto": "cita-ne3qw5",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2024-2025/Presupuestos_Aprobados_24-25.pdf",
+   "archivo": "cita-ne3qw5-presupuestos_aprobados_24-25.pdf",
+   "ruta": "citadas/ogp/cita-ne3qw5-presupuestos_aprobados_24-25.pdf",
+   "sha256": "9b91dbfac303242665d08a1dfc03088063208e3d5cd0ab8f7dec18141dd3de5b",
+   "bytes": 137064
+  },
+  {
+   "producto": "cita-nwxyd3",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2022-2023/Presupuesto Aprobado 2022-2023.pdf",
+   "archivo": "cita-nwxyd3-presupuesto-aprobado-2022-2023.pdf",
+   "ruta": "citadas/ogp/cita-nwxyd3-presupuesto-aprobado-2022-2023.pdf",
+   "sha256": "a35f8c75e7f8f4a09165af226972749aaf287cba109ae579be3809ddf91ce2f2",
+   "bytes": 150651
+  },
+  {
+   "producto": "cita-rnss8o",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Deuda_Publica_Municipal_25-26.pdf",
+   "archivo": "cita-rnss8o-deuda_publica_municipal_25-26.pdf",
+   "ruta": "citadas/ogp/cita-rnss8o-deuda_publica_municipal_25-26.pdf",
+   "sha256": "51ba4c1cb9a9c9e94cc7997abcc8c28541430467a2747a23e02497bfb75e78c6",
+   "bytes": 473885
+  },
+  {
+   "producto": "cita-tgr2hj",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2020-2021/Presupuesto Aprobado 2020-2021.pdf",
+   "archivo": "cita-tgr2hj-presupuesto-aprobado-2020-2021.pdf",
+   "ruta": "citadas/ogp/cita-tgr2hj-presupuesto-aprobado-2020-2021.pdf",
+   "sha256": "84aa7cb71fc54d5af31ba7aa72a69489715761f03eea5c6ab1d18a3a07f7a865",
+   "bytes": 80790
+  },
+  {
    "producto": "cita-yx9w9t",
    "tipo": "citado",
    "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Fondos-Federales-por-Agencia-IPF.pdf",
@@ -335,6 +407,15 @@
    "ruta": "citadas/ogp/cita-yx9w9t-fy27-fondos-federales-por-agencia-ipf.pdf",
    "sha256": "b24089bfbbb71b1bef24dea89214c88520fef671c33d8d072090a36d63d5d3c5",
    "bytes": 114073
+  },
+  {
+   "producto": "cita-zuw57o",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/OGP/Website_OGP/Estadisticas-Municipales/2025-2026/Estimados_Nomina_Municipal_25-26.pdf",
+   "archivo": "cita-zuw57o-estimados_nomina_municipal_25-26.pdf",
+   "ruta": "citadas/ogp/cita-zuw57o-estimados_nomina_municipal_25-26.pdf",
+   "sha256": "28b91622d9bf57d9c60e8231f04196df32eaf1b16f47d1f82b064dcec434f81d",
+   "bytes": 476141
   },
   {
    "producto": "cita-179vodx",

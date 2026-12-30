@@ -69,6 +69,11 @@ body[data-gmuni] .gterm { display: none !important; }
 .mu-yr div > span { border-top: 1px solid var(--rule2); padding-top: 5px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
 .mu-yr9 { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
 @media (max-width: 520px) { .mu-yr9 { gap: 3px; } .mu-yr9 div { font-size: 11.5px; } .mu-yr9 div > span { font-size: 10.5px; } }
+.mu-yr10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.mu-sw { margin: 0 0 20px; }
+@media (max-width: 520px) { .mu-yrx div .srcn { font-size: clamp(8.4px, 2.6vw, 11px); letter-spacing: -.02em; } }
+#muPane h3 { font: 500 18px/1.25 var(--f-serif); text-transform: none; letter-spacing: 0; color: var(--ink); margin: 20px 0 6px; } #muPane .mu-bars small, .mu-fem small { color: var(--muted); font-size: 12px; font-weight: 400; }
+.mu-fem { margin-top: 14px; } .mu-fem summary { cursor: pointer; color: var(--link); min-height: 40px; display: flex; align-items: center; } .mu-fem .mu-pr { border-top: 1px solid var(--rule); padding: 8px 0; margin: 0; font-size: 14px; } .mu-fem .mu-pr b { white-space: nowrap; font-weight: 500; } .mu-fem .mu-pr span { overflow-wrap: anywhere; } .mu-fem .mu-pr small { display: block; }
 .mu-dep button[data-mudep] { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
 .mu-dep button[data-mudep] p > span::after { content: "›"; display: inline-block; margin-left: 7px; color: var(--link); transition: transform .15s; } .mu-dep button[aria-expanded="true"] p > span::after { transform: rotate(90deg); }
 .mu-dep button[data-mudep] > i { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--link); }

@@ -142,8 +142,14 @@ def main():
             fuera[x.get("county")] += float(x.get("federalShareObligated") or 0)
     print("   sin municipio:", fuera.most_common(10))
     # Nombre oficial de cada declaración de desastre
-    q = urllib.parse.urlencode({"$filter": "state eq 'PR'", "$top": 1000, "$select": "disasterNumber,declarationTitle,incidentBeginDate"}, quote_via=urllib.parse.quote)
-    tit = {x["disasterNumber"]: [x["declarationTitle"], x["incidentBeginDate"][:10]] for x in pedir(f"https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?{q}")["DisasterDeclarationsSummaries"]}
+    tit, salto = {}, 0   # viene un renglón por municipio: hay que pasar todas las páginas
+    while True:
+        q = urllib.parse.urlencode({"$filter": "state eq 'PR'", "$top": 1000, "$skip": salto, "$select": "disasterNumber,declarationTitle,incidentBeginDate"}, quote_via=urllib.parse.quote)
+        x = pedir(f"https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?{q}")["DisasterDeclarationsSummaries"]
+        tit.update({y["disasterNumber"]: [y["declarationTitle"], y["incidentBeginDate"][:10]] for y in x})
+        if len(x) < 1000:
+            break
+        salto += 1000
     tit = {str(k): tit.get(k) for k in sorted({x["disasterNumber"] for x in filas})}
     dudas += [f"FEMA: sin nombre oficial del desastre {k}" for k, v in tit.items() if not v]
     os.makedirs(os.path.join(F, "municipios-federal"), exist_ok=True)

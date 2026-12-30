@@ -457,6 +457,41 @@ test.describe("Gobierno", () => {
     await expect(page.locator("[data-mufull]").first()).toBeVisible();
   });
 
+  test("Dinero federal de un municipio: total, programas y FEMA, cada cifra con su fuente", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/municipios/villalba/presupuesto");
+    await page.locator('.mu-sw [data-mugo="fed"]').click();
+    await expect(page).toHaveURL(/villalba\/federal$/);
+    await expect(page.locator('.mu-tabs [data-mugo="pre"]')).toHaveAttribute("aria-selected", "true");
+    const d = JSON.parse(readFileSync("data/fuentes/municipios-federal.json", "utf8")), y = d.anios.at(-1), x = d.t.Villalba[y];
+    const tot = Object.entries(x).reduce((a, [k, v]) => (k === "prestamos" ? a : a + v), 0);
+    await expect(page.locator("#muPane .mu-big").first()).toContainText("$" + Math.round(tot).toLocaleString("en-US"));
+    await expect(page.locator(".mu-yr10 > div")).toHaveCount(10);
+    await expect(page.locator("#muFedP li")).toHaveCount(8);
+    await page.locator("[data-mufedall]").click();
+    expect(await page.locator("#muFedP li").count()).toBeGreaterThan(8);
+    await page.locator("#muPane .mu-big .srci").first().click();
+    await expect(page.locator(".srcpop")).toContainText("código " + d.fips.Villalba);
+    await expect(page.locator(".srcpop a")).toHaveAttribute("data-fuu", /usaspending\.gov/);
+    await page.locator(".srcpop-x").click();
+    await expect(page.locator("#muPane")).toContainText("Huracán María");
+    // el Medicare de toda la isla sale en San Juan y Guaynabo: se dice en los dos casos
+    await expect(page.locator("#muPane")).toContainText("No incluye Medicare");
+    await page.selectOption("#muSel", "San Juan");
+    await expect(page.locator("#muPane")).toContainText("incluye pagos por residentes de otros municipios");
+  });
+
+  test("Dinero federal: los 78 municipios, y programas y contratos suman el total", () => {
+    const d = JSON.parse(readFileSync("data/fuentes/municipios-federal.json", "utf8")), y = d.anios.at(-1);
+    expect(d.dudas).toEqual([]);
+    expect(Object.keys(d.t)).toHaveLength(78);
+    for (const f of readdirSync("data/fuentes/municipios-federal")) {
+      const m = JSON.parse(readFileSync("data/fuentes/municipios-federal/" + f, "utf8")), x = d.t[m.n][y];
+      const tot = Object.entries(x).reduce((a, [k, v]) => (k === "prestamos" ? a : a + v), 0);
+      expect(Math.abs(m.programas.reduce((a, p) => a + p[2], 0) + (x.contratos || 0) - tot), f).toBeLessThan(Math.max(5, Math.abs(tot) * 0.001));
+      expect(Math.abs(m.fema.desastres.reduce((a, p) => a + p[2], 0) - d.fema[m.n][1]), f).toBeLessThan(1);
+    }
+  });
+
   test("Los 70 presupuestos leídos suman el total de su municipio y las tablas traen los 78", () => {
     const E = JSON.parse(readFileSync("data/fuentes/municipios-datos.json", "utf8")), F = readdirSync("data/fuentes/municipios");
     expect(F.length + E.sin_leer.length).toBe(78);

@@ -1,6 +1,6 @@
 {
  "fuente": "SUTRA, Oficina de Servicios Legislativos de Puerto Rico",
- "consultado": "2026-12-28T20:17:07Z",
+ "consultado": "2026-12-30T01:59:44Z",
  "nota": "Documento oficial de cada ley de 1993 a 2024 (PDF o Word, tal como lo publica SUTRA), con su huella SHA-256.",
  "documentos": [
 {"ley":"1-1993","sutra_id":43,"ficha":"https://sutra.oslpr.org/prontuarios/leyes-aprobadas/43","medida":"P. de la C. 1","fecha":"1993-01-28","tipo":"law","url":"https://sutra.oslpr.org/SutraFilesGen/43/P%20C0001.pdf/%7BCAE22D94-6EFA-4ADA-AFD6-21779908F437%7D.pdf","archivo":"P C0001.pdf","ruta":"leyes/1993/001-43.pdf","sha256":"e426836f3455e87bcb4008006dab4a592559ad3d7e675afb83f3a241418ea4c4","bytes":435334},

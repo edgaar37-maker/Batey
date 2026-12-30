@@ -1,5 +1,5 @@
   // ---------- electoral map and rules ----------
-  var ELEC = { mode: "sen", sd: -1, sd2: -1, hd: -1, hover: -1, pin: -1, term: "2025" }, SENCOL = ["#B9CBE6", "#F2D79B", "#BFDDB8", "#E9B8B2", "#CDBFE3", "#A9DAD6", "#EFC9A3", "#D6D6A0"], ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+  var ELEC = { mode: "sen", sd: -1, sd2: -1, hd: -1, hover: -1, pin: -1, term: "2025" }, SENCOL = ["#A9CFE0", "#EAD7A0", "#B5D6AE", "#E5BDB0", "#C6C5E4", "#9DD5CB", "#E9C7A2", "#CDD39C"], ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
   function sdIdx(n) { return D.map.order.indexOf(n); }
   function isOld() { return ELEC.term !== "2025"; }
   function termMem(ch) { return D.members[ch + "-" + ELEC.term]; }

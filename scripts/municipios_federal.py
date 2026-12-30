@@ -141,6 +141,11 @@ def main():
         else:
             fuera[x.get("county")] += float(x.get("federalShareObligated") or 0)
     print("   sin municipio:", fuera.most_common(10))
+    # Nombre oficial de cada declaración de desastre
+    q = urllib.parse.urlencode({"$filter": "state eq 'PR'", "$top": 1000, "$select": "disasterNumber,declarationTitle,incidentBeginDate"}, quote_via=urllib.parse.quote)
+    tit = {x["disasterNumber"]: [x["declarationTitle"], x["incidentBeginDate"][:10]] for x in pedir(f"https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?{q}")["DisasterDeclarationsSummaries"]}
+    tit = {str(k): tit.get(k) for k in sorted({x["disasterNumber"] for x in filas})}
+    dudas += [f"FEMA: sin nombre oficial del desastre {k}" for k, v in tit.items() if not v]
     os.makedirs(os.path.join(F, "municipios-federal"), exist_ok=True)
     S = {}
     for n in sorted(nombres.values()):
@@ -163,9 +168,10 @@ def main():
     with open(os.path.join(F, "municipios-federal.json"), "w", encoding="utf-8") as f:
         json.dump({"consultado": HOY.isoformat(), "fuentes": {"usaspending": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "fema": FEMA},
                    "anios": ANIOS, "pr": pr, "dudas": dudas, "t": {n: tot[n] for n in sorted(tot)}, "fips": fips, "fema": S,
-                   "desastres": {str(k[0]): [k[1], k[2]] for k in {(x["disasterNumber"], x.get("incidentType"), (x.get("declarationDate") or "")[:10]) for x in filas}}},
+                   "desastres": tit},
                   f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
+    print("== desastres:", tit)
     print("== dudas:", len(dudas))
     for d in dudas[:60]:
         print("  ⚠️", d)

@@ -6,7 +6,7 @@
 .lgo-b:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
 #lgTop { display: contents; }
 .ttl-app, .lgo-n { cursor: pointer; }
-:root { --lgc: #1E3556; } :root[data-theme="dark"] { --lgc: #ECE8DE; }
+:root { --lgc: #0F4C5C; } :root[data-theme="dark"] { --lgc: #ECE8DE; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lgc: #ECE8DE; } }
 .masthead > div:has(h1) { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .bt-top { flex-direction: row !important; align-items: center; gap: 14px !important; box-sizing: border-box; min-height: 63px; padding: 12px 98px 12px 0 !important; border-bottom-color: var(--rule) !important; }

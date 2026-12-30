@@ -64,7 +64,7 @@
       }
       s += '</g>';
     });
-    s += '<text x="' + cx + '" y="' + (cy - 40) + '" text-anchor="middle" font-size="64" font-family="EB Garamond,Georgia,serif" fill="#18212E">' + N + '</text><text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-size="15" letter-spacing="2" font-family="Inter,system-ui,sans-serif" fill="#454E5C">' + esc(d.word.toUpperCase()) + '</text></svg>';
+    s += '<text x="' + cx + '" y="' + (cy - 40) + '" text-anchor="middle" font-size="64" font-family="EB Garamond,Georgia,serif" fill="#12262B">' + N + '</text><text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-size="15" letter-spacing="2" font-family="Inter,system-ui,sans-serif" fill="#3A4F54">' + esc(d.word.toUpperCase()) + '</text></svg>';
     return s;
   }
   var HX = null;
@@ -100,7 +100,7 @@
     var G = D.map, defs = "", seen = {}, PW = kind === "mayors" ? 6 : 14, s = '<svg class="hxmap k-' + kind + '" viewBox="-4 -4 ' + (G.w + 8) + ' ' + (G.h + 8) + '" role="img" aria-label="' + esc(HX.data.title) + '">';
     var paths = G.munis.map(function (mu) {
       var ps = hxMuniParties(kind, mu), fill;
-      if (!ps.length) fill = "#C9C5BA"; else if (ps.length === 1) fill = pcol(ps[0]);
+      if (!ps.length) fill = "#A6BBB9"; else if (ps.length === 1) fill = pcol(ps[0]);
       else { var id = "hxp_" + ps.join("_").replace(/[^A-Za-z_]/g, ""); if (!seen[id]) { seen[id] = 1; var wd = PW / ps.length; defs += '<pattern id="' + id + '" width="' + PW + '" height="' + PW + '" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' + ps.map(function (p, i) { return '<rect x="' + (i * wd).toFixed(2) + '" width="' + (wd + .05).toFixed(2) + '" height="' + PW + '" fill="' + pcol(p) + '"/>'; }).join("") + '</pattern>'; } fill = "url(#" + id + ")"; }
       var r = kind === "mayors" ? D.mayors.rows[mu.n] : null, lab = mu.n + (r ? ": " + r.m + " (" + r.p + ")" : "");
       return '<path class="hxm' + (r && r.note ? ' chg' : '') + '" data-mu="' + esc(mu.n) + '" d="' + mu.d + '" fill="' + fill + '" tabindex="0" role="button" aria-label="' + esc(lab) + '"><title>' + esc(lab) + '</title></path>';
@@ -323,7 +323,7 @@
   function hxDistLabel(kind, key) { return kind === "senate" ? ROM[D.map.order.indexOf(key)] + " · " + key : tt("hxDLong", { d: key }); }
   function hxDistSw(ms) {
     var ps = []; ms.forEach(function (m) { if (ps.indexOf(m.party) < 0) ps.push(m.party); });
-    if (!ps.length) return '#C9C5BA'; if (ps.length === 1) return pcol(ps[0]);
+    if (!ps.length) return '#A6BBB9'; if (ps.length === 1) return pcol(ps[0]);
     return 'linear-gradient(135deg, ' + pcol(ps[0]) + ' 50%, ' + pcol(ps[1]) + ' 50%)';
   }
   function hxDistLegend(kind) {

@@ -102,7 +102,7 @@
     function hasPast(n) { var p = n.split("-"), a = pastN && pastN[p[1]]; return !!a && +p[0] >= 1 && +p[0] <= a.max && a.faltan.indexOf(+p[0]) < 0; }
     function hasLaw(n) { return hasPast(n) || !!(all && all.some(function (x) { return x.law === n; })); }
     // Casi toda ley nombra otra anterior: con la ley cerrada ese texto no es enlace (.lgp), para que tocarla la abra
-    function goA(n, html) { return '<a href="#gobierno/leyes" class="lgo' + (hasPast(n) ? ' lgp' : '') + '" data-lawgo="' + esc(n) + '">' + html + '</a>'; }
+    function goA(n, html) { return '<a href="#gobierno/leyes" class="lgk' + (hasPast(n) ? ' lgp' : '') + '" data-lawgo="' + esc(n) + '">' + html + '</a>'; }
     function linkify(txt, self) {
       return esc(txt).replace(/Ley(?:\s+N[uú]m\.?)?\s+(\d+-\d{4})/gi, function (all, n) { return n !== self && hasLaw(n) ? goA(n, all) : all; });
     }

@@ -1,6 +1,6 @@
 {
  "fuente": "Junta de Supervisión y Administración Financiera para Puerto Rico, biblioteca de documentos",
- "consultado": "2026-12-29T18:24:09Z",
+ "consultado": "2026-12-30T17:50:07Z",
  "nota": "Copia exacta de cada archivo de la biblioteca de la Junta (Google Drive o docs.oversightboard.pr.gov), con su huella SHA-256. «fuente» es el enlace que publica la Junta; «url», la descarga directa. «sin_copia»: enlaces que no dieron un archivo (se enlaza el original).",
  "sin_copia": [
   "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/2022-33462_3185.docx",
@@ -34004,6 +34004,17 @@
    "ruta": "jsf/biblioteca/1CiVRo-iIT7-V69IjYGA2f8yqnWjhSaWb.pdf",
    "sha256": "bb716c4ad3f371bdbabcae1aed7a6c1b3940584f4733b8434b5b491796419d4f",
    "bytes": 94321
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1JDLzEQ5Y5eb8TzGVVBi5iL0CWe8TEw2i",
+   "fecha": "2021-02-02",
+   "fuente": "https://drive.google.com/file/d/1JDLzEQ5Y5eb8TzGVVBi5iL0CWe8TEw2i/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1JDLzEQ5Y5eb8TzGVVBi5iL0CWe8TEw2i&export=download&confirm=t",
+   "archivo": "FOMB - Letter - PREPA Contract Review Threshold Reduction - February 2, 2021.pdf",
+   "ruta": "jsf/biblioteca/1JDLzEQ5Y5eb8TzGVVBi5iL0CWe8TEw2i.pdf",
+   "sha256": "a9fcef4172ba59378c79a5111ecc9542abb7b83bd58c596a02e4055cddec628e",
+   "bytes": 266922
   },
   {
    "lista": "biblioteca",
@@ -109805,6 +109816,17 @@
    "ruta": "jsf/biblioteca/18J34PClejEUmI0x8WvhFheuvLYkpn3K9.pdf",
    "sha256": "7f77c5614b373af7a85257b487cd9f3d5b327fd77084ebef27bad53fd761ea7d",
    "bytes": 479106
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt",
+   "fecha": "2026-12-29",
+   "fuente": "https://drive.google.com/file/d/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt&export=download&confirm=t",
+   "archivo": "FOMB - Letter - OMB - Various reapportionments 12-24-2026 - December 29, 2026.pdf",
+   "ruta": "jsf/biblioteca/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt.pdf",
+   "sha256": "1bd6dff277287bdbffa052e1a6d749109c542b1b51569b6502a3d8043ae48d75",
+   "bytes": 596904
   },
   {
    "lista": "contratos",

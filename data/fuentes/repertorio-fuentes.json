@@ -8578,8 +8578,8 @@
    "propuesta": null,
    "frecuencia": "Anual",
    "ultimo_periodo": "2010-12",
-   "ultima_subida": "2025-12-04",
-   "archivos": 2,
+   "ultima_subida": "2026-12-23",
+   "archivos": 4,
    "formatos": "pdf:2",
    "url": "https://www.estadisticas.pr.gov/productos/encuesta-de-alfabetizacion-pr-brfss-state-added-questions-2010",
    "externos": [
@@ -12591,8 +12591,8 @@
    "propuesta": null,
    "frecuencia": "Semanal",
    "ultimo_periodo": "2026-11",
-   "ultima_subida": "2026-12-22",
-   "archivos": 544,
+   "ultima_subida": "2026-12-30",
+   "archivos": 545,
    "formatos": "pdf:541",
    "url": "https://www.estadisticas.pr.gov/productos/informe-semanal-de-enfermedades-arbovirales",
    "externos": [
@@ -16709,8 +16709,8 @@
    "propuesta": null,
    "frecuencia": "Sin indicar",
    "ultimo_periodo": "2026-12",
-   "ultima_subida": "2026-12-29",
-   "archivos": 933,
+   "ultima_subida": "2026-12-30",
+   "archivos": 934,
    "formatos": "pdf:908 xlsx:2 zip:1",
    "url": "https://www.estadisticas.pr.gov/productos/precios-prevalecientes-de-mayoristas-de-gasolina",
    "externos": [
@@ -19743,8 +19743,8 @@
    "propuesta": null,
    "frecuencia": "Trimestre",
    "ultimo_periodo": "2026-06",
-   "ultima_subida": "2026-08-27",
-   "archivos": 7,
+   "ultima_subida": "2026-12-30",
+   "archivos": 8,
    "formatos": "zip:7",
    "url": "https://www.estadisticas.pr.gov/productos/house-price-indexes",
    "externos": [

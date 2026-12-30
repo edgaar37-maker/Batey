@@ -22,6 +22,15 @@
    "bytes": 1238047
   },
   {
+   "producto": "cita-ezi6s1",
+   "tipo": "citado",
+   "url": "https://docs.pr.gov/files/AAFAF/Puerto Rico Issuers/Commonwealth of Puerto Rico/Bond Offerings/2022/MARCH/GO-Restructured-Bonds-Series-2022A.pdf",
+   "archivo": "cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+   "ruta": "citadas/aafaf/cita-ezi6s1-go-restructured-bonds-series-2022a.pdf",
+   "sha256": "67c1a7de06f8c6caed670928dc15883c1558f11de7be0b73f9c105e734e0b299",
+   "bytes": 28502252
+  },
+  {
    "producto": "cita-xo86or",
    "tipo": "citado",
    "url": "https://docs.pr.gov/files/AAFAF/Puerto Rico Issuers/Puerto Rico Sales Tax Corporation (COFINA)/COFINA-2025-Audited-Financial-Statements.pdf",

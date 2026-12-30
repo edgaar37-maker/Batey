@@ -79,6 +79,8 @@ test.describe("Leyes", () => {
     const lista = page.locator("#lawList");
     const enlace = lista.locator('[data-lawgo="2-2025"]');
     await expect(enlace).toHaveText("Ley 2-2025");
+    // El enlace sigue el texto: no toma la medida del logo (compartían la clase .lgo y salía una palabra por línea)
+    await expect(enlace).toHaveCSS("display", "inline");
     await enlace.click();
     const ley2 = lista.locator("details[data-li]").filter({ hasText: "Ley 2-2025" }).filter({ hasText: "ALIVIO" });
     await expect(ley2).toHaveAttribute("open", "");

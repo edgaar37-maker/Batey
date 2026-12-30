@@ -2009,7 +2009,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/crs/cita-1z122q7-in11858",
-   "formato": "html"
+   "formato": "html",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-ha5lib",
@@ -2023,7 +2024,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/crs/cita-ha5lib-r49489",
-   "formato": "html"
+   "formato": "html",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-ovp085",
@@ -2052,7 +2054,8 @@
     "gobierno/comisionados"
    ],
    "ruta": "citadas/crs/cita-1pxpl9j-r40555",
-   "formato": "html"
+   "formato": "html",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-1id1vfl",
@@ -2194,7 +2197,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/fema/cita-u5htjc-fema4473drpr.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-1awr0i3",
@@ -2384,7 +2388,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-eifut9-gao-18-387.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-19x7nev",
@@ -2397,7 +2402,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/gao/cita-19x7nev-gao-19-331.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 403: Forbidden"
   },
   {
    "id": "cita-14gd759",
@@ -2553,6 +2559,22 @@
    "lugares": [
     "estructura/jsf"
    ]
+  },
+  {
+   "id": "cita-1bakrjd",
+   "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf",
+   "url_citada": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf",
+   "titulo": "Departamento de Hacienda – Instrucciones de la planilla de contribución sobre ingresos de individuos, año contributivo 2025",
+   "entidad": "hac",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/hac/cita-1bakrjd-inst_individuos_2025_27_feb_262.pdf",
+   "formato": "pdf",
+   "sha256": "02b5e36ba629fa776ded68c2330d7b68e303ae58ee5d62db80dea0812d29b59f",
+   "bytes": 914940,
+   "copiado": "2026-12-30"
   },
   {
    "id": "cita-1wlbwph",
@@ -2851,7 +2873,8 @@
     "estructura/cronologia"
    ],
    "ruta": "citadas/ogp/cita-wqk3pw-const.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
   },
   {
    "id": "cita-1ord07p",
@@ -2864,7 +2887,8 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ord07p-0001-2025.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-j2ok5e",
@@ -2877,7 +2901,8 @@
     "gobierno/alcaldias"
    ],
    "ruta": "citadas/ogp/cita-j2ok5e-107-2020.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ivxrfc",
@@ -2890,7 +2915,8 @@
     "gobierno/leyes"
    ],
    "ruta": "citadas/ogp/cita-1ivxrfc-0038-2026.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error timed out>"
   },
   {
    "id": "cita-1phbviq",
@@ -2903,7 +2929,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/ogp/cita-1phbviq-58-2020.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "cita-1ijk8e7",
@@ -2968,6 +2995,22 @@
    "sha256": "37dee7798de51ba17a2b307dcf44c31c936fb8abcec1a396b1cd7b46a23c52b6",
    "bytes": 193282,
    "copiado": "2026-12-03"
+  },
+  {
+   "id": "cita-1al2ge",
+   "url": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-po- Concepto-y-Origen.pdf",
+   "url_citada": "https://docs.pr.gov/files/OGP/Aprobado-2026-2027/Reportes-Presupuesto/FY27-Consolidado-po-%20Concepto-y-Origen.pdf",
+   "titulo": "OGP – Presupuesto consolidado AF2027 por concepto de gasto y origen de recursos",
+   "entidad": "ogp",
+   "tipo": "Documento",
+   "lugares": [
+    "estructura/cronologia"
+   ],
+   "ruta": "citadas/ogp/cita-1al2ge-fy27-consolidado-po--concepto-y-origen.pdf",
+   "formato": "pdf",
+   "sha256": "9b713cd739b874fb49c3c4813fbaa4672545f09f1993bfa128e52216d3895bd9",
+   "bytes": 97169,
+   "copiado": "2026-12-30"
   },
   {
    "id": "cita-11dya08",
@@ -72455,7 +72498,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1jcudbm-011209.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-10b8nt1",
@@ -72468,7 +72512,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-10b8nt1-010818.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-1vtbrjj",
@@ -72481,7 +72526,8 @@
     "gobierno/legisladores"
    ],
    "ruta": "citadas/sen/cita-1vtbrjj-032521.pdf",
-   "formato": "pdf"
+   "formato": "pdf",
+   "nota": "No se pudo bajar el 2026-12-30: HTTP Error 404: Not Found"
   },
   {
    "id": "cita-10tcdol",

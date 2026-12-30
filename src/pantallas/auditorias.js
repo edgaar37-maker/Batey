@@ -68,8 +68,11 @@
         G.err = false; G.total = r.total; G.rows = G.rows.concat(r.rows); if (G.all == null && !G.q.trim() && G.k === "all") G.all = r.total; list();
       }, function () { if (my !== G.seq) return; G.err = true; list(); });
     }
+    // Se pide al abrir esta base en «Fuentes», no al abrir la app
+    var started = false;
+    function start() { if (started || !box) return; started = true; fetchG(false); }
     if (box) {
-      head(); fetchG(false);
+      head();
       var tq = null;
       box.addEventListener("input", function (e) {
         if (e.target.id !== "audQ") return;
@@ -123,5 +126,5 @@
         return { html: '<ul class="regl">' + row(x, false) + '</ul>' };
       });
     }
-    return { slot: slot, one: one };
+    return { slot: slot, one: one, start: start };
   })();

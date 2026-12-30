@@ -115,6 +115,8 @@ test.describe("Leyes", () => {
     await expect(page.locator("#lclN")).toBeVisible();
     await expect(page.locator("#lawList [data-lawtog]").first()).toContainText("3 leyes del cuatrienio 2025–2029");
     const lugar = async (s) => { const c = await page.locator(s).first().boundingBox(); return [c.x, c.y, c.width].map(Math.round); };
+    // Se mide cuando termina la transición con que se acomoda la página al abrir (mientras dura, todo va corrido un pixel)
+    await page.waitForFunction(() => !document.getAnimations().some((a) => a.transitionProperty === "padding-right"));
     const antes = [await lugar("#lawSw"), await lugar("#lawQ"), (await lugar("#lawUl > li"))[1]];
     await page.locator('#lawSw [data-lsub="tram"]').click();
     await expect(page.locator("#tramUl > li").first()).toBeVisible();

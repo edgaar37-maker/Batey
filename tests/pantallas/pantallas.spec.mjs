@@ -541,8 +541,9 @@ test.describe("Toques en el teléfono", () => {
     await expect(rol).toBeVisible();
     const medir = () => b.evaluate((el) => ({ rango: el.scrollHeight - el.clientHeight, top: el.scrollTop, rol: el.parentNode.querySelector(".sen-role").getBoundingClientRect().height }));
     // las secciones (órdenes, leyes, nombramientos) llegan solas y cambian el alto: se mide cuando ya no cambia
+    // (1.2 s sin cambios: sin red, la app intenta otra vez a los 0.9 s antes de usar su respaldo)
     let previo = -1, igual = 0;
-    await expect.poll(async () => { const { rango } = await medir(); igual = rango === previo ? igual + 1 : 0; previo = rango; return igual; }, { intervals: [150] }).toBeGreaterThanOrEqual(5);
+    await expect.poll(async () => { const { rango } = await medir(); igual = rango === previo ? igual + 1 : 0; previo = rango; return igual; }, { intervals: [150] }).toBeGreaterThanOrEqual(8);
     const r0 = await medir();
     expect(r0.rol).toBeGreaterThan(40);
     // al bajar poco a poco el rol se recoge, y el final de la ficha queda donde mismo (antes se movía y el rol se abría y cerraba solo)
@@ -1370,6 +1371,36 @@ test.describe("El Batey: iniciativas de pueblo", () => {
     await page.locator('#batey [data-act="join"]').first().click();
     await expect(page.locator('input[type="password"]').first()).toBeVisible();
     expect([...llamadas]).toEqual([]);
+  });
+
+  // Quejas del dueño, 29 dic. 2026: «el batey se tarda mucho en cargar»
+  test("Las publicaciones no esperan por lo demás ni se piden dos veces", async ({ page, errores }) => {
+    await base(page, { staff: true });
+    const pedidos = [], sueltos = [];
+    page.on("request", (r) => { const m = /\/rest\/v1\/([\w/]+)/.exec(r.url()); if (m && r.method() !== "OPTIONS") pedidos.push(m[1]); });
+    let soltar; const espera = new Promise((ok) => { soltar = ok; });
+    await page.route(/\/rest\/v1\/(rpc\/batey_places|rpc\/review_queue|topic_likes|initiative_members)/, async (r) => { sueltos.push(r.request().url()); await espera; await r.fallback(); });
+    await abrir(page, "#batey");
+    await expect(page.locator("#batey .bt-p")).toHaveCount(2);
+    await expect(page.locator('#batey [data-act="queue"]')).toHaveCount(0);
+    expect(sueltos.length).toBeGreaterThan(0);
+    soltar();
+    await expect(page.locator('#batey [data-act="queue"]')).toBeVisible();
+    await expect(page.locator("#batey .bt-p")).toHaveCount(2);
+    // El pueblo propio y el resto de la isla: una vez cada uno, aunque la sesión llegue después
+    expect(pedidos.filter((x) => x === "rpc/batey_feed")).toHaveLength(2);
+    // Los buscadores de «Fuentes» no se piden hasta abrirlos
+    expect(pedidos.filter((x) => x === "regulations" || x === "audit_reports")).toEqual([]);
+  });
+
+  test("La línea de tiempo se pide por adelantado: al tocar la pestaña ya está", async ({ page, errores }) => {
+    await base(page);
+    const lista = page.waitForResponse(/\/rest\/v1\/topic_links/);
+    await abrir(page, "#gobierno");
+    await lista;
+    await page.route("**/rest/v1/**", (r) => r.abort());
+    await page.locator('.tabbar [data-tab="batey"]').click();
+    await expect(page.locator("#batey .bt-p")).toHaveCount(2);
   });
 
   test("«Por revisar» sale solo a quien modera", async ({ page, errores }) => {

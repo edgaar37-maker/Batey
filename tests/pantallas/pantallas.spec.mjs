@@ -222,6 +222,17 @@ test.describe("Pestañas", () => {
     await page.locator('[data-eppa="educ"]').click();
     await expect(page.locator("#epDet h4")).toHaveText("Departamento de Educación");
     await expect(page.locator("#epDet .ec-leg li").first()).toBeVisible();
+    // En qué gasta: conceptos y programas, cada uno con sus tres años y su documento
+    await expect(page.locator("#epDet .ga-l li").first()).toContainText("Nómina");
+    await page.locator('#epDet [data-gak="programa"]').click();
+    await expect(page.locator('#epDet [data-gak="programa"]')).toHaveAttribute("aria-pressed", "true");
+    await page.locator("#epDet [data-gat]").click();
+    const prog = await page.locator("#epDet .ga-l li b").allTextContents();
+    expect(prog.length).toBeGreaterThan(7);
+    await page.locator("#epDet .ga-l .srci").first().click();
+    await expect(page.locator(".srcpop")).toContainText("2024-25, gastado");
+    await expect(page.locator(".srcpop .srcn")).toHaveAttribute("data-fut", /^Hoja «.+», agencia 081, filas/);
+    await page.keyboard.press("Escape");
     expect(await ninguna()).toBe(0);
     await page.locator("[data-eptodo]").click();
     expect(await page.locator(".ec-bars li").count()).toBeGreaterThan(50);
@@ -236,6 +247,23 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".ep-tr li")).toHaveCount(5);
     await page.locator("#epIng").fill("41500");
     await expect(page.locator("#epCalc")).toContainText("$3,430");
+    await expect(page.locator("#epIng")).toHaveAttribute("max", "150000");
+    await expect(page.locator("#economia")).not.toContainText("La contribución adicional"); // la explicación vive en el ⓘ
+    await page.locator("#economia .ep-t .srci").first().click();
+    await expect(page.locator(".srcpop .srcn")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    // IVU: las cuatro porciones suman la tasa entera
+    const iv = await page.locator(".ep-il li > b").allTextContents();
+    expect(iv.map(parseFloat).reduce((a, b) => a + b, 0)).toBe(11.5);
+    // Compañía: $1,000,000 paga $354,750; con decreto, $40,000
+    await page.locator('[data-epquien="com"]').click();
+    await page.locator("#epIngC").fill("1000000");
+    await expect(page.locator("#epCalcC")).toContainText("$354,750");
+    await page.locator("[data-epdec]").click();
+    await expect(page.locator("#epCalcC")).toContainText("$40,000");
+    await expect(page.locator("#epCalcC")).toContainText("$314,750");
+    await expect(page.locator(".ep-cm li > b")).toHaveText(["37.5%", "24.1%", "21.2%", "4%"]);
+    await page.locator('[data-epquien="per"]').click();
     await expect(page.locator("#economia .ec-bars li .srci")).toHaveCount(9);
     expect(await ninguna()).toBe(0);
     await page.reload();

@@ -363,9 +363,6 @@ def costo_junta():
         x, y, z = (int(re.sub(r"\D", "", q)) for q in m.groups())
         if x + y != z: sys.exit(f"El gasto de la Junta de {a} no suma: {x} + {y} y dice {z}")
         G.append(punto(u, h, r, a, z, n, f"Página {n}, Statement of Revenues, Expenditures and Changes in Fund Balances, fila Total expenditures"))
-        for i2, p in enumerate(P, 1):
-            for q in re.findall(r"[^.]*Title III[^.]*\.", p): print(f"  nota {a} pág. {i2}: {q.strip()[:420]}")
-    B = []
     for a, i, pat in ((2017, "1ea8FdbwjvD21T__PIgheHLf_YqInKJRo", r"Total expenditures \$([\d,]+)"), (2025, "1Jsf9UG_AF8UtMpRYo3-Xo1ZSBf7aQk5b", r"Total expenditures - Operating Activities \$ ?([\d,]+)")):
         u, h, r, b = doc(i); n, m = halla([lim(p) for p in paginas(b)], pat, f"presupuesto de la Junta, {a}"); B.append(punto(u, h, r, a, num(m.group(1)), n, f"Página {n}, presupuesto de la Junta, fila Total expenditures"))
     u, h, r, b = doc("1M7Ik4-BYuvp1GC1R9J1FkKkFQp2zkYG6"); P = [lim(p) for p in paginas(b)]

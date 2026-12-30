@@ -21,8 +21,8 @@ def uno(d):
         for w in p[2]:
             x=re.sub(r'[^\d.]','',w[4]);x=re.sub(r'\.\d\d$','',x).replace('.','')
             if v and x and (x==v or abs(int(x)-int(v))<=2): s.add(i)
-    return [d['url'],[len(P),n,sorted(i+1 for i in s)],{i+1:P[i] for i in sorted({j for i in s for j in (i-1,i,i+1) if 0<=j<len(P)})}]
-S=[d for d in L if d.get('sha256') and (d['seccion']=='Estadisticas-Municipales' or (d['seccion']=='Presupuestos-Municipales' and d['anio']=='2025-2026'))]
+    return [d['url'],[len(P),n,sorted(i+1 for i in s)],{i+1:P[i] for i in sorted(s|{i for i,p in enumerate(P) if sum(1 for w in p[2] if re.fullmatch(r'9[1-5][.,]\d\d',w[4]))>=4 and sum(w[4]=='General' for w in p[2])>=4})}]
+S=[d for d in L if d.get('sha256') and ((d['seccion']=='Presupuestos-Municipales' and d['anio']=='2025-2026'))]
 with ThreadPoolExecutor(8) as ex: R=list(ex.map(uno,S))
 b=base64.b64encode(gzip.compress(json.dumps(R,ensure_ascii=False,separators=(',',':')).encode(),9)).decode()
 print('TAM',len(b))

@@ -50,7 +50,7 @@ def periodo(a):
 
 
 def geografia(a, tipos):
-    r = pedir(API + "search/spending_by_geography/", {"scope": "place_of_performance", "geo_layer": "county", "geo_layer_filters": [f"72{i:03d}" for i in range(1, 154, 2)] + ["72000"], "spending_level": "transactions",
+    r = pedir(API + "search/spending_by_geography/", {"scope": "place_of_performance", "geo_layer": "county", "geo_layer_filters": [f"72{i:03d}" for i in range(1, 154, 2)] + ["72054"], "spending_level": "transactions",
               "filters": {"time_period": periodo(a), "award_type_codes": tipos}})
     return {x["shape_code"]: (x["display_name"], round(x["aggregated_amount"], 2)) for x in r["results"] if x["shape_code"]}
 

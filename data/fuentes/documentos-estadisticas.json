@@ -1,7 +1,7 @@
 {
  "fuente": "Instituto de Estadísticas de Puerto Rico — archivos de cada producto",
  "listado": "https://www.estadisticas.pr.gov/productos",
- "consultado": "2026-12-30",
+ "consultado": "2026-12-31",
  "nota": "Copia exacta de cada archivo de cada informe con ficha en el sitio: los actuales, los que traen Excel o CSV y el archivo histórico (ver estadisticas-archivos.json).",
  "documentos": [
   {
@@ -12768,6 +12768,16 @@
    "producto": "estadisticas-de-desempleo-por-municipios",
    "fecha": null,
    "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b365b85d7a284aa7cb32626_DTRH-LAUS-2026-11.pdf",
+   "archivo": "DTRH-LAUS-2026-11.pdf",
+   "ruta": "estadisticas/estadisticas-de-desempleo-por-municipios/dtrh-laus-2026-11.pdf",
+   "sha256": "a7f7660d954760382156cae3dada0b7c731e952c62075b6c6c8f04856ad86d2d",
+   "bytes": 558867
+  },
+  {
+   "producto": "estadisticas-de-desempleo-por-municipios",
+   "fecha": null,
+   "tipo": "estadistica",
    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6980d2dcc2faf4db7836a223_LAUS_Desempleo por Municipios_Inventario 2009.zip",
    "archivo": "LAUS_Desempleo por Municipios_Inventario 2009.zip",
    "ruta": "estadisticas/estadisticas-de-desempleo-por-municipios/laus_desempleo-por-municipios_inventario-2009.zip",
@@ -15223,6 +15233,16 @@
    "ruta": "estadisticas/estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data/usdol-reclamossegurodesempleo-26-12-12.xlsx",
    "sha256": "848916dfeb2de06dbe9b33b618f1638f2834e0cf18528b5bc8a3412a878ed1ef",
    "bytes": 109468
+  },
+  {
+   "producto": "estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b365d552c99fbc8aa8039dd_USDOL-reclamosSeguroDesempleo-26-12-19.xlsx",
+   "archivo": "USDOL-reclamosSeguroDesempleo-26-12-19.xlsx",
+   "ruta": "estadisticas/estadisticas-semanales-sobre-reclamos-al-seguro-por-desempleo-unemployment-insurance-weekly-claims-data/usdol-reclamossegurodesempleo-26-12-19.xlsx",
+   "sha256": "51264c6d21976ca9a896cae943e470215645e0327db604da35fda8a29ec18fc6",
+   "bytes": 109537
   },
   {
    "producto": "estadisticos-relacionados-querellas-de-maltrato-hacia-las-personas-de-edad-avanzada-60-reportadas-por-la-oficina-del-procurador-de-las-personas-de-edad-avanzada",
@@ -60283,6 +60303,16 @@
    "ruta": "estadisticas/quiebras/usbc-bankruptcyfilings-2026-10.pdf",
    "sha256": "3a1d7248c0bebb14cc3bc370c674d7bcdb8a05a0170072a09e64277121d5b58e",
    "bytes": 72016
+  },
+  {
+   "producto": "quiebras",
+   "fecha": null,
+   "tipo": "estadistica",
+   "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/6b351b70e6cdf07e8eb02933_USBC-BankruptcyFilings-2026-11.pdf",
+   "archivo": "USBC-BankruptcyFilings-2026-11.pdf",
+   "ruta": "estadisticas/quiebras/usbc-bankruptcyfilings-2026-11.pdf",
+   "sha256": "f4f238565c686ba314f687592bc1a79d2833a6a8e4b2a7e45906c741b23af887",
+   "bytes": 71121
   },
   {
    "producto": "quisqueya-en-borinquen-un-perfil-socioeconomico-de-la-poblacion-dominicana-en-puerto-rico",

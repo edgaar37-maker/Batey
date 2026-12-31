@@ -157,45 +157,54 @@
     var rp = par && orgRel(par.id), rk = orgRel(id);
     if (par) rel += '<h3>' + esc(tt(rp ? "ocvParentDep" : "ocvParent")) + (rp ? relI(par.id) : '') + '</h3><div class="oxrel"><button type="button" class="c-' + par.cat + '" data-oxo="' + par.id + '">' + esc(oname(par)) + '</button></div>';
     if (ks.length) rel += '<h3>' + esc(tt(rk ? "ocvKidsDep" : "ocvKids")) + ' (' + ks.length + ')' + (rk ? relI(id) : '') + '</h3><div class="oxrel">' + ks.map(function (k) { return '<button type="button" class="c-' + k.cat + '" data-oxo="' + k.id + '">' + esc(oname(k)) + '</button>'; }).join("") + '</div>';
-    var crumb = '<div class="crumb"><span>' + esc(tt("ocvRoot")) + '</span>' + (par ? ' › <button type="button" data-oxo="' + par.id + '">' + esc(oname(par)) + '</button>' : '') + ' › <b>' + esc(oname(n)) + '</b></div>';
-    var acts = '<button class="btn" type="button" data-osh="chart">' + esc(tt("ocvCenter")) + '</button><button class="btn" type="button" data-osh="close">' + esc(tt("ocvClose")) + ' &times;</button>';
-    return '<div class="oxin"><div class="oxh">' + crumb + '<div class="oxa">' + acts + '</div></div><div class="oxb"><div class="oxc">' + op.left + rel + '</div><div class="oxc">' + big + op.right + '</div></div></div>';
+    return '<div class="oxb"><div class="oxc">' + op.left + rel + '</div><div class="oxc">' + big + op.right + '</div></div>';
   }
+  // Lugar de una entidad en el diagrama: rama, grupo y, si es adscrita, la entidad de la que depende
+  function odPathOf(id) {
+    var n = orgNodes()[id], top = n.par ? orgNodes()[n.par] : n, br = top.sec === "leg" || top.sec === "jud" ? top.sec : "exe";
+    return br !== "exe" ? [br] : n.id === "gob" ? ["exe"] : n.par ? ["exe", odGrpOf(top), top.id] : ["exe", odGrpOf(n)];
+  }
+  // El camino de la ficha de una entidad: los niveles del diagrama, con sus colores; cada uno se toca para ir a él
+  function odWay(p, x, nm) {
+    return '<nav class="fi-path fi-way" aria-label="' + esc(tt("odNav")) + '"><button type="button" class="fi-bk" ' + x + ' aria-label="' + esc(tt("senBack")) + '" title="' + esc(tt("senBack")) + '"></button><div class="odcr"><button type="button" class="fi-rt" data-odgo="">' + esc(tt("odRootS")) + '</button>' +
+      p.map(function (k, i) { return '<span class="odsep" aria-hidden="true">›</span><button type="button" class="c-' + (orgNodes()[k] ? orgNodes()[k].cat : OD_CAT[k]) + '" data-odgo="' + esc(p.slice(0, i + 1).join("/")) + '">' + esc(odTitle(k)) + '</button>'; }).join("") + '</div></nav>';
+  }
+  // Muestra el diagrama en ese nivel, sin pasos nuevos en el historial
+  function odPlace(p) { ORG.view = "chart"; OD.path = odValid(p); OD.stack = [odHash(OD.path)]; renderElec(); try { history.replaceState({ od: 1 }, "", odHash(OD.path)); } catch (x) {} }
+  // Ficha de una entidad (#estructura/entidad/<id>): dentro de la página, a todo el ancho (pedido del dueño, 31 dic. 2026)
   var OSH = null;
-  function openSheet(id) {
-    var n = orgNodes()[id]; if (!n) return;
-    var el = document.getElementById("osheet");
-    if (!el) {
-      el = document.createElement("div"); el.id = "osheet"; el.className = "osheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
-      el.innerHTML = '<div class="osbg" data-osh="close"></div><div class="oxp osbox"></div>';
+  function openSheet(id, hist) {
+    var n = orgNodes()[id]; if (!n) return false;
+    var el = document.getElementById("osheet"), fresh = !el;
+    if (fresh) {
+      el = document.createElement("div"); el.id = "osheet"; el.className = "osheet open"; el.fi = { tab: "eco" };
       document.body.appendChild(el);
       el.addEventListener("click", function (ev) {
         var o = ev.target.closest("[data-oxo]"); if (o) { openSheet(o.dataset.oxo); return; }
-        var a = ev.target.closest("[data-osh]"); if (!a) return;
-        if (a.dataset.osh === "close") closeSheet();
-        else if (a.dataset.osh === "chart") {
-          var sid = OSH; closeSheet(true); odReveal(sid);
-        }
+        if (ev.target.closest("[data-osh]")) closeSheet();
       });
-      el.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape") { ev.preventDefault(); closeSheet(); return; }
-        if (ev.key === "Tab") { var f = Array.prototype.filter.call(el.querySelectorAll("button, a[href]"), function (x) { return x.offsetParent !== null; }); if (!f.length) return; var i = f.indexOf(document.activeElement); if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); } else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); } }
-      });
-      el.classList.add("open"); var fresh = true;
-      document.documentElement.classList.add("hx-lock");
+      el.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { ev.preventDefault(); closeSheet(); } });
     }
-    OSH = id; el.setAttribute("aria-label", oname(n));
-    var box = el.querySelector(".osbox"); box.className = "oxp osbox c-" + n.cat; box.innerHTML = oxInner(id);
-    var x = box.querySelector('[data-osh="close"]'); if (x) x.focus({ preventScroll: true });
-    if (fresh) FX.open(el);
+    if (!hist) { try { history.pushState({ ent: 1 }, "", "#estructura/entidad/" + id); } catch (x) {} }
+    OSH = id; el.setAttribute("aria-label", oname(n)); drawSheet();
+    if (fresh) FX.open(el); else FX.same(el);
+    return true;
   }
+  function drawSheet() { var el = document.getElementById("osheet"); if (el && OSH) el.innerHTML = odWay(odPathOf(OSH), 'data-osh="close"') + oxInner(OSH); }
+  // now: se sale sin tocar el historial (otra pantalla ya lo cambió)
   function closeSheet(now) {
-    var el = document.getElementById("osheet"); if (!el) return; var id = OSH; OSH = null;
-    document.documentElement.classList.remove("hx-lock");
-    if (!now) FX.close(el);
-    el.remove();
-    var r = document.querySelector('#olist [data-olo="' + id + '"], #odrill [data-olo="' + id + '"]'); if (r) r.focus({ preventScroll: true });
+    var el = document.getElementById("osheet"); if (!el) return; var id = OSH;
+    if (!now && history.state && history.state.ent) { history.back(); return; }
+    OSH = null; FX.close(el); el.remove();
+    if (!now) { if (document.body.getAttribute("data-tab") !== "eco") setTab("eco", false); odPlace(odPathOf(id)); }
   }
+  function orgFromHash() {
+    var m = /^#estructura\/entidad\/([^/?]+)$/.exec(location.hash);
+    if (m) return m[1] === OSH || openSheet(decodeURIComponent(m[1]), true);
+    if (OSH && !/^#estructura\/fuentes/.test(location.hash)) closeSheet(true);
+    return false;
+  }
+  window.addEventListener("hashchange", orgFromHash);
   function applyOrgFilter() {
     if (ORG.view !== "list") return;
     var q = fold(ORG.q.trim()), hits = orgListFilter(q), el0 = document.getElementById("orgmatch");
@@ -369,16 +378,6 @@
     if (ORG.view !== "chart") { ORG.view = "chart"; OD.path = p; renderElec(); return; }
     odShow(p);
   });
-  // «Ver en el diagrama» desde la ficha: abre el nivel donde vive la entidad y la marca
-  function odReveal(id) {
-    var n = orgNodes()[id]; if (!n) return;
-    var top = n.par ? orgNodes()[n.par] : n, br = top.sec === "leg" || top.sec === "jud" ? top.sec : "exe";
-    var p = br !== "exe" ? [br] : n.id === "gob" ? ["exe"] : n.par ? ["exe", odGrpOf(top), top.id] : ["exe", odGrpOf(n)];
-    if (ORG.view !== "chart") { ORG.view = "chart"; OD.path = p; renderElec(); try { history.pushState({ od: 1 }, "", odHash(p)); } catch (x) {} OD.stack = (OD.stack || []).concat(odHash(p)); }
-    else odGo(p.join("/"));
-    var c = document.querySelector('#odrill [data-odid="' + id + '"]');
-    if (c) { c.scrollIntoView({ block: "center" }); c.classList.add("odsel"); var b = c.querySelector(".odmain"); if (b) b.focus({ preventScroll: true }); setTimeout(function () { c.classList.remove("odsel"); }, 2400); }
-  }
   // Cifras de presupuesto: cada una abre el PDF oficial de la OGP (copia exacta en R2) en su página, con
   // la fila y el número marcados. Ubicación: scripts/ogp_ubicaciones.py → data/fuentes/ogp-ubicaciones.json.
   // Si una cifra no está ubicada se abre el documento sin página (nunca se adivina). Los cálculos
@@ -396,7 +395,7 @@
   var OGP = { d: null, k: { c: 0, g: 1, f: 2 } };
   fetch("data/fuentes/ogp-ubicaciones.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j) return; OGP.d = j; ECON.refresh();
-    var bx = OSH && document.querySelector("#osheet .osbox"); if (bx) { var st = bx.scrollTop; bx.innerHTML = oxInner(OSH); bx.scrollTop = st; }
+    drawSheet();
   }).catch(function () {});
   function ogpDoc(k) {
     var src = D.org.sources[OGP.k[k]], m = OGP.d && OGP.d.docs[k], base = window.BateySupabase && BateySupabase.config && BateySupabase.config.docs;

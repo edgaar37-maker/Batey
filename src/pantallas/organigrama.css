@@ -182,13 +182,10 @@
 .olkey span { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--t-6B2B26, #6B2B26); }
 .olkey small { flex-basis: 100%; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .oxconf { margin: 0; }
-.osheet { position: fixed; inset: 0; z-index: 310; display: flex; justify-content: flex-end; }
-.osbg { position: absolute; inset: 0; background: rgba(var(--ink-rgb),.38); opacity: 0; transition: opacity .25s; }
-.osheet.open .osbg { opacity: 1; }
-.osheet .osbox { position: relative; inset: auto; width: 100%; height: 100%; border-radius: 0; border-width: 0; }
-.osheet .oxb { grid-template-columns: minmax(0, 1fr); padding-inline: max(22px, calc((100% - 1180px) / 2)); }
-@media (min-width: 900px) { .osheet .oxb { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
-@media (max-width: 760px) { .osheet { align-items: flex-end; } .osheet .osbox { width: 100%; height: 100vh; height: 100dvh; border-width: 0; border-radius: 0; } .osheet .oxb { padding-inline: 14px; } .osheet .oxh { padding: 10px 12px; } .osheet .oxb h2 { font-size: 24px; } }
+/* Ficha de una entidad y de la Junta: dentro de la página, a todo el ancho */
+.osheet .oxb { padding: 6px 0 0; overflow: visible; }
+.osheet .oxb h2 { font-size: 40px; line-height: 1.08; }
+@media (max-width: 760px) { .osheet .oxb h2 { font-size: 31px; } }
 
 .otools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .otools .search { width: 250px; }

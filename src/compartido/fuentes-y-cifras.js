@@ -50,19 +50,4 @@
   function roleP(txt, src, tip) { var ids = src && src.length ? fuIds(src, "u") : ""; return '<p class="sen-role">' + esc(txt) + (ids ? ' ' + srcIa('data-fubox="" data-fucita="' + ids + '" data-fuhl="' + ids + '"', tip) : '') + '</p>'; }
   // Alcaldes y Legislatura Municipal: descripción corta con su ⓘ a la Ley 97-2026, que fijó el texto vigente de los arts. 1.020 y 1.022 del Código Municipal (ya copiada en el repertorio)
   function myRole() { return esc(tt("myRole")) + ' ' + srcIa('data-fuo="leyes-2025-texto" data-fuu="https://sutra.oslpr.org/SutraFilesGen/159052/Ley 97-2026.pdf"', tt("myRoleSrc")); }
-  // Como en la ventana del Senado y la Cámara: al bajar por la ficha, las funciones se recogen para dar espacio.
-  // Lo que se recoge arriba se suma abajo (--rk), así el recorrido de la ficha no cambia: antes, al recogerse,
-  // la ficha crecía, el final quedaba más arriba y el teléfono (sobre todo con el rebote del final) la devolvía,
-  // y las funciones se abrían y se cerraban solas muy rápido. Si la ficha es tan corta que no alcanza para
-  // recogerlas del todo, se quedan abiertas.
-  document.addEventListener("scroll", function (e) {
-    var b = e.target; if (!b.classList || !b.classList.contains("sen-b")) return;
-    var r = b.parentNode && b.parentNode.querySelector(".sen-h .sen-role"); if (!r) return;
-    if (!r.__h) { r.style.maxHeight = ""; b.style.removeProperty("--rk"); r.__h = r.offsetHeight; }
-    var k = b.scrollHeight - b.clientHeight < r.__h ? 0 : Math.round(Math.min(Math.max(b.scrollTop, 0), r.__h));
-    if (k === r.__k) return; r.__k = k;
-    b.style.setProperty("--rk", k + "px");
-    r.style.maxHeight = (r.__h - k) + "px"; r.style.opacity = String(Math.max(0, 1 - k / (r.__h * .7))); r.classList.toggle("gone", k >= r.__h);
-  }, true);
-  window.addEventListener("resize", function () { Array.prototype.forEach.call(document.querySelectorAll(".sen-role"), function (r) { r.__h = 0; r.__k = -1; }); });
   function fuA(u, txt, title) { var id = citaId(u); return '<a href="#estructura/fuentes/' + id + '" data-fuo="' + id + '" data-fuu="' + esc(u) + '"' + (title ? ' title="' + title + '"' : '') + '>' + txt + '</a>'; }

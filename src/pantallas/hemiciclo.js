@@ -247,7 +247,7 @@
     }, { passive: false });
     svg.addEventListener("touchend", function (e) { if (!e.touches.length) { t0 = null; setTimeout(function () { Z.moved = false; }, 0); } });
     svg.addEventListener("wheel", function (e) { if (!e.ctrlKey && !box.classList.contains("zoomed")) return; e.preventDefault(); Z.at(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), e.clientX, e.clientY); }, { passive: false });
-    if (window.matchMedia && matchMedia("(hover: hover)").matches) svg.addEventListener("dblclick", function (e) { e.preventDefault(); if (e.target.closest(".hxd")) return; /* sobre una persona, abre su ficha */ if (box.classList.contains("zoomed")) rest(); else Z.at(2.5, e.clientX, e.clientY); });
+    if (window.matchMedia && matchMedia("(hover: hover)").matches) svg.addEventListener("dblclick", function (e) { e.preventDefault(); if (box.classList.contains("zoomed")) rest(); else Z.at(2.5, e.clientX, e.clientY); });
     var md = null;
     svg.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0 || !box.classList.contains("zoomed")) return; md = { x: e.clientX, y: e.clientY, v: Z.v }; Z.moved = false; });
     window.addEventListener("pointermove", function (e) { if (!md) return; var r = svg.getBoundingClientRect(), dx = e.clientX - md.x, dy = e.clientY - md.y; if (Math.abs(dx) + Math.abs(dy) > 4) { Z.moved = true; box.classList.add("drag"); } if (Z.moved) Z.set({ x: md.v.x - dx * md.v.w / r.width, y: md.v.y - dy * md.v.h / r.height, w: md.v.w, h: md.v.h }); });

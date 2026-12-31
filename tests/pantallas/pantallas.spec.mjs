@@ -931,30 +931,6 @@ test.describe("Fichas dentro de la página", () => {
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(y);
   });
 
-  for (const camara of ["senado", "camara"])
-    test(`Tocar dos veces a la misma persona abre su ficha, rápido o despacio: ${camara}`, async ({ page, errores }) => {
-      await abrir(page, "#gobierno/" + camara);
-      const url = new RegExp("#gobierno/" + camara + "/2025/"), svg = page.locator("#gtfull .hxsvg"), quien = page.locator("#gtfull .hxd.sel");
-      await svg.evaluate((e) => e.scrollIntoView({ block: "center" }));
-      const uno = page.locator("#gtfull .hxd").nth(3), otro = page.locator("#gtfull .hxd").nth(9), vista = await svg.getAttribute("viewBox");
-      // Seguidos, en el mismo punto de la pantalla
-      await uno.dblclick();
-      await expect(page).toHaveURL(url); await expect(ficha(page)).toBeVisible();
-      await page.goBack(); await expect(page.locator("#ficha")).toBeHidden(); await quieta(page);
-      await expect(quien).toHaveCount(1); expect(await svg.getAttribute("viewBox")).toBe(vista); // no acercó el hemiciclo
-      // Tocar a otra persona solo la escoge; tocarla de nuevo, ya sin prisa, abre la suya
-      await otro.click(); await expect(otro).toHaveClass(/sel/);
-      await page.waitForTimeout(900); await expect(page.locator("#ficha")).toBeHidden();
-      const nombre = (await page.locator("#gtfull [data-hxsen]").innerText()).trim();
-      await otro.click(); await expect(ficha(page)).toContainText(nombre);
-      await page.goBack(); await expect(page.locator("#ficha")).toBeHidden();
-      // En la Lista, igual
-      await page.locator('#gtfull [data-hxview="list"]').click();
-      const fila = page.locator("#gtfull .hxv-list .hxall [data-hxk]").nth(2);
-      await fila.click(); await expect(page.locator("#ficha")).toBeHidden(); await fila.click();
-      await expect(ficha(page)).toBeVisible(); await expect(page).toHaveURL(url);
-    });
-
   test("Una pestaña o el cuatrienio salen de la ficha", async ({ page, errores }) => {
     await abrir(page, "#gobierno/senado/2025/thomas-rivera-schatz");
     await page.locator('#ficha [data-gtab="ley"]').click();

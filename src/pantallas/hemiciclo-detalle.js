@@ -14,8 +14,7 @@
     var SV = HX.kind === "senate" && D.senVotes && D.senVotes.term === ELEC.term ? D.senVotes : null; if (!SV) return "";
     return '<h4>' + esc(tt("vtHist")) + '</h4><ul class="hxlist vthist">' + SV.list.map(function (v, i) { var k = v.v[m.name] || "x"; return '<li><button type="button" data-hxvote="' + i + '"><i class="vsw vt-' + k + '"></i><span>' + esc(v.m) + '</span><b>' + esc(tt("vt_" + k)) + '</b></button></li>'; }).join("") + '</ul>';
   }
-  // Al escoger a alguien en el teléfono, la página baja a su recuadro tras un momento: que un segundo toque caiga en la misma persona
-  function hxShow(html) { var det = HX.el.querySelector("#hxdet"); if (HX.kind !== "mayors") { det.innerHTML = html || HX.dirHtml || ""; det.classList.toggle("on", !!html); if (window.innerWidth <= 900 && HX.sel && html && HX.view !== "map") { var sl = HX.sel; setTimeout(function () { if (HX && HX.sel === sl && det.isConnected && !FX.on()) det.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 450); } return; } det.innerHTML = html; var side = HX.el.querySelector(".hx-side"); if (side) side.scrollTop = 0; if (window.innerWidth <= 900 && HX.sel) det.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  function hxShow(html) { var det = HX.el.querySelector("#hxdet"); if (HX.kind !== "mayors") { det.innerHTML = html || HX.dirHtml || ""; det.classList.toggle("on", !!html); if (window.innerWidth <= 900 && HX.sel && html && HX.view !== "map") det.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; } det.innerHTML = html; var side = HX.el.querySelector(".hx-side"); if (side) side.scrollTop = 0; if (window.innerWidth <= 900 && HX.sel) det.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   function hxApplySel() {
     var H = HX, rel = hxRel(), vis = H.el.querySelector(".hx-vis");
     Array.prototype.forEach.call(vis.querySelectorAll(".hxd"), function (g) { g.classList.toggle("sel", !!rel && !!rel.ks[+g.dataset.k]); g.classList.toggle("mate", !!rel && !!rel.mates && !!rel.mates[+g.dataset.k]); });
@@ -171,8 +170,7 @@ function openHx(kind, from, opts) {
       var gvb = tg.closest("[data-hxgov]"); if (gvb) { var gid = gvb.dataset.hxgov; closeHx(true); select("gov", gid); return; }
       var pn = tg.closest("[data-hxpanel]"); if (pn) { closeHx(true); select("munis", "munis"); return; }
       var dkb = tg.closest("[data-hxdk]"); if (dkb) { var dk = dkb.dataset.hxdk, key = H.kind === "senate" ? dk : +dk, same3 = H.sel && H.sel.t === "d" && String(H.sel.key) === dk; hxSelect(same3 ? null : { t: "d", key: key }); return; }
-      function ficha(k) { var sm = H.data.items[k] && H.data.items[k].m; return !!sm && SEN.open(ELEC.term, sm.name, false, H.kind); }
-      if (tg.closest("[data-hxsen]") && H.sel && H.sel.t === "m") { ficha(H.sel.k); return; }
+      if (tg.closest("[data-hxsen]") && H.sel && H.sel.t === "m") { var sm = H.data.items[H.sel.k] && H.data.items[H.sel.k].m; if (sm) SEN.open(ELEC.term, sm.name, false, H.kind); return; }
       var sfb = tg.closest("[data-hxsf]"); if (sfb) { hxSeatF(sfb.dataset.hxsf); return; }
       var vb = tg.closest("[data-hxvote]"); if (vb) { var vi = +vb.dataset.hxvote; if (vb.closest(".hxvotes .hxvl")) vtOpen(H.vote === vi ? null : vi); else vtOpen(vi, true); return; }
       if (tg.closest("[data-hxvoff]")) { vtOpen(null); return; }
@@ -184,9 +182,7 @@ function openHx(kind, from, opts) {
       var g = tg.closest("[data-hxk]"); if (g && g.dataset.hxk !== "-1") {
         var k = +g.dataset.hxk;
         if (H.kind === "mayors") { var nm = H.data.items[k].muni; hxSelect({ t: "u", n: nm }); return; }
-        // Tocar otra vez a quien ya está escogido abre su ficha, como tocar su nombre (pedido del dueño, 31 dic. 2026)
-        var same2 = H.sel && H.sel.t === "m" && H.sel.k === k; if (same2 && ficha(k)) return;
-        same2 = same2 && g.tagName === "g"; hxSelect(same2 ? null : { t: "m", k: k });
+        var same2 = H.sel && H.sel.t === "m" && H.sel.k === k && g.tagName === "g"; hxSelect(same2 ? null : { t: "m", k: k });
         if (!same2 && H.view === "map" && g.closest(".hx-side")) { var r2 = hxRel(); if (r2 && Object.keys(r2.munis).length) hxFocusMunis(Object.keys(r2.munis)); }
         return;
       }

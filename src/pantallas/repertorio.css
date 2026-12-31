@@ -19,7 +19,7 @@
 .fu-boxp { margin-top: 2px; }
 /* Fuentes es una página: mientras está abierta, lo demás (pestaña, fichas, hojas) queda escondido y vuelve igual al salir */
 html.fu-on, html.fu-on body { overflow: visible !important; }
-html.fu-on .wrap > :not(#fuentes):not(.acctc), html.fu-on .sen, html.fu-on .osheet, html.fu-on .hx { display: none !important; }
+html.fu-on .wrap > :not(#fuentes):not(.acctc), html.fu-on .hx { display: none !important; }
 html.fu-on #acctBtn { display: grid !important; } html.fu-on body[data-tab="user"] .fu-top { right: 48px; } html.fu-on .fu-top { background: var(--navy); border-color: var(--navy); color: #fff; }
 @media (max-width: 640px) { html.fu-on body[data-tab="user"] .fu-top { right: 46px; } }
 .fu-h { display: flex; min-height: 40px; align-items: center; gap: 14px; padding: 10px 100px 0 0; margin-bottom: 14px; }

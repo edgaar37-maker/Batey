@@ -245,7 +245,8 @@
         (S.laws ? '<section class="sen-sec" id="gfLawSec">' + h("gfLawH") + '<div id="gfLaw">' + lawHtml() + '</div></section><section class="sen-sec" id="gfVetoSec">' + h("gfVetoH") + '<div id="gfVeto">' + vetoHtml() + '</div></section><section class="sen-sec" id="gfApSec">' + h("gfApH") + '<div id="gfAp">' + apHtml() + '</div></section>'
           : '<section class="sen-sec"><h3>' + esc(tt("gfLawH")) + ' · ' + esc(tt("gfVetoH")) + '</h3><p class="note">' + esc(tt("gfNotLoaded")) + '</p></section>');
       if (inl()) { el.innerHTML = secs; return; }
-      el.innerHTML = '<header class="sen-h">' + LOGO() + '<button type="button" class="btn sm" data-gfx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("gfEyebrow", { t: termLbl(g) })) + '</p>' + roleP(tt("gfFunc"), (D.rulesSources || {}).gov, tt("gfFuncSrc")) + '</header>' +
+      el.fi = { tab: "eje", term: termIn(g.start, g.end) };
+      el.innerHTML = FX.path("data-gfx", "eje", person(g), "") + roleP(tt("gfFunc"), (D.rulesSources || {}).gov, tt("gfFuncSrc")) +
         '<div class="sen-b"><div class="sen-in">' + card(g) + secs + '</div></div>';
       if (lb) el.appendChild(lb);
       el.querySelectorAll(".sen-ph img").forEach(function (img) {
@@ -329,11 +330,9 @@
       if (!wasOpen && inl()) IN.S = S;
       el = ov; S = fresh(g, q);
       if (!fromHash) { var h = hashOf(g); try { if (wasOpen && !q) history.replaceState({ gf: 1 }, "", h); else history.pushState({ gf: 1 }, "", h); } catch (x) {} }
-      el.hidden = false; document.documentElement.classList.add("sen-lock");
+      el.hidden = false;
       render(); load();
-      var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
-      var bk = el.querySelector("[data-gfx]"); if (bk) bk.focus({ preventScroll: true });
-      if (!wasOpen) FX.open(el);
+      if (!wasOpen) FX.open(el); else FX.same(el);
       return true;
     }
     function close(user) {
@@ -342,11 +341,10 @@
       FX.close(ov);
       ov.hidden = true; ov.innerHTML = ""; S = null; el = null;
       if (IN && IN.el.isConnected) { el = IN.el; S = IN.S; render(); load(); }
-      if (!document.querySelector(".sen:not(.gf):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#gobierno\/gobernacion\//.test(location.hash)) return;
       if (history.state && history.state.gf) { history.back(); return; }
-      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve a Gobierno
-      try { history.replaceState(null, "", govHash()); } catch (x) {}
+      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve a su pestaña
+      ELEC.esub = "gob"; govTab("eje");
     }
     function fromHash() {
       var mm = /^#gobierno\/gobernacion\/(\d{4})\/([^/]+)$/.exec(location.hash);

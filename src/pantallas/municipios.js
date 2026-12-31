@@ -242,6 +242,7 @@
       }
       ELEC.muni = n; open1 = {}; all = false; ELEC.gtab = "alc"; ELEC.term = "2025"; ELEC.hover = -1; tab = how && how.tab || "res";
       if (!how || !how.fromHash) put(true);
+      if (FX.on()) FX.quit(function () { put(); });
       setTab("gov", false); renderElec(); window.scrollTo(0, 0);
       var h = document.getElementById("muH"); if (h) h.focus({ preventScroll: true });
       return true;

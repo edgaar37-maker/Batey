@@ -434,12 +434,17 @@
   function allGovs() { return D.governors.concat((D.cabinet && D.cabinet.extra_govs) || []); }
   function govOfTerm(yr) { var s = yr + "-01-02"; return allGovs().filter(function (g) { return g.start <= s && (!g.end || g.end > s); })[0]; }
   function termYears() { return D.legislature.filter(function (t) { return t.chamber === "senate"; }).map(function (t) { return t.start.slice(0, 4); }).sort().reverse(); }
+  // Cuatrienio de un cargo que va de a a b: el escogido, si cae adentro; si no, en el que empezó
+  function termIn(a, b) {
+    var s = ELEC.term + "-01-02", ys = termYears(); if (a <= s && (!b || b > s)) return ELEC.term;
+    return ys.filter(function (y) { return y <= a.slice(0, 4); })[0] || ys[ys.length - 1];
+  }
   function termBar() {
-    var ys = termYears(), y0 = ELEC.term, g0 = govOfTerm(y0);
+    var ys = termYears(), y0 = FX.term() || ELEC.term, g0 = govOfTerm(y0);
     function sw(g) { return g ? '<i class="sw" style="background:' + pcol(g.party) + '"></i>' : ''; }
     var h = '<div class="tdd"><button type="button" class="tddb" data-tdd aria-expanded="false" aria-controls="tddm"><small>' + esc(tt("igTermLbl")) + '</small>' + sw(g0) + y0 + '\u2013' + (+y0 + 4) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tddm" id="tddm" role="group" aria-label="' + esc(tt("igTermAria")) + '" hidden>';
     ys.forEach(function (y, i) {
-      h += '<button type="button" class="tchip" data-term="' + y + '" aria-pressed="' + (y === ELEC.term) + '">' + sw(govOfTerm(y)) + y + '\u2013' + (+y + 4) + (i === 0 ? '<em>' + esc(tt("igCurrent")) + '</em>' : '') + '</button>';
+      h += '<button type="button" class="tchip" data-term="' + y + '" aria-pressed="' + (y === y0) + '">' + sw(govOfTerm(y)) + y + '\u2013' + (+y + 4) + (i === 0 ? '<em>' + esc(tt("igCurrent")) + '</em>' : '') + '</button>';
     });
     return h + '<p>' + esc(tt("igTermColor")) + '</p></div></div>';
   }

@@ -224,7 +224,8 @@
       if (!el || !S) return;
       var m = find(S.term, S.name, S.ch); if (!m) { close(); return; }
       S.name = m.name;
-      el.innerHTML = '<header class="sen-h">' + LOGO() + '<button type="button" class="btn sm" data-senx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(T("senEyebrow", { t: termLbl(S.term) })) + '</p></header>' +
+      el.fi = { tab: S.ch === "house" ? "cam" : "sen", term: S.term };
+      el.innerHTML = FX.path("data-senx", el.fi.tab, m.name, S.term === termYears()[0] ? "" : termLbl(S.term)) +
         '<div class="sen-b"><div class="sen-in">' + card(S.term, m) + '<section class="sen-sec"><h3>' + esc(T("senVH")) + '</h3><div id="senV">' + votesHtml() + '</div></section>' +
         '<section class="sen-sec" id="senAuSec"><h3>' + esc(tt("senAuH")) + '</h3><div id="senAu">' + auHtml() + '</div></section>' +
         // Medidas presentadas por cada senador y representante (scripts/sutra_medidas_senado.py)
@@ -333,13 +334,10 @@
       var wasOpen = !!S;
       S = { ch: ch, term: String(term), name: m.name, rows: null, err: false, q: "", v: "all", div: false, n: PAGE, au: null, auErr: false, an: 10, since: null, fl: null, flErr: false, fn: 10, fq: "", fk: "all", fs: "all" };
       if (!fromHash) { var h = hashOf(S.term, m, ch); try { if (wasOpen) history.replaceState({ sen: 1 }, "", h); else history.pushState({ sen: 1 }, "", h); } catch (x) {} }
-      el.hidden = false; document.documentElement.classList.add("sen-lock");
+      el.hidden = false;
       S.go = sec || null; if (fq) S.fq = fq;
       render(); load();
-      var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
-      goSec();
-      var bk = el.querySelector("[data-senx]"); if (bk) bk.focus({ preventScroll: true });
-      if (!wasOpen) FX.open(el);
+      if (!wasOpen) FX.open(el, goSec); else FX.same(el, goSec);
       return true;
     }
     function close(user) {
@@ -347,17 +345,15 @@
       var back = S && { term: S.term, name: S.name, ch: S.ch };
       if (lb) { lb.remove(); lb = null; }
       FX.close(el);
-      el.hidden = true; el.innerHTML = ""; S = null; document.documentElement.classList.remove("sen-lock");
+      el.hidden = true; el.innerHTML = ""; S = null;
       if (!user || !/^#gobierno\/(senado|camara)\//.test(location.hash)) return;
       if (history.state && history.state.sen) { history.back(); return; }
       // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve al Senado o
       // a la Cámara, con el legislador escogido, en vez de a la página principal
-      try { history.replaceState(null, "", govHash()); } catch (x) {}
-      if (!HX && back && back.term === ELEC.term) toChamber(back.ch, back.name);
+      if (back) toChamber(back);
     }
-    function toChamber(ch, name) {
-      var k = CH[chOf(ch)].hx, m = find(ELEC.term, name, ch), fr = document.querySelector('.hxbtn[data-hx="' + k + '"]');
-      openHx(k, fr, { noAnim: true });
+    function toChamber(b) {
+      var m = find(b.term, b.name, b.ch); ELEC.term = b.term; govTab(b.ch === "house" ? "cam" : "sen");
       if (HX && m) { var k = hxItemIndex(m); if (k >= 0) hxSelect({ t: "m", k: k }); }
     }
     function fromHash() {

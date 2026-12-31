@@ -114,23 +114,15 @@
           '<h3>' + esc(tt("jfNew")) + '</h3><div>' + R.recientes[lang === "es" ? "es" : "en"].map(docRow).join("") + '</div>' +
           '<button type="button" class="ec-lnk" data-jsfo="jsf-biblioteca">' + esc(tt("jfAll")) + ' &rsaquo;</button>';
       } else right += '<p class="note">' + esc(tt(err ? "jfFail" : "jsfLoading")) + '</p>';
-      return '<div class="osbg" data-jfx></div><div class="oxp osbox c-jf"><div class="oxin"><div class="oxh"><div class="crumb"><span>' + esc(tt("tabEco")) + '</span> › <b>' + esc(tt("jsfH")) + '</b></div>' +
-        '<div class="oxa"><button type="button" class="btn" data-jfe>' + esc(tt("jfEcon")) + '</button><button type="button" class="btn" data-jfx>' + esc(tt("ocvClose")) + ' &times;</button></div></div>' +
-        '<div class="oxb"><div class="oxc">' + left + '</div><div class="oxc">' + right + '</div></div></div></div>';
+      return odWay([], "data-jfx") + '<div class="oxb"><div class="oxc">' + left + '</div><div class="oxc">' + right + '<button type="button" class="ec-lnk" data-jfe>' + esc(tt("jfEcon")) + ' &rsaquo;</button></div></div>';
     }
-    function paint() {
-      if (!el) return;
-      var b = el.querySelector(".oxb"), y = b ? b.scrollTop : 0;
-      el.innerHTML = html(); el.querySelector(".oxb").scrollTop = y;
-    }
+    function paint() { if (el) el.innerHTML = html(); }
     function open(fromHash) {
       if (el) return;
       prevHash = fromHash ? null : location.hash;
       if (!fromHash) { try { history.pushState({ jf: 1 }, "", "#estructura/junta"); } catch (x) {} }
-      el = document.createElement("div"); el.id = "jfsheet"; el.className = "osheet open"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", tt("jsfH"));
+      el = document.createElement("div"); el.id = "jfsheet"; el.className = "osheet open"; el.fi = { tab: "eco" }; el.setAttribute("aria-label", tt("jsfH"));
       document.body.appendChild(el); paint();
-      document.documentElement.classList.add("hx-lock");
-      el.querySelector("button[data-jfx]").focus({ preventScroll: true });
       FX.open(el);
       ready.then(paint);
     }
@@ -138,7 +130,6 @@
     function close(user) {
       if (!el) return;
       FX.close(el); el.remove(); el = null;
-      document.documentElement.classList.remove("hx-lock");
       if (!user || location.hash !== "#estructura/junta") return;
       if (history.state && history.state.jf) { history.back(); return; }
       try { history.replaceState(null, "", prevHash || "#estructura"); } catch (x) {}
@@ -158,10 +149,7 @@
     });
     document.addEventListener("keydown", function (e) {
       if (!el || !el.contains(document.activeElement)) return;
-      if (e.key === "Escape") { e.preventDefault(); close(true); return; }
-      if (e.key !== "Tab") return;
-      var f = Array.prototype.filter.call(el.querySelectorAll("button, a[href]"), function (x) { return x.offsetParent !== null; }), i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      if (e.key === "Escape") { e.preventDefault(); close(true); }
     });
     window.addEventListener("hashchange", fromHash);
     window.addEventListener("popstate", fromHash);

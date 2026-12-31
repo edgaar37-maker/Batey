@@ -134,7 +134,8 @@
       var com = '<section class="sen-sec" id="rcComSec"><h3>' + esc(tt("rcCom")) + '</h3>' + comHtml(r) + '</section>',
         fl = '<section class="sen-sec" id="rcFlSec"><h3>' + esc(tt("rcFlH")) + '</h3><div id="rcFl">' + flHtml() + '</div></section>';
       if (inl()) { el.innerHTML = fl + com; return; }
-      el.innerHTML = '<header class="sen-h">' + LOGO() + '<button type="button" class="btn sm" data-rcx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt(FEM[r.id] ? "rcEyebrowF" : "rcEyebrow", { t: termLbl(r) })) + '</p>' + roleP(tt("rcFunc"), (D.rulesSources || {}).rc, tt("rcFuncSrc")) + '</header>' +
+      el.fi = { tab: "eje", term: termIn(r.start, r.end) };
+      el.innerHTML = FX.path("data-rcx", "eje", r.name, "") + roleP(tt("rcFunc"), (D.rulesSources || {}).rc, tt("rcFuncSrc")) +
         '<div class="sen-b"><div class="sen-in">' + card(r) +
         com + fl + '</div></div>';
       if (lb) el.appendChild(lb);
@@ -207,11 +208,9 @@
       if (!wasOpen && inl()) IN.S = S;
       el = ov; S = fresh(r);
       if (!fromHash) { var h = hashOf(r); try { if (wasOpen) history.replaceState({ rc: 1 }, "", h); else history.pushState({ rc: 1 }, "", h); } catch (x) {} }
-      el.hidden = false; document.documentElement.classList.add("sen-lock");
+      el.hidden = false;
       render(); load();
-      var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
-      var bk = el.querySelector("[data-rcx]"); if (bk) bk.focus({ preventScroll: true });
-      if (!wasOpen) FX.open(el);
+      if (!wasOpen) FX.open(el); else FX.same(el);
       return true;
     }
     function close(user) {
@@ -220,11 +219,10 @@
       FX.close(ov);
       ov.hidden = true; ov.innerHTML = ""; S = null; el = null;
       if (IN && IN.el.isConnected) { el = IN.el; S = IN.S; render(); if (!S.fl && !S.err) load(); }
-      if (!document.querySelector(".sen:not(.rcf):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#gobierno\/comisionado\//.test(location.hash)) return;
       if (history.state && history.state.rc) { history.back(); return; }
-      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve a Gobierno
-      try { history.replaceState(null, "", govHash()); } catch (x) {}
+      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve a su pestaña
+      ELEC.esub = "rc"; govTab("eje");
     }
     function fromHash() {
       var mm = /^#gobierno\/comisionado\/(\d{4})\/([^/]+)$/.exec(location.hash);

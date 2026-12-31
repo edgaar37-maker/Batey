@@ -59,6 +59,7 @@ test.describe("Pestañas", () => {
     await expect(page).toHaveURL(/#gobierno\/ejecutivo\/comisionado$/);
     await expect(page.locator('.ej [data-ejsub="rc"]')).toHaveAttribute("aria-selected", "true");
     // Senado y Cámara: la ficha completa del cuerpo dentro de la pestaña, sin el mapa de Resumen
+    await expect(page.locator("#ficha")).toBeHidden();
     await page.locator('[data-gtab="sen"]').click();
     await expect(page.locator("#gtfull .hx .hx-h .insess")).toBeVisible();
     await expect(page.locator("#gtfull .hx #hxq")).toHaveCount(0);
@@ -884,42 +885,108 @@ test.describe("Toques en el teléfono", () => {
     await expect(nombres).toHaveCount(0);
     await expect(page.locator("#elec [data-ezout]")).toBeHidden();
   });
+});
 
-  test("Gobernante: las funciones del cargo se recogen al bajar sin cambiar el recorrido de la ficha", async ({ page, errores }) => {
-    await abrir(page, "#gobierno/gobernacion/2025/jenniffer-gonzalez-colon");
-    const b = ficha(page).locator(".sen-b"), rol = ficha(page).locator(".sen-role");
-    await expect(rol).toBeVisible();
-    const medir = () => b.evaluate((el) => ({ rango: el.scrollHeight - el.clientHeight, top: el.scrollTop, rol: el.parentNode.querySelector(".sen-role").getBoundingClientRect().height }));
-    // las secciones (órdenes, leyes, nombramientos) llegan solas y cambian el alto: se mide cuando ya no cambia
-    // (1.2 s sin cambios: sin red, la app intenta otra vez a los 0.9 s antes de usar su respaldo)
-    let previo = -1, igual = 0;
-    await expect.poll(async () => { const { rango } = await medir(); igual = rango === previo ? igual + 1 : 0; previo = rango; return igual; }, { intervals: [150] }).toBeGreaterThanOrEqual(8);
-    const r0 = await medir();
-    expect(r0.rol).toBeGreaterThan(40);
-    // al bajar poco a poco el rol se recoge, y el final de la ficha queda donde mismo (antes se movía y el rol se abría y cerraba solo)
-    for (const y of [40, 80, 120, 200, 400]) {
-      await b.evaluate((el, y) => { el.scrollTop = y; el.dispatchEvent(new Event("scroll")); }, y);
-      const r = await medir();
-      expect(Math.abs(r.rango - r0.rango)).toBeLessThanOrEqual(1);
-      expect(r.top).toBe(y);
-    }
-    await expect(rol).toHaveClass(/gone/);
-    // hasta el final y de vuelta arriba: sin saltos
-    await b.evaluate((el) => { el.scrollTop = el.scrollHeight; el.dispatchEvent(new Event("scroll")); });
-    expect(Math.abs((await medir()).rango - r0.rango)).toBeLessThanOrEqual(1);
-    await b.evaluate((el) => { el.scrollTop = 0; el.dispatchEvent(new Event("scroll")); });
-    await expect(rol).not.toHaveClass(/gone/);
-    expect(Math.abs((await medir()).rol - r0.rol)).toBeLessThanOrEqual(1);
+// Las fichas van dentro de la página (pedido del dueño, 31 dic. 2026): el encabezado, las pestañas y la barra de abajo
+// no se mueven, lo que había queda igual debajo y se vuelve al mismo punto
+test.describe("Fichas dentro de la página", () => {
+  const marco = async (page, pest, barra) => {
+    await expect(page.locator(".masthead")).toBeVisible();
+    await expect(page.locator(".masthead .lgo")).toBeVisible();
+    await expect(page.locator(".tabbar")).toBeVisible();
+    await expect(page.locator('.tabbar [aria-current="page"]')).toHaveAttribute("data-tab", barra);
+    if (pest) await expect(page.locator("#ficha [data-gtab][aria-selected=true]")).toHaveAttribute("data-gtab", pest);
+    else await expect(page.locator("#ficha [data-gtab]")).toHaveCount(0);
+    await expect(page.locator("#elec")).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  };
+  const quieta = (page) => expect.poll(() => page.evaluate(() => document.querySelectorAll(".fi-seed, .fx-ghost").length + (/fi-(in|out)/.test(document.documentElement.className) ? 1 : 0)
+    + [...document.querySelectorAll('[style*="view-transition-name: fi-"]')].length)).toBe(0);
+
+  for (const [ruta, pest, barra] of [["#gobierno/senado/2025/thomas-rivera-schatz", "sen", "gov"], ["#gobierno/camara/2025/carlos-johnny-mendez-nunez", "cam", "gov"],
+    ["#gobierno/gobernacion/2025/jenniffer-gonzalez-colon", "eje", "gov"], ["#gobierno/alcaldias/ponce", "alc", "gov"], ["#estructura/entidad/just", null, "eco"], ["#estructura/junta", null, "eco"]])
+    test(`Enlace directo con el encabezado y la barra en su sitio: ${ruta}`, async ({ page, errores }) => {
+      await abrir(page, ruta);
+      await expect(page.locator("#ficha .fi-path")).toBeVisible();
+      await marco(page, pest, barra);
+      // la flecha vuelve a su lugar en la app aunque no haya pantalla anterior
+      await page.locator("#ficha .fi-bk").click();
+      await expect(page.locator("#ficha")).toBeHidden();
+      await expect(page.locator("#elec")).toBeVisible();
+    });
+
+  test("Del hemiciclo a la ficha y de vuelta al mismo punto", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/senado");
+    await page.locator("#gtfull .hxd").first().click();
+    const nombre = page.locator("[data-hxsen]"); await nombre.scrollIntoViewIfNeeded();
+    const y = await page.evaluate(() => scrollY);
+    await nombre.click();
+    await expect(ficha(page)).toBeVisible(); await marco(page, "sen", "gov"); await quieta(page);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.evaluate(() => scrollTo(0, 500));
+    await expect(page.locator("#ficha .fi-path")).toBeInViewport();
+    await page.goBack();
+    await expect(page.locator("#ficha")).toBeHidden(); await quieta(page);
+    await expect(nombre).toBeVisible(); // la persona sigue escogida
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(y);
   });
 
-  test("Ficha corta: las funciones del cargo se quedan abiertas", async ({ page, errores }) => {
+  test("Una pestaña o el cuatrienio salen de la ficha", async ({ page, errores }) => {
+    await abrir(page, "#gobierno/senado/2025/thomas-rivera-schatz");
+    await page.locator('#ficha [data-gtab="ley"]').click();
+    await expect(page.locator("#ficha")).toBeHidden();
+    await expect(page).toHaveURL(/#gobierno\/leyes$/);
+    await abrir(page, "#gobierno/senado/2013/thomas-rivera-schatz");
+    await expect(page.locator("#gterm .tddb")).toContainText("2013–2017");
+    await page.locator("#gterm [data-tdd]").click(); await page.locator('#gterm [data-term="2021"]').click();
+    await expect(page.locator("#ficha")).toBeHidden();
+    await expect(page.locator("#gterm .tddb")).toContainText("2021–2025");
+    await expect(page).toHaveURL(/#gobierno\/senado$/);
+  });
+
+  test("Entidad: el camino lleva a su nivel, y una ficha sobre otra vuelve a la anterior", async ({ page, errores }) => {
+    await abrir(page, "#estructura/diagrama/leg");
+    await page.locator('[data-olo="sen"]').click();
+    await expect(page).toHaveURL(/#estructura\/entidad\/sen$/); await marco(page, null, "eco");
+    await page.locator('#osheet .ohlink[data-ohf="senate"]').click();
+    await expect(ficha(page)).toContainText("Thomas Rivera Schatz"); await marco(page, "sen", "gov");
+    await expect(page.locator("#osheet")).toBeHidden();
+    await page.goBack();
+    await expect(page.locator("#osheet")).toBeVisible(); await expect(ficha(page)).toHaveCount(0); await marco(page, null, "eco");
+    await page.goBack();
+    await expect(page.locator("#ficha")).toBeHidden(); await expect(page).toHaveURL(/#estructura\/diagrama\/leg$/);
+    await abrir(page, "#estructura/entidad/just");
+    await page.locator('#osheet .fi-path [data-odgo="exe"]').click();
+    await expect(page.locator("#osheet")).toHaveCount(0);
+    await expect(page).toHaveURL(/#estructura\/diagrama\/exe$/);
+    await expect(page.locator('.odgrp[data-odk="dep"], [data-odgo="exe/dep"]').first()).toBeVisible();
+  });
+
+  test("Desde una ficha, el buscador queda encima y lleva a otra o a un lugar", async ({ page, errores }) => {
     await abrir(page, "#gobierno/gobernacion/2025/jenniffer-gonzalez-colon");
-    const b = ficha(page).locator(".sen-b"), rol = ficha(page).locator(".sen-role");
-    await expect(rol).toBeVisible();
-    const h0 = (await rol.boundingBox()).height;
-    // una ficha que apenas baja (p. ej. mientras cargan sus listas) no alcanza para recoger las funciones
-    await b.evaluate((el) => { const i = el.querySelector(".sen-in"); i.style.height = (el.clientHeight + 60) + "px"; i.style.overflow = "hidden"; el.scrollTop = 60; el.dispatchEvent(new Event("scroll")); });
-    expect(Math.abs((await rol.boundingBox()).height - h0)).toBeLessThanOrEqual(1);
+    await page.fill("#bqQ", "rivera schatz");
+    await page.locator("#bqP .bq-pp .bq-m").first().click();
+    await expect(ficha(page).filter({ visible: true })).toContainText("Presidente del Senado"); await marco(page, "sen", "gov");
+    await page.fill("#bqQ", "bayamon");
+    await page.locator("#bqP .bq-m", { hasText: /^Bayamón/ }).first().click();
+    await expect(page.locator("#ficha")).toBeHidden();
+    await expect(page.locator("#einfo")).toContainText("Bayamón");
+  });
+
+  test("Cuenta y «Volver» regresan a la ficha", async ({ page, errores }) => {
+    await abrir(page, "#estructura/entidad/just");
+    await page.locator("#acctBtn").click(); await expect(page.locator("#ficha")).toBeHidden();
+    await page.locator("#cuenta [data-uclose]").click();
+    await expect(page.locator("#osheet")).toContainText("Departamento de Justicia");
+  });
+
+  test("Con «reducir movimiento» no hay transición", async ({ page, errores }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, "#estructura/diagrama/exe/dep");
+    await page.evaluate(() => { window.__vt = 0; const f = document.startViewTransition; if (f) document.startViewTransition = function (c) { window.__vt++; return f.call(document, c); }; });
+    await page.locator('.odent[data-odid="just"] .odmain').click();
+    await expect(page.locator("#osheet")).toBeVisible(); await page.goBack(); await expect(page.locator("#osheet")).toHaveCount(0);
+    expect(await page.evaluate(() => window.__vt)).toBe(0);
   });
 });
 
@@ -1322,7 +1389,7 @@ test.describe("Logo", () => {
     test(`En todas las pantallas y sin montarse: ${nombre}`, async ({ page, errores }) => {
       await page.setViewportSize({ width: ancho, height: 800 });
       const sitios = [["#gobierno", ".masthead"], ["#estructura", ".masthead"], ["#economia", ".masthead"], ["#batey", ".bt-top"],
-        ["#cuenta", ".uhead"], ["#estructura/fuentes", ".fu-h"], ["#gobierno/senado/2025/thomas-rivera-schatz", ".sen-h"]];
+        ["#cuenta", ".uhead"], ["#estructura/fuentes", ".fu-h"], ["#gobierno/senado/2025/thomas-rivera-schatz", ".masthead"], ["#estructura/entidad/just", ".masthead"]];
       for (const [ruta, cab] of sitios) {
         await page.goto("about:blank");
         await abrir(page, ruta);
@@ -1331,7 +1398,7 @@ test.describe("Logo", () => {
         await expect(logo, ruta).toBeInViewport();
         const montados = await page.locator(cab).filter({ visible: true }).first().evaluate((h, cab) => {
           const q = [...h.querySelectorAll(".lgo, #gterm .tddb, .bq, .btn, h2:not(.sr), .bt-sub")];
-          if (cab !== ".sen-h") q.push(...document.querySelectorAll("#fuTop, #acctBtn"));
+          q.push(...document.querySelectorAll("#fuTop, #acctBtn"));
           const r = q.map((e) => e.getBoundingClientRect()).filter((x) => x.width > 1);
           return r.some((a, i) => r.some((b, j) => j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
         }, cab);
@@ -1348,7 +1415,7 @@ test.describe("Logo", () => {
 
 test.describe("Logo: lleva a Inicio", () => {
   for (const [ruta, cab] of [["#gobierno/leyes", ".masthead"], ["#estructura/diagrama/exe", ".masthead"], ["#economia", ".masthead"], ["#batey", ".bt-top"],
-    ["#cuenta", ".uhead"], ["#estructura/fuentes", ".fu-h"], ["#gobierno/senado/2025/thomas-rivera-schatz", ".sen-h"]])
+    ["#cuenta", ".uhead"], ["#estructura/fuentes", ".fu-h"], ["#gobierno/senado/2025/thomas-rivera-schatz", ".masthead"], ["#estructura/entidad/just", ".masthead"]])
     test(`Desde ${ruta}, y «atrás» regresa`, async ({ page, errores }) => {
       await abrir(page, ruta);
       const logo = page.locator(`${cab} .lgo-b`).filter({ visible: true });

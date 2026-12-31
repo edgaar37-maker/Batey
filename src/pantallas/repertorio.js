@@ -810,7 +810,7 @@
     // Fuentes es una página, no una ventana (pedido del dueño, 29 dic. 2026): va en el cuerpo de la app, con la barra de abajo.
     // Lo que estaba abierto (pestaña, ficha, hoja de una entidad) queda escondido (html.fu-on en repertorio.css) y vuelve igual al salir.
     var PY = 0;
-    function markTab() { Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (!S && b.dataset.tab === document.body.getAttribute("data-tab")) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); var k = document.getElementById("fuTop"); if (S) k.setAttribute("aria-current", "page"); else k.removeAttribute("aria-current"); }
+    function markTab() { Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (!S && b.dataset.tab === (FX.tab() || document.body.getAttribute("data-tab"))) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); var k = document.getElementById("fuTop"); if (S) k.setAttribute("aria-current", "page"); else k.removeAttribute("aria-current"); }
     function enter() { PY = window.scrollY; el.hidden = false; document.documentElement.classList.add("fu-on"); markTab(); setTimeout(where, 0); }
     function leave() { el.hidden = true; document.documentElement.classList.remove("fu-on"); markTab(); var y = PY; window.scrollTo(0, y); setTimeout(function () { if (!S) window.scrollTo(0, y); }, 0); }
     // Escoger una pestaña de abajo o la cuenta desde Fuentes: se cierra y también lo que quedó escondido debajo

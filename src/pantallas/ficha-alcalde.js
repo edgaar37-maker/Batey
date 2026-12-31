@@ -70,7 +70,8 @@
     function render() {
       if (!el || !S) return;
       var m = S.m, r = rows()[m];
-      el.innerHTML = '<header class="sen-h">' + LOGO() + '<button type="button" class="btn sm" data-afx>&larr; ' + esc(tt("senBack")) + '</button><p class="eyebrow">' + esc(tt("afEyebrow")) + '</p></header>' +
+      el.fi = { tab: "alc", term: "2025" };
+      el.innerHTML = FX.path("data-afx", "alc", r.m, "") +
         '<div class="sen-b"><div class="sen-in">' + card(m, r) +
         '<section class="sen-sec" id="afFunSec"><h3>' + esc(tt("afFunH")) + '</h3>' + funHtml(m) + '</section>' +
         (r.e ? '<section class="sen-sec" id="afElSec"><h3>' + esc(tt("afElH")) + '</h3>' + elHtml(m, r) + '</section>' : '') +
@@ -120,11 +121,9 @@
       var wasOpen = !!S;
       S = { m: m };
       if (!fromHash) { var h = hashOf(m); try { if (wasOpen) history.replaceState({ af: 1 }, "", h); else history.pushState({ af: 1 }, "", h); } catch (x) {} }
-      el.hidden = false; document.documentElement.classList.add("sen-lock");
+      el.hidden = false;
       render();
-      var sb = el.querySelector(".sen-b"); if (sb) sb.scrollTop = 0;
-      var bk = el.querySelector("[data-afx]"); if (bk) bk.focus({ preventScroll: true });
-      if (!wasOpen) FX.open(el);
+      if (!wasOpen) FX.open(el); else FX.same(el);
       return true;
     }
     function close(user) {
@@ -132,11 +131,10 @@
       if (lb) { lb.remove(); lb = null; }
       FX.close(el);
       el.hidden = true; el.innerHTML = ""; S = null;
-      if (!document.querySelector(".sen:not(.alcf):not([hidden])")) document.documentElement.classList.remove("sen-lock");
       if (!user || !/^#gobierno\/alcaldias\//.test(location.hash)) return;
       if (history.state && history.state.af) { history.back(); return; }
-      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve a Gobierno
-      try { history.replaceState(null, "", govHash()); } catch (x) {}
+      // Sin pantalla anterior en la app (enlace directo o la página se recargó): vuelve a su pestaña
+      govTab("alc");
     }
     function fromHash() {
       var mm = /^#gobierno\/alcaldias\/([^/]+)$/.exec(location.hash);

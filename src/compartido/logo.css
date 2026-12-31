@@ -11,7 +11,7 @@
 .masthead > div:has(h1) { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .bt-top { flex-direction: row !important; align-items: center; gap: 14px !important; box-sizing: border-box; min-height: 63px; padding: 12px 98px 12px 0 !important; border-bottom-color: var(--rule) !important; }
 .bt-top .lgo-n { font: 500 30px/1 var(--f-serif); letter-spacing: -.01em; color: var(--ink); }
-.fu-h .btn, .uhead .btn, .sen-h .btn { flex: none; white-space: nowrap; }
+.fu-h .btn, .uhead .btn { flex: none; white-space: nowrap; }
 .bt-bar { display: flex; align-items: center; gap: 14px; }
 /* al abrir la app directo en una de estas direcciones, el navegador baja hasta la sección: que no tape el encabezado */
 #economia, #cuenta, #batey { scroll-margin-top: 140px; }
@@ -22,7 +22,7 @@
   .masthead h1 { position: absolute; }
   .masthead > div:has(h1) { gap: 12px; }
   .bt-top { min-height: 57px; padding: 8px 90px 8px 2px !important; }
-  .fu-h .lgo, .uhead .lgo, .sen-h .lgo, .bt-bar .lgo { width: 46px; }
+  .fu-h .lgo, .uhead .lgo, .bt-bar .lgo { width: 46px; }
   .fu-h, .uhead { gap: 10px !important; }
 }
 @media (max-width: 375px) { .fu-h { gap: 8px !important; padding-right: 80px; } .fu-h > h2 { font-size: 25px; } .uhead h2 { font-size: 30px !important; } .bt-top .bt-sub { font-size: 15.5px; } }

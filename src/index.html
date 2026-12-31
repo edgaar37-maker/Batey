@@ -1,14 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.getItem("pr-tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:var(--card);color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* zoomable org canvas */
 /* double-click: box expanded to full size */
-.oxp { position: absolute; inset: 10px; z-index: 9; display: flex; flex-direction: column; background: var(--paper); border: 2px solid #000; border-radius: 12px; overflow: hidden; transform-origin: 0 0; cursor: auto; user-select: text; -webkit-user-select: text; touch-action: auto; box-shadow: 0 18px 50px rgba(var(--ink-rgb),.28); }
-.oxp.anim { transition: transform .38s cubic-bezier(.2,.8,.2,1), border-radius .38s; }
-.oxp .oxin { display: flex; flex-direction: column; min-height: 0; flex: 1; transition: opacity .2s .18s; }
-.oxp.pre .oxin { opacity: 0; transition: none; }
-.oxh { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid #000; }
-.oxp.c-leg .oxh { background: #E1AEAA; } .oxp.c-gob .oxh { background: #B7DDE8; } .oxp.c-jud .oxh { background: #D9B3FF; } .oxp.c-dep .oxh { background: #D8D8D8; } .oxp.c-agy .oxh { background: #FFFFCC; } .oxp.c-corp .oxh { background: #FBD7BB; }
-.oxh .crumb { font-size: 12.5px; color: var(--ink2); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-.oxh .crumb button { border: 0; background: none; padding: 0; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
-.oxh .oxa { display: flex; gap: 6px; }
 .oxb { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px 34px; padding: 18px 22px 26px; align-items: start; }
 .oxc { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 @media (max-width: 760px) { .oxb { grid-template-columns: minmax(0, 1fr); padding: 14px; } }
@@ -30,7 +21,6 @@
 .oxbig small { font-size: 12px; color: var(--ink2); }
 .oxbig div { position: relative; } .oxbig div:has(> b .srci) > span { padding-right: 22px; }
 .oxbig b .srci { position: absolute; top: 9px; right: 9px; margin: 0; }
-@media (prefers-reduced-motion: reduce) { .oxp.anim, .oxp .oxin { transition: none; animation: none; } }
 </style></head><body>
 <title>Borinquen</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -68,8 +58,8 @@
   --c-9FB3CC: #2C5661; --c-A9B6C9: #2C5661; --c-BCA7DA: #5F4C80; --c-C9A227: #7A6530; --c-D9C58B: #7A6530; --c-E3DFD5: #3A3F48; --c-E3F2E8: #1C2E23; --c-E4EBF4: #17292F; --c-E8F1EA: #1C2E23; --c-EDF1F7: #17292F; --c-EFEDE8: #262A31; --c-F1EAFA: #2A2338; --c-F3ECFF: #2A2338; --c-F3F0E6: #262A31; --c-F3F6FB: #17292F; --c-F6F3EA: #262A31; --c-FBE6E4: #3A2020; --c-FBEAEA: #3A2020; --c-FBF1D8: #33291A; --c-FBF3DC: #33291A; --c-FBF3DE: #33291A; --c-FBFAF4: #262A31; --c-FFF6D9: #33291A; --t-1D6B3A: #8FD3A6; --t-1E3556: #86C9D6; --t-1F4D2B: #8FD3A6; --t-1F6B3A: #8FD3A6; --t-222: var(--ink); --t-2D6A3E: #8FD3A6; --t-2E7D4F: #8FD3A6; --t-3C4350: #C5C8CE; --t-5C3F86: #C3ADE6; --t-6B2B26: #F0A39B; --t-7A1414: #F0A39B; --t-7A1F1F: #F0A39B; --t-7A5A12: #D9B36C; --t-7A5A1F: #D9B36C; --t-8A5A12: #D9B36C; --t-9A2A1F: #F0A39B; --t-B3261E: #F0A39B; --c-D9D2BF: #3A3F48; --c-E9E5DA: #262A31; --c-FAF8F1: #262A31;
 } }
 /* los mapas y las fichas de color pastel conservan los trazos y textos del modo claro */
-.pmap, .emap, .hxmap, .elegend i, .ekey i.dt, .olg2 .olgh, .odent[class*="c-"], .odgrp[class*="c-"], .odbr[class*="c-"], .odph, .olr[class*="c-"] > .olrow, .olr[class*="c-"] > .olkids, .ob[class*="c-"], .oxp[class*="c-"] .oxh, .corphd, .cfs, .cfc { --bg: #EFF5F4; --paper: #FBFDFC; --card: #fff; --ink: #12262B; --ink2: #3A4F54; --muted: #54686C; --ink-rgb: 18,38,43; --paper-rgb: 251,253,252; --solid: #12262B; --solid-fg: #CFE8DF; --c-9FB3CC: initial; --c-A9B6C9: initial; --c-BCA7DA: initial; --c-C9A227: initial; --c-D9C58B: initial; --c-D9D2BF: initial; --c-E3DFD5: initial; --c-E3F2E8: initial; --c-E4EBF4: initial; --c-E8F1EA: initial; --c-E9E5DA: initial; --c-EDF1F7: initial; --c-EFEDE8: initial; --c-F1EAFA: initial; --c-F3ECFF: initial; --c-F3F0E6: initial; --c-F3F6FB: initial; --c-F6F3EA: initial; --c-FAF8F1: initial; --c-FBE6E4: initial; --c-FBEAEA: initial; --c-FBF1D8: initial; --c-FBF3DC: initial; --c-FBF3DE: initial; --c-FBFAF4: initial; --c-FFF6D9: initial; --t-1D6B3A: initial; --t-1E3556: initial; --t-1F4D2B: initial; --t-1F6B3A: initial; --t-2D6A3E: initial; --t-2E7D4F: initial; --t-3C4350: initial; --t-5C3F86: initial; --t-6B2B26: initial; --t-7A1414: initial; --t-7A1F1F: initial; --t-7A5A12: initial; --t-7A5A1F: initial; --t-8A5A12: initial; --t-9A2A1F: initial; --t-B3261E: initial; }
-:where(.odent[class*="c-"], .odgrp[class*="c-"], .odbr[class*="c-"], .odph, .pmap, .emap, .hxmap, .elegend i, .ekey i.dt, .olg2 .olgh, .olr[class*="c-"] > .olrow, .olr[class*="c-"] > .olkids, .ob[class*="c-"], .oxp[class*="c-"] .oxh, .corphd, .cfs, .cfc) { color: var(--ink); }
+.pmap, .emap, .hxmap, .elegend i, .ekey i.dt, .olg2 .olgh, .odent[class*="c-"], .odgrp[class*="c-"], .odbr[class*="c-"], .odph, .olr[class*="c-"] > .olrow, .olr[class*="c-"] > .olkids, .ob[class*="c-"], .corphd, .cfs, .cfc { --bg: #EFF5F4; --paper: #FBFDFC; --card: #fff; --ink: #12262B; --ink2: #3A4F54; --muted: #54686C; --ink-rgb: 18,38,43; --paper-rgb: 251,253,252; --solid: #12262B; --solid-fg: #CFE8DF; --c-9FB3CC: initial; --c-A9B6C9: initial; --c-BCA7DA: initial; --c-C9A227: initial; --c-D9C58B: initial; --c-D9D2BF: initial; --c-E3DFD5: initial; --c-E3F2E8: initial; --c-E4EBF4: initial; --c-E8F1EA: initial; --c-E9E5DA: initial; --c-EDF1F7: initial; --c-EFEDE8: initial; --c-F1EAFA: initial; --c-F3ECFF: initial; --c-F3F0E6: initial; --c-F3F6FB: initial; --c-F6F3EA: initial; --c-FAF8F1: initial; --c-FBE6E4: initial; --c-FBEAEA: initial; --c-FBF1D8: initial; --c-FBF3DC: initial; --c-FBF3DE: initial; --c-FBFAF4: initial; --c-FFF6D9: initial; --t-1D6B3A: initial; --t-1E3556: initial; --t-1F4D2B: initial; --t-1F6B3A: initial; --t-2D6A3E: initial; --t-2E7D4F: initial; --t-3C4350: initial; --t-5C3F86: initial; --t-6B2B26: initial; --t-7A1414: initial; --t-7A1F1F: initial; --t-7A5A12: initial; --t-7A5A1F: initial; --t-8A5A12: initial; --t-9A2A1F: initial; --t-B3261E: initial; }
+:where(.odent[class*="c-"], .odgrp[class*="c-"], .odbr[class*="c-"], .odph, .pmap, .emap, .hxmap, .elegend i, .ekey i.dt, .olg2 .olgh, .olr[class*="c-"] > .olrow, .olr[class*="c-"] > .olkids, .ob[class*="c-"], .corphd, .cfs, .cfc) { color: var(--ink); }
 /* colores fijos en SVG generados por el script siguen el tema */
 :where([fill="#12262B"]) { fill: var(--ink); } :where([stroke="#12262B"]) { stroke: var(--ink); } :where([fill="#FBFDFC"]) { fill: var(--paper); } :where([stroke="#FBFDFC"]) { stroke: var(--paper); }
 :where([fill="#3A4F54"]) { fill: var(--ink2); } :where([stroke="#3A4F54"]) { stroke: var(--ink2); } :where([fill="#54686C"]) { fill: var(--muted); } :where([stroke="#54686C"]) { stroke: var(--muted); }
@@ -685,10 +675,11 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   var GTH = { res: "", eje: "ejecutivo", sen: "senado", cam: "camara", alc: "municipios", ley: "leyes" };
   function govHash() { if (ELEC.muni) return MUN.hash(); var h = GTH[ELEC.gtab || "res"]; return "#gobierno" + (h ? "/" + h : "") + (ELEC.gtab === "eje" && ELEC.esub === "rc" ? "/comisionado" : ELEC.gtab === "ley" && ELEC.lsub === "tram" ? "/tramite" : ""); }
   function gtFromHash() { var m = /^#gobierno\/([a-z]+)(\/comisionado|\/tramite)?$/.exec(location.hash); if (m && m[1] === "ejecutivo") ELEC.esub = m[2] ? "rc" : "gob"; if (m && m[1] === "leyes") ELEC.lsub = m[2] === "/tramite" ? "tram" : ""; if (!m) return location.hash === "#gobierno" ? "res" : null; var k = m[1] === "alcaldias" ? "alc" : Object.keys(GTH).filter(function (x) { return GTH[x] === m[1]; })[0]; return k || null; }
-  function govTabs() {
+  function govTabs(sel) {
+    sel = sel || ELEC.gtab;
     var home = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg>';
-    return '<nav class="gtabs" role="tablist" aria-label="' + esc(tt("gt_aria")) + '"><button type="button" role="tab" class="gt-home" data-gtab="res" aria-selected="' + (ELEC.gtab === "res") + '" aria-label="' + esc(tt("gt_res")) + '" title="' + esc(tt("gt_res")) + '">' + home + '</button><i class="gt-sep" aria-hidden="true"></i>' +
-      ["eje", "sen", "cam", "alc", "ley"].map(function (k) { return '<button type="button" role="tab" data-gtab="' + k + '" aria-selected="' + (ELEC.gtab === k) + '">' + esc(tt("gt_" + k)) + '</button>'; }).join("") + '</nav>';
+    return '<nav class="gtabs" role="tablist" aria-label="' + esc(tt("gt_aria")) + '"><button type="button" role="tab" class="gt-home" data-gtab="res" aria-selected="' + (sel === "res") + '" aria-label="' + esc(tt("gt_res")) + '" title="' + esc(tt("gt_res")) + '">' + home + '</button><i class="gt-sep" aria-hidden="true"></i>' +
+      ["eje", "sen", "cam", "alc", "ley"].map(function (k) { return '<button type="button" role="tab" data-gtab="' + k + '" aria-selected="' + (sel === k) + '">' + esc(tt("gt_" + k)) + '</button>'; }).join("") + '</nav>';
   }
   // Pestañas Senado y Cámara: la ficha completa del cuerpo (hemiciclo, mapa, calendario, votaciones e integrantes) dentro de la pestaña
   function govInline() { var box = document.getElementById("gtfull"); if (!box || HX || box.firstChild) return; var k = box.dataset.hxk; if (k) openHx(k, null, { inline: box }); }
@@ -1006,17 +997,18 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   var TABS = { gov: "#gobierno", eco: "#estructura", econ: "#economia", batey: "#batey", user: "#cuenta" };
   function setTab(t, push) {
     if (!TABS[t]) t = "gov";
+    if (push !== false) FX.quit(); // ir a otra pestaña sale de la ficha que esté abierta
     if (t !== "batey" && document.body.getAttribute("data-tab") === "batey") TALK.refresh(); // quizá se comentó algo
     document.body.setAttribute("data-tab", t);
     if (t === "econ") ECON.show();
-    Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === (FX.tab() || t)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     if (push !== false) { try { history.replaceState(null, "", t === "gov" ? govHash() : t === "econ" ? ECON.hash() : TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
   }
   // El logo lleva a Inicio (Gobierno, Resumen) desde cualquier pantalla. Suma un paso al historial: «atrás» vuelve a donde se estaba
   function goHome() {
     if (location.hash !== "#gobierno") { try { history.pushState(null, "", "#gobierno"); } catch (x) {} }
-    closeSheet(true); if (HX && !HX.inline) closeHx(true);
-    SEN.fromHash(); GOVF.fromHash(); RCF.fromHash(); ALCF.fromHash(); JFIC.fromHash();
+    FX.still(function () { closeSheet(true); SEN.fromHash(); GOVF.fromHash(); RCF.fromHash(); ALCF.fromHash(); JFIC.fromHash(); });
+    if (HX && !HX.inline) closeHx(true);
     setTab("gov", false); if (ELEC.gtab && ELEC.gtab !== "res") govTab("res", true);
     window.scrollTo(0, 0);
   }
@@ -1032,7 +1024,7 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
   window.addEventListener("hashchange", function () { var g = gtFromHash(); if (g && !ELEC.muni && g !== ELEC.gtab && document.getElementById("elec").firstChild) govTab(g, true); else if (g === "ley") TRAM.sync(); });
   window.addEventListener("hashchange", function () { var k = Object.keys(TABS).filter(function (x) { return TABS[x] === location.hash; })[0] || (/^#batey\//.test(location.hash) ? "batey" : /^#gobierno\//.test(location.hash) ? "gov" : /^#estructura\//.test(location.hash) ? "eco" : /^#economia\//.test(location.hash) ? "econ" : null); if (k === "econ") ECON.fromHash(); if (k) setTab(k, false); });
   // Espera a Supabase (máx. 5 s); si no responde, se usa data/data.js.
-  (window.BATEY_READY || Promise.resolve()).then(init, init).then(function () { SEN.fromHash() || GOVF.fromHash() || RCF.fromHash() || ALCF.fromHash() || MUN.fromHash() || JFIC.fromHash() || FUE.fromHash(); });
+  (window.BATEY_READY || Promise.resolve()).then(init, init).then(function () { SEN.fromHash() || GOVF.fromHash() || RCF.fromHash() || ALCF.fromHash() || MUN.fromHash() || JFIC.fromHash() || orgFromHash() || FUE.fromHash(); });
 })();
 </script>
 

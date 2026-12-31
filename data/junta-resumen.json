@@ -1,28 +1,28 @@
 {
- "consultado": "2026-12-30",
+ "consultado": "2026-12-31",
  "totales": {
-  "biblioteca": 10003,
-  "presupuesto": 4800,
-  "contratos": 3270,
+  "biblioteca": 10009,
+  "presupuesto": 4811,
+  "contratos": 3276,
   "leyes": 8
  },
  "presupuesto": {
   "af": "2027",
-  "total": 138,
+  "total": 149,
   "estados": {
-   "observaciones": 52,
-   "aprobado": 59,
+   "aprobado": 67,
+   "observaciones": 54,
+   "parte": 13,
    "denegado": 4,
-   "retirado": 11,
-   "parte": 12
+   "retirado": 11
   }
  },
  "contratos": {
   "anio": "2026",
-  "total": 687,
+  "total": 693,
   "estados": {
-   "observaciones": 586,
-   "condiciones": 87,
+   "observaciones": 591,
+   "condiciones": 88,
    "otros": 13,
    "aprobado": 1
   }
@@ -54,72 +54,72 @@
  "recientes": {
   "es": [
    {
-    "fecha": "2026-12-29",
-    "es": "JSAF - Carta - OGP - Varias redistribuciones 12-24-2026",
-    "en": "FOMB - Letter - OMB - Various reapportionments 12-24-2026",
+    "fecha": "2026-12-31",
+    "es": "JSAF - Carta - Certificación de cumplimiento de los presupuestos de las instrumentalidades para el AF27",
+    "en": "FOMB - Letter - Compliance Certification Budget FY2027 Instrumentalities",
     "tipo_es": "Cartas",
     "tipo_en": "Letters",
-    "u": "https://drive.google.com/file/d/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt/view?usp=sharing",
-    "ruta": "jsf/biblioteca/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt.pdf",
-    "archivo": "FOMB - Letter - OMB - Various reapportionments 12-24-2026 - December 29, 2026.pdf",
-    "bytes": 596904
+    "u": "https://drive.google.com/file/d/1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh.pdf",
+    "archivo": "FOMB - Letter - Compliance Certification Budget FY2027 Instrumentalities - December 31, 2026.pdf",
+    "bytes": 1351197
    },
    {
-    "fecha": "2026-12-26",
-    "es": "JSAF - Carta - P3A - Financiamiento para la transición de la fase final",
-    "en": "FOMB - Letter - P3A - Back-End Transition Funding",
+    "fecha": "2026-12-31",
+    "es": "JSAF - Carta - OGP - Varias redistribuciones 12-29-2026",
+    "en": "FOMB - Letter - OMB - Various reapportionments 12-29-2026",
     "tipo_es": "Cartas",
     "tipo_en": "Letters",
-    "u": "https://drive.google.com/file/d/18J34PClejEUmI0x8WvhFheuvLYkpn3K9/view?usp=sharing",
-    "ruta": "jsf/biblioteca/18J34PClejEUmI0x8WvhFheuvLYkpn3K9.pdf",
-    "archivo": "FOMB - Letter - P3A - Back-End Transition Funding - December 26, 2026.pdf",
-    "bytes": 479106
+    "u": "https://drive.google.com/file/d/1fyR1zw0oAAKqMwX7w_J48cACAmYpgDYU/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1fyR1zw0oAAKqMwX7w_J48cACAmYpgDYU.pdf",
+    "archivo": "FOMB - Letter - OMB - Various reapportionments 12-29-2026 - December 31, 2026.pdf",
+    "bytes": 731754
    },
    {
-    "fecha": "2026-12-23",
-    "es": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-059",
-    "en": null,
+    "fecha": "2026-12-31",
+    "es": "JSAF - Carta - NEPR - Tarifas y costos de combustible",
+    "en": "FOMB - Letter - PREB - Rates Fuel Costs",
     "tipo_es": "Cartas",
-    "tipo_en": null,
-    "u": "https://drive.google.com/file/d/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3/view?usp=sharing",
-    "ruta": "jsf/biblioteca/1sAWQZNUenJjf6goVrjCiPNi5bUPC6vT3.pdf",
-    "archivo": "JSAF - Carta - Gobernadora - Orden Ejecutiva 2026-059 - 23 de diciembre de 2026.pdf",
-    "bytes": 401441
+    "tipo_en": "Letters",
+    "u": "https://drive.google.com/file/d/1LUXWZxT0XpG0hL1Wf_f39_n_H1Y-QOV2/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1LUXWZxT0XpG0hL1Wf_f39_n_H1Y-QOV2.pdf",
+    "archivo": "FOMB - Letter - PREB - Rates Fuel Costs - December 31, 2026.pdf",
+    "bytes": 395193
    }
   ],
   "en": [
    {
-    "fecha": "2026-12-29",
-    "es": "JSAF - Carta - OGP - Varias redistribuciones 12-24-2026",
-    "en": "FOMB - Letter - OMB - Various reapportionments 12-24-2026",
+    "fecha": "2026-12-31",
+    "es": "JSAF - Carta - Certificación de cumplimiento de los presupuestos de las instrumentalidades para el AF27",
+    "en": "FOMB - Letter - Compliance Certification Budget FY2027 Instrumentalities",
     "tipo_es": "Cartas",
     "tipo_en": "Letters",
-    "u": "https://drive.google.com/file/d/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt/view?usp=sharing",
-    "ruta": "jsf/biblioteca/1RRu2W95E2KgainTDGXyt3h1Zn2eWwDFt.pdf",
-    "archivo": "FOMB - Letter - OMB - Various reapportionments 12-24-2026 - December 29, 2026.pdf",
-    "bytes": 596904
+    "u": "https://drive.google.com/file/d/1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh.pdf",
+    "archivo": "FOMB - Letter - Compliance Certification Budget FY2027 Instrumentalities - December 31, 2026.pdf",
+    "bytes": 1351197
    },
    {
-    "fecha": "2026-12-26",
-    "es": "JSAF - Carta - P3A - Financiamiento para la transición de la fase final",
-    "en": "FOMB - Letter - P3A - Back-End Transition Funding",
+    "fecha": "2026-12-31",
+    "es": "JSAF - Carta - OGP - Varias redistribuciones 12-29-2026",
+    "en": "FOMB - Letter - OMB - Various reapportionments 12-29-2026",
     "tipo_es": "Cartas",
     "tipo_en": "Letters",
-    "u": "https://drive.google.com/file/d/18J34PClejEUmI0x8WvhFheuvLYkpn3K9/view?usp=sharing",
-    "ruta": "jsf/biblioteca/18J34PClejEUmI0x8WvhFheuvLYkpn3K9.pdf",
-    "archivo": "FOMB - Letter - P3A - Back-End Transition Funding - December 26, 2026.pdf",
-    "bytes": 479106
+    "u": "https://drive.google.com/file/d/1fyR1zw0oAAKqMwX7w_J48cACAmYpgDYU/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1fyR1zw0oAAKqMwX7w_J48cACAmYpgDYU.pdf",
+    "archivo": "FOMB - Letter - OMB - Various reapportionments 12-29-2026 - December 31, 2026.pdf",
+    "bytes": 731754
    },
    {
-    "fecha": "2026-12-23",
-    "es": "JSAF - Carta - OATRH & OGP - Procedimiento para las revisiones y modificaciones del Plan Uniforme de Clasificación y Remuneración de la Gobierno Central",
-    "en": "FOMB - Letter - OATRH & OMB - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026",
+    "fecha": "2026-12-31",
+    "es": "JSAF - Carta - NEPR - Tarifas y costos de combustible",
+    "en": "FOMB - Letter - PREB - Rates Fuel Costs",
     "tipo_es": "Cartas",
     "tipo_en": "Letters",
-    "u": "https://drive.google.com/file/d/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z/view?usp=sharing",
-    "ruta": "jsf/biblioteca/1ot7XCzrwoBWhSPLcJ-d-In2NffabSc1z.pdf",
-    "archivo": "FOMB - Letter - OATRH & OGP - Procedure for Revisions and Amendments to Central Government URP - December 23, 2026.pdf",
-    "bytes": 363493
+    "u": "https://drive.google.com/file/d/1LUXWZxT0XpG0hL1Wf_f39_n_H1Y-QOV2/view?usp=sharing",
+    "ruta": "jsf/biblioteca/1LUXWZxT0XpG0hL1Wf_f39_n_H1Y-QOV2.pdf",
+    "archivo": "FOMB - Letter - PREB - Rates Fuel Costs - December 31, 2026.pdf",
+    "bytes": 395193
    }
   ]
  }

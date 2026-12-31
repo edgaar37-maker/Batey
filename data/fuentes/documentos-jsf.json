@@ -1,6 +1,6 @@
 {
  "fuente": "Junta de Supervisión y Administración Financiera para Puerto Rico, biblioteca de documentos",
- "consultado": "2026-12-30T17:50:07Z",
+ "consultado": "2026-12-31T18:07:49Z",
  "nota": "Copia exacta de cada archivo de la biblioteca de la Junta (Google Drive o docs.oversightboard.pr.gov), con su huella SHA-256. «fuente» es el enlace que publica la Junta; «url», la descarga directa. «sin_copia»: enlaces que no dieron un archivo (se enlaza el original).",
  "sin_copia": [
   "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/2022-33462_3185.docx",
@@ -109829,6 +109829,72 @@
    "bytes": 596904
   },
   {
+   "lista": "biblioteca",
+   "registro": "1cgiCYXWuw3PvZWtPIZUHNnkGfYi4s40b",
+   "fecha": "2026-12-30",
+   "fuente": "https://drive.google.com/file/d/1cgiCYXWuw3PvZWtPIZUHNnkGfYi4s40b/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1cgiCYXWuw3PvZWtPIZUHNnkGfYi4s40b&export=download&confirm=t",
+   "archivo": "FOMB - Letter - PREPA - FY27 Budget Amendment Submittal - December 30, 2026.pdf",
+   "ruta": "jsf/biblioteca/1cgiCYXWuw3PvZWtPIZUHNnkGfYi4s40b.pdf",
+   "sha256": "c779f41a0cfb72a05e0c6b68a7462deac29feedd2d1289dca8a6cd2f80ecef99",
+   "bytes": 363608
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1lwR-1ckTPk1WcZt-bKMUlfcVVHvXqQPd",
+   "fecha": "2026-12-30",
+   "fuente": "https://drive.google.com/file/d/1lwR-1ckTPk1WcZt-bKMUlfcVVHvXqQPd/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1lwR-1ckTPk1WcZt-bKMUlfcVVHvXqQPd&export=download&confirm=t",
+   "archivo": "FOMB - Letter - CRIM- Unassigned Fund Balance Request - Central Office Bathroom Improvements Amendment (ADA) - December 30, 2026.pdf",
+   "ruta": "jsf/biblioteca/1lwR-1ckTPk1WcZt-bKMUlfcVVHvXqQPd.pdf",
+   "sha256": "6c77102764579535bd7c45b0afec912810a4dee525faf5b0a51fc5869f46825a",
+   "bytes": 338400
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1swWjZXX02LOwEw3WbHLWs5XTTcOCx5wZ",
+   "fecha": "2026-12-30",
+   "fuente": "https://drive.google.com/file/d/1swWjZXX02LOwEw3WbHLWs5XTTcOCx5wZ/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1swWjZXX02LOwEw3WbHLWs5XTTcOCx5wZ&export=download&confirm=t",
+   "archivo": "JSAF - Carta - CRIM- Solicitud fondo especial de EconomiÌas de AnÌos Anteriores - Enmienda remodelacioÌn de banÌos en el edificio central.pdf",
+   "ruta": "jsf/biblioteca/1swWjZXX02LOwEw3WbHLWs5XTTcOCx5wZ.pdf",
+   "sha256": "2fab276a8790f4ee3843739601abb8f58ac8417caff80f7b379abc5159e870da",
+   "bytes": 342596
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1LUXWZxT0XpG0hL1Wf_f39_n_H1Y-QOV2",
+   "fecha": "2026-12-31",
+   "fuente": "https://drive.google.com/file/d/1LUXWZxT0XpG0hL1Wf_f39_n_H1Y-QOV2/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1LUXWZxT0XpG0hL1Wf_f39_n_H1Y-QOV2&export=download&confirm=t",
+   "archivo": "FOMB - Letter - PREB - Rates Fuel Costs - December 31, 2026.pdf",
+   "ruta": "jsf/biblioteca/1LUXWZxT0XpG0hL1Wf_f39_n_H1Y-QOV2.pdf",
+   "sha256": "157ad400738592ce85de6c80939f205cadfd153793be21ae18fd12aa7ecfac04",
+   "bytes": 395193
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1fyR1zw0oAAKqMwX7w_J48cACAmYpgDYU",
+   "fecha": "2026-12-31",
+   "fuente": "https://drive.google.com/file/d/1fyR1zw0oAAKqMwX7w_J48cACAmYpgDYU/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1fyR1zw0oAAKqMwX7w_J48cACAmYpgDYU&export=download&confirm=t",
+   "archivo": "FOMB - Letter - OMB - Various reapportionments 12-29-2026 - December 31, 2026.pdf",
+   "ruta": "jsf/biblioteca/1fyR1zw0oAAKqMwX7w_J48cACAmYpgDYU.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "biblioteca",
+   "registro": "1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh",
+   "fecha": "2026-12-31",
+   "fuente": "https://drive.google.com/file/d/1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh/view?usp=sharing",
+   "url": "https://drive.usercontent.google.com/download?id=1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh&export=download&confirm=t",
+   "archivo": "FOMB - Letter - Compliance Certification Budget FY2027 Instrumentalities - December 31, 2026.pdf",
+   "ruta": "jsf/biblioteca/1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh.pdf",
+   "sha256": "0c543d58dc9237645ac9d8fa508199a70b2bdcf4786c9e95807e7fb1e11b52c0",
+   "bytes": 1351197
+  },
+  {
    "lista": "contratos",
    "registro": "fb72f0325a190d01",
    "fecha": "2017-11-23",
@@ -144521,6 +144587,61 @@
    "ruta": "jsf/contratos/8107_prasaanddnerandcaribbeancomposting-inc.-december2026-.pdf",
    "sha256": "87845a818000945a88bae502f2b5a5d66ff5537728be1005b1f1dfee0ef66054",
    "bytes": 293795
+  },
+  {
+   "lista": "contratos",
+   "registro": "55ad51cb4c03aebd",
+   "fecha": "2026-12-30",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8114_GeneraPR,LLCandSargent&LundyPuertoRico,LLC(RFP187525)(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8114_GeneraPR,LLCandSargent&LundyPuertoRico,LLC(RFP187525)(December2026).pdf",
+   "archivo": "8114_generapr-llcandsargent-lundypuertorico-llc-rfp187525-december2026-.pdf",
+   "ruta": "jsf/contratos/8114_generapr-llcandsargent-lundypuertorico-llc-rfp187525-december2026-.pdf",
+   "sha256": "6e204659c9c92bfd574636f6fe5ea60d3bc320cdc234904abd081b270a6e22e8",
+   "bytes": 282702
+  },
+  {
+   "lista": "contratos",
+   "registro": "f1ab1aba5acee41f",
+   "fecha": "2026-12-30",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8115_SIFCandHatoReyUno,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8115_SIFCandHatoReyUno,LLC(December2026).pdf",
+   "archivo": "8115_sifcandhatoreyuno-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8115_sifcandhatoreyuno-llc-december2026-.pdf",
+   "sha256": "59194eecd311f2b4eef2a37c801d2a5439154439b686ed867ebfce6625c3027b",
+   "bytes": 355296
+  },
+  {
+   "lista": "contratos",
+   "registro": "057d53f97cae73d3",
+   "fecha": "2026-12-30",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8117_PRLAandPlazaLaMarinaLLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8117_PRLAandPlazaLaMarinaLLC(December2026).pdf",
+   "archivo": "8117_prlaandplazalamarinallc-december2026-.pdf",
+   "ruta": "jsf/contratos/8117_prlaandplazalamarinallc-december2026-.pdf",
+   "sha256": "6e89193b04c3bdbffec4623205edcc44bf2ee4d49d236e8eb9be884c4142357b",
+   "bytes": 306174
+  },
+  {
+   "lista": "contratos",
+   "registro": "d2d70b131632d4d4",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8118_PRDOHandFRCG-MIT,LLC(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8118_PRDOHandFRCG-MIT,LLC(December2026).pdf",
+   "archivo": "8118_prdohandfrcg-mit-llc-december2026-.pdf",
+   "ruta": "jsf/contratos/8118_prdohandfrcg-mit-llc-december2026-.pdf",
+   "sha256": "93b5afc2fad2eecc37870da726eb73b2777b329b1ada51eac1adfe6519b530b9",
+   "bytes": 318971
+  },
+  {
+   "lista": "contratos",
+   "registro": "dd8bedb5deb9d73a",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8120_PRASAandCortesIndustrialOrganization,Inc.(December2026).pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8120_PRASAandCortesIndustrialOrganization,Inc.(December2026).pdf",
+   "archivo": "8120_prasaandcortesindustrialorganization-inc.-december2026-.pdf",
+   "ruta": "jsf/contratos/8120_prasaandcortesindustrialorganization-inc.-december2026-.pdf",
+   "sha256": "096bc17e44e514357f04ad96609382863bfc88293f9fcebc7283e5553211e60c",
+   "bytes": 286949
   },
   {
    "lista": "leyes",
@@ -240188,6 +240309,248 @@
    "ruta": "jsf/presupuesto/pp-2027-42608_13475.pdf",
    "sha256": "7014e364da334b9eb2baebb70e7a80f2357380baa9368913263d875dec8ec684",
    "bytes": 269197
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "cb391731c767e1cb",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Compliance+Certification+Budget+FY2027+Instrumentalities+-+December+31,+2026_13549.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Compliance+Certification+Budget+FY2027+Instrumentalities+-+December+31,+2026_13549.pdf",
+   "archivo": "fomb---compliance-certification-budget-fy2027-instrumentalities---december-31-2026_13549.pdf",
+   "ruta": "jsf/presupuesto/fomb---compliance-certification-budget-fy2027-instrumentalities---december-31-2026_13549.pdf",
+   "sha256": "0c543d58dc9237645ac9d8fa508199a70b2bdcf4786c9e95807e7fb1e11b52c0",
+   "bytes": 1351197
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "64af91971dcc1d8a",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Compliance+Certification+Budget+FY2027+Instrumentalities+-+December+31,+2026_13553.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Compliance+Certification+Budget+FY2027+Instrumentalities+-+December+31,+2026_13553.pdf",
+   "archivo": "fomb---compliance-certification-budget-fy2027-instrumentalities---december-31-2026_13553.pdf",
+   "ruta": "jsf/presupuesto/fomb---compliance-certification-budget-fy2027-instrumentalities---december-31-2026_13553.pdf",
+   "sha256": "0c543d58dc9237645ac9d8fa508199a70b2bdcf4786c9e95807e7fb1e11b52c0",
+   "bytes": 1351197
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "ba862e5729a806f0",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13539.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13539.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13539.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13539.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "2dd0e2db5c606dd1",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13540.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13540.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13540.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13540.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "2027c5b8467cd022",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13541.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13541.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13541.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13541.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "5fef6d4a64fb01c7",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13542.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13542.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13542.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13542.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "72b7f0f5e94b68f0",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13543.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13543.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13543.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13543.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "e3310b6d17f7400b",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13544.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13544.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13544.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13544.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "afc7f0d69cfc4208",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13545.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13545.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13545.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13545.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "6448d3ad42f75793",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13546.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13546.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13546.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13546.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "48eedf3192a73e21",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13551.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/FOMB+-+Letter+-+OMB+-+Various+reapportionments+12-29-2026+-+December+31,+2026_13551.pdf",
+   "archivo": "fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13551.pdf",
+   "ruta": "jsf/presupuesto/fomb---letter---omb---various-reapportionments-12-29-2026---december-31-2026_13551.pdf",
+   "sha256": "844a13c6095c97eb5782f7e979aa17f7f03b9bfde6ca3bf9f6d1165254a58902",
+   "bytes": 731754
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "48eedf3192a73e21",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-20609_13450.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-20609_13450.pdf",
+   "archivo": "pp-2027-20609_13450.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-20609_13450.pdf",
+   "sha256": "35fb5d2b341974616cc9440524f89a72e15d311fa0108b33928b30a72b7a399e",
+   "bytes": 312107
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "64af91971dcc1d8a",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-22596_13463.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-22596_13463.pdf",
+   "archivo": "pp-2027-22596_13463.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-22596_13463.pdf",
+   "sha256": "1d764c245c5c443e65071e0e0595e0c1176fb872981b1ae8650f0e245d916be3",
+   "bytes": 287597
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "ba862e5729a806f0",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-23115_13452.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-23115_13452.pdf",
+   "archivo": "pp-2027-23115_13452.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-23115_13452.pdf",
+   "sha256": "bd70618279ed6a4cabe99d1a102b03e3ae39b91ceb369979fd757d8db4a9202e",
+   "bytes": 277408
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "6448d3ad42f75793",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-23899_13464.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-23899_13464.pdf",
+   "archivo": "pp-2027-23899_13464.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-23899_13464.pdf",
+   "sha256": "8be8a64690cc759bd047350ef4502dbe0e4c24eba78bf69d6885c816eed3eacf",
+   "bytes": 264895
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "cb391731c767e1cb",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-25174_13465.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-25174_13465.pdf",
+   "archivo": "pp-2027-25174_13465.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-25174_13465.pdf",
+   "sha256": "f51c9447eb9a4e2fab5c024978382f4276a6ae942e2b9a0bc1de130e3dbf3b6c",
+   "bytes": 288476
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "2027c5b8467cd022",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-25935_13435.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-25935_13435.pdf",
+   "archivo": "pp-2027-25935_13435.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-25935_13435.pdf",
+   "sha256": "ea6c13943e5fcb0dd8c5e320d404c5931f26c059477b6a4e41c8d5a3a20a5f26",
+   "bytes": 289269
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "afc7f0d69cfc4208",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-32365_13468.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-32365_13468.pdf",
+   "archivo": "pp-2027-32365_13468.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-32365_13468.pdf",
+   "sha256": "932349a21cbf5aa9483ef782b02c5d364bb0f38734d45f4546726472cba79fc6",
+   "bytes": 298663
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "2dd0e2db5c606dd1",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-37878_13451.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-37878_13451.pdf",
+   "archivo": "pp-2027-37878_13451.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-37878_13451.pdf",
+   "sha256": "34c9bcde7b59eee8baa830b2ed5ac5b4ad2154cfa09a039102c76fa569d4e1e5",
+   "bytes": 267149
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "e3310b6d17f7400b",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-40115_13469.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-40115_13469.pdf",
+   "archivo": "pp-2027-40115_13469.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-40115_13469.pdf",
+   "sha256": "b5967416c76139d4f38a8cdf15055baec4e898a43ffdb9e58f7c7f0609d8a167",
+   "bytes": 289752
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "5fef6d4a64fb01c7",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-40696_13459.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-40696_13459.pdf",
+   "archivo": "pp-2027-40696_13459.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-40696_13459.pdf",
+   "sha256": "f5fba26fba59216e911dacd090a20243ebc9f66e96e880b4536e486f9dca55b1",
+   "bytes": 293449
+  },
+  {
+   "lista": "presupuesto",
+   "registro": "72b7f0f5e94b68f0",
+   "fecha": "2026-12-31",
+   "fuente": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-41179_13454.pdf",
+   "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/BUD_DOCS/o/PP+2027-41179_13454.pdf",
+   "archivo": "pp-2027-41179_13454.pdf",
+   "ruta": "jsf/presupuesto/pp-2027-41179_13454.pdf",
+   "sha256": "e9f6d28c4ac27cb15caa71294f3e1d5579decc1532324ad4202c5497c36379e9",
+   "bytes": 275037
   }
  ]
 }

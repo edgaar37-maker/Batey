@@ -1386,6 +1386,16 @@
   function setIni(id, o) { eachPost(function (x) { if (x.initiative && x.initiative.id === id) Object.assign(x.initiative, o); }); if (S.ini && S.ini.id === id) Object.assign(S.ini, o); if (S.prof && S.prof.go) S.prof.go.forEach(function (i) { if (i.id === id) Object.assign(i, o); }); }
   function setPl(v) { S.pl = v; S.view = "feed"; S.stack = []; S.feed = []; S.mineFeed = []; root.scrollTo(0, 0); return run(loadFeed()); }
 
+  // Inicio de El Batey: la línea de tiempo, sin pueblo escogido (el logo lleva aquí)
+  function atHome() { return S.view === "feed" && S.fTab !== "mine" && !S.pl; }
+  function home() {
+    S.stack = []; S.fTab = "topics"; S.notice = null; S.error = null;
+    if (S.pl) return setPl("");
+    if (S.view !== "feed") { S.view = "feed"; S.modFor = S.reportFor = S.delFor = null; S.iniEdit = false; }
+    if (!S.feed.length && !S.mineFeed.length) return run(loadFeed());
+    render();
+  }
+
   function readTie(f, d) {
     if (d.tie === "law") { if (!d.law) return { err: t("errLaw") }; return { measure: d.law.id }; }
     if (d.tie === "order") { if (!d.order) return { err: t("errOrder") }; return { order: d.order.id }; }
@@ -1779,7 +1789,7 @@
     maybeStart();
   }
   return {
-    S: S, mount: mount, act: act, showMine: showMine, start: function () { if (mineStart) mineStart(); },
+    S: S, mount: mount, act: act, showMine: showMine, atHome: atHome, home: home, start: function () { if (mineStart) mineStart(); },
     // Desde la lista de leyes de Gobierno: muestra los temas que citan la ley
     openLaw: function (measureId) { S.stack = []; S.view = "feed"; return openLaw(measureId); },
     // Desde las órdenes ejecutivas del gobernante: temas que citan la orden
@@ -1799,6 +1809,7 @@
     openLaw: main.openLaw, openOrder: main.openOrder, openTopic: main.openTopic,
     // Perfil público: el propio se muestra en «Mi perfil»
     openMine: main.showMine,
+    atHome: main.atHome, home: main.home,
     openProfile: function (uid) { var A = root.BateyAuth, u = A && A.user ? A.user() : null; if (u && u.id === uid) { main.showMine(); return Promise.resolve(); } return main.openProfile(uid); },
     // Desde el visor de PDF: guardar un pasaje en el taller, o dejarlo listo para citarlo en una conversación de esa ley
     save: main.save,

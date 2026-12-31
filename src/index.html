@@ -638,12 +638,31 @@ body[data-tab="batey"] .masthead, body[data-tab="user"] .masthead, body[data-tab
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar [data-tab]"), function (b) { if (b.dataset.tab === (FX.tab() || t)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     if (push !== false) { try { history.replaceState(null, "", t === "gov" ? govHash() : t === "econ" ? ECON.hash() : TABS[t]); } catch (x) {} window.scrollTo(0, 0); }
   }
-  // El logo lleva a Inicio (Gobierno, Resumen) desde cualquier pantalla. Suma un paso al historial: «atrás» vuelve a donde se estaba
+  // El logo lleva al inicio de la pestaña donde se está; si ya se está en él, a Inicio (Gobierno, Resumen), igual que desde
+  // Cuenta y Fuentes, que no son pestañas (dueño, 31 dic. 2026). Suma un paso al historial: «atrás» vuelve a donde se estaba
+  function atHome(t) {
+    if (FX.tab()) return false; // hay una ficha abierta
+    if (t === "eco") return ORG.view !== "chart" || !OD.path.length;
+    if (t === "econ") return ECON.hash() === TABS.econ;
+    if (t === "batey") return !window.BateyConversaciones || BateyConversaciones.atHome();
+    return true;
+  }
   function goHome() {
-    if (location.hash !== "#gobierno") { try { history.pushState(null, "", "#gobierno"); } catch (x) {} }
+    // Fuentes ya se cerró (repertorio.js), pero su dirección sigue puesta
+    var t = /^#estructura\/fuentes/.test(location.hash) ? "gov" : FX.tab() || document.body.getAttribute("data-tab"), h0 = location.hash, fi = !!FX.tab();
+    if (!/^(eco|econ|batey)$/.test(t) || atHome(t)) t = "gov";
+    if (h0 !== TABS[t]) { try { history.pushState(null, "", TABS[t]); } catch (x) {} }
     FX.still(function () { closeSheet(true); SEN.fromHash(); GOVF.fromHash(); RCF.fromHash(); ALCF.fromHash(); JFIC.fromHash(); });
     if (HX && !HX.inline) closeHx(true);
-    setTab("gov", false); if (ELEC.gtab && ELEC.gtab !== "res") govTab("res", true);
+    if (t === "econ") ECON.fromHash();
+    setTab(t, false);
+    if (t === "gov" && (ELEC.muni || ELEC.gtab && ELEC.gtab !== "res")) govTab("res", true);
+    if (t === "eco") {
+      if (!OD.stack) OD.stack = [h0];
+      if (OD.stack[OD.stack.length - 1] !== TABS.eco) OD.stack.push(TABS.eco);
+      if (fi) { OD.path = []; renderElec(); } else odShow([]);
+    }
+    if (t === "batey") BateyConversaciones.home();
     window.scrollTo(0, 0);
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-home]")) goHome(); });

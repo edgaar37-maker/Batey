@@ -50,6 +50,7 @@
 .emapwrap.zoomed .mapfoot { display: none; }
 .emapwrap { scroll-margin-top: 8px; }
 /* sin acercar, un dedo hacia arriba o abajo desplaza la página y hacia los lados mueve el mapa; dos lo acercan */
+.mapcol { touch-action: pan-y; }
 .emap { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .emap.zoomed { touch-action: none; }
 /* nombres de los municipios (solo con el mapa acercado): los colores del mapa son claros en los dos temas */

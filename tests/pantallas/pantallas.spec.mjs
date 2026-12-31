@@ -169,11 +169,24 @@ test.describe("Pestañas", () => {
     expect(Math.max(...k) / Math.min(...k)).toBeLessThan(1.01);
     // El dinero federal es un recuadro con sus dos partes, y los informes quedan a la vista debajo
     await expect(page.locator(".ec-fed .ec-bx")).toHaveCount(2);
+    // Entra, Sale y Debe: títulos a la misma altura, más grandes que lo de adentro, y lo que paga el presupuesto mide lo mismo que él
+    await expect(page.locator(".ec-mp h3")).toHaveText(["Entra", "Sale", "Debe"]);
+    const m = await page.locator(".ec-mp").evaluate((e) => { const r = (s) => e.querySelector(s).getBoundingClientRect(), f = (s) => parseFloat(getComputedStyle(e.querySelector(s)).fontSize); return { h: [...e.querySelectorAll("h3")].map((x) => x.getBoundingClientRect().top), pre: r('[data-ecr="pre"]'), pro: r('[data-ecr="pro"]').top, gob: r('[data-ecr="gob"]').bottom, t: f("h3"), l: f(".ec-bx span") }; });
+    expect(new Set(m.h).size).toBe(1);
+    expect(m.t).toBeGreaterThan(m.l * 1.5);
+    expect(Math.abs(m.pre.top - m.pro)).toBeLessThan(1);
+    expect(Math.abs(m.pre.bottom - m.gob)).toBeLessThan(1);
+    // Los años de las cifras, en el ⓘ
+    await page.locator(".ec-mp > .srci").click();
+    await expect(page.locator(".srcpop")).toContainText("2026-27");
+    await page.locator(".srcpop-x").click();
     await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
+    await expect(page.locator(".ec-nov .nov-up .nov-ue").first()).toBeVisible();
     // Tocar, tocar un pedazo y volver con «atrás», con el camino de arriba y con Escape
     await page.locator('.ec-bx[data-ecr="per"]').click();
     await expect(page).toHaveURL(/#economia\/federales$/);
-    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Dinero federal directo al ciudadano");
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Dinero federal al ciudadano");
+    await expect(page.locator(".ec-nov")).toBeHidden(); // los informes, solo en la página principal
     await page.locator('.mz[data-ecr="per/medicare"]').click();
     await expect(page).toHaveURL(/#economia\/federales\/medicare$/);
     await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Medicare");
@@ -181,9 +194,10 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".ec-tt")).toHaveText(/^\$9,152 millones en 2025, preliminar$/);
     await expect(page.locator(".ec-tt .srci")).toHaveCount(1);
     await page.goBack();
-    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Dinero federal directo al ciudadano");
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Dinero federal al ciudadano");
     await page.locator('.ec-cr [data-ecr=""]').click();
     await expect(page.locator(".ec-mp")).toBeVisible();
+    await expect(page.locator(".ec-nov")).toBeVisible();
     await expect(page).toHaveURL(/#economia$/);
     await page.locator('.ec-bx[data-ecr="deu"]').click();
     await expect(page.locator(".ec-tt")).toContainText("$44,894");
@@ -229,9 +243,8 @@ test.describe("Pestañas", () => {
     await page.locator(".ec-tab summary").click();
     await expect(page.locator(".ec-tab tr").nth(1)).toContainText("2025");
     expect(await page.locator(".ec-tab td .srci").count()).toBe(await page.locator(".ec-tab tr").count() - 1);
-    // Informes recientes y próximos, como «Lo más reciente» de Gobierno
-    await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
-    await expect(page.locator(".ec-nov .nov-up .nov-ue").first()).toBeVisible();
+    // Los informes no salen con un recuadro abierto
+    await expect(page.locator(".ec-nov")).toBeHidden();
     await expect(page.locator("#ecJ")).toHaveCount(0);
     // Lo que decide la Junta va en Presupuesto; la dirección vieja también llega
     await page.goto("/#economia/junta");

@@ -1,5 +1,5 @@
   // Pestaña Economía (#economia; mapa del dinero, maqueta aprobada por el dueño, 31 dic. 2026: sin pestañas ni ventanas).
-  // Tres columnas en una sola escala: lo que entra, lo que gasta el gobierno y lo que debe. Al tocar un recuadro, crece en su
+  // Tres columnas en una sola escala: Entra, Sale y Debe. Al tocar un recuadro, crece en su
   // sitio y muestra lo que hay detrás de su número (economia-recuadros.js); cada pedazo se abre igual. Debajo, «La isla en
   // gráficas» (las doce cifras), «Informes recientes» y «Próximos informes». La cronología completa desde 1947
   // (graficas.js) se abre desde aquí; antes estaba al fondo de Estructura. Las series salen de la base de datos
@@ -259,13 +259,20 @@
     function crono() { return '<button type="button" class="ec-lnk" id="ecoOpen">' + esc(tt("ecChrono")) + ' &rsaquo;</button>'; }
     //@incluir pantallas/economia-recuadros.js
     // ----- El mapa del dinero: la altura de cada recuadro es su número, en una sola escala (--k en economia.css) -----
-    function caja(k, t, v, c, cl) { return '<button type="button" class="ec-bx' + (cl ? " " + cl : "") + '" data-ecr="' + k + '" style="--c:var(--' + c + ');--v:' + (v / 1000).toFixed(3) + '"><span>' + esc(tt(t)) + '</span><b>' + esc(usdM(v)) + '</b></button>'; }
+    function caja(k, t, v, cl) { return '<button type="button" class="ec-bx' + (cl ? " " + cl : "") + '" data-ecr="' + k + '" style="--v:' + (v / 1000).toFixed(3) + '"><span>' + esc(tt(t)) + '</span><b>' + esc(usdM(v)) + '</b></button>'; }
+    // Entra (con lo que paga el presupuesto arriba, a la altura de este), Sale y Debe; cada una, su símbolo y un solo color
+    var ICM = { in: '<path d="M2 12h13M10 6l6 6-6 6M21 4v16"/>', out: '<path d="M3 4v16M8 12h13M15 6l6 6-6 6"/>', owe: '<path d="M12 6v7l4 3"/><circle cx="12" cy="12" r="9.5"/>' };
     function plano() {
       if (!["per", "gob", "imp", "pro", "deu"].every(REC.hay)) return REC.falta();
       var o = function (k) { return REC.ori(k).v / 1000; }, f = last("fed"), d = last("debt"), y = f.yr === d.yr ? String(f.yr) : f.yr + ", " + d.yr;
-      return '<section class="ec-mp"><div><h3>' + esc(tt("emIn")) + '</h3><div class="ec-fed"><span class="ec-fedt">' + esc(tt("emFed")) + '</span>' + caja("per", "emPer", f.v, "ec3") + caja("gob", "emGob", o("gob"), "ec3") + '</div>' + caja("imp", "emImp", o("imp"), "ec1") + caja("pro", "emPro", o("pro"), "ec5", "ch") + '</div>' +
-        '<div><h3>' + esc(tt("emOut")) + '</h3>' + caja("pre", "emPre", D.org.total[2] / 1000, "ec2") + '</div><div><h3>' + esc(tt("emOwe")) + '</h3>' + caja("deu", "emDeu", d.v, "ec4") + '</div></section>' +
-        '<p class="ec-mn">' + esc(tt("emNote", { p: REC.afl(2027), f: y })) + '</p>';
+      var col = function (c, t, h) { return '<div class="ec-' + c + '"><h3><svg viewBox="0 0 24 24" aria-hidden="true">' + ICM[c] + '</svg>' + esc(tt(t)) + '</h3>' + h + '</div>'; };
+      // Las flechas: cada parte que paga el presupuesto, a su misma altura
+      var P = ["pro", "imp", "gob"].map(o), T = P[0] + P[1] + P[2], a = 0, g = T * .008;
+      var fl = P.map(function (v, i) { var y0 = a + g, y1 = a + v - g; a += v; return '<path d="M0 ' + y0 + 'H86L100 ' + (y0 + y1) / 2 + 'L86 ' + y1 + 'H0Z" opacity="' + [.3, .42, .55][i] + '"/>'; }).join("");
+      return '<section class="ec-mp">' + col("in", "emIn", caja("pro", "emPro", P[0], "ch") + caja("imp", "emImp", P[1]) + '<div class="ec-fed">' + caja("gob", "emGob", P[2]) + '<span class="ec-fedt"><em>' + esc(tt("emFed")) + '</em></span>' + caja("per", "emPer", f.v) + '</div>') +
+        '<svg class="ec-fl" style="--v:' + (T / 1000).toFixed(3) + '" viewBox="0 0 100 ' + T + '" preserveAspectRatio="none" aria-hidden="true">' + fl + '</svg>' +
+        col("out", "emOut", caja("pre", "emPreG", D.org.total[2] / 1000, "gr")) + col("owe", "emOwe", caja("deu", "emDeu", d.v, "gr")) +
+        srcI({ pop: '<p>' + esc(tt("emNote1")) + '</p><p>' + esc(tt("emNote2", { p: REC.afl(2027), f: y })) + '</p>' }, tt("emNoteT")) + '</section>';
     }
     function panel() {
       var k = ruta[0], ok = state === "ok" && REC.hay(k), S = ok ? REC.SEC[k]() : {}, P = ok && ruta[1] ? REC.pieza(k, ruta[1]) : null, X = P || S;
@@ -278,7 +285,8 @@
       if (ruta.length) return panel();
       return (state === "ok" ? plano() : REC.falta()) + '<button type="button" class="ec-gr" data-ecr="gra"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M2 19l9-8 7 5L32 4"/></svg><span><b>' + esc(tt("emGra")) + '</b><small>' + esc(tt("emGraS")) + '</small></span><i aria-hidden="true">&rsaquo;</i></button>';
     }
-    function pinta(nv) { nv.innerHTML = vista(); hecha = state === "ok" ? ruta.join("/") : null; plot(); REC.draw(); }
+    // Los informes salen solo con el mapa, no con un recuadro abierto (pedido del dueño, 31 dic. 2026)
+    function pinta(nv) { nv.innerHTML = vista(); nv.nextElementSibling.style.display = ruta.length ? "none" : ""; hecha = state === "ok" ? ruta.join("/") : null; plot(); REC.draw(); }
     function render() {
       var el = document.getElementById("economia");
       if (state === "load") load(state = "wait");

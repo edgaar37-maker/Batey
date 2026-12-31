@@ -1459,8 +1459,8 @@ test.describe("Logo", () => {
 });
 
 test.describe("Logo: lleva a Inicio", () => {
-  for (const [ruta, cab] of [["#gobierno/leyes", ".masthead"], ["#estructura/diagrama/exe", ".masthead"], ["#economia", ".masthead"], ["#batey", ".bt-top"],
-    ["#cuenta", ".uhead"], ["#estructura/fuentes", ".fu-h"], ["#gobierno/senado/2025/thomas-rivera-schatz", ".masthead"], ["#estructura/entidad/just", ".masthead"]])
+  for (const [ruta, cab] of [["#gobierno/leyes", ".masthead"], ["#gobierno/municipios/ponce", ".masthead"], ["#estructura", ".masthead"], ["#economia", ".masthead"], ["#batey", ".bt-top"],
+    ["#cuenta", ".uhead"], ["#estructura/fuentes", ".fu-h"], ["#gobierno/senado/2025/thomas-rivera-schatz", ".masthead"]])
     test(`Desde ${ruta}, y «atrás» regresa`, async ({ page, errores }) => {
       await abrir(page, ruta);
       const logo = page.locator(`${cab} .lgo-b`).filter({ visible: true });
@@ -1474,6 +1474,42 @@ test.describe("Logo: lleva a Inicio", () => {
       await expect(page).toHaveURL(new RegExp(ruta.replace(/[/]/g, "\\/") + "$"));
       await expect(logo).toBeVisible();
     });
+
+  // Dentro de una pestaña: el primer toque lleva a su inicio, «atrás» regresa y, ya en el inicio, el toque lleva a Gobierno
+  for (const [ruta, tab, inicio, dentro] of [
+    ["#estructura/diagrama/exe/dep", "eco", "#estructura", '#odrill [data-odk="exe"]'], ["#estructura/entidad/just", "eco", "#estructura", '#odrill [data-odk="exe"]'],
+    ["#estructura/junta", "eco", "#estructura", '#odrill [data-odk="exe"]'], ["#economia/impuestos", "econ", "#economia", '#ecNv [data-ecr="deu"]'],
+    ["#batey/mi-perfil", "batey", "#batey", "#batey .bt-say"], ["#batey/publicacion/1", "batey", "#batey", "#batey .bt-say"]])
+    test(`Desde ${ruta}, al inicio de su pestaña`, async ({ page, errores }) => {
+      await abrir(page, ruta);
+      const logo = page.locator(".lgo-b").filter({ visible: true });
+      const enInicio = async () => {
+        await expect(page).toHaveURL(new RegExp(inicio + "$"));
+        await expect(page.locator("body")).toHaveAttribute("data-tab", tab);
+        await expect(page.locator(dentro).filter({ visible: true }).first()).toBeVisible();
+        await expect(page.locator(".sen:not([hidden]), #osheet")).toHaveCount(0);
+      };
+      await logo.click();
+      await enInicio();
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(ruta + "$"));
+      await expect(page.locator(dentro).filter({ visible: true })).toHaveCount(0);
+      await logo.click();
+      await enInicio();
+      await logo.click();
+      await expect(page).toHaveURL(/#gobierno$/);
+      await expect(page.locator("#elec .emap")).toBeVisible();
+    });
+
+  test("El Batey: con un pueblo escogido, vuelve a la línea de tiempo de todos", async ({ page, errores }) => {
+    await abrir(page, "#batey");
+    await page.locator('#batey [data-act="where"]').first().click();
+    await page.locator('#batey [data-act="pl"][data-pl="pr"]').first().click();
+    await expect.poll(() => page.evaluate(() => BateyConversaciones._state.pl)).toBe("pr");
+    await page.locator("#batey .lgo-b").click();
+    await expect.poll(() => page.evaluate(() => BateyConversaciones._state.pl)).toBe("");
+    await expect(page.locator("body")).toHaveAttribute("data-tab", "batey");
+  });
 });
 
 test.describe("Idioma y apariencia", () => {

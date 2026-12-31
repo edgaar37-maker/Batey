@@ -239,6 +239,7 @@
     }
     // ---------- abrir un resultado ----------
     function openPlace(x) {
+      if (x.k === "mu" && MUN.open(x.title)) return; // el municipio, en su pestaña
       setTab("gov");
       if (x.k === "rd" && ELEC.term !== "2025") ELEC.term = "2025";
       ELEC.hover = -1; ELEC.sd = -1; ELEC.sd2 = -1; ELEC.hd = -1; ELEC.pin = -1;

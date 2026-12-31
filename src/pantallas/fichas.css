@@ -150,3 +150,11 @@ html.fi-gov body .gterm { display: block; } html.fi-eco body .gterm { display: n
 @keyframes fiOut { to { opacity: 0; } }
 @keyframes fiIn { from { opacity: 0; } }
 @keyframes fiUp { from { opacity: 0; transform: translateY(14px); } }
+/* Movimiento dentro de una pestaña (FX.move: un municipio): más pausado, con el encabezado y las pestañas quietos */
+.fi-mv::view-transition-group(fi-ph), .fi-mv::view-transition-group(fi-name) { animation-duration: .7s; }
+.fi-mv::view-transition-group(fi-top), .fi-mv::view-transition-group(fi-acct), .fi-mv::view-transition-group(fi-tabs) { z-index: 5; animation: none; }
+.fi-mv::view-transition-group(fi-acct) { z-index: 6; }
+.fi-mv::view-transition-old(fi-top), .fi-mv::view-transition-old(fi-acct), .fi-mv::view-transition-old(fi-tabs) { animation: fiOut .4s ease-in-out both; }
+.fi-mv::view-transition-new(fi-top), .fi-mv::view-transition-new(fi-acct), .fi-mv::view-transition-new(fi-tabs) { animation: fiIn .4s ease-in-out both; }
+.fi-mv.fi-in::view-transition-old(root), .fi-mv.fi-out::view-transition-old(fi-body) { animation: fiOut .32s ease-in-out both; }
+.fi-mv.fi-in::view-transition-new(fi-body), .fi-mv.fi-out::view-transition-new(root) { animation: fiIn .42s .16s ease-in-out both; }

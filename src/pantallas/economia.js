@@ -295,25 +295,42 @@
       pinta(document.getElementById("ecNv"));
     }
     // ----- El recuadro tocado crece hasta ser su contenido y, al volver, se encoge a su lugar (nada con «reducir movimiento») -----
-    var EASE = "cubic-bezier(.45,0,.2,1)", DUR = 560;
+    // Primero CRECE y lo de antes se desvanece debajo; cuando ya no queda nada de eso (CUBRE), ACLARA y deja ver el contenido.
+    // Si las dos partes se pisan, la pantalla anterior reaparece un instante (el «brinco» que vio el dueño, 31 dic. 2026).
+    var EASE = "cubic-bezier(.45,0,.2,1)", CRECE = 540, CUBRE = CRECE * .82, ACLARA = 340;
+    // Con «atrás» el navegador mueve la página a su punto de antes mientras el recuadro aún se ve: se recuerda dónde estaba
+    var en = 0, pop = null;
+    window.addEventListener("scroll", function () { if (!pop) en = window.scrollY; }, { passive: true });
+    window.addEventListener("popstate", function () { var p = pop = { y: en }; setTimeout(function () { if (pop === p) pop = null; en = window.scrollY; }, 200); }, true);
     function mover() {
       var nv = document.getElementById("ecNv"), v = hecha, n = ruta.join("/"); if (!nv || v == null || v === n) return render();
-      var busca = function (r) { return Array.prototype.filter.call(nv.querySelectorAll('[data-ecr="' + r + '"]'), function (x) { return !x.closest(".ec-cr") && x.offsetWidth; })[0]; };
-      var lugar = function (x) { var a = x.getBoundingClientRect(), b = nv.getBoundingClientRect(); return { left: a.left - b.left + "px", top: a.top - b.top + "px", width: a.width + "px", height: a.height + "px" }; };
+      var busca = function (r) { return Array.prototype.filter.call(nv.querySelectorAll('[data-ecr="' + r + '"]'), function (x) { return !x.closest(".ec-cr, .ec-gh") && x.offsetWidth; })[0]; };
+      // Lo que se ve de un recuadro, en puntos de la pantalla: lo que queda fuera no se anima (un contenido largo pasaría volando)
+      var ver = function (x) { var r = x.getBoundingClientRect(), t = Math.max(r.top, -20), h = Math.min(r.bottom, innerHeight + 20) - t; return { x: r.left, y: t, w: r.width, h: Math.max(h, 0), dy: r.top - t }; };
       var fondo = function (x) { var c; for (; x && x !== nv; x = x.parentElement) { c = getComputedStyle(x).backgroundColor; if (!/rgba\(.*,\s*0\)$|transparent/.test(c)) return c; } return "var(--paper)"; };
-      var abre = n.length > v.length && n.indexOf(v) === 0, b = abre ? (toque && nv.contains(toque) && toque.dataset.ecr === n ? toque : busca(n)) : null, p0 = nv.querySelector(".ec-pz"), quieto = !nv.animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var H0 = nv.offsetHeight, de = b ? lugar(b) : p0 && lugar(p0), col = b ? fondo(b) : p0 && fondo(p0), gh = null;
-      toque = null; Array.prototype.forEach.call(nv.querySelectorAll(".ec-vel, .ec-gh"), function (x) { x.remove(); });
-      if (b && !quieto) { gh = document.createElement("div"); gh.className = "ec-gh"; gh.setAttribute("aria-hidden", "true"); gh.inert = true; while (nv.firstChild) gh.appendChild(nv.firstChild); Array.prototype.forEach.call(gh.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); }); }
+      Array.prototype.forEach.call(nv.querySelectorAll(".ec-vel, .ec-gh"), function (x) { x.remove(); });
+      var abre = n.length > v.length && n.indexOf(v) === 0, p0 = nv.querySelector(".ec-pz"), b = abre ? (toque && nv.contains(toque) && toque.dataset.ecr === n ? toque : busca(n)) : p0, quieto = !nv.animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (pop && Math.abs(window.scrollY - pop.y) > 2) window.scrollTo(0, pop.y);
+      var n0 = nv.getBoundingClientRect(), de = b && ver(b), col = b && fondo(b), gh = null, nov = nv.nextElementSibling; toque = null;
+      if (b && !quieto) { gh = document.createElement("div"); gh.className = "ec-gh"; gh.setAttribute("aria-hidden", "true"); gh.inert = true; while (nv.firstChild) gh.appendChild(nv.firstChild); Array.prototype.forEach.call(gh.querySelectorAll("[id], [data-ecr]"), function (x) { x.removeAttribute("id"); x.removeAttribute("data-ecr"); }); }
       pinta(nv);
       var y = nv.getBoundingClientRect().top; if (y < 0) window.scrollBy(0, y - 12);
       var a = abre ? nv.querySelector(".ec-pz") : busca(v) || nv.querySelector(".ec-pz"), fo = abre || !a || !a.dataset.ecr ? nv.querySelector(".ec-cr button:last-of-type") : a; if (fo) fo.focus({ preventScroll: true });
-      if (quieto || !de || !a) return;
-      var H1 = nv.offsetHeight, a1 = lugar(a), ve = document.createElement("div"), fin = function (an, f) { an.onfinish = an.oncancel = f; };
-      nv.style.overflow = "hidden"; fin(nv.animate([{ height: H0 + "px" }, { height: H1 + "px" }], { duration: DUR * .72, easing: EASE }), function () { nv.style.overflow = ""; });
-      if (gh) { a.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: DUR }); nv.appendChild(gh); fin(gh.animate([{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0, offset: .72 }, { opacity: 0 }], { duration: DUR, fill: "both" }), function () { gh.remove(); }); }
-      ve.className = "ec-vel"; ve.style.background = col; nv.appendChild(ve);
-      fin(ve.animate([Object.assign({ opacity: 1 }, de), Object.assign({ opacity: 1, offset: .72 }, a1), Object.assign({ opacity: 0 }, a1)], { duration: DUR, easing: EASE, fill: "both" }), function () { ve.remove(); });
+      if (quieto || !gh || !a) return;
+      var n1 = nv.getBoundingClientRect(), al = ver(a), fin = function (an, f) { an.onfinish = f; return an; }, T = { duration: CRECE, easing: EASE, fill: "both" };
+      var caja = function (r, c) { return { left: r.x - n1.left + "px", top: r.y - n1.top + "px", width: r.w + "px", height: r.h + "px", backgroundColor: c }; };
+      var ve = document.createElement("div"); ve.className = "ec-vel"; ve.style.background = col;
+      // Al abrir, lo de antes se queda quieto debajo; al volver, viaja dentro del recuadro que se encoge y se desvanece
+      gh.style.width = n0.width + "px";
+      if (abre) { gh.style.top = n0.top - n1.top + "px"; nv.appendChild(gh); gh.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: CUBRE - 30, fill: "both" }); ve.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120 }); a.animate([{ opacity: 0 }, { opacity: 0 }], { duration: CUBRE }); }
+      else { gh.style.top = n0.top - de.y + "px"; gh.style.left = n0.left - de.x + "px"; ve.appendChild(gh); gh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CRECE * .45, easing: "ease-in", fill: "both" }); }
+      nv.appendChild(ve);
+      var tope = innerHeight + 20 - n1.top;
+      nv.style.overflow = "hidden"; fin(nv.animate([{ height: Math.min(n0.bottom - n1.top, tope) + "px" }, { height: Math.min(n1.height, tope) + "px" }], { duration: CRECE, easing: EASE }), function () { if (!nv.querySelector(".ec-vel")) nv.style.overflow = ""; });
+      // Los informes se van y vuelven con el mismo paso, sin desaparecer de golpe
+      if (!v || !n) { nov.style.display = ""; nov.animate([{ opacity: v ? 0 : 1 }, { opacity: v ? 1 : 0 }], { duration: CRECE * .6, delay: v ? CRECE * .4 : 0, easing: "ease-out", fill: "backwards" }); }
+      fin(ve.animate([caja(de, col), caja(al, fondo(a))], T), function () { if (ve.isConnected) { nv.style.overflow = ""; nov.style.display = ruta.length ? "none" : ""; } });
+      fin(ve.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ACLARA, delay: CUBRE, easing: "ease-out", fill: "forwards" }), function () { gh.remove(); ve.remove(); });
     }
     // La tabla se dibuja solo al abrirla (el desempleo trae medio siglo)
     function fillTab() { var t = document.querySelector(".ec-tab"); if (t && t.open) t.lastElementChild.innerHTML = table(); }

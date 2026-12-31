@@ -208,6 +208,32 @@ test.describe("Pestañas", () => {
     await page.goto("/#economia/impuestos/no-existe");
     await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Impuestos y otros");
   });
+  test("Economía: al abrir un recuadro, la pantalla anterior no reaparece debajo", async ({ page, errores }) => {
+    await abrir(page, "#economia");
+    await expect(page.locator(".ec-mp")).toBeVisible();
+    // Con las animaciones detenidas en cada punto: cuando el recuadro empieza a aclarar, de lo de antes ya no queda nada, y antes no se ve lo nuevo
+    const m = await page.evaluate(() => {
+      document.querySelector('.ec-bx[data-ecr="gob"]').click();
+      const A = document.getElementById("ecNv").getAnimations({ subtree: true }), op = (s) => Number(getComputedStyle(document.querySelector(s)).opacity), L = [];
+      A.forEach((a) => a.pause());
+      for (let t = 0; t < 870; t += 20) { A.forEach((a) => { a.currentTime = t; }); L.push({ t, ve: op(".ec-vel"), gh: op(".ec-gh"), pz: op("#ecNv > .ec-pz") }); }
+      A.forEach((a) => a.play());
+      return L;
+    });
+    expect(m.filter((x) => x.t > 140 && x.ve < 1 && x.gh > 0)).toEqual([]);
+    expect(m.filter((x) => x.gh > 0 && x.pz > 0)).toEqual([]);
+    expect(m.some((x) => x.ve > 0 && x.ve < 1 && x.pz === 1)).toBe(true);
+    await expect(page.locator(".ec-vel, .ec-gh")).toHaveCount(0);
+    await expect(page.locator(".ec-nov")).toBeHidden();
+    // Volver antes de que termine de abrirse no deja restos
+    await page.keyboard.press("Escape");
+    await page.locator('.ec-bx[data-ecr="deu"]').click();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".ec-vel, .ec-gh")).toHaveCount(0);
+    await expect(page.locator(".ec-mp")).toBeVisible();
+    await expect(page.locator(".ec-nov")).toBeVisible();
+    expect(await page.locator("#ecNv").evaluate((e) => e.style.overflow)).toBe("");
+  });
   test("Economía: cada cifra escoge su gráfica, informes recientes y decisiones de la Junta", async ({ page, errores }) => {
     await abrir(page, "#economia");
     await page.locator(".ec-gr").click();

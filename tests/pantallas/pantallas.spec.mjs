@@ -145,7 +145,7 @@ test.describe("Pestañas", () => {
   });
 
   test("Cronología: solo fuentes oficiales y sin las series retiradas", async ({ page }) => {
-    await abrir(page, "#economia");
+    await abrir(page, "#economia/graficas");
     // nga.org: única excepción (perfil de los exgobernadores, aprobado por el dueño)
     const malas = await page.evaluate(() => {
       const D = window.PR_DATA, ok = /(\.gov|\.pr\.gov|\.mil|ceepur\.org|poderjudicial\.pr|estadisticas\.pr|oversightboard\.pr\.gov)$/;
@@ -158,9 +158,45 @@ test.describe("Pestañas", () => {
     expect(await page.locator("input[name=metric]").evaluateAll((l) => l.map((x) => x.value))).toEqual(["pop", "medage", "medinc", "unemp", "lf", "gdp", "gnpRatio", "debt"]);
     await expect(page.locator("#metricSrc [data-fucita], #metricSrc button").first()).toBeVisible();
   });
-  test("Economía: cada cifra escoge su gráfica, informes recientes y decisiones de la Junta", async ({ page, errores }) => {
+  test("Economía: el mapa del dinero va a escala y cada recuadro crece en su sitio", async ({ page, errores }) => {
     await abrir(page, "#economia");
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
+    await expect(page.locator(".ec-bx")).toHaveCount(6);
+    const cortados = (sel) => page.locator(sel).evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1).map((b) => b.textContent));
+    expect(await cortados(".ec-bx, .ec-gr")).toEqual([]);
+    // Todos los recuadros usan la misma escala: alto entre cifra da lo mismo
+    const k = await page.locator(".ec-bx").evaluateAll((l) => l.map((b) => b.getBoundingClientRect().height / Number(b.querySelector("b").textContent.replace(/\D/g, ""))));
+    expect(Math.max(...k) / Math.min(...k)).toBeLessThan(1.01);
+    // El dinero federal es un recuadro con sus dos partes, y los informes quedan a la vista debajo
+    await expect(page.locator(".ec-fed .ec-bx")).toHaveCount(2);
+    await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
+    // Tocar, tocar un pedazo y volver con «atrás», con el camino de arriba y con Escape
+    await page.locator('.ec-bx[data-ecr="per"]').click();
+    await expect(page).toHaveURL(/#economia\/federales$/);
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Dinero federal directo al ciudadano");
+    await page.locator('.mz[data-ecr="per/medicare"]').click();
+    await expect(page).toHaveURL(/#economia\/federales\/medicare$/);
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Medicare");
+    await expect(page.locator(".ec-vel, .ec-gh")).toHaveCount(0);
+    await expect(page.locator(".ec-tt")).toHaveText(/^\$9,152 millones en 2025, preliminar$/);
+    await expect(page.locator(".ec-tt .srci")).toHaveCount(1);
+    await page.goBack();
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Dinero federal directo al ciudadano");
+    await page.locator('.ec-cr [data-ecr=""]').click();
+    await expect(page.locator(".ec-mp")).toBeVisible();
+    await expect(page).toHaveURL(/#economia$/);
+    await page.locator('.ec-bx[data-ecr="deu"]').click();
+    await expect(page.locator(".ec-tt")).toContainText("$44,894");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".ec-mp")).toBeVisible();
+    // Un pedazo que no existe lleva a su sección
+    await page.goto("/#economia/impuestos/no-existe");
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Impuestos y otros");
+  });
+  test("Economía: cada cifra escoge su gráfica, informes recientes y decisiones de la Junta", async ({ page, errores }) => {
+    await abrir(page, "#economia");
+    await page.locator(".ec-gr").click();
+    await expect(page).toHaveURL(/#economia\/graficas$/);
     await expect(page.locator("[data-ecind]")).toHaveCount(12);
     // Ninguna cifra ni etiqueta queda cortada (en el teléfono se cortaba «Ingreso mediano del hogar»)
     const cortadas = await page.locator("[data-ecind]").evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > b.closest(".ec-card").getBoundingClientRect().right).length);
@@ -196,8 +232,8 @@ test.describe("Pestañas", () => {
     // Informes recientes y próximos, como «Lo más reciente» de Gobierno
     await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
     await expect(page.locator(".ec-nov .nov-up .nov-ue").first()).toBeVisible();
-    await expect(page.locator(".ec-bars, #ecJ")).toHaveCount(0);
-    await page.locator('[data-ectab="pre"]').click(); // lo que decide la Junta va en Presupuesto; la dirección vieja también llega
+    await expect(page.locator("#ecJ")).toHaveCount(0);
+    // Lo que decide la Junta va en Presupuesto; la dirección vieja también llega
     await page.goto("/#economia/junta");
     await expect(page).toHaveURL(/#economia\/junta$/);
     await expect(page.locator("#ecJ .ec-seg")).toHaveCount(2);
@@ -210,69 +246,88 @@ test.describe("Pestañas", () => {
 
   test("Economía: Federales, Presupuesto e Impuestos, cada cifra con su documento", async ({ page, errores }) => {
     const ninguna = () => page.locator("#economia .ec-sw button, #economia .mz, #economia .ep-tr li > *").evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1).length);
+    const sumaMz = () => page.locator(".mz").evaluateAll((l) => l.reduce((a, b) => a + Number(b.getAttribute("aria-label").match(/\$([\d,]+(?:\.\d+)?) millones/)[1].replace(/,/g, "")), 0));
     await abrir(page, "#economia/federales");
-    await expect(page.locator(".ep-l li")).toHaveCount(13);
-    await expect(page.locator(".ep-l li .srci")).toHaveCount(13);
+    await page.locator("[data-eptodo]").click();
+    await expect(page.locator(".ec-bars.dos li .srci")).toHaveCount(13);
+    await page.locator('.ec-bars [data-ecr="per/medicare"]').click();
     await expect(page.locator("#epPlot .cg")).toHaveCount(10);
-    await page.locator('[data-epfi="fp_medicare"]').click();
-    await expect(page.locator(".ep-g h4")).toHaveText("Medicare, 2016 a 2025");
-    await page.locator('[data-epfd="gob"]').click();
+    await page.locator(".ed-tab summary").click();
+    await expect(page.locator(".ed-tab td .srci")).toHaveCount(10);
+    await page.locator('.ec-cr [data-ecr="per"]').click();
+    await page.locator('.ec-sw [data-ecr="gob"]').click();
+    await expect(page).toHaveURL(/#economia\/federales-gobierno$/);
+    expect(Math.abs(await sumaMz() - 14933)).toBeLessThan(10);
     await expect(page.locator(".ep-l li")).toHaveCount(15);
+    await page.locator('[data-epfi="fg_salud"]').click();
+    await expect(page.locator(".ep-g h4")).toHaveText("Departamento de Salud, 2016 a 2025");
     expect(await ninguna()).toBe(0);
     // Presupuesto: el mosaico suma el total y cada recuadro dice de dónde sale su dinero
-    await page.locator('[data-ectab="pre"]').click();
+    await page.locator('.ec-cr [data-ecr=""]').click();
+    await page.locator('.ec-bx[data-ecr="pro"]').click();
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Ingresos propios y especiales");
+    expect(Math.abs(await sumaMz() - 5474)).toBeLessThan(10);
+    await page.locator('.ec-cr [data-ecr=""]').click();
+    await page.locator('.ec-bx[data-ecr="pre"]').click();
     await expect(page).toHaveURL(/#economia\/presupuesto$/);
-    const suma = await page.locator(".mz").evaluateAll((l) => l.reduce((a, b) => a + Number(b.getAttribute("aria-label").match(/\$([\d,]+(?:\.\d+)?) millones/)[1].replace(/,/g, "")), 0));
-    expect(Math.abs(suma - 33581)).toBeLessThan(10);
-    await page.locator('[data-eppa="educ"]').click();
-    await expect(page.locator("#epDet h4")).toHaveText("Departamento de Educación");
-    await expect(page.locator("#epDet .ec-leg li").first()).toBeVisible();
+    expect(Math.abs(await sumaMz() - 33581)).toBeLessThan(10);
+    await expect(page.locator(".ep-o b")).toHaveText(["44.5%", "39.2%", "16.3%"]);
+    await page.locator('.mz[data-ecr="pre/educ"]').click();
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Departamento de Educación");
+    await expect(page.locator(".ec-yrs .srcn")).toHaveCount(3);
+    await expect(page.locator("#ecNv > .ec-pz .ec-leg li").first()).toBeVisible();
     // En qué gasta: conceptos y programas, cada uno con sus tres años y su documento
-    await expect(page.locator("#epDet .ga-l li").first()).toContainText("Nómina");
-    await page.locator('#epDet [data-gak="programa"]').click();
-    await expect(page.locator('#epDet [data-gak="programa"]')).toHaveAttribute("aria-pressed", "true");
-    await page.locator("#epDet [data-gat]").click();
-    const prog = await page.locator("#epDet .ga-l li b").allTextContents();
+    await expect(page.locator(".ec-pz .ga-l li").first()).toContainText("Nómina");
+    await page.locator('.ec-pz [data-gak="programa"]').click();
+    await expect(page.locator('.ec-pz [data-gak="programa"]')).toHaveAttribute("aria-pressed", "true");
+    await page.locator(".ec-pz [data-gat]").click();
+    const prog = await page.locator(".ec-pz .ga-l li b").allTextContents();
     expect(prog.length).toBeGreaterThan(7);
-    await page.locator("#epDet .ga-l .srci").first().click();
+    await page.locator(".ec-pz .ga-l .srci").first().click();
     await expect(page.locator(".srcpop")).toContainText("2024-25, gastado");
     await expect(page.locator(".srcpop .srcn")).toHaveAttribute("data-fut", /^Hoja «.+», agencia 081, filas/);
     await page.keyboard.press("Escape");
     expect(await ninguna()).toBe(0);
+    await page.locator('.ec-cr [data-ecr="pre"]').click();
     await page.locator("[data-eptodo]").click();
     expect(await page.locator(".ec-bars li").count()).toBeGreaterThan(50);
     await page.locator('[data-epag="uso"]').click();
-    await expect(page.locator(".ec-bars li .srci")).toHaveCount(10);
     await page.locator("[data-eptodo]").click();
     await expect(page.locator(".ec-bars li .srci")).toHaveCount(20);
-    await page.locator('[data-epag="ori"]').click();
-    await expect(page.locator(".ep-o b")).toHaveText(["44.5%", "39.2%", "16.3%"]);
+    await page.locator('.mz[data-ecr="pre/uso_nomina"]').click();
+    await expect(page.locator(".ec-yrs .srci")).toHaveCount(3);
     // Impuestos: el cálculo cuadra con la tabla oficial (41,500 → 3,430) y su dirección la abre directo
-    await page.locator('[data-ectab="imp"]').click();
+    await page.goto("/#economia/impuestos");
+    await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Impuestos y otros");
+    await page.locator("[data-eptodo]").click();
+    await expect(page.locator(".ec-bars li .srci")).toHaveCount(9);
+    expect(await ninguna()).toBe(0);
+    await page.locator('.mz[data-ecr="imp/individuos"]').click();
     await expect(page.locator(".ep-tr li")).toHaveCount(5);
     await page.locator("#epIng").fill("41500");
     await expect(page.locator("#epCalc")).toContainText("$3,430");
     await expect(page.locator("#epIng")).toHaveAttribute("max", "150000");
     await expect(page.locator("#economia")).not.toContainText("La contribución adicional"); // la explicación vive en el ⓘ
-    await page.locator("#economia .ep-t .srci").first().click();
+    await page.locator("#economia .ec-card .ep-t .srci").first().click();
     await expect(page.locator(".srcpop .srcn")).toHaveCount(1);
     await page.keyboard.press("Escape");
     // IVU: las cuatro porciones suman la tasa entera
+    await page.goto("/#economia/impuestos/ivu");
+    await expect(page.locator(".ep-il li")).toHaveCount(4);
     const iv = await page.locator(".ep-il li > b").allTextContents();
     expect(iv.map(parseFloat).reduce((a, b) => a + b, 0)).toBe(11.5);
     // Compañía: $1,000,000 paga $354,750; con decreto, $40,000
-    await page.locator('[data-epquien="com"]').click();
+    await page.goto("/#economia/impuestos/corporaciones");
     await page.locator("#epIngC").fill("1000000");
     await expect(page.locator("#epCalcC")).toContainText("$354,750");
     await page.locator("[data-epdec]").click();
     await expect(page.locator("#epCalcC")).toContainText("$40,000");
     await expect(page.locator("#epCalcC")).toContainText("$314,750");
     await expect(page.locator(".ep-cm li > b")).toHaveText(["37.5%", "24.1%", "21.2%", "4%"]);
-    await page.locator('[data-epquien="per"]').click();
-    await expect(page.locator("#economia .ec-bars li .srci")).toHaveCount(9);
     expect(await ninguna()).toBe(0);
     // Deuda: las partes suman el total de antes, los pagos llegan a 2058 y las dos cuentas del proceso van aparte
-    await page.locator('[data-ectab="deu"]').click();
+    await page.locator('.ec-cr [data-ecr=""]').click();
+    await page.locator('.ec-bx[data-ecr="deu"]').click();
     await expect(page).toHaveURL(/#economia\/deuda$/);
     await expect(page.locator(".ed-l li")).toHaveCount(6);
     const antes = await page.locator(".ed-l li b").evaluateAll((l) => l.reduce((a, b) => a + Number(b.textContent.match(/\$([\d,]+)/)[1].replace(/,/g, "")), 0));
@@ -285,9 +340,9 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".ed-c > div")).toHaveCount(2);
     await expect(page.locator(".ed-j li")).toHaveCount(9);
     await expect(page.locator(".ed-j li .srci")).toHaveCount(9);
-    await page.locator('[data-ectab="imp"]').click();
+    await page.goto("/#economia/impuestos/individuos");
     await page.reload();
-    await expect(page.locator('[data-ectab="imp"]')).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#ecNv > .ec-pz h2")).toContainText("individuos");
     await expect(page.locator(".ep-tr li")).toHaveCount(5);
   });
 
@@ -1206,7 +1261,7 @@ test.describe("Estructura", () => {
   });
 
   test("Gráficas y análisis", async ({ page, errores }) => {
-    await abrir(page, "#economia");
+    await abrir(page, "#economia/graficas");
     await page.locator("#ecoOpen").click();
     await expect(page.locator("#ecowin")).toBeVisible();
     await page.locator("#ecoClose").click();

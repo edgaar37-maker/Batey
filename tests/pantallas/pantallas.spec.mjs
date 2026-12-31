@@ -903,6 +903,25 @@ test.describe("Toques en el teléfono", () => {
     await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
   });
 
+  test("La barra de abajo sale entera con «Hide Toolbar» de Safari (medidas de un iPhone)", async ({ page, errores }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    // lo que informó Safari: se ven los puntos 46 a 799 de lo fijo, y los recuadros se cuentan desde lo visible
+    await page.addInitScript(() => {
+      window.safari = { offsetTop: 0, height: 844 };
+      for (const k of ["offsetTop", "height"]) Object.defineProperty(visualViewport, k, { get: () => window.safari[k] });
+      const rect = Element.prototype.getBoundingClientRect;
+      Element.prototype.getBoundingClientRect = function () { const r = rect.call(this); return new DOMRect(r.x, r.y - window.safari.offsetTop, r.width, r.height); };
+    });
+    await abrir(page, "#gobierno");
+    const fin = async () => { const b = await page.locator(".tabbar").boundingBox(); return Math.round(b.y + b.height); };
+    const safari = (offsetTop, height) => page.evaluate(([offsetTop, height]) => { window.safari = { offsetTop, height }; visualViewport.dispatchEvent(new Event("resize")); }, [offsetTop, height]);
+    await expect.poll(fin).toBe(844);
+    await safari(46, 753);
+    await expect.poll(fin).toBe(799);
+    await safari(0, 844); // vuelve la barra de Safari
+    await expect.poll(fin).toBe(844);
+  });
+
   test("Mapa: dos dedos lo acercan sin escoger nada, salen los nombres y un toque escoge el municipio", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, "#gobierno");

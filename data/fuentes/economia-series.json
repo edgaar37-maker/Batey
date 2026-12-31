@@ -1,6 +1,6 @@
 {
  "nota": "Series de la pestaña Economía: cada cifra con su documento oficial y el lugar exacto. Lo escribe scripts/economia_series.py; no editar a mano.",
- "consultado": "2026-12-31",
+ "consultado": "2026-12-30",
  "series": {
   "gdp": {
    "nombre": "Producto interno bruto",

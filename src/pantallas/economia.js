@@ -264,8 +264,8 @@
       if (!["per", "gob", "imp", "pro", "deu"].every(REC.hay)) return REC.falta();
       var o = function (k) { return REC.ori(k).v / 1000; }, f = last("fed"), d = last("debt"), y = f.yr === d.yr ? String(f.yr) : f.yr + ", " + d.yr;
       var col = function (c, t, h) { return '<div class="ec-' + c + '"><h3><svg viewBox="0 0 24 24" aria-hidden="true">' + ICM[c] + '</svg>' + esc(tt(t)) + '</h3>' + h + '</div>'; };
-      // El degradado (escogido por el dueño, 31 dic. 2026): cada parte que paga el presupuesto se funde en el color de este, a su misma altura
-      var P = ["pro", "imp", "gob"].map(o), fl = P.map(function (v, i) { return '<i style="--v:' + (v / 1000).toFixed(3) + ';--p:' + [14, 24, 34][i] + '%"></i>'; }).join("");
+      // El degradado (escogido por el dueño, 31 dic. 2026): cada parte que paga el presupuesto se funde en el color de este, a su misma altura; la última es el PAN, que va en «Al ciudadano» y pasa por el presupuesto
+      var P = [o("pro"), o("imp"), REC.gobv() / 1000], fl = P.concat(REC.pan().v).map(function (v, i) { return '<i style="--v:' + (v / 1000).toFixed(3) + ';--p:' + [14, 24, 34, 34][i] + '%"></i>'; }).join("");
       return '<section class="ec-mp">' + col("in", "emIn", caja("pro", "emPro", P[0], "ch") + caja("imp", "emImp", P[1]) + '<div class="ec-fed">' + caja("gob", "emGob", P[2]) + '<span class="ec-fedt"><em>' + esc(tt("emFed")) + '</em></span>' + caja("per", "emPer", REC.citv()) + '</div>') +
         '<div class="ec-fl" aria-hidden="true">' + fl + '</div>' +
         col("out", "emOut", caja("pre", "emPreG", D.org.total[2] / 1000, "gr")) + col("owe", "emOwe", caja("deu", "emDeu", d.v, "gr")) +

@@ -166,11 +166,12 @@ test.describe("Pestañas", () => {
     await expect(page.locator(".ec-fed .ec-bx")).toHaveCount(2);
     // Entra, Sale y Debe: títulos a la misma altura, más grandes que lo de adentro, y lo que paga el presupuesto mide lo mismo que él
     await expect(page.locator(".ec-mp h3")).toHaveText(["Entra", "Sale", "Debe"]);
-    const m = await page.locator(".ec-mp").evaluate((e) => { const r = (s) => e.querySelector(s).getBoundingClientRect(), f = (s) => parseFloat(getComputedStyle(e.querySelector(s)).fontSize); return { h: [...e.querySelectorAll("h3")].map((x) => x.getBoundingClientRect().top), pre: r('[data-ecr="pre"]'), pro: r('[data-ecr="pro"]').top, gob: r('[data-ecr="gob"]').bottom, t: f("h3"), l: f(".ec-bx span") }; });
+    const m = await page.locator(".ec-mp").evaluate((e) => { const r = (s) => e.querySelector(s).getBoundingClientRect(), f = (s) => parseFloat(getComputedStyle(e.querySelector(s)).fontSize); return { h: [...e.querySelectorAll("h3")].map((x) => x.getBoundingClientRect().top), pre: r('[data-ecr="pre"]'), pro: r('[data-ecr="pro"]').top, gob: r('.ec-fl').bottom, fin: r('[data-ecr="gob"]').bottom, t: f("h3"), l: f(".ec-bx span") }; });
     expect(new Set(m.h).size).toBe(1);
     expect(m.t).toBeGreaterThan(m.l * 1.5);
     expect(Math.abs(m.pre.top - m.pro)).toBeLessThan(1);
     expect(Math.abs(m.pre.bottom - m.gob)).toBeLessThan(1);
+    expect(m.gob - m.fin).toBeGreaterThan(10); // el PAN: la parte de «Al ciudadano» que pasa por el presupuesto
     // Los años de las cifras, en el ⓘ
     await page.locator(".ec-mp > .srci").click();
     await expect(page.locator(".srcpop")).toContainText("2026-27");
@@ -282,16 +283,12 @@ test.describe("Pestañas", () => {
     const ninguna = () => page.locator("#economia .ec-sw button, #economia .mz, #economia .ep-tr li > *").evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1).length);
     const sumaMz = () => page.locator(".mz").evaluateAll((l) => l.reduce((a, b) => a + Number(b.getAttribute("aria-label").match(/\$([\d,]+(?:\.\d+)?) millones/)[1].replace(/,/g, "")), 0));
     await abrir(page, "#economia/federales");
-    // Sin contar doble: el PAN ya está en el presupuesto y los subsidios a industrias no van a personas
-    await expect(page.locator(".ec-tt")).toContainText("$35,517 millones");
-    expect(Math.abs(await sumaMz() - 35517)).toBeLessThan(10);
-    await page.locator(".ec-tt .srci").click();
-    await expect(page.locator(".srcpop")).toContainText("$38,798 millones");
-    await expect(page.locator(".srcpop")).toContainText("$2,941 millones");
-    await page.locator(".srcpop-x").click();
-    await expect(page.locator('.ec-nt [data-ecr="gob/adsef"]')).toBeVisible();
+    // Sin contar doble: el PAN va aquí y se resta de «Al gobierno»; los subsidios a industrias no van a personas
+    await expect(page.locator(".ec-tt")).toContainText("$38,457 millones");
+    expect(Math.abs(await sumaMz() - 38457)).toBeLessThan(10);
+    await expect(page.locator('.mz[data-ecr="per/nutricion"]')).toHaveCount(1);
     await page.locator("[data-eptodo]").click();
-    await expect(page.locator(".ec-bars.dos li .srci")).toHaveCount(11);
+    await expect(page.locator(".ec-bars.dos li .srci")).toHaveCount(12);
     await page.locator('.ec-bars [data-ecr="per/medicare"]').click();
     await expect(page.locator("#epPlot .cg")).toHaveCount(10);
     await page.locator(".ed-tab summary").click();
@@ -299,7 +296,13 @@ test.describe("Pestañas", () => {
     await page.locator('.ec-cr [data-ecr="per"]').click();
     await page.locator('.ec-sw [data-ecr="gob"]').click();
     await expect(page).toHaveURL(/#economia\/federales-gobierno$/);
-    expect(Math.abs(await sumaMz() - 14933)).toBeLessThan(10);
+    expect(Math.abs(await sumaMz() - 11992)).toBeLessThan(10);
+    expect(await page.locator("#epMz").evaluate((e) => { const d = e.getBoundingClientRect().right; return [...e.children].filter((b) => b.getBoundingClientRect().right > d + 1).length; })).toBe(0);
+    await expect(page.locator(".ec-tt")).toContainText("$11,992 millones");
+    await page.locator(".ec-tt .srci").click();
+    await expect(page.locator(".srcpop")).toContainText("$14,933 millones");
+    await expect(page.locator(".srcpop")).toContainText("$2,941 millones");
+    await page.locator(".srcpop-x").click();
     await expect(page.locator(".ep-l li")).toHaveCount(15);
     await page.locator('[data-epfi="fg_salud"]').click();
     await expect(page.locator(".ep-g h4")).toHaveText("Departamento de Salud, 2016 a 2025");

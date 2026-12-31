@@ -850,6 +850,39 @@ test.describe("Toques en el teléfono", () => {
     await expect(mapa).toHaveAttribute("viewBox", /^0\.00 0\.00 640/);
   });
 
+  test("La barra de abajo se queda a la vista con la página ampliada, también en el tope", async ({ page, errores }) => {
+    await abrir(page, "#gobierno");
+    const cdp = await page.context().newCDPSession(page);
+    const mover = async (a, b) => {
+      const en = (k) => a.map(([x, y], id) => ({ id, x: x + (b[id][0] - x) * k, y: y + (b[id][1] - y) * k }));
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: en(0) });
+      for (let k = 1; k <= 10; k++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: en(k / 10) }); await page.waitForTimeout(16); }
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    };
+    const zoom = () => page.evaluate(() => visualViewport.scale);
+    // cuánto se aparta la barra de los bordes de lo que se ve: izquierda, derecha y abajo
+    const fuera = () => page.evaluate(() => { const r = document.querySelector(".tabbar").getBoundingClientRect(), v = visualViewport; return Math.max(Math.abs(r.left - v.offsetLeft), Math.abs(r.right - v.offsetLeft - v.width), Math.abs(r.bottom - v.offsetTop - v.height)); });
+    // dos dedos en la orilla de la tarjeta, debajo del dibujo: acercan el mapa, no la página
+    const t = await page.locator("#elec .mapcol").boundingBox(), m = await page.locator("#elec .emap").boundingBox(), y = (m.y + m.height + t.y + t.height) / 2;
+    await mover([[180, y], [230, y]], [[110, y], [300, y]]);
+    expect(await zoom()).toBe(1);
+    expect(+(await page.locator("#elec .emap").getAttribute("viewBox")).split(" ")[2]).toBeLessThan(500);
+    // la página ampliada un poco: la barra sigue lo que se ve, en el tope y al bajar
+    await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1.3 });
+    expect(await zoom()).toBeGreaterThan(1.2);
+    await expect.poll(fuera).toBeLessThan(2);
+    const abajo = page.viewportSize().height - 260;
+    await mover([[150, abajo]], [[150, 150]]);
+    await expect.poll(() => page.evaluate(() => scrollY + visualViewport.offsetTop)).toBeGreaterThan(50);
+    await expect.poll(fuera).toBeLessThan(2);
+    // y responde donde se ve (cuando la página ya paró: un toque mientras corre solo la detiene)
+    await page.waitForTimeout(700);
+    const b = await page.evaluate(() => { const r = document.querySelector('.tabbar [data-tab="econ"]').getBoundingClientRect(), v = visualViewport; return { x: r.left + r.width / 2 - v.offsetLeft, y: r.top + r.height / 2 - v.offsetTop }; });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [b] });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect(page.locator("body")).toHaveAttribute("data-tab", "econ");
+  });
+
   test("Mapa: dos dedos lo acercan sin escoger nada, salen los nombres y un toque escoge el municipio", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, "#gobierno");

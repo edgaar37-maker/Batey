@@ -298,16 +298,18 @@
   }
   function elecPinch(svg) {
     if (!svg) return;
-    var s = null, wt = 0;
+    // toda la tarjeta sirve, no solo el dibujo: en un teléfono el mapa es bajito y, si un dedo caía fuera, se ampliaba
+    // la página entera en vez del mapa
+    var s = null, wt = 0, box = svg.closest(".mapcol") || svg;
     function two(T) { return { x: (T[0].clientX + T[1].clientX) / 2, y: (T[0].clientY + T[1].clientY) / 2, d: Math.max(10, Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY)) }; }
-    // los dedos que empezaron sobre el mapa (cada uno puede estar en un municipio distinto: targetTouches no sirve)
-    function on(e) { return Array.prototype.filter.call(e.touches, function (t) { return svg.contains(t.target); }); }
+    // los dedos que empezaron sobre la tarjeta del mapa (cada uno puede estar en un municipio distinto: targetTouches no sirve)
+    function on(e) { return Array.prototype.filter.call(e.touches, function (t) { return box.contains(t.target); }); }
     function start(T) { var q = T.length > 1 ? two(T) : { x: T[0].clientX, y: T[0].clientY, d: 0 }; s = freeStart(svg, q.x, q.y); s.d = q.d; }
-    svg.addEventListener("touchstart", function (e) {
+    box.addEventListener("touchstart", function (e) {
       var T = on(e); if (T.length < 2) return; // un dedo: desplaza la página o, acercado, mueve el mapa (elecPan)
       e.preventDefault(); EDRAG = null; ELEC.pinch = true; svg.classList.remove("panning"); start(T);
     }, { passive: false });
-    svg.addEventListener("touchmove", function (e) {
+    box.addEventListener("touchmove", function (e) {
       if (!s) { if (EDRAG && EDRAG.moved && e.cancelable) e.preventDefault(); return; } // el dedo ya mueve el mapa: la página no se desplaza
       e.preventDefault();
       var T = on(e);
@@ -319,9 +321,9 @@
       var T = on(e); if (T.length) { start(T); return; } // al levantar un dedo, el otro sigue moviendo el mapa
       s = null; ELEC.pinch = false; ELEC.noclick = Date.now() + 350; freeEnd(svg);
     }
-    svg.addEventListener("touchend", end); svg.addEventListener("touchcancel", end);
+    box.addEventListener("touchend", end); box.addEventListener("touchcancel", end);
     // la rueda sirve en toda la tarjeta: el mapa acercado llega hasta sus bordes
-    (svg.closest(".mapcol") || svg).addEventListener("wheel", function (e) {
+    box.addEventListener("wheel", function (e) {
       if (!e.ctrlKey) return; e.preventDefault();
       var w = freeStart(svg, e.clientX, e.clientY); freeTo(svg, w, e.clientX, e.clientY, w.z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .01));
       clearTimeout(wt); wt = setTimeout(function () { freeEnd(svg); }, 180);

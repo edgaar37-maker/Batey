@@ -170,10 +170,12 @@ test.describe("Pestañas", () => {
     // El dinero federal es un recuadro con sus dos partes, y los informes quedan a la vista debajo
     await expect(page.locator(".ec-fed .ec-bx")).toHaveCount(2);
     await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
+    await expect(page.locator(".ec-nov .nov-up .nov-ue").first()).toBeVisible();
     // Tocar, tocar un pedazo y volver con «atrás», con el camino de arriba y con Escape
     await page.locator('.ec-bx[data-ecr="per"]').click();
     await expect(page).toHaveURL(/#economia\/federales$/);
     await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Dinero federal directo al ciudadano");
+    await expect(page.locator(".ec-nov")).toBeHidden(); // los informes, solo en la página principal
     await page.locator('.mz[data-ecr="per/medicare"]').click();
     await expect(page).toHaveURL(/#economia\/federales\/medicare$/);
     await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Medicare");
@@ -184,6 +186,7 @@ test.describe("Pestañas", () => {
     await expect(page.locator("#ecNv > .ec-pz h2")).toHaveText("Dinero federal directo al ciudadano");
     await page.locator('.ec-cr [data-ecr=""]').click();
     await expect(page.locator(".ec-mp")).toBeVisible();
+    await expect(page.locator(".ec-nov")).toBeVisible();
     await expect(page).toHaveURL(/#economia$/);
     await page.locator('.ec-bx[data-ecr="deu"]').click();
     await expect(page.locator(".ec-tt")).toContainText("$44,894");
@@ -229,9 +232,8 @@ test.describe("Pestañas", () => {
     await page.locator(".ec-tab summary").click();
     await expect(page.locator(".ec-tab tr").nth(1)).toContainText("2025");
     expect(await page.locator(".ec-tab td .srci").count()).toBe(await page.locator(".ec-tab tr").count() - 1);
-    // Informes recientes y próximos, como «Lo más reciente» de Gobierno
-    await expect(page.locator(".ec-nov .nov-it")).toHaveCount(6);
-    await expect(page.locator(".ec-nov .nov-up .nov-ue").first()).toBeVisible();
+    // Los informes no salen con un recuadro abierto
+    await expect(page.locator(".ec-nov")).toBeHidden();
     await expect(page.locator("#ecJ")).toHaveCount(0);
     // Lo que decide la Junta va en Presupuesto; la dirección vieja también llega
     await page.goto("/#economia/junta");

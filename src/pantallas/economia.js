@@ -278,7 +278,8 @@
       if (ruta.length) return panel();
       return (state === "ok" ? plano() : REC.falta()) + '<button type="button" class="ec-gr" data-ecr="gra"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M2 19l9-8 7 5L32 4"/></svg><span><b>' + esc(tt("emGra")) + '</b><small>' + esc(tt("emGraS")) + '</small></span><i aria-hidden="true">&rsaquo;</i></button>';
     }
-    function pinta(nv) { nv.innerHTML = vista(); hecha = state === "ok" ? ruta.join("/") : null; plot(); REC.draw(); }
+    // Los informes salen solo con el mapa, no con un recuadro abierto (pedido del dueño, 31 dic. 2026)
+    function pinta(nv) { nv.innerHTML = vista(); nv.nextElementSibling.style.display = ruta.length ? "none" : ""; hecha = state === "ok" ? ruta.join("/") : null; plot(); REC.draw(); }
     function render() {
       var el = document.getElementById("economia");
       if (state === "load") load(state = "wait");

@@ -282,8 +282,16 @@ test.describe("Pestañas", () => {
     const ninguna = () => page.locator("#economia .ec-sw button, #economia .mz, #economia .ep-tr li > *").evaluateAll((l) => l.filter((b) => b.scrollWidth > b.clientWidth + 1).length);
     const sumaMz = () => page.locator(".mz").evaluateAll((l) => l.reduce((a, b) => a + Number(b.getAttribute("aria-label").match(/\$([\d,]+(?:\.\d+)?) millones/)[1].replace(/,/g, "")), 0));
     await abrir(page, "#economia/federales");
+    // Sin contar doble: el PAN ya está en el presupuesto y los subsidios a industrias no van a personas
+    await expect(page.locator(".ec-tt")).toContainText("$35,517 millones");
+    expect(Math.abs(await sumaMz() - 35517)).toBeLessThan(10);
+    await page.locator(".ec-tt .srci").click();
+    await expect(page.locator(".srcpop")).toContainText("$38,798 millones");
+    await expect(page.locator(".srcpop")).toContainText("$2,941 millones");
+    await page.locator(".srcpop-x").click();
+    await expect(page.locator('.ec-nt [data-ecr="gob/adsef"]')).toBeVisible();
     await page.locator("[data-eptodo]").click();
-    await expect(page.locator(".ec-bars.dos li .srci")).toHaveCount(13);
+    await expect(page.locator(".ec-bars.dos li .srci")).toHaveCount(11);
     await page.locator('.ec-bars [data-ecr="per/medicare"]').click();
     await expect(page.locator("#epPlot .cg")).toHaveCount(10);
     await page.locator(".ed-tab summary").click();

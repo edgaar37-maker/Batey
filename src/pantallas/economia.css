@@ -174,11 +174,13 @@ div.nov-ue { cursor: default; } .ec-nov .nov-ue, .ec-nov .nov-ue * { min-width: 
 .ec-bx:hover { box-shadow: inset 0 0 0 1.5px var(--link); }
 .ec-bx:focus-visible { outline: 2px solid var(--link); outline-offset: -3px; }
 .ec-bx span { font: 500 13.5px/1.2 var(--f-sans); color: var(--ink2); } .ec-bx b { font: 600 21px/1.15 var(--f-serif); white-space: nowrap; } .ec-bx.gr b { font-size: 32px; }
-.ec-bx.ch { flex-direction: row; gap: 10px; border-radius: 8px 8px 0 0; background: color-mix(in srgb, var(--c) 14%, var(--paper)); } .ec-bx.ch span { line-height: 1; } .ec-bx.ch b { font-size: 17px; line-height: 1; }
-.ec-out .ec-bx { border-radius: 8px; background: color-mix(in srgb, var(--c) 40%, var(--paper)); }
+.ec-bx.ch { flex-direction: row; gap: 10px; border-radius: 8px 0 0; background: color-mix(in srgb, var(--c) 14%, var(--paper)); } .ec-bx.ch span { line-height: 1; } .ec-bx.ch b { font-size: 17px; line-height: 1; }
+.ec-out .ec-bx { border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--c) 40%, var(--paper)); }
 /* La deuda, rayada: no es dinero que se mueve */
 .ec-owe .ec-bx { border: 2px dashed var(--c); border-radius: 8px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 17%, var(--paper)) 0 9px, color-mix(in srgb, var(--c) 12%, var(--paper)) 9px 18px) color-mix(in srgb, var(--c) 14%, var(--paper)); }
-.ec-fl { display: block; width: 100%; height: calc(var(--v) * var(--k)); margin-top: 42px; fill: var(--ecin); }
+/* Lo que paga el presupuesto se funde en su color; la raya que separa cada parte se desvanece con él */
+.ec-fl { margin-top: 42px; } .ec-fl i { position: relative; display: block; height: calc(var(--v) * var(--k)); background: linear-gradient(90deg, color-mix(in srgb, var(--ecin) var(--p), var(--paper)), color-mix(in srgb, var(--ecout) 40%, var(--paper))); }
+.ec-fl i::before { content: ""; position: absolute; inset: 0 0 auto; height: 1.5px; background: linear-gradient(90deg, var(--paper), transparent); } .ec-fl i:first-child::before { background: var(--paper); }
 /* El dinero federal es un solo recuadro con sus dos partes */
 .ec-fed { position: relative; border-radius: 0 0 8px 8px; overflow: hidden; background: color-mix(in srgb, var(--c) 34%, var(--paper)); }
 .ec-fed .ec-bx { background: none; } .ec-fed .ec-fedt + .ec-bx { border-top: 2px dashed color-mix(in srgb, var(--c) 55%, var(--paper)); box-shadow: none; } .ec-fed .ec-bx:hover { box-shadow: inset 0 0 0 1.5px var(--link); }

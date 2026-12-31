@@ -81,10 +81,6 @@
     var q = H.el.querySelector("#hxq"); if (q && q.value) hxFilter(q.value);
   }
   function hxCurVisual() { var H = HX; return H.el.querySelector(H.view === "map" ? ".hxmap" : ".hxsvg"); }
-  function hxRulesLinks(kind) {
-  var L = kind === "mayors" ? [["munis", "munisBtnS"]] : [["rules", "rulesBtn"], ["seats", "seatsBtnS"], ["munis", "munisBtnS"]];
-  return '<p class="hxrules">' + L.map(function (x) { return '<button type="button" class="lnk" data-hxrules="' + x[0] + '">' + esc(tt(x[1])) + '</button>'; }).join('<span aria-hidden="true">·</span>') + '</p>';
-}
 // Conteo de alcaldes por partido: en la pestaña Alcaldías va arriba, donde el Senado y la Cámara llevan el círculo de sesión.
 function myBar(d) { var c = {}; d.items.forEach(function (it) { c[it.party] = (c[it.party] || 0) + 1; }); return '<span class="mybar">' + Object.keys(c).map(function (p) { return '<span><i class="sw" style="background:' + pcol(p) + '"></i>' + esc(p) + ' <b>' + c[p] + '</b></span>'; }).join('') + '</span>'; }
 // opts.inline: la ficha completa del cuerpo se dibuja dentro de ese contenedor (pestañas Senado, Cámara y Alcaldías de Gobierno),
@@ -106,7 +102,7 @@ function openHx(kind, from, opts) {
     // extra information (nothing left behind)
     var more = "", srcNotes = [];
     if (kind === "mayors") {
-      more = '<div class="hxhow"><h4>' + esc(tt("munisTitle")) + '</h4><div class="hxhowg">' + [1, 2, 3, 4, 5, 6].map(function (k) { return '<details class="hxmore"' + (k === 1 ? ' open' : '') + '><summary>' + esc(tt("mu" + k + "h")) + '</summary><p class="hxrule">' + esc(tt("mu" + k + "p")) + '</p></details>'; }).join("") + '</div><div class="hxmuni">' + munisPanel().right + '</div></div>';
+      more = '<div class="hxhow"><h4>' + esc(tt("munisTitle")) + '</h4><div class="hxhowg">' + [1, 2, 3, 4, 5, 6].map(function (k) { return '<details class="hxmore"' + (k === 1 ? ' open' : '') + '><summary>' + esc(tt("mu" + k + "h")) + '</summary><p class="hxrule">' + esc(tt("mu" + k + "p")) + '</p></details>'; }).join("") + '</div><div class="hxmuni">' + munisPanel() + '</div></div>';
     } else {
       var SV = kind === "senate" && D.senVotes && D.senVotes.term === ELEC.term ? D.senVotes : null;
       if (SV) more = '<div class="hxhow hxvotes"><h4>' + esc(tt("vtH", { n: SV.list.length })) + '</h4><ul class="hxvl">' + byDate(SV.list).map(function (o) { var v = o.v, i = o.i, c = vtCount(v); return '<li><button type="button" data-hxvote="' + i + '" aria-pressed="false"><span class="vtm"><b>' + esc(v.m) + '</b> · ' + esc(fmtDate(v.d)) + (v.st_es ? ' · <i>' + esc(es ? v.st_es : v.st_en) + '</i>' : '') + '</span><span class="vtt">' + esc(es ? v.es : v.en) + '</span>' + vtBar(c) + '</button></li>'; }).join("") + '</ul>'; 
@@ -159,7 +155,6 @@ function openHx(kind, from, opts) {
     el.addEventListener("click", function (e) {
       var tg = e.target, H = HX; if (!H) return;
       if (tg.closest("[data-hxclose]")) { closeHx(); return; }
-      var rl = tg.closest("[data-hxrules]"); if (rl) { var rk = rl.dataset.hxrules; closeHx(); select(rk, rk); return; }
       if (tg.closest("[data-hxback]")) { hxSelect(null); return; }
       var vw = tg.closest("[data-hxview]"); if (vw) { hxSetView(vw.dataset.hxview); return; }
       var lb = tg.closest("[data-hxlab]"); if (lb) { H.lab = lb.dataset.hxlab; Array.prototype.forEach.call(el.querySelectorAll("[data-hxlab]"), function (b) { b.setAttribute("aria-pressed", String(b === lb)); }); hxLabels(); return; }
@@ -167,8 +162,6 @@ function openHx(kind, from, opts) {
       var zb = tg.closest("[data-hxz]"); if (zb) { var z = +zb.dataset.hxz, v = H.vb; if (z === 0) hxVB(H.vb0, true); else hxZoomAt(z > 0 ? 1.8 : 1 / 1.8, v.x + v.w / 2, v.y + v.h / 2, true); return; }
       var go = tg.closest("[data-hxgo]"); if (go && H.inline && (go.dataset.hxgo === "senate" || go.dataset.hxgo === "house")) { var gv = H.view; govTab(go.dataset.hxgo === "senate" ? "sen" : "cam"); if (HX && gv !== "hemi") hxSetView(gv); return; }
       if (go) { var kd = go.dataset.hxgo, vv = H.view === "map" && hxMapOk(kd) ? "map" : null, fr = document.querySelector('.hxbtn[data-hx="' + kd + '"]'); openHx(kd, fr, { noAnim: true, view: vv }); return; }
-      var gvb = tg.closest("[data-hxgov]"); if (gvb) { var gid = gvb.dataset.hxgov; closeHx(true); select("gov", gid); return; }
-      var pn = tg.closest("[data-hxpanel]"); if (pn) { closeHx(true); select("munis", "munis"); return; }
       var dkb = tg.closest("[data-hxdk]"); if (dkb) { var dk = dkb.dataset.hxdk, key = H.kind === "senate" ? dk : +dk, same3 = H.sel && H.sel.t === "d" && String(H.sel.key) === dk; hxSelect(same3 ? null : { t: "d", key: key }); return; }
       if (tg.closest("[data-hxsen]") && H.sel && H.sel.t === "m") { var sm = H.data.items[H.sel.k] && H.data.items[H.sel.k].m; if (sm) SEN.open(ELEC.term, sm.name, false, H.kind); return; }
       var sfb = tg.closest("[data-hxsf]"); if (sfb) { hxSeatF(sfb.dataset.hxsf); return; }

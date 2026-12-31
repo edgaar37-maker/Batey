@@ -2,7 +2,7 @@
 """Fuentes que cita la app (fuera del inventario del Instituto), para el repertorio conjunto.
 
 Recorre data/data.js en las secciones indicadas (Estructura: organigrama, gabinete, jueces del
-Supremo y cronología económica; Gobierno: gobernantes, eventos, ayudas, legisladores, alcaldías,
+Supremo; Economía; Gobierno: gobernantes, legisladores, alcaldías,
 votaciones, leyes y comisionados), junta cada fuente citada (URL + título) con la
 entidad que la PRODUCE y, para los documentos oficiales o de dominio público (PDF, Excel,
 CSV, ZIP o informes del gobierno federal), baja una copia y calcula su huella SHA-256.
@@ -25,9 +25,10 @@ DOCS = "data/fuentes/documentos-citados.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; Borinquen-investigacion-civica)"}
 MAX_BYTES = 200 * 1024 * 1024
 
-# Dónde se cita cada sección de data/data.js (clave de PR_DATA → lugar en la app)
-SECCIONES = {"org": ["estructura/organigrama"], "cabinet": ["estructura/gabinete"], "indicators": ["estructura/cronologia"],
-             "governors": ["gobierno/gobernantes", "estructura/cronologia"], "events": ["estructura/cronologia"], "aid": ["estructura/cronologia"],
+# Dónde se cita cada sección de data/data.js (clave de PR_DATA → lugar en la app). «estructura/cronologia» es la pantalla
+# Economía: la clave guardada en la base conserva el nombre de donde estaban antes esas gráficas
+SECCIONES = {"org": ["estructura/organigrama"], "cabinet": ["estructura/gabinete"],
+             "governors": ["gobierno/gobernantes"], "events": ["estructura/cronologia"], "econ": ["estructura/cronologia"],
              "members": ["gobierno/legisladores"], "legislature": ["gobierno/legisladores"], "mayors": ["gobierno/alcaldias"],
              "senVotes": ["gobierno/votaciones"], "houseBills": ["gobierno/leyes"], "commissioners": ["gobierno/comisionados"],
              "regulations": ["gobierno/reglamentos"], "audits": ["gobierno/auditorias"], "jsf": ["estructura/jsf"]}
@@ -169,7 +170,7 @@ def juntar(D):
         for l in lugares: walk(o, l)
     for k, lugares in SECCIONES.items(): walk_all(D.get(k), lugares)
     # Fuentes de las reglas electorales (alcaldías y escaños), en data.js bajo rulesSources
-    for sub, lugares in (("munis", SECCIONES["mayors"]), ("municipios", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"]), ("distritos", SECCIONES["legislature"]), ("regs", SECCIONES["regulations"]), ("audits", SECCIONES["audits"]), ("jsf", SECCIONES["jsf"]), ("junta", SECCIONES["jsf"]), ("econ", SECCIONES["indicators"]), ("gov", SECCIONES["governors"]), ("rc", SECCIONES["commissioners"]), ("laws", SECCIONES["houseBills"]), ("orders", SECCIONES["governors"][:1]), ("rcvote", SECCIONES["commissioners"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
+    for sub, lugares in (("munis", SECCIONES["mayors"]), ("municipios", SECCIONES["mayors"]), ("seats", SECCIONES["legislature"]), ("distritos", SECCIONES["legislature"]), ("regs", SECCIONES["regulations"]), ("audits", SECCIONES["audits"]), ("jsf", SECCIONES["jsf"]), ("junta", SECCIONES["jsf"]), ("econ", SECCIONES["econ"]), ("gov", SECCIONES["governors"]), ("rc", SECCIONES["commissioners"]), ("laws", SECCIONES["houseBills"]), ("orders", SECCIONES["governors"]), ("rcvote", SECCIONES["commissioners"])): walk_all((D.get("rulesSources") or {}).get(sub), lugares)
     # Enlaces sin título propio: perfiles y contactos oficiales, actas de votación, biografías
     for key, M in (D.get("members") or {}).items():
         cuerpo = "senador" if key.startswith("senate") else "representante"

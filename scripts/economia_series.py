@@ -436,7 +436,6 @@ S = {
  "gnp": ("Producto nacional bruto", "millones de dólares", "fiscal", "Junta de Planificación", une(informe_2013(1, "Producto nacional bruto", range(2004, 2011)), ape("1", "Producto bruto"))),
  "act": ("Índice de Actividad Económica", "índice, enero de 1980 = 100", "fiscal", "Departamento de Desarrollo Económico y Comercio", de_hoja("indice-de-actividad-economica-coincidente", r"\.zip$", r"Data.*\.xlsx$", "EAI01", "Average")),
  "unemp": ("Desempleo", "por ciento", "natural", "Negociado de Estadísticas del Trabajo federal (BLS)", bls("LAUST720000000000003")),
- "lf": ("Fuerza laboral (cronología)", "personas", "natural", "Negociado de Estadísticas del Trabajo federal (BLS)", bls("LAUST720000000000006")),
  "part": ("Participación laboral", "por ciento", "natural", "Departamento del Trabajo y Recursos Humanos", participacion()),
  "cpi": ("Inflación", "por ciento", "fiscal", "Junta de Planificación, con el índice de precios del Departamento del Trabajo y Recursos Humanos", ape("1", "Tasa de inflación")),
  "medinc": ("Ingreso mediano del hogar", "dólares", "natural", "Negociado del Censo federal", censo("medinc")),

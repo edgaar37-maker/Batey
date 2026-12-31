@@ -60,15 +60,6 @@
   }
   // Máximo de miembros de la Legislatura Municipal (art. 1.020 del Código Municipal, como lo enmendó la Ley 97-2026)
   function legSize(p, n) { return n === "San Juan" ? 17 : n === "Culebra" ? 5 : p >= 40000 ? 16 : p >= 20000 ? 14 : 12; }
-  function mayorLine(name, withName) {
-    var MY = D.mayors, r = MY && MY.rows[name], h = "";
-    if (withName) h += '<p class="mname"><b>' + esc(name) + '</b></p>';
-    if (!r) return h;
-    h += '<p class="mayor"><i class="sw" style="background:' + pcol(r.p) + '"></i><span class="ml">' + esc(tt("mayorLbl")) + '</span> <b>' + esc(r.m) + '</b> <small>' + esc(r.p) + '</small> ' + fuA(MY.src[0].u, "&#8599;", esc(tt("mayorSrc"))) + '' + (r.note ? '<small class="mnote">' + esc(r.note[lang] || r.note.en) + '</small>' : '') + '</p>';
-    var pp = MY.pop && MY.pop[name];
-    if (pp) h += '<p class="mleg"><span class="ml">' + esc(tt("mlLbl")) + '</span> <b>' + esc(tt("mlN", { n: legSize(pp, name) })) + '</b> <small>' + esc(tt("mlPop", { p: fmtN(pp) })) + '</small> <button type="button" class="lnk" data-munis>' + esc(tt("mlHow")) + ' &rarr;</button></p>';
-    return h;
-  }
   // Ficha de un municipio: alcalde, senadores y representantes, cada grupo con su rótulo
   function muniInfo(i) {
     var mu = D.map.munis[i], MY = D.mayors, r = !isOld() && MY && MY.rows[mu.n], pp = MY && MY.pop && MY.pop[mu.n], h = '<div class="mcard">';
@@ -404,17 +395,9 @@
     // Sin selección no hay recuadro, en ningún cuatrienio (las reglas y el reparto están en la ventana de cada cuerpo)
     return "";
   }
-  function seatBars(yr) {
-    function one(ch, name, base, dist) {
-      var lt = yr && legById[ch + "-" + yr], tot = (lt && lt.seats_total) || base, al = tot - dist;
-      return '<div class="sbar"><b>' + esc(name) + ' · ' + tot + '</b><div><span class="s-d" style="flex:' + dist + '">' + esc(tt("elecBarD", { n: dist })) + '</span><span class="s-al" style="flex:' + al + '">' + esc(tt("elecBarAl", { n: al })) + '</span></div></div>';
-    }
-    return '<div class="seatbars">' + one("senate", tt("elecSenate"), 27, 16) + one("house", tt("elecHouse"), 51, 40) + '</div>';
-  }
   function munisPanel() {
-    var MY = D.mayors, pop = MY.pop || {}, names = Object.keys(pop), cnt = { 17: [], 16: [], 14: [], 12: [], 5: [] }, tot = 0, rules = "";
+    var MY = D.mayors, pop = MY.pop || {}, names = Object.keys(pop), cnt = { 17: [], 16: [], 14: [], 12: [], 5: [] }, tot = 0;
     names.forEach(function (n) { var s = legSize(pop[n], n); cnt[s].push(n); tot += s; });
-    [1, 2, 3, 4, 5, 6].forEach(function (k) { rules += '<div class="rule"><span class="n">' + k + '</span><div><h4>' + esc(tt("mu" + k + "h")) + '</h4><p>' + esc(tt("mu" + k + "p")) + '</p></div></div>'; });
     var pc = {}; Object.keys(MY.rows).forEach(function (m) { pc[MY.rows[m].p] = (pc[MY.rows[m].p] || 0) + 1; });
     var right = '<h3>' + esc(tt("muSizeH")) + '</h3><div class="msize">' + [17, 16, 14, 12, 5].map(function (s) {
       return '<div><div class="byh"><span>' + esc(s === 17 || s === 5 ? tt("mlN", { n: s }) : tt("muSizeRow", { s: s, r: tt("muRange" + s) })) + '</span><b>' + cnt[s].length + '</b></div><span class="mbar"><i style="width:' + (cnt[s].length / names.length * 100).toFixed(1) + '%"></i></span><small>' + esc(cnt[s].sort(function (a, b) { return a.localeCompare(b, "es"); }).join(", ")) + '</small></div>';
@@ -422,15 +405,7 @@
     right += '<h3>' + esc(tt("muNowH")) + '</h3><p class="igseats">' + Object.keys(pc).sort(function (a, b) { return pc[b] - pc[a]; }).map(function (p) { return '<span><i class="sw" style="background:' + pcol(p) + '"></i>' + esc(p) + ' <b>' + pc[p] + '</b></span>'; }).join("") + '</p>';
     var src = D.rulesSources.munis.concat(MY.popsrc ? [MY.popsrc] : []);
     right += fuSrcBlock(fuIds(src, "u"), src.length) + '<p class="note">' + esc(tt("muNote")) + '</p>';
-    return { left: '<div class="meta"><span class="tag">' + esc(tt("elecEyebrow")) + '</span></div><h2>' + esc(tt("munisTitle")) + '</h2><div class="rules">' + rules + '</div>', right: right };
-  }
-  function rulesPanel(seats) {
-    var k, rules = "", src = D.rulesSources.seats;
-    var nn = 0;
-    (seats ? [4, 5, 6] : [1, 2, 3, 7, 8, "Map"]).forEach(function (k) { nn++; rules += '<div class="rule"><span class="n">' + nn + '</span><div><h4>' + esc(tt("rl" + k + "h")) + '</h4><p>' + esc(tt(k === "Map" ? "elecMapNote" : "rl" + k + "p")) + '</p></div></div>'; });
-    var bars = seatBars();
-    return { left: '<div class="meta"><span class="tag">' + esc(tt("elecEyebrow")) + '</span></div><h2>' + esc(tt(seats ? "seatsTitle" : "rulesTitle")) + '</h2><div class="rules">' + rules + '</div>',
-      right: '<h3>' + esc(tt("rulesSeats")) + '</h3>' + bars + fuSrcBlock(fuIds(src, "u"), src.length) + '<p class="note">' + esc(tt("rulesNote")) + '</p>' };
+    return right;
   }
   // ---------- term selector and government infographic ----------
   function allGovs() { return D.governors.concat((D.cabinet && D.cabinet.extra_govs) || []); }

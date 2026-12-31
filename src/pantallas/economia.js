@@ -1,13 +1,12 @@
   // Pestaña Economía (#economia; mapa del dinero, maqueta aprobada por el dueño, 31 dic. 2026: sin pestañas ni ventanas).
   // Tres columnas en una sola escala: Entra, Sale y Debe. Al tocar un recuadro, crece en su
   // sitio y muestra lo que hay detrás de su número (economia-recuadros.js); cada pedazo se abre igual. Debajo, «La isla en
-  // gráficas» (las doce cifras), «Informes recientes» y «Próximos informes». La cronología completa desde 1947
-  // (graficas.js) se abre desde aquí; antes estaba al fondo de Estructura. Las series salen de la base de datos
+  // gráficas» (las doce cifras), «Informes recientes» y «Próximos informes». Las series salen de la base de datos
   // (economic_series y economic_values, BateySupabase.econ; respaldo data/fuentes/economia-series.json): solo fuentes
   // oficiales, y cada cifra abre su documento en el lugar exacto. El presupuesto de cada entidad es el de D.org (OGP; también en la base) y lo
   // de la Junta, data/junta-resumen.json (ficha-junta.js).
   var ECON = (function () {
-    Object.assign(UI.es, { ecChrono: "Cronología desde 1947", ecSrc: "Ver la fuente en el repertorio", ecMax: "{v} en {y}", ecPromesa: "2016: PROMESA y la Junta", ecTable: "Año", ecPick: "Escoja una cifra para ver su gráfica",
+    Object.assign(UI.es, { ecSrc: "Ver la fuente en el repertorio", ecMax: "{v} en {y}", ecPromesa: "2016: PROMESA y la Junta", ecTable: "Año", ecPick: "Escoja una cifra para ver su gráfica",
       ecS_gdp: "PIB", ecS_gnp: "PNB", ecS_act: "Actividad", ecS_unemp: "Desempleo", ecS_part: "Participación", ecS_cpi: "Inflación", ecS_medinc: "Ingreso", ecS_pov: "Pobreza", ecS_rev: "Recaudos", ecS_fed: "Federales", ecS_debt: "Deuda", ecS_pop: "Población",
       ecL_gnp: "Producto Nacional Bruto (PNB)", ecL_act: "Índice de Actividad Económica", ecL_part: "Tasa de participación laboral", ecL_cpi: "Inflación", ecL_pov: "Personas bajo el nivel de pobreza", ecL_rev: "Ingresos netos al Fondo General", ecL_fed: "Transferencias federales",
       ecC_gnp: "Valor de lo que producen los residentes de Puerto Rico en un año fiscal, sin ajustar por inflación.", ecC_act: "Combina empleo, venta de cemento, gasolina y energía eléctrica. Enero de 1980 es 100.", ecC_part: "Parte de la población de 16 años o más que trabaja o busca trabajo, promedio de cada año.", ecC_cpi: "Cuánto subieron los precios al consumidor en cada año fiscal.", ecC_pov: "Parte de la población con ingresos bajo el nivel de pobreza federal.", ecC_rev: "Lo que recauda Hacienda para el Fondo General en cada año fiscal.", ecC_fed: "Lo que el gobierno federal transfiere a personas en Puerto Rico, más una parte pequeña en subsidios a industrias, en cada año fiscal. No incluye lo que aporta al gobierno de Puerto Rico, que va en otra cuenta.",
@@ -25,7 +24,7 @@
       ecJT: "Lo que decide sobre el dinero público", ecPlan: "Plan fiscal certificado más reciente", ecChg: "Cambios de presupuesto, AF{y}", ecChgN: "solicitudes cerradas", ecCon: "Contratos revisados en {y}", ecConN: "contratos", ecWho: "Quiénes son y qué poder tienen",
       ecP_aprobado: "Aprobadas", ecP_observaciones: "Aprobadas con observaciones", ecP_parte: "Aprobadas en parte", ecP_condiciones: "Aprobadas con condiciones", ecP_denegado: "Denegadas", ecP_retirado: "Retiradas o cerradas sin respuesta", ecP_otros: "Otras",
       ecK_aprobado: "Aprobados", ecK_observaciones: "Aprobados con observaciones", ecK_parte: "Aprobados en parte", ecK_condiciones: "Aprobados con condiciones", ecK_denegado: "Rechazados", ecK_retirado: "Retirados o cerrados sin respuesta", ecK_otros: "Otros" });
-    Object.assign(UI.en, { ecChrono: "Timeline since 1947", ecSrc: "View the source in the directory", ecMax: "{v} in {y}", ecPromesa: "2016: PROMESA and the Board", ecTable: "Year", ecPick: "Choose a figure to see its chart",
+    Object.assign(UI.en, { ecSrc: "View the source in the directory", ecMax: "{v} in {y}", ecPromesa: "2016: PROMESA and the Board", ecTable: "Year", ecPick: "Choose a figure to see its chart",
       ecS_gdp: "GDP", ecS_gnp: "GNP", ecS_act: "Activity", ecS_unemp: "Jobless", ecS_part: "Participation", ecS_cpi: "Inflation", ecS_medinc: "Income", ecS_pov: "Poverty", ecS_rev: "Revenue", ecS_fed: "Federal", ecS_debt: "Debt", ecS_pop: "Population",
       ecL_gnp: "Gross National Product (GNP)", ecL_act: "Economic Activity Index", ecL_part: "Labor force participation rate", ecL_cpi: "Inflation", ecL_pov: "People below the poverty level", ecL_rev: "Net General Fund revenue", ecL_fed: "Federal transfers",
       ecC_gnp: "Value of what residents of Puerto Rico produce in a fiscal year, not adjusted for inflation.", ecC_act: "Combines employment, cement sales, gasoline and electricity. January 1980 is 100.", ecC_part: "Share of the population aged 16 or older that works or looks for work, yearly average.", ecC_cpi: "How much consumer prices rose in each fiscal year.", ecC_pov: "Share of the population with income below the federal poverty level.", ecC_rev: "What the Treasury collects for the General Fund in each fiscal year.", ecC_fed: "What the federal government transfers to people in Puerto Rico, plus a small share in subsidies to industries, in each fiscal year. It does not include its grants to the government of Puerto Rico, which are counted separately.",
@@ -254,9 +253,8 @@
     function graficas() {
       return '<section class="ec-card"><div class="ec-inds" role="group" aria-label="' + esc(tt("ecPick")) + '">' + keys().map(function (k) {
           return '<button type="button" data-ecind="' + k + '" aria-pressed="' + (k === sel) + '" title="' + esc(tt("ecL_" + k)) + '"><span>' + esc(tt("ecS_" + k)) + '</span><b>' + esc(K[k].a(last(k).v)).replace(/\u00a0M$/, '<small>\u00a0M</small>') + '</b></button>'; }).join("") +
-        '</div><div class="ec-cap">' + caption() + '</div><div class="ec-plot" id="ecPlot"></div><div id="ecStory">' + story() + '</div><div class="ec-ft"><details class="ec-tab"><summary>' + esc(tt("ecAllV")) + '</summary><div></div></details>' + crono() + '</div></section>';
+        '</div><div class="ec-cap">' + caption() + '</div><div class="ec-plot" id="ecPlot"></div><div id="ecStory">' + story() + '</div><div class="ec-ft"><details class="ec-tab"><summary>' + esc(tt("ecAllV")) + '</summary><div></div></details>' + '</div></section>';
     }
-    function crono() { return '<button type="button" class="ec-lnk" id="ecoOpen">' + esc(tt("ecChrono")) + ' &rsaquo;</button>'; }
     //@incluir pantallas/economia-recuadros.js
     // ----- El mapa del dinero: la altura de cada recuadro es su número, en una sola escala (--k en economia.css) -----
     function caja(k, t, v, cl) { return '<button type="button" class="ec-bx' + (cl ? " " + cl : "") + '" data-ecr="' + k + '" style="--v:' + (v / 1000).toFixed(3) + '"><span>' + esc(tt(t)) + '</span><b>' + esc(usdM(v)) + '</b></button>'; }
@@ -278,7 +276,7 @@
       var k = ruta[0], ok = state === "ok" && REC.hay(k), S = ok ? REC.SEC[k]() : {}, P = ok && ruta[1] ? REC.pieza(k, ruta[1]) : null, X = P || S;
       if (ok && ruta[1] && !P) ruta = [k];
       return '<section class="ec-pz" style="--h:var(--' + (S.c || "ec5") + ')"><nav class="ec-cr' + (P ? " p" : "") + '" aria-label="' + esc(tt("emNav")) + '"><button type="button" data-ecr="">&lsaquo; ' + esc(tt("tabEcon")) + '</button>' + (S.g ? '<span class="g" aria-hidden="true">&rsaquo;</span><span class="g">' + esc(tt(S.g)) + '</span>' : '') + (P ? '<span aria-hidden="true">&rsaquo;</span><button type="button" data-ecr="' + k + '">' + esc(S.n) + '</button>' : '') + '</nav>' +
-        (ok ? '<h2>' + esc(X.n) + '</h2>' + (X.b ? '<p class="ec-tt"><b>' + X.b + '</b> <small>' + esc(X.y) + (X.x ? ' · ' + X.x : '') + '</small></p>' : '') + (X.t ? '<p class="ec-pn">' + X.t + '</p>' : '') + X.h : REC.falta() + (k === "gra" ? crono() : "")) + (k === "pre" && !P ? board() : '') + '</section>'; // lo que decide la Junta sobre el presupuesto
+        (ok ? '<h2>' + esc(X.n) + '</h2>' + (X.b ? '<p class="ec-tt"><b>' + X.b + '</b> <small>' + esc(X.y) + (X.x ? ' · ' + X.x : '') + '</small></p>' : '') + (X.t ? '<p class="ec-pn">' + X.t + '</p>' : '') + X.h : REC.falta()) + (k === "pre" && !P ? board() : '') + '</section>'; // lo que decide la Junta sobre el presupuesto
     }
     function vista() {
       if (state === "load" || state === "wait") return '<section class="ec-card ec-wait"></section>';

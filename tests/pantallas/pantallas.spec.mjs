@@ -141,11 +141,9 @@ test.describe("Pestañas", () => {
     await expect(page.locator("[data-olall]")).toHaveText(/Colapsar todo|Collapse all/);
     await page.locator("[data-olall]").click();
     await expect(page.locator("button.olgh").first()).toBeHidden();
-    // La cronología económica pasó a la pestaña Economía
-    await expect(page.locator("#ecoOpen")).toBeHidden();
   });
 
-  test("Cronología: solo fuentes oficiales y sin las series retiradas", async ({ page }) => {
+  test("Gobernantes y momentos de la quiebra: solo fuentes oficiales", async ({ page }) => {
     await abrir(page, "#economia/graficas");
     // nga.org: única excepción (perfil de los exgobernadores, aprobado por el dueño)
     const malas = await page.evaluate(() => {
@@ -154,10 +152,6 @@ test.describe("Pestañas", () => {
       return [...deEventos, ...deGob].map((s) => s.url).filter((u) => !ok.test(new URL(u).hostname));
     });
     expect(malas).toEqual([]);
-    await page.locator("#ecoOpen").click();
-    await expect(page.locator("#ecowin")).toBeVisible();
-    expect(await page.locator("input[name=metric]").evaluateAll((l) => l.map((x) => x.value))).toEqual(["pop", "medage", "medinc", "unemp", "lf", "gdp", "gnpRatio", "debt"]);
-    await expect(page.locator("#metricSrc [data-fucita], #metricSrc button").first()).toBeVisible();
   });
   test("Economía: el mapa del dinero va a escala y cada recuadro crece en su sitio", async ({ page, errores }) => {
     await abrir(page, "#economia");
@@ -1397,14 +1391,6 @@ test.describe("Estructura", () => {
     await expect(f.locator(".byr .byh .srci")).toHaveCount(3);
     await f.locator('.ohlink[data-ohf="senate"]').click();
     await expect(page.locator(".sen-b").first()).toContainText("Thomas Rivera Schatz");
-  });
-
-  test("Gráficas y análisis", async ({ page, errores }) => {
-    await abrir(page, "#economia/graficas");
-    await page.locator("#ecoOpen").click();
-    await expect(page.locator("#ecowin")).toBeVisible();
-    await page.locator("#ecoClose").click();
-    await expect(page.locator("#ecowin")).toBeHidden();
   });
 
   // El ⓘ abre el repertorio y resalta unos segundos la fuente exacta (repertorio.js, hlRun)

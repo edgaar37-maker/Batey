@@ -1,6 +1,6 @@
 {
  "fuente": "Fuentes citadas en Borinquen (documentos oficiales o de dominio público)",
- "consultado": "2026-12-30",
+ "consultado": "2026-12-31",
  "nota": "Copia exacta de cada documento oficial que cita la app (ver fuentes-citadas.json).",
  "documentos": [
   {
@@ -247,33 +247,6 @@
    "bytes": 3140878
   },
   {
-   "producto": "cita-1id1vfl",
-   "tipo": "citado",
-   "url": "https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Fiona_DOE Situation Update_8_CLEAN.pdf",
-   "archivo": "cita-1id1vfl-tlp-clear_fiona_doe-situation-update_8_clean.pdf",
-   "ruta": "citadas/doe/cita-1id1vfl-tlp-clear_fiona_doe-situation-update_8_clean.pdf",
-   "sha256": "48155be5b4f903128604753339edd39ad4d634be8023cfe116f3e34f0f3bc112",
-   "bytes": 219059
-  },
-  {
-   "producto": "cita-1iephwp",
-   "tipo": "citado",
-   "url": "https://www.govinfo.gov/content/pkg/STATUTE-66/pdf/STATUTE-66-Pg327.pdf",
-   "archivo": "cita-1iephwp-statute-66-pg327.pdf",
-   "ruta": "citadas/gpo/cita-1iephwp-statute-66-pg327.pdf",
-   "sha256": "79eaea1f0afd097ae2e942de2fd0b4e4d456c7b886dbf7002f5ea4e22e345fad",
-   "bytes": 506639
-  },
-  {
-   "producto": "cita-1qlazln",
-   "tipo": "citado",
-   "url": "https://www.govinfo.gov/content/pkg/STATUTE-61/pdf/STATUTE-61-Pg770.pdf",
-   "archivo": "cita-1qlazln-statute-61-pg770.pdf",
-   "ruta": "citadas/gpo/cita-1qlazln-statute-61-pg770.pdf",
-   "sha256": "e4e8788e92e8fbd4f9e9a259cea7c83f225921d84f0d05bee6950446b9208123",
-   "bytes": 373496
-  },
-  {
    "producto": "cita-1bakrjd",
    "tipo": "citado",
    "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf",
@@ -317,15 +290,6 @@
    "ruta": "citadas/jretiro/cita-9j792i-prgers_gasb73_fy-2024-2025.pdf",
    "sha256": "6784f45ab90f26e76391731f301e0530844fc117ff5b7b19fdc269657f95b8e8",
    "bytes": 460750
-  },
-  {
-   "producto": "cita-1qocyu2",
-   "tipo": "citado",
-   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/01/20250107-IN20250001-Resolucion-y-Orden.pdf",
-   "archivo": "cita-1qocyu2-20250107-in20250001-resolucion-y-orden.pdf",
-   "ruta": "citadas/nepr/cita-1qocyu2-20250107-in20250001-resolucion-y-orden.pdf",
-   "sha256": "832d31385ba3270c0f0d65ba84caed4e2c8286527e3f82f17a9f6eb508c6c200",
-   "bytes": 957518
   },
   {
    "producto": "cita-7eq7r3",

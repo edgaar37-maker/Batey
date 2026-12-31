@@ -75,7 +75,6 @@ html.fi-gov body .gterm { display: block; } html.fi-eco body .gterm { display: n
 .sen-f { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sen-f .search { flex: 1 1 220px; width: auto; }
 .sen-f label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink2); cursor: pointer; }
-.sen-f .chips { padding: 0; }
 .sen-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .sen-l > li { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--rule2); border-radius: 8px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
 .sen-l > li.vy { border-left-color: #2E7D4F; } .sen-l > li.vn { border-left-color: #B3261E; } .sen-l > li.va { border-left-color: #D9A21B; } .sen-l > li.vx { border-left-color: #B9B5AA; } .sen-l > li.vu { border-left-style: dashed; }

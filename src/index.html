@@ -67,6 +67,8 @@
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased;
   padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+/* en el teléfono, la fila del logo va pegada arriba: Safari ya deja su propio espacio (pedido del dueño, 31 dic. 2026) */
+@media (max-width: 640px) { body { padding-top: 4px; } }
 .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
 p { margin: 0; }
 h2 { font-family: var(--f-serif); font-weight: 500; font-size: 28px; line-height: 1.2; margin: 0; letter-spacing: -.005em; text-wrap: balance; }

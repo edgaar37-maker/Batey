@@ -41,7 +41,7 @@
       if (box && rect(box) && solid(box)) { name(box, "box"); ROOT.style.setProperty("--fi-c", solid(box)); }
       [sc].concat([].slice.call(sc.querySelectorAll("b, span, h4"))).some(function (x) { if (x.textContent.trim() === txt && rect(x)) { nm = x; return !x.querySelector("b, span"); } return false; });
       if (nm && nm !== box) name(nm, "name");
-      var c = o.closest(".hxperson") && document.querySelector("#elec .hxd.sel circle"), im = o.querySelector(".ej-ph, img") , r = rect(c);
+      var c = o.matches(".hxd") ? o.querySelector("circle") : o.closest(".hxperson") && document.querySelector("#elec .hxd.sel circle"), im = o.querySelector(".ej-ph, img") , r = rect(c);
       if (r) name(seed(r, "border-radius:50%;background:" + (c.getAttribute("fill") || getComputedStyle(c).fill)), "ph");
       else if (rect(im)) name(im, "ph");
       return true;

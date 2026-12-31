@@ -971,7 +971,8 @@ await ok("cada fuente que cita la app está en el repertorio con su entidad; las
   // + las nueve tablas municipales de la OGP (30 dic. 2026)
   // + el plan fiscal de 2026 y los bonos de Obligación General de 2022 (30 dic. 2026)
   // + el gasto por agencia, el IVU, las corporaciones, el Código de Incentivos, la OCDE y los informes de la Junta (30 dic. 2026)
-  eq(r, { n: 6518, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
+  // - las 17 fuentes sin copia que solo citaba la «Cronología desde 1947», que se quitó (31 dic. 2026)
+  eq(r, { n: 6501, sin_entidad: 0, org: 84, noticias_copiadas: 0, ogp: true }, "citadas");
   const c = (await as(null, `select count(*)::int n, count(*) filter (where f.sha256 is null or f.storage_path not like 'citadas/%')::int mal
     from public.source_files f join public.source_products p on p.id = f.product_id where p.origin = 'citada' and p.category = 'Fuente citada'`)).rows[0];
   eq(c, { n: 79, mal: 0 }, "copias de documentos citados");

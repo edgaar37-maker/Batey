@@ -28,7 +28,7 @@ Cloudflare) y se sirve en http://127.0.0.1:4173.
 - Fichas: senador (actual y pasado), representante, gobernante, exgobernante,
   comisionado residente, y «Volver».
 - Estructura: repertorio de fuentes, organigrama (lista y diagrama), ficha de una
-  entidad, gráficas y análisis.
+  entidad.
 - Búsqueda del encabezado: una tarjeta por persona, sin acentos y con errores de
   tecleo, un lugar, una agencia y (con la copia fija) una ley por su número.
 - Idioma (inglés/español, desde Cuenta) y modo oscuro del sistema.

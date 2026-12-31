@@ -8,7 +8,6 @@
 .ecard.emapcard { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 14px 28px; align-items: start; }
 .emapcard .mapcol, .emapcard .sidecol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 @media (max-width: 900px) { .ecard.emapcard { grid-template-columns: minmax(0, 1fr); } .einfo { height: 240px; } }
-@media (max-width: 600px) { .sbar { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 .rulecard { display: flex; flex-direction: column; gap: 14px; }
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0 32px; }
 .detail .rule p { font-family: var(--f-sans); font-size: 13.5px; line-height: 1.5; color: var(--ink2); }
@@ -22,7 +21,7 @@
 .emap { width: 100%; height: auto; display: block; overflow: hidden; }
 .emap path.m { stroke: var(--paper); stroke-width: calc(.6px / var(--z, 1)); stroke-linejoin: round; cursor: pointer; outline: none; transition: opacity .15s ease; }
 .emap.has-hl path.m.dim { opacity: .26; }
-.mayor { margin: 6px 0 8px; font-size: 13px; line-height: 1.4; } .mayor .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; } .mayor .ml { color: var(--muted); } .mayor a { text-decoration: none; color: var(--muted); } .mayor .mnote { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; } .mname { margin: 0 0 2px; font-size: 15px; }
+.mayor { margin: 6px 0 8px; font-size: 13px; line-height: 1.4; } .mayor .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; } .mayor a { text-decoration: none; color: var(--muted); }
 .emap path.m.pin { stroke: var(--ink); stroke-width: calc(1.6px / var(--z, 1)); } .einfo .pinnote { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
 .emap path.m:focus-visible { stroke: var(--ink); stroke-width: calc(1.6px / var(--z, 1)); }
 .emap .msen { fill: none; stroke: var(--ink); stroke-width: calc(1.9px / var(--z, 1)); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
@@ -84,7 +83,6 @@
 .einfo.empty { color: var(--muted); display: flex; align-items: center; }
 .einfo.idle { padding: 14px 16px; }
 .eidle { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
-.eidle .seatbars { gap: 8px; }
 .eidle { gap: 10px !important; }
 .eidle .mbtns { gap: 6px; display: flex; flex-direction: row; flex-wrap: wrap; }
 .eidle .mbtns .btn { padding: 6px 12px; font-size: 13px; }
@@ -94,9 +92,6 @@
 .etfoot { flex-basis: 100%; margin: 2px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.3; }
 .etfoot sup { font-size: 9px; }
 .eidle .eidl0 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink); }
-.eidle .sbar { grid-template-columns: minmax(0, 1fr); gap: 3px; }
-.eidle .sbar span { font-size: 11.5px; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.eidle .sbar .s-al { min-width: max-content; }
 @media (max-width: 900px) { .emapcard .sidecol .einfo { height: 330px; flex: none; } }
 .eidle .ehint { margin: auto 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 .einfo b { font-weight: 600; font-size: 14px; }
@@ -106,7 +101,6 @@
 .einfo .sdsep { border: 0; border-top: 1px solid var(--rule); margin: 8px 0; }
 .enote { font-size: 12px; line-height: 1.5; color: var(--muted); }
 .seatbtn { align-self: flex-start; }
-.mleg { margin: 4px 0 0; font-size: 13px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; } .mleg .ml { color: var(--muted); }
 .lnk { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .msize { display: flex; flex-direction: column; } .msize > div { display: flex; flex-direction: column; gap: 4px; padding: 9px 0; border-top: 1px solid var(--rule); }
 .msize small { color: var(--muted); font-size: 12px; line-height: 1.45; } .mbar { display: block; height: 8px; background: var(--bg); border-radius: 2px; } .mbar i { display: block; height: 100%; background: var(--navy); border-radius: 2px; }
@@ -117,13 +111,6 @@
 .ekey i.dt { background: #CDD39C radial-gradient(circle, rgba(var(--ink-rgb),.6) 1px, transparent 1.4px) 0 0 / 5px 5px; }
 .ekey i.ln { height: 0; border-width: 2px 0 0; width: 22px; vertical-align: 3px; }
 .ekey i.ln2 { height: 0; border-width: 1px 0 0; width: 22px; vertical-align: 3px; }
-.seatbars { display: flex; flex-direction: column; gap: 8px; }
-.sbar { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 12.5px; }
-.sbar > b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.sbar > div { display: flex; gap: 2px; min-width: 0; }
-.sbar span { padding: 4px 8px; border-radius: 4px; border: 1px solid; font-size: 12px; font-weight: 600; min-width: 0; line-height: 1.3; }
-.sbar .s-d { background: var(--c-EDF1F7, #EEF2F4); border-color: var(--c-A9B6C9, #9FB7BE); color: var(--t-1E3556, #0F4C5C); }
-.sbar .s-al { background: var(--c-FBF3DC, #FBF3DC); border-color: var(--c-D9C58B, #D9C58B); color: var(--t-7A5A12, #7A5A12); }
 .rule { padding: 12px 0; border-top: 1px solid var(--rule); align-content: start; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 10px; }
 .rule .n { font: 600 12px Inter, system-ui, sans-serif; color: var(--accent); padding-top: 2px; font-variant-numeric: tabular-nums; }
 .rule h4 { margin: 0 0 3px; font: 600 14px Inter, system-ui, sans-serif; color: var(--ink); }

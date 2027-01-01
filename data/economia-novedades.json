@@ -1,6 +1,6 @@
 {
  "nota": "Lo arma scripts/economia-novedades.mjs con lo que ya guardaron los lectores de data/fuentes/. No editar a mano.",
- "hoy": "2026-12-31",
+ "hoy": "2027-01-01",
  "items": [
   {
    "f": "2026-12-31",
@@ -197,24 +197,7 @@
    "bytes": 3187890
   }
  ],
- "proximos": [
-  {
-   "f": "2026-12-31",
-   "n": "Encuesta de la comunidad, cinco años",
-   "o": "Puerto Rico Community Survey 5 years estimates",
-   "a": "U.S. Census Bureau",
-   "p": "2021–2025",
-   "id": "encuesta-sobre-la-comunidad-puerto-rico-community-survey"
-  },
-  {
-   "f": "2026-12-31",
-   "n": "Estimado de población",
-   "o": "Puerto Rico Commonwealth population and demographic components of population change; Voting-age (18+) Population Estimates",
-   "a": "U.S. Census Bureau",
-   "p": null,
-   "id": "estimados-de-poblacion"
-  }
- ],
+ "proximos": [],
  "enmiendas": [
   {
    "m": "P. del S. 912",

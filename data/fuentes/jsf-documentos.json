@@ -3,7 +3,7 @@
  "url": "https://juntasupervision.pr.gov/documentos/",
  "url_en": "https://oversightboard.pr.gov/documents/",
  "api": "https://documentlibrary.oversightboard.pr.gov/ords/fomb_intra/",
- "consultado": "2026-12-31T18:07:49Z",
+ "consultado": "2027-01-01T18:28:08Z",
  "nota": "Cada documento que publica la Junta en su biblioteca (en español y en inglés), cada solicitud de cambio de presupuesto, cada contrato revisado y cada revisión de ley nueva, tal como los lista su servicio público. Títulos, categorías y estatus, literales.",
  "biblioteca": [
   {"id": "1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh", "fecha": "2026-12-31", "url": "https://drive.google.com/file/d/1io2C3Q3FEt3kSSm1wfrrtD8YVyfVmnxh/view?usp=sharing", "titulo_es": "JSAF - Carta - Certificación de cumplimiento de los presupuestos de las instrumentalidades para el AF27", "categoria_es": "Prensa y Correspondencia", "tipo_es": "Cartas", "titulo_en": "FOMB - Letter - Compliance Certification Budget FY2027 Instrumentalities", "categoria_en": "Press & Correspondence", "tipo_en": "Letters", "primera_vez": "2026-12-31"},
@@ -14831,6 +14831,7 @@
  ],
  "contratos": [
   {"id": "dd8bedb5deb9d73a", "fecha": "2026-12-31", "entidad": "Puerto Rico Aqueduct and Sewer Authority", "contraparte": "Cortes Industrial Organization, Inc.", "monto": 12902400, "estatus": "Approved with Observations", "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8120_PRASAandCortesIndustrialOrganization,Inc.(December2026).pdf", "primera_vez": "2026-12-31"},
+  {"id": "d7d70a30a65a8baa", "fecha": "2026-12-31", "entidad": "Department of Education", "contraparte": "Fideicomiso Hernandez Castrodad", "monto": 1079600.4, "estatus": "Approved, Contingent", "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8121_PRDEandFideicomisoHernándezCastrodad(CaguasArchive).pdf", "primera_vez": "2027-01-01"},
   {"id": "d2d70b131632d4d4", "fecha": "2026-12-31", "entidad": "Department of Housing", "contraparte": "FRCG-MIT, LLC", "monto": 70000000, "estatus": "Approved with Observations", "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8118_PRDOHandFRCG-MIT,LLC(December2026).pdf", "primera_vez": "2026-12-31"},
   {"id": "f1ab1aba5acee41f", "fecha": "2026-12-30", "entidad": "State Insurance Fund Corporation", "contraparte": "Hato Rey Uno, LLC", "monto": 23000000, "estatus": "Approved, Contingent", "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8115_SIFCandHatoReyUno,LLC(December2026).pdf", "primera_vez": "2026-12-31"},
   {"id": "b642c33ba9ed1fbc", "fecha": "2026-12-30", "entidad": "Department of Education", "contraparte": "Fideicomiso Hernandez Castrodad", "monto": 810092.07, "estatus": "Approved with Observations", "url": "https://docs.oversightboard.pr.gov/n/id6ek3qs8yrm/b/CR_PUBLIC/o/8119_PRDEandFideicomisoHernándezCastrodad(CSEE)(December2026).pdf", "primera_vez": "2026-12-31"},

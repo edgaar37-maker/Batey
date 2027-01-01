@@ -1,9 +1,9 @@
 {
- "consultado": "2026-12-31",
+ "consultado": "2027-01-01",
  "totales": {
   "biblioteca": 10009,
   "presupuesto": 4811,
-  "contratos": 3276,
+  "contratos": 3277,
   "leyes": 8
  },
  "presupuesto": {
@@ -19,10 +19,10 @@
  },
  "contratos": {
   "anio": "2026",
-  "total": 693,
+  "total": 694,
   "estados": {
    "observaciones": 591,
-   "condiciones": 88,
+   "condiciones": 89,
    "otros": 13,
    "aprobado": 1
   }

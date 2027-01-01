@@ -264,13 +264,12 @@
       if (!["per", "gob", "imp", "pro", "deu"].every(REC.hay)) return REC.falta();
       var o = function (k) { return REC.ori(k).v / 1000; }, f = last("fed"), d = last("debt"), y = f.yr === d.yr ? String(f.yr) : f.yr + ", " + d.yr;
       var col = function (c, t, h) { return '<div class="ec-' + c + '"><h3><svg viewBox="0 0 24 24" aria-hidden="true">' + ICM[c] + '</svg>' + esc(tt(t)) + '</h3>' + h + '</div>'; };
-      // Las flechas: cada parte que paga el presupuesto, a su misma altura
-      var P = ["pro", "imp", "gob"].map(o), T = P[0] + P[1] + P[2], a = 0, g = T * .008;
-      var fl = P.map(function (v, i) { var y0 = a + g, y1 = a + v - g; a += v; return '<path d="M0 ' + y0 + 'H86L100 ' + (y0 + y1) / 2 + 'L86 ' + y1 + 'H0Z" opacity="' + [.3, .42, .55][i] + '"/>'; }).join("");
-      return '<section class="ec-mp">' + col("in", "emIn", caja("pro", "emPro", P[0], "ch") + caja("imp", "emImp", P[1]) + '<div class="ec-fed">' + caja("gob", "emGob", P[2]) + '<span class="ec-fedt"><em>' + esc(tt("emFed")) + '</em></span>' + caja("per", "emPer", f.v) + '</div>') +
-        '<svg class="ec-fl" style="--v:' + (T / 1000).toFixed(3) + '" viewBox="0 0 100 ' + T + '" preserveAspectRatio="none" aria-hidden="true">' + fl + '</svg>' +
+      // El degradado (escogido por el dueño, 31 dic. 2026): cada parte que paga el presupuesto se funde en el color de este, a su misma altura; la última es el PAN, que va en «Al ciudadano» y pasa por el presupuesto
+      var P = [o("pro"), o("imp"), REC.gobv() / 1000], fl = P.concat(REC.pan().v).map(function (v, i) { return '<i style="--v:' + (v / 1000).toFixed(3) + ';--p:' + [14, 24, 34, 34][i] + '%"></i>'; }).join("");
+      return '<section class="ec-mp">' + col("in", "emIn", caja("pro", "emPro", P[0], "ch") + caja("imp", "emImp", P[1]) + '<div class="ec-fed">' + caja("gob", "emGob", P[2]) + '<span class="ec-fedt"><em>' + esc(tt("emFed")) + '</em></span>' + caja("per", "emPer", REC.citv()) + '</div>') +
+        '<div class="ec-fl" aria-hidden="true">' + fl + '</div>' +
         col("out", "emOut", caja("pre", "emPreG", D.org.total[2] / 1000, "gr")) + col("owe", "emOwe", caja("deu", "emDeu", d.v, "gr")) +
-        srcI({ pop: '<p>' + esc(tt("emNote1")) + '</p><p>' + esc(tt("emNote2", { p: REC.afl(2027), f: y })) + '</p>' }, tt("emNoteT")) + '</section>';
+        srcI({ pop: '<p>' + esc(tt("emNote1")) + '</p><p>' + esc(tt("emNote2", { p: REC.afl(2027), f: y })) + '</p><p>' + esc(tt("emNote3")) + '</p>' }, tt("emNoteT")) + '</section>';
     }
     function panel() {
       var k = ruta[0], ok = state === "ok" && REC.hay(k), S = ok ? REC.SEC[k]() : {}, P = ok && ruta[1] ? REC.pieza(k, ruta[1]) : null, X = P || S;

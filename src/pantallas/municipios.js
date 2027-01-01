@@ -2,12 +2,13 @@
   // Pestaña (#gobierno/municipios): el mismo mapa de Resumen (mapa-electoral.js, ELEC.mode «mun»: arrastrar, acercar,
   // escoger) en colores suaves de partido, o la lista de los 78, y debajo las alcaldías que cambiaron. Escoger un municipio
   // no abre nada: su nombre sale subrayado, como enlace, y ese enlace (MUN.link) abre la pantalla.
-  // Pantalla (#gobierno/municipios/<municipio>[/presupuesto|representantes|auditorias]): es parte de la página, no una
-  // ventana; se dibuja en #elec mientras ELEC.muni tenga un municipio, y «Volver» deja el mapa como estaba.
+  // Municipio (#gobierno/municipios/<municipio>[/presupuesto|representantes|auditorias]): vive dentro de la pestaña (dueño,
+  // 31 dic. 2026), con el encabezado, las pestañas y el cuatrienio en su sitio; se dibuja en #elec mientras ELEC.muni tenga
+  // un municipio, y «‹» deja el mapa como estaba.
   // Cifras: data/fuentes/municipios-ogp.json (scripts/ogp_municipios.py), municipios-datos.json y municipios/<municipio>.json
   // (scripts/ogp_municipales_lectura.py), cada una con su página y su lugar en el documento.
   var MUN = (function () {
-    Object.assign(UI.es, { muBack: "Volver", muPick: "Cambiar de municipio", muSecs: "Secciones del municipio", mu_res: "Resumen", mu_pre: "Presupuesto", mu_rep: "Representantes", mu_aud: "Auditorías",
+    Object.assign(UI.es, { muPick: "Cambiar de municipio", muSecs: "Secciones del municipio", mu_res: "Resumen", mu_pre: "Presupuesto", mu_rep: "Representantes", mu_aud: "Auditorías",
       muView: "Cómo ver los municipios", muMap: "Mapa", muList: "Lista", muFind: "Buscar municipio o alcalde", muNoHit: "Ningún municipio coincide.", muChg: "Alcaldías que cambiaron desde la elección de 2024", muTap: "Toque un municipio para ver su alcalde, sus legisladores y su presupuesto.",
       muOpen: "Abrir la pantalla de {m}", muPop: "{n} habitantes (Censo 2020)", muBud: "Presupuesto 2025–26", muPer: "por habitante", muPerC: "Presupuesto aprobado 2025–26 ÷ habitantes del Censo de 2020.", muPopL: "Habitantes, Censo 2020", muDebt: "deuda pública, al 28 de febrero de 2025", muDebtNo: "La tabla de deuda trae un guion en este municipio.",
       muGoBud: "Ver el presupuesto", muGoBudS: "Por departamento, en qué se usa y de dónde sale", muGoRep: "Quién representa a {m}", muGoRepS: "Alcaldía, Senado y Cámara", muGoAud: "Auditorías del Contralor", muGoAudS: "Informes publicados sobre el municipio",
@@ -28,7 +29,7 @@
       muFedTen: "Diez años", muFedTenN: "En millones de dólares, sin ajustar por inflación. Años fiscales federales.", muFedPro: "Programas principales", muFedProN: "Los nombres en inglés son los oficiales del programa.", muFedAll: "Ver los {n} programas", muFedCon: "Contratos con el gobierno federal", muFedPC: "Programa federal {c}: {t}.", muFedConC: "Total de contratos; USAspending no los reparte por programa de ayuda.",
       muFem: "Reconstrucción con FEMA", muFemN: "Parte federal aprobada para {p} proyectos de {m} desde 2001: carreteras, edificios, parques y otros daños. Es una cuenta aparte y no se suma a la de arriba. Los proyectos que FEMA registra para toda la isla no están aquí.", muFemD: "Por desastre", muFemT: "Los {n} proyectos más grandes", muFemTN: "Nombres tal como los escribe FEMA.", muFemP: "{n} proyectos", muFemP1: "1 proyecto", muFemC: "Parte federal obligada de los proyectos de Asistencia Pública con {m} como municipio. Datos consultados el {d}. FEMA advierte que no responde por el análisis que otros hagan de sus datos.",
       muWait: "Cargando el presupuesto…", muFail: "El presupuesto no cargó. Vuelva a intentarlo más tarde.", muP: "Página {p}", muPg: "Ver en el PDF oficial de la OGP (página {p})", muD: "OGP: presupuestos municipales aprobados, {y}", muD_deuda: "OGP: deuda pública municipal, 2025–26", muD_nomina: "OGP: estimados de nómina municipal, 2025–26", muD_iyg: "OGP: ingresos y gastos municipales, 2025–26" });
-    Object.assign(UI.en, { muBack: "Back", muPick: "Change municipality", muSecs: "Municipality sections", mu_res: "Overview", mu_pre: "Budget", mu_rep: "Representatives", mu_aud: "Audits",
+    Object.assign(UI.en, { muPick: "Change municipality", muSecs: "Municipality sections", mu_res: "Overview", mu_pre: "Budget", mu_rep: "Representatives", mu_aud: "Audits",
       muView: "How to view the municipalities", muMap: "Map", muList: "List", muFind: "Find a municipality or mayor", muNoHit: "No municipality matches.", muChg: "Mayors who changed since the 2024 election", muTap: "Tap a municipality to see its mayor, legislators and budget.",
       muOpen: "Open the {m} screen", muPop: "{n} residents (2020 Census)", muBud: "2025–26 budget", muPer: "per resident", muPerC: "Approved 2025–26 budget ÷ residents in the 2020 Census.", muPopL: "Residents, 2020 Census", muDebt: "public debt, as of February 28, 2025", muDebtNo: "The debt table shows a dash for this municipality.",
       muGoBud: "See the budget", muGoBudS: "What it is used for and where it comes from", muGoRep: "Who represents {m}", muGoRepS: "Mayor, Senate and House", muGoAud: "Comptroller audits", muGoAudS: "Published reports on the municipality",
@@ -227,60 +228,108 @@
     }
     function refDoc(k) { var d = E.docs[k], l = tt("muD_" + k.replace(/\d+$/, "")); return { url: r2(d.ruta, d.url), original: d.url, title_es: l, title_en: l, date: "", file: d.archivo, bytes: d.bytes, sha256: d.sha256 }; }
     function html() {
-      var n = ELEC.muni, p = pop(n), home = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg>';
-      return '<div class="mu-scr"><button type="button" class="btn sm" data-muback>&larr; ' + esc(tt("muBack")) + '</button><div class="mu-hd"><div><h1 id="muH" tabindex="-1">' + esc(n) + '</h1>' + (p ? '<p>' + esc(tt("muPop", { n: fmtN(p) })) + '</p>' : '') + '</div><select id="muSel" aria-label="' + esc(tt("muPick")) + '">' + names().map(function (m) { return '<option' + (m === n ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join("") + '</select></div>' +
-        '<nav class="gtabs mu-tabs" role="tablist" aria-label="' + esc(tt("muSecs")) + '">' + Object.keys(SEC).filter(function (k) { return k !== "fed"; }).map(function (k) { return '<button type="button" role="tab" data-mugo="' + k + '" aria-selected="' + (k === (tab === "fed" ? "pre" : tab)) + '"' + (k === "res" ? ' class="gt-home" aria-label="' + esc(tt("mu_res")) + '" title="' + esc(tt("mu_res")) + '">' + home : '>' + esc(tt("mu_" + k))) + '</button>'; }).join("") + '</nav>' +
+      var n = ELEC.muni, p = pop(n);
+      return '<div class="mu-scr">' + FX.path("data-muback", "alc", n) + '<div class="mu-hd"><div><h1 id="muH" tabindex="-1">' + esc(n) + '</h1>' + (p ? '<p>' + esc(tt("muPop", { n: fmtN(p) })) + '</p>' : '') + '</div><select id="muSel" aria-label="' + esc(tt("muPick")) + '">' + names().map(function (m) { return '<option' + (m === n ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join("") + '</select></div>' +
+        '<nav class="gtabs mu-tabs" role="tablist" aria-label="' + esc(tt("muSecs")) + '">' + Object.keys(SEC).filter(function (k) { return k !== "fed"; }).map(function (k) { return '<button type="button" role="tab" data-mugo="' + k + '" aria-selected="' + (k === (tab === "fed" ? "pre" : tab)) + '"' + '>' + esc(tt("mu_" + k)) + '</button>'; }).join("") + '</nav>' +
         '<div id="muPane">' + (tab === "pre" ? pre(n) : tab === "fed" ? fed(n) : tab === "rep" ? '<div class="mcard mu-rep">' + muniSecs(idx(n)) + '</div>' : tab === "aud" ? AUD.slot("e:MUNICIPIO DE " + n.toLocaleUpperCase("es"), tt("afNoAud")) : res(n)) + '</div></div>';
     }
-    function draw(focus) { var b = document.querySelector("#elec .mu-scr"); if (!b) { renderElec(); return; } b.outerHTML = html(); if (focus) { var f = document.querySelector(focus); if (f) f.focus({ preventScroll: true }); } }
-    function put(push) { try { history[push ? "pushState" : "replaceState"](push ? { mu: 1 } : history.state, "", hash()); } catch (x) {} }
+    function draw(focus) { if (FX.wait(function () { if (ELEC.muni) draw(focus); })) return; var b = document.querySelector("#elec .mu-scr"); if (!b) { renderElec(); return; } b.outerHTML = html(); if (focus) { var f = document.querySelector(focus); if (f) f.focus({ preventScroll: true }); } }
+    function put(st, h) { try { history.replaceState(st, "", h || hash()); } catch (x) {} }
+    // ----- Movimiento (FX): la silueta del municipio viaja del mapa a su lugar en la pantalla y el nombre se convierte en el
+    // título, con las pestañas quietas; al volver, el mismo camino al revés -----
+    function shape(p) {
+      if (!FX.rect(p)) return;
+      var c = getComputedStyle(p), b = p.getBBox(), d = FX.seed(p.getBoundingClientRect(), "");
+      d.innerHTML = '<svg style="display:block;width:100%;height:100%" preserveAspectRatio="none" viewBox="' + [b.x, b.y, b.width, b.height].join(" ") + '"><path d="' + p.getAttribute("d") + '" fill="' + esc(c.fill.replace(/"/g, "'")) + '" fill-opacity="' + c.fillOpacity + '"/></svg>';
+      FX.tag(d, "ph"); FX.hide(p); // viaja la copia
+    }
+    // El mapa y su recuadro, ya en su tamaño final: si se acomodaran a mitad del viaje, la silueta llegaría a otro lugar
+    function settle() { var c = document.querySelector("#elec .emapcard"); if (c && c.getAnimations) c.getAnimations({ subtree: true }).forEach(function (a) { try { a.finish(); } catch (x) {} }); }
+    // En la pestaña o en Resumen: el nombre (el que se tocó o el primero a la vista) y el municipio en el mapa
+    function markTab(n, a) {
+      var l = FX.rect(a) ? a : [].filter.call(document.querySelectorAll('#elec [data-mun="' + n + '"]'), FX.rect)[0];
+      if (l) FX.tag(l, "name");
+      shape(document.querySelector('#elec .emap path.m[data-i="' + idx(n) + '"]'));
+    }
+    function markScr() {
+      var h = document.getElementById("muH"), b = document.querySelector("#elec .mu-scr"); if (!b) return;
+      if (FX.rect(h)) FX.tag(h, "name");
+      shape(b.querySelector(".mu-map .on")); FX.tag(b, "body");
+    }
     function open(n, how) {
       if (!rows()[n]) return false;
-      if (!ELEC.muni) {
-        var s = document.querySelector("#elec .emap"); saved = { y: window.scrollY, st: {}, free: s && s.__free, moved: s && s.__moved, vb: s && s.__vb };
-        ["term", "gtab", "mode", "sd", "sd2", "hd", "pin"].forEach(function (k) { saved.st[k] = ELEC[k]; });
+      how = how || {};
+      var t = how.tab || "res", h = "#gobierno/municipios/" + slug(n) + (SEC[t] ? "/" + SEC[t] : "");
+      if (!how.fromHash) { try { history.pushState({ mu: 1 }, "", h); } catch (x) {} }
+      function change() {
+        if (!ELEC.muni) {
+          var s = document.querySelector("#elec .emap"), l = document.querySelector("#elec .mu-list ul"); saved = { y: window.scrollY, ls: l && l.scrollTop, st: {}, free: s && s.__free, moved: s && s.__moved, vb: s && s.__vb };
+          ["term", "gtab", "mode", "sd", "sd2", "hd", "pin"].forEach(function (k) { saved.st[k] = ELEC[k]; });
+        }
+        if (FX.on()) FX.quit(function () { put({ mu: 1 }, h); });
+        ELEC.muni = n; open1 = {}; all = false; ELEC.gtab = "alc"; ELEC.term = "2025"; ELEC.hover = -1; tab = t;
+        setTab("gov", false); renderElec(); window.scrollTo(0, 0);
+        var f = document.getElementById("muH"); if (f) f.focus({ preventScroll: true });
       }
-      ELEC.muni = n; open1 = {}; all = false; ELEC.gtab = "alc"; ELEC.term = "2025"; ELEC.hover = -1; tab = how && how.tab || "res";
-      if (!how || !how.fromHash) put(true);
-      if (FX.on()) FX.quit(function () { put(); });
-      setTab("gov", false); renderElec(); window.scrollTo(0, 0);
-      var h = document.getElementById("muH"); if (h) h.focus({ preventScroll: true });
+      if (how.still) change(); else FX.move("in", function () { markTab(n, how.a); }, change, markScr);
       return true;
     }
-    // Al salir, el mapa vuelve como estaba: lo escogido, el acercamiento y el punto de la página
+    // Al salir, el mapa vuelve como estaba: lo escogido, el acercamiento y el punto de la página. Si se llegó de otra
+    // pantalla, la pestaña Municipios sale con ese municipio escogido
     function leave(g) {
-      var s = saved, n = ELEC.muni; ELEC.muni = null; saved = null;
-      if (!s || s.st.gtab !== g) { govTab(g, true); return; }
-      Object.keys(s.st).forEach(function (k) { ELEC[k] = s.st[k]; }); renderElec();
-      var m = document.querySelector("#elec .emap");
-      if (m && s.vb && (s.free || s.moved)) { m.__free = s.free; m.__moved = s.moved; m.__zt = null; if (m.__raf) { cancelAnimationFrame(m.__raf); m.__raf = 0; } zoomApply(m, s.vb); m.classList.toggle("zoomed", s.vb[2] < D.map.w / 1.001); var z = document.querySelector("#elec .ezout"); if (z) z.disabled = false; }
-      function back() { window.scrollTo(0, s.y); } back(); requestAnimationFrame(back);
-      var l = document.querySelector('#elec [data-mun="' + n + '"]'); if (l && l.offsetParent) l.focus({ preventScroll: true });
+      var n = ELEC.muni;
+      function change() {
+        var s = saved, m, l; if (!ELEC.muni) return; n = ELEC.muni; ELEC.muni = null; saved = null;
+        if (!s || s.st.gtab !== g) {
+          govTab(g, true); if (g === "alc") { ELEC.pin = idx(n); renderElec(); settle(); }
+          window.scrollTo(0, 0); return;
+        }
+        Object.keys(s.st).forEach(function (k) { ELEC[k] = s.st[k]; }); renderElec();
+        m = document.querySelector("#elec .emap"); l = document.querySelector("#elec .mu-list ul"); if (l && s.ls) l.scrollTop = s.ls;
+        if (m && s.vb && (s.free || s.moved)) { m.__free = s.free; m.__moved = s.moved; m.__zt = null; if (m.__raf) { cancelAnimationFrame(m.__raf); m.__raf = 0; } zoomApply(m, s.vb); m.classList.toggle("zoomed", s.vb[2] < D.map.w / 1.001); var z = document.querySelector("#elec .ezout"); if (z) z.disabled = false; }
+        settle();
+        function back() { window.scrollTo(0, s.y); } back(); requestAnimationFrame(back);
+        l = document.querySelector('#elec [data-mun="' + n + '"]'); if (l && l.offsetParent) l.focus({ preventScroll: true });
+      }
+      FX.move("out", markScr, change, function () { markTab(n); });
     }
-    function fromHash() {
+    // «Municipios», en las pestañas o en el camino de arriba: vuelve al mapa de la pestaña
+    function toTab() {
+      if (!ELEC.muni) return false;
+      if (history.state && history.state.mu && saved && saved.st.gtab === "alc") history.back();
+      else { leave("alc"); put(null, "#gobierno/municipios"); }
+      return true;
+    }
+    // Otro cuatrienio, con un municipio abierto: se sale de él
+    function drop() { if (ELEC.muni) { ELEC.muni = null; saved = null; put(null, "#gobierno/municipios"); } }
+    function fromHash(e) {
       var m = /^#gobierno\/municipios\/([^/]+)(?:\/([a-z]+))?$/.exec(location.hash), g;
       if (m) {
         var s = decodeURIComponent(m[1]), n = names().filter(function (x) { return slug(x) === slug(s); })[0], t = Object.keys(SEC).filter(function (k) { return k !== "res" && SEC[k] === m[2]; })[0] || "res";
         if (!n) return false;
-        if (n !== ELEC.muni) open(n, { fromHash: true, tab: t }); else if (t !== tab) { tab = t; draw(); }
+        if (n !== ELEC.muni) open(n, { fromHash: true, tab: t, still: !e || !!ELEC.muni }); else if (t !== tab) { tab = t; draw(); }
         return true;
       }
       if (ELEC.muni && (g = gtFromHash())) leave(g);
+      // «atrás» hasta otra pestaña (se llegó desde la búsqueda): Gobierno queda como estaba
+      else if (ELEC.muni && saved && /^#(economia|estructura|batey)/.test(location.hash)) { var st = saved.st; ELEC.muni = null; saved = null; Object.keys(st).forEach(function (k) { ELEC[k] = st[k]; }); renderElec(); }
       return false;
     }
     window.addEventListener("hashchange", fromHash);
     document.addEventListener("click", function (e) {
       if (!e.target.closest || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      var a = e.target.closest("[data-mun]"); if (a) { if (open(a.dataset.mun)) e.preventDefault(); return; }
+      if (e.target.closest("#elec .emap path.m")) load(); // sus cifras, listas para cuando se toque el nombre
+      var a = e.target.closest("[data-mun]"); if (a) { if (open(a.dataset.mun, { a: a })) e.preventDefault(); return; }
       var v = e.target.closest("[data-muview]"); if (v) { ELEC.mview = v.dataset.muview; Array.prototype.forEach.call(document.querySelectorAll("[data-muview]"), function (b) { b.setAttribute("aria-pressed", String(b === v)); }); document.querySelector(".gt-alc").setAttribute("data-mview", ELEC.mview); return; }
       var u = e.target.closest("[data-mufull]"); if (u) { docOpen(fullDoc(ELEC.muni, u.dataset.mufull)); return; }
       if (e.target.closest("[data-mufedall]")) { all = !all; draw("[data-mufedall]"); return; }
       var k = e.target.closest("[data-mudep],[data-mudepall]");
       if (k) { var c = k.dataset.mudep; if (c) open1[c] = !open1[c]; else all = !all; var P = document.getElementById("muDep"); P.innerHTML = deps(ELEC.muni); k = P.querySelector(c ? '[data-mudep="' + c + '"]' : "[data-mudepall]"); if (k) k.focus({ preventScroll: !!c }); return; }
-      var g = e.target.closest("[data-mugo]"); if (g) { var sub = g.closest(".mu-sw"); tab = g.dataset.mugo; all = false; put(false); draw((sub ? '.mu-sw' : '.mu-tabs') + ' [data-mugo="' + (sub || tab !== "fed" ? tab : "pre") + '"]'); if (!sub && !g.closest(".mu-tabs")) window.scrollTo(0, 0); return; }
-      if (e.target.closest("[data-muback]")) { if (history.state && history.state.mu) history.back(); else { leave("alc"); try { history.replaceState(null, "", govHash()); } catch (x) {} } }
+      var g = e.target.closest("[data-mugo]"); if (g) { var sub = g.closest(".mu-sw"); tab = g.dataset.mugo; all = false; put(history.state); draw((sub ? '.mu-sw' : '.mu-tabs') + ' [data-mugo="' + (sub || tab !== "fed" ? tab : "pre") + '"]'); if (!sub && !g.closest(".mu-tabs")) window.scrollTo(0, 0); return; }
+      if (e.target.closest("[data-muback]")) { if (history.state && history.state.mu) history.back(); else toTab(); return; }
+      if (e.target.closest(".mu-scr [data-figo]")) toTab();
     });
-    document.addEventListener("change", function (e) { if (e.target.id === "muSel") { ELEC.muni = e.target.value; open1 = {}; all = false; put(false); draw("#muSel"); } });
+    document.addEventListener("change", function (e) { if (e.target.id === "muSel") { ELEC.muni = e.target.value; open1 = {}; all = false; put(history.state); draw("#muSel"); var b = document.querySelector("#elec .mu-scr"); if (b && b.animate && !calmNow()) b.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); } });
     document.addEventListener("input", function (e) { if (e.target.id === "muQ") { q = e.target.value; find(); } });
-    return { html: html, top: top, below: below, find: find, link: link, brief: brief, load: load, hash: hash, fromHash: fromHash };
+    return { open: open, toTab: toTab, drop: drop, html: html, top: top, below: below, find: find, link: link, brief: brief, load: load, hash: hash, fromHash: fromHash };
   })();

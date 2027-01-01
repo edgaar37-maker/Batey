@@ -54,7 +54,8 @@
       name(el, "body");
       var r = el.getBoundingClientRect(), t = Math.max(0, r.top); if (t < innerHeight) name(seed({ left: r.left, top: t, width: r.width, height: innerHeight - t }, "border-radius:12px"), "box");
     }
-    function halt() { if (vt) { vt.skipTransition(); vt = null; } wipe(); ROOT.classList.remove("fi-in", "fi-out"); ROOT.style.removeProperty("--fi-c"); }
+    var inside = false; // mientras cambia la página de un movimiento, lo que se cierre no lo corta
+    function halt() { if (inside) return; if (vt) { vt.skipTransition(); vt = null; } wipe(); ROOT.classList.remove("fi-in", "fi-out", "fi-mv"); ROOT.style.removeProperty("--fi-c"); }
     // Cambia la página de una vez (paint) y, si se puede, con el movimiento. dir: "in" al abrir, "out" al volver
     function run(dir, before, after, then) {
       halt();
@@ -62,10 +63,20 @@
       if (muted || reduced() || document.hidden) { paint(); end(); return; }
       if (!document.startViewTransition) { paint(); end(); var x = top(); x = x ? x.el : document.getElementById("elec"); if (x && x.animate) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); return; }
       before(); ROOT.classList.add("fi-" + dir);
-      var my = vt = document.startViewTransition(function () { if (vt === my) wipe(); paint(); end(); if (vt === my) after(); });
+      var my = vt = document.startViewTransition(function () { if (vt === my) wipe(); inside = true; try { paint(); end(); } finally { inside = false; } if (vt === my) after(); });
       function done() { if (vt !== my) return; halt(); }
       my.ready.catch(function () {}); my.finished.then(done, done);
     }
+    // Lo mismo para algo que no es una ficha pero vive en una pestaña (la pantalla de un municipio, MUN): change cambia la
+    // página; before y after marcan (tag, seed) las piezas que viajan, en la página de antes y en la nueva
+    function move(dir, before, change, after) {
+      if (pop && !muted && Math.abs(window.scrollY - pop.y) > 2) window.scrollTo(0, pop.y);
+      // el encabezado, los símbolos de la esquina y las pestañas, solo si están a la vista
+      function top() { [[".wrap .masthead", "top"], [".wrap .acctc", "acct"], ["#elec .gtabs", "tabs"]].forEach(function (x) { var n = document.querySelector(x[0]); if (rect(n)) name(n, x[1]); }); }
+      run(dir, function () { ROOT.classList.add("fi-mv"); top(); before(); }, function () { top(); after(); }, change);
+    }
+    // ¿Hay un movimiento a medias? Entonces fn corre al terminar: volver a dibujar una pieza que viaja lo cortaría
+    function wait(fn) { if (!vt) return false; vt.finished.then(fn, fn); return true; }
     // ---- La página según lo que esté abierto (se puede llamar cuantas veces haga falta)
     var want = null; // punto de la página adonde ir al pintar
     function paint() {
@@ -158,5 +169,5 @@
       }
       if (e.target.closest(".tabbar [data-tab]")) quit();
     }, true);
-    return { open: open, close: close, same: same, quit: quit, still: still, path: path, marks: marks, tab: tab, on: function () { return !!top(); }, term: function () { var t = top(); return t && t.el.fi.term || null; } };
+    return { move: move, wait: wait, tag: name, seed: seed, hide: function (n) { n.style.visibility = "hidden"; clean.push(function () { n.style.visibility = ""; }); }, rect: rect, open: open, close: close, same: same, quit: quit, still: still, path: path, marks: marks, tab: tab, on: function () { return !!top(); }, term: function () { var t = top(); return t && t.el.fi.term || null; } };
   })();

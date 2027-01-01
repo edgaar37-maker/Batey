@@ -515,7 +515,7 @@ test.describe("Gobierno", () => {
     await expect(pane.locator(".mu-list li:visible")).toHaveCount(1);
   });
 
-  test("Pantalla de un municipio: se abre por su nombre y «Volver» deja el mapa como estaba", async ({ page, errores }) => {
+  test("Un municipio se abre por su nombre dentro de la pestaña y «‹» deja el mapa como estaba", async ({ page, errores }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const hash of ["#gobierno", "#gobierno/municipios"]) {
       await abrir(page, hash);
@@ -524,6 +524,10 @@ test.describe("Gobierno", () => {
       await page.locator("#einfo .mc-name a").click();
       await expect(page).toHaveURL(/#gobierno\/municipios\/villalba$/);
       await expect(page.locator("#muH")).toHaveText("Villalba");
+      // dentro de la pestaña Municipios, con el encabezado, las pestañas y el cuatrienio a la vista (dueño, 31 dic. 2026)
+      await expect(page.locator('#elec .gtabs [data-gtab="alc"]')).toHaveAttribute("aria-selected", "true");
+      await expect(page.locator("#gterm")).toBeVisible();
+      await expect(page.locator(".mu-scr .fi-path")).toContainText("Villalba");
       await expect(page.locator(".mu-big")).toContainText("$11,987,821");
       await page.locator('.mu-tabs [data-mugo="rep"]').click();
       await expect(page.locator("#muPane")).toContainText("Danny Santiago Núñez");
@@ -533,6 +537,43 @@ test.describe("Gobierno", () => {
       expect(await page.evaluate(() => location.hash)).toBe(hash);
       await page.goto("about:blank");
     }
+  });
+
+  test("Un municipio con movimiento: ida y vuelta, su pestaña, la búsqueda y otro cuatrienio", async ({ page, errores }) => {
+    const villalba = page.locator('#elec path.m[aria-label^="Villalba"]'), alc = page.locator('#elec .gtabs [data-gtab="alc"]');
+    await abrir(page, "#gobierno");
+    await villalba.click({ force: true });
+    await page.locator("#einfo .mc-name a").click();
+    await expect(page.locator("#muH")).toHaveText("Villalba");
+    await expect(page.locator(".mu-big")).toContainText("$11,987,821");
+    // nada del movimiento queda en la página
+    await expect(page.locator("html")).not.toHaveClass(/fi-(in|out|mv)/);
+    await expect(page.locator(".fi-seed")).toHaveCount(0);
+    for (const w of [320, 360, 390]) {
+      const antes = page.viewportSize(); await page.setViewportSize({ width: w, height: 740 });
+      expect(await page.evaluate(() => { const t = document.querySelector(".mu-tabs"); return t.scrollWidth <= t.clientWidth && document.documentElement.scrollWidth <= innerWidth; }), String(w)).toBe(true);
+      await page.setViewportSize(antes);
+    }
+    // desde Inicio, «Municipios» lleva al mapa de la pestaña con el municipio escogido
+    await alc.click();
+    await expect(page.locator("#einfo .mc-name")).toHaveText("Villalba");
+    await expect(page).toHaveURL(/#gobierno\/municipios$/);
+    await expect(alc).toHaveAttribute("aria-selected", "true");
+    // y desde la propia pestaña, «atrás» también
+    await page.locator("#einfo .mc-name a").click();
+    await expect(page.locator("#muH")).toHaveText("Villalba");
+    await page.goBack();
+    await expect(page.locator("#einfo .mc-name")).toHaveText("Villalba");
+    await page.locator("#einfo .mc-name a").click();
+    await expect(page.locator("#muH")).toHaveText("Villalba");
+    // otro cuatrienio sale del municipio
+    await page.locator("#gterm [data-tdd]").click(); await page.locator('#gterm [data-term="2021"]').click();
+    await expect(page.locator(".mu-scr")).toHaveCount(0);
+    await expect(page).toHaveURL(/#gobierno\/municipios$/);
+    // la búsqueda abre el municipio en su pestaña
+    await page.locator(".bq").click(); await page.fill("#bqQ", "adjuntas");
+    await page.locator('[data-bq="l"]').first().click();
+    await expect(page.locator("#muH")).toHaveText("Adjuntas");
   });
 
   test("Presupuesto de un municipio: cada cifra abre su tabla de la OGP", async ({ page, errores }) => {
@@ -1053,7 +1094,7 @@ test.describe("Fichas dentro de la página", () => {
     await page.fill("#bqQ", "bayamon");
     await page.locator("#bqP .bq-m", { hasText: /^Bayamón/ }).first().click();
     await expect(page.locator("#ficha")).toBeHidden();
-    await expect(page.locator("#einfo")).toContainText("Bayamón");
+    await expect(page.locator("#muH")).toHaveText("Bayamón");
   });
 
   test("Cuenta y «Volver» regresan a la ficha", async ({ page, errores }) => {
@@ -1127,7 +1168,8 @@ test.describe("Fichas", () => {
     await abrir(page, "#estructura");
     await page.fill("#bqQ", "bayamon");
     await page.locator("#bqP .bq-m", { hasText: /^Bayamón/ }).first().click();
-    await page.locator("#einfo [data-alc]").first().click();
+    await page.locator('.mu-tabs [data-mugo="rep"]').click();
+    await page.locator("#muPane [data-alc]").first().click();
     await expect(ficha(page)).toContainText("Ramón Luis Rivera Cruz");
     await expect(page).toHaveURL(/#gobierno\/alcaldias\/bayamon$/);
   });
@@ -1587,12 +1629,13 @@ test.describe("Búsqueda del encabezado", () => {
     await expect(page.locator("#bqP")).toContainText("Departamento de Salud");
   });
 
-  test("Un lugar abre el mapa con el municipio escogido", async ({ page, errores }) => {
+  test("Un municipio se abre en la pestaña Municipios", async ({ page, errores }) => {
     await abrir(page, "#estructura");
     await page.fill("#bqQ", "bayamon");
     await page.locator("#bqP .bq-m", { hasText: /^Bayamón/ }).first().click();
     await expect(page.locator("body")).toHaveAttribute("data-tab", "gov");
-    await expect(page.locator("#einfo")).toContainText("Bayamón");
+    await expect(page.locator("#muH")).toHaveText("Bayamón");
+    await expect(page).toHaveURL(/#gobierno\/municipios\/bayamon$/);
   });
 
   test("Una agencia abre su ficha y Escape cierra los resultados", async ({ page, errores }) => {
